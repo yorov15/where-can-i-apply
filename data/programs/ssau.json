@@ -1,0 +1,182 @@
+{
+  "id": "ssau",
+  "status": "published",
+  "kind": "university",
+  "name": {
+    "ru": "Самарский национальный исследовательский университет имени Королёва (Россия): бакалавриат для иностранцев",
+    "orig": "Samara National Research University"
+  },
+  "hostCountry": "RU",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное для большинства: в списках бакалавриата и специалитета указаны платные места (например, 25 по биологии), стоимость обучения в рублях на страницах не названа. Бесплатно учатся победители олимпиады Open Doors и студенты по квоте Правительства РФ; граждане Беларуси, Казахстана, Кыргызстана, Таджикистана и соотечественники могут поступать на бюджетные места наравне с гражданами России. Общежитие платное: 770–5100 рублей (10–65 $) в месяц, за иностранцами зарезервировано больше 250 мест. Визу студент оформляет по приглашению: на платном обучении его выдают после экзаменов и проверки документов, срок — 45 дней."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "You can enroll: Under the quota of the Government of the Russian Federation; Through a scholarship, by winning the International Olympiad of the \"Global Universities\" Association; On a state-funded basis (free of charge as a compatriot with Russian roots) by passing entrance exams; On a paid basis by passing entrance exams."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страну школы не ограничивают: нужен документ об образовании, легализованный по правилам страны, где он выдан, с нотариальным переводом; перечня стран на страницах нет. Смотрели priemsamara.ru/english, priemsamara.ru/about_eng и opendoors.ssau.ru/english."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Число лет школы на страницах не названо: требуется аттестат о среднем образовании с приложением изученных предметов и оценок; правила «не меньше 12 лет» нет, поэтому 11-летний аттестат — вопрос к приёмной комиссии. Смотрели все три страницы снимка."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Год окончания школы страницы не называют: требуется документ об образовании, легализованный по правилам страны выдачи, но ограничения по году выпуска нет. Смотрели страницы priemsamara.ru/english, priemsamara.ru/about_eng и opendoors.ssau.ru/english."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастного ограничения страницы не называют: ни минимального, ни максимального возраста для поступления на бакалавриат нет; 10–11 классы упомянуты только у олимпиад для школьников, не как условие приёма. Смотрели все три страницы снимка."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Порога среднего балла страницы не называют: отбор идёт по вступительным экзаменам вуза, которые сдают очно или онлайн; требований к оценкам аттестата нет. Смотрели все три страницы снимка."
+    },
+    "language": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Требований к языку страницы не называют: ни сертификата (IELTS/TOEFL), ни уровня русского; вступительные экзамены вуз проводит сам, очно или онлайн, а в 2025 году одна бакалаврская программа шла на английском (24.03.05), остальные — на русском. Смотрели все три страницы снимка."
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "Take the entrance exams (offline or online)"
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Граждане Беларуси, Казахстана, Кыргызстана и Таджикистана, а также соотечественники, живущие за рубежом, могут поступать на бюджетные места в российских вузах на тех же условиях, что и граждане России.",
+      "evidence": "On a state-funded basis through the general competition: citizens of Belarus, Kazakhstan, Kyrgyzstan, Tajikistan, and compatriots living abroad (people historically or culturally connected to Russia, e.g., former USSR citizens) can apply for state-funded places in Russian universities under the same conditions as Russian applicants.",
+      "field": "citizenship",
+      "kind": "money"
+    },
+    {
+      "ru": "Бесплатное обучение по квоте Правительства РФ для иностранцев и лиц без гражданства идёт за счёт федерального бюджета; порядок подачи — в карточке russia-quota.",
+      "evidence": "The scholarship of the Government of the Russian Federation for the education of foreign citizens and stateless persons provides the opportunity to study at Samara University at the expense of the federal budget.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В списках бакалавриата и специалитета указаны платные места: например, 25 платных мест по программе «Биология», 4 года, очно.",
+      "evidence": "Biology 4 years Full-time 25 Paid places",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Приёмная кампания начинается 20 июня каждый год.",
+      "evidence": "Every year, the admission campaign starts on June 20.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "На цикл 2026 документы загружали в личный кабинет с 20 июня по 12 августа.",
+      "evidence": "Register in your personal account and upload the documents priemsamara.ru 20.06.26 Start 12.08.26 End",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Вступительные экзамены — 13–22 августа 2026 (очно или онлайн), договор о платном обучении — с 20 июня по 25 августа, списки зачисленных — 26 августа 2026.",
+      "evidence": "Take the entrance exams (offline or online); Follow the rankings on the website priemsamara.ru); 13.08.26 Start 22.08.26 End Sign a contract for the provision of paid educational services 20.06.26 Start 25.08.26 End Find yourself on the enrollment list 26.08.26 Start 26.08.26 End",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Документ об образовании, легализованный по правилам страны выдачи: аттестат о среднем образовании, диплом, приложение с оценками.",
+      "evidence": "An educational certificate, legalized in accordance with the regulations of the country where it was issued (High Secondary School Certificate, diploma, transcript/supplement to the diploma);",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Загранпаспорт со сроком действия не меньше 18 месяцев с начала программы и нотариальные переводы всех документов.",
+      "evidence": "An international passport with at least 18 months validity from the start of the program; Notarized translations of all documents.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "За иностранцами зарезервировано больше 250 мест в общежитии, приоритет у победителей Open Doors; проживание стоит 770–5100 рублей (около 10–65 $) в месяц в зависимости от комфорта.",
+      "evidence": "More than 250 dormitory places are reserved for international students, with priority given to winners of the \"Open Doors\" Olympiad. Accommodation fees depend on the level of comfort and range from 770 to 5,100 RUB (approximately $10 to $65) per month.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Иностранным студентам нужно оформить полис добровольного медицинского страхования (ДМС) по приезде в Россию.",
+      "evidence": "Yes, international students must obtain a VHI (Voluntary Health Insurance) policy upon arrival in Russia.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "В 2025 году на бакалавриате была одна программа на английском — 24.03.05 Design and Maintenance of Aircraft Engines; последипломные программы идут на русском.",
+      "evidence": "Yes, Samara University offers one bachelor's programs in English. In 2025, the available program is: 24.03.05 Design and Maintenance of Aircraft Engines All the postgraduate programs are Russian-taught.",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Победители олимпиады Open Doors учатся бесплатно на выбранной программе на русском или английском; выбравшим программу на русском дают год бесплатного изучения русского языка.",
+      "evidence": "Free tuition for the chosen study program taught in English or Russian. Students who have selected a degree program taught in Russian are entitled to a year of complimentary Russian language training;",
+      "field": null,
+      "kind": "money"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://priemsamara.ru/english",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Самарский национальный исследовательский университет имени Королёва, Самара. Бакалавриат и специалитет; бесплатные пути — квота Правительства РФ, олимпиада Open Doors и бюджетные места для граждан Беларуси, Казахстана, Кыргызстана, Таджикистана и соотечественников."
+    }
+  },
+  "source": {
+    "url": "https://priemsamara.ru/english",
+    "pages": [
+      {
+        "url": "https://priemsamara.ru/english",
+        "contentHash": "sha256:49dddedd13b45cfcf3e14e40010a443e5093bfae12c81809987e8ce9a3dd8c23"
+      },
+      {
+        "url": "https://priemsamara.ru/about_eng",
+        "contentHash": "sha256:42c4a7cf21c3294ff1c45e5a6500a78dda65980e32eaa608cae0e65f69c74eb5"
+      },
+      {
+        "url": "https://opendoors.ssau.ru/english",
+        "contentHash": "sha256:5369c8c3b9ce1bd37240792aee1a27180aaec9923539aae20f57ce08eab7e5ae"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
