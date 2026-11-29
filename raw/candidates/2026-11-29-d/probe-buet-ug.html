@@ -1,0 +1,526 @@
+﻿<link href="assets/css/externalSlider.css" rel="stylesheet" />
+<link href="assets/css/box-shadow.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<div ng-include="'./angular_app/common/pageHeaderType1.partial.html?v'+currentMinute"></div>
+
+<div>
+  <div class="container SidePadding">
+    <!-- <div class="row">
+            <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                <img class="img-fluid" style="height: 300px; width: 100%; object-fit: cover"
+                    src="./assets/img/UgImg/large_new_1.jpg" />
+            </div>
+            <div class="col-lg-8 col-md-9 col-sm-9 col-xs-12">
+                <div class="image-scroller">
+                    <div class="image-ticker-fade" aria-hidden="true"></div>
+
+                    <div class="image-ticker-container">
+
+                        <img class="img-fluid" style="height: 300px; width: 100%; object-fit: cover"
+                            src="./assets/img/UgImg/large_new_13.jpg" alt="" />
+                        <img class="img-fluid" style="height: 300px; width: 100%; object-fit: cover"
+                            src="./assets/img/UgImg/large_new_7.jpg" alt="" />
+                        <img class="img-fluid" style="height: 300px; width: 100%; object-fit: cover"
+                            src="./assets/img/UgImg/large_new_8.jpg" alt="" />
+                        <img class="img-fluid" style="height: 300px; width: 100%; object-fit: cover"
+                            src="./assets/img/UgImg/large_new_2.jpg" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div> -->
+ 
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+            <div align="left" style="padding-left: 15px">
+              <p style="font-size: 22px" class="animate-charcter">Undergraduate Admission 2026-27</p>
+            </div>
+            <div class="list-group list-group-flush">
+              <a href="" class="newA linkStyle list-group-item list-group-item-action"
+                style="color: #808080; font-size: 16px; font-family: 'Varela-Regular' !important"
+                ng-click="findCategoryWise(1)">
+                Home
+              </a>
+              <a href="" class="newA linkStyle list-group-item list-group-item-action"
+                style="color: #808080; font-size: 16px; font-family: 'Varela-Regular' !important"
+                ng-click="findCategoryWise(2)">
+                Prospectus
+              </a>
+              <a href="" class="newA linkStyle list-group-item list-group-item-action"
+                style="color: #808080; font-size: 16px; font-family: 'Varela-Regular' !important"
+                ng-click="findCategoryWise(3)">
+                Instructions For Foreign Nationals
+              </a>
+              <!-- <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                              color: #808080;
+                              font-size: 16px;
+                              font-family: 'Varela-Regular' !important;
+                          " ng-click="findCategoryWise(8)">Application Form for Foreign Students</a> -->
+
+              <!-- <a href="" class="newA linkStyle list-group-item list-group-item-action"
+                style="color: #808080; font-size: 16px; font-family: 'Varela-Regular' !important"
+                ng-click="findCategoryWise(4)">
+                Payment Process
+              </a> -->
+              <!-- <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                               color: #808080;
+                               font-size: 16px;
+                               font-family: 'Varela-Regular' !important;
+                           " ng-click="findCategoryWise(7)">Previous Questions </a> -->
+
+              <!-- <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                                  color: #808080;
+                                  font-size: 16px;
+                                  font-family: 'Varela-Regular' !important;
+                              " ng-click="findCategoryWise(5)">Contact </a> -->
+
+              <!-- <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                                  color: #808080;
+                                  font-size: 16px;
+                                  font-family: 'Varela-Regular' !important;
+                              " ng-click="findCategoryWise(8)">Campus Map </a> -->
+               <a href="" class="newA linkStyle list-group-item list-group-item-action"
+                style="color: #808080; font-size: 16px; font-family: 'Varela-Regular' !important"
+                ng-click="findCategoryWise(6)">
+                FAQ
+              </a> 
+            </div>
+          </div>
+          <div class="col-md-9 shadow p-3 mb-5 bg-white rounded" style="padding-left: 20px; min-height: 980px">
+            <div style="padding: 15px">
+              <div align="right">
+                <b style="color: brown">
+                  <i class="fas fa-envelope"></i>
+                  <a style="color: brown" href="mailto: ugadmission@buet.ac.bd">ugadmission@buet.ac.bd</a>
+                </b>
+              </div>
+              <div ng-if="categoryId===1">
+                <p class="buetThemeColor text-right admissionPage">Home</p>
+                <hr />
+                <!-- ----------old button form and notice --------- -->
+                <!-- <div>
+                 <div align="center">
+                  <md-button
+                    class="md-raised md-primary md-hue-2"
+                    target="_blank"
+                    href="{{ugLink}}getOptionForm.do
+                                        "
+                  >
+                    Submit Option Form
+                  </md-button>
+                </div>
+                <div align="center">
+                  <md-button
+                    class="md-raised md-primary md-hue-2"
+                    target="_blank"
+                    href="{{ugLink}}fPDFDownload.do
+                                    "
+                  >
+                    Download Admit Card
+                  </md-button>
+                </div>
+                <h6 align="left" style="text-align: justify; padding: 10px; color: firebrick">
+                  পরীক্ষার্থীদের পরীক্ষাকেন্দ্রে শুধুমাত্র ডাউনলোডকৃত প্রবেশপত্র সঙ্গে আনতে হবে। এসএসসি বা এইচএসসি পরীক্ষার কোনো
+                  রেজিস্ট্রেশন কার্ড, প্রবেশপত্র, ট্রান্সক্রিপ্ট বা সনদপত্র সঙ্গে না আনতে নির্দেশনা প্রদান করা হলো।
+                </h6>
+                <h6 align="left" style="text-align: justify; padding: 10px">
+                  প্রবেশপত্র ডাউনলোড বা বিভাগীয় অপশন ফর্ম পূরণের সময় প্রয়োজনীয় OTP আবেদনকারীর মোবাইলে এসএমএসের পাশাপাশি আবেদন করার
+                  সময় প্রদত্ত ইমেইল আইডিতেও প্রেরণ করা হচ্ছে।
+                </h6>
+                <h6 align="left" style="text-align: justify; padding: 10px">
+                  বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়ের ২০২৫-২০২৬ শিক্ষাবর্ষের ভর্তি পরীক্ষায় অংশগ্রহণের জন্য প্রবেশপত্র জানুয়ারি ১০,
+                  ২০২৬ সকাল ৮ টা পর্যন্ত ডাউনলোড করা যাবে। প্রবেশপত্র ডাউনলোড এর সময় বিভাগীয় অপশন ফর্ম পূরণ করতে হবে। বিভাগীয় অপশন
+                  ফর্ম পূরণ ব্যতীত প্রবেশপত্র ডাউনলোড করা যাবেনা। বিভাগীয় অপশন ফর্ম জানুয়ারি ১০, ২০২৬ সকাল ৮ টা পর্যন্ত সর্বোচ্চ ৪
+                  বার পরিবর্তন করা যাবে।
+                </h6>
+                <h6 align="left" style="text-align: justify; padding: 10px">
+                  বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়ের ২০২৫-২০২৬ শিক্ষাবর্ষের ভর্তি পরীক্ষায় অংশগ্রহণের জন্য প্রবেশপত্র জানুয়ারি ০১,
+                  ২০২৬ সকাল ৯ টা থেকে ডাউনলোড করা যাবে।
+                </h6>
+                <br />
+                <div align="center">
+                  <a href="https://drive.google.com/file/d/1PTg6XFyBLMY_BwXZ9RZM2LvHFttgCmgW/view" target="_blank">
+                    <button type="button" class="btn btn-info">
+                      Provisional List of Eligible Candidates for the Admission Test
+                      <br />
+                    </button>
+                  </a>
+                </div>
+                <p style="color: gray; font-size: 12px; font-family: 'Varela-Regular'; padding: 10px" align="center">
+                  (Hash: bd2bf5cdbf009edf0b8a84d976693a9111df28d3afe9d552bb5bd1937d3f597f)
+                </p>
+                <br />
+              </div> -->
+
+                <!-- <div align="center">
+                  <md-button
+                    class="md-raised md-primary md-hue-2"
+                    target="_blank"
+                    href="https://drive.google.com/file/d/1DoOHSw11tepaVLNU-1c7f8yF4XvVMFxI/view"
+                  >
+                    notice [29-01-2026]
+                  </md-button>
+
+ <div style="line-height: 1" align="center ">
+                    <span>
+                      <a href="https://www.buet.ac.bd/web/#/noticeDetail/7006" target="_blank"
+                        class="text-info" style="font-size: 18px; font-weight: bold">
+                      Office 365 Email for Level-1 Term-1 Students <span class="badge badge-danger">New</span>
+                      </a>
+                    </span>
+                  </div>
+                  <br />
+                  <div style="line-height: 1" align="center ">
+                    <span>
+                      <a href="https://drive.google.com/file/d/1pWBFXJe2lzHZtvcPnm519j1u3mSjnpf7/view" target="_blank"
+                        class="text-success" style="font-size: 18px; font-weight: bold">
+                        ২০২৫-২০২৬ শিক্ষাবর্ষের নবাগত শিক্ষার্থীদের হল বন্টনের তালিকা
+                      </a>
+                    </span>
+                  </div>
+                  <br />
+                  <div style="line-height: 1" align="center ">
+                    <span>
+                      <a href="https://drive.google.com/file/d/1xVcl0Eoq9ES63PY-DIhvRR9137X_PWha/view" target="_blank"
+                        class="text-success" style="font-size: 18px; font-weight: bold">
+                        ২০২৫-২৬ শিক্ষাবর্ষের নবাগত শিক্ষার্থীদের জন্য বিশেষ জরুরী বিজ্ঞপ্তি
+                      </a>
+                    </span>
+                  </div>
+                  <br />
+                  <div style="line-height: 1" align="center ">
+                    <span>
+                      <a href="https://drive.google.com/file/d/1wpAN92fF6LDa6imBl8NX1dxlprYrynF1/view" target="_blank"
+                        class="text-success" style="font-size: 18px; font-weight: bold">
+                        আবসিক হলে ভর্তির বিজ্ঞপ্তি
+                      </a>
+                    </span>
+                  </div>
+                  <br />
+                  <md-button class="md-raised md-primary md-hue-2" target="_blank"
+                    href="https://drive.google.com/file/d/1aMXgl4AOpNRwP5Jj53_0Ff6azno2pJzQ/view">
+                    Admission Notice - 5
+                    <b style="color: #f0ad1dfd">[03/06/2026]</b>
+                  </md-button>
+                  <br />
+                  <div style="line-height: 1" align="center ">
+                    <span>
+                      <a href="https://drive.google.com/file/d/15H3Okm2wZ0w2AlhImKDDHnAxnfGFabOq/view" target="_blank"
+                        class="text-success" style="font-size: 18px; font-weight: bold">
+                        Department Allocation (5th Run) of Candidates (Engineering & URP)
+                      </a>
+                    </span>
+                    <br />
+                  </div>
+
+                </div> -->
+                <div align="center">
+                 
+                     <div class="row justify-content-center align-self-center">
+                    <a href="https://drive.google.com/file/d/1hwU8dKvyGxbaIUBoKaTA_Zd2lnQ_k5KQ/view" target="_blank">
+                      <button type="button" class="btn btn-info">
+                        Prospectus
+                        <br />
+                      </button>
+                    </a>
+                  </div>
+                </div>
+
+              
+              </div>
+                <div ng-if="categoryId===2">
+                  <p class="buetThemeColor text-right admissionPage">Prospectus</p>
+
+                  <hr />
+                     <div class="row justify-content-center align-self-center">
+                    <a href="https://drive.google.com/file/d/1hwU8dKvyGxbaIUBoKaTA_Zd2lnQ_k5KQ/view" target="_blank">
+                      <button type="button" class="btn btn-info">
+                        Prospectus
+                        <br />
+                      </button>
+                    </a>
+                  </div>
+                </div>
+                <div ng-if="categoryId===3">
+                  <p class="buetThemeColor text-right admissionPage">Instructions For Foreign Nationals</p>
+                  <hr />
+                  <div class="row justify-content-center align-self-center">
+                    <a href="https://drive.google.com/file/d/1GBD3lxiAR8R9wrqDAUfbZfOR0oSRa9da/view" target="_blank">
+                      <button type="button" class="btn btn-info">
+                        Prospectus for Foreign Nationals
+                        <br />
+                      </button>
+                    </a>
+                  </div>
+                  <div class="row justify-content-center align-self-center">
+                    <a href="https://drive.google.com/file/d/1QBMgtCo6exKBYhazSNCY7XWbW-yeaJh6/view" target="_blank">
+                      <button type="button" class="btn btn-info">
+                        Application Form for Foreign Students
+                        <br />
+                      </button>
+                    </a>
+                  </div>
+                </div>
+                <div ng-if="categoryId===4">
+                  <p class="buetThemeColor text-right admissionPage">Payment Process</p>
+                  <hr />
+                  <div class="row justify-content-center align-self-center">
+                    <a href="https://drive.google.com/file/d/1EDFHLBX7dRnXU6WZXA7127-roEYH3y7Q/view" target="_blank">
+                      <button type="button" class="btn btn-info">
+                        Payment Process Flow
+                        <br />
+                      </button>
+                    </a>
+                  </div>
+                </div>
+                <div ng-if="categoryId===6">
+                  <p class="buetThemeColor text-right">FAQ</p>
+                  <hr />
+                  <h2><u>Inquire Undergraduate Admission</u></h2>
+                  <br />
+                  <p style="text-align: justify">
+                    If you experience technical difficulty when applying online, please do not hesitate to contact the
+                    <b>Admission Section, Registrar's Office, BUET,</b>
+                    and we will be happy to assist you.
+                  </p>
+                  <br />
+                  <br />
+                  <h2><u>Frequently Asked Questions (FAQ):</u></h2>
+                  <br />
+                  <ul class="list-group list-group-flush text-left">
+                    <li class="list-group-item">
+                      <b>Q01. Can I register without a phone number?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. No, you must use a Bangladesh phone number to register.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q02. Can I use a foreign number to register?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. No, you must use a Bangladesh phone number to register.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q03. Can I use any phone number to register?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. The phone number will be verified using OTP, so you must use a phone number that you have access to.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q04. My phone number is registered under my father's NID; can I use it?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Yes, it is not necessary for the phone number to be registered in your name.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q05. I am not getting OTP on my phone.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please make sure you have entered the correct phone number. If it is correct, please try again in a few minutes. If you are still facing problems, please send an email to ugadmission@buet.ac.bd
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q06. The system is not accepting my password.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please make sure you have entered a password that fulfills the system requirements.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q07. I forgot my password.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please use the Forgot Password option. You will get an OTP on your mobile to set a new password.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q08. How long can I edit my application?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. You can edit your application until you submit it and before the application deadline. Once the application is submitted, you cannot edit it.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q09. Can I edit my application multiple times?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Yes, you can edit it until you submit it and before the application deadline.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q10. I cannot edit my application.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. If you have already submitted the application, you cannot edit it anymore. If necessary, you can create a new account with a different phone number and submit another application.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q11. Can I submit multiple applications from my account?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. No, you can submit only one application per account.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q12. My education/personal data from the board is not correct; how can I update it?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. To update CGPA or marks, please use the ‘Edit Information’ option in the Education Info tab. You can update personal information in the Personal Info tab.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q13. My GPA/mark has changed after I submitted my application.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please create a new account using a different mobile number, then submit a new application from that account.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q14. I have entered the wrong data for my SSC/HSC.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. You can use the Reset Board Data option in the Education Info tab and then enter the correct SSC/HSC data.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q15. I have applied for Group KA; how can I apply for Group KHA?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. If you haven't submitted the application, you can change the group selection from KA to KHA on the application page. If you already submitted the application, you cannot update it. You can submit another application from a different account.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q16. I am getting errors while uploading my photo/signature.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please make sure your photo/signature matches the requirements.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q17. I want to apply for Tribal quota, but I don't have any documents.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. You cannot apply for the Tribal quota without proper documents. You can submit a regular application without the Tribal quota.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q18. I have lost the phone number I used for the application.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please contact the mobile carrier to get a replacement SIM card with the same number. If you can't get it, submit a written application to the BUET UG admissions office. Optionally, you can submit another application from a different account.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q19. I have several documents for my SSC/HSC equivalent exam; how can I upload all?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please create a single PDF containing all your SSC-equivalent documents and another PDF containing all your HSC-equivalent documents. Then, upload the PDF files.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q20. I need to upload several documents for the Tribal quota application.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please create a single PDF with the documents related to the Tribal quota.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q21. If I face any problems while completing the online application, is there any way to seek assistance?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Applicants must carefully read the admission prospectus available on the website and the application user manual before completing the online application. For any further assistance with completing the online application form, applicants may email ugadmission@buet.ac.bd.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q22. How can I make the payment?</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. After submitting the application, you will get an Application SL. No. You will have to use this Application SL. No. for payment. Please carefully follow the instructions provided in the payment process user manual, and then proceed with the payment. You can view the payment status on the Fee Payment Page.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q23. I have made the payment, but it still shows as Unpaid on the Fee Payment Page.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please refresh the Fee Payment Page after the payment is done. If the status has not been updated for a while, please email ugadmission@buet.ac.bd with the payment receipt.
+                      </p>
+                    </li>
+                    <li class="list-group-item">
+                      <b>Q24. My photo/signature is showing as Rejected.</b>
+                      <br />
+                      <p style="text-align: justify">
+                        A. Please go to Photo/Signature Status page and reupload a valid photo/signature.
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+ 
+    </div>
+  </div>
+  <br />
+  <br />
+  <br />
+</div>
+<br />
+<div ng-if="categoryId===5">
+  <p class="buetThemeColor text-right admissionPage">Contact</p>
+  <hr />
+  <div class="row justify-content-center align-self-center"
+    style="padding-top: 10px; padding-right: 20px; padding-left: 20px">
+    <h4>
+      If you face any technical difficulty in online submission, please read the prospectus carefully. If you still have
+      technical issues, you may contact our IT team at:
+      <b style="color: brown">ugadmission@buet.ac.bd</b>
+    </h4>
+    <!-- <h5>
+                                            If there is any urgent issue, you may contact Md. Mostaqul Mozid Masum, Senior
+                                            Technical Officer (Senior Grade) at
+                                            </br>
+                                            <b style="color:brown">01934121816</b> (9:00 am to 5:00 pm).
+                                        </h5> -->
+  </div>
+</div>
+<div ng-if="categoryId===7">
+  <p class="buetThemeColor text-right">Previous Questions</p>
+  <hr />
+  <br />
+  <div class="text-center">
+    <md-button class="md-raised md-primary" target="_blank"
+      ng-href="https://drive.google.com/file/d/1ca0GBguKoJ4JQNx-QHLrqPp4QqgKrBev/view">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Module -A: 2022-23 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </md-button>
+    <md-button class="md-raised md-primary" target="_blank"
+      href="https://drive.google.com/file/d/1uhv_Rrc4Qzbnn8aj6Iu893-j4k_DZrNC/view">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Module -B: 2022-23 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </md-button>
+  </div>
+</div>
+<div ng-if="categoryId===8">
+  <p class="buetThemeColor text-right">Campus Map</p>
+  <hr />
+  <br />
+  <div align="center">
+    <!-- <img class="img-fluid" style="height: 500px; width: 100%; object-fit: cover"
+                                        src="../assets/img/UgImg/campus.jpg/> -->
+    <iframe style="height: 480px; width: 580px"
+      src="https://docs.google.com/viewer?srcid=1OA-VzbhpOcnrTpWb3VZsWDZIO6oznjO6&pid=explorer&efh=false&a=v&chrome=false&embedded=true"></iframe>
+  </div>
+</div>
+
+<style>
+  .admissionPage {
+    padding-right: 50px;
+    padding-top: 10px;
+  }
+</style>
+</div>

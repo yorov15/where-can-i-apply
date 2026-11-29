@@ -1,0 +1,715 @@
+﻿<div ng-include="'./angular_app/common/pageHeaderType1.partial.html?v'+currentMinute"></div>
+<br />
+<!--<h2 class="text-center buetThemeColor">
+    <img src="./assets/img/BImages/logoBIRN.png" style="height: 76px; width: 76px;" alt="logo" />
+    Campus Life
+</h2>-->
+<br />
+
+<div class="">
+  <div class="container SidePadding">
+    <div class="row">
+      <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+        <img class="img-fluid" style="height: 300px; width: 100%; object-fit: cover"
+          src="./assets/img/Admissionnew2.jpg" />
+      </div>
+      <div class="col-lg-8 col-md-9 col-sm-9 col-xs-12">
+        <img class="img-fluid" style="height: 300px; width: 100%; object-fit: cover" src="./assets/img/adm1.jpg" />
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4">
+            <!--<div align="left" style="padding-left: 20px">
+                            <p style="font-size: 26px" class="animate-charcter">Post Graduate Admission</p>
+                        </div>-->
+            <div class="list-group list-group-flush">
+
+              <!--<a ng-href='#/ugAdmission' class="newA linkStyle list-group-item list-group-item-action" style="color: #808080; font-size: 16px;font-family: 'Varela-Regular' !important" >Undergraduate Admission</a>-->
+              <!--<a href="" class="newA  linkStyle list-group-item list-group-item-action" style="color: #808080; font-size: 16px;font-family: 'Varela-Regular' !important" ng-click="findCategoryWise(2)">Postgraduate Admission</a>-->
+              <a style=" font-weight: bold" href="" class="list-group-item list-group-item-action"
+                ng-click="(showNoticeGroup = showNoticeGroup?false:true); findCategoryWise(2)"><i
+                  class="fas fa-asterisk blinking-icon"></i>
+                Postgraduate
+                Admission&nbsp;
+                <i style="color: crimson;" ng-class="showNoticeGroup?'fas fa-caret-down':'fas fa-caret-right'"></i>
+              </a>
+
+              <div ng-show="showNoticeGroup">
+                <div style="color: #5c0760; font-size: 12.5px; font-weight: bold;padding-left: 20px "
+                  class="list-group">
+                  <!-- <a href="http://pgadmission.buet.ac.bd/" target="_blank" class="list-group-item">- Online Application Portal</a>
+                <a href="http://pgadmission.buet.ac.bd/Apr_2022/Prospectus_Apr_2022.pdf" class="list-group-item">- Download Prospectus</a>
+               <a href="http://pgadmission.buet.ac.bd/Apr_2022/Circullar_Apr_2022.pdf" class="list-group-item">- Download Circular</a> -->
+                  <a href="http://pga1.buet.ac.bd/PGA/blankform" target="_blank" class="list-group-item">- Apply Now</a>
+                  <a href="http://pga1.buet.ac.bd/PGA/login" target="_blank" class="list-group-item">- Continue
+                    Application</a>
+                  <!--  <a href="http://pgadmission.buet.ac.bd/PaymentProcess.pdf" target="_blank" class="list-group-item">-
+                    Payment</a> -->
+                </div>
+              </div>
+
+              <!--<div style="color: #5c0760; font-size: 12.5px; font-weight: bold;padding-left: 20px " class="list-group">-->
+              <!--<a href="http://pgadmission.buet.ac.bd/" target="_blank" class="list-group-item">- Online Application Portal</a>-->
+              <!--<a href="http://pgadmission.buet.ac.bd/Apr_2022/Prospectus_Apr_2022.pdf" class="list-group-item">- Download Prospectus</a>
+                                    <a href="http://pgadmission.buet.ac.bd/Apr_2022/Circullar_Apr_2022.pdf" class="list-group-item">- Download Circular</a>
+                                </div>-->
+              <!--
+              <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                  color: #808080;
+                  font-size: 16px;
+                  font-family: 'Varela-Regular' !important;
+                " ng-click="findCategoryWise(3)">Admission of Foreign Students</a> -->
+              <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                  color: #808080;
+                  font-size: 16px;
+                  font-family: 'Varela-Regular' !important;
+                " ng-click="findCategoryWise(4)">Degrees Offered</a>
+              <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                  color: #808080;
+                  font-size: 16px;
+                  font-family: 'Varela-Regular' !important;
+                " ng-click="findCategoryWise(5)">Scholarship Opportunities</a>
+              <!-- <a
+                ng-href="#/ugAdmission/1"
+                class="newA linkStyle list-group-item list-group-item-action"
+                style="
+                  color: #808080;
+                  font-size: 16px;
+                  font-family: 'Varela-Regular' !important;
+                "
+                >UG Admission</a> -->
+              <a href="" class="newA linkStyle list-group-item list-group-item-action" style="
+                  color: #808080;
+                  font-size: 16px;
+                  font-family: 'Varela-Regular' !important;
+                " ng-click="findCategoryWise(6)">Contact</a>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div style="min-height: 800px">
+              <!--<hr style="border-bottom: #9c073e 2px solid" />-->
+              <div align="justify">
+                <md-content style="padding: 16px !important">
+                  <!--<div ng-if="udergraduateadm">
+                                        <h3 class="buetThemeColor">Undergraduate Admission</h3><hr />
+
+                                        <h4><a href="http://ugadmission.buet.ac.bd/" target="_blank">Website for Undergraduate Admission</a></h4>-->
+                  <!-- <h5>
+                                        <a href="https://drive.google.com/file/d/19UURnFf-FQk-ioDMyVymN_3yXrnMDquf/view" target="_blank">
+                                            Advertisement of Undergraduate Admission 2020-21
+                                        </a>
+                                    </h5>
+                                    <br />
+                                    <h5>
+                                        <a href="https://drive.google.com/file/d/1XWmga5tk8g6eeXunH96_Y8ympgUTNRvG/view" target="_blank">
+                                            Prospectus of Undergraduate Admission 2020-21
+                                        </a>
+                                    </h5>
+                                    <br />
+                                    <h5>
+                                        <a href="https://drive.google.com/file/d/18WAVHaZ3USgJ4dIgGghFgy4MvCykvVSD/view" target="_blank">
+                                            Undergraduate Admission of Foreign Nationals 2020-21
+                                        </a>
+                                    </h5>
+                                    <br />
+                                    <h6><a href="https://drive.google.com/file/d/1UISqaz2jElqYDXetPoGqL1IGupkRseqR/view" target="_blank">1) Previous Question Paper (2019-2020): Module A</a></h6>
+                                    <h6><a href="https://drive.google.com/file/d/1XaT3C2IRxXf5wppYKXlTJGmGOWl0ksvP/view" target="_blank">2) Previous Question Paper (2019-2020): Module B</a></h6> -->
+                  <!--<p>The quality of the undergraduate program of BUET is considered one of the best in Bangladesh. Students are admitted through a very competitive written admission test to various departments under 5 faculties. Students are enrolled in B.Sc. Engineering program under Faculties of Engineering, Civil Engineering, Electrical and Electronic Engineering, and Mechanical Engineering. On the other hand, students get admitted to Bachelor of Architecture and Bachelor of Urban and Regional Planning (Bachelor of URP) under the Faculty of Architecture and Planning. Only students with outstanding results in higher secondary examination (HSC) or equivalent exams can sit for the admission test. The undergraduate admission committee sets the requirements for appearing on the admission test. Before each year's admission, the admission requirements are published on the BUET website and some national daily newspapers. The application process for undergraduate admission is conducted through an online system. In the undergraduate admission test 2019, the written test was on Physics, Chemistry and Mathematics for admission to Engineering and URP. For admission to the Architecture department in 2019, applicants also had to appear in a freehand drawing test. In admission 2019, there were 1060 seats in different departments, and 12000 applicants were eligible for sitting in the written test.</p>
+
+                                    <br>
+
+                                    <p>
+                                        The details of admission requirements, online application procedure, online payment options, applicable calculators, schedule of admission tests, etc., are provided in an undergraduate admission prospectus. The prospectus of admission 2019 is available <a href="" target="_blank">
+                                            <b style="color: blue; font-size: 16px">here</b>.
+                                        </a>
+                                    </p>-->
+                  <!--</div>-->
+                  <div ng-if="postgraduateadm">
+                    <div class="breadcrumb" style="background: #3ec7c2; padding: 38px 0px 20px 38px">
+                      <div style="font-weight: bold">
+                        <p data-aos="fade-in" style="
+                            font-size: 45px;
+                            line-height: 0.9;
+                            font-family: 'Futura Book font';
+                          ">
+                          POSTGRADUATE<br />
+                          <b style="color: azure">ADMISSION
+                            <hr />
+                            April 2026
+                          </b>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div ng-include="'./angular_app/modules/admission/pgAdmission.partial.html?1.2'"></div>
+                  </div>
+                  <div ng-if="admofforeignstd">
+                    <h3 class="buetThemeColor">
+                      Admission of Foreign Students
+                    </h3>
+                    <hr />
+                    <h5>
+                      <a href="https://drive.google.com/file/d/1RNMf2STpj19G_iztTbSmoqnDt0BNSya6/view" target="_blank">
+                        PG admission notice for foreign students
+                      </a>
+                    </h5>
+                    <!-- <h5>
+                                            <a href="https://biis.buet.ac.bd/biis/foreign" target="_blank">
+                                                PG Fellowship for Foreigners
+                                            </a>
+                                        </h5> -->
+                    <br />
+                    <h5>
+                      <a href="https://drive.google.com/file/d/1Mx0sRajrSxIpMdso6bLHn0C1Suv-lCgA/view" target="_blank">
+                        Undergraduate Admission : Prospectus for Foreign
+                        Nationals
+                      </a>
+                    </h5>
+                    <br />
+                    <h5>
+                      <a href="https://drive.google.com/file/d/1Osh-fRdD3amA44piN6xBAHupEipgZwTJ/view" target="_blank">
+                        Application form for Foreign Students
+                      </a>
+                    </h5>
+                    <br />
+                    <h5>
+                      <a href="https://drive.google.com/file/d/1HVjQGQWbGWj7QiZsa9oTWMXGdCIBVozl/view" target="_blank">
+                        FAQ
+                      </a>
+                    </h5>
+                    <br />
+                    <p>
+                      From 2021, foreign postgraduate students will get a
+                      fellowship from BUET. The fellowship amount for each of
+                      these foreign students will be 30,000 BDT per month.
+                      Moreover, foreign students will get accommodation
+                      facilities. Tuition fees will be waived for all foreign
+                      postgraduate students.
+                    </p>
+                    <br />
+                    <h6>
+                      <a href="https://drive.google.com/file/d/153QHx0v8fV3hTAD7yDNNLPen7L81Dy6e/view" target="_blank">
+                        Moreover, two MSc foreign students will get "BUET Batch
+                        85 Fellowship" - which amounts 30,000 BDT per month for
+                        12 months.
+                      </a>
+                    </h6>
+                  </div>
+                  <div ng-if="degreesoffered">
+                    <h3 class="buetThemeColor">Degrees Offered</h3>
+                    <hr />
+
+                    <p style="
+                        font-size: 16px;
+                        border-bottom: #464646 1px solid;
+                        border-left: #bf1430 5px solid;
+                        font-weight: bold;
+                      ">
+                      <strong style="color: firebrick">&nbsp;&nbsp;Doctor of Philosophy (Ph.D.) Degree</strong>
+                    </p>
+
+                    <ul class="list-with-icons">
+                      <li>Doctor of Philosophy in Chemical Engineering</li>
+                      <li>
+                        Doctor of Philosophy in Materials and Metallurgical
+                        Engineering
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Nanomaterials and Ceramic
+                        Engineering
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Petroleum and Mineral Resources
+                        Engineering
+                      </li>
+                      <li>Doctor of Philosophy in Chemistry</li>
+                      <li>Doctor of Philosophy in Mathematics</li>
+                      <li>Doctor of Philosophy in Physics</li>
+                      <li>Doctor of Philosophy in Civil Engineering</li>
+                      <li>
+                        Doctor of Philosophy in Water Resources Engineering
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Water Resources Development
+                      </li>
+                      <li>Doctor of Philosophy in Mechanical Engineering</li>
+                      <li>
+                        Doctor of Philosophy in Naval Architecture and Marine
+                        Engineering
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Industrial and Production
+                        Engineering
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Electrical and Electronic
+                        Engineering
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Computer Science and Engineering
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Biomedical Engineering
+                      </li>
+                      <li>Doctor of Philosophy in Architecture</li>
+                      <li>
+                        Doctor of Philosophy in Urban and Regional Planning
+                      </li>
+                      <li>
+                        Doctor of Philosophy in Information and Communication Technology
+                      </li>
+                    </ul>
+
+                    <br />
+                    <br />
+                    <p style="
+                        font-size: 16px;
+                        border-bottom: #464646 1px solid;
+                        border-left: #bf1430 5px solid;
+                        font-weight: bold;
+                      ">
+                      <strong style="color: firebrick">&nbsp;&nbsp;Master of Philosophy (M. Phil.)
+                        Degree</strong>
+                    </p>
+                    <ul class="list-with-icons">
+                      <li>Master of Philosophy in Chemistry</li>
+                      <li>Master of Philosophy in Mathematics</li>
+                      <li>Master of Philosophy in Physics</li>
+                    </ul>
+
+                    <br /><br />
+                    <p style="
+                        font-size: 16px;
+                        border-bottom: #464646 1px solid;
+                        border-left: #bf1430 5px solid;
+                        font-weight: bold;
+                      ">
+                      <strong style="color: firebrick">&nbsp;&nbsp;Master’s Degree</strong>
+                    </p>
+                    <ul class="list-with-icons">
+                      <li>Master of Science in Chemical Engineering</li>
+                      <li>Master of Engineering in Chemical Engineering</li>
+                      <li>
+                        Master of Science in Materials and Metallurgical
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Engineering in Materials and Metallurgical
+                        Engineering
+                      </li>
+                      <li>Master of Science in Materials Science</li>
+                      <li>
+                        M. Sc. Engineering in NCE (Nanomaterials and Ceramic
+                        Engineering)
+                      </li>
+                      <li>
+                        Master of Engineering in NCE (Nanomaterials and Ceramic
+                        Engineering)
+                      </li>
+                      <li>
+                        Master of Science in NCS (Nanomaterials and Ceramic
+                        Science)
+                      </li>
+                      <li>
+                        Master of Science in Petroleum and Mineral Resources
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Engineering in Petroleum and Mineral Resources
+                        Engineering
+                      </li>
+                      <li>Master of Science in Chemistry</li>
+                      <li>Master of Science in Mathematics</li>
+                      <li>Master of Science in Physics</li>
+                      <li>
+                        Master of Science in Civil Engineering (Environmental)
+                      </li>
+                      <li>
+                        Master of Science in Civil Engineering (Geotechnical)
+                      </li>
+                      <li>
+                        Master of Science in Civil Engineering (Structural)
+                      </li>
+                      <li>
+                        Master of Science in Civil Engineering (Transportation)
+                      </li>
+                      <li>Master of Science in Environmental Engineering</li>
+                      <li>
+                        Master of Engineering in Civil Engineering
+                        (Environmental)
+                      </li>
+                      <li>
+                        Master of Engineering in Civil Engineering
+                        (Geotechnical)
+                      </li>
+                      <li>
+                        Master of Engineering in Civil Engineering (Structural)
+                      </li>
+                      <li>
+                        Master of Engineering in Civil Engineering
+                        (Transportation)
+                      </li>
+                      <li>
+                        Master of Engineering in Environmental Engineering
+                      </li>
+                      <li>Master of Science in Water Resources Engineering</li>
+                      <li>
+                        Master of Engineering in Water Resources Engineering
+                      </li>
+                      <li>Master of Science in Water Resources Development</li>
+                      <li>Master of Science in Mechanical Engineering</li>
+                      <li>Master of Engineering in Mechanical Engineering</li>
+                      <li>
+                        Master of Science in Naval Architecture and Marine
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Engineering in Naval Architecture and Marine
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Science in Industrial and Production
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Engineering in Industrial and Production
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Science in Advanced Engineering Management
+                      </li>
+                      <li>
+                        Master of Engineering in Advanced Engineering Management
+                      </li>
+                      <li>
+                        Master of Science in Electrical and Electronic
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Engineering in Electrical and Electronic
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Science in Computer Science and Engineering
+                      </li>
+                      <li>
+                        Master of Engineering in Computer Science and
+                        Engineering
+                      </li>
+                      <li>
+                        Master of Science in Biomedical Engineering
+                      </li>
+                      <li>
+                        Master of Engineering in Biomedical Engineering
+                      </li>
+                      <li>
+                        Master of Science in Information and Communication
+                        Technology
+                      </li>
+                      <li>
+                        Master of Engineering in Information and Communication
+                        Technology
+                      </li>
+                      <li>Master of Architecture</li>
+                      <li>Master of Science in Architecture</li>
+                      <li>Master of Landscape Architecture</li>
+                      <li>
+                        Master of Urban and Regional Planning by Course and
+                        Thesis
+                      </li>
+                      <li>
+                        Master of Urban and Regional Planning by Course and
+                        Project
+                      </li>
+                      <li>
+                        Master of Science in Management of Technology (MOT)
+                      </li>
+                      <li>Master of Science in Information Security</li>
+                      <li>Master of Engineering in Information Security</li>
+                    </ul>
+                    <br /><br />
+                    <p style="
+                        font-size: 16px;
+                        border-bottom: #464646 1px solid;
+                        border-left: #bf1430 5px solid;
+                        font-weight: bold;
+                      ">
+                      <strong style="color: firebrick">&nbsp;&nbsp;Bachelor’s Degree</strong>
+                    </p>
+                    <ul class="list-with-icons">
+                      <li>Bachelor of Science in Chemical Engineering</li>
+                      <li>
+                        Bachelor of Science in Materials and Metallurgical
+                        Engineering
+                      </li>
+                      <li>Bachelor of Science in Civil Engineering</li>
+                      <li>
+                        Bachelor of Science in Water Resources Engineering
+                      </li>
+                      <li>Bachelor of Science in Mechanical Engineering</li>
+                      <li>
+                        Bachelor of Science in Naval Architecture and Marine
+                        Engineering
+                      </li>
+                      <li>
+                        Bachelor of Science in Industrial and Production
+                        Engineering
+                      </li>
+                      <li>
+                        Bachelor of Science in Electrical and Electronic
+                        Engineering
+                      </li>
+                      <li>
+                        Bachelor of Science in Computer Science and Engineering
+                      </li>
+                      <li>Bachelor of Science in Biomedical Engineering</li>
+                      <li>Bachelor of Architecture</li>
+                      <li>Bachelor of Urban and Regional Planning</li>
+                    </ul>
+                    <br /><br />
+                    <p style="
+                        font-size: 16px;
+                        border-bottom: #bf1430 1px solid;
+                        border-left: #bf1430 2px solid;
+                        font-weight: bold;
+                      ">
+                      <strong style="color: firebrick">&nbsp;&nbsp;Post Graduate Diploma Degree</strong>
+                    </p>
+                    <ul class="list-with-icons">
+                      <li>
+                        Post Graduate Diploma in Water Resources Development
+                      </li>
+                      <li>
+                        Post Graduate Diploma in Information and Communication
+                        Technology
+                      </li>
+                      <li>Post Graduate Diploma in Business IT</li>
+                    </ul>
+                    <br /><br />
+                  </div>
+                  <div ng-if="scholaropp">
+                    <h3 class="buetThemeColor">Scholarship Opportunities</h3>
+                    <hr />
+                    <h5>
+                      <a href="" target="_blank">
+                        PG Fellowship for Foreigners
+                      </a>
+                    </h5>
+                    <br />
+                    <div style="font-size: 13px">
+                      <p style="
+                          font-size: 16px;
+                          border-bottom: #464646 1px solid;
+                          border-left: #bf1430 5px solid;
+                          font-weight: bold;
+                        ">
+                        <strong style="color: firebrick">&nbsp;&nbsp;Scholarships only for Undergraduate
+                          Students offered by BUET:</strong>
+                      </p>
+                      <p>
+                        All the students who get enrolled at the undergraduate
+                        level are eligible to get a Technical Scholarship from
+                        BUET for their course duration. Besides, students who
+                        obtain a merit position in each Term Final exam also get
+                        scholarships for that Term Result. Moreover, students
+                        achieving honours with a CGPA of 3.75 in one year get
+                        the Dean's List Scholarship from BUET.
+                      </p>
+                      <p>
+                        There are also some funding and scholarships offered by
+                        several Trusts. These scholarships are offered to
+                        undergraduate students through BUET authority from time
+                        to time. More information on these scholarships can be
+                        found in the office of the Directorate of Students
+                        Welfare.
+                      </p>
+
+                      <br />
+                      <br />
+                      <p style="
+                          font-size: 16px;
+                          border-bottom: #464646 1px solid;
+                          border-left: #bf1430 5px solid;
+                          font-weight: bold;
+                        ">
+                        <strong style="color: firebrick">&nbsp;&nbsp;Scholarships only for Postgraduate
+                          Students offered by BUET:</strong>
+                      </p>
+                      <p>
+                        From 2021, selected Masters and Ph.D. students will get
+                        a fellowship from BUET. The fellowship amount for each
+                        of these Masters students will be 30,000 BDT per month,
+                        while that of Ph.D. students will be 45,000 BDT per
+                        month.
+                      </p>
+                      <p>
+                        There will be some Teachers Assistants (TA) positions
+                        for postgraduate students. The selection of the TAs will
+                        be initiated by the respective Department or Institute,
+                        but it will be approved by a committee. Each TA may
+                        receive an honorarium amounting to 50% of the
+                        consolidated salary of Grade-9 of the Govt pay scale.
+                        The appointment of TAs will be semester-wise, where the
+                        actual duration will be based on the academic calendar
+                        of a semester.
+                      </p>
+                      <p>
+                        There will be some opportunities for Research Assistant
+                        (RA) positions for postgraduate students. These
+                        positions will be supported through research grants the
+                        faculty members receive from BUET.
+                      </p>
+
+                      <br /><br />
+                      <p style="
+                          font-size: 16px;
+                          border-bottom: #464646 1px solid;
+                          border-left: #bf1430 5px solid;
+                          font-weight: bold;
+                        ">
+                        <strong style="color: firebrick">&nbsp;&nbsp;Scholarships only for Foreign
+                          Postgraduate Students offered by BUET:</strong>
+                      </p>
+                      <p>
+                        From 2021, foreign postgraduate students will get a
+                        fellowship from BUET. The fellowship amount for each of
+                        these foreign students will be 30,000 BDT per month.
+                        Moreover, foreign students will get accommodation
+                        facilities. Tuition fees will be waived for all foreign
+                        postgraduate students.
+                      </p>
+                      <br /><br />
+                      <p style="
+                          font-size: 16px;
+                          border-bottom: #464646 1px solid;
+                          border-left: #bf1430 5px solid;
+                          font-weight: bold;
+                        ">
+                        <strong style="color: firebrick">&nbsp;&nbsp;Different External Scholarships</strong>
+                      </p>
+                      <p>
+                        <b>Information and Communication Technology Division,
+                          Ministry of Posts, Telecommunications and Information
+                          Technology</b><br />
+                        <a href="http://ims.ictd.gov.bd/" target="_blank">
+                          <b style="color: blue; font-size: 16px">(http://ims.ictd.gov.bd/)</b>.
+                        </a>
+                      </p>
+                      <p>
+                        <b>Fellowship/Scholarship</b><br />
+                        Personal/Educational/Institution organizations project
+                        that can contribute by using ICT in the country's
+                        education, health, agriculture, economy, and development
+                        of women can avail special grants. For Masters, M Phil,
+                        Doctoral and Postdoctoral degree and for highly Research
+                        content educational purpose, one can avail Fellowship
+                        grants.
+                      </p>
+                      <p>
+                        <b>High Profile ICT Scholarship</b><br />
+                        For high academic achievement in all stages of academic
+                        life and to continue the gratitude, one may avail High
+                        Profile Scholarship
+                      </p>
+                      <p>
+                        <b>UGC Scholarships</b><br />
+                        <b>Ministry of Science and Technology</b><br />
+                        National Science and Technology (NST) Fellowship<br />
+                        <a href="https://most.gov.bd/site/page/e75c394a-535a-4851-a837-d97c5c2c5ee7/NST-Fellowship"
+                          target="_blank">
+                          <b
+                            style="color: blue; font-size: 16px">https://most.gov.bd/site/page/e75c394a-535a-4851-a837-d97c5c2c5ee7/NST-Fellowship</b>
+                        </a>
+                        <a href="" target="_blank"></a><br />
+                        Bangabandhu Science and Technology Fellowship<br />
+
+                        <a href="http://bstft.gov.bd/" target="_blank">
+                          <b style="color: blue; font-size: 16px">http://bstft.gov.bd/</b>
+                        </a>
+                      </p>
+                      <br /><br />
+                    </div>
+                  </div>
+                  <div ng-if="contact">
+                    <h3 class="buetThemeColor">Contact</h3>
+                    <hr />
+                    <h5>
+
+                      If you have any query related to the technical aspect of online application, you may email to <b
+                        style="color:red">pgadmission@iict.buet.ac.bd</b>
+                    </h5><br>
+                    If there is any urgent issue, you may contact Md. Mostaqul Mozid Masum, Senior Technical Officer
+                    (Senior Grade) at
+                    <b style="color:red">PABX (7628)</b>(9:00 am to 5:00 pm).
+                    </h5>
+                    <br />
+
+                  </div>
+                </md-content>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br />
+  </div>
+</div>
+
+<style>
+  .linkStyle {
+    font-weight: bold;
+    font-size: 16px !important;
+  }
+
+  /*a:active {
+        color: #b71414;
+        font-weight: bolder;
+        border-left: #b71414 8px solid;
+    }*/
+  /*.newA:active,*/
+  .newA:hover,
+  /*.newA:visited,*/
+  .newA:focus {
+    /*color: #b71414 ;*/
+    font-size: 16px !important;
+    border-left: #b71414 8px solid;
+    color: #b71414 !important;
+    text-decoration: none;
+  }
+
+  .card1 {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    transition: 0.1s;
+    width: 100%;
+    border-radius: 2px;
+  }
+
+  .card1:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+    color: brown;
+  }
+
+  @keyframes blink {
+    0% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .blinking-icon {
+    color: crimson;
+    animation: blink 1s infinite;
+    /* Adjust animation duration as needed */
+  }
+</style>
+<link href="../../../assets/css/externalSlider.css" rel="stylesheet" />
