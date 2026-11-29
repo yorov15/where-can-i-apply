@@ -75,4 +75,10 @@ def check_sources(raw: dict) -> list[str]:
                 problems.append(
                     f"{program_id}: volatile — не регулярное выражение {pattern!r}: {error}"
                 )
+        watch = entry.get("newAnnouncement")
+        if watch is not None:
+            if not str(watch.get("section", "")).startswith("https://"):
+                problems.append(f"{program_id}: newAnnouncement.section — нужен адрес по https")
+            if not str(watch.get("title", "")).strip():
+                problems.append(f"{program_id}: newAnnouncement без title")
     return problems

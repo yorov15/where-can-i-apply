@@ -488,6 +488,12 @@ urls = [
 approvedBy = "human"
 approvedAt = "2026-09-11"
 
+# Объявление на новый набор выходит отдельной страницей. tools.announcements
+# ищет в разделе посольства ссылку с этими словами новее той, что выше.
+[csc-china.newAnnouncement]
+section = "https://tj.china-embassy.gov.cn/sgzc/"
+title = "中国政府奖学金"
+
 # Стипендиальная программа Казахстана для иностранцев — бакалавриат.
 # Домены bolashak.gov.kz и studyin.kz одобрены человеком 11 сентября 2026.
 #
