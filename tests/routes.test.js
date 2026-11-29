@@ -34,8 +34,21 @@ test('старые и чужие адреса не трогаются', () => {
 });
 
 test('homeHash: куда вести с пустого адреса', () => {
-  assert.equal(homeHash({ hasAnswers: false, hasGoals: false }), '#start');
+  assert.equal(homeHash({ hasAnswers: false, hasGoals: false }), '');
   assert.equal(homeHash({ hasAnswers: true, hasGoals: false }), '#programs');
   assert.equal(homeHash({ hasAnswers: true, hasGoals: true }), '');
   assert.equal(homeHash({ hasAnswers: false, hasGoals: true }), '');
+});
+
+test('запасные ветки: неизвестный материал, лишний хвост цели, косые черты на конце', () => {
+  assert.equal(toInternal('#plan/materials/xyz'), '#route');
+  assert.equal(toInternal('#plan/goal/kaist-ug/other'), '#route/applications');
+  assert.equal(toInternal('#plan/'), '#today');
+  assert.equal(toInternal('#me/'), '#route/files');
+});
+
+test('имена из Object.prototype не считаются материалами', () => {
+  for (const name of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+    assert.equal(toInternal(`#plan/materials/${name}`), '#route');
+  }
 });

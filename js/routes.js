@@ -29,14 +29,14 @@ export function toInternal(hash) {
   }
   if (parts[0] === 'materials') {
     if (parts.length === 1) return '#route';
-    return MATERIALS[parts[1]] ?? '#route';
+    return Object.hasOwn(MATERIALS, parts[1]) ? MATERIALS[parts[1]] : '#route';
   }
   return '#today';
 }
 
 // Куда вести с пустого адреса: с целями остаётся «Сегодня» (пустой адрес),
-// с ответами без целей — каталог, без того и другого — старт.
+// с ответами без целей — каталог, без того и другого — остаётся первый экран (пустой адрес).
 export function homeHash({ hasAnswers, hasGoals }) {
   if (hasGoals) return '';
-  return hasAnswers ? '#programs' : '#start';
+  return hasAnswers ? '#programs' : '';
 }

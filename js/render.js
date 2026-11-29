@@ -268,7 +268,7 @@ export function renderResults(nodes, profile, programs, today, details) {
 
   // Просмотр каталога не требует анкеты. Без неё нет персональных вердиктов.
   if (!profileReady(profile)) {
-    summaryNode.append(el('p', 'summary-note', 'Программы открыты целиком. Пройди проверку, когда захочешь проверить условия для себя.'));
+    summaryNode.append(el('p', 'summary-note', 'Программы открыты целиком. Нажми «Начать проверку», когда захочешь сверить условия с собой.'));
     if (!skipCards) {
       const section = el('section', 'group');
       const heading = el('h2', 'group-title', `Программы (${programs.length})`);

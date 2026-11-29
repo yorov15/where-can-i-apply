@@ -221,8 +221,9 @@ const tabbar = setupTabbar({
   // С выбранной целью «Мой путь» открывается на «Сегодня», без цели — на портфолио.
   home: () => (plan.ids.length ? 'plan' : null),
   go(name) {
-    if (name === 'plan') location.hash = plan.ids.length ? 'plan' : 'plan/materials';
-    else if (name === 'me') location.hash = 'me';
+    // Сразу внутренний адрес: повторное нажатие на ту же вкладку не кладёт запись в историю.
+    if (name === 'plan') location.hash = toInternal(plan.ids.length ? '#plan' : '#plan/materials').slice(1);
+    else if (name === 'me') location.hash = toInternal('#me').slice(1);
     else location.hash = 'programs';
     window.scrollTo({ top: 0 });
   },

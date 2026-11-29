@@ -572,7 +572,7 @@ export function renderRoute(root, props) {
   }
   if (section === 'files') {
     const head = el('header', 'section-heading');
-    head.append(el('h3', null, 'Твой путь остаётся у тебя'), el('p', null, 'Сохрани файл перед сменой устройства или очисткой браузера. В него входят цели, работы, результаты и версии заявки.'));
+    head.append(el('h3', null, 'Твои данные остаются у тебя'), el('p', null, 'Сохрани файл перед сменой устройства или очисткой браузера. В него входят цели, работы, результаты и версии заявки.'));
     root.append(head, actionsBlock(route, handlers, status, applyUrl));
     return;
   }

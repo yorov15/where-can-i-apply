@@ -14,8 +14,9 @@ export function activeTab(hash, home = null) {
   if (!hash) return home;
   if (hash === '#start') return null;
   if (hash === '#me' || hash.startsWith('#me/') || hash === '#route/files') return 'me';
-  if (hash.startsWith('#plan') || hash === '#today' || hash.startsWith('#today/')) return 'plan';
-  if (hash === '#route' || hash.startsWith('#route/')) return 'plan';
+  for (const base of ['#plan', '#today', '#route']) {
+    if (hash === base || hash.startsWith(`${base}/`)) return 'plan';
+  }
   return 'programs';
 }
 

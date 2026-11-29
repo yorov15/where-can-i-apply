@@ -39,3 +39,11 @@ test('ссылки на разделы пути открывают нужный 
   assert.equal(routeSection('#route/nero'), 'nero');
   assert.equal(routeSection('#route/unknown'), 'works');
 });
+
+test('границы адресов: #planets и #measure не считаются разделами плана и «Я»', () => {
+  assert.equal(activeTab('#planets'), 'programs');
+  assert.equal(activeTab('#measure'), 'programs');
+  assert.equal(activeTab('#plan'), 'plan');
+  assert.equal(activeTab('#plan/materials'), 'plan');
+  assert.equal(activeTab('#route'), 'plan');
+});
