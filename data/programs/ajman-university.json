@@ -1,0 +1,214 @@
+{
+  "id": "ajman-university",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "cs",
+    "engineering",
+    "business",
+    "social",
+    "arts",
+    "medicine"
+  ],
+  "name": {
+    "ru": "Университет Аджмана (Ajman University) — приём иностранцев на бакалавриат",
+    "orig": "Ajman University"
+  },
+  "hostCountry": "AE",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное, за кредитный час: медицина — 127 050 дирхамов в год, стоматология 2 668 за кредит, большинство программ 1 320–1 760 за кредит (инженерия 1 430–1 531, IT и ИИ 1 531, право 1 320, психология 1 362). Взнос за подачу и зачисление 1 300 дирхамов (медицина 2 000), невозвратный. Скидки за школьные оценки дают 20–30% платы в первый семестр, отличникам страны и эмирата — 50–100% на весь срок, но всё это по конкурсу и не покрывает жильё, дорогу и книги. Жильё платное: одноместная студия 13 525 дирхамов за семестр, место в двухместной 7 515, в мужском общежитии от 3 810"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничено: на странице есть отдельный раздел для иностранных студентов и нет запрета по гражданству."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает иностранные аттестаты после заверения и справки об эквивалентности."
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году выпуска школы страница не называет."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений страница приёма не называет."
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "The decision to admit an applicant is made on a competitive basis, considering the number of available seats as determined by the individual college and the applicant's final CGPA."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 5.0,
+          "evidence": "5.0 IELTS Academic"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 61,
+          "evidence": "IBT 61"
+        }
+      ],
+      "evidence": "For all programs taught in English: A minimum score of 80% in Grade 12 English subject, or its equivalent (5.0 IELTS Academic, or a TOEFL (ITP) score of 500, IBT 61)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Иностранцу нужен школьный аттестат, заверенный учебным ведомством своей страны, МИД и посольством ОАЭ, плюс справка об эквивалентности от министерства образования ОАЭ. Гражданство в условие не вписано: отдельный раздел для иностранных студентов есть.",
+      "evidence": "For International Students: Official secondary school certificate/transcripts certified by the authorized educational authority in the country of origin, the country's Ministry of Foreign Affairs, and the UAE Embassy.",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Врачом или стоматологом можно стать только со школьным баллом 90% по математике и двум естественным предметам (физика, химия, биология).",
+      "evidence": "College of Medicine, and College of Dentistry: A minimum score of 90% in Math and two Science subjects (Physics, Chemistry, Biology).",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "На инженерию нужен школьный балл 80% по математике и физике и 80% по биологии или химии.",
+      "evidence": "College of Engineering, and Bachelor of Architectural Engineering: A minimum score of 80% in Math and Physics, and a minimum score of 80% in Biology or Chemistry.",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "На информационные технологии, ИИ и аналитику данных нужен балл 75% по математике, на информационные системы и право — 70%. Это предметные пороги, а не средний балл аттестата; общий отбор идёт по конкурсу и числу мест.",
+      "evidence": "Information Technology, Bachelor of Science in Artificial Intelligence, and Data Analytics programs: A minimum score of 75% in Math. Information Systems programs: A minimum score of 70% in Math. Bachelor of Law: A minimum score of 70% in Math.",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Английский для всех программ на английском: 80% по английскому в 12-м классе или IELTS 5.0, TOEFL 500 (бумажный) / 61 (интернет). Для медицины порог выше: IELTS 6.0 или TOEFL 79.",
+      "evidence": "For all programs taught in English: A minimum score of 80% in Grade 12 English subject, or its equivalent (5.0 IELTS Academic, or a TOEFL (ITP) score of 500, IBT 61) For Doctor of Medicine: A score of 6.0 IELTS Academic, a TOEFL (ITP) score of 550, IBT 79, or its equivalent.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Плата за обучение — за кредитный час. Медицина стоит 127 050 дирхамов в год. Стоматология 2 668 за кредит, фармация 1 575, инженерия 1 430–1 531, IT и ИИ 1 531, право 1 320, психология 1 362, бизнес 1 531.",
+      "evidence": "2. Tuition Fees a. Credit Hours/Year - Tuition fees for undergraduate programs offered at AU are as follows: College Fee per year College of Medicine AED 127,050 College Fee per credit hour College of Dentistry Dental Surgery AED 2,668",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Взнос за подачу и зачисление на бакалавриат — 1 300 дирхамов, одним платежом, не входит в плату за обучение и невозвратен (кроме отказа в приёме, тогда возвращают 1 000). Для медицины взнос 2 000.",
+      "evidence": "The application and admission fee for undergraduate programs and the postgraduate diploma programs is AED 1,300.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 1300,
+        "currency": "AED",
+        "evidence": "The application and admission fee for undergraduate programs and the postgraduate diploma programs is AED 1,300."
+      }
+    },
+    {
+      "ru": "Жильё платное, за семестр: женская студия 13 525 дирхамов, двухместная комната или студия 7 515, трёхместная 6 010; мужское общежитие — 8 965 за одноместную и от 3 810 за трёхместную.",
+      "evidence": "Female Residence Type of Room Fees for Main Semester Fees for Summer Semester Single-bed Studio 13,525 4,510 Big Single Room 13,525 4,510 Twin-bed Room 7,515 3,008 Twin-bed Studio 7,515 3,008 Triple bed Room 6,010 2,005",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "За школьный балл 90% и выше дают скидку 20% на первый семестр (кроме медицины и стоматологии); за 99% и выше — 30% во всех колледжах, кроме медицины.",
+      "evidence": "Students admitted to any college, except the College of Medicine and College of Dentistry, who achieve a high school score of 90% or higher are eligible for a 20% tuition discount in their first semester of enrollment (Fall or Spring only).",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Первым трём выпускникам школ ОАЭ и отдельно эмирата Аджман дают 100%, 75% или 50% на весь срок обучения.",
+      "evidence": "Top-ranking high school students across the UAE are eligible for the following scholarships, which are awarded throughout the duration of their study, subject to applicable regulations: 100% scholarship for the first-ranked student 75% scholarship for the second-ranked student 50% scholarship for the third-ranked student",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Отличникам после первого семестра дают скидку 10–20% по среднему баллу: 4.00 и выше — 20%, 3.8–3.99 — 15%, 3.6–3.799 — 10%, при 15 зачётных кредитах и больше.",
+      "evidence": "Discount Previous semester earned credit hours Previous semester earned GPA Honor Discount 20% 15 credit hours or more 4.00 Honor Discount 15% 15 credit hours or more 3.8 - 3.99 Honor Discount 10% 15 credit hours or more 3.6 - 3.799",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендии и скидки не покрывают жильё, дорогу, книги и сборы: оплату приёма, обучения, проживания, транспорта и студенческих услуг студент несёт сам. Две скидки одновременно не дают — берут большую.",
+      "evidence": "Fees for admission, training, housing, transportation, books and student services are not covered by these scholarships and discounts.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Заявки на скидки принимают до середины октября (первый семестр) и до конца февраля (второй); без года. Дат приёма на бакалавриат страницы не называют.",
+      "evidence": "students are required to submit a discount request by: Mid-October - First Semester of each academic year End of February - Second Semester of each academic year.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Вопросы приёма: +971 6 748 2222, регистрация — registration@ajman.ac.ae, стипендии — scholarship.dep@ajman.ac.ae.",
+      "evidence": "registration@ajman.ac.ae",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Ajman University, Аджман, ОАЭ"
+    }
+  },
+  "source": {
+    "url": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
+    "pages": [
+      {
+        "url": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
+        "contentHash": "sha256:e745ab1a0c9bbaeaa71f8af518370f84a3399247fd62047c86e4ee5898e1061f"
+      },
+      {
+        "url": "https://www.ajman.ac.ae/en/admissions/office-of-scholarship-financial-aid",
+        "contentHash": "sha256:d378238445e89e653cd019bfadfbf99c0603381ec4cb0fb887bdeb85b856466b"
+      },
+      {
+        "url": "https://www.ajman.ac.ae/en/admissions/undergraduate/tuition-fees",
+        "contentHash": "sha256:2056d4b8013eca18ac7576bb40bc5b7829fa3f21b386ccc9529f2e30d282e06c"
+      },
+      {
+        "url": "https://www.ajman.ac.ae/upload/files/financial_documents/2026-27/Booklet_2026-2027_V02.pdf",
+        "contentHash": "sha256:14bc4868cb3ad6d773d79b45f515eea70e27f8086fa6dbc344af16229997862e"
+      },
+      {
+        "url": "https://www.ajman.ac.ae/en/student-life/residence-life-and-housing/rooms-and-fees",
+        "contentHash": "sha256:ed21f929b7d98f53b8d21784017405e179e75c70ec30e5b0dc3e0e6d20e1fab0"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:52e2a28fe85cf7312c98762be3d6c1f8e00d7a2aec85c806a97b46c691d5aa20"
+  }
+}
