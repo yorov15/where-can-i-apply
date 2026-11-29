@@ -9,6 +9,7 @@ import { evaluate } from './verdict.js';
 import { testName } from './wording.js';
 import { formatDate, daysBetween, nextIntakeLine } from './lib/format.js';
 import { deadlineState } from './lib/deadline.js';
+import { money } from './cost.js';
 
 export { ROUTE_STATE_KEY, ROUTE_VERSION, loadRouteState, saveRouteState, setGoal, setGoals,
   toggleStep, clearProgress, exportState, importState, isDone } from './route-state.js';
@@ -28,13 +29,22 @@ function hash(text) {
   return h.toString(36);
 }
 
+// Короткий заголовок из самого условия: первая часть до знака препинания,
+// а если её нет — начало до границы слова с «…». Раньше длинное условие
+// получало общий заголовок по виду, и у 273 программ в плане стояло
+// несколько одинаковых «Проверить расходы…». Полный текст остаётся в detail.
+const TITLE_MAX = 80;
+export function clipTitle(text) {
+  const value = String(text ?? '').trim();
+  if (value.length <= TITLE_MAX) return value;
+  const stops = ['. ', '; ', ' — ', ': ', ', '].map(mark => value.indexOf(mark)).filter(at => at >= 15 && at <= 72);
+  if (stops.length) return value.slice(0, Math.min(...stops));
+  const cut = value.lastIndexOf(' ', 60);
+  return `${value.slice(0, cut > 20 ? cut : 60).replace(/[,;:—\s]+$/, '')}…`;
+}
+
 function makeStep(program, { phase, kind, title, detail = '', due = null, track = null }) {
-  const action = title.length <= 80 ? title : {
-    inquiry: 'Уточнить условие у приёмной комиссии',
-    fee: 'Проверить расходы и условия оплаты',
-    document: 'Проверить требование к документу',
-    test: 'Проверить требования к экзамену',
-  }[kind] ?? 'Проверить требование программы';
+  const action = clipTitle(title);
   return {
     id: `${program.id}:${kind}:${hash(title)}`,
     phase,
@@ -220,24 +230,25 @@ function testSteps({ program, gaps, prepared, tracks, conditions }) {
 // через отказ или «не измерено», и решает это приёмная комиссия. Обходные
 // пути — текстовые условия kind='workaround': заголовок — сам текст
 // условия, ни одного нового слова.
-function inquirySteps({ program, gaps, profile, conditions }) {
+function inquirySteps({ program, gaps, profile, conditions, page }) {
   const steps = [];
   const schoolYears = gaps.find((reason) => reason.field === 'schoolYears');
   const askable = schoolYears
     && (schoolYears.status === 'fail' || schoolYears.status === 'unknown');
   if (askable && profile?.schoolYears === 11) {
-    steps.push(makeStep(program, {
+    steps.push({ ...makeStep(program, {
       phase: 'inquiry',
       kind: 'inquiry',
       title: 'Уточнить у приёмной комиссии, принимают ли 11-летнюю школу',
-    }));
+      detail: 'Найди на странице приёма адрес приёмной комиссии (Contact, Admissions office). Напиши коротко: страна, сколько лет школы, год выпуска, и спроси, засчитают ли такой аттестат или нужен подготовительный год. Ответ сохрани.',
+    }), links: pageLinks(page) });
   }
   for (const condition of conditionsOf(conditions, 'workaround')) {
-    steps.push(makeStep(program, {
+    steps.push({ ...makeStep(program, {
       phase: 'inquiry',
       kind: 'inquiry',
       title: condition.ru,
-    }));
+    }), links: pageLinks(page) });
   }
   return steps;
 }
@@ -248,16 +259,16 @@ const MONEY_FALLBACK = 'Уточнить плату за подачу на ст�
 // Документы: по шагу на условие, один и тот же текст — одна галочка.
 // null — условия ещё не приехали. Врать «документов нет» нельзя, а
 // перезапросить их может только UI: ждём его и шагов не строим.
-function documentSteps({ program, conditions, documents: library }) {
+function documentSteps({ program, conditions, documents: library, page }) {
   if (conditions === null) return [];
   const documents = conditionsOf(conditions, 'documents');
   if (documents.length) {
     return documents.filter((condition) => !condition.test).flatMap((condition) => {
-      if (!condition.doc) return [makeStep(program, {
+      if (!condition.doc) return [{ ...makeStep(program, {
         phase: 'docs',
         kind: 'document',
         title: condition.ru,
-      })];
+      }), links: pageLinks(page) }];
       return [{ code: condition.doc, title: condition.docTitle, variant: condition.docVariant }, ...(condition.docExtras ?? [])]
         .map(reference => {
           const instruction = library?.[reference.code];
@@ -270,30 +281,68 @@ function documentSteps({ program, conditions, documents: library }) {
             detail: [...guidance, `Требование программы: ${condition.ru}`].join('\n') }),
             documentCode: reference.code, documentVariant: reference.variant ?? '', conditionText: condition.ru,
             documentGuidance: guidance.join('\n'),
-            docSource: instruction?.source ?? null };
+            docSource: instruction?.source ?? null, links: pageLinks(page) };
         });
     });
   }
-  return [makeStep(program, { phase: 'docs', kind: 'document', title: DOCS_FALLBACK })];
+  return [{ ...makeStep(program, { phase: 'docs', kind: 'document', title: DOCS_FALLBACK,
+    detail: 'Открой страницу приёма и найди раздел про документы (Required documents, Application documents, How to apply). Выпиши список и отметь, что у тебя уже есть.' }),
+  links: pageLinks(page) }];
 }
 
-function moneySteps({ program, conditions }) {
-  const fees = conditionsOf(conditions, 'money');
-  if (fees.length) {
-    return fees.map((condition) => makeStep(program, {
-      phase: 'money',
-      kind: 'fee',
-      title: condition.ru,
-    }));
+// Деньги. Дело — только взнос за подачу с названной суммой. Остальные
+// денежные условия (плата за учёбу, стипендии, условия скидок) — сведения,
+// а не дела: их собираем в один шаг со списком. Старые отметки по каждому
+// такому условию переносятся через legacyIds.
+const MONEY_INFO_TITLE = 'Разобраться с деньгами: плата за учёбу, стипендия, условия';
+function moneySteps({ program, conditions, page }) {
+  const all = conditionsOf(conditions, 'money');
+  if (!all.length) {
+    return [{ ...makeStep(program, { phase: 'money', kind: 'fee', title: MONEY_FALLBACK,
+      detail: 'Открой страницу приёма и найди раздел про оплату (Application fee, Tuition, Scholarships). Запиши сумму взноса и срок оплаты.' }),
+    links: pageLinks(page) }];
   }
-  return [makeStep(program, { phase: 'money', kind: 'fee', title: MONEY_FALLBACK })];
+  const paid = all.filter((condition) => Number(condition.fee?.amount) > 0);
+  const steps = paid.map((condition) => ({ ...makeStep(program, { phase: 'money', kind: 'fee', title: condition.ru }),
+    title: `Оплатить взнос за подачу: ${money(condition.fee.amount, condition.fee.currency)}`,
+    detail: condition.ru,
+    links: [...sourceLink('Где вуз пишет о взносе', condition.fee.source), ...pageLinks(page)] }));
+  const info = all.filter((condition) => !paid.includes(condition));
+  if (info.length === 1) steps.push({ ...makeStep(program, { phase: 'money', kind: 'fee', title: info[0].ru }),
+    title: MONEY_INFO_TITLE, detail: info[0].ru, links: pageLinks(page) });
+  if (info.length > 1) {
+    const legacyIds = info.map((condition) => makeStep(program, { phase: 'money', kind: 'fee', title: condition.ru }).id);
+    steps.push({ id: `${program.id}:fee:${hash('money-info')}`, phase: 'money', kind: 'fee',
+      title: MONEY_INFO_TITLE, sourceTitle: MONEY_INFO_TITLE,
+      detail: info.map((condition) => `• ${condition.ru}`).join('\n'),
+      due: null, track: null, legacyIds, mergedTexts: info.map((condition) => condition.ru), links: pageLinks(page) });
+  }
+  return steps;
+}
+
+// Ссылки шага: откуда условие и где действовать. Только адреса из данных
+// программы, ничего не подставляем.
+function sourceLink(label, source) {
+  return source?.url ? [{ label, url: source.url, lastVerified: source.lastVerified ?? null }] : [];
+}
+function pageLinks(page) {
+  return sourceLink('Страница приёма вуза', page?.applyUrl ? { url: page.applyUrl, lastVerified: page.source?.lastVerified } : null);
+}
+function applyLinks(page) {
+  const routes = (page?.applyChannel?.routes ?? []).filter((route) => route?.url && route?.name);
+  const channel = routes.map((route) => ({ label: `Где подать: ${route.name}`, url: route.url, lastVerified: route.source?.lastVerified ?? null }));
+  return [...channel, ...pageLinks(page).filter((link) => !channel.some((item) => item.url === link.url))];
 }
 
 // Срок подачи — единственный шаг с датой. Ожидаемая дата помечается:
 // на неё нельзя опираться как на объявленную. Без «сегодня» закрытость
 // срока не утверждаем: в guard-вызовах today нет, а соврать про закрытый
 // приём дороже, чем попросить сверить дату.
-function applyStep({ program, today }) {
+function applyStep(context) {
+  return { ...applyStepBase(context), links: applyLinks(context.page) };
+}
+
+function applyStepBase({ program, today }) {
   const deadline = program.deadline ?? null;
   const state = today ? deadlineState(deadline, today) : null;
   if (deadline?.closes && state !== 'closed') {
@@ -333,7 +382,8 @@ function buildSteps(context) {
     ...moneySteps(context),
     applyStep(context),
   ];
-  return steps.map((step) => ({ ...step, done: isDone(context.state, step.id) }));
+  return steps.map((step) => ({ ...step,
+    done: isDone(context.state, step.id) || (step.legacyIds ?? []).some((id) => isDone(context.state, id)) }));
 }
 
 // ——— маршрут ———
@@ -393,6 +443,7 @@ export function buildRoute({
   tracks = null,
   documents: documentLibrary = null,
   state = null,
+  page = null,
 } = {}) {
   const verdict = evaluate(profile, program, today);
   const goal = {
@@ -411,6 +462,7 @@ export function buildRoute({
     tracks,
     documents: documentLibrary,
     state,
+    page,
     gaps: verdict.reasons,
     gapNotes: conditionsOf(conditions, 'documents')
       .filter((condition) => condition.test?.group === 'english'

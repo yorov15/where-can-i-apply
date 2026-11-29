@@ -66,6 +66,6 @@ export function renderStartGuide(root,{active,screen,workPath,onExit}){
   if(root.hidden)return;
   const work=screen==='route';
   root.append(el('strong',null,work?'Добавим твою первую работу':'Шаг 1 из 2. Выбери программу'),
-    el('p',null,work?'Выбери тип работы и тему. После сохранения мы покажем, с какого действия начать.':'Нажми «В мой путь» у программы, которая тебе интересна. Потом покажем, что делать и к какому сроку.'));
+    el('p',null,work?'Выбери тип работы и тему. После сохранения мы покажем, с какого действия начать.':'Нажми «В мой план» у программы, которая тебе интересна. Потом покажем, что делать и к какому сроку.'));
   const exit=button('Скрыть подсказку',onExit);exit.className='link-button';root.append(exit);
 }

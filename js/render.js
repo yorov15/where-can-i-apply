@@ -268,7 +268,7 @@ export function renderResults(nodes, profile, programs, today, details) {
 
   // Просмотр каталога не требует анкеты. Без неё нет персональных вердиктов.
   if (!profileReady(profile)) {
-    summaryNode.append(el('p', 'summary-note', 'Каталог открыт целиком. Заполни анкету, когда захочешь проверить условия для себя.'));
+    summaryNode.append(el('p', 'summary-note', 'Программы открыты целиком. Нажми «Начать проверку», когда захочешь сверить условия с собой.'));
     if (!skipCards) {
       const section = el('section', 'group');
       const heading = el('h2', 'group-title', `Программы (${programs.length})`);
@@ -550,13 +550,13 @@ export const programHref = (id) => `#program/${encodeURIComponent(id)}`;
 // фокус возвращаем на ту же кнопку: иначе с клавиатуры человек оказывается в начале.
 export function planButton(id, plan) {
   const inPlan = plan.ids.includes(id);
-  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? '✓ В моём пути' : 'В мой путь');
+  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? '✓ В моём плане' : 'В мой план');
   mark.type = 'button';
   mark.setAttribute('aria-pressed', String(inPlan));
   if (!inPlan && plan.ids.length >= plan.limit) {
     mark.disabled = true;
-    mark.textContent = `В пути уже ${plan.ids.length}`;
-    mark.title = 'Убери одну цель из «Моего пути», чтобы добавить другую.';
+    mark.textContent = `В плане уже ${plan.ids.length}`;
+    mark.title = 'Убери одну цель из «Моего плана», чтобы добавить другую.';
   }
   mark.addEventListener('click', () => {
     plan.toggle(id);

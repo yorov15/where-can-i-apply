@@ -101,7 +101,7 @@ function generic(field, state) {
     case 'missing-rule':
       return {
         short: `про ${ABOUT[field]} программа молчит`,
-        detail: `На страницах программы про ${ABOUT[field]} ничего не нашлось. Если сомневаешься, спроси у неё.`,
+        detail: `На страницах программы про ${ABOUT[field]} ничего не нашлось. Если сомневаешься, напиши в приёмную комиссию: адрес на странице приёма.`,
       };
     case 'by-institution':
       return {

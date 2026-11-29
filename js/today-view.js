@@ -12,7 +12,7 @@ import { renderOfferActions } from './application-view.js';
 import { pendingPractice } from './portfolio-learning.js';
 import { VALUE_TITLE, ENTRY_STEPS, catalogLine } from './start-view.js';
 import { renderRecommenderToday } from './recommenders-view.js';
-import { stepRow, pathNav } from './route-view.js';
+import { stepRow, pathNav, howBlock } from './route-view.js';
 import { countryName } from './filter.js';
 import { DAYS, weekDates, neroLink } from './mentor-view.js';
 
@@ -142,12 +142,16 @@ function nowCard(model, props) {
       const open=el('button','button','Открыть мою работу');open.type='button';open.addEventListener('click',()=>handlers.onOpenPortfolio(props.todayFocus));card.append(open);return card;
     }
     card.append(el('p', 'route-detail', 'Дела на эту неделю закончились.'));
-    card.append(el('p', null, week?.tasks.length ? 'Всё из плана недели сделано.' : 'Дел на эту неделю пока нет. Добавь программы в «Мой путь».'));
+    card.append(el('p', null, week?.tasks.length ? 'Всё из плана недели сделано.' : 'Дел на эту неделю пока нет. Добавь программы в «Мой план».'));
     return card;
   }
   card.append(el('p', 'today-tag', `Сейчас · ${next.minutes} мин`));
   const label=taskLabel(next,routeState);
-  card.append(el('h3', 'today-now-title', label.title));
+  const step=next.routeId?props.route?.steps.find(item=>item.id===next.routeId):null;
+  card.append(el('h3', 'today-now-title', step?.title??label.title));
+  if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
+  const how=step?howBlock(step):null;
+  if(how){how.open=true;card.append(how);}
   if(label.context)card.append(el('p','route-detail',`Работа: ${label.context}`));
   if(next.expected)card.append(el('p','route-detail',`Результат шага: ${next.expected}`));
   const entry=routeState.portfolio?.experiences.find(item=>item.id===next.experienceId);
@@ -192,9 +196,12 @@ function weekList(model, props) {
     check.addEventListener('change', () => handlers.onWeeklyToggle(week.key, task.taskId));
     const body = el('div', 'route-step-body');
     const display=taskLabel(task,props.routeState);
-    const label = el('label', 'route-step-title', `${display.title} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
+    const step=task.routeId?props.route?.steps.find(item=>item.id===task.routeId):null;
+    const label = el('label', 'route-step-title', `${step?.title??display.title} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
     label.htmlFor = check.id;
     body.append(label, dayPicker(week, task, handlers));
+    const how=step?howBlock(step):null;
+    if(how)body.append(how);
     if(display.context)body.append(el('p','route-detail',`Работа: ${display.context}`));
     if(task.expected)body.append(el('p','route-detail',`Результат шага: ${task.expected}`));
     if(task.taskId!==model.next?.taskId)body.append(renderTaskOutcome(week.key, task, props));
@@ -348,9 +355,9 @@ export function renderToday(root, props) {
     // Человек пришёл в «Мой путь → Сегодня», а целей ещё нет: шапку и вкладки раздела не прячем.
     if (props.inPath) {
       const page = el('header', 'page-heading');
-      page.append(el('h2', null, 'Мой путь'));
+      page.append(el('h2', null, 'Мой план'));
       root.append(page, pathNav('today'),
-        el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в пути будет хотя бы одна программа.'), entry);
+        el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в плане будет хотя бы одна программа.'), entry);
       return;
     }
     box.append(statement, entry);
@@ -359,7 +366,7 @@ export function renderToday(root, props) {
   }
   // «Сегодня» — первый раздел «Моего пути»: тот же заголовок и та же строка вкладок.
   const page = el('header', 'page-heading');
-  page.append(el('h2', null, 'Мой путь'));
+  page.append(el('h2', null, 'Мой план'));
   root.append(page, pathNav('today'));
   // Счёт дней до подачи живёт в строках целей ниже: над делом он отодвигал само дело.
   const head = el('header', 'today-head');
@@ -381,12 +388,12 @@ export function renderToday(root, props) {
     const week = el('details', 'fold');
     week.append(el('summary', null, `Вся неделя · ${model.doneCount} из ${model.tasks.length}`), weekList(model, props));root.append(week);
   }
-  if(props.weekly?.workBacklog)root.append(el('p','route-detail',`Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Моём пути».`));
+  if(props.weekly?.workBacklog)root.append(el('p','route-detail',`Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Моём плане».`));
   // Статус заявок уже в строках целей; здесь — уровень экзаменов и все даты.
   const reference = el('details', 'fold');reference.append(el('summary', null, 'Уровень и даты'));
   for(const block of [levelBlock(model), datesBlock(model), model.goals.length ? null : applicationsBlock(model)])if(block)reference.append(block);
   if(reference.children.length>1)root.append(reference);
-  const more = el('button', 'button button-quiet', 'Открыть весь путь');
+  const more = el('button', 'button button-quiet', 'Открыть весь план');
   more.type = 'button';
   more.addEventListener('click', handlers.onOpenRoute);
   root.append(more);

@@ -13,6 +13,7 @@ import {
   isDone,
   buildRoute,
   routeText,
+  clipTitle,
 } from '../js/route.js';
 import { evaluate } from '../js/verdict.js';
 import { readFileSync } from 'node:fs';
@@ -630,4 +631,58 @@ test('без today закрытый срок не выдаётся за откр
   assert.match(apply.title, /Подать заявку до 30 сентября 2026/);
   assert.doesNotMatch(apply.title, /Приём закрыт/);
   assert.match(apply.detail, /сверь/);
+});
+
+// ——— план с «как сделать» и ссылками (29.11.2026) ———
+
+const PAGE = {
+  applyUrl: 'https://example.edu/apply',
+  source: { url: 'https://example.edu/apply', lastVerified: '2026-10-05' },
+  applyChannel: { routes: [{ name: 'Studyinfo.fi', url: 'https://studyinfo.fi', source: { lastVerified: '2026-11-25' } }] },
+};
+
+test('взнос с суммой — дело «Оплатить взнос» с суммой, текстом и ссылкой на источник', async () => {
+  const fee = { amount: 80, currency: 'USD', source: { url: 'https://example.edu/fee', lastVerified: '2026-10-28' } };
+  const money = phaseSteps(build({ page: PAGE, conditions: conditions({ field: null, kind: 'money', ru: MONEY_TEXT, fee }) }), 'money');
+  assert.equal(money.length, 1);
+  assert.match(money[0].title, /^Оплатить взнос за подачу: 80\s+долл\.\s+США$/);
+  assert.equal(money[0].detail, MONEY_TEXT);
+  assert.deepEqual(money[0].links.map(link => link.url), ['https://example.edu/fee', 'https://example.edu/apply']);
+});
+
+test('несколько денежных сведений — одно дело со списком, а не пять одинаковых', () => {
+  const texts = ['Плата за учёбу для иностранцев — на отдельной странице, суммы зависят от программы и года.',
+    'Есть стипендия для платящих студентов, но мест очень мало, и решение принимают после зачисления.'];
+  const build2 = state => build({ state, page: PAGE, conditions: conditions(...texts.map(ru => ({ field: null, kind: 'money', ru }))) });
+  const money = phaseSteps(build2(null), 'money');
+  assert.equal(money.length, 1);
+  assert.equal(money[0].title, 'Разобраться с деньгами: плата за учёбу, стипендия, условия');
+  assert.ok(texts.every(text => money[0].detail.includes(text)));
+  // Старая галочка на любом из сведений отмечает общий шаг.
+  const old = money[0].legacyIds[1];
+  const state = { version: ROUTE_VERSION, goals: ['kaist'], done: { [old]: TODAY } };
+  assert.equal(phaseSteps(build2(state), 'money')[0].done, true);
+});
+
+test('длинное условие получает свой короткий заголовок, а не общий по виду', () => {
+  const long = [
+    'Мотивационное письмо (Statement of Purpose) о мотивации к программе, будущих целях и карьерных устремлениях, от 300 до 500 слов.',
+    'Справка о несудимости или письменное обязательство (Certificate of Non-Criminal Record or Letter of Commitment).',
+  ];
+  const docs = phaseSteps(build({ conditions: conditions(...long.map(ru => ({ field: null, kind: 'documents', ru }))) }), 'docs');
+  assert.deepEqual(docs.map(step => step.title), [
+    'Мотивационное письмо (Statement of Purpose) о мотивации к программе',
+    'Справка о несудимости или письменное обязательство…',
+  ]);
+  assert.deepEqual(docs.map(step => step.sourceTitle), long);
+  assert.equal(clipTitle('Короткий текст.'), 'Короткий текст.');
+});
+
+test('у подачи — ссылка на систему подачи и страницу приёма; у запасного шага — как искать', () => {
+  const route = build({ page: PAGE, conditions: [] });
+  const apply = phaseSteps(route, 'apply')[0];
+  assert.deepEqual(apply.links.map(link => link.label), ['Где подать: Studyinfo.fi', 'Страница приёма вуза']);
+  const docs = phaseSteps(route, 'docs')[0];
+  assert.match(docs.detail, /Required documents/);
+  assert.equal(docs.links[0].url, 'https://example.edu/apply');
 });

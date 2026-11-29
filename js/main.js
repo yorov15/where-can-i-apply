@@ -39,6 +39,7 @@ import { hasPreparationGoals } from './goal-status.js';
 import { renderStart, renderStartGuide, startWork } from './start-view.js';
 import { previewCount, previewLine, hasAnswers } from './summary.js';
 import { renderCountry, renderCountries } from './country-view.js';
+import { toInternal, homeHash } from './routes.js';
 
 const form = document.getElementById('profile');
 const today = new Date().toISOString().slice(0, 10);
@@ -158,6 +159,16 @@ function programIdFromHash() {
   try { return decodeURIComponent(location.hash.slice(PROGRAM_PREFIX.length)); } catch { return ''; }
 }
 
+// Новые адреса (#plan, #me, #check) подменяются нынешними внутренними до выбора экрана.
+// replaceState не кладёт запись в историю, поэтому «Назад» ведёт на прошлый экран.
+function applyAlias() {
+  const internal = toInternal(location.hash);
+  if (internal !== location.hash) history.replaceState(null, '', internal);
+}
+applyAlias();
+// Раньше всех прочих слушателей hashchange: остальные видят уже внутренний адрес.
+addEventListener('hashchange', applyAlias);
+
 let leftFirstPage = false;
 addEventListener('hashchange', () => { leftFirstPage = true; });
 
@@ -208,10 +219,11 @@ const tabbar = setupTabbar({
   hash: () => location.hash,
   watch: document.getElementById('catalog-tools'),
   // С выбранной целью «Мой путь» открывается на «Сегодня», без цели — на портфолио.
-  home: () => (plan.ids.length ? 'route' : null),
+  home: () => (plan.ids.length ? 'plan' : null),
   go(name) {
-    if (name === 'route') location.hash = plan.ids.length ? 'today' : 'route';
-    else if (name === 'profile') location.hash = 'profile';
+    // Сразу внутренний адрес: повторное нажатие на ту же вкладку не кладёт запись в историю.
+    if (name === 'plan') location.hash = toInternal(plan.ids.length ? '#plan' : '#plan/materials').slice(1);
+    else if (name === 'me') location.hash = toInternal('#me').slice(1);
     else location.hash = 'programs';
     window.scrollTo({ top: 0 });
   },
@@ -419,7 +431,7 @@ async function refreshRoute() {
   const essaySpecs=await Promise.all(essayIds.map(loadEssaySpec));
   if (ticket !== routeRequest || ids.join(',') !== routeState.goals.join(',')) return;
   routeEssays=Object.fromEntries(essayIds.map((id,index)=>[id,essaySpecs[index]]));
-  routeCtx = selected.map(program => ({ program, conditions: details.conditions[program.id] ?? null, prepared: preparedEntry(program.id) }));
+  routeCtx = selected.map(program => ({ program, conditions: details.conditions[program.id] ?? null, prepared: preparedEntry(program.id), page: details.programs?.[program.id] ?? null }));
   rebuildRoute();
   routeState = reconcileProgress(routeState, route.steps);
   if (routeState.migrationNotice) {
@@ -555,7 +567,7 @@ function renderRouteView() {
       onSavePortfolio(next,message) { return persistPortfolio(next,message); },
       onSaveExperience(input) { return persistPortfolio(saveExperience(routeState,input,today),'Опыт сохранён.'); },
       onRemoveExperience(id) { const entry=routeState.portfolio?.experiences.find(item=>item.id===id),response=persistPortfolio(removeExperience(routeState,id),'Опыт удалён. Результаты заданий сохранены.');if(response.ok&&entry)forgetLearningDrafts(entry);return response; },
-      onSaveTaskOutcome(input) { return persistPortfolio(saveTaskOutcome(routeState,input,today),'Результат сохранён в «Моём пути».'); },
+      onSaveTaskOutcome(input) { return persistPortfolio(saveTaskOutcome(routeState,input,today),'Результат сохранён в «Моём плане».'); },
       onRemoveTaskOutcome(week,taskId) { return persistPortfolio(removeTaskOutcome(routeState,week,taskId),'Результат удалён. Галочка задания не изменилась.'); },
       onStartPortfolioWork(input) {
         const response=persistWork(startPortfolioWork(routeState,input,today),'Работа добавлена. Следующий шаг — на «Сегодня», если есть место в плане.');
@@ -861,6 +873,11 @@ const wizard = setupWizard({
 // видит ответ. Новичок идёт по шагам.
 finished = profileReady(saved);
 if (finished) wizard.end(); else wizard.start();
+// Пустой адрес: куда вести, зависит от анкеты и целей, поэтому решаем после их восстановления.
+if (location.hash === '') {
+  const to = homeHash({ hasAnswers: profileReady(readForm(form)), hasGoals: routeState.goals.length > 0 });
+  if (to) history.replaceState(null, '', to);
+}
 syncScreen();
 
 // Слушатель на захвате, потому что обработчик из setupProfileBox сворачивает

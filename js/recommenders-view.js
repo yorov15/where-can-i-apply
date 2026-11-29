@@ -206,7 +206,7 @@ function personCard(person, props, save, say) {
   const card = remember(el('details', 'journey-card'), `person:${person.id}`);
   card.dataset.recommender = person.id;
   card.append(el('summary', null, person.role ? `${person.name} · ${person.role}` : person.name));
-  if (!goals.length) card.append(el('p', 'route-detail', 'Программы этого человека убраны из «Моего пути». Отметь новые в «Изменить».'));
+  if (!goals.length) card.append(el('p', 'route-detail', 'Программы этого человека убраны из «Моего плана». Отметь новые в «Изменить».'));
   for (const goal of goals) {
     const item = person.goals.find(entry => entry.goalId === goal.id);
     const label = el('label', null, shortName(goal.name)), select = el('select');
@@ -373,7 +373,7 @@ export function renderRecommenderToday(props) {
     row.append(row2);
     box.append(row);
   }
-  if (actions.length > 3) box.append(el('p', 'journey-meta', `Ещё ${actions.length - 3} — в «Моём пути», раздел «Подготовка».`));
+  if (actions.length > 3) box.append(el('p', 'journey-meta', `Ещё ${actions.length - 3} — в «Моём плане», раздел «Подготовка».`));
   box.append(status);
   return box;
 }

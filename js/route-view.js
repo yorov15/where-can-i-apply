@@ -60,6 +60,28 @@ function link(text, url, className) {
   return node;
 }
 
+// «Как сделать»: текст шага построчно и ссылки из данных программы.
+// Отдельные абзацы вместо переносов строк — без нового CSS.
+export function stepHelp(step) {
+  const nodes = String(step.detail ?? '').split('\n').filter(line => line.trim()).map(line => el('p', 'route-detail', line));
+  for (const item of step.links ?? []) {
+    const node = link(item.label, item.url);
+    if (!node) continue;
+    const p = el('p', 'route-detail');
+    p.append(node, item.lastVerified ? ` · проверено ${formatDate(item.lastVerified)}` : '');
+    nodes.push(p);
+  }
+  return nodes;
+}
+
+export function howBlock(step) {
+  const nodes = stepHelp(step);
+  if (!nodes.length) return null;
+  const more = el('details', 'route-more');
+  more.append(el('summary', null, 'Как сделать'), ...nodes);
+  return more;
+}
+
 function coverageLine(coverage) {
   const covered = [];
   if (coverage?.tuition === true) covered.push('обучение');
@@ -314,7 +336,7 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
     `Для: ${[...new Set(step.members.map(member => shortName({ name: { ru: member.name } })))].join(', ')}`));
   if (step.due) body.append(el('span', 'route-due', `${step.dueKind==='planning'?'План: к ':step.dueKind==='booked'?'Записан на ':step.dueKind==='exam-plan'?'Расчёт: до ':'до '}${formatDate(step.due)}${step.dueExpected?' · срок подачи ожидаемый':''}`));
   if (!compact) {
-    if (step.detail) body.append(el('p', 'route-detail', step.detail));
+    body.append(...stepHelp({ detail: step.detail }));
     if(step.dueKind==='planning') body.append(el('p','route-detail','Дата для твоего плана взята по сроку подачи. Отдельный срок документа или платежа уточни у вуза.'));
     if(step.startBy) body.append(el('p','route-detail',`Начни до ${formatDate(step.startBy)} — расчёт по оценке времени изготовления.`));
     if (step.docSource) {
@@ -325,6 +347,7 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
         body.append(citation);
       }
     }
+    body.append(...stepHelp({ links: step.links }));
     if (step.target?.parts) body.append(el('p', 'route-detail', 'У целей есть минимумы по частям экзамена. Сверь их в карточках программ.'));
     if (step.track && tracks?.[step.track] && getExamPlan) body.append(examPlanningBlock(step, tracks[step.track], getExamPlan(step), onExamPlan));
     if (parts.rest) {
@@ -336,6 +359,9 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
     const track = step.track ? trackBlock(step, tracks) : null;
     if (track) body.append(track);
     if (stepMentor && !step.done) body.append(stepMentorBlock(step, stepMentor));
+  } else {
+    const how = howBlock(step);
+    if (how) body.append(how);
   }
   row.append(check, body);
   return row;
@@ -499,7 +525,7 @@ function emptyNotice({ prepared, failed, onRetry }) {
     box.append(retry);
     return box;
   }
-  const message = el('p', null, 'Добавь программы в «Мой путь» из ');
+  const message = el('p', null, 'Добавь программы в «Мой план» из ');
   const catalog = el('a', null, 'каталога');
   catalog.href = '#programs';
   message.append(catalog, '. Здесь будут общие экзамены, документы и сроки.');
@@ -572,7 +598,7 @@ export function renderRoute(root, props) {
   }
   if (section === 'files') {
     const head = el('header', 'section-heading');
-    head.append(el('h3', null, 'Твой путь остаётся у тебя'), el('p', null, 'Сохрани файл перед сменой устройства или очисткой браузера. В него входят цели, работы, результаты и версии заявки.'));
+    head.append(el('h3', null, 'Твои данные остаются у тебя'), el('p', null, 'Сохрани файл перед сменой устройства или очисткой браузера. В него входят цели, работы, результаты и версии заявки.'));
     root.append(head, actionsBlock(route, handlers, status, applyUrl));
     return;
   }
