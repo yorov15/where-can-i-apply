@@ -1,0 +1,139 @@
+{
+  "id": "unimap",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "cs",
+    "engineering",
+    "natural",
+    "business",
+    "arts"
+  ],
+  "name": {
+    "ru": "Universiti Malaysia Perlis (UniMAP) — приём иностранцев на бакалавриат",
+    "orig": "Universiti Malaysia Perlis"
+  },
+  "hostCountry": "MY",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: на странице одной программы указана ориентировочная плата для иностранца — 24 747.60 ринггита против 12 070 для местного. За какой период эта сумма, страница не говорит: рядом стоят только срок обучения 4 года и 135 кредитов, поэтому годовая это плата или плата за всю программу — неизвестно. Требования приёма, сроки, взнос за подачу и стипендии на снятых страницах не расписаны: критерии спрятаны за кнопкой документа"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничено: программы объявлены открытыми абитуриентам со всего мира."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает иностранные квалификации, перечня стран нет."
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году выпуска школы страница не называет."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений страница приёма не называет."
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Вуз пишет, что 34 бакалаврские программы открыты абитуриентам со всего мира; отдельного запрета по гражданству нет.",
+      "evidence": "Explore 34 world-class Bachelor's Degree programmes officially open to global applicants.",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Требования поступления для иностранцев вынесены в отдельный документ за кнопкой «View Requirements»; в тексте страницы их нет, поэтому школьные годы, язык и баллы в записи пустые. Спроси International Office или открой документ требований.",
+      "evidence": "Entry Criteria: International Students Qualification Official Requirement Document Preview explicit qualification criteria matrix View Requirements",
+      "field": "schoolYears",
+      "kind": "note"
+    },
+    {
+      "ru": "Ориентировочная плата за программу бакалавра сельскохозяйственной инженерии: 24 747.60 ринггита для иностранца и 12 070 для местного. Период не указан; срок обучения 4 года, 135 кредитов.",
+      "evidence": "Estimated Local Fees RM 12,070.00 Estimated Intl. Fees RM 24,747.60",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сколько стоит обучение на остальных 33 программах, страница не говорит: цена названа только у одной программы-образца.",
+      "evidence": "Duration 4 Years Total Credits 135 Credits",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Дат приёма, взноса за подачу и стипендий на снятых страницах нет. Заявка — через кнопку Apply (International) на сайте приёма; документы для визы и оплаты лежат отдельными ссылками.",
+      "evidence": "Guideline for International Students Immigration and Visa Payment Details",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Приём ведёт Academic Management Division, кампус Pauh Putra в Арау, Перлис. По программе сельскохозяйственной инженерии контакт — khairulrabani@unimap.edu.my, 04-9414067.",
+      "evidence": "Dr. Mohd Khairul Rabani Bin Hashim khairulrabani@unimap.edu.my 04-9414067",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Направления программ: инженерия (14 программ), инженерные технологии (13), наука о данных и ИИ, прикладная наука и металлургия, бухгалтерский учёт, бизнес (инженерное предпринимательство и международный бизнес), интерактивные медиа и новые медиа.",
+      "evidence": "UR6524003 Engineering Int. Eligible Bachelor of Agricultural Engineering with Honours",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admission.unimap.edu.my/international.php",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Universiti Malaysia Perlis (UniMAP), Перлис, Малайзия"
+    }
+  },
+  "source": {
+    "url": "https://admission.unimap.edu.my/international.php",
+    "pages": [
+      {
+        "url": "https://admission.unimap.edu.my/international.php",
+        "contentHash": "sha256:8fff6e6249513f8d9f59c72d365dedd45c0f164e6fae2aef0a44563360d58b91"
+      },
+      {
+        "url": "https://admission.unimap.edu.my/programme.php?id=UR6524003",
+        "contentHash": "sha256:81a1f0fae7a17893d94ad319956fce5a772347c89b13bffb5375ae7142a2647f"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:e8b3d08bbb94f2f0f55e1da994931e2b567c517c725f1156b843a3ec33994f6c",
+    "gpa": "sha256:e8b3d08bbb94f2f0f55e1da994931e2b567c517c725f1156b843a3ec33994f6c",
+    "language": "sha256:e8b3d08bbb94f2f0f55e1da994931e2b567c517c725f1156b843a3ec33994f6c"
+  }
+}
