@@ -1,0 +1,188 @@
+{
+  "id": "shenzhen-university",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "engineering",
+    "natural",
+    "medicine",
+    "humanities",
+    "arts"
+  ],
+  "name": {
+    "ru": "Shenzhen University (Китай) — приём иностранцев на бакалавриат",
+    "orig": "Shenzhen University"
+  },
+  "hostCountry": "CN",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: 26 000 юаней в год за гуманитарные программы, 30 000 за науку и инженерию, 40 000 за медицину, искусства и физкультуру. Взнос за подачу 400 юаней (60 долларов), невозвратный. Стипендии: гуандунская 10 000 юаней в год, шэньчжэньская 30 000 в год, стипендия Лиюань по классам — от скидки 50% до полной платы с 1 000 юаней в месяц. Общежитие платное: 2 400–8 000 юаней за семестр, четырёхместная комната 750; страховка 400 за семестр. Дорога не покрывается"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Applicants must be Non-Chinese citizens with valid foreign passports and shall be 18-25 years old."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает иностранные аттестаты и переводы, перечня стран нет."
+    },
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants should be graduated from high school or above （Applicants who are still in the last year of high school can provide expected graduation certificate for submitting application while the official graduation certificate must be provided before enrollment）."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Scanned copy of high school certification and transcript. Recent graduates shall provide pre-graduation certificate which shows your expected graduation time and present the original high school certification, transcripts, and their translations when you register."
+    },
+    "age": {
+      "min": 18,
+      "max": 25,
+      "evidence": "Applicants must be Non-Chinese citizens with valid foreign passports and shall be 18-25 years old."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Числового проходного балла страница не называет: нужны аттестат и транскрипт, отбор по документам."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 5.5,
+          "evidence": "IELTS 5.5 / TOEFL IBT 80 / Duolingo 100 or above"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 80,
+          "evidence": "IELTS 5.5 / TOEFL IBT 80 / Duolingo 100 or above"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 100,
+          "evidence": "IELTS 5.5 / TOEFL IBT 80 / Duolingo 100 or above"
+        }
+      ],
+      "evidence": "IELTS 5.5 / TOEFL IBT 80 / Duolingo 100 or above"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Подавать могут только граждане других стран с действующим иностранным паспортом. Для родившихся у китайских родителей за границей есть отдельное правило: иностранный паспорт не меньше 4 лет и проживание за границей больше 2 лет за последние 4 года.",
+      "evidence": "Applicants must be Non-Chinese citizens with valid foreign passports and shall be 18-25 years old.",
+      "field": "citizenship",
+      "kind": "must"
+    },
+    {
+      "ru": "Возраст — от 18 до 25 лет. Кто младше 18, должен приложить доверенность, как требуют правила.",
+      "evidence": "Applicants under the age of 18 by August 31th in the current year must provide the Power of Attorney as required.",
+      "field": "age",
+      "kind": "note"
+    },
+    {
+      "ru": "Нужен аттестат о среднем образовании или выше. Школьник последнего класса подаёт справку о предстоящем окончании, а аттестат и переводы показывает при регистрации.",
+      "evidence": "Scanned copy of high school certification and transcript. Recent graduates shall provide pre-graduation certificate which shows your expected graduation time and present the original high school certification, transcripts, and their translations when you register.",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Англоязычные программы: IELTS 5.5, TOEFL iBT 80 или Duolingo 100. Носители английского освобождаются от сертификата по решению вуза.",
+      "evidence": "IELTS 5.5 / TOEFL IBT 80 / Duolingo 100 or above",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Китайскоязычные программы: HSK 4 не ниже 180 для науки и инженерии, HSK 5 не ниже 180 для гуманитарных наук, медицины и искусств. Для китайского языка и литературы HSK не требуется.",
+      "evidence": "A minimum score of 180 in HSK4 for Science and Engineering",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Вступительного экзамена нет: после срока подачи колледжи просматривают документы и при необходимости проводят собеседование — очное или удалённое.",
+      "evidence": "After the application deadline, professional colleges will organize a panel of experts to review the application documents. During the process, long-distance or face-to-face interviews will be conducted, if necessary.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Плата за обучение: 26 000 юаней в год за гуманитарные программы, 30 000 за науку и инженерию, 40 000 за медицину, искусства и физкультуру.",
+      "evidence": "Tuition Fee Liberal arts: 26,000 RMB/person/year Science & Engineering: 30,000RMB/person/year Medicine, Arts, Physical: 40,000 RMB/person/year",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Взнос за подачу — 400 юаней или 60 долларов, невозвратный; без оплаты заявку не рассматривают.",
+      "evidence": "1.Application Fee: 400 RMB/ 60 USD. Once the application fee is paid, it will be non-refundable. Applications will not be reviewed for those who have not paid the application fee.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 400,
+        "currency": "CNY",
+        "evidence": "1.Application Fee: 400 RMB/ 60 USD. Once the application fee is paid, it will be non-refundable. Applications will not be reviewed for those who have not paid the application fee."
+      }
+    },
+    {
+      "ru": "Стипендии: гуандунская 10 000 юаней в год, шэньчжэньская Universiade 30 000 в год, стипендия Лиюань — первый класс снимает плату и даёт 1 000 юаней в месяц, второй снимает плату, третий даёт скидку 50%.",
+      "evidence": "Provincial Scholarship Guangdong Government Outstanding International Student Scholarship, 10000CNY per year. Municipal Scholarship Shenzhen Universiade Scholarship，30000 CNY per year. Liyuan International Scholarship First class honor Tuition waiver + living allowance of 1000 CNY/month Second class honor Tuition waiver Third class honor 50% deduction of the tuition",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Общежитие: одноместные и двухместные комнаты на кампусе Юэхай — 2 400–8 000 юаней за семестр, четырёхместная на кампусе Лиху — 750. Вода и электричество не включены, страховка 400 за семестр.",
+      "evidence": "Accommodation: Single rooms and double-bed rooms are all available on Yuehai campus, the fees vary from 2,400 to 8,000 RMB for per student per semester. Four-bed room is available on Lihu campus, the fees is 750 RMB for per student per semester.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сроки подачи: первый круг с 1 января по 20 марта, второй с 20 марта по 31 мая. Год на странице не напечатан, а брошюра — набора 2026, поэтому срок набора 2027 в записи не стоит; смотри новую брошюру.",
+      "evidence": "The First Round of Application: From 1st January to 20th March The Second Round of Application: From 20th March to 31st May",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Заявка — на сайте http://lxs.szu.edu.cn, есть онлайн-форма. Вопросы — szulxs@szu.edu.cn, +86-755-26558894.",
+      "evidence": "1.Please log on website of CIE: http://lxs.szu.edu.cn to register online.",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "http://lxs.szu.edu.cn",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Shenzhen University (深圳大学), Шэньчжэнь, провинция Гуандун, Китай"
+    }
+  },
+  "source": {
+    "url": "https://en.szu.edu.cn/info/1023/1903.htm",
+    "pages": [
+      {
+        "url": "https://en.szu.edu.cn/info/1023/1903.htm",
+        "contentHash": "sha256:c58b31472a7ef687263c24e1109ba6ae7915abca839d89e2f37d914fd27efb82"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
