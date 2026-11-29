@@ -1,0 +1,182 @@
+{
+  "id": "jouf-university",
+  "status": "published",
+  "kind": "university",
+  "name": {
+    "ru": "Университет Джауф (Саудовская Аравия): бакалавриат для иностранцев",
+    "orig": "Jouf University"
+  },
+  "hostCountry": "SA",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Внешняя стипендия для поступающих из-за пределов Королевства покрывает все расходы на обучение и проживание принятых студентов: ежемесячное денежное пособие, университетское общежитие, медобслуживание и ежегодные билеты на родину. Стипендии выдаются по строгим академическим критериям, поэтому бесплатное место не гарантировано каждому зачисленному, а отдельная внутренняя стипендия для не-саудовцев с видом на жительство требует аттестата из школы в Саудовской Аравии. Главные числа: возраст 17–25 лет и аттестат с оценкой не ниже «Very Good»; сумм обучения и взноса за подачу на страницах нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "We welcome international students from all over the world to study at Jouf University in a safe, multicultural academic environment that supports academic excellence."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страну школы не ограничивают для внешней стипендии: нужен аттестат о среднем образовании или его эквивалент, страна получения нигде не названа; заверяют документы официальными органами своей страны и посольством Саудовской Аравии. Аттестат из школы внутри Королевства требуется только для отдельной внутренней стипендии для резидентов. Смотрели страницы: International Students, International Students Guide, International Students Guide (PDF), Deanship of Admission and Registration, Academic Calendar."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Число лет школьного обучения не названо: требуется только аттестат о среднем образовании или его эквивалент, без указания 11 или 12 лет обучения. Смотрели страницы: International Students, International Students Guide, International Students Guide (PDF), Deanship of Admission and Registration, Academic Calendar."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Срока давности аттестата нет: среди требований внешней стипендии названы только аттестат с оценкой не ниже «Very Good», возраст 17–25 лет, медицинская пригодность, поведение, одобрение правительства, заверение документов и рекомендация; года окончания школы в требованиях нет. Смотрели страницы: International Students, International Students Guide, International Students Guide (PDF), Deanship of Admission and Registration, Academic Calendar."
+    },
+    "age": {
+      "min": 17,
+      "max": 25,
+      "evidence": "The applicant must be between 17 and 25 years of age for undergraduate programs."
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "The applicant must hold a high school certificate or its equivalent with a minimum grade of \"Very Good.\""
+    },
+    "language": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Требований к языку нет: IELTS, TOEFL и другие языковые сертификаты на страницах не упомянуты; есть только языковая поддержка и академическое сопровождение иностранцев. Смотрели страницы: International Students, International Students Guide, International Students Guide (PDF), Deanship of Admission and Registration, Academic Calendar."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Внешняя стипендия для поступающих из-за пределов Королевства покрывает все расходы на обучение и проживание принятых студентов.",
+      "evidence": "These scholarships are awarded in accordance with the regulations of the Saudi Ministry of Education, with the university covering all educational and living expenses of admitted students.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендии выдаются по строгим академическим критериям.",
+      "evidence": "These scholarships are granted based on strict academic criteria and include numerous benefits that ensure a well-rounded educational experience.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Нужен аттестат о среднем образовании или его эквивалент с оценкой не ниже «Very Good».",
+      "evidence": "The applicant must hold a high school certificate or its equivalent with a minimum grade of \"Very Good.\"",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Возраст для бакалавриата — от 17 до 25 лет.",
+      "evidence": "The applicant must be between 17 and 25 years of age for undergraduate programs.",
+      "field": "age",
+      "kind": "must"
+    },
+    {
+      "ru": "Нужна медицинская пригодность к обучению в Саудовской Аравии.",
+      "evidence": "The applicant must be medically fit to study in Saudi Arabia.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Нужны хорошее поведение и отсутствие отчисления из какого-либо учебного заведения.",
+      "evidence": "The applicant must have good conduct and should not have been dismissed from any educational institution.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Правительство страны поступающего должно одобрить обучение в Саудовской Аравии — для стран, где такое одобрение требуется.",
+      "evidence": "The applicant's government must approve their study in Saudi Arabia (for countries that require such approval).",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Аттестат и документы должны быть заверены официальными органами страны поступающего и посольством Саудовской Аравии.",
+      "evidence": "Certificates and documents must be authenticated by the official authorities in the applicant's country and the Saudi Embassy.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Нельзя уже получать другую стипендию от саудовского учебного заведения.",
+      "evidence": "The applicant must not already be receiving another scholarship from any Saudi educational institution.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Заявку подают через официальный портал «Study in Saudi Arabia» (studyinsaudi.moe.gov.sa).",
+      "evidence": "International students from outside Saudi Arabia may apply through the official \"Study in Saudi Arabia\" portal: https://studyinsaudi.moe.gov.sa/",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Стипендии делятся на внешние — для поступающих из-за пределов Королевства, и внутренние — для не-саудовцев, законно проживающих в Саудовской Аравии.",
+      "evidence": "At Jouf University, scholarships are divided into external scholarships for students coming from outside the Kingdom and internal scholarships for students legally residing within Saudi Arabia.",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Студенткам нужно сопровождение законного опекуна (махрама) по действующим правилам.",
+      "evidence": "Female students must be accompanied by a legal guardian (mahram) as required by regulations.",
+      "field": null,
+      "kind": "must"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ju.edu.sa/en/international-students",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Университет Джауф (Jouf University), Скака, регион Джауф, Саудовская Аравия. Приём иностранцев на бакалавриат идёт по внешней стипендии для поступающих из-за пределов Королевства, заявку подают через государственную платформу «Study in Saudi Arabia»."
+    }
+  },
+  "source": {
+    "url": "https://www.ju.edu.sa/en/international-students",
+    "pages": [
+      {
+        "url": "https://www.ju.edu.sa/en/international-students",
+        "contentHash": "sha256:203388a1687fdccb3e854344cb93d33bc211d2d4a425db2ad2df0dde7e7b117d"
+      },
+      {
+        "url": "https://ju.edu.sa/en/international-students-guide",
+        "contentHash": "sha256:bc5b090dc5634bb61280852febb812ddcbba23d43276f7c2383d01b1578081ed"
+      },
+      {
+        "url": "https://ju.edu.sa/sites/default/files/2025-03/International_Students_Guide.pdf",
+        "contentHash": "sha256:7a8c83772009d48a60849b24281b7d75c1a84e72faab76c9420b607880577b34"
+      },
+      {
+        "url": "https://www.ju.edu.sa/en/deanship-admission-and-registration",
+        "contentHash": "sha256:b8fa940638332e52ae3dce92112066e9d7f49fd7b31382938efcfe023d2aeb0a"
+      },
+      {
+        "url": "https://www.ju.edu.sa/en/academic-calendar",
+        "contentHash": "sha256:d4daa4d76272b70ce75b484bb0aaae80183c22bdd3d2a278b841d6bd03fa94d2"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}

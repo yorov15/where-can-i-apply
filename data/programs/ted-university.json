@@ -1,0 +1,210 @@
+{
+  "id": "ted-university",
+  "status": "published",
+  "kind": "university",
+  "name": {
+    "ru": "TED University (Турция): бакалавриат для иностранцев",
+    "orig": "TED University"
+  },
+  "hostCountry": "TR",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: 11 800 долларов в год для большинства программ бакалавриата и 7 500 для педагогических, НДС включён. Иностранцам могут дать освобождение от платы на 25–75% — по оценкам школьного диплома и результатам SAT или ACT. Общежития — два варианта вне кампуса, типы комнат и цены управление общежитиями сообщает по запросу. Про дорогу и другие расходы страницы не говорят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Evaluation will be made regardless of religion, language, race, nationality, ethnicity, disability, age, gender and sexual orientation of the candidates without allowing any discrimination."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страну школы вход не закрывает: в таблице критериев перечислены дипломы около сотни стран, включая Таджикистан (Attestat, минимум 60% или 3 из 5); отдельного запрета по стране в правилах нет. Смотрели страницы критериев приёма, документов, подачи и PDF правил приёма иностранцев."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Числа лет школы вуз не задаёт: нужен аттестат о среднем образовании, а тем, кто ещё учится, принимают школьную справку с ожидаемой датой и баллом выпуска. Для GCE в таблице упомянут 12-grade, но общего требования по числу лет нет. Смотрели страницы критериев приёма, документов и PDF правил приёма."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Год выпуска не ограничен: подавать можно, ещё не окончив школу, — вместо диплома принимают школьную справку с ожидаемой датой и баллом выпуска. Смотрели страницы документов и критериев приёма."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастного порога страницы не называют; в правилах приёма (PDF) сказано, что заявки оценивают без дискриминации по возрасту. Смотрели страницы критериев, подачи, документов и PDF правил приёма."
+    },
+    "gpa": {
+      "min": 3,
+      "scale": "TJ_5",
+      "advisory": true,
+      "evidence": "A minimum score of 60% or a GPA of at least 3 out of 5 on the Attestat diploma given at the end of high school education."
+    },
+    "language": null,
+    "exam": {
+      "alternative": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": 1000,
+          "evidence": "A minimum total score of 1000 out of 1600 in the \"Math\" and \"Evidence-Based Reading and Writing\" sections; a minimum \"Math\" score of 600 out of 800 for the programs of Engineering and Architecture programs and for the Economics and Business Administration programs."
+        },
+        {
+          "test": "ACT",
+          "min": 21,
+          "evidence": "A minimum score of 21 out of 36 in Composite including Mathematics"
+        }
+      ],
+      "evidence": "Exam or Diploma Score Admission Criteria"
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Кто может подаваться как иностранный абитуриент, TEDU определяет по гражданству и стране, где получено среднее образование, — по принципам Совета по высшему образованию Турции.",
+      "evidence": "Candidates, whose application will be evaluated on the criteria of nationality and the nation where secondary education is completed are determined according to the \"Principles on the Admission of Foreign Students\" by the Council of Higher Education",
+      "field": "citizenship",
+      "kind": "must"
+    },
+    {
+      "ru": "Подают по одному из двух типов квалификации: по результату экзамена или по баллу школьного диплома.",
+      "evidence": "Exam or Diploma Score Admission Criteria",
+      "field": "exam",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Для инженерии, архитектуры, экономики и бизнеса по SAT нужна ещё математика не ниже 600 из 800.",
+      "evidence": "a minimum \"Math\" score of 600 out of 800 for the programs of Engineering and Architecture programs and for the Economics and Business Administration programs",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "Обучение стоит 11 800 долларов в год на всех программах, кроме педагогических (там 7 500); цены указаны с НДС.",
+      "evidence": "Architecture and Design Architecture 11 800 City and Regional Planning 11 800 Industrial Design 11 800 Interior Architecture and Environmental Design 11 800 Visual Communication Design 11 800 Arts and Sciences English Language and Literature 11 800 Mathematics 11 800 Psychology 11 800 Sociology 11 800 Economics and Administrative Sciences Business Administration 11 800 Economics 11 800 Political Science and International Relations 11 800 Education Early Childhood Education 7 500 English Language Education 7 500 Guidance and Psychological Counselling 7 500 Mathematics Education 7 500 Primary Education 7 500 Engineering Civil Engineering 11 800 Computer Engineering 11 800 Electrical and Electronics Engineering 11 800 Industrial Engineering 11 800 Mechanical Engineering 11 800 Software Engineering 11 800 *VAT included",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Иностранцам могут дать освобождение от платы за обучение на 25–75% — по оценкам диплома и результатам SAT или ACT.",
+      "evidence": "International prospective students may qualify for tuition fee exemptions ranging from 25% to 75% based on their diploma grades and performance in SAT or ACT exams.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "После подтверждения места и оплаты депозита присылают официальное письмо о зачислении для визы; депозит потом вычитают из платы за обучение.",
+      "evidence": "Candidates who have declared to continue to registration and who have made the deposit payment, which will later be deducted from the tuition fee, are sent official admission letters which they could use for visa application.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Для заявки нужны первая страница паспорта, аттестат (или школьная справка с ожидаемой датой и баллом выпуска), официальный школьный транскрипт с оценками, официальная копия результатов экзамена или диплома, письмо организации о сроке и сумме финансовой поддержки (если она есть) и фотография.",
+      "evidence": "List of required documents for application to TEDU Undergraduate Programs Passport (first page) High School Diploma (if not graduated yet, Graduation Certificate taken from the high school. The expected date of graduation and the expected graduation score must be stated on the certificate) An official high school transcript displaying the scores of taken courses Official copy of the exam/diploma/test results If an institution grants financial support, an official letter from the institution stating the duration and amount of the financial support is required. Photograph",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Для регистрации нужны копии паспорта (первая страница, виза и штамп въезда), аттестат и школьный транскрипт с апостилем и копиями, результат экзамена при наличии и турецкий сертификат эквивалентности среднего образования.",
+      "evidence": "Passport copies (First Page, Visa and entry stamp) High School Diploma (apostilled) with copies High School Transcript (apostilled) with copies Official Exam Result (if available) with copy Turkish High School Equivalency Certificate",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Турецкий сертификат эквивалентности подтверждает, что школьное образование равно турецкому; без него не зарегистрируют. Получить его можно в Турции или через образовательный отдел посольства Турции.",
+      "evidence": "The Turkish Equivalency Certificate is required to certify that your high school education equals Turkish High Schools. This document is a must for university registration and can be obtained either in Turkey or through the Educational Sections of Turkish Embassies in your home country.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "В день регистрации нужно законно находиться в Турции: просроченные виза или вид на жительство не принимаются.",
+      "evidence": "You must be legally present in Turkey on your registration date with TEDU. Expired visas or residence permits will not be accepted.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Обучение в TED University полностью на английском.",
+      "evidence": "The medium of instruction at TED University is entirely in English",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Выполнение требований приёма не гарантирует зачисления.",
+      "evidence": "Meeting application requirements does not guarantee admission to a program",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ipo.tedu.edu.tr/en/how-apply",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: TED University в Анкаре."
+    }
+  },
+  "source": {
+    "url": "https://ipo.tedu.edu.tr/en/",
+    "pages": [
+      {
+        "url": "https://ipo.tedu.edu.tr/en/",
+        "contentHash": "sha256:86c886929bbae4a3e88ff3dfe09c5998dc3cfc0c79e7cce1e53cfbb7a6c332fe"
+      },
+      {
+        "url": "https://ipo.tedu.edu.tr/en/admission-criteria",
+        "contentHash": "sha256:a945c976fcfc169628b660991160b9a50bb1ea5ca82ca84c0edd3729f925da31"
+      },
+      {
+        "url": "https://ipo.tedu.edu.tr/en/how-apply",
+        "contentHash": "sha256:ded934124db6bc1902abfa562ff4adbf5c9214d94c2b4d6b253295549f2d78a9"
+      },
+      {
+        "url": "https://ipo.tedu.edu.tr/en/required-documents-tedu-undergraduate-programs",
+        "contentHash": "sha256:dbeb105866fb2ccc63579f00e5026af2ef91ac35ab98d2e981a24a6c7988b408"
+      },
+      {
+        "url": "https://ipo.tedu.edu.tr/en/undergraduate-tuition-fees",
+        "contentHash": "sha256:2837dbb053aeb5793fdf217bda7605dadca6f20c04e619891510c357a0ccfa11"
+      },
+      {
+        "url": "https://ipo.tedu.edu.tr/en/dormitories",
+        "contentHash": "sha256:8a7d656079b7bbf0941b0c53d7bc6d62d285870df843fb475c962a1df8462dc4"
+      },
+      {
+        "url": "https://ipo.tedu.edu.tr/en/tedu-international-student-quotas",
+        "contentHash": "sha256:6b425e90d729eabf72f6a0325eaf838396dfc8e1854447ff2a69bbde3ec66fd0"
+      },
+      {
+        "url": "https://ipo.tedu.edu.tr/sites/default/files/inline-files/kys-yn-11_eng_principlesofapplicationadmissionandregistrationtoundergraduateprogramsforinternationalstudents.pdf",
+        "contentHash": "sha256:a05ff3194824f75e614ba4593cc4cb3eb13406baa777e3162f0947b89dee3d40"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "leftEmpty": {
+    "language": "sha256:011d2d5ed70b994aa4e79536ef15a87b3d2cecb74f4a640d5d0c39f7ba4bccca"
+  }
+}

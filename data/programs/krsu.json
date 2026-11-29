@@ -1,0 +1,176 @@
+{
+  "id": "krsu",
+  "status": "published",
+  "kind": "university",
+  "name": {
+    "ru": "Кыргызско-Российский Славянский университет (Кыргызстан): бакалавриат для иностранцев",
+    "orig": "Kyrgyz-Russian Slavic University"
+  },
+  "hostCountry": "KG",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Иностранцы учатся платно: бесплатного обучения для иностранцев страницы не называют. Для граждан стран вне СНГ бакалавриат и специалитет стоят 170 000 сомов в год (все направления, кроме медицины и текстиля), медицина на английском — 290 000, лечебное дело на русском — 180 000, педиатрия — 180 000, стоматология — 220 000, костюм и текстиль — 190 000; отдельного тарифа для граждан СНГ на странице нет. Академическая стипендия 800 сомов в месяц положена только учащимся на бюджете или по гранту КР, а иностранным студентам с хорошими и отличными оценками положена компенсация за жильё, сумму устанавливает ректор. Стоимость жилья и дороги эти страницы не указывают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "List of documents required for foreign citizens when entering training at KRSU"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страну школы не ограничивают: нужен документ о среднем (полном) общем образовании с заверенным переводом и справка-подтверждение МОН КР о соответствии документа требованиям КР, аттестаты России, Казахстана, Беларуси и Таджикистана от справки освобождены; отказа по стране школы нет ни на странице отдела по работе с иностранными студентами, ни в списке документов, ни на страницах приёмной кампании и бакалавриата/специалитета. Смотрели все пять страниц снимка: отдел по работе с иностранными студентами, платные услуги, приёмная кампания, стипендии и социальная поддержка, бакалавриат/специалитет."
+    },
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Document on secondary (complete) general education - original and 2 copies"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Год окончания школы не ограничивают: нужен документ о среднем (полном) общем образовании (оригинал и 2 копии), границы по году выпуска страницы не называют. Смотрели страницы отдела по работе с иностранными студентами, платных услуг, приёмной кампании, стипендий и бакалавриата/специалитета."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возраст не ограничивают: ни в списке документов для иностранцев, ни в порядке приёма, ни на страницах приёмной кампании, платных услуг, стипендий и бакалавриата/специалитета требований к возрасту нет. Смотрели все пять страниц снимка."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Минимального балла аттестата не называют: в списке документов для иностранцев — документ об образовании и его заверенный перевод, требований к среднему баллу нет, отбор идёт по вступительным испытаниям. На странице бакалавриата есть ссылка на документ «Threshold points 2025-2026 school year», но самих проходных баллов в снимке нет, поэтому поле оставлено пустым. Смотрели все пять страниц снимка."
+    },
+    "language": {
+      "definedBy": "institution",
+      "evidence": "Providing consulting and organizational assistance to foreign citizens on admission to study at the University and for preparatory courses on studying Russian as a foreign language",
+      "note": "Порог по языку страницы не называют; вуз предлагает подготовительные курсы русского языка как иностранного."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Иностранцу при поступлении нужен оригинал документа о среднем (полном) общем образовании и 2 копии.",
+      "evidence": "List of documents required for foreign citizens when entering training at KRSU: Document on secondary (complete) general education - original and 2 copies",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Перевод документа о среднем образовании заверяют посольством страны, откуда приехал абитуриент, нотариусом или переводческой компанией с сертификатом; нужен оригинал.",
+      "evidence": "Translation of the Document on Secondary Education, certified by the embassy of the country from which the foreign applicant arrived, by a notary or by a translation company with a certificate - original",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Нужна справка-подтверждение МОН КР (ул. Тыныстанова, 257, 3-й этаж, каб. 330) о соответствии документа об образовании требованиям КР — оригинал и 2 копии. Аттестаты, выданные в России, Казахстане, Беларуси и Таджикистане, от неё освобождены.",
+      "evidence": "Certificate-confirmation of the Ministry of Education and Science of the Kyrgyz Republic (Tynystanova st. 257; 3rd floor; office 330) on the compliance of the provided document on education with the requirements of the Kyrgyz Republic (with the exception of certificates of secondary general education issued in Russia, Kazakhstan, Belarus and Tajikistan) - original and 2 copies",
+      "field": "schoolCountry",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Нужна справка о медицинском обследовании на ВИЧ — оригинал; её выдают в AIDS Center (Бишкек, ул. Логвиненко, 8).",
+      "evidence": "Certificate of medical examination for HIV infection (AIDS Center; Bishkek, Logvinenko st., 8) - original",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Для иностранцев из стран вне СНГ стоимость бакалавриата и специалитета: все направления, кроме медицины и текстиля, — 170 000 сомов; медицина на английском — 290 000; лечебное дело на русском — 180 000; педиатрия — 180 000; стоматология — 220 000; костюм и текстиль — 190 000.",
+      "evidence": "Foreign students For undergraduate and specialty educational programs for foreign countries students from non-CIS countries (except CIS countries) Direction Cost (som) All destinations (except honey and textiles) 170,000 Medicine (English) 290,000 General medicine (Russian) 180,000 Pediatrics (Russian) 180,000 Dentistry (Russian) 220,000 Costume and textile art 190,000",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "С 20 июня 2026 года открывается официальная регистрация и подача документов на бакалавриат и специалитет через портал https://study.krsu.kg/.",
+      "evidence": "From June 20, 2026, official registration and submission of documents for training for Bachelor's/Specialty programs opens through the portal https://study.krsu.kg/",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "После рекомендации к зачислению иностранец сам подаёт заявку на первичную электронную учебную визу (приглашение) в личном кабинете на https://edugate.ilim.gov.kg.",
+      "evidence": "After receiving a recommendation for enrollment in KRSU, a foreign citizen needs to obtain a primary electronic study visa (invitation) to study at the university at all levels of education independently apply for a primary electronic study visa in your personal account on the website : https://edugate.ilim.gov.kg .",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "По приезде в Кыргызстан иностранец обязан сообщить в отдел по работе с иностранными студентами и в течение 3 рабочих дней встать на временный учёт по месту жительства через центры госуслуг.",
+      "evidence": "Upon arrival in the Kyrgyz Republic, a foreign citizen is obliged to notify the Department for Work with Foreign Students and, within 3 working days, register temporarily at his place of residence by contacting one of the Public Service Centers.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Академическая стипендия 800 сомов в месяц выплачивается учащимся на бюджете или по гранту КР с отличной успеваемостью.",
+      "evidence": "Appointed to students studying on a KCP budget or a KR grant and with excellent academic performance. Paid monthly in non-cash form, throughout the semester, in the amount of 800 som.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Компенсация за жильё положена иногородним студентам, живущим вне Бишкека, и иностранным студентам с хорошей и отличной успеваемостью; платят ежемесячно в течение семестра безналично, сумму устанавливает ректор.",
+      "evidence": "Appointed on the basis of documents to nonresident students living outside the city of Bishkek and foreign students with good and excellent academic performance. Paid monthly, throughout the semester, in non-cash form, the amount of payment is set individually by the rector of the university.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Для приёма на бакалавриат и специалитет установлен перечень вступительных испытаний.",
+      "evidence": "List of entrance tests established for admission to undergraduate and specialty programs",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://krsu.edu.kg/en/postupayushhim/bakalavriat-specialitet/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Кыргызско-Российский Славянский университет (Бишкек)."
+    }
+  },
+  "source": {
+    "url": "https://krsu.edu.kg/en/mezhdunarodnaya-deyatelnost/otdel-po-rabote-s-inostrannymi-studentami/",
+    "pages": [
+      {
+        "url": "https://krsu.edu.kg/en/mezhdunarodnaya-deyatelnost/otdel-po-rabote-s-inostrannymi-studentami/",
+        "contentHash": "sha256:777d41b7def7c412eecfc39db536c00360c6c2d03920ad4efe654f1cb96e4946"
+      },
+      {
+        "url": "https://krsu.edu.kg/en/obuchayushhimsya/platnye-obrazovatelnye-uslugi/",
+        "contentHash": "sha256:896cd3ea031acd9985a596cd0fcd9e1e3d9619fd833331f204e1c378d14af323"
+      },
+      {
+        "url": "https://krsu.edu.kg/en/postupayushhim/priemnaya-kampaniya/",
+        "contentHash": "sha256:9403fd3f490a5dc8badbc3c0c9baca337a7d95519f590eb18eeac92d2200cf6e"
+      },
+      {
+        "url": "https://krsu.edu.kg/en/obuchayushhimsya/stipendii-i-socialnaya-podderzhka/",
+        "contentHash": "sha256:36383b0aa29682ea60148a97991f431bf24eb6f5461478168314892df16d653a"
+      },
+      {
+        "url": "https://krsu.edu.kg/en/postupayushhim/bakalavriat-specialitet/",
+        "contentHash": "sha256:3cbc12e672231171bfd17f854a4733e19a293064ec1c11b0f1bc27fc88b65066"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
