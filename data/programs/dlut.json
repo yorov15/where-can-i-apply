@@ -87,7 +87,13 @@
       "kind": "must"
     },
     {
-      "ru": "Возраст — от 18 до 25 лет. Школьник младше 18 тоже может подать, если у него есть опекун в Даляне.",
+      "ru": "Возраст — от 18 до 25 лет.",
+      "evidence": "2. Age between 18 to 25 years old and in good health",
+      "field": "age",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Школьник младше 18 лет тоже может подать, если у него есть опекун в Даляне.",
       "evidence": "※High school graduates under 18 years of age, with a guardian in China (Dalian) can also apply.",
       "field": "age",
       "kind": "workaround"
@@ -100,7 +106,7 @@
     },
     {
       "ru": "Английский: TOEFL 80, IELTS 5.5 или Duolingo 100. Кто учился в школе на английском, даёт справку школы; гражданам стран с английским официальным языком сертификат не нужен. Без сертификата язык может проверить кафедра на собеседовании или письменном тесте.",
-      "evidence": "(2) the applicants that use English as the language of instruction at high school, may use the language certificate issued by the high school;",
+      "evidence": "(1) To submit a TOEFL or IELTS or Duolingo transcript, in principle, the TOEFL score must be 80 or higher, and the IELTS score must be 5.5 or higher, and the Duolingo score must be 100 or higher. ; (2) the applicants that use English as the language of instruction at high school, may use the language certificate issued by the high school; (3) Applicants from countries where English is the official language are exempt from proof of English language proficiency. If the applicant cannot provide the above proof,the final tutor and department could evaluate your language level according to the interview or written test.",
       "field": "language",
       "kind": "workaround"
     },
@@ -118,25 +124,37 @@
     },
     {
       "ru": "Общежитие: комната в квартире с общей ванной 600 юаней в месяц, двухместная с удобствами 1 200, одноместная 1 800. На срок меньше месяца — 80 или 120 юаней в сутки.",
-      "evidence": "1 month or longer Nanshan Dormitory Single Private bedroom with shared bathroom (toilet&shower), shared living room 600/Month",
+      "evidence": "1 month or longer Nanshan Dormitory Single Private bedroom with shared bathroom (toilet&shower), shared living room 600/Month International Student Dormitory Double Twin beds with En-suite bathroom (toilet & shower), shared kitchen, laundry room, study lounge 1200/Month Single Single bed with En-suite bathroom (toilet & shower), shared kitchen, laundry room, study lounge 1800/Month Under 1 month International Student Dormitory Double Twin beds with En-suite bathroom (toilet & shower), shared kitchen, laundry room, study lounge 80/Day Single Single bed with En-suite bathroom (toilet & shower), shared kitchen, laundry room, study lounge 120/Day",
       "field": null,
       "kind": "money"
     },
     {
       "ru": "Полная стипендия вуза снимает плату за обучение и даёт общежитие; месячное содержание названо только для магистров (1 500 юаней) и докторантов (1 800), для бакалавров суммы нет. Частичная стипендия снимает только плату.",
-      "evidence": "Full Scholarship ： Exempt from tuition, free on-campus accommodation provided ; Monthly allowance is offered as followings : Master Degree Students: 1 , 5 00 CNY/month Doctor Degree Students: 1 , 8 00 CNY/month",
+      "evidence": "Full Scholarship ： Exempt from tuition, free on-campus accommodation provided ; Monthly allowance is offered as followings : Master Degree Students: 1 , 5 00 CNY/month Doctor Degree Students: 1 , 8 00 CNY/month Note: International travel and one-time subsistence allowance : self-sustained. Partial Scholarship : only tuition is waived.",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Стипендия бакалавру — только новому студенту, с аттестатом, хорошей успеваемостью и возрастом до 25 лет; нужна отдельная заявка на сайте iso.dlut.edu.cn с выбором программы «Scholarship» и заполненная форма. Дорога и разовое пособие не покрываются.",
+      "ru": "Стипендия бакалавру — только новому студенту с аттестатом, хорошей успеваемостью и возрастом до 25 лет.",
+      "evidence": "1. Bachelor degree Scholarship (only for new students) : The scholarship is only for the students who would like to study bachelor degree program at DUT. The applicants should have high school (secondary school) diploma, excellent academic achievement, and under the age of 25.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Нужна отдельная заявка на сайте iso.dlut.edu.cn с выбором программы «Scholarship».",
       "evidence": "DUT Scholarship applicants must complete: （ 1 ） Submit the application o n DUT website (http://iso.dlut.edu.cn/) and select the p rogram \"Scholarship\";",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Приём на 2027 год открыт с 1 ноября 2026 до июня 2027; точного дня закрытия страница не называет. Зачисление и регистрация — в начале сентября 2027.",
+      "ru": "Приём открыт с 1 ноября 2026 года до июня следующего года; точного дня закрытия страница не называет.",
       "evidence": "Applications will be accepted from November 1st 2026 until June of the following year.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Зачисление и регистрация — в начале сентября 2027 года.",
+      "evidence": "Enrollment and registration for 2027 will take place in early September",
       "field": null,
       "kind": "steps"
     },
@@ -147,7 +165,7 @@
       "kind": "steps"
     },
     {
-      "ru": "Заявка — в системе Школы международного образования iso.dlut.edu.cn. Вопросы — dutsice@dlut.edu.cn, +86-411-84706048.",
+      "ru": "Заявка — в системе Школы международного образования iso.dlut.edu.cn. Вопросы — dutsice@dlut.edu.cn.",
       "evidence": "Application system: http://iso.dlut.edu.cn;",
       "field": null,
       "kind": "steps"

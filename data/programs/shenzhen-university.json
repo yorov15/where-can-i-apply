@@ -47,7 +47,6 @@
       "evidence": "Scanned copy of high school certification and transcript. Recent graduates shall provide pre-graduation certificate which shows your expected graduation time and present the original high school certification, transcripts, and their translations when you register."
     },
     "age": {
-      "min": 18,
       "max": 25,
       "evidence": "Applicants must be Non-Chinese citizens with valid foreign passports and shall be 18-25 years old."
     },
@@ -82,14 +81,20 @@
   },
   "textConditions": [
     {
-      "ru": "Подавать могут только граждане других стран с действующим иностранным паспортом. Для родившихся у китайских родителей за границей есть отдельное правило: иностранный паспорт не меньше 4 лет и проживание за границей больше 2 лет за последние 4 года.",
+      "ru": "Подавать могут только граждане других стран с действующим иностранным паспортом.",
       "evidence": "Applicants must be Non-Chinese citizens with valid foreign passports and shall be 18-25 years old.",
       "field": "citizenship",
       "kind": "must"
     },
     {
+      "ru": "Для родившихся у китайских родителей за границей есть отдельное правило: иностранный паспорт не меньше 4 лет и проживание за границей больше 2 лет за последние 4 года.",
+      "evidence": "Since 2021, those applying to study at universities or junior colleges of China as international students, should satisfy the following additional requirements: 1) Applicants must hold valid foreign passports or other relevant international recognized documents for at least 4 years; meanwhile, in the latest 4 years (by each April 30th of the year of University registration), the applicants must live overseas for more than 2 years",
+      "field": "citizenship",
+      "kind": "must"
+    },
+    {
       "ru": "Возраст — от 18 до 25 лет. Кто младше 18, должен приложить доверенность, как требуют правила.",
-      "evidence": "Applicants under the age of 18 by August 31th in the current year must provide the Power of Attorney as required.",
+      "evidence": "shall be 18-25 years old. He / She should be in good health conditions and of good conduct. He / She should also abide by the Chinese laws, regulations and the rules of the university. Applicants under the age of 18 by August 31th in the current year must provide the Power of Attorney as required.",
       "field": "age",
       "kind": "note"
     },
@@ -107,7 +112,7 @@
     },
     {
       "ru": "Китайскоязычные программы: HSK 4 не ниже 180 для науки и инженерии, HSK 5 не ниже 180 для гуманитарных наук, медицины и искусств. Для китайского языка и литературы HSK не требуется.",
-      "evidence": "A minimum score of 180 in HSK4 for Science and Engineering",
+      "evidence": "A minimum score of 180 in HSK4 for Science and Engineering ②A minimum score of 180 in HSK5 for Liberal Arts, Medicine, Arts ③No HSK requirement for Chinese Language and Literature & Teaching Chinese to Speakers of Other Languages（TCSOL）",
       "field": "language",
       "kind": "must"
     },
@@ -142,7 +147,7 @@
     },
     {
       "ru": "Общежитие: одноместные и двухместные комнаты на кампусе Юэхай — 2 400–8 000 юаней за семестр, четырёхместная на кампусе Лиху — 750. Вода и электричество не включены, страховка 400 за семестр.",
-      "evidence": "Accommodation: Single rooms and double-bed rooms are all available on Yuehai campus, the fees vary from 2,400 to 8,000 RMB for per student per semester. Four-bed room is available on Lihu campus, the fees is 750 RMB for per student per semester.",
+      "evidence": "Accommodation: Single rooms and double-bed rooms are all available on Yuehai campus, the fees vary from 2,400 to 8,000 RMB for per student per semester. Four-bed room is available on Lihu campus, the fees is 750 RMB for per student per semester. Students need to pay for the dormitory by themselves. (Water and electricity charges are not included) （2）Insurance: 400RMB/semester.",
       "field": null,
       "kind": "money"
     },
@@ -153,7 +158,7 @@
       "kind": "steps"
     },
     {
-      "ru": "Заявка — на сайте http://lxs.szu.edu.cn, есть онлайн-форма. Вопросы — szulxs@szu.edu.cn, +86-755-26558894.",
+      "ru": "Заявка — на сайте http://lxs.szu.edu.cn, есть онлайн-форма. Вопросы — szulxs@szu.edu.cn.",
       "evidence": "1.Please log on website of CIE: http://lxs.szu.edu.cn to register online.",
       "field": null,
       "kind": "steps"

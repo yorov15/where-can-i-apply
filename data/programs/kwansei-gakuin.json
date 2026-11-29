@@ -80,13 +80,13 @@
     },
     {
       "ru": "Нужно 12 лет школьного образования за границей и 18 лет на момент зачисления. У таджикской школы 11 лет, поэтому этот пункт надо обсудить с приёмной комиссией до подачи — вуз пишет, что рассматривает и иностранные периоды обучения по отдельности.",
-      "evidence": "have completed or are expected to complete their 12 years of formal education by March 20 27 at an educational institution overseas",
+      "evidence": "(1) Applicants must be at least 18 years of age at the time of enrollment and have completed or are expected to complete their 12 years of formal education by March 20 27 at an educational institution overseas",
       "field": "schoolYears",
       "kind": "must"
     },
     {
       "ru": "Английский: TOEFL iBT 71, TOEIC 730, IELTS 6.0 или EIKEN pre-1. Сертификат должен быть сдан не раньше чем за два года до подачи; TOEFL Home Edition не принимают. Для сдавших TOEFL после 21 января 2026 года балл считается по прежней шкале.",
-      "evidence": "A minimum score of TOEFL iBT® TEST 71*, TOEIC® L&R TEST 730, IELTS 6.0, and EIKEN pre-first grade or higher .",
+      "evidence": "A minimum score of TOEFL iBT® TEST 71*, TOEIC® L&R TEST 730, IELTS 6.0, and EIKEN pre-first grade or higher . These test scores must be taken within two years prior to applic ation except for EIKEN. *A score of the TOEFL iBT® Home Edition is NOT accepted. *For applicants who have taken the TOEFL iBT ® on or after January 21, 2026, scores will be reported on both the new an d previous scales; however, eligibi lity will be determined based on the previous scale.",
       "field": "language",
       "kind": "must"
     },
@@ -97,7 +97,7 @@
       "kind": "steps"
     },
     {
-      "ru": "Взнос за экзамен — 15 000 иен, невозвратный; при переводе из-за границы банк берёт ещё 2 500 иен, итого 17 500.",
+      "ru": "Взнос за экзамен — 15 000 иен.",
       "evidence": "5. Entrance Examination Fee 15,000 Yen",
       "field": null,
       "kind": "money",
@@ -108,8 +108,30 @@
       }
     },
     {
+      "ru": "При переводе из-за границы японский банк берёт 2 500 иен: перевести нужно 17 500 иен.",
+      "evidence": "The Japanese bank fee is 2,500 yen. Please remit the sum of 17,500 Japanese yen",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 15000,
+        "currency": "JPY",
+        "evidence": "5. Entrance Examination Fee 15,000 Yen"
+      }
+    },
+    {
+      "ru": "Взнос за экзамен и связанные с ним сборы не возвращают.",
+      "evidence": "The entrance examination fee and associated charges are non-refundable",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 15000,
+        "currency": "JPY",
+        "evidence": "5. Entrance Examination Fee 15,000 Yen"
+      }
+    },
+    {
       "ru": "Плата за первый год: поступление 200 000 иен, обучение 1 028 000, учебные материалы 235 000 — итого 1 463 000 иен. Эти цифры для набора 2026; на 2027 год вуз их ещё не утвердил. Отдельно около 25 500 иен членских и кооперативных сборов.",
-      "evidence": "Admission Fee 200,000 - - - Tuition (Annual) 1,028,000 1,188,000 1,188,000 1,188,000 Enhancement Fee 235,000 275,000 275,000 275,000 Total 1,463,000 1,463,000 1,463,000 1,463,000",
+      "evidence": "2026 2027 2028 2029 Admission Fee 200,000 - - - Tuition (Annual) 1,028,000 1,188,000 1,188,000 1,188,000 Enhancement Fee 235,000 275,000 275,000 275,000 Total 1,463,000 1,463,000 1,463,000 1,463,000 Note: The total fee listed above does not include miscellaneous fees (Membership fee of Parental Association, Student Co-op fee and others - total 25,500",
       "field": null,
       "kind": "money"
     },
@@ -121,7 +143,7 @@
     },
     {
       "ru": "Со второго курса есть стипендия за успеваемость: 25–100% установленной суммы, отбор по 10% лучших оценок прошлого года.",
-      "evidence": "25% to 100% of the set amount of tuition for each School",
+      "evidence": "25% to 100% of the set amount of tuition for each School*3 *Screening based on the grades of the previous year. *3 The set amount depending on the amount of tuition fees and payment amount (in yen), according to the tuition fees of each School: Classification The set amount depending on the amount of tuition fees Students admitted after AY2025 Students admitted before AY2024 Category Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Eligibility Top 10%",
       "field": null,
       "kind": "money"
     },
@@ -132,13 +154,25 @@
       "kind": "money"
     },
     {
-      "ru": "Приём только на апрель 2027, сентябрьского набора у школы нет. Окна подачи — 25 августа–1 сентября 2026 и 5–12 ноября 2026, то есть сроки 2026 года; поэтому срок в записи пустой. Результаты — 2 октября 2026 и 22 января 2027.",
+      "ru": "Приём только на апрель, сентябрьского набора у школы нет.",
+      "evidence": "Students who pass the First Examination and Second Examination will both be admitted to the SIS in April; September admission is not offered.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Окна подачи — 25 августа–1 сентября 2026 и 5–12 ноября 2026, то есть сроки 2026 года; поэтому срок в записи пустой.",
       "evidence": "Application Period First Examination Tuesday, August 25 - Tuesday, September 1, 2026 Japan Time Second Examination Thursday, November 5 - Thursday, November 12, 2026 Japan Time",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Подача через онлайн-систему TAO. Вопросы — kgusis@kwansei.ac.jp, +81-798-54-6072.",
+      "ru": "Результаты объявляют 2 октября и 11 декабря 2026 года.",
+      "evidence": "We announce the examination result on TAO at 9 a.m. on Friday, October 2, 2026 for First Examination and on Friday, December 11, 2026 for Second Examination.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Подача через онлайн-систему TAO. Вопросы — kgusis@kwansei.ac.jp.",
       "evidence": "Please contact the SIS office if you have any inquiries concerning the admission process (kgusis[@]kwansei.ac.jp).",
       "field": null,
       "kind": "steps"

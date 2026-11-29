@@ -21,7 +21,7 @@
     "living": null,
     "travel": null,
     "note": {
-      "ru": "Сумм платы за обучение на снятых страницах нет: страница приёма почти целиком состоит из навигации, а страница бурсарий говорит только о скидках. Бурсарии для бакалавриата — 3 000, 6 000 или 11 000 ринггитов в зависимости от странового аттестата и оценок, для предуниверситетских программ 5 000. Есть ли строка для таджикского аттестата, из снимка не следует: в таблицах перечислены Азербайджан, Казахстан, Кыргызстан, Туркменистан, Узбекистан, Таджикистана нет. Жильё и дорога не покрываются"
+      "ru": "Сумм платы за обучение на снятых страницах нет: страница приёма почти целиком состоит из навигации, а страница бурсарий говорит только о скидках. Стипендии на бакалавриат — 6 000 или 11 000 ринггитов в зависимости от аттестата страны и оценок, на дипломные программы — 3 000, на предуниверситетские — 5 000. Есть ли строка для таджикского аттестата, из снимка не следует: в таблицах перечислены Азербайджан, Казахстан, Кыргызстан, Туркменистан, Узбекистан, Таджикистана нет. Жильё и дорога не покрываются"
     }
   },
   "eligibility": {
@@ -61,7 +61,7 @@
   "textConditions": [
     {
       "ru": "Гражданство не ограничено: вуз принимает и малайзийцев, и студентов из разных стран, более 2 000 иностранцев из 80 с лишним стран.",
-      "evidence": "Sunway University has dedicated itself to delivering exceptional education to both local Malaysians and students hailing from various corners of the globe.",
+      "evidence": "Sunway University has dedicated itself to delivering exceptional education to both local Malaysians and students hailing from various corners of the globe. Immersing yourself in our campus means becoming a member of a diverse tapestry that spans over 80 countries and embraces over 2,000 international students",
       "field": "citizenship",
       "kind": "note"
     },
@@ -72,8 +72,14 @@
       "kind": "note"
     },
     {
-      "ru": "Бурсария для бакалавриата: 3 000 ринггитов за дипломный аттестат, 6 000 или 11 000 — за школьный аттестат страны с высокими оценками (например, Казахстан: средний 4.0 — 6 000, 4.5 — 11 000).",
+      "ru": "Стипендия за дипломную программу — 3 000 ринггитов; в таблице перечислены аттестаты стран и нужные оценки.",
       "evidence": "COUNTRY QUALIFICATION DIPLOMA BURSARY RM3,000",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "На бакалавриате Sunway таблица называет стипендии 6 000 и 11 000 ринггитов — в зависимости от аттестата страны и оценок.",
+      "evidence": "BACHELOR DEGREE(SUNWAY UNIVERSITY/LE CORDON BLEU ACCREDITED/LANCASTER VALIDATED) COUNTRY QUALIFICATION SCHOLARSHIP RM6,000 SCHOLARSHIP RM11,000",
       "field": null,
       "kind": "money"
     },
@@ -90,8 +96,8 @@
       "kind": "note"
     },
     {
-      "ru": "Английский: бурсария требует выполнить языковое требование программы до начала учёбы. Баллы названы только для отдельных путей — IELTS 5.0 для диплома, 5.5 для диплома по бухгалтерии, 6.0 для программы Victoria University; для бакалавриата Sunway порог в снимке не назван.",
-      "evidence": "IELTS Academic minimum overall band 5.0 or equivalent",
+      "ru": "Английский: для стипендии нужно выполнить языковое требование программы до начала учёбы. Порог для бакалавриата Sunway в снимке не назван.",
+      "evidence": "Student must fulfil required English requirement before programme commencement",
       "field": "language",
       "kind": "note"
     },
@@ -109,7 +115,7 @@
     },
     {
       "ru": "Занятия по календарю 2027 года начинаются в феврале, мае и сентябре — это даты начала учёбы, а не сроки подачи заявок.",
-      "evidence": "February / May / September Intake",
+      "evidence": "2027 ADTP / Diploma / Undergraduate / Postgraduate (Taught) February / May / September Intake",
       "field": null,
       "kind": "steps"
     },
