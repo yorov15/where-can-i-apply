@@ -2,7 +2,7 @@
 
 Снимки: 2026-11-29. Домены одобрены Муродом 2026-11-28. Ветка `deepseek/new-a`.
 
-Итог: собраны все 16 вузов, в сборке 339 программ, индекс 102 330 байт. `validate` по 16 записям — 0 ошибок, `unittest` — 547 OK, `node --test` — 974 из 974.
+Итог: собраны все 16 вузов, в сборке 339 программ, индекс 102 330 байт. `validate` по 16 записям — 0 ошибок, `unittest` — 562 OK (после rebase на свежий main), `node --test` — 974 из 974.
 
 ## Таблица
 
@@ -49,7 +49,7 @@
 - `PYTHONUTF8=1 python -m tools.review <id> --by-assistant` — 16 записей
 - `PYTHONUTF8=1 python -m tools.validate <id>` — по каждому вузу 0 ошибок
 - `PYTHONUTF8=1 python -m tools.build` — проходит после каждого вуза; индекс после последнего вуза 102 330 байт
-- `PYTHONUTF8=1 python -m unittest discover -s tools/tests -t .` — 547 тестов, OK
+- `PYTHONUTF8=1 python -m unittest discover -s tools/tests -t .` — 562 теста, OK
 - `node --test` — 974 теста, 0 падений
 - после каждого build: `git checkout --` выходных файлов сборки и удаление новых `data/conditions/<id>.json`, `programs/<id>.html`
 
