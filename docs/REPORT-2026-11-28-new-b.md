@@ -41,7 +41,7 @@
 - `PYTHONUTF8=1 python -m tools.fetch <id>` — снимки 15 вузов; под-страницы дособраны у AURAK (4), Ajman (5), UTHM (3), Sunway (3), APU (3), CSU (3), SolBridge (3), Meiji (4), Kwansei (3), Soka (3), Doshisha (3).
 - `PYTHONUTF8=1 python -m tools.review <id> --by-assistant` — 12 карточек записаны.
 - `PYTHONUTF8=1 python -m tools.validate` — 0 ошибок на 335 программах (последний полный прогон после Soka: 335).
-- `PYTHONUTF8=1 python -m unittest discover -s tools/tests -t .` — 547 тестов, OK (после каждой карточки).
+- `PYTHONUTF8=1 python -m unittest discover -s tools/tests -t .` — 547 тестов на момент работы, после слияния с origin/main 562, OK (после каждой карточки).
 - `node --test` — 974 теста, 0 падений.
 - `PYTHONUTF8=1 python -m tools.build` — проходит (индекс 96 241 байт по проводу, 335 программ); вывод сборки после каждого прогона откатывался.
 
@@ -49,4 +49,4 @@
 - в `FEE_CURRENCIES` нет малайзийского ринггита, поэтому взносы UTHM (RM 30), UniMAP, Sunway и APU (RM 3 600) записаны только текстом, без разметки `fee`;
 - у DLUT взнос 800 CNY стоит в одной строке с платой 25 500, и проверка `fee` не выделяет 800 из пары чисел — разметку `fee` не ставил, сумма есть в тексте условия.
 
-Ветка `deepseek/new-b`, последний коммит — `76a32edd` «Новый вуз: Soka University» (дальше добавляется коммит с этим отчётом).
+Ветка `deepseek/new-b`, последний коммит — `afa3d228`, слияние `origin/main` (4258c7ec); последний содержательный коммит — `8c7e9c72` «Документы: отчёт DS-14-B по 15 вузам».
