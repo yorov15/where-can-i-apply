@@ -1,0 +1,197 @@
+{
+  "id": "central-south-university",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "engineering",
+    "natural",
+    "medicine",
+    "humanities",
+    "arts"
+  ],
+  "name": {
+    "ru": "Central South University (Китай) — приём иностранцев на бакалавриат",
+    "orig": "Central South University"
+  },
+  "hostCountry": "CN",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: платный путь вуз называет отдельно, а суммы платы за обучение лежат в PDF, который отдаётся только после ввода капчи, — в снимке их нет. Взнос за подачу 500 юаней, невозвратный; у платного пути требуют банковскую справку о 50 000 юаней на счёте. Стипендии CSC и вуза покрывают обучение, общежитие, страховку и иногда месячное содержание, но даются по конкурсу и не всем зачисленным. Проживание платное, цен в снимке нет"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Excellent Non-Chinese citizens, with no criminal records and in good health."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает иностранные аттестаты и их нотариальные переводы, перечня стран нет."
+    },
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants must hold a high school degree or its equivalent and should be 18-25 years old(born before May 30, 2004)."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Photocopy of Highest Graduation Certificate (or notarized Chinese/English translated document). If the applicant is currently a student, the pre-graduation certificate issued by school is required."
+    },
+    "age": {
+      "min": 18,
+      "max": 25,
+      "evidence": "Applicants must hold a high school degree or its equivalent and should be 18-25 years old(born before May 30, 2004)."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Числового проходного балла страница не называет: отбор по конкурсу документов."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 6.0,
+          "evidence": "Students who apply for English-taught programs should obtain a minimum score of 6 in IELTS or 85 in TOFEL ."
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 85,
+          "evidence": "Students who apply for English-taught programs should obtain a minimum score of 6 in IELTS or 85 in TOFEL ."
+        }
+      ],
+      "evidence": "Students who apply for English-taught programs should obtain a minimum score of 6 in IELTS or 85 in TOFEL ."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Подавать могут только граждане других стран, не Китая; нужны справка о несудимости и хорошее здоровье. Для родившихся у китайских родителей за границей есть отдельное правило о паспорте и проживании вне Китая.",
+      "evidence": "Excellent Non-Chinese citizens, with no criminal records and in good health.",
+      "field": "citizenship",
+      "kind": "must"
+    },
+    {
+      "ru": "Нужен аттестат о среднем образовании или его эквивалент; школьнику, который ещё учится, дают предварительную справку об окончании. Сколько лет школе, страница не говорит.",
+      "evidence": "Photocopy of Highest Graduation Certificate (or notarized Chinese/English translated document). If the applicant is currently a student, the pre-graduation certificate issued by school is required.",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Возраст — от 18 до 25 лет. Младше 18 принимают только с 16 лет и с опекуном, живущим в Китае.",
+      "evidence": "Applicants who are under the age of 18 shall be no less than 16 years old with an eligible guardian living in China.",
+      "field": "age",
+      "kind": "must"
+    },
+    {
+      "ru": "На англоязычные программы нужен IELTS 6.0 или TOEFL 85. На китайскоязычные — HSK: 220 баллов HSK 4 для науки и инженерии, 260 для медицины и искусств, 200 баллов HSK 5 для китайского языка и литературы. Кто не дотянул, идёт на годовой подготовительный курс китайского.",
+      "evidence": "students who apply for majors of science and engineering should obtain a minimum score of 220 in HSK4 ; for major of Chinese language and literature, a minimum score of 200 in HSK5 , and for medical and other majors of arts, a minimum score of 260 in HSK4 .",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Вступительный экзамен не назван: отбор по документам, видео-самопрезентации до одной минуты и академическому обзору школы. Собеседование проводят при необходимости.",
+      "evidence": "Applicants are required to upload a video of self-introduction within one minute, and those who have got HSK certificates must use Chinese to introduce themselves.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за подачу — 500 юаней, платится после первичного отбора на платформе вуза (WeChat, Alipay, UnionPay) в течение двух недель. Невозвратный.",
+      "evidence": "pay the application fee of RMB 500 on the unified payment platform of CSU according to the email (WeChat, Alipay, and UnionPay are available)",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 500,
+        "currency": "CNY",
+        "evidence": "pay the application fee of RMB 500 on the unified payment platform of CSU according to the email (WeChat, Alipay, and UnionPay are available)"
+      }
+    },
+    {
+      "ru": "Полная стипендия CSC (Type A) покрывает обучение, общежитие, страховку и проживание; частичная — часть этого. Стипендия вуза (CSU Scholarship) устроена так же и выдаётся немногим.",
+      "evidence": "Full scholarship covers tuition, accommodation fee, medical insurance, and living expenses. Partial scholarship includes parts of Full scholarship.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендия университета: полная — обучение, общежитие в кампусе, страховка и месячное содержание; частичная — обучение, общежитие и страховка без содержания.",
+      "evidence": "Full scholarship: coverage of tuition, on-campus accommodation, medical insurance fees, and a monthly stipend. Partial scholarship: coverage of tuition, on-campus accommodation and medical insurance fees",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендия не гарантирована даже прошедшим финальный отбор: её дают самым перспективным, а окончательный тип финансирования стоит в письме о зачислении.",
+      "evidence": "Applicants who have passed the final review are not guaranteed for the scholarship and only the most prospective ones will be offered the scholarship.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Платному студенту нужна банковская справка о более чем 50 000 юаней на счёте.",
+      "evidence": "Bank deposit certificate. Make sure there are more than CNY 50,000 on the account of the applicant. (Only for applicants who apply for self-supporting programs).",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сроки на страницах — набор 2022 года: CSC до 30 апреля, стипендия вуза и платный путь до 15 июня 2022. Эти даты прошли, поэтому срок в записи пустой; новый набор вуз на снятых страницах не объявил.",
+      "evidence": "From now on to June 15, 2022 Self-Supporting None From now on to June 15, 2022",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Плата за обучение и общежитие лежит в PDF «Charging Standards of Central South University», который сайт отдаёт только после ввода капчи. Капчу не обходили, сумм в записи нет — их надо смотреть в PDF вручную.",
+      "evidence": "Charging Standards of Central South University(1).pdf",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Заявка — на сайте Школы международного образования: intl.csu.edu.cn, кнопка APPLY NOW, результат приходит за 2–4 недели. Вопросы — admissions@csu.edu.cn, +86-731-88836410.",
+      "evidence": "Log in to the homepage of School of International Education: https://intl.csu.edu.cn/index.htm , click APPLY NOW , fill in the application form, submit the materials online and wait for the results (about 2-4 weeks).",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://intl.csu.edu.cn/index.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Central South University (中南大学), Чанша, провинция Хунань, Китай"
+    }
+  },
+  "source": {
+    "url": "https://intl.csu.edu.cn/Admission/Degree_Programs/Undergraduate_Programs.htm",
+    "pages": [
+      {
+        "url": "https://intl.csu.edu.cn/Admission/Degree_Programs/Undergraduate_Programs.htm",
+        "contentHash": "sha256:35eec7eb3863487a33783dd7440bea9a20a887b0aee78168be6b71cbb7a38214"
+      },
+      {
+        "url": "https://intl.csu.edu.cn/Admission/Scholarship/University_Scholarship.htm",
+        "contentHash": "sha256:e333b1b0c2ead6a7e8a2ef4f6dbeb691380e5dfdfd8b61f4a98249877c29f663"
+      },
+      {
+        "url": "https://intl.csu.edu.cn/Admission/Charging_Standards.htm",
+        "contentHash": "sha256:c3a50d4c308423b5702f5686d86696aa011cf7ea95333c8b64f19864eecb8d67"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
