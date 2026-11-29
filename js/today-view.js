@@ -12,7 +12,7 @@ import { renderOfferActions } from './application-view.js';
 import { pendingPractice } from './portfolio-learning.js';
 import { VALUE_TITLE, ENTRY_STEPS, catalogLine } from './start-view.js';
 import { renderRecommenderToday } from './recommenders-view.js';
-import { stepRow, pathNav } from './route-view.js';
+import { stepRow, pathNav, howBlock } from './route-view.js';
 import { countryName } from './filter.js';
 import { DAYS, weekDates, neroLink } from './mentor-view.js';
 
@@ -147,7 +147,11 @@ function nowCard(model, props) {
   }
   card.append(el('p', 'today-tag', `Сейчас · ${next.minutes} мин`));
   const label=taskLabel(next,routeState);
-  card.append(el('h3', 'today-now-title', label.title));
+  const step=next.routeId?props.route?.steps.find(item=>item.id===next.routeId):null;
+  card.append(el('h3', 'today-now-title', step?.title??label.title));
+  if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
+  const how=step?howBlock(step):null;
+  if(how){how.open=true;card.append(how);}
   if(label.context)card.append(el('p','route-detail',`Работа: ${label.context}`));
   if(next.expected)card.append(el('p','route-detail',`Результат шага: ${next.expected}`));
   const entry=routeState.portfolio?.experiences.find(item=>item.id===next.experienceId);
@@ -192,9 +196,12 @@ function weekList(model, props) {
     check.addEventListener('change', () => handlers.onWeeklyToggle(week.key, task.taskId));
     const body = el('div', 'route-step-body');
     const display=taskLabel(task,props.routeState);
-    const label = el('label', 'route-step-title', `${display.title} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
+    const step=task.routeId?props.route?.steps.find(item=>item.id===task.routeId):null;
+    const label = el('label', 'route-step-title', `${step?.title??display.title} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
     label.htmlFor = check.id;
     body.append(label, dayPicker(week, task, handlers));
+    const how=step?howBlock(step):null;
+    if(how)body.append(how);
     if(display.context)body.append(el('p','route-detail',`Работа: ${display.context}`));
     if(task.expected)body.append(el('p','route-detail',`Результат шага: ${task.expected}`));
     if(task.taskId!==model.next?.taskId)body.append(renderTaskOutcome(week.key, task, props));

@@ -431,7 +431,7 @@ async function refreshRoute() {
   const essaySpecs=await Promise.all(essayIds.map(loadEssaySpec));
   if (ticket !== routeRequest || ids.join(',') !== routeState.goals.join(',')) return;
   routeEssays=Object.fromEntries(essayIds.map((id,index)=>[id,essaySpecs[index]]));
-  routeCtx = selected.map(program => ({ program, conditions: details.conditions[program.id] ?? null, prepared: preparedEntry(program.id) }));
+  routeCtx = selected.map(program => ({ program, conditions: details.conditions[program.id] ?? null, prepared: preparedEntry(program.id), page: details.programs?.[program.id] ?? null }));
   rebuildRoute();
   routeState = reconcileProgress(routeState, route.steps);
   if (routeState.migrationNotice) {

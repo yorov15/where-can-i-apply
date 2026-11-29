@@ -22,8 +22,8 @@ export function buildCombinedRoute({ contexts = [], profile, today, tracks = {},
       const group = original.testGroup ?? GROUP[original.track] ?? original.track;
       const sourceConditions = (conditions ?? []).filter(condition => original.kind === 'test'
         ? condition.test?.group === group || (condition.test?.group === 'language' && group === 'english')
-        : condition.ru === (original.conditionText ?? original.sourceTitle ?? original.title));
-      const legacyIds = [original.id, ...sourceConditions.flatMap(condition => [
+        : (original.mergedTexts ?? [original.conditionText ?? original.sourceTitle ?? original.title]).includes(condition.ru));
+      const legacyIds = [original.id, ...(original.legacyIds ?? []), ...sourceConditions.flatMap(condition => [
         `${program.id}:${condition.kind === 'documents' ? 'document' : original.kind}:${hash(condition.ru)}`,
         taskKey(program.id, condition.ru),
         `${original.kind}:${program.id}:${hash(condition.ru)}`,
@@ -52,8 +52,11 @@ export function buildCombinedRoute({ contexts = [], profile, today, tracks = {},
       const variant = original.documentVariant;
       const id = original.kind === 'document' ? `doc:${doc ?? `text-${hash(original.title)}`}${variant ? `:${variant}` : ''}`
         : original.kind === 'apply' ? `apply:${program.id}` : `${original.kind}:${program.id}:${hash(original.sourceTitle ?? original.title)}`;
+      // До 29.11.2026 длинный документ без кода получал общий заголовок,
+      // и все такие документы делили одну галочку. Её отметка переносится.
+      if (original.kind === 'document' && !doc && original.sourceTitle && original.sourceTitle !== original.title) legacyIds.push(`doc:text-${hash('Проверить требование к документу')}`);
       const same = shared.get(id);
-      if (same) { same.members.push(member); same.legacyIds.push(...legacyIds); }
+      if (same) { same.members.push(member); same.legacyIds.push(...legacyIds); same.links = [...(same.links ?? []), ...(original.links ?? [])]; }
       else shared.set(id, { ...original, id, members: [member], legacyIds });
     }
   }
@@ -90,6 +93,7 @@ export function buildCombinedRoute({ contexts = [], profile, today, tracks = {},
   const steps = [...shared.values()].map(step => ({ ...step,
     programIds: uniq(step.members.map(member => member.programId)),
     legacyIds: uniq(step.legacyIds),
+    links: [...new Map((step.links ?? []).map(link => [link.url, link])).values()],
     done: isDone(state, step.id) || step.legacyIds.some(id => isDone(state, id)),
     detail: step.members.length > 1
       ? [step.documentGuidance, ...step.members.map(member => `${member.name.split(' — ')[0]}: ${step.documentGuidance ? member.requirement : member.detail || step.title}`)].filter(Boolean).join('\n')
