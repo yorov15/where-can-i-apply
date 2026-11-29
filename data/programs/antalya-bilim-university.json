@@ -1,0 +1,202 @@
+{
+  "id": "antalya-bilim-university",
+  "status": "published",
+  "kind": "university",
+  "name": {
+    "ru": "Antalya Bilim University (Турция): бакалавриат для иностранцев",
+    "orig": "Antalya Bilim University"
+  },
+  "hostCountry": "TR",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: в 2026 году бакалавриат для иностранцев стоит 8 300 USD в год, стоматология — 14 000 USD. Со скидкой цена для большинства программ — 3 320-4 150 USD в год в зависимости от периода подачи (1 января - 1 июля, 2 июля - 25 августа, 26 августа - 1 ноября). Плата вносится двумя частями, осенью и весной; после письма-оферты нужен депозит 1 000 USD. Жильё и дорогу страницы не упоминают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "ANTALYA BİLİM UNIVERSITY INTERNATIONAL STUDENT ADMISSION CRITERIA (UNDERGRADUATE)"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страну школы вход не закрывает: в таблице критериев перечислены дипломы более сотни стран, включая Таджикистан (Attestat, минимум 3 из 5), Узбекистан и Казахстан; отдельного запрета по стране нет. Смотрели страницы критериев приёма, стоимости, как подать, эквивалентности диплома и оплаты."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Числа лет школы страницы не называют: нужен аттестат средней школы, для выпускников — апостилированный диплом и транскрипт, для ещё учащихся — табель последнего класса. Смотрели страницы критериев приёма, как подать, эквивалентности диплома, оплаты и стоимости."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году окончания школы нет: страница эквивалентности прямо предусматривает и выпускников (апостилированный диплом и транскрипт), и ещё не выпустившихся (табель последнего класса). Смотрели страницы критериев приёма, как подать, эквивалентности диплома, оплаты и стоимости."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастного порога страницы не называют; для поступающих младше 18 лет перечислены документы (согласие родителей и документы об опеке), верхней границы возраста нет. Смотрели все шесть страниц снимка."
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "COUNTRY DIPLOMA - CERTIFICATE - EXAM MINIMUM REQUIRED SCORES"
+    },
+    "language": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Требований к языку на страницах снимка нет: IELTS, TOEFL и экзамен вуза не упомянуты, отдельной страницы о языке в снимке тоже нет. Смотрели критерии приёма, стоимость, как подать, эквивалентность диплома и оплату."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": 1000
+        },
+        {
+          "test": "ACT",
+          "min": 21,
+          "evidence": "ACT (American College Testing) 21 out of 36 from Math, Science and Writing"
+        }
+      ],
+      "evidence": "International SAT Minimum 1000/1600 for \"Math\" and \"Critical Reading\" and minimum 600/800 for Engineering, Business and Economics Departments in the SAT Reasoning Exam."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Заявка подаётся онлайн: нужно создать аккаунт и заполнить форму на abuapply.antalya.edu.tr.",
+      "evidence": "You can create a new account and apply through abuapply.antalya.edu.tr.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "После письма-оферты нужно внести депозит 1 000 USD на банковский счёт вуза и загрузить квитанцию в abuapply.antalya.edu.tr.",
+      "evidence": "As mentioned in the Offer Letter, pay 1,000 USD deposit to the university's bank account, t he receipt is to be uploaded to abuapply.antalya.edu.tr.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Письмо-оферта — не официальное письмо о зачислении, для визы оно не подходит.",
+      "evidence": "Offer Letter is not an Official Acceptance Letter and cannot be used for visa application.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Депозит возвращают только при отказе в визе.",
+      "evidence": "The deposit made to the university is refundable only in case of visa rejection.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Официальная регистрация — с оригиналами документов и квитанцией об оплате первого взноса.",
+      "evidence": "Complete the official registration by providing the original documents and the payment receipt of the first installment.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Все, кто учился в школе за границей, обязаны пройти процедуру эквивалентности диплома.",
+      "evidence": "All students who studied in High Schools abroad are required to complete the equivalency process.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Для невыпускников нужен табель последнего класса, для выпускников — апостилированный диплом и транскрипт (оригиналы и копии).",
+      "evidence": "Original and the copy of report card or transcript of the latest grade. ( For non-graduates ) The original and the copy of apostilled diploma and transcript. ( For graduates )",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Если заявление на эквивалентность отклонят, вуз ответственности не несёт и может отменить регистрацию.",
+      "evidence": "the university has no responsibility if the equivalency application is rejected and may cancel the registration process.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Минимальные баллы приёма заданы по странам: в таблице для каждой страны указан диплом/сертификат/экзамен и минимальный балл.",
+      "evidence": "COUNTRY DIPLOMA - CERTIFICATE - EXAM MINIMUM REQUIRED SCORES",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "В 2026 году инженерные программы для иностранцев стоят 8 300 USD в год (Computer Engineering), стоматология — 14 000 USD; со скидкой — 3 320-4 150 USD в зависимости от периода подачи (1 января - 1 июля, 2 июля - 25 августа, 26 августа - 1 ноября).",
+      "evidence": "ANTALYA BILIM UNIVERSITY 2026 TUITION FEES FOR INTERNATIONAL STUDENTS Programs Tuition Fee (USD) Tuition Fee with Scholarship (USD) (1 January - 1 July) Tuition Fee with Scholarship (USD) (2 July - 25 August) Tuition Fee with Scholarship (USD) (26 August - 1 November) FACULTY OF DENTISTRY Dentistry (Turkish) 14000 11900 11900 14000 FACULTY OF ENGINEERING AND NATURAL SCIENCES Computer Engineering (English) 8300 3735 3735 4150 Electrical and Electronics Engineering (English) 8300 3320 3735 4150",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Годовую плату вносят двумя частями — в осеннем и весеннем семестре.",
+      "evidence": "Students are required to pay the annual tuition fee in two installments, during the fall and spring semesters.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "SAT Reasoning принимают с минимумом 1000 из 1600 по Math и Critical Reading; для Engineering, Business и Economics — минимум 600 из 800.",
+      "evidence": "International SAT Minimum 1000/1600 for \"Math\" and \"Critical Reading\" and minimum 600/800 for Engineering, Business and Economics Departments in the SAT Reasoning Exam.",
+      "field": "exam",
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://abuapply.antalya.edu.tr",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Antalya Bilim University (ABU), Анталья. Бакалавриат на английском и турецком, для иностранцев опубликована таблица минимальных баллов по странам. Обучение платное: 8 300 USD в год, стоматология — 14 000 USD (2026)."
+    }
+  },
+  "source": {
+    "url": "https://www.antalya.edu.tr/en/departments/international-student-office/content/about-us-13/admission-criteria-1",
+    "pages": [
+      {
+        "url": "https://www.antalya.edu.tr/en/departments/international-student-office/content/about-us-13/admission-criteria-1",
+        "contentHash": "sha256:6df9037b4da4cca4cb13220d219211261ab27898980ebb4197b2b4ec1dd264a9"
+      },
+      {
+        "url": "https://www.antalya.edu.tr/en/idari-birimler/uluslararasi-ogrenci-ofisi/bilgi-belge-12/courses-and-tuition-fees",
+        "contentHash": "sha256:974f6af0fdca06104e0206765335e222c32c6c47e913bbb9394c220de58a42f1"
+      },
+      {
+        "url": "https://www.antalya.edu.tr/en/information-document-4/how-to-apply-2",
+        "contentHash": "sha256:82507d4d912ad3709c54579e8d937afd6b5a7949846d6912fb5a6b7b88ae37d2"
+      },
+      {
+        "url": "https://www.antalya.edu.tr/en/student/score-table-and-fees",
+        "contentHash": "sha256:31cc426c56e89be983fb77b8a16a473edf89aeabe1898cab6449b897af087164"
+      },
+      {
+        "url": "https://www.antalya.edu.tr/en/information-document-4/diploma-equivalency",
+        "contentHash": "sha256:fd563fd88eb1207008777f54c724ea927dafa004e873bfb82ffbe6860300907c"
+      },
+      {
+        "url": "https://www.antalya.edu.tr/en/information-document-4/payment",
+        "contentHash": "sha256:5d70a6239b808651e1181783def61381333234cf0eda854cb25c6a64b2c48133"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
