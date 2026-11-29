@@ -21,23 +21,37 @@
 | aud-dubai | да | 5 | приём, IELTS 6.5/TOEFL 79 (6.0/68 с ENGL100), SAT Math 560/590 или внутренний тест, требования по программам, документы, эквивалентность, взнос 420 AED, депозит 5 000 AED, виза | нет: сезонные окна без года (осень до марта/апреля или июля/августа) | schoolCountry, schoolYears, age — требований нет, подписано; travel — не сказано; общая стоимость обучения не названа, только порядок оплаты; gpa — definedBy (свои требования по программам) |
 | antalya-bilim-university | да | 6 | онлайн-заявка, депозит 1 000 USD, эквивалентность диплома, документы, страновые критерии (Таджикистан — аттестат 3 из 5), плата 8 300 USD (стоматология 14 000), скидка 3 320–4 150 USD, SAT/ACT по желанию | нет: только периоды скидочной цены 2026 года | schoolCountry, schoolYears, age, language — требований нет, подписано; gpa — notMeasured (порог зависит от страны диплома); living и travel — не сказано |
 | asu | да | 5 | бюджет для граждан Киргизии, Беларуси, Казахстана и Таджикистана по соглашениям с РФ (конкурс), платные места, сроки 2026, личный кабинет, документы, общежитие, стипендии, ДМС | нет: только цикл 2026 (20.06–15.07 бюджет, до 22.08 платное) | schoolCountry, schoolYears, age, gpa, language — требований нет, подписано; exam — notMeasured (свои вступительные); стоимость обучения и общежития не названа; travel — не сказано |
+| spbstu | да | 5 | приём иностранцев, сроки для визовых и безвизовых стран (01.07/07.08.2026), внутренние вступительные, ТРКИ I, платный договор, соотечественники, перечень направлений | нет: только цикл 2026; на /abit/bachelor/ лишь заголовок «Поступление 2027» | schoolCountry, schoolYears, age, gpa — требований нет, подписано; language — notMeasured (ТРКИ не ниже I); exam — notMeasured (внутренние экзамены без ЕГЭ); стоимости обучения в снимке нет; living и travel — не сказано; условия «бюджет наравне с РФ» для Таджикистана в снимке нет |
 
 ## Не собранные
 
-Пока нет.
+Пока нет: у всех 16 вузов есть законченный снимок.
 
 ## Страницы на других доменах, которые пригодились бы
 
-- `https://inter-admission.tuit.uz` — названный портал подачи TUIT; в снимке его нет, подтвердил бы форму заявки и размер взноса.
+- `https://education-in-russia.com` — портал квоты Правительства РФ: окно приёма, анкета, документы (MISIS, UTMN, SPbPU, ASU ссылаются на квоту, но адреса в снимках нет).
+- `https://egov.kz/cms/en/services/185pass_mon` и `https://egov.kz/cms/en/articles/visa_regime_for_foreigners` — нострификация аттестата и учебная виза C9 (KazGUU, Ablai Khan).
+- `https://study.krsu.kg` — портал подачи KRSU: форма, взнос, точные сроки 2027; `https://edugate.ilim.gov.kg` — учебная виза КР.
+- `https://enrollapp.uwed.uz` — платформа регистрации иностранцев UWED; `https://mfa.uz` — визовый сбор и учебная виза.
+- `https://abuapply.antalya.edu.tr` — портал подачи Antalya Bilim (форма и сроки); `https://edenklik.meb.gov.tr` — эквивалентность диплома в Турции.
+- `https://yok.gov.tr` — правила приёма иностранцев в вузы Турции (TED); `https://yurtlar.tedu.edu.tr/en/general-information` — цены общежитий TED.
+- `https://studyinsaudi.moe.gov.sa` — портал подачи внешней стипендии Саудовской Аравии (Jouf): окна 2027 и взнос.
+- `https://www.moe.gov.ae` — справка об эквивалентности аттестата ОАЭ (AUD); `http://applyonline.aud.edu/arch/` — портал подачи для B.Arch.
+- `https://nic.gov.ru` — легализация иностранных документов об образовании (ISTU, MPEI).
+- `https://www.gosuslugi.ru` — подача заявления в СПбПУ с 20.06.2026 (адрес в снимке не назван, только портал).
 
 ## Прогнанные команды
 
-- `git fetch --ipv4 origin`, `git worktree add ... -b deepseek/new-a origin/main`
-- `PYTHONUTF8=1 python -m tools.fetch <id>` — 16 вузов, 3–8 страниц на вуз
+- `git fetch --ipv4 origin`; `git worktree add C:/Users/ORYX/dev/nerio-new-a -b deepseek/new-a origin/main`
+- `PYTHONUTF8=1 python -m tools.fetch <id>` — 16 вузов, 3–8 страниц на вуз, все снимки 2026-11-29
+- `PYTHONUTF8=1 python -m tools.review <id> --by-assistant` — 16 записей
+- `PYTHONUTF8=1 python -m tools.validate <id>` — по каждому вузу 0 ошибок
+- `PYTHONUTF8=1 python -m tools.build` — проходит после каждого вуза; индекс после последнего вуза 102 330 байт
 - `PYTHONUTF8=1 python -m unittest discover -s tools/tests -t .` — 547 тестов, OK
 - `node --test` — 974 теста, 0 падений
-- по каждому вузу: `tools.review <id> --by-assistant`, `tools.validate <id>`, `tools.build`, откат вывода сборки
+- после каждого build: `git checkout --` выходных файлов сборки и удаление новых `data/conditions/<id>.json`, `programs/<id>.html`
 
 ## Коммиты
 
 - `59d49e7e` — Источники: партия DS-14-A, 16 вузов
+- далее по одному коммиту на вуз: tuit, ablaikhan, uwed, utmn, kazguu, misis, ted-university, jouf-university, istu, mpei, ssau, krsu, aud-dubai, antalya-bilim-university, asu, spbstu
