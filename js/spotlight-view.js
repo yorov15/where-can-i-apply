@@ -67,7 +67,7 @@ function renderEditor(root, {goalId, props}) {
   };
 
   const head = el('header', 'journey-head');
-  head.append(anchor('← Мой путь', '#route'), el('h3', null, `Подборка для ${programName}`),
+  head.append(anchor('← Мой план', '#route'), el('h3', null, `Подборка для ${programName}`),
     el('p', 'journey-meta', `Отметь до ${SPOTLIGHT_MAX} записей опыта и работ, которые лучше всего показывают тебя этой программе. Порядок меняй стрелками.`));
   box.append(head, programNotes(goalId, props.details));
 

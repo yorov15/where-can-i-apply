@@ -499,7 +499,7 @@ function emptyNotice({ prepared, failed, onRetry }) {
     box.append(retry);
     return box;
   }
-  const message = el('p', null, 'Добавь программы в «Мой путь» из ');
+  const message = el('p', null, 'Добавь программы в «Мой план» из ');
   const catalog = el('a', null, 'каталога');
   catalog.href = '#programs';
   message.append(catalog, '. Здесь будут общие экзамены, документы и сроки.');

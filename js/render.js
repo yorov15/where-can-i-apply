@@ -268,7 +268,7 @@ export function renderResults(nodes, profile, programs, today, details) {
 
   // Просмотр каталога не требует анкеты. Без неё нет персональных вердиктов.
   if (!profileReady(profile)) {
-    summaryNode.append(el('p', 'summary-note', 'Каталог открыт целиком. Заполни анкету, когда захочешь проверить условия для себя.'));
+    summaryNode.append(el('p', 'summary-note', 'Программы открыты целиком. Пройди проверку, когда захочешь проверить условия для себя.'));
     if (!skipCards) {
       const section = el('section', 'group');
       const heading = el('h2', 'group-title', `Программы (${programs.length})`);
@@ -556,7 +556,7 @@ export function planButton(id, plan) {
   if (!inPlan && plan.ids.length >= plan.limit) {
     mark.disabled = true;
     mark.textContent = `В пути уже ${plan.ids.length}`;
-    mark.title = 'Убери одну цель из «Моего пути», чтобы добавить другую.';
+    mark.title = 'Убери одну цель из «Моего плана», чтобы добавить другую.';
   }
   mark.addEventListener('click', () => {
     plan.toggle(id);

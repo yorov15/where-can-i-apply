@@ -142,7 +142,7 @@ function nowCard(model, props) {
       const open=el('button','button','Открыть мою работу');open.type='button';open.addEventListener('click',()=>handlers.onOpenPortfolio(props.todayFocus));card.append(open);return card;
     }
     card.append(el('p', 'route-detail', 'Дела на эту неделю закончились.'));
-    card.append(el('p', null, week?.tasks.length ? 'Всё из плана недели сделано.' : 'Дел на эту неделю пока нет. Добавь программы в «Мой путь».'));
+    card.append(el('p', null, week?.tasks.length ? 'Всё из плана недели сделано.' : 'Дел на эту неделю пока нет. Добавь программы в «Мой план».'));
     return card;
   }
   card.append(el('p', 'today-tag', `Сейчас · ${next.minutes} мин`));
@@ -348,7 +348,7 @@ export function renderToday(root, props) {
     // Человек пришёл в «Мой путь → Сегодня», а целей ещё нет: шапку и вкладки раздела не прячем.
     if (props.inPath) {
       const page = el('header', 'page-heading');
-      page.append(el('h2', null, 'Мой путь'));
+      page.append(el('h2', null, 'Мой план'));
       root.append(page, pathNav('today'),
         el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в пути будет хотя бы одна программа.'), entry);
       return;
@@ -359,7 +359,7 @@ export function renderToday(root, props) {
   }
   // «Сегодня» — первый раздел «Моего пути»: тот же заголовок и та же строка вкладок.
   const page = el('header', 'page-heading');
-  page.append(el('h2', null, 'Мой путь'));
+  page.append(el('h2', null, 'Мой план'));
   root.append(page, pathNav('today'));
   // Счёт дней до подачи живёт в строках целей ниже: над делом он отодвигал само дело.
   const head = el('header', 'today-head');
