@@ -46,7 +46,7 @@ tjut hrbust qlu sdut tyut gdufs gzhu fjnu gxnu hainnu nxu xju imu sxu cqupt gzu 
 
 Только официальные сайты вузов: разделы international/иностранным абитуриентам, tuition/fees, scholarships.
 Сначала Китай (англоязычный бакалавриат со стипендией вуза/провинции/города), затем Гонконг и Макао.
-Проверено 39 новых вузов; с базой (`data/programs`, CN/HK/MO) и прошлым поиском (`origin/deepseek/candidates`)
+Проверено около 70 новых вузов; с базой (`data/programs`, CN/HK/MO) и прошлым поиском (`origin/deepseek/candidates`)
 и разделами «Не добавлены» сверялся до сбора.
 
 ## Прогнанные команды
@@ -59,7 +59,7 @@ tjut hrbust qlu sdut tyut gdufs gzhu fjnu gxnu hainnu nxu xju imu sxu cqupt gzu 
 ## Ветка и коммиты
 
 - Ветка: `deepseek/search-c`, пуш `git push --ipv4 -u origin deepseek/search-c`.
-- Последний коммит перед отчётом: `236dab21` «Кандидаты C: ещё восемь вузов Китая».
+- Последний коммит с данными и отчётом: `bb0d9cae` «Кандидаты C: волна 7 и обновлённый отчёт (19 ok)».
 - В `main` не влито, PR не открывался, Vercel не трогал.
 
 ## Заметки
