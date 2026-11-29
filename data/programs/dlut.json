@@ -1,0 +1,186 @@
+{
+  "id": "dlut",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "engineering",
+    "natural",
+    "business",
+    "humanities",
+    "arts"
+  ],
+  "name": {
+    "ru": "Dalian University of Technology (Китай) — англоязычный бакалавриат для иностранцев",
+    "orig": "Dalian University of Technology"
+  },
+  "hostCountry": "CN",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Англоязычный бакалавриат стоит 25 500 юаней в год, взнос за подачу 800 юаней. Общежитие платное: 600 юаней в месяц за комнату в квартире с общей ванной, 1 200 за двухместную с удобствами, 1 800 за одноместную. Полная стипендия вуза снимает плату и даёт общежитие, но месячное содержание для бакалавров не названо — только для магистров и докторантов. Дорога и разовое пособие не покрываются"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "1. Non-Chinese Citizen;"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает иностранные аттестаты и транскрипты, перечня стран нет."
+    },
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "3. High School Diploma and Transcript (If you have not graduated at the time of application, you must provide a certificate of pre-graduation or expected graduation certificate.And than,obtain a high school diploma at the latest before enrolment);"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have not graduated at the time of application, you must provide a certificate of pre-graduation or expected graduation certificate.And than,obtain a high school diploma at the latest before enrolment"
+    },
+    "age": {
+      "max": 25,
+      "evidence": "2. Age between 18 to 25 years old and in good health;"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Числового проходного балла страница не называет: нужны транскрипты и хорошая успеваемость, отбор по документам."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 5.5,
+          "evidence": "the IELTS score must be 5.5 or higher"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 80,
+          "evidence": "the TOEFL score must be 80 or higher"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 100,
+          "evidence": "the Duolingo score must be 100 or higher"
+        }
+      ],
+      "evidence": "(1) To submit a TOEFL or IELTS or Duolingo transcript, in principle, the TOEFL score must be 80 or higher, and the IELTS score must be 5.5 or higher, and the Duolingo score must be 100 or higher. ;"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Подавать могут только граждане других стран, не Китая; нужно соблюдать правила министерства образования КНР о приёме иностранцев.",
+      "evidence": "1. Non-Chinese Citizen;",
+      "field": "citizenship",
+      "kind": "must"
+    },
+    {
+      "ru": "Возраст — от 18 до 25 лет. Школьник младше 18 тоже может подать, если у него есть опекун в Даляне.",
+      "evidence": "※High school graduates under 18 years of age, with a guardian in China (Dalian) can also apply.",
+      "field": "age",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Нужен аттестат и транскрипт всех школьных курсов. Кто ещё учится, подаёт справку о предстоящем окончании, а аттестат донесёт до зачисления. Сколько лет школе, страница не говорит.",
+      "evidence": "3. High School Diploma and Transcript (If you have not graduated at the time of application, you must provide a certificate of pre-graduation or expected graduation certificate.And than,obtain a high school diploma at the latest before enrolment);",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Английский: TOEFL 80, IELTS 5.5 или Duolingo 100. Кто учился в школе на английском, даёт справку школы; гражданам стран с английским официальным языком сертификат не нужен. Без сертификата язык может проверить кафедра на собеседовании или письменном тесте.",
+      "evidence": "(2) the applicants that use English as the language of instruction at high school, may use the language certificate issued by the high school;",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "С 2027 года всем поступающим на бакалавриат нужно сдать экзамен CSCA до подачи заявки: его результат — один из обязательных документов для рассмотрения. Запись на экзамен — на сайте csca.cn.",
+      "evidence": "5. Starting from the 2027 academic year, applicants must participate in the \"the China Scholastic Competency Assessment(CSCA)\" (hereinafter referred to as the CSCA Test) before submitting the application. The test results will be one of the essential materials for our university's review and admission;",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "Плата за англоязычный бакалавриат — 25 500 юаней в год, срок обучения 4 года, взнос за подачу 800 юаней.",
+      "evidence": "Undergraduates (English-taught Programs) Four Years 25,500 800",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Общежитие: комната в квартире с общей ванной 600 юаней в месяц, двухместная с удобствами 1 200, одноместная 1 800. На срок меньше месяца — 80 или 120 юаней в сутки.",
+      "evidence": "1 month or longer Nanshan Dormitory Single Private bedroom with shared bathroom (toilet&shower), shared living room 600/Month",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Полная стипендия вуза снимает плату за обучение и даёт общежитие; месячное содержание названо только для магистров (1 500 юаней) и докторантов (1 800), для бакалавров суммы нет. Частичная стипендия снимает только плату.",
+      "evidence": "Full Scholarship ： Exempt from tuition, free on-campus accommodation provided ; Monthly allowance is offered as followings : Master Degree Students: 1 , 5 00 CNY/month Doctor Degree Students: 1 , 8 00 CNY/month",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендия бакалавру — только новому студенту, с аттестатом, хорошей успеваемостью и возрастом до 25 лет; нужна отдельная заявка на сайте iso.dlut.edu.cn с выбором программы «Scholarship» и заполненная форма. Дорога и разовое пособие не покрываются.",
+      "evidence": "DUT Scholarship applicants must complete: （ 1 ） Submit the application o n DUT website (http://iso.dlut.edu.cn/) and select the p rogram \"Scholarship\";",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Приём на 2027 год открыт с 1 ноября 2026 до июня 2027; точного дня закрытия страница не называет. Зачисление и регистрация — в начале сентября 2027.",
+      "evidence": "Applications will be accepted from November 1st 2026 until June of the following year.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Заявка на стипендию бакалавра — с 1 ноября 2026 по 30 мая 2027. Это отдельный срок, раньше общего приёма.",
+      "evidence": "Bachelor D egree Students : From November 1, 2026 to May 30 , 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Заявка — в системе Школы международного образования iso.dlut.edu.cn. Вопросы — dutsice@dlut.edu.cn, +86-411-84706048.",
+      "evidence": "Application system: http://iso.dlut.edu.cn;",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-01",
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "http://iso.dlut.edu.cn",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Dalian University of Technology (大连理工大学), Далянь, провинция Ляонин, Китай"
+    }
+  },
+  "source": {
+    "url": "https://sie.dlut.edu.cn/info/1179/2480.htm",
+    "pages": [
+      {
+        "url": "https://sie.dlut.edu.cn/info/1179/2480.htm",
+        "contentHash": "sha256:6c2b92f24ff92232863b865b9a0b7d72baedcff56615078eb6a6388e7e2f46ff"
+      },
+      {
+        "url": "https://sie.dlut.edu.cn/English/Scholarship1/DUT_Scholarship/DUT_Scholarship.htm",
+        "contentHash": "sha256:67a4114741bfbdb2e5260137a674c04647bb49f68087269103ca670f450821f0"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
