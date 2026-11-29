@@ -39,6 +39,7 @@ import { hasPreparationGoals } from './goal-status.js';
 import { renderStart, renderStartGuide, startWork } from './start-view.js';
 import { previewCount, previewLine, hasAnswers } from './summary.js';
 import { renderCountry, renderCountries } from './country-view.js';
+import { toInternal, homeHash } from './routes.js';
 
 const form = document.getElementById('profile');
 const today = new Date().toISOString().slice(0, 10);
@@ -158,6 +159,16 @@ function programIdFromHash() {
   try { return decodeURIComponent(location.hash.slice(PROGRAM_PREFIX.length)); } catch { return ''; }
 }
 
+// Новые адреса (#plan, #me, #check) подменяются нынешними внутренними до выбора экрана.
+// replaceState не кладёт запись в историю, поэтому «Назад» ведёт на прошлый экран.
+function applyAlias() {
+  const internal = toInternal(location.hash);
+  if (internal !== location.hash) history.replaceState(null, '', internal);
+}
+applyAlias();
+// Раньше всех прочих слушателей hashchange: остальные видят уже внутренний адрес.
+addEventListener('hashchange', applyAlias);
+
 let leftFirstPage = false;
 addEventListener('hashchange', () => { leftFirstPage = true; });
 
@@ -208,10 +219,10 @@ const tabbar = setupTabbar({
   hash: () => location.hash,
   watch: document.getElementById('catalog-tools'),
   // С выбранной целью «Мой путь» открывается на «Сегодня», без цели — на портфолио.
-  home: () => (plan.ids.length ? 'route' : null),
+  home: () => (plan.ids.length ? 'plan' : null),
   go(name) {
-    if (name === 'route') location.hash = plan.ids.length ? 'today' : 'route';
-    else if (name === 'profile') location.hash = 'profile';
+    if (name === 'plan') location.hash = plan.ids.length ? 'plan' : 'plan/materials';
+    else if (name === 'me') location.hash = 'me';
     else location.hash = 'programs';
     window.scrollTo({ top: 0 });
   },
@@ -861,6 +872,11 @@ const wizard = setupWizard({
 // видит ответ. Новичок идёт по шагам.
 finished = profileReady(saved);
 if (finished) wizard.end(); else wizard.start();
+// Пустой адрес: куда вести, зависит от анкеты и целей, поэтому решаем после их восстановления.
+if (location.hash === '') {
+  const to = homeHash({ hasAnswers: profileReady(readForm(form)), hasGoals: routeState.goals.length > 0 });
+  if (to) history.replaceState(null, '', to);
+}
 syncScreen();
 
 // Слушатель на захвате, потому что обработчик из setupProfileBox сворачивает
