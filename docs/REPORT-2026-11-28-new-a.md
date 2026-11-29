@@ -2,6 +2,8 @@
 
 Снимки: 2026-11-29. Домены одобрены Муродом 2026-11-28. Ветка `deepseek/new-a`.
 
+Итог: собраны все 16 вузов, в сборке 339 программ, индекс 102 330 байт. `validate` по 16 записям — 0 ошибок, `unittest` — 547 OK, `node --test` — 974 из 974.
+
 ## Таблица
 
 | id | собран | страниц | что покрывает | срок 2027 | что осталось null и почему |
@@ -54,4 +56,4 @@
 ## Коммиты
 
 - `59d49e7e` — Источники: партия DS-14-A, 16 вузов
-- далее по одному коммиту на вуз: tuit, ablaikhan, uwed, utmn, kazguu, misis, ted-university, jouf-university, istu, mpei, ssau, krsu, aud-dubai, antalya-bilim-university, asu, spbstu
+- далее по одному коммиту на вуз: tuit, ablaikhan, uwed, utmn, kazguu, misis, ted-university, jouf-university, istu, mpei, ssau, krsu, aud-dubai, antalya-bilim-university, asu, spbstu (`e6eb831b` — последний вуз)
