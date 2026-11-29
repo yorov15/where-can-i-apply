@@ -1,0 +1,160 @@
+{
+  "id": "uthm",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "cs",
+    "engineering",
+    "natural",
+    "business"
+  ],
+  "name": {
+    "ru": "Universiti Tun Hussein Onn Malaysia (UTHM) — приём иностранцев на бакалавриат",
+    "orig": "Universiti Tun Hussein Onn Malaysia"
+  },
+  "hostCountry": "MY",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное. Снимок содержит таблицу сборов только одного факультета — прикладных наук и технологий (FAST): регистрация 3 400 ринггитов, залог 3 400, обучение 3 000 за семестр, сервисный сбор 764 за семестр. Итог за всю программу — от 26 484 ринггитов за 6 семестров до 35 212 за 8, плюс налог 6%. Общежитие — 15 ринггитов в день в главном кампусе. Стипендий вуз на этих страницах не описывает. Сколько стоит бакалавриат других факультетов, в снимке нет"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничено: страница приёма адресована иностранным студентам и не называет запрета по гражданству."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает иностранные аттестаты, перечня стран нет."
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году выпуска школы страница не называет."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений страница приёма не называет."
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Страница приёма адресована иностранным студентам: вуз пишет, что принимает все заявки от иностранцев. Отдельного ограничения по гражданству нет.",
+      "evidence": "UTHM receives all applications from international students.",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Требования к школе для бакалавриата на странице не расписаны: вместо них ссылка «Entry Requirements Undergraduate Students Read more». Сколько лет школы нужно и какой год выпуска принимают, надо спрашивать International Office.",
+      "evidence": "Entry Requirements Undergraduate Students Read more",
+      "field": "schoolYears",
+      "kind": "note"
+    },
+    {
+      "ru": "Пороги английского (TOEFL 500, IELTS 5.0, MUET Band 3) стоят в блоке для магистратуры и PhD, а не бакалавриата. Для бакалавриата порог на странице не назван.",
+      "evidence": "Minimum score of TOEFL 500 , IELTS 5.0 , or MUET Band 3 .",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Взнос за рассмотрение заявки для иностранца — 30 ринггитов, только банковским переводом; наличные через банкомат не принимают.",
+      "evidence": "For International applicants: RM30.00",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сборы факультета прикладных наук и технологий: регистрация 3 400 ринггитов, залог 3 400, обучение 3 000 за семестр, сервисный сбор 764 за семестр, профессиональный сертификат 125 за семестр (первые четыре семестра).",
+      "evidence": "A. REGISTRATION FEES Registration Fee Caution Bond ** 3,400.00 3,400.00 B. TUITION FEES 3,000.00 C. RECURRING FEES (EACH SEMESTER) Service, Activities & Facilities Fee 764.00",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Бакалавриат по математическим технологиям (6 семестров) целиком стоит 26 484 ринггита, с налогом 6% — 28 073.04. Регистрация за всю программу 9 686, повторяющиеся сборы 3 889.",
+      "evidence": "DURATION OF STUDY (SEMESTERS) 6 TOTAL REGISTRATION FEES FOR PROGRAMME* 9,686.00 ESTIMATED RECURRING FEES* 3,889.00 ESTIMATED TOTAL TUITION FEES* 26,484.00 SST 6% 1,589.04 ESTIMATED TOTAL TUITION FEES INCLUDING SST* 28,073.04",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Общежитие: главный кампус 15 ринггитов в день, кампус Паго 17 ринггитов в день. В таблице сборов проживание стоит 2 397 ринггитов, но период не указан.",
+      "evidence": "For International Students: • Main Campus: RM 15.00 / day • Pagoh Campus: RM 17.00 / day",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Конкретных дат приёма страница не называет: только совет подавать онлайн к требуемой дате. Набора 2027 в снимке нет, поэтому срок в записи пустой.",
+      "evidence": "all applicants are strongly advised to submit their applications online (by the require d date ).",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Заявка онлайн: http://wapps.uthm.edu.my/intake. Вопросы — psonline@uthm.edu.my, +607 950 9874, WhatsApp +6 07 453 3339.",
+      "evidence": "whatsapp at 6 07 453 3339 or contact number +607 950 9874 or email us at psonline@uthm.edu.my.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Факультеты: гражданского строительства, электротехники, машиностроения, менеджмента и бизнеса, технического и профессионального образования, информатики, прикладных наук, инженерных технологий, бизнес-школа Джохора.",
+      "evidence": "FACULTIES Civil Engineering and Built Environment Electrical and Electronic Engineering Mechanical and Manufacturing Engineering Technology Management and Business Technical and Vocational Education Computer Science and Information Technology Applied Sciences and Technology Engineering Technology Johor Business School RailX",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "http://wapps.uthm.edu.my/intake",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Universiti Tun Hussein Onn Malaysia, Бату-Пахат, Джохор, Малайзия"
+    }
+  },
+  "source": {
+    "url": "https://www.uthm.edu.my/en/join-us/admission/international-students",
+    "pages": [
+      {
+        "url": "https://www.uthm.edu.my/en/join-us/admission/international-students",
+        "contentHash": "sha256:fbb057b1fcc2394d709ca6c9c6a9a306c067209c51093a95ae91f46e28e3f561"
+      },
+      {
+        "url": "https://io.uthm.edu.my/images/Tuition%20Fees/FAST/FAST.pdf",
+        "contentHash": "sha256:6e46191d3eeb17c19078a5e6a0bc7734c10344e71abffe2daaa02b89d155ea3e"
+      },
+      {
+        "url": "https://www.uthm.edu.my/en/undergraduate",
+        "contentHash": "sha256:227337217637eb7014cfa9d484696461b024c1d049061a93d60db20ba1c383d7"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:61f7cd2c6c159f1192419f4a15c6840046367e7ecfc1ecc9260614d88df54aba",
+    "gpa": "sha256:61f7cd2c6c159f1192419f4a15c6840046367e7ecfc1ecc9260614d88df54aba",
+    "language": "sha256:61f7cd2c6c159f1192419f4a15c6840046367e7ecfc1ecc9260614d88df54aba"
+  }
+}

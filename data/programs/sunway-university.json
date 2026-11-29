@@ -1,0 +1,168 @@
+{
+  "id": "sunway-university",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "engineering",
+    "natural",
+    "business",
+    "social",
+    "arts",
+    "medicine"
+  ],
+  "name": {
+    "ru": "Sunway University (Малайзия) — приём иностранцев на бакалавриат",
+    "orig": "Sunway University"
+  },
+  "hostCountry": "MY",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Сумм платы за обучение на снятых страницах нет: страница приёма почти целиком состоит из навигации, а страница бурсарий говорит только о скидках. Бурсарии для бакалавриата — 3 000, 6 000 или 11 000 ринггитов в зависимости от странового аттестата и оценок, для предуниверситетских программ 5 000. Есть ли строка для таджикского аттестата, из снимка не следует: в таблицах перечислены Азербайджан, Казахстан, Кыргызстан, Туркменистан, Узбекистан, Таджикистана нет. Жильё и дорога не покрываются"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничено: вуз принимает студентов из разных стран и не называет запрета по гражданству."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает зарубежные аттестаты, перечня стран нет."
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году выпуска школы страница приёма не называет."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений страница приёма не называет."
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Гражданство не ограничено: вуз принимает и малайзийцев, и студентов из разных стран, более 2 000 иностранцев из 80 с лишним стран.",
+      "evidence": "Sunway University has dedicated itself to delivering exceptional education to both local Malaysians and students hailing from various corners of the globe.",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Требований к бакалавриату по школьным годам и языку на снятых страницах нет. Единственное упоминание 12-летней системы относится к предуниверситетской бурсарии, а не к приёму на бакалавриат.",
+      "evidence": "Pre-University Bursary for Grade/Year 11 Qualifications with a 12-year Education System",
+      "field": "schoolYears",
+      "kind": "note"
+    },
+    {
+      "ru": "Бурсария для бакалавриата: 3 000 ринггитов за дипломный аттестат, 6 000 или 11 000 — за школьный аттестат страны с высокими оценками (например, Казахстан: средний 4.0 — 6 000, 4.5 — 11 000).",
+      "evidence": "COUNTRY QUALIFICATION DIPLOMA BURSARY RM3,000",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Для предуниверситетских программ бурсария 5 000 ринггитов, если 11-й класс — высшая полученная квалификация; только для A-Level, AUSMAT и CIMP.",
+      "evidence": "Pre-University Bursary of RM5,000 if: Grade/ Year 11 is the highest qualification achieved to date; and Applicable to A-LEVEL, AUSMAT and CIMP applicants only.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Таджикистана нет ни в одной таблице бурсарий снимка. Строки есть для Азербайджана, Казахстана, Кыргызстана, Туркменистана и Узбекистана; для таджикского аттестата условие надо спрашивать в International Office.",
+      "evidence": "Kazakhstan Atestat o Srednem Obrazovanii - Certificate of Completed Secondary Education (minimum 11 years education)",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Английский: бурсария требует выполнить языковое требование программы до начала учёбы. Баллы названы только для отдельных путей — IELTS 5.0 для диплома, 5.5 для диплома по бухгалтерии, 6.0 для программы Victoria University; для бакалавриата Sunway порог в снимке не назван.",
+      "evidence": "IELTS Academic minimum overall band 5.0 or equivalent",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Скидка зачисляется в плату: для бакалавриата с первого семестра, для предуниверситетских программ со второго.",
+      "evidence": "Scholarship Deduction:- Pre-University (2nd semester onwards) Degree Programme (1st semester onwards)",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сроки подачи на бакалавриат страницы не называют: есть только «applicable for 2026 intakes» в условиях бурсарии и относительное правило подать не позже двух недель после начала программы. Набора 2027 в сроках нет, поэтому в записи срок пустой.",
+      "evidence": "Applicable for 2026 intakes with Academic Certificate validity of 2 years prior to joining Sunway University/Sunway College",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Занятия по календарю 2027 года начинаются в феврале, мае и сентябре — это даты начала учёбы, а не сроки подачи заявок.",
+      "evidence": "February / May / September Intake",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Вопросы приёма — International Office: info@sunway.edu.my, +6 (03) 7491 8622. Бурсария оформляется через онлайн-форму.",
+      "evidence": "No. 5, Jalan Universiti, Bandar Sunway, 47500 Selangor Darul Ehsan Malaysia. T: +6 (03) 7491 8622 E: info@sunway.edu.my",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Школы бакалавриата: искусств и социальных наук; инженерии и технологий; медицины и наук о жизни; бизнеса и права; глобальных вызовов; образования; гостиничного и туристического менеджмента; математических наук.",
+      "evidence": "Faculty of Arts and Social Sciences Faculty of Engineering and Technology Faculty of Medical and Life Sciences Faculty of Business and Law School of Global Futures & Sustainable Innovation School of Education School of Hospitality and Tourism Management School of Mathematical Sciences",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://sunwayuniversity.edu.my/international",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Sunway University, Суба́нг-Джая, Селангор, Малайзия"
+    }
+  },
+  "source": {
+    "url": "https://sunwayuniversity.edu.my/international",
+    "pages": [
+      {
+        "url": "https://sunwayuniversity.edu.my/international",
+        "contentHash": "sha256:9226757e072b7c73979a242ba9258f7bcb6feb9945a1ade45f425274341d4b9e"
+      },
+      {
+        "url": "https://scholarship.sunway.edu.my/scholarship/sunway-international-bursaries",
+        "contentHash": "sha256:b8b1a1f86348d851b2b610b6fc17d08906d7f1020e4133b7c52b502078006652"
+      },
+      {
+        "url": "https://sunwayuniversity.edu.my/campus-life/academic-calendar",
+        "contentHash": "sha256:de839da3827f52eaba8a88e6bd36c3b7d4f7d29bc3981cf4f71e8c7b28fb9225"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:55e61b9782e61a36493a798edfd817cb6b7880d199d8bbdcf461bfc8a4cd5250",
+    "gpa": "sha256:55e61b9782e61a36493a798edfd817cb6b7880d199d8bbdcf461bfc8a4cd5250",
+    "language": "sha256:55e61b9782e61a36493a798edfd817cb6b7880d199d8bbdcf461bfc8a4cd5250"
+  }
+}

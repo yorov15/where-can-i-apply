@@ -1,0 +1,175 @@
+{
+  "id": "solbridge",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "business"
+  ],
+  "name": {
+    "ru": "SolBridge International School of Business (Корея) — бакалавриат для иностранцев",
+    "orig": "SolBridge International School of Business, Woosong University"
+  },
+  "hostCountry": "KR",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: 12 592 доллара за год, если брать межсеместровые курсы, и от 10 494 без них. Разовые сборы — зачисление 650 долларов и ориентация 158. Общежитие 2 520 в год, питание 896, студенческие сборы 200, страховка 57. Первый год целиком — 17 073 доллара. Стипендии дают 30–70% платы за обучение (в исключительных случаях 100%), но только на обучение и на один семестр; жильё, питание, книги и страховку они не покрывают"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничено: вуз набирает студентов из разных стран и оценивает каждую заявку отдельно, запрета по гражданству нет."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает иностранные дипломы и транскрипты, перечня стран нет."
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году выпуска школы страница приёма не называет."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений страница приёма не называет."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Минимального балла аттестата страница приёма не называет: заявки оценивают отдельно."
+    },
+    "language": {
+      "definedBy": "institution",
+      "evidence": "Proof of English proficiency, such as the IELTS or TOEFL iBT."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Гражданство не ограничено: вуз набирает студентов из разных стран и оценивает каждую заявку отдельно; отдельного запрета по гражданству нет.",
+      "evidence": "SolBridge seeks motivated individuals from diverse social, economic, ethnic, academic and geographic backgrounds, and students who can bring their own diversity and experience into the classroom. Applications are assessed on an individual basis.",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Нужны копии транскриптов и диплома (для бакалавриата — школьного аттестата). Сколько лет школе, страница не говорит.",
+      "evidence": "Copy of transcripts. Copy of diploma/degree certificate.",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Нужен сертификат английского, например IELTS или TOEFL iBT. Минимального балла страница не называет — порог решает вуз.",
+      "evidence": "Proof of English proficiency, such as the IELTS or TOEFL iBT.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Отбор включает собеседование с приёмной командой; письменного вступительного экзамена и SAT/ACT в требованиях нет.",
+      "evidence": "Step 3 Interview with Admissions Team",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за подачу — 50 долларов, невозвратный. Он одинаков для первокурсников и переводов.",
+      "evidence": "Non-refundable application fee of USD 50",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 50,
+        "currency": "USD",
+        "evidence": "Non-refundable application fee of USD 50"
+      }
+    },
+    {
+      "ru": "Плата за обучение — 12 592 доллара за год с межсеместровыми курсами (без них от 10 494). Разово: зачисление 650, ориентация 158. Общежитие 2 520 в год, питание 896, сборы 200, страховка 57.",
+      "evidence": "Enrollment Fee (Onetime fee) $650 $650 Orientation Fee (Onetime fee) $158 $158 Medical Insurance (Yearly) $57 $57 Tuition $5,247 $1,049 $5,247 $1,049 $12,592 Residence $840 $420 $840 $420 $2,520 Meal $448 $448 $896 Activity Fee $100 $100 $200",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Первый год целиком стоит 17 073 доллара, второй — 16 265. Общежитие обязательно оплачивать всё время учёбы, как и питание, страховку и залог.",
+      "evidence": "Total First Year $7,500 $1,469 $6,635 $1,469 $17,073 Total Second Year $6,692 $1,469 $6,635 $1,469 $16,265",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендии дают 30–70% платы за обучение, в исключительных случаях — 100%. Решают в каждом случае отдельно, по английскому, успеваемости и внеучебной активности; стипендия на один семестр.",
+      "evidence": "Admission scholarships are given for tuition only and typically range from 30 - 70% of the cost of tuition. In extraordinary circumstances, a financial tuition grant of 100% may be granted",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендия не покрывает проживание: жильё, питание, книги, страховку, студенческие сборы и остальные расходы студент платит сам.",
+      "evidence": "All scholarships are tuition based. There is no financial aid available for living expenses. This includes the dormitory, costs of meals, books, medical insurance, student activity fees, and other living expenses.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Сроки: весенний приём — до 16 января, осенний — до 15 июля (для заявок из-за пределов Кореи). Год на странице не напечатан, поэтому срок набора 2027 в записи не стоит.",
+      "evidence": "Admissions Deadlines Applications Outside Korea: Spring Intake: January 16, Fall Intake: July 15",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Документы почтой: Office of International Admissions, #320, W7-Woosong Gwan, Woosong University, 171 Dongdaejeon-ro, Dong gu, Daejeon, South Korea 34606. Телефон 042-630-4763.",
+      "evidence": "Admissions Officer Office of International Admissions #320, W7-Woosong Gwan, Woosong University 171 Dongdaejeon-ro, Dong gu Daejeon, South Korea 34606 Phone #: 042-630-4763",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070101",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: SolBridge International School of Business при Woosong University, Тэджон, Корея"
+    }
+  },
+  "source": {
+    "url": "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070101",
+    "pages": [
+      {
+        "url": "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070101",
+        "contentHash": "sha256:ea65cac913f2b7ae2c860135ef435283723a519dc56b943488cc6a1558dc8d25"
+      },
+      {
+        "url": "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070103a",
+        "contentHash": "sha256:9d681d26c6e71125a9c8126296e49e08d76036c76541ea2cc907606ec2447834"
+      },
+      {
+        "url": "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070102a",
+        "contentHash": "sha256:864d7c49b1ae3b354cb2182084005b534ac16ac35491c7beb3cd92b510afefba"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:23ee0c5c3856acedbe7f3f2c4ec687c102ca5261e2e364a67bd8d1323296f93b"
+  }
+}

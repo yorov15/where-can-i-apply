@@ -1,0 +1,162 @@
+{
+  "id": "soka-japan",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "humanities",
+    "social"
+  ],
+  "name": {
+    "ru": "Soka University (Япония) — англоязычный бакалавриат для иностранцев",
+    "orig": "Soka University"
+  },
+  "hostCountry": "JP",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: для поступающих после 2027 года — 1 295 000 иен в год плюс разовый взнос за поступление 200 000, итого 1 495 000 иен за первый год; есть вариант с половинной платой 847 500. Грант для граждан назначенных стран, включая Таджикистан, даёт 200 000 иен при поступлении и 300 000 в год после; скидка Макігучи — 50% платы, если доход семьи ниже 8 000 000 иен. Скидки не покрывают жильё и дорогу, сумм за общежитие на страницах нет"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "гражданство не ограничено: страница прямо пишет, что приём для иностранцев идёт независимо от национальности"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: приём для иностранцев идёт независимо от страны, перечня стран нет."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Требования к числу лет школы страница не называет."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году выпуска школы страница не называет."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений страница приёма не называет."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Минимального среднего балла страница приёма не называет: отбор по документам."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 4.0,
+          "evidence": "Following the introduction of the new TOEFL iBT scoring scale, the following scores are also accepted: - Faculty of International Liberal Arts: 4.0 or above - Department of Green Technology: 3.5 or above"
+        }
+      ],
+      "evidence": "Following the introduction of the new TOEFL iBT scoring scale, the following scores are also accepted: - Faculty of International Liberal Arts: 4.0 or above - Department of Green Technology: 3.5 or above"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Гражданство не ограничено: приём для иностранцев идёт независимо от национальности, обе выбранные программы — для иностранных студентов.",
+      "evidence": "'international students' refers to students admitted through either of the following admissions processes, regardless of nationality",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Английский для англоязычной программы: TOEFL iBT по новой шкале — 4.0 для факультета международных гуманитарных наук. Для кафедры зелёных технологий порог 3.5.",
+      "evidence": "Following the introduction of the new TOEFL iBT scoring scale, the following scores are also accepted: - Faculty of International Liberal Arts: 4.0 or above - Department of Green Technology: 3.5 or above",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Отбор по документам, без вступительного экзамена: путь называется «Document-based Undergraduate Admission for International Students».",
+      "evidence": "Document-based Undergraduate Admission for International Students",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Плата за первый год для поступающих после 2027 года: взнос за поступление 200 000 иен и обучение 1 295 000 — итого 1 495 000. При половинной плате — 847 500. Взнос за поступление берут один раз, в первом семестре.",
+      "evidence": "Admission fee 200,000 JPY 200,000 JPY Tuition 1,295,000 JPY 647,500 JPY Total 1,495,000 JPY 847,500 JPY",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Грант для граждан назначенных стран и регионов: 200 000 иен разово при поступлении и 300 000 иен в год после, до четырёх выплат. Таджикистан в списке есть — вместе с Узбекистаном, Кыргызстаном и Казахстаном.",
+      "evidence": "Korea, Brazil, Malaysia, Singapore, Hong Kong, Cambodia, Laos, Myanmar, Vietnam, Indonesia, Bangladesh, Nepal, Sri Lanka, Mongolia, Uzbekistan, Kyrgyzstan, Kazakhstan, Tajikistan, and all over the African region",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Скидка Макігучи для иностранных студентов: 50% платы, если доход семьи ниже 8 000 000 иен; при доходе 8 000 000 и выше скидки нет. Это грант, возвращать его не нужно.",
+      "evidence": "Below 8,000,000 JPY 50% reduction",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сроки: страница объявляет приём на сентябрь 2026 года; дат набора 2027 на снятых страницах нет, поэтому срок в записи пустой. Подача — онлайн через My Account, документы почтой.",
+      "evidence": "The application guidelines for the September 2026 intake are now available.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Документы и вопросы — International Affairs Office Admissions Section: welcome@soka.ac.jp, +81-42-691-8230.",
+      "evidence": "International Affairs Office Admissions Section Soka University 1-236 Tangi-machi, Hachioji-shi, Tokyo, 192-8577, JAPAN Telephone: +81-42-691-8230",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.soka.ac.jp/en/admissions/application/admission-english-medium/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Soka University, Хатиодзи, Токио, Япония"
+    }
+  },
+  "source": {
+    "url": "https://www.soka.ac.jp/en/admissions/application/admission-english-medium/",
+    "pages": [
+      {
+        "url": "https://www.soka.ac.jp/en/admissions/application/admission-english-medium/",
+        "contentHash": "sha256:ad1ed35fe4ffe2b1dbb4987984f1f54b0616e78b93d56f23e93280f1015790f4"
+      },
+      {
+        "url": "https://www.soka.ac.jp/en/campuslife/fees/",
+        "contentHash": "sha256:439486b20442332925b606ceaa4e7d2333da53b66f34368c372771352724e640"
+      },
+      {
+        "url": "https://www.soka.ac.jp/en/admissions/application/undergraduate/",
+        "contentHash": "sha256:cb34b50ab2595fea92d2506cba44e16927abdd7336e5069c6d1a821e2272fc92"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "kwansei-gakuin",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "social",
+    "humanities"
+  ],
+  "name": {
+    "ru": "Kwansei Gakuin University (Япония) — англоязычный бакалавриат School of International Studies",
+    "orig": "Kwansei Gakuin University, School of International Studies"
+  },
+  "hostCountry": "JP",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: 1 028 000 иен в год плюс взнос за поступление 200 000 и 235 000 за учебные материалы — итого 1 463 000 иен за первый год (цифры для набора 2026; на 2027 год вуз их ещё не утвердил). Взнос за экзамен 15 000 иен. Скидка для иностранцев есть у всех: 25% от установленной суммы первокурсникам с подходящим статусом проживания, 100% — за исключительные результаты экзамена. Оценка жизни в Японии по странице — 120 000 иен в месяц, включая квартиру; жильё и дорогу скидка не покрывает"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничено: подавать могут живущие в Японии и за границей, запрета по гражданству нет."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает 12 лет образования в зарубежном учреждении, перечня стран нет."
+    },
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants must be at least 18 years of age at the time of enrollment and have completed or are expected to complete their 12 years of formal education by March 20 27 at an educational institution overseas."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "have completed or are expected to complete their 12 years of formal education by March 20 27 at an educational institution overseas"
+    },
+    "age": {
+      "min": 18,
+      "evidence": "Applicants must be at least 18 years of age at the time of enrollment"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Проходного среднего балла страница не называет: отбор по документам и результатам экзамена."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 6.0,
+          "evidence": "A minimum score of TOEFL iBT® TEST 71*, TOEIC® L&R TEST 730, IELTS 6.0, and EIKEN pre-first grade or higher ."
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 71,
+          "evidence": "A minimum score of TOEFL iBT® TEST 71*, TOEIC® L&R TEST 730, IELTS 6.0, and EIKEN pre-first grade or higher ."
+        }
+      ],
+      "evidence": "A minimum score of TOEFL iBT® TEST 71*, TOEIC® L&R TEST 730, IELTS 6.0, and EIKEN pre-first grade or higher ."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Гражданство не ограничено: подавать могут и живущие в Японии, и живущие за границей; отдельного запрета по гражданству нет.",
+      "evidence": "Applicants Both Residing in and Outside Japan can apply",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Нужно 12 лет школьного образования за границей и 18 лет на момент зачисления. У таджикской школы 11 лет, поэтому этот пункт надо обсудить с приёмной комиссией до подачи — вуз пишет, что рассматривает и иностранные периоды обучения по отдельности.",
+      "evidence": "have completed or are expected to complete their 12 years of formal education by March 20 27 at an educational institution overseas",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Английский: TOEFL iBT 71, TOEIC 730, IELTS 6.0 или EIKEN pre-1. Сертификат должен быть сдан не раньше чем за два года до подачи; TOEFL Home Edition не принимают. Для сдавших TOEFL после 21 января 2026 года балл считается по прежней шкале.",
+      "evidence": "A minimum score of TOEFL iBT® TEST 71*, TOEIC® L&R TEST 730, IELTS 6.0, and EIKEN pre-first grade or higher .",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Отбор по документам, без письменного экзамена: для английского пути указано «Document Screening Only». Собеседование на японском есть только у японского пути.",
+      "evidence": "Document Screening Only",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за экзамен — 15 000 иен, невозвратный; при переводе из-за границы банк берёт ещё 2 500 иен, итого 17 500.",
+      "evidence": "5. Entrance Examination Fee 15,000 Yen",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 15000,
+        "currency": "JPY",
+        "evidence": "5. Entrance Examination Fee 15,000 Yen"
+      }
+    },
+    {
+      "ru": "Плата за первый год: поступление 200 000 иен, обучение 1 028 000, учебные материалы 235 000 — итого 1 463 000 иен. Эти цифры для набора 2026; на 2027 год вуз их ещё не утвердил. Отдельно около 25 500 иен членских и кооперативных сборов.",
+      "evidence": "Admission Fee 200,000 - - - Tuition (Annual) 1,028,000 1,188,000 1,188,000 1,188,000 Enhancement Fee 235,000 275,000 275,000 275,000 Total 1,463,000 1,463,000 1,463,000 1,463,000",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Скидка первокурсникам: 25% от установленной суммы получают все первокурсники с подходящим статусом проживания, 100% — за исключительные результаты вступительного экзамена. Скидка на год, выплачивается раз в год осенью.",
+      "evidence": "All First- year st udents who meet certain qualifications including the eligible status of residence*1 will be offered 25 or 100% of the standard scholarship amount*2.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Со второго курса есть стипендия за успеваемость: 25–100% установленной суммы, отбор по 10% лучших оценок прошлого года.",
+      "evidence": "25% to 100% of the set amount of tuition for each School",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Оценка жизни в Японии по странице: квартира 60 000 иен в месяц, страховка 3 000, еда 30 000, книги 7 000, прочее 20 000 — всего 120 000 иен в месяц. Это оценка вуза, а не гарантированная стоимость.",
+      "evidence": "Housing (Apartment) 60,000 Health Insurance 3,000 Food 30,000 Books 7,000 Miscellaneous Expenses 20,000 Total 120,000",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Приём только на апрель 2027, сентябрьского набора у школы нет. Окна подачи — 25 августа–1 сентября 2026 и 5–12 ноября 2026, то есть сроки 2026 года; поэтому срок в записи пустой. Результаты — 2 октября 2026 и 22 января 2027.",
+      "evidence": "Application Period First Examination Tuesday, August 25 - Tuesday, September 1, 2026 Japan Time Second Examination Thursday, November 5 - Thursday, November 12, 2026 Japan Time",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Подача через онлайн-систему TAO. Вопросы — kgusis@kwansei.ac.jp, +81-798-54-6072.",
+      "evidence": "Please contact the SIS office if you have any inquiries concerning the admission process (kgusis[@]kwansei.ac.jp).",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admissions-office.net/en/portal/university_recruitments/15580",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Kwansei Gakuin University, школа международных исследований, Нисиномия, Япония"
+    }
+  },
+  "source": {
+    "url": "https://www.kwansei.ac.jp/en/academics/undergraduate/international-studies/admission.html",
+    "pages": [
+      {
+        "url": "https://www.kwansei.ac.jp/en/academics/undergraduate/international-studies/admission.html",
+        "contentHash": "sha256:fb3f944e023d8108564dbfd63f653e94ea0947b44083cbb25b610cfbccada528"
+      },
+      {
+        "url": "https://www.kwansei.ac.jp/en/admissions-aid/financial-information.html",
+        "contentHash": "sha256:478dcb38f4d78cc162d36376bd97d6633eef18d6aad280d8f1599055e8fe301f"
+      },
+      {
+        "url": "https://www.kwansei.ac.jp/en/assets/International_Admission_2027_Application_Handbook.pdf",
+        "contentHash": "sha256:2ef3bd3bf1ad5e30a3ea023862dd112caf4255dc8829ddd8cc8c8e8ec01091c9"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}

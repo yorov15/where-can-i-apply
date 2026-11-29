@@ -1,0 +1,203 @@
+{
+  "id": "aurak",
+  "status": "published",
+  "kind": "university",
+  "majors": [
+    "cs",
+    "engineering",
+    "natural",
+    "business",
+    "social",
+    "arts"
+  ],
+  "name": {
+    "ru": "Американский университет Рас-эль-Хаймы (AURAK) — приём иностранцев на бакалавриат",
+    "orig": "American University of Ras Al Khaimah (AURAK)"
+  },
+  "hostCountry": "AE",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное и считается за кредитный час: на большинстве программ 2 495 дирхамов за кредит (30 130 за семестр при 12–16 кредитах), на архитектуре, ИИ, биотехнологии, компьютерной и инженерии — 2 620 за кредит (31 645 за семестр). Взнос за подачу 400 дирхамов невозвратный. Скидки за школьные оценки дают 15–70% платы, но только поступающим на первый курс и по конкурсу, а сохранять их надо средним баллом. Жильё платное: одноместная комната 11 000–12 100 дирхамов за семестр, место в общей 5 600–6 600, плюс 315 дирхамов за коммунальные услуги. Дорога не покрывается"
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничено: страница приёма открыта для иностранных аттестатов и не называет гражданство условием."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страна школы не ограничена: вуз принимает аттестаты не-эмиратских школьных программ и пересчитывает оценки."
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Ограничения по году выпуска школы страница не называет."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений страница приёма не называет."
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "Non UAE Curriculum The University Recognizes all the other certificates and converts their grades to the equivalent grade."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 5.0,
+          "evidence": "Academic IELTS 5.0"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 61,
+          "evidence": "TOEFL - Internet Based 61"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 80,
+          "evidence": "Duolingo English Test 80"
+        }
+      ],
+      "evidence": "English Proficiency Name of Exam Score Academic IELTS 5.0 TOEFL - Paper based 500 TOEFL - Internet Based 61 Oxford Online Placement Test (OOPT) completed at AURAK Campus Successfully pass the test with the required score Duolingo English Test 80"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Гражданство не названо ограничением: вуз прямо принимает не-эмиратские школьные программы и пересчитывает их оценки в эквивалент. Отдельного перечня стран и запрета для граждан Таджикистана на страницах нет.",
+      "evidence": "The University Recognizes all the other certificates and converts their grades to the equivalent grade.",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Сколько лет школы нужно, страница не говорит. Для не-эмиратских аттестатов вуз пересчитывает оценки в эквивалент; отдельного правила про 11-летнюю школу нет — это надо спросить у приёмной комиссии.",
+      "evidence": "Non UAE Curriculum The University Recognizes all the other certificates and converts their grades to the equivalent grade.",
+      "field": "schoolYears",
+      "kind": "note"
+    },
+    {
+      "ru": "Инженерным и компьютерным программам нужен школьный балл 80% и выше по математике и физике (химическим — по математике и химии) либо сдача теста Accuplacer по этим предметам. Это предметный порог, а не средний балл аттестата.",
+      "evidence": "Students must achieve 80% or higher in Mathematics and Physics in high school, or pass the Accuplacer test in these subjects except for Chemical Engineering students must achieve 80% or higher in Mathematics and Chemistry in high school, or pass the Accuplacer test in these subjects",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Для бизнес-программ на эмиратской школьной программе нужен балл 70%, для инженерных — 75–80% в зависимости от трека. Не-эмиратские аттестаты пересчитываются в эквивалент, поэтому эти проценты таджикскому абитуриенту в анкете не выставляются.",
+      "evidence": "All Business Programs UAE Curriculum Elite Track 70% UAE Curriculum Advanced (Scientific) 70% UAE Curriculum General (Literary) 70%",
+      "field": "gpa",
+      "kind": "note"
+    },
+    {
+      "ru": "Английский: IELTS 5.0, TOEFL iBT 61 (бумажный 500) или Duolingo 80. Вместо сертификата можно сдать внутренний тест OOPT в кампусе.",
+      "evidence": "Academic IELTS 5.0 TOEFL - Paper based 500 TOEFL - Internet Based 61 Oxford Online Placement Test (OOPT) completed at AURAK Campus Successfully pass the test with the required score Duolingo English Test 80",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Плата за обучение — за кредитный час: на большинстве программ 2 495 дирхамов за кредит, 30 130 дирхамов за семестр при нагрузке 12–16 кредитов (свыше 16 — 1 960 за кредит). На архитектуре, ИИ, биотехнологии, компьютерной и инженерии — 2 620 за кредит и 31 645 за семестр.",
+      "evidence": "All undergraduate programs except below programs 2,495 Per CH 30,130 1,960 Per CH Per Semester Architecture 2,620 Per CH 31,645 2,055 Per CH Per Semester",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Взнос за подачу — 400 дирхамов, разово и невозвратно. Отдельный взнос за бронь места 4 000 дирхамов тоже невозвратный, но зачитывается в плату первого семестра.",
+      "evidence": "Application 400 One time, non refundable Seat Reservation Fee* 4,000 One time, non refundable",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 400,
+        "currency": "AED",
+        "evidence": "Application 400 One time, non refundable"
+      }
+    },
+    {
+      "ru": "Жильё в кампусе платное: одноместная большая комната 12 100 дирхамов за семестр, маленькая 11 000, место в общей — 6 600 или 5 600. Плюс 315 дирхамов за коммунальные услуги и возвратный залог 2 000.",
+      "evidence": "AURAK Students Amount (AED - Fall) Amount (AED - Spring) Amount (AED - Summer) Large Single Room 12,100 12,100 4,235 Small Single Room 11,000 11,000 3,850 Large Sharing Room 6,600 6,600 2,310 Small Sharing Room 5,600 5,600 1,960",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендии за школьные оценки: грант 15% (по рассмотрению), факультетская 20% при среднем 90%, декана 30% при 94%, проректорская 40% при 97%, президентская 70% при 99% и IELTS 7.0. Чтобы сохранить скидку, нужен средний балл от 2,75 до 3,75 из 4.",
+      "evidence": "One year Grant - 15% Granted Upon Review 2.75 Faculty Scholarship - 20% Highschool - Min. 90% 3.25 Deans Scholarship - 30% Highschool - Min. 94% 3.4 Provost Scholarship - 40% Highschool - Min. 97% 3.6 Presidential Scholarship - 70% Highschool - Min. 99% and IELTS Academic 7.0 or equivalent 3.75",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Скидки дают только поступающим на первый курс и по конкурсу, а не всем зачисленным.",
+      "evidence": "The scholarships and tuition reductions indicated below are only available to eligible, incoming first-year students on a competitive basis.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Срок приёма на странице назван только для осени 2025: заявки до 15 сентября. Набора 2027 на страницах нет, поэтому срок в записи пустой — смотри расписание приёмной комиссии.",
+      "evidence": "September 15 AURAK Admissions Application Deadline",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Вопросы приёма — admissions@aurak.ac.ae, +971 7 246 8888. Стипендиальный офис — +971 7 246 8851.",
+      "evidence": "admissions@aurak.ac.ae",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://aurak.ac.ae/admissions/entry-criteria/admission-requirements",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: American University of Ras Al Khaimah, Рас-эль-Хайма, ОАЭ"
+    }
+  },
+  "source": {
+    "url": "https://aurak.ac.ae/admissions/entry-criteria/admission-requirements",
+    "pages": [
+      {
+        "url": "https://aurak.ac.ae/admissions/entry-criteria/admission-requirements",
+        "contentHash": "sha256:a1b7f8649d90de02e7f41bb1cb96522e53da3703311eaf1b48f5767fc8dec746"
+      },
+      {
+        "url": "https://aurak.ac.ae/admissions/scholarship",
+        "contentHash": "sha256:9f544010fd9d716db9d3e34cbaed2f04d5fbe4635e6e642d9554358267e143e8"
+      },
+      {
+        "url": "https://aurak.ac.ae/admissions/entry-criteria/important-dates",
+        "contentHash": "sha256:ea516036b4f1ec2879c34acf3e8d7520019f78e225379151f5c7af63f083f3a5"
+      },
+      {
+        "url": "https://aurak.ac.ae/admissions/entry-criteria/tuition-fees",
+        "contentHash": "sha256:6771b533fe25b64a2f30748e2fb327a7b86465abea8875e8bc8c9feb7c620dfd"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:53a93e625d49114df04940772db719109e9bc7f05f467e6f19037d23bdfcd84b"
+  }
+}
