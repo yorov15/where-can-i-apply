@@ -1,0 +1,210 @@
+{
+  "id": "aud-dubai",
+  "status": "published",
+  "kind": "university",
+  "name": {
+    "ru": "Американский университет в Дубае (ОАЭ): бакалавриат для иностранцев",
+    "orig": "American University in Dubai"
+  },
+  "hostCountry": "AE",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Обучение платное: полную сумму нужно внести не позднее чем за месяц до начала семестра. Взнос за подачу — 420 дирхамов (невозвратный), депозит за место — 5 000 дирхамов (невозвратный, засчитывается в оплату обучения). Есть частичные и полные стипендии по конкурсу: стипендия имени шейха Мохаммеда требует среднего не ниже 90% и учитывает нужду, а стипендия Gebran Tueni покрывает 100% обучения, общежитие и визу для двух граждан Ливана. Перелёт на страницах не упоминается."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Гражданство не ограничивают: на страницах приёма деления по стране гражданства нет, для иностранных нерезидентов отдельно описан порядок студенческой визы."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Страну школы не ограничивают: списка стран или запрета по стране школы на страницах приёма нет. Иностранный аттестат нужно легализовать и получить справку об эквивалентности Минобра ОАЭ. Смотрели страницы приёма, стипендий, календаря, визы и платежей."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Числа лет школьного обучения не называют: нужен аттестат и официальный табель за последние три года, отдельной планки «не меньше N лет» нет. Смотрели все пять страниц снимка."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Год выпуска не ограничивают: требования к году окончания школы на страницах приёма нет, просят табель за последние три года."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-11-29",
+      "note": "Возрастных ограничений нет: ни на странице приёма, ни на страницах стипендий, календаря, визы и платежей возраст абитуриента не упоминается. Смотрели все пять страниц снимка."
+    },
+    "gpa": {
+      "definedBy": "institution",
+      "evidence": "Required averages vary by school systems. Students should consult AUD's Admissions Office for pertinent requirements."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 6.5,
+          "evidence": "To be admitted to any of AUD undergraduate programs, applicants must submit the below scores prior to the start of the semester: IELTS Academic 6.5 or TOEFL iBT 79 or TOEFL ITP 550"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 79,
+          "evidence": "To be admitted to any of AUD undergraduate programs, applicants must submit the below scores prior to the start of the semester: IELTS Academic 6.5 or TOEFL iBT 79 or TOEFL ITP 550"
+        }
+      ],
+      "evidence": "To be admitted to any of AUD undergraduate programs, applicants must submit the below scores prior to the start of the semester: IELTS Academic 6.5 or TOEFL iBT 79 or TOEFL ITP 550"
+    },
+    "exam": {
+      "alternative": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": 560,
+          "evidence": "Math Requirements Students must demonstrate the minimal standards of proficiency in mathematics by submitting any of the below scores (per chosen program of study) or by passing the Math placement test at AUD* Test/Program Engineering, Biology BBA, B.Arch BFA (Interior Design Visual Comm), BA (International Studies, Psychology) BCIS SAT** 590 560 560"
+        }
+      ],
+      "evidence": "Math Requirements Students must demonstrate the minimal standards of proficiency in mathematics by submitting any of the below scores (per chosen program of study) or by passing the Math placement test at AUD* Test/Program Engineering, Biology BBA, B.Arch BFA (Interior Design Visual Comm), BA (International Studies, Psychology) BCIS SAT** 590 560 560"
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Для зачисления нужен IELTS Academic 6.5, TOEFL iBT 79 или TOEFL ITP 550; результаты подают до начала семестра.",
+      "evidence": "To be admitted to any of AUD undergraduate programs, applicants must submit the below scores prior to the start of the semester: IELTS Academic 6.5 or TOEFL iBT 79 or TOEFL ITP 550",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "С IELTS 6.0, TOEFL iBT 68 или TOEFL ITP 520 всё равно зачисляют, но с обязательным ENGL100 (Developmental English).",
+      "evidence": "Students who achieve a minimum score of 6 on Academic IELTS or 68 on TOEFL iBT or 520 on TOEFL ITP will still be accepted as degree candidates and will be enrolled in ENGL100: Developmental English",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "SAT Math: 590 для инженерных программ и биологии, 560 для бизнеса, архитектуры, дизайна, искусств, международных отношений, психологии и коммуникаций.",
+      "evidence": "Math Requirements Students must demonstrate the minimal standards of proficiency in mathematics by submitting any of the below scores (per chosen program of study) or by passing the Math placement test at AUD* Test/Program Engineering, Biology BBA, B.Arch BFA (Interior Design Visual Comm), BA (International Studies, Psychology) BCIS SAT** 590 560 560",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "Вместо SAT можно сдать внутренний Math placement test AUD.",
+      "evidence": "or by passing the Math placement test at AUD*",
+      "field": "exam",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Для инженерных программ нужны хорошие оценки по математике, физике и одному естественному предмету; выпускникам школ Минобра ОАЭ — средние по предметам: Elite 75%, Advanced 80%, General 90% (последних рассматривают в индивидуальном порядке).",
+      "evidence": "Additional Admissions Requirements for the Engineering Programs In addition to satisfying the above requirements, Engineering applicants must fulfill the below requirements: Demonstrate good academic standing of secondary school coursework in Math, Physics, and one Science subject (e.g., Chemistry or Biology). Students graduating with the UAE Ministry of Education high school diploma should fulfill the below high school subject average requirements: MOE track Minimum subject average requirement Elite 75% Advanced 80% General 90% (to be admitted on a case-by-case basis)",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Нужен официальный заверенный школьный табель за последние три года с хорошей успеваемостью.",
+      "evidence": "An official attested high school/secondary school transcript covering the last three years and reflecting a good academic standard.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Аттестат и табели, полученные за рубежом, нужно заверить в Минобре страны, МИД страны и посольстве ОАЭ — или в Минобре страны, посольстве страны учёбы в ОАЭ и МИД ОАЭ.",
+      "evidence": "High school diplomas and grade 12 transcripts obtained abroad must be attested by: 1. Ministry of Education of home country 2. Ministry of Foreign Affairs of home country 3. U.A.E. Embassy in home country OR 1. Ministry of Education of home country 2. Embassy of the country of study in the U.A.E. 3. U.A.E. Ministry of Foreign Affairs",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Нужна справка об эквивалентности аттестата от Минобра ОАЭ; исключение — выпускники школ по системе ОАЭ.",
+      "evidence": "Equivalency letter is required from the U.A.E. Ministry of Education for all students except students who graduated from a school following UAE Ministry System",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Нужны копия паспорта, копия визы резидента ОАЭ, Emirates ID с двух сторон и Health History Form, подписанная и заверенная врачом.",
+      "evidence": "Passport photocopy with validity page (and Ethbara page for UAE nationals) Photocopy UAE Residency Visa Photocopy Emirates ID (both sides) Army Exemption Letter (for UAE nationals) Completed Health History Form . This form must be signed and stamped by a Physician.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 420 дирхамов, невозвратный.",
+      "evidence": "Non-refundable application fee of AED 420",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 420,
+        "currency": "AED",
+        "evidence": "Non-refundable application fee of AED 420"
+      }
+    },
+    {
+      "ru": "После зачисления нужен невозвратный депозит за место — 5 000 дирхамов; он полностью засчитывается в оплату обучения.",
+      "evidence": "A reservation deposit (non-refundable) of AED 5,000, which is fully applied toward tuition, is required upon acceptance for admission.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Иностранцу-нерезиденту нужна резидентская виза ОАЭ; её можно оформить под спонсорством AUD, медицинская страховка входит.",
+      "evidence": "If you are an international non-resident planning to study at AUD, you are required to obtain a UAE Residence Visa. Students have the option to apply for a Residence Visa under AUD sponsorship which also includes coverage for medical insurance.",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.aud.edu/admissions/undergraduate/undergraduate-admissions/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Американский университет в Дубае (AUD)."
+    }
+  },
+  "source": {
+    "url": "https://www.aud.edu/admissions/undergraduate/undergraduate-admissions/",
+    "pages": [
+      {
+        "url": "https://www.aud.edu/admissions/undergraduate/undergraduate-admissions/",
+        "contentHash": "sha256:7d547ab1633ab581a1cd3146461c5063d8a14e0e15f61327b37a1bdb84112766"
+      },
+      {
+        "url": "https://www.aud.edu/admissions/scholarships/",
+        "contentHash": "sha256:fdf82e9b3cbd4b76c9b918b28b1c8249e71dd1dd4fa7e543fb5e402f054ca044"
+      },
+      {
+        "url": "https://www.aud.edu/admissions/academic-calendar-and-application-deadlines/",
+        "contentHash": "sha256:d079e8aa6fe56a3caa08dfb2f47c3764e01a62bdf330ed23f72594662ae0dcbb"
+      },
+      {
+        "url": "https://www.aud.edu/admissions/prospective-students/visa-information/",
+        "contentHash": "sha256:1f4f1821827366254b9272cb5c3c89e470da5380f78fe9dae11bf38b7c5910df"
+      },
+      {
+        "url": "https://aud.edu/university-overview/administrative-offices/office-of-finance/payment-policies/",
+        "contentHash": "sha256:089415994ab0383ab7258deb77c461a55c82c54d228d6f0e3e96670057b817a1"
+      }
+    ],
+    "lastVerified": "2026-11-29",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
