@@ -1,0 +1,55 @@
+# Новое объявление — раз в день, на машине GitHub.
+#
+# Стипендия, объявленная на один цикл, на новый набор выходит отдельной
+# страницей: старая не меняется, и ежедневное слежение молчит. Робот
+# смотрит список объявлений раздела (tools/sources.toml, таблица
+# newAnnouncement) и при находке заводит Issue — GitHub присылает письмо.
+# Раз в день, а не в неделю: приём иногда открыт меньше месяца.
+# В карточки робот ничего не пишет.
+name: Новое объявление
+
+on:
+  schedule:
+    # 05:40 UTC — 10:40 в Душанбе.
+    - cron: "40 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  announcements:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Поискать новое объявление в разделах
+        id: scan
+        run: python -m tools.announcements --out report.md
+
+      # Закрывать Issue можно только после полной проверки: если раздел не
+      # открылся, пустой отчёт ничего не значит.
+      - name: Завести, обновить или закрыть Issue
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCAN: ${{ steps.scan.outcome }}
+        run: |
+          title="Новое объявление о приёме: пора обновить карточку"
+          number=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -s report.md ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file report.md
+            else
+              gh issue create --title "$title" --body-file report.md
+            fi
+          elif [ -n "$number" ] && [ "$SCAN" = success ]; then
+            gh issue close "$number" --comment "Объявлений новее записанных в источниках в разделах нет."
+          fi
