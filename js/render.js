@@ -550,12 +550,12 @@ export const programHref = (id) => `#program/${encodeURIComponent(id)}`;
 // фокус возвращаем на ту же кнопку: иначе с клавиатуры человек оказывается в начале.
 export function planButton(id, plan) {
   const inPlan = plan.ids.includes(id);
-  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? '✓ В моём пути' : 'В мой путь');
+  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? '✓ В моём плане' : 'В мой план');
   mark.type = 'button';
   mark.setAttribute('aria-pressed', String(inPlan));
   if (!inPlan && plan.ids.length >= plan.limit) {
     mark.disabled = true;
-    mark.textContent = `В пути уже ${plan.ids.length}`;
+    mark.textContent = `В плане уже ${plan.ids.length}`;
     mark.title = 'Убери одну цель из «Моего плана», чтобы добавить другую.';
   }
   mark.addEventListener('click', () => {

@@ -350,7 +350,7 @@ export function renderToday(root, props) {
       const page = el('header', 'page-heading');
       page.append(el('h2', null, 'Мой план'));
       root.append(page, pathNav('today'),
-        el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в пути будет хотя бы одна программа.'), entry);
+        el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в плане будет хотя бы одна программа.'), entry);
       return;
     }
     box.append(statement, entry);
@@ -381,12 +381,12 @@ export function renderToday(root, props) {
     const week = el('details', 'fold');
     week.append(el('summary', null, `Вся неделя · ${model.doneCount} из ${model.tasks.length}`), weekList(model, props));root.append(week);
   }
-  if(props.weekly?.workBacklog)root.append(el('p','route-detail',`Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Моём пути».`));
+  if(props.weekly?.workBacklog)root.append(el('p','route-detail',`Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Моём плане».`));
   // Статус заявок уже в строках целей; здесь — уровень экзаменов и все даты.
   const reference = el('details', 'fold');reference.append(el('summary', null, 'Уровень и даты'));
   for(const block of [levelBlock(model), datesBlock(model), model.goals.length ? null : applicationsBlock(model)])if(block)reference.append(block);
   if(reference.children.length>1)root.append(reference);
-  const more = el('button', 'button button-quiet', 'Открыть весь путь');
+  const more = el('button', 'button button-quiet', 'Открыть весь план');
   more.type = 'button';
   more.addEventListener('click', handlers.onOpenRoute);
   root.append(more);

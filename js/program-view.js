@@ -308,7 +308,7 @@ export function renderProgram(root, props) {
   root.append(exactBlock(view, model));
 
   const next = el('section', 'program-plan');
-  next.append(el('h3', 'program-section', 'Добавь в свой путь'));
+  next.append(el('h3', 'program-section', 'Добавь в свой план'));
   next.append(el('p', 'route-detail', plan.ids.includes(id)
     ? 'Программа в твоём плане. Сроки и дела — в «Моём плане», первым разделом «Сегодня».'
     : 'Срок и дела по этой программе появятся в «Моём плане».'));
