@@ -3,30 +3,31 @@ import assert from 'node:assert/strict';
 import { activeTab } from '../js/tabbar.js';
 import { routeSection } from '../js/route-view.js';
 
-test('«Каталог» активен на итоге и в каталоге', () => {
-  assert.equal(activeTab('#programs'), 'answer');
-  assert.equal(activeTab('#programs-x'), 'answer');
+test('программы, анкета и страницы программ — вкладка «Программы»', () => {
+  assert.equal(activeTab('#programs'), 'programs');
+  assert.equal(activeTab('#profile'), 'programs');
+  assert.equal(activeTab('#program/x'), 'programs');
+  assert.equal(activeTab('#countries'), 'programs');
+  assert.equal(activeTab('#country/jp'), 'programs');
 });
 
-test('на экране маршрута активен «Мой путь»', () => {
-  assert.equal(activeTab('#route'), 'route');
-  assert.equal(activeTab('#route/applications'), 'route');
+test('«Сегодня», дела и цели — вкладка «Мой план»', () => {
+  assert.equal(activeTab('#today'), 'plan');
+  assert.equal(activeTab('#today/work/test-id'), 'plan');
+  assert.equal(activeTab('#route/applications'), 'plan');
+  assert.equal(activeTab('#plan/goals'), 'plan');
 });
 
-test('«Сегодня» — часть «Моего пути»', () => {
-  assert.equal(activeTab('#today'), 'route');
-  assert.equal(activeTab('#start'), 'route');
-  assert.equal(activeTab('#today/work/test-id'), 'route');
+test('файлы и «Я» — вкладка «Я»', () => {
+  assert.equal(activeTab('#route/files'), 'me');
+  assert.equal(activeTab('#me'), 'me');
+  assert.equal(activeTab('#me/settings'), 'me');
 });
 
 test('на главной вкладка горит, только если у человека есть цели', () => {
   assert.equal(activeTab(''), null);
-  assert.equal(activeTab('', 'route'), 'route');
-  assert.equal(activeTab('#program/x'), 'answer');
-});
-
-test('анкета не выдаётся за открытую вкладку каталога', () => {
-  assert.equal(activeTab('#profile'), 'profile');
+  assert.equal(activeTab('', 'plan'), 'plan');
+  assert.equal(activeTab('#start'), null);
 });
 
 test('ссылки на разделы пути открывают нужный слой, неизвестная ссылка возвращает работы', () => {

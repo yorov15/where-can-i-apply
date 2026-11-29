@@ -1,20 +1,22 @@
-// Четыре раздела сайта: Подобрать (анкета), Каталог (программы и конкурсы),
-// Мой путь (Сегодня и дела по целям) и Справка (вопросы, словарь,
-// конфиденциальность). На телефоне это нижняя панель: большой палец достаёт
-// до низа экрана. Та же панель стоит на отдельных страницах, там вкладки —
-// обычные ссылки на index.html. Решение Мурода 26.11.2026, этап 2.
+// Три раздела сайта: Программы (анкета, каталог, страны, конкурсы), Мой план
+// (Сегодня и дела по целям) и Я (профиль, файлы, настройки). Справка — не
+// вкладка, а ссылка «?» рядом с кнопкой темы. На телефоне это нижняя панель:
+// большой палец достаёт до низа экрана. Та же панель стоит на отдельных
+// страницах, там вкладки — обычные ссылки на index.html. Решение Мурода
+// 29.11.2026, этап 1 перестройки.
 //
 // Выбор вкладки — чистая функция, она покрыта тестом. setupTabbar только
 // слушает нажатия и, как вся работа с DOM в проекте, тестами не покрыта.
 
 // home — вкладка для пустого адреса: у вернувшегося с целями там «Сегодня»,
-// то есть «Мой путь», а у нового человека — главная, где вкладка не горит.
+// то есть «Мой план», а у нового человека — главная, где вкладка не горит.
 export function activeTab(hash, home = null) {
   if (!hash) return home;
-  if (hash === '#profile') return 'profile';
-  if (hash === '#start' || hash === '#today' || hash.startsWith('#today/')) return 'route';
-  if (hash === '#route' || hash.startsWith('#route/')) return 'route';
-  return 'answer';
+  if (hash === '#start') return null;
+  if (hash === '#me' || hash.startsWith('#me/') || hash === '#route/files') return 'me';
+  if (hash.startsWith('#plan') || hash === '#today' || hash.startsWith('#today/')) return 'plan';
+  if (hash === '#route' || hash.startsWith('#route/')) return 'plan';
+  return 'programs';
 }
 
 // bar — сама панель; hash и bucket говорят, что сейчас на экране;
@@ -33,8 +35,6 @@ export function setupTabbar({ bar, hash, go, watch, home = () => null }) {
 
   for (const tab of tabs) {
     tab.addEventListener('click', (event) => {
-      // «Справка» — отдельная страница: ссылка работает сама.
-      if (tab.dataset.tab === 'help') return;
       event.preventDefault();
       go(tab.dataset.tab);
       sync();

@@ -100,7 +100,7 @@ test('метка шага: что закроет вуз, что человек',
   assert.equal(stepTag({ code: 'language.score-missing', status: 'unknown' }), 'Проверить');
 });
 
-test('адрес программы подсвечивает вкладку «Куда можно»', () => {
-  assert.equal(activeTab('#program/kaist'), 'answer');
-  assert.equal(activeTab('#programs'), 'answer');
+test('адрес программы подсвечивает вкладку «Программы»', () => {
+  assert.equal(activeTab('#program/kaist'), 'programs');
+  assert.equal(activeTab('#programs'), 'programs');
 });
