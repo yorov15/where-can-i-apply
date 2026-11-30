@@ -6,17 +6,20 @@
 ## Прогресс
 
 ```
-статусы {'ok': 41, 'blocked': 66, 'rejected': 121, 'empty': 46}
-fit {'B': 40, 'A': 1} страны {'MY': 4, 'PH': 2, 'IN': 7, 'BD': 2, 'KR': 4, 'ID': 1, 'TW': 8, 'TH': 8, 'LK': 3, 'JP': 1, 'VN': 1}
+статусы {'ok': 49, 'blocked': 151, 'rejected': 192, 'empty': 63}
+fit {'B': 47, 'A': 2} страны {'MY': 4, 'PH': 3, 'IN': 9, 'BD': 6, 'KR': 4, 'ID': 1, 'TW': 8, 'TH': 9, 'LK': 3, 'JP': 1, 'VN': 1}
 ```
 
-Подходящие (41): umpsa-malaysia, usim, utem-malaysia, unimas-malaysia, feu-philippines,
-silliman-philippines, jmi-india, jnu-india, panjab-india, uohyd-india, galgotias, symbiosis,
-vit, buet-bangladesh, north-south-bangladesh, kongju, pukyong, kyungsung, tongmyong,
-ui-indonesia, nchu-taiwan, nsysu-taiwan, ishou-university, ming-chuan-university,
-tamkang-university, tunghai-university, niu-taiwan, ntou-taiwan, ku-thailand, cmu-thailand,
-bangkok-bu, naresuan-nuic, sripatum-spuic, stamford-th, assumption-au, payap-thailand,
-colombo-srilanka, jayewardenepura-srilanka, south-eastern-srilanka, aizu-japan, tdtu-vietnam.
+Подходящие (49): umpsa-malaysia, usim, utem-malaysia, unimas-malaysia, feu-philippines,
+silliman-philippines, tup-philippines, jmi-india, jnu-india, panjab-india, uohyd-india,
+galgotias, symbiosis, vit, allahabad-univ, kerala-univ, buet-bangladesh,
+north-south-bangladesh, aust-bangladesh, diu-bangladesh, green-bangladesh, stamford-bd,
+kongju, pukyong, kyungsung, tongmyong, ui-indonesia, nchu-taiwan, nsysu-taiwan,
+ishou-university, ming-chuan-university, tamkang-university, tunghai-university,
+niu-taiwan, ntou-taiwan, ku-thailand, cmu-thailand, bangkok-bu, naresuan-nuic,
+sripatum-spuic, stamford-th, assumption-au, payap-thailand, kbu-kasem-bundit,
+colombo-srilanka, jayewardenepura-srilanka, south-eastern-srilanka, aizu-japan,
+tdtu-vietnam.
 
 По странам без подходящих: BN, SG, PK, MN — причины в jsonl (цены выше потолка,
 только местный язык, 403/Incapsula, нет страниц с ценой).
@@ -39,7 +42,7 @@ PDF-проспект BUET для иностранцев, JASSO-список ан
 - Запись: команда «записать» (та же, что в задании), `docs/candidates-2026-11-29-d.jsonl`.
 - Сборка `tools.build`, `node --test` и Python-тесты не запускались.
 
-Записи собирали 21 подагент по странам; главная сессия проверяла цитаты и писала jsonl.
+Записи собирали подагенты по странам; главная сессия проверяла цитаты и писала jsonl.
 
 ## Git
 
