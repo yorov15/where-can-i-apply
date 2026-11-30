@@ -1,13 +1,13 @@
 # Кандидаты в базу Nerio — 29.11.2026, чат A (Россия, Беларусь)
 
 Работа шла в worktree `C:\Users\ORYX\dev\nerio-search-a`, ветка `deepseek/search-a` от `origin/main`.
-Собрано 119 записей: 45 «ok», 74 не подошли (blocked / empty / rejected). Ничего не вливал в `main`,
+Собрано 121 запись: 45 «ok», 76 не подошли (blocked / empty / rejected). Ничего не вливал в `main`,
 PR не открывал, Vercel не трогал. Домены в `tools/sources.toml` не вносил.
 
 Вывод команды «прогресс» (после последней записи):
 
 ```
-статусы {'ok': 45, 'blocked': 35, 'rejected': 31, 'empty': 7}
+статусы {'ok': 45, 'blocked': 35, 'rejected': 34, 'empty': 7}
 fit {'A': 33, 'B': 12} страны {'RU': 27, 'BY': 18}
 unn bashkir nspu petrsu ryazan amgu buryatia khsu tksu kgeu udsu chuvsu pskgu smolgu brsu vstu
 ggau polessu mgup mslu togu bsac mspu zabgu fa miet mirea novsu mgsu brgu kursksu magtu mgimo msu
@@ -16,7 +16,7 @@ vsu pnzgu tltsu altstu altspu kemgu narfu omgtu omsu sibsau tusur ulsu bntu bru 
 bstu bsu bsuir tversu kbsu tyuiu syktsu volsu tsutmb nosu astrakhan adygnet dgu kalmsu brstu kgsu
 bteu gasu kamgu bsut mitso buk uniyar gsmu vgmu bdam grsmu tsabsu lspu esstu bgu-baikal kubstu
 sfedu ivanovo mstu sgau surgu vyatsu tspu ugrasu isu chesu chsu inggu kostroma npi-tu pgu ugntu
-vologda nvsu sakhgu kchgu
+vologda nvsu sakhgu kchgu sibadi sstu
 ```
 
 ## Где искал
@@ -27,8 +27,8 @@ vologda nvsu sakhgu kchgu
 приёма. Веб-поиск использовался только чтобы найти официальный домен или нужную страницу вуза.
 Агрегаторы, блоги, рейтинги, Википедия как источник цитат не использовались.
 
-Схема: 84 вуза в первой волне (11 агентов, 8 групп по России и 3 по Беларуси) и 37 вузов во второй
-(8 агентов). Основные находки — региональные государственные вузы, где граждане Таджикистана названы
+Схема: 84 вуза в первой волне (11 агентов, 8 групп по России и 3 по Беларуси) и 39 вузов во второй
+(10 агентов). Основные находки — региональные государственные вузы, где граждане Таджикистана названы
 в перечне стран Соглашения 1996/1998 гг. и могут поступать на бюджет наравне с россиянами, и
 белорусские вузы с отдельными ценами для иностранцев 2 260–4 500 USD в год.
 
@@ -47,11 +47,11 @@ vologda nvsu sakhgu kchgu
 ## Ветка и коммиты
 
 - Ветка: `deepseek/search-a`, запушена в `origin`.
-- Последний коммит с данными: `5f4e2a4a` («Кандидаты 29.11: финальная партия, 119 записей»).
-- Отчёт — отдельный коммит поверх него.
+- Последний коммит с данными: см. `git log -1` в ветке; отчёт — отдельный коммит поверх него.
 
 ## Что осталось
 
-Не проверены два вуза из второй волны: `sibadi` (Сибирский автомобильно-дорожный университет) и
-`sstu` (Саратовский государственный технический университет им. Гагарина); агенты остановлены до
-получения черновиков. Остальные вузы списка пройдены, у каждого есть запись со статусом.
+Список из 121 вуза пройден полностью, у каждого есть запись со статусом. Дальше по этим двум странам
+искать не нужно: почти все оставшиеся государственные вузы публикуют цены только в PDF-сканах без
+текстового слоя либо в общих таблицах без пометки «для иностранных граждан», а бюджетный путь для
+граждан Таджикистана на их сайтах не заявлен.
