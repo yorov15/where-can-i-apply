@@ -2,11 +2,13 @@ import base64
 import copy
 import hashlib
 import json
+import os
 import re
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.build import publishable
 from tools.seo import MARKER, ORIGIN, json_ld, program_html, program_path, safe_url, write_public_pages
@@ -116,6 +118,98 @@ class CountryTopicPagesTest(unittest.TestCase):
     def test_country_code_is_validated(self):
         from tools.seo import country_path
         with self.assertRaises(ValueError):country_path('../x')
+
+
+class FactsTest(unittest.TestCase):
+    TODAY='2026-11-30'
+
+    def make(self,**changes):
+        p=make('facts','CN',coverage={'tuition':True,'living':True},deadline={'opens':'2027-01-07','closes':'2027-01-22','confidence':'confirmed'},textConditions=[])
+        p['name']={'ru':'Вуз Пример'};p.update(changes);return p
+
+    def html(self,p):return program_html(p,{'CN':'Китай'},self.TODAY)
+
+    def description(self,p):return re.search(r'<meta name="description" content="([^"]*)"',self.html(p)).group(1)
+
+    def lead(self,p):
+        found=re.search(r'<p class="intro">(.*?)</p>',self.html(p))
+        return found.group(1) if found else ''
+
+    def graph(self,text):return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text).group(1))['@graph']
+
+    def site(self,programs,today='2026-11-30'):
+        tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
+        root=Path(tmp.name);(root/'js').mkdir()
+        (root/'js/filter.js').write_text("export const COUNTRY_RU = {CN: 'Китай'};",encoding='utf-8')
+        write_public_pages(root,programs,today=today)
+        return root
+
+    def test_description_and_summary_carry_verified_facts(self):
+        p=self.make();d=self.description(p)
+        self.assertIn('Вуз Пример: возможно полное покрытие учёбы и проживания, подача с 7 января до 22 января 2027',d)
+        page=self.html(p);lead=page.index('class="intro"')
+        self.assertLess(page.index('<h1>'),lead);self.assertLess(lead,page.index('class="notice"'))
+        self.assertIn('По данным Nerio, проверенным 3 сентября 2026',self.lead(p))
+
+    def test_opened_round_shows_only_the_closing_date(self):
+        d=self.description(self.make(deadline={'opens':'2026-10-01','closes':'2027-01-22','confidence':'confirmed'}))
+        self.assertIn('подача до 22 января 2027',d);self.assertNotIn('октября',d)
+
+    def test_expected_past_and_missing_deadlines_are_not_stated(self):
+        for deadline in [None,{'opens':None,'closes':'2027-01-22','confidence':'expected'},{'opens':None,'closes':'2026-11-29','confidence':'confirmed'}]:
+            page=self.html(self.make(deadline=deadline))
+            self.assertNotIn('22 января',page);self.assertNotIn('29 ноября',page);self.assertNotIn('подача до',page)
+
+    def test_competitive_scholarship_is_not_promised_to_everyone(self):
+        page=self.html(self.make(coverage={'tuition':True,'living':False}))
+        self.assertIn('возможна бесплатная учёба',page);self.assertNotIn('чёба покрыта',page)
+
+    def test_round_crossing_new_year_keeps_both_years(self):
+        d=self.description(self.make(deadline={'opens':'2026-12-07','closes':'2027-01-22','confidence':'confirmed'}))
+        self.assertIn('подача с 7 декабря 2026 до 22 января 2027',d)
+
+    def test_unknown_coverage_is_not_turned_into_a_claim(self):
+        p=self.make(coverage={'tuition':None,'living':None},deadline=None)
+        self.assertEqual(self.lead(p),'');self.assertNotIn('покрыт',self.description(p));self.assertNotIn('платн',self.description(p))
+
+    def test_fee_is_never_restated_only_quoted_whole(self):
+        # fee.amount бывает и предоплатой, и семестровой платой: сумму своими словами не пересказываем.
+        p=self.make(textConditions=[{'kind':'money','ru':'Сбор 100 евро. Граждане ЕС освобождены.','fee':{'amount':100,'currency':'EUR'}}])
+        self.assertIn('Сбор 100 евро. Граждане ЕС освобождены.',self.lead(p))
+        p['textConditions'][0]['ru']='Сбор 100 евро. '+'Исключение. '*30
+        self.assertNotIn('Сбор 100',self.lead(p))
+
+    def test_description_fits_and_never_cuts_a_fact(self):
+        for size in range(1,40):
+            p=self.make();p['name']={'ru':'Название '*size}
+            d=self.description(p)
+            self.assertLessEqual(len(d),160)
+            for fact in ('подача','покрытие'):
+                if fact in d.lower():self.assertIn({'подача':'подача с 7 января до 22 января 2027','покрытие':'возможно полное покрытие учёбы и проживания'}[fact],d)
+
+    def test_schema_names_publisher_review_date_and_sources(self):
+        p=self.make();p['source']=dict(p['source'],url='https://a.example/x',pages=[{'url':'https://b.example/y'},{'url':'javascript:alert(1)'}])
+        kinds={n['@type']:n for n in self.graph(self.html(p))};web=kinds['WebPage']
+        self.assertEqual(kinds['Organization']['@id'],web['publisher']['@id'])
+        self.assertEqual(web['lastReviewed'],'2026-09-03')
+        self.assertEqual(web['isBasedOn'],['https://a.example/x','https://b.example/y'])
+        self.assertGreaterEqual(web['dateModified'],web['lastReviewed'])
+
+    def test_llms_files_list_only_pages_of_the_site(self):
+        root=self.site([self.make()])
+        short=(root/'llms.txt').read_bytes();full=(root/'llms-full.txt').read_bytes()
+        self.assertNotIn(b'\r',short+full)
+        short,full=short.decode(),full.decode()
+        self.assertTrue(short.startswith('# Nerio'));self.assertIn('\n> ',short);self.assertNotIn('utm_',short+full)
+        self.assertIn(f'[Вуз Пример]({ORIGIN}/programs/facts.html): Китай; возможно полное покрытие учёбы и проживания; подача с 7 января до 22 января 2027; проверено 3 сентября 2026',full)
+        listed=set(re.findall(r'\]\(([^)]+)\)',short+full))
+        pages={n.text for n in ET.parse(root/'sitemap.xml').getroot().findall('{*}url/{*}loc')}
+        self.assertEqual(listed-pages,{ORIGIN+'/llms-full.txt'})
+
+    def test_build_day_can_be_pinned_for_ci(self):
+        with patch.dict(os.environ,{'NERIO_BUILD_DAY':'2026-11-30'}):
+            root=self.site([self.make(deadline={'opens':None,'closes':'2026-11-30','confidence':'confirmed'})],today=None)
+        self.assertIn('подача до 30 ноября 2026',(root/'programs/facts.html').read_text(encoding='utf-8'))
 
 
 if __name__=='__main__':unittest.main()

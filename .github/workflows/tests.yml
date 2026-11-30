@@ -34,7 +34,12 @@ jobs:
         run: node --test
 
       - name: Индекс собирается и влезает в предел
-        run: python -m tools.build
+        # День берём из закоммиченной сборки: иначе тексты со сроками подачи
+        # менялись бы сами, как только срок прошёл, и сверка краснела без правок.
+        run: |
+          NERIO_BUILD_DAY=$(python -c "import json; print(json.load(open('data/index.json', encoding='utf-8'))['generatedAt'])")
+          export NERIO_BUILD_DAY
+          python -m tools.build
 
       # Сайт публикуется из закоммиченных index.json/details.json/conditions.
       # Если правили data/programs и не пересобрали, карточка не доедет до людей.
@@ -42,8 +47,8 @@ jobs:
         run: |
           # Дата сборки (generatedAt) меняется каждый день и сама по себе не
           # значит, что данные устарели: сравниваем всё остальное.
-          if ! git diff -I'"generatedAt"' --quiet data feed.xml programs sitemap.xml || [ -n "$(git ls-files --others --exclude-standard data feed.xml programs sitemap.xml)" ]; then
-            git status --short data feed.xml programs sitemap.xml
-            echo "Собранные файлы устарели: запусти python -m tools.build и закоммить data/, feed.xml, programs/ и sitemap.xml."
+          if ! git diff -I'"generatedAt"' --quiet data feed.xml programs countries topics llms.txt llms-full.txt sitemap.xml || [ -n "$(git ls-files --others --exclude-standard data feed.xml programs countries topics llms.txt llms-full.txt sitemap.xml)" ]; then
+            git status --short data feed.xml programs countries topics llms.txt llms-full.txt sitemap.xml
+            echo "Собранные файлы устарели: запусти python -m tools.build и закоммить data/, feed.xml, programs/, countries/, topics/, llms.txt, llms-full.txt и sitemap.xml."
             exit 1
           fi
