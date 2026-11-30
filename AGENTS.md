@@ -197,6 +197,8 @@ python -m tools.build               # индекс, детали, route.json, л
   Новые и изменённые публичные страницы после выкладки отправить в IndexNow (Bing, Яндекс):
   `python -m tools.indexnow --since <дата> --send` или `--prefix countries/`; без `--send` только список.
   Страницы стран (`countries/`) и подборок (`topics/`) собирает `tools/seo.py` из тех же записей.
+  Он же пишет `llms.txt` и `llms-full.txt`. Тексты со сроками зависят от дня: CI собирает с `NERIO_BUILD_DAY` из `generatedAt`.
+  Поменял шаблон страницы программы — сдвинь `PROGRAM_PAGE_REVISED` (от него lastmod и dateModified).
 
 ## Жёсткие правила данных
 
