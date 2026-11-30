@@ -63,7 +63,7 @@ tjut hrbust qlu sdut tyut gdufs gzhu fjnu gxnu hainnu nxu xju imu sxu cqupt gzu 
 ## Ветка и коммиты
 
 - Ветка: `deepseek/search-c`, пуш `git push --ipv4 -u origin deepseek/search-c`.
-- Последний коммит с данными и отчётом: `bb0d9cae` «Кандидаты C: волна 7 и обновлённый отчёт (19 ok)».
+- Последний коммит с данными и отчётом: `150daffe` «Кандидаты C: ZSTU и ZUST, отказы Чжэцзяна (23 ok)».
 - В `main` не влито, PR не открывался, Vercel не трогал.
 
 ## Заметки
