@@ -7,11 +7,11 @@
 ## Вывод команды «прогресс»
 
 ```
-статусы {'rejected': 133, 'blocked': 39, 'empty': 21, 'ok': 65}
-fit {'A': 8, 'B': 57} страны {'IT': 10, 'US': 10, 'BE': 1, 'HU': 1, 'AT': 1, 'DE': 6, 'PL': 11, 'BG': 2, 'CZ': 5, 'RO': 4, 'RS': 1, 'SI': 1, 'SK': 2, 'ES': 1, 'FR': 2, 'LT': 5, 'LV': 2}
+статусы {'rejected': 134, 'blocked': 39, 'empty': 21, 'ok': 64}
+fit {'A': 8, 'B': 56} страны {'IT': 10, 'US': 10, 'BE': 1, 'HU': 1, 'AT': 1, 'DE': 6, 'PL': 11, 'BG': 2, 'CZ': 5, 'RO': 4, 'RS': 1, 'SI': 1, 'SK': 2, 'ES': 1, 'FR': 2, 'LT': 4, 'LV': 2}
 ```
 
-Всего записей: 258; подходящих: 65; отклонено: 133;
+Всего записей: 258; подходящих: 64; отклонено: 134;
 blocked: 39; empty: 21.
 Полный список id и причин — в `docs/candidates-2026-11-29-e.jsonl`.
 
@@ -49,7 +49,6 @@ blocked: 39; empty: 21.
 | it-uniupo | University of Eastern Piedmont Amedeo Avogadro | IT | uniupo.it | cheap | B |
 | it-unive | Ca' Foscari University of Venice | IT | unive.it | cheap | B |
 | lt-ktu | Kaunas University of Technology | LT | ktu.edu | cheap | B |
-| lt-lcc | LCC International University | LT | lcc.lt | partial | B |
 | lt-mru | Mykolas Romeris University | LT | mruni.eu | cheap | B |
 | lt-vgtu | Vilnius Gediminas Technical University | LT | vilniustech.lt | cheap | B |
 | lt-vmu | Vytautas Magnus University | LT | vdu.lt | cheap | B |
@@ -111,7 +110,7 @@ blocked: 39; empty: 21.
 ## Ветка и коммит
 
 - Ветка: `deepseek/search-e`, запушена в `origin/deepseek/search-e`.
-- Последний коммит с записями: `a9abed3d` («Кандидаты 29.11.2026 (E): Балтия…»); коммит с этим отчётом — следующий.
+- Последний коммит с записями: `572ac8a6` («Кандидаты 29.11.2026 (E): Балтия…»); коммит с этим отчётом — следующий.
 - В `main` не влито, на Vercel не выложено, PR не открыт.
 
 ## Что остановлено
