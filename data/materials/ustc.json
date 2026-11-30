@@ -1,6 +1,6 @@
 {
   "id": "ustc",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-11-30",
   "items": [
     {
       "type": "recommendation",
@@ -11,17 +11,50 @@
       "who": "any",
       "language": null,
       "via": "upload",
-      "ru": "Письмо-рекомендация от средней школы: оригинал на китайском или английском. Входит в обязательный пакет документов стипендиальной заявки.",
-      "evidence": "Recommendation letter from senior high school (original copy in Chinese or English)",
+      "ru": "Рекомендательное письмо от школы с телефоном и почтой того, кто рекомендует.",
+      "evidence": "Recommendation letter from senior high school (including referee's telephone number and email address)",
       "source": {
-        "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=17",
-        "lastVerified": "2026-11-26",
-        "contentHash": "sha256:3dc7b207cc619e5903d8418a0c2ae31cd1a1b799781fe6702f88f7b3cf131195"
+        "url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:6c3e474c9370d0d21c117bcaf5778c7a7d0de9eefc3794b4307d2e44e418b8a3"
+      }
+    },
+    {
+      "type": "essay",
+      "need": "required",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": "upload",
+      "ru": "Личное эссе (Personal Statement). Тему и объём страница не называет.",
+      "evidence": "Personal Statement",
+      "source": {
+        "url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:6c3e474c9370d0d21c117bcaf5778c7a7d0de9eefc3794b4307d2e44e418b8a3"
+      }
+    },
+    {
+      "type": "certificates",
+      "need": "optional",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": "upload",
+      "ru": "По желанию: результаты SAT, IB, A-Level, ACT или AST за последние два года.",
+      "evidence": "Applicants who have taken any of the following international examinations within the past two years may also submit their scores",
+      "source": {
+        "url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:6c3e474c9370d0d21c117bcaf5778c7a7d0de9eefc3794b4307d2e44e418b8a3"
       }
     }
   ],
   "notStated": [
-    "essay",
     "activities",
     "cv",
     "awards",
@@ -29,5 +62,5 @@
     "studyPlan",
     "video"
   ],
-  "note": "В снимке 2026-11-26 только стипендиальная страница и раздел приёма: admission guide 2027 в него не попал. Personal statement в снимке нет — не внесён. Кроме документов, на стипендиальной странице только письмо-рекомендация; онлайн-интервью упомянуто лишь как информация в письмах."
+  "note": "Список документов взят из правил приёма на 2027 год. Онлайн-интервью упомянуто только как тема писем."
 }

@@ -62,7 +62,7 @@ OWN = re.compile(r"\b(?:register|sign\s+up|request)\s+(?:for\s+)?an?\s+(?:\w+\s+
 # Что программа сама говорит о содержании или языке собеседования. Такие
 # условия идут в репетиции первыми, с пометкой «от программы».
 TOPIC = re.compile(
-    r"interview\s+will\s+(?:include|assess|cover|last)"
+    r"interview(?:\.\s+It)?\s+will\s+(?:include|assess|cover|last)"
     r"|during\s+the\s+interview"
     r"|randomly\s+generated\s+question"
     r"|conducted\s+entirely\s+in"

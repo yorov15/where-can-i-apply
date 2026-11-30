@@ -16,182 +16,222 @@
     "living": null,
     "travel": null,
     "note": {
-      "ru": "Стипендия USTC уровня A покрывает обучение, медицинскую страховку, 2 500 юаней в месяц и компенсацию за жильё; уровень B — только обучение. Какой уровень дадут, решает вуз. Дорогу не оплачивают. Учёба в основном на китайском, нужен HSK 5; англоязычные программы страница не описывает."
+      "ru": "Полная стипендия USTC: освобождение от платы за обучение, медицинская страховка, ежемесячная выплата и общежитие или компенсация за жильё. Частичная: только освобождение от платы за обучение. Какую дать и давать ли, решает вуз. Без стипендии учёба стоит 26 000 юаней в год, страховка 800, общежитие 500–1 000 юаней в месяц. Учат на китайском, нужен HSK 5. Про дорогу на страницах ничего нет."
     }
   },
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Non-Chinese citizens with a valid passport, in good physical and mental health."
+      "evidence": "Applicants must be non-Chinese citizens holding a valid ordinary passport and have completed high school or attained a higher level of education."
     },
     "schoolCountry": {
       "noLimit": true,
       "evidence": null,
       "checkedBy": "assistant",
-      "checkedAt": "2026-10-01",
-      "note": "Ограничения по стране школы на страницах не названо: нужен аттестат, равный китайскому. Смотрели страницы стипендии и приёма для бакалавров."
+      "checkedAt": "2026-11-30",
+      "note": "ограничения по стране школы на страницах нет: нужно окончить среднюю школу. Смотрели стипендию, правила приёма 2027 и FAQ"
     },
     "schoolYears": {
       "noLimit": true,
       "evidence": null,
       "checkedBy": "assistant",
-      "checkedAt": "2026-10-01",
-      "note": "Число лет школы не названо: нужен аттестат, равный китайскому, к июлю 2026 года. Смотрели страницу стипендии для бакалавров."
+      "checkedAt": "2026-11-30",
+      "note": "число лет школы не названо: нужен аттестат к июлю 2027. Смотрели правила приёма 2027 и FAQ"
     },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
       "checkedBy": "assistant",
-      "checkedAt": "2026-10-01",
-      "note": "Года выпуска не называют: выпускники 2026 года подают со справкой о предстоящем выпуске. Смотрели страницу стипендии для бакалавров."
+      "checkedAt": "2026-11-30",
+      "note": "года выпуска не называют: выпускники 2027 года подают со справкой о предстоящем выпуске. Смотрели правила приёма 2027"
     },
     "age": {
-      "maxExclusive": 30,
-      "evidence": "Applicants must be under the age of 30 by September 1st, 2026."
+      "maxExclusive": 25,
+      "evidence": "Applicants must be under the age of 25 as of September 1, 2027.",
+      "asOf": {
+        "relativeTo": "applicationYear",
+        "monthDay": "09-01"
+      }
     },
     "gpa": {
       "noLimit": true,
       "evidence": null,
       "checkedBy": "assistant",
-      "checkedAt": "2026-10-01",
-      "note": "Минимального среднего балла страница не называет: оценивают заявку в целом и по интервью. Смотрели страницу стипендии для бакалавров."
+      "checkedAt": "2026-11-30",
+      "note": "FAQ прямо говорит, что требования к среднему баллу нет"
     },
     "language": {
       "anyOf": [
         {
           "test": "HSK",
           "min": 5,
-          "evidence": "Having passed new HSK Level 5 or above"
+          "evidence": "Applicants must have passed new HSK test at Level 5 or above"
         }
       ],
-      "evidence": "Having passed new HSK Level 5 or above; applicants whose native language is Chinese, or can provide proof of studying at a high school where the teaching language is Chinese, can apply for HSK test exemption."
+      "evidence": "Applicants must have passed new HSK test at Level 5 or above"
     },
     "exam": null
   },
   "textConditions": [
     {
-      "ru": "Нужен иностранный паспорт и хорошее здоровье. Выходцы из материкового Китая, Гонконга, Макао и Тайваня подают как иностранцы, только если получили иностранное гражданство до 30 апреля 2022 и прожили за рубежом не меньше двух лет с тех пор.",
-      "evidence": "Non-Chinese citizens with a valid passport, in good physical and mental health.",
+      "ru": "Нужен действующий обычный иностранный паспорт и законченная средняя школа. Если кто-то из родителей при твоём рождении был гражданином Китая или ты сам раньше им был, есть отдельные условия: сроки выхода из гражданства и не меньше двух лет жизни за границей с 30 апреля 2023 по 30 апреля 2027.",
+      "evidence": "Applicants must be non-Chinese citizens holding a valid ordinary passport and have completed high school or attained a higher level of education.",
       "field": "citizenship",
       "kind": "must"
     },
     {
-      "ru": "Нужен китайский HSK нового образца не ниже 5-го уровня. Освобождаются только носители китайского и те, кто окончил школу с преподаванием на китайском. Основное обучение — на китайском: английский вуз для этой стипендии не называет.",
-      "evidence": "Having passed new HSK Level 5 or above; applicants whose native language is Chinese, or can provide proof of studying at a high school where the teaching language is Chinese, can apply for HSK test exemption.",
+      "ru": "Нужен китайский HSK нового образца, 5-й уровень или выше, по каждой части больше 60 баллов. Об освобождении могут просить носители китайского и те, кто учился в школе на китайском. Все бакалаврские программы идут на китайском.",
+      "evidence": "Chinese language proficiency of HSK Level 5 or above, with each subject scored over 60 points",
       "field": "language",
       "kind": "must"
     },
     {
-      "ru": "Нужен аттестат об окончании школы (равный китайскому) к июлю 2026 года; выпускники этого года подают со справкой о предстоящем выпуске, оригинал аттестата нужен при регистрации. Число лет школы не названо.",
-      "evidence": "Applicants must hold a high school diploma (equivalent to high school diploma in China) by July of 2026.",
+      "ru": "Требования к английскому нет, но тех, для кого он не родной, просят приложить подтверждение: TOEFL, IELTS или справку об учёбе в школе на английском.",
+      "evidence": "they are supposed to provide some supporting documents of their English language proficiency",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Аттестат нужен к июлю 2027 года; выпускники этого года подают со справкой о предстоящем выпуске. Число лет школы не названо.",
+      "evidence": "Applicants who are expected to graduate from high school must obtain their high school graduation certificate by July 2027.",
       "field": "schoolYears",
       "kind": "must"
     },
     {
-      "ru": "На 1 сентября 2026 года должно быть меньше 30 лет. Если на 1 сентября 2026 года нет 18, нужно заявление опекуна, который будет жить в Хэфэе всё время учёбы.",
-      "evidence": "Applicants must be under the age of 30 by September 1st, 2026.",
+      "ru": "Для стипендии на 1 сентября 2027 года должно быть меньше 25 лет. Для поступления без стипендии предела возраста нет. Если на 1 сентября 2027 года нет 18, нужно заявление опекуна.",
+      "evidence": "Applicants must be under the age of 25 as of September 1, 2027.",
       "field": "age",
       "kind": "must"
     },
     {
-      "ru": "Результаты SAT, IB, A-Level, ACT или AST можно приложить, они действуют два года с даты экзамена; обязательным вступительным экзаменом они не названы.",
-      "evidence": "If any of the following test score reports are submitted, the results are valid for two years from the date of the examination: SAT, IB, GCE A-Level, ACT, or AST.",
+      "ru": "Обязателен экзамен CSCA: профессиональный китайский (STEM), математика и на выбор физика или химия. Результат прикладывают к онлайн-заявке.",
+      "evidence": "Applicants are required to take the CSCA Test",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "Результаты SAT, IB, A-Level, ACT или AST за последние два года можно приложить: вуз учтёт их как справочные.",
+      "evidence": "Applicants who have taken any of the following international examinations within the past two years may also submit their scores",
       "field": "exam",
       "kind": "note"
     },
     {
-      "ru": "Стипендия USTC двух уровней. Уровень A: освобождение от платы за обучение, медицинская страховка, 2 500 юаней в месяц и компенсация за жильё. Уровень B: только освобождение от платы за обучение. Решение о том, какой уровень дать, вуз принимает сам по итогам общей оценки заявки.",
-      "evidence": "Level A, funded by USTC, includes tuition waiver, comprehensive medical insurance, monthly stipend of 2,500 RMB and accommodation subsidy;",
+      "ru": "Полная стипендия: освобождение от платы за обучение, медицинская страховка, ежемесячная выплата и место в общежитии или компенсация за жильё вне кампуса. Размер выплаты на странице не назван.",
+      "evidence": "Full Scholarship: Tuition waiver, comprehensive medical insurance, monthly living stipends, and on-campus dormitories (or off-campus housing subsidy).",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Заявку подают онлайн в системе вуза: аккаунт, анкета, заверенные копии аттестата и оценок, сертификат HSK, медосмотр по форме, рекомендательное письмо школы. В цикле 2026 приём шёл с 14 ноября 2025 по 31 марта 2026; на набор 2027 — с 25 октября 2026 по 31 марта 2027. После подачи вуз присылает приглашение на онлайн-интервью.",
-      "evidence": "Application time: November 14, 2025 — March 31, 2026",
+      "ru": "Частичная стипендия: только освобождение от платы за обучение. Давать ли стипендию и какую, вуз решает по общей оценке заявки.",
+      "evidence": "Partial Scholarship: Tuition waiver.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Без стипендии: обучение 26 000 юаней в год, страховка 800 юаней в год, общежитие 500–1 000 юаней в месяц.",
+      "evidence": "Tuition fee: 26,000 RMB per academic year",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Платы за подачу нет.",
+      "evidence": "No, there is no application fee.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": "CNY",
+        "evidence": "No, there is no application fee.",
+        "unconditional": true
+      }
+    },
+    {
+      "ru": "Порядок на набор 2027: сдать CSCA, подать онлайн-заявку с 25 октября 2026 по 31 марта 2027, в апреле или мае пройти оценку вуза, если пригласят. Итоги объявят в июне или июле 2027. На стипендию подают в той же системе и в те же сроки.",
+      "evidence": "Application Time : October 25, 2026 - March 31, 2027",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Кто уже получил другую китайскую стипендию на 2026–2027, на эту подавать не может; одному человеку дают только одну стипендию.",
-      "evidence": "Each applicant can only be supported by one scholarship.",
+      "ru": "Кто уже получил другую китайскую стипендию на 2027–2028, на эту подавать не может.",
+      "evidence": "Applicants who have been granted for other Chinese scholarship or funds",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Вуз предлагает 35 бакалаврских программ на 13 направлениях (математика, физика, химия, материалы, биология, инженерия, электроника, информатика, геофизика, экология, менеджмент, кибербезопасность, ядерная техника).",
-      "evidence": "The University currently offers 35 undergraduate programs across 13 disciplines for international students",
+      "ru": "Вуз предлагает 40 бакалаврских программ на 15 направлениях: математика, физика, химия, материалы, биология, инженерия, электроника, информатика, геофизика, экология, менеджмент, искусственный интеллект, атмосферные науки, геология, ядерная техника.",
+      "evidence": "USTC offers 40 undergraduate programs for international students across 15 disciplines",
       "field": null,
       "kind": "note"
     },
     {
-      "ru": "Анкета для иностранных студентов (бакалавриат) — Application Form for International Students (Undergraduate Program) (Annex II).",
-      "evidence": "Application Form for International Students (Undergraduate Program) (Annex II)",
+      "ru": "Скан главной страницы обычного паспорта, а также страниц с китайской визой или видом на жительство, если они есть. Паспорт должен действовать хотя бы до сентября 2028.",
+      "evidence": "The passport must be valid through at least September 2028.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Копия паспорта, включая страницы с китайской визой или видом на жительство, если они есть.",
-      "evidence": "Photocopy of passport (including pages with Chinese visa or residence permit, if applicable)",
+      "ru": "Нотариально заверенные копии аттестата и полной выписки оценок за старшую школу. Если школа ещё не окончена, справка о предстоящем выпуске.",
+      "evidence": "Notarized copies of the high school graduation certificate and complete academic transcripts",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Заверенные копии аттестата об окончании средней школы и выписки оценок. Выпускники, оканчивающие школу до июля 2026, приносят справку о предстоящем выпуске; оригиналы аттестата и оценок нужны при регистрации.",
-      "evidence": "Notarized photocopies of senior high school graduation certificate and transcripts.",
+      "ru": "Отчёт о результатах CSCA.",
+      "evidence": "China Scholastic Competency Assessment (CSCA) Score Report",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Копии сертификата нового HSK 5-го уровня и выписки оценок (оригиналы при регистрации); либо справка об учёбе в школе с преподаванием на китайском — одно из двух.",
-      "evidence": "Photocopies of Certificate of new HSK Level 5 and transcripts (original certificate and transcripts are required upon registration if get admitted); or a proof of studying at a high school where the teaching language is Chinese.",
+      "ru": "Сертификат нового HSK не ниже 5-го уровня либо справка, что школа преподавала на китайском.",
+      "evidence": "A certificate of HSK Level 5 or above under the new HSK system",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Медицинская справка для иностранцев — Foreigner Physical Examination Form (Annex III).",
-      "evidence": "Foreigner Physical Examination Form (Annex III)",
+      "ru": "Медицинская форма для иностранцев, выданная не раньше чем за шесть месяцев до подачи.",
+      "evidence": "Foreigner Physical Examination Form",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Рекомендательное письмо от средней школы (оригинал на китайском или английском).",
-      "evidence": "Recommendation letter from senior high school (original copy in Chinese or English)",
+      "ru": "Рекомендательное письмо от школы с телефоном и почтой того, кто рекомендует.",
+      "evidence": "Recommendation letter from senior high school",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Заявители младше 18 лет на 1 сентября 2026 представляют заявление опекуна — Guardian Statement (Annex IV).",
-      "evidence": "Applicants under 18 by Sept. 1st, 2026 should submit a Guardian Statement (Annex IV).",
+      "ru": "Личное эссе (Personal Statement).",
+      "evidence": "Personal Statement",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Выходцам из материкового Китая, Гонконга, Макао и Тайваня: иммиграционная справка (Immigration certificate).",
-      "evidence": "Immigration certificate",
+      "ru": "Справка о несудимости.",
+      "evidence": "Certificate of No Criminal Record",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Выходцам из материкового Китая, Гонконга, Макао и Тайваня: подтверждение отмены прежнего китайского гражданства.",
-      "evidence": "Proof of cancellation of the original Chinese citizenship",
+      "ru": "Подтверждение финансовой поддержки (Statement of Financial Support).",
+      "evidence": "Statement of Financial Support",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Выходцам из материкового Китая, Гонконга, Макао и Тайваня: копия страниц паспорта со штампами о выезде и въезде с 30 апреля 2022 по 31 марта 2026.",
-      "evidence": "Photocopy of the passport pages with customs stamps (exit and entry) from April 30, 2022 to March 31, 2026",
+      "ru": "Если на 1 сентября 2027 года нет 18: заявление опекуна (Guardian Statement).",
+      "evidence": "Guardian Statement",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Выходцам из материкового Китая, Гонконга, Макао и Тайваня: подтверждение проживания за границей с 30 апреля 2022 по 31 марта 2026.",
-      "evidence": "Proof of living abroad from April 30, 2022 to March 31, 2026",
+      "ru": "Если кто-то из родителей при твоём рождении был гражданином Китая или ты сам раньше им был: документы о гражданстве и декларация о нём.",
+      "evidence": "This only applies to applicants who were born to parent(s) with Chinese citizenship at the time of birth.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Родившимся за границей, у кого один или оба родителя — граждане Китая, нужно приложить один из документов: подтверждение постоянного проживания родителей за границей на момент рождения, доказательство отказа от китайского гражданства или карту постоянного резидента КНР для иностранцев.",
-      "evidence": "Applicants who were born in a foreign country and whose one or both parents are Chinese citizens must submit one of the following documents",
+      "ru": "Документы не на китайском и не на английском подают с нотариальным переводом на один из этих языков.",
+      "evidence": "Application materials issued in a language other than Chinese or English must be accompanied by a notarized translation into Chinese or English.",
       "field": null,
       "kind": "documents"
     }
@@ -202,28 +242,32 @@
     "recurring": "annual",
     "confidence": "confirmed"
   },
-  "applyUrl": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=17",
+  "applyUrl": "https://ic.ustc.edu.cn/?abroad=339",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
     "note": {
-      "ru": "Один вуз: Научно-технический университет Китая (USTC), Хэфэй. Стипендия вуза покрывает обучение (уровень A — ещё страховку, 2 500 юаней в месяц и жильё), но нужен HSK 5. Цикл 2026 закрылся 31 марта 2026; сроки на 2027 год ещё не опубликованы."
+      "ru": "Один вуз: Научно-технический университет Китая (USTC), Хэфэй."
     }
   },
   "source": {
     "approvedBy": "assistant",
-    "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=17",
+    "url": "https://ic.ustc.edu.cn/?abroad=339",
     "pages": [
       {
-        "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=17",
-        "contentHash": "sha256:3dc7b207cc619e5903d8418a0c2ae31cd1a1b799781fe6702f88f7b3cf131195"
+        "url": "https://ic.ustc.edu.cn/?abroad=339",
+        "contentHash": "sha256:6fc00bbc8b075605631a3ca3e7cdb900ff80d0c23ab2d880683f43dbbee851ee"
       },
       {
-        "url": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=5",
-        "contentHash": "sha256:119abcea83c708b73a743e8ea2e08ed04af2d7a2775e0c4d685ae68fc6e03548"
+        "url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "contentHash": "sha256:6c3e474c9370d0d21c117bcaf5778c7a7d0de9eefc3794b4307d2e44e418b8a3"
+      },
+      {
+        "url": "https://ic.ustc.edu.cn/?abroad=faq",
+        "contentHash": "sha256:e016f277f5bfeecd847f5c331e4141f9c436a9a337caa97c1dff17231cf78787"
       }
     ],
-    "lastVerified": "2026-10-01",
+    "lastVerified": "2026-11-30",
     "humanChecked": false
   }
 }

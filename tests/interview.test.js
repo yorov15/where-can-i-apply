@@ -69,7 +69,7 @@ test('вопросы: сначала от программы, потом общ�
   const { program, general, custom } = questionsFor('constructor-university', entry, state);
   assert.equal(program.length, 1);
   assert.equal(program[0].from, 'program');
-  assert.ok(program[0].evidence.includes('technical questions'));
+  assert.ok(program[0].evidence.includes('academic knowledge'));
   assert.ok(general.length >= 10 && general.length <= 15);
   assert.ok(general.every(item => item.from === 'general' && item.ru && /^[A-Z]/.test(item.en)));
   assert.equal(new Set(general.map(item => item.id)).size, general.length);

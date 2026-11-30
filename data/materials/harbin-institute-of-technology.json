@@ -1,9 +1,9 @@
 {
   "id": "harbin-institute-of-technology",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-11-30",
   "items": [
     {
-      "type": "cv",
+      "type": "essay",
       "need": "required",
       "count": null,
       "limit": null,
@@ -11,12 +11,12 @@
       "who": null,
       "language": null,
       "via": "upload",
-      "ru": "Резюме (CV) — девятый пункт списка документов для бакалавриата.",
-      "evidence": "⑨ Curriculum Vitae.",
+      "ru": "Личное эссе (Personal Statement). Тему и объём страница не называет.",
+      "evidence": "Personal Statement.",
       "source": {
         "url": "https://studyathit.hit.edu.cn/18337/list.htm",
-        "lastVerified": "2026-09-28",
-        "contentHash": "sha256:043b50cb75e6d29491778a86ba2eabc9859bcde0f5d5222ad143a37fc7fc79fd"
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:b9d265edc84db88460252a9d66c47e80e7e728a289d8746a2b6a482bbf4aee33"
       }
     },
     {
@@ -28,12 +28,29 @@
       "who": null,
       "language": null,
       "via": "upload",
-      "ru": "Необязательно: подтверждения выдающихся достижений — учёба, спорт, искусство, культурный обмен, общественная деятельность.",
-      "evidence": "Proof of outstanding academic achievements, sports, art, cultural exchanges, public welfare activities, etc. (optional).",
+      "ru": "Необязательно: подтверждения достижений в учёбе, спорте, искусстве, культурном обмене, общественной работе.",
+      "evidence": "Optional: Certificates for outstanding achievements in academics, sports, arts, cultural exchange, public welfare activities, etc.",
       "source": {
         "url": "https://studyathit.hit.edu.cn/18337/list.htm",
-        "lastVerified": "2026-09-28",
-        "contentHash": "sha256:043b50cb75e6d29491778a86ba2eabc9859bcde0f5d5222ad143a37fc7fc79fd"
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:b9d265edc84db88460252a9d66c47e80e7e728a289d8746a2b6a482bbf4aee33"
+      }
+    },
+    {
+      "type": "interview",
+      "need": "some",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": null,
+      "ru": "Интервью проходят те, кого отобрали по документам.",
+      "evidence": "Shortlisted applicants will proceed to the interview assessment.",
+      "source": {
+        "url": "https://studyathit.hit.edu.cn/18337/list.htm",
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:b9d265edc84db88460252a9d66c47e80e7e728a289d8746a2b6a482bbf4aee33"
       }
     },
     {
@@ -45,12 +62,12 @@
       "who": null,
       "language": null,
       "via": "upload",
-      "ru": "Только для магистратуры и PhD: план учёбы больше 1500 слов.",
-      "evidence": "A study plan (more than 1,500 words).",
+      "ru": "Только для магистратуры и PhD: план учёбы от 1 500 слов на китайском или английском.",
+      "evidence": "minimum 1,500 words, to be written in Chinese or English",
       "source": {
         "url": "https://studyathit.hit.edu.cn/18367/list.htm",
-        "lastVerified": "2026-09-28",
-        "contentHash": "sha256:89eda7ba4fecab4371d366610a72becfb486db1582a7f49c830c8f1064dadda8"
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:0d5e3c84ff668b11737fd4c00a24695c18719958d2e4efcadce1addef8c13cfe"
       }
     },
     {
@@ -63,20 +80,19 @@
       "language": null,
       "via": "upload",
       "ru": "Только для магистратуры и PhD: два рекомендательных письма от профессоров или доцентов.",
-      "evidence": "Two recommendation letters from professors or associate professors.",
+      "evidence": "Two recommendation letters (referees to be professors or associate professors",
       "source": {
         "url": "https://studyathit.hit.edu.cn/18367/list.htm",
-        "lastVerified": "2026-09-28",
-        "contentHash": "sha256:89eda7ba4fecab4371d366610a72becfb486db1582a7f49c830c8f1064dadda8"
+        "lastVerified": "2026-11-30",
+        "contentHash": "sha256:0d5e3c84ff668b11737fd4c00a24695c18719958d2e4efcadce1addef8c13cfe"
       }
     }
   ],
   "notStated": [
-    "essay",
     "portfolio",
     "video",
-    "interview",
-    "certificates"
+    "certificates",
+    "cv"
   ],
-  "note": "Данные прошлого набора: сентябрь 2026, дедлайн 15 июля 2026; стипендия HIT — приём с 1 октября 2025, дедлайн 15 июля 2026. Набор 2027 на странице не описан, требования могут измениться. План учёбы и рекомендации — из разделов магистратуры и PhD на странице стипендии HIT; бакалавриату их не задают."
+  "note": "Требования на набор 2027. План учёбы и рекомендации относятся к магистратуре и PhD, бакалавриату их не задают."
 }

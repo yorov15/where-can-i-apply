@@ -896,8 +896,8 @@ approvedAt = "2026-09-13"
 # Constructor University (Бремен, Германия), бывший Jacobs University.
 # Домен constructor.university одобрен человеком 13 сентября 2026. Пять
 # страниц: подача на бакалавриат, финансирование, стипендии, FAQ и
-# полностью оплачиваемая стипендия фонда JetBrains на Software, Data and
-# Technology.
+# стипендия JetBrains. Пятую вуз убрал: 30 ноября 2026 её адрес вёл на
+# общий список стипендий, где JetBrains нет.
 [constructor-university]
 name = "Constructor University — undergraduate admissions and scholarships"
 urls = [
@@ -905,7 +905,6 @@ urls = [
   "https://constructor.university/admission-aid/financing-undergraduate",
   "https://constructor.university/scholarships",
   "https://constructor.university/programs/undergraduate-education/faq-undergraduate-study",
-  "https://constructor.university/programs/undergraduate-education/software-data-and-technology/fully-funded-scholarship-jetbrains-foundation",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-13"
@@ -2825,11 +2824,12 @@ urls = [
 approvedBy = "human"
 approvedAt = "2026-09-28"
 
+# Страница en.hit.edu.cn/2025/0604 убрана 30 ноября 2026: она про набор 2024
+# и спорит с правилами набора 2027 на studyathit.hit.edu.cn.
 [harbin-institute-of-technology]
 name = "Harbin Institute of Technology (Китай): англоязычный бакалавриат"
 urls = [
   "https://studyathit.hit.edu.cn/18337/list.htm",
-  "https://en.hit.edu.cn/2025/0604/c11958a238191/page.htm",
   "https://studyathit.hit.edu.cn/18367/list.htm",
 ]
 approvedBy = "human"
@@ -4549,9 +4549,10 @@ approvedAt = "2026-10-01"
 # Домен ic.ustc.edu.cn одобрен Муродом 2026-10-01 (список из 27 кандидатов, ответ «1» — весь список, кроме КазНУ).
 [ustc]
 name = "University of Science and Technology of China (Китай): бакалавриат со стипендией USTC"
-files = [
-  { path = "manual/ustc/00-fellowship.html", url = "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=17" },
-  { path = "manual/ustc/01-guide.html", url = "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=5" },
+urls = [
+  "https://ic.ustc.edu.cn/?abroad=339",
+  "https://ic.ustc.edu.cn/?abroad=4801",
+  "https://ic.ustc.edu.cn/?abroad=faq",
 ]
 approvedBy = "human"
 approvedAt = "2026-10-01"
