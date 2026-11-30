@@ -62,7 +62,7 @@ export function renderStart(root,{state,programs,hasTask,handlers}) {
 }
 
 export function renderStartGuide(root,{active,screen,workPath,onExit}){
-  root.replaceChildren();root.hidden=!active||screen==='start'||screen==='today'||screen==='profile'||(screen==='route'&&!workPath);
+  root.replaceChildren();root.hidden=!active||['start','today','profile','landing','auth'].includes(screen)||(screen==='route'&&!workPath);
   if(root.hidden)return;
   const work=screen==='route';
   root.append(el('strong',null,work?'Добавим твою первую работу':'Шаг 1 из 2. Выбери программу'),

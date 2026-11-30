@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startStage, catalogLine, VALUE_TITLE } from '../js/start-view.js';
+import { startStage, catalogLine, renderStartGuide, VALUE_TITLE } from '../js/start-view.js';
 import { todayModel } from '../js/today-view.js';
 
 test('первый вход предлагает выбрать цель; обычный опыт не подменяет учебную работу',()=>{
@@ -35,4 +35,12 @@ test('вход называет суть сайта, а объём катало�
   assert.equal(catalogLine([p('KR')]),'1 программа: университеты и стипендии в 1 стране. Условия и сроки взяты с официальных сайтов программ.');
   assert.equal(catalogLine([]),'Университеты и стипендии за границей. Условия и сроки взяты с официальных сайтов программ.');
   assert.equal(catalogLine(undefined),'Университеты и стипендии за границей. Условия и сроки взяты с официальных сайтов программ.');
+});
+
+test('подсказки «Шаг 1 из 2» нет на лендинге и на экране входа',()=>{
+  for(const screen of ['landing','auth','profile','today']){
+    const root={hidden:false,replaceChildren(){}};
+    renderStartGuide(root,{active:true,screen});
+    assert.equal(root.hidden,true,screen);
+  }
 });
