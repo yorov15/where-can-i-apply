@@ -3,8 +3,8 @@
 ## Вывод команды «прогресс»
 
 ```
-статусы {'rejected': 39, 'blocked': 12, 'ok': 21, 'empty': 16}
-fit {'B': 19, 'A': 2} страны {'CN': 17, 'MO': 1, 'HK': 3}
+статусы {'rejected': 39, 'blocked': 14, 'ok': 23, 'empty': 17}
+fit {'B': 20, 'A': 3} страны {'CN': 19, 'MO': 1, 'HK': 3}
 xaut changan-university uestc nuaa um-macau eduhk lingnan-university hsuhk must usj hkmu mpu
 cityu-macau smu-shanghai-maritime jiangnan zjut npu scut bjtu upc cumt heu qdu swu huaqiao
 ecust whut zuel bupt uibe donghua hfut nanjingtech cug xidian sufe ningbo fuzhou guangxi
@@ -12,7 +12,7 @@ kmust shantou tust ahut just guet njau ouc zjnu hdu zjgsu wzu snnu nwu xauat lut
 tjut hrbust qlu sdut tyut gdufs gzhu fjnu gxnu hainnu nxu xju imu sxu cqupt gzu ncu cdut ynnu
 ```
 
-## Подходящие (21)
+## Подходящие (23)
 
 | id | вуз | страна | fit | помощь | цена/год в исходной валюте |
 |---|---|---|---|---|---|
@@ -33,16 +33,18 @@ tjut hrbust qlu sdut tyut gdufs gzhu fjnu gxnu hainnu nxu xju imu sxu cqupt gzu 
 | gdufs | Guangdong University of Foreign Studies | CN | B | GDUFS: плата только за 1-й год | 33 800 CNY |
 | nuist | Nanjing University of Information Science and Technology | CN | A | стипендия вуза: 100%/50% платы | 15 000 CNY |
 | czu | Changzhou University | CN | A | стипендия Цзянсу 18 000; вуз 14 000/9 000 | 14 000 CNY |
+| zstu | Zhejiang Sci-Tech University | CN | B | провинция Чжэцзян 20 000–30 000 | 15 000–18 000 CNY |
+| zust | Zhejiang University of Science and Technology | CN | B | провинция 20 000–30 000; вуз 100%/50% 1-го года | 18 000–20 000 CNY |
 | um-macau | University of Macau | MO | B | Full Scholarship: обучение + общежитие | MOP 122 600 |
 | eduhk | The Education University of Hong Kong | HK | B | Full Scholarship 270 000 HKD | HK$ 210 000 |
 | lingnan-university | Lingnan University | HK | B | Full Scholarship: обучение, общежитие, часть содержания | HK$ 205 000 |
 | hsuhk | The Hang Seng University of Hong Kong | HK | B | полная: обучение + общежитие 4 года (квоты) | HK$ 167 090 |
 
-## Отказы, блокировки, пустые (67)
+## Отказы, блокировки, пустые (70)
 
 - rejected (39): xaut (только HSK 4), changan-university (бакалавриат только на китайском), ecust (55–90 тыс. CNY), uibe (нет англ. бакалавриата и года), donghua (98 тыс. CNY; полная SGS-A одна), hfut (гайд 2024), cug (язык не подтверждён), xidian (язык не подтверждён), sufe (страница только на китайском), ningbo (2021/22), fuzhou (только китайский язык), guangxi (только китайский, стипендии АСЕАН), tust (HSK 4), just (2022/23), guet (стипендия только АСЕАН), njau (HSK 5, нет списка англ. программ), usj (стипендия для low-income, Таджикистан не входит), hkmu (109–146 тыс. HKD, стипендий нет), mpu (MOP 120 тыс., сумм стипендий нет), zjnu (бакалавриат только на китайском), snnu (только китайский), xauat (англ. бакалавриат не подтверждён), nuc (2022), hebut (англ. программы есть, но страница только на китайском, англ. сайт 404), tjut (только китайский), fjnu (только китайский), hainnu (только двуязычная журналистика), xju (англ. только магистратура/аспирантура), sxu (только китайский), gzu (страница и брошюра только на китайском), ncu (нет перечня англ. программ), cdut (только китайский), ynnu (только китайский), hbut (брошюра только на китайском, скан), ncwu (данные 2024), gdut (страница только на китайском), xmut (англ. только магистратура), wyu (HSK 4), dgut (2023).
 - blocked (12): uestc (HTML под антиботом; PDF читается, но таблица цен в тексте перемешана — сумму не приписывал), must (страницы приёма — JS-каркас), whut (403), zuel (JS/AES), bupt (412), kmust (PDF за капчей), hdu (webvpn), lut (412), gzhu (PDF за капчей), nxu (403 и сканы), cqupt (412 с JS-челленджем), hubu (таймаут).
-- empty (16): cityu-macau (цены только в PDF-скане), nanjingtech (нет страниц цен), shantou (скан без текста), ahut (страница приёма пустая), ouc (каркасы, брошюры-картинки), zjgsu (нет открытых цен/программ), wzu (цена обучения не опубликована), nwu (нет цен, гайд .doc), hrbust (нет раздела приёма), qlu (только меню), sdut (JS-каркасы), gxnu (нет цен, нет англ. бакалавриата), imu (контент в JPG), wtu (раздел 2019), henu (цены картинками), fosu (нет страниц приёма).
+- empty (16): cityu-macau (цены только в PDF-скане), nanjingtech (нет страниц цен), shantou (скан без текста), ahut (страница приёма пустая), ouc (каркасы, брошюры-картинки), zjgsu (нет открытых цен/программ), wzu (цена обучения не опубликована), nwu (нет цен, гайд .doc), hrbust (нет раздела приёма), qlu (только меню), sdut (JS-каркасы), gxnu (нет цен, нет англ. бакалавриата), imu (контент в JPG), wtu (раздел 2019), henu (цены картинками), fosu (нет страниц приёма), zjweu (пустые разделы).
 
 ## Где искал
 
