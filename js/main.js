@@ -22,6 +22,8 @@ import { parentReport,printParentReport } from './parent-report.js';
 import { planCost } from './cost.js';
 import { buildCombinedRoute } from './route-combined.js';
 import { renderRoute } from './route-view.js';
+import { createAccount } from './account.js';
+import { renderAccount, loginNote } from './account-view.js';
 import { interviewLive } from './interview-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from './config.js';
 import { renderToday } from './today-view.js';
@@ -41,6 +43,17 @@ import { previewCount, previewLine, hasAnswers } from './summary.js';
 import { renderCountry, renderCountries } from './country-view.js';
 import { toInternal, homeHash } from './routes.js';
 
+// Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
+// но запись плана или анкеты после входа уходит и в аккаунт.
+const account = createAccount({ storage: localStorage, apply: showAccountData, busy: typing,
+  fresh: new URLSearchParams(location.search).get('login') === 'ok' });
+const store = account.storage;
+let accountNote = loginNote(location.search);
+if (new URLSearchParams(location.search).has('login')) {
+  const rest = new URLSearchParams(location.search);
+  rest.delete('login');
+  history.replaceState(null, '', location.pathname + (rest.size ? `?${rest}` : '') + location.hash);
+}
 const form = document.getElementById('profile');
 const today = new Date().toISOString().slice(0, 10);
 
@@ -356,13 +369,46 @@ function loadRouteData() {
 
 function persistRoute() {
   plan.ids = [...routeState.goals];
-  saveRouteState(routeState, localStorage);
+  saveRouteState(routeState, store);
+}
+
+// Данные пришли из аккаунта или из соседней вкладки и уже лежат в хранилище.
+// План заменён целиком — проще и надёжнее открыть страницу заново.
+async function showAccountData({ reset }) {
+  if (reset) {
+    clearPortfolioDrafts();
+    clearApplicationDrafts();
+    clearApplicationNotesDrafts();
+    // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
+    if (reset === 'account') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY]) localStorage.removeItem(key);
+    location.reload();
+    return 'reload';
+  }
+  routeState = loadRouteState(localStorage);
+  plan.ids = [...routeState.goals];
+  const profile = loadProfile(localStorage);
+  writeForm(form, profile);
+  priority.set(profile);
+  form.elements.hoursPerWeek.value = routeState.hoursPerWeek;
+  await refreshRoute();
+  refresh();
+}
+
+// Человек печатает или набрал текст, который ещё не сохранил: экран под рукой
+// не перерисовываем.
+const drafted = new Set();
+document.addEventListener('input', ({ target }) => {
+  if (target.matches?.('input:not([type=checkbox]):not([type=radio]), textarea') && target.closest('#route-body, #today-body, #program-body')) drafted.add(target);
+}, true);
+function typing() {
+  for (const field of drafted) if (!field.isConnected || !field.value) drafted.delete(field);
+  return drafted.size > 0 || Boolean(document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=file]), textarea, select, [contenteditable="true"]'));
 }
 
 function persistPortfolio(next, message) {
   if (!next) return {ok:false,message:'Не удалось сохранить. Проверь ссылку, длину полей и число записей (до 40 опытов и 100 результатов).'};
   if (new TextEncoder().encode(exportState(next)).length > 500_000) return {ok:false,message:'Маршрут слишком большой. Сохрани резервную копию и сократи записи.'};
-  if (!saveRouteState(next, localStorage)) return {ok:false,message:'Браузер не сохранил записи. Освободи место или разреши локальное хранение и попробуй снова.'};
+  if (!saveRouteState(next, store)) return {ok:false,message:'Браузер не сохранил записи. Освободи место или разреши локальное хранение и попробуй снова.'};
   routeState = next;
   return {ok:true,message};
 }
@@ -449,7 +495,9 @@ function rebuildRoute() {
   if (!routeCtx) {
     route = null;
     weeklySnapshot=prepareCurrentWeek(routeState,{steps:[],week:[]},null,today);
-    if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
+    // Цели есть, а маршрут ещё грузится: пустая неделя — только на экран. Запись
+    // стёрла бы задачи и назначенные им дни.
+    if(!routeState.goals.length&&exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
     return;
   }
   if (!routeState.studyStarted) { routeState = { ...routeState, studyStarted: today }; persistRoute(); }
@@ -540,7 +588,7 @@ function renderRouteView() {
       onSaveInterview(next,message) {
         if (!next) return {ok:false,message:'Не сохранено: проверь текст. Своих вопросов — до 30.'};
         if (new TextEncoder().encode(exportState(next)).length > 500_000) return {ok:false,message:'Записей слишком много. Удали старые ответы в «Мои ответы».'};
-        if (!saveRouteState(next, localStorage)) return {ok:false,message:'Браузер не сохранил ответ. Освободи место или разреши локальное хранение.'};
+        if (!saveRouteState(next, store)) return {ok:false,message:'Браузер не сохранил ответ. Освободи место или разреши локальное хранение.'};
         routeState = next;
         return {ok:true,message};
       },
@@ -734,6 +782,7 @@ function renderRouteView() {
           () => 'Браузер не дал скопировать. Открой «Что войдёт в отчёт» ниже и скопируй текст оттуда или сохрани «Отчёт в PDF».',
         );
       },
+      renderAccount() { const card = renderAccount(account, accountNote); accountNote = null; return card; },
       onExport() {
         try {
           const text = exportState(routeState);
@@ -757,7 +806,7 @@ function renderRouteView() {
           const imported = importState(await picked.text());
           if (!imported) return 'Это не файл маршрута Nerio.';
           if (!window.confirm('Заменить текущие данные файлом? Цели, подготовка, портфолио, истории, сведения о школе, материалы заявки и ответы будут заменены. Для резервной копии сначала скачай маршрут.')) return 'Загрузка отменена. Текущие записи сохранены.';
-          if (!saveRouteState(imported, localStorage)) return 'Браузер не сохранил файл. Текущий маршрут не заменён.';
+          if (!saveRouteState(imported, store)) return 'Браузер не сохранил файл. Текущий маршрут не заменён.';
           clearPortfolioDrafts();
           clearApplicationDrafts();
           clearApplicationNotesDrafts();delete routeBody.dataset.notesView;
@@ -897,7 +946,7 @@ finishButton.addEventListener('click', (event) => {
 function refresh(profile = readForm(form)) {
   const hours=Number(form.elements.hoursPerWeek.value);
   if (hours!==routeState.hoursPerWeek) { routeState=setStudyHours(routeState,hours);persistRoute(); }
-  saveProfile(profile, localStorage);
+  saveProfile(profile, store);
   profileBox.update(profile);
   tabbar.setPlanCount(plan.ids.length);
   cardsStale = Boolean(renderResults(nodes, profile, programs, today, details)?.skippedCards);
@@ -958,6 +1007,8 @@ document.getElementById('wizard-preview-open').addEventListener('click', () => f
 // refresh() пишет профиль в хранилище, поэтому ключ снимается после него:
 // иначе пустая анкета осталась бы лежать под тем же ключом.
 document.getElementById('clear-profile').addEventListener('click', () => {
+  // Стираем этот браузер, а не аккаунт: сначала выходим, чтобы пустая анкета не ушла в копию.
+  account.logout({ forget: true });
   clearPortfolioDrafts();
   setGuidedStart(false);
   clearApplicationDrafts();
@@ -1023,6 +1074,20 @@ const showOffline = () => { offlineNote.hidden = navigator.onLine; };
 window.addEventListener('online', showOffline);
 window.addEventListener('offline', showOffline);
 showOffline();
+account.start();
+// Вернулся на вкладку — свериться с другим устройством; уходит — сразу
+// отправить сделанное, не дожидаясь паузы.
+let checkedAt = Date.now();
+const checkAccount = () => {
+  if (document.hidden || Date.now() - checkedAt < 3000) return;
+  checkedAt = Date.now();
+  account.start();
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) account.sync(); else checkAccount(); });
+window.addEventListener('focus', checkAccount);
+window.addEventListener('pageshow', (event) => { if (event.persisted) checkAccount(); });
+window.addEventListener('online', () => account.start());
+window.addEventListener('storage', ({ key, storageArea }) => { if (storageArea === localStorage) account.changed(key); });
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }

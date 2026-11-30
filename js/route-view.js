@@ -598,8 +598,10 @@ export function renderRoute(root, props) {
   }
   if (section === 'files') {
     const head = el('header', 'section-heading');
-    head.append(el('h3', null, 'Твои данные остаются у тебя'), el('p', null, 'Сохрани файл перед сменой устройства или очисткой браузера. В него входят цели, работы, результаты и версии заявки.'));
-    root.append(head, actionsBlock(route, handlers, status, applyUrl));
+    head.append(el('h3', null, 'Твои данные'), el('p', null, 'Сохрани файл перед сменой устройства или очисткой браузера. В него входят цели, работы, результаты и версии заявки.'));
+    root.append(head);
+    if (handlers.renderAccount) root.append(handlers.renderAccount());
+    root.append(actionsBlock(route, handlers, status, applyUrl));
     return;
   }
 
