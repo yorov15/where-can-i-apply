@@ -6,20 +6,20 @@
 ## Прогресс
 
 ```
-статусы {'ok': 49, 'blocked': 151, 'rejected': 192, 'empty': 63}
-fit {'B': 47, 'A': 2} страны {'MY': 4, 'PH': 3, 'IN': 9, 'BD': 6, 'KR': 4, 'ID': 1, 'TW': 8, 'TH': 9, 'LK': 3, 'JP': 1, 'VN': 1}
+статусы {'ok': 50, 'blocked': 163, 'rejected': 209, 'empty': 71}
+fit {'B': 48, 'A': 2} страны {'MY': 4, 'PH': 3, 'IN': 10, 'BD': 6, 'KR': 4, 'ID': 1, 'TW': 8, 'TH': 9, 'LK': 3, 'JP': 1, 'VN': 1}
 ```
 
-Подходящие (49): umpsa-malaysia, usim, utem-malaysia, unimas-malaysia, feu-philippines,
+Подходящие (50): umpsa-malaysia, usim, utem-malaysia, unimas-malaysia, feu-philippines,
 silliman-philippines, tup-philippines, jmi-india, jnu-india, panjab-india, uohyd-india,
-galgotias, symbiosis, vit, allahabad-univ, kerala-univ, buet-bangladesh,
-north-south-bangladesh, aust-bangladesh, diu-bangladesh, green-bangladesh, stamford-bd,
-kongju, pukyong, kyungsung, tongmyong, ui-indonesia, nchu-taiwan, nsysu-taiwan,
-ishou-university, ming-chuan-university, tamkang-university, tunghai-university,
-niu-taiwan, ntou-taiwan, ku-thailand, cmu-thailand, bangkok-bu, naresuan-nuic,
-sripatum-spuic, stamford-th, assumption-au, payap-thailand, kbu-kasem-bundit,
-colombo-srilanka, jayewardenepura-srilanka, south-eastern-srilanka, aizu-japan,
-tdtu-vietnam.
+galgotias, symbiosis, vit, allahabad-univ, kerala-univ, manipur-univ-india,
+buet-bangladesh, north-south-bangladesh, aust-bangladesh, diu-bangladesh,
+green-bangladesh, stamford-bd, kongju, pukyong, kyungsung, tongmyong, ui-indonesia,
+nchu-taiwan, nsysu-taiwan, ishou-university, ming-chuan-university, tamkang-university,
+tunghai-university, niu-taiwan, ntou-taiwan, ku-thailand, cmu-thailand, bangkok-bu,
+naresuan-nuic, sripatum-spuic, stamford-th, assumption-au, payap-thailand,
+kbu-kasem-bundit, colombo-srilanka, jayewardenepura-srilanka, south-eastern-srilanka,
+aizu-japan, tdtu-vietnam.
 
 По странам без подходящих: BN, SG, PK, MN — причины в jsonl (цены выше потолка,
 только местный язык, 403/Incapsula, нет страниц с ценой).
@@ -30,8 +30,10 @@ tdtu-vietnam.
 scholarships. Дополнительно официальные документы: UGC Sri Lanka
 `Foreign_HB_2025-2026.pdf` (плата для иностранцев во всех госуниверситетах),
 PDF-проспект BUET для иностранцев, JASSO-список англоязычных программ (для отсева
-японских вузов), страницы HEC Pakistan (PTAP не найдена). Агрегаторы, рейтинги,
-Википедия и блоги не использовались.
+японских вузов), страницы HEC Pakistan (PTAP не найдена). Во второй волне —
+страницы государственных университетов Филиппин (SUC), индийских штатных и
+центральных университетов, таблицы платы для иностранцев частных вузов Бангладеш.
+Агрегаторы, рейтинги, Википедия и блоги не использовались.
 
 ## Команды
 
