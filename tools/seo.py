@@ -107,12 +107,22 @@ def quoted_fee(program):
     return texts[0] if len(texts) == 1 and len(texts[0]) <= MAX_QUOTED_FEE else None
 
 
-def program_description(program, today):
-    """Факт либо входит целиком, либо не входит: обрезанная дата хуже, чем никакой."""
+def short_name(program, country=""):
+    """Название без хвоста «— приём иностранцев…»: полное уже стоит в заголовке страницы."""
     name = program_name(program).strip()
+    head = re.split(r" — |: ", name, maxsplit=1)[0].strip()
+    return name if len(head) < 3 or head == country else head
+
+
+def program_description(program, today, country=""):
+    """Факт либо входит целиком, либо не входит: обрезанная дата хуже, чем никакой."""
+    facts = program_facts(program, today)
+    name = program_name(program).strip()
+    if len(name) + sum(len(fact) + 2 for fact in facts) + 1 > MAX_DESCRIPTION:
+        name = short_name(program, country)
     text = name if len(name) < MAX_DESCRIPTION else name[:MAX_DESCRIPTION - 1].rsplit(" ", 1)[0] + "…"
     separator = ": "
-    for fact in program_facts(program, today):
+    for fact in facts:
         if len(text) + len(separator) + len(fact) + 1 <= MAX_DESCRIPTION:
             text += separator + fact
             separator = ", "
@@ -124,7 +134,7 @@ def program_description(program, today):
 
 
 def program_summary(program, country, today):
-    name = program_name(program)
+    name = short_name(program, country)
     facts = program_facts(program, today)
     fee = quoted_fee(program)
     if not facts and not fee:
@@ -150,7 +160,7 @@ def program_html(program, countries, today=None):
     name = (program.get("name") or {}).get("ru") or program["id"]
     original = (program.get("name") or {}).get("orig") or ""
     country = countries.get(program.get("hostCountry"), program.get("hostCountry") or "")
-    description = program_description(program, today)
+    description = program_description(program, today, country)
     source = program.get("source") or {}
     body = '<nav class="breadcrumbs" aria-label="Путь"><a href="../">Nerio</a><span>/</span><a href="./">Программы</a></nav>'
     body += f'<h1>{esc(name)}</h1>'

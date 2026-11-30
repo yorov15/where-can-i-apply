@@ -187,6 +187,13 @@ class FactsTest(unittest.TestCase):
             for fact in ('подача','покрытие'):
                 if fact in d.lower():self.assertIn({'подача':'подача с 7 января до 22 января 2027','покрытие':'возможно полное покрытие учёбы и проживания'}[fact],d)
 
+    def test_long_name_gives_way_to_facts_but_country_alone_is_not_a_name(self):
+        p=self.make();p['name']={'ru':'Вуз Пример — '+'очень длинное пояснение '*5}
+        self.assertTrue(self.description(p).startswith('Вуз Пример: возможно полное покрытие'))
+        self.assertTrue(self.lead(p).startswith('Вуз Пример, Китай. По данным'))
+        p['name']={'ru':'Китай: бакалавриат'}
+        self.assertTrue(self.lead(p).startswith('Китай: бакалавриат. По данным'))
+
     def test_schema_names_publisher_review_date_and_sources(self):
         p=self.make();p['source']=dict(p['source'],url='https://a.example/x',pages=[{'url':'https://b.example/y'},{'url':'javascript:alert(1)'}])
         kinds={n['@type']:n for n in self.graph(self.html(p))};web=kinds['WebPage']
