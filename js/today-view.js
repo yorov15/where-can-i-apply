@@ -10,7 +10,8 @@ import { renderTaskOutcome } from './portfolio-view.js';
 import { applicationActions } from './application.js';
 import { renderOfferActions } from './application-view.js';
 import { pendingPractice } from './portfolio-learning.js';
-import { VALUE_TITLE, ENTRY_STEPS, catalogLine } from './start-view.js';
+import { ENTRY_STEPS } from './start-view.js';
+import { loginLine } from './login-entry.js';
 import { renderRecommenderToday } from './recommenders-view.js';
 import { stepRow, pathNav, howBlock } from './route-view.js';
 import { countryName } from './filter.js';
@@ -315,8 +316,6 @@ function goalsBlock(model) {
 
 export function renderToday(root, props) {
   const { handlers, loading, route } = props;
-  // Первый экран уже есть в HTML: не заменяем его ожиданием загрузки данных.
-  if (loading && root.querySelector('[data-initial-home]')) return;
   root.textContent = '';
   if (loading) {
     root.append(el('p', 'route-detail', 'Собираю план…'));
@@ -327,9 +326,6 @@ export function renderToday(root, props) {
     const hasWorks = Boolean(props.routeState?.portfolio?.experiences.length);
     const done = Boolean(props.profileDone);
     const quiet = (text, run) => { const node = el('button', 'link-button', text); node.type = 'button'; node.addEventListener('click', run); return node; };
-    const box = el('div', 'start-space');
-    const statement = el('div', 'start-statement');
-    statement.append(el('h2', null, VALUE_TITLE), el('p', null, catalogLine(props.programs)));
     // Одна главная кнопка — первой, чтобы на телефоне 360×640 её не закрывала
     // нижняя панель. Под ней — сколько займёт и что получишь; другие входы —
     // тихой строкой в конце, чтобы не спорили с главным.
@@ -337,7 +333,9 @@ export function renderToday(root, props) {
     const path = el('button', 'button', done ? 'Открыть результаты' : 'Начать проверку');
     path.type = 'button';
     path.addEventListener('click', done ? handlers.onOpenResults : handlers.onStartProfile);
-    entry.append(path, el('p', 'start-note', 'Бесплатно и без регистрации. Ответы остаются на этом устройстве.'));
+    const note = el('p', 'start-note', loginLine(props.account));
+    note.dataset.loginNote = '';
+    entry.append(path, note);
     if (done) entry.append(el('p', null, 'Анкета заполнена. В результатах по каждой программе видно, можно ли подавать и чего не хватает.'));
     else {
       const steps = el('ul', 'start-steps');
@@ -352,16 +350,10 @@ export function renderToday(root, props) {
     more.append(quiet(done ? 'Весь каталог' : 'Сразу в каталог', handlers.onExploreCatalog),
       hasWorks ? quiet('Продолжить подготовку', handlers.onBeginPreparation) : quiet('Начать с портфолио', handlers.onStartWork));
     entry.append(more);
-    // Человек пришёл в «Мой путь → Сегодня», а целей ещё нет: шапку и вкладки раздела не прячем.
-    if (props.inPath) {
-      const page = el('header', 'page-heading');
-      page.append(el('h2', null, 'Мой план'));
-      root.append(page, pathNav('today'),
-        el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в плане будет хотя бы одна программа.'), entry);
-      return;
-    }
-    box.append(statement, entry);
-    root.append(box);
+    const page = el('header', 'page-heading');
+    page.append(el('h2', null, 'Мой план'));
+    root.append(page, pathNav('today'),
+      el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в плане будет хотя бы одна программа.'), entry);
     return;
   }
   // «Сегодня» — первый раздел «Моего пути»: тот же заголовок и та же строка вкладок.

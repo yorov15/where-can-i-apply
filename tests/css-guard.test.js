@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
 const css = read('css/style.css');
+// Лендинг и экран аккаунта: второй файл, его грузит только index.html.
+const landing = read('css/landing.css');
 const PAGES = ['index.html', 'faq.html', 'glossary.html', 'opportunities.html', 'privacy.html', '404.html'];
 
 // Обёртки, на которые опирается только JS: стиль им не нужен.
@@ -40,7 +42,7 @@ function classesUsed() {
 }
 
 test('каждому классу из HTML и JS есть правило в CSS', () => {
-  const missing = [...classesUsed()].filter((name) => !UNSTYLED.has(name) && !css.includes(`.${name}`));
+  const missing = [...classesUsed()].filter((name) => !UNSTYLED.has(name) && !css.includes(`.${name}`) && !landing.includes(`.${name}`));
   assert.deepEqual(missing, []);
 });
 
@@ -93,6 +95,12 @@ test('CSS не больше 50 КБ', () => {
   // но строк стало больше.
   const served = css.replace(/\r\n/g, '\n');
   assert.ok(Buffer.byteLength(served) <= 50 * 1024, `размер ${Buffer.byteLength(served)} байт`);
+});
+
+test('landing.css не больше 10 КБ, без адресов, 100vh и чистых чёрного и белого', () => {
+  assert.ok(Buffer.byteLength(landing.replace(/\r\n/g, '\n')) <= 10 * 1024);
+  assert.doesNotMatch(landing, /\b100vh\b|url\(|#(?:000|000000|fff|ffffff)\b/i);
+  assert.match(landing, /prefers-reduced-motion:no-preference/);
 });
 
 test('в разметке нет атрибутов style (CSP их не пустит)', () => {

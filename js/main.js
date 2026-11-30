@@ -22,8 +22,10 @@ import { parentReport,printParentReport } from './parent-report.js';
 import { planCost } from './cost.js';
 import { buildCombinedRoute } from './route-combined.js';
 import { renderRoute } from './route-view.js';
-import { createAccount } from './account.js';
+import { createAccount, SYNC_META_KEY } from './account.js';
 import { renderAccount, loginNote } from './account-view.js';
+import { LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './login-entry.js';
+import { paintLanding } from './landing-view.js';
 import { interviewLive } from './interview-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from './config.js';
 import { renderToday } from './today-view.js';
@@ -49,10 +51,22 @@ const account = createAccount({ storage: localStorage, apply: showAccountData, b
   fresh: new URLSearchParams(location.search).get('login') === 'ok' });
 const store = account.storage;
 let accountNote = loginNote(location.search);
+// Вход начат с экрана аккаунта — на него и возвращаем: там видно, что вышло.
+const session = {
+  get(key) { try { return sessionStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value); } catch { /* вернёмся в «Я» */ } },
+};
+// Раньше здесь входили: пока сервер не ответил, не предлагаем войти снова.
+const signedBefore = () => { try { return JSON.parse(localStorage.getItem(SYNC_META_KEY) ?? 'null')?.on === true; } catch { return false; } };
+let accountKnown = false;
+let authNote = null;
 if (new URLSearchParams(location.search).has('login')) {
   const rest = new URLSearchParams(location.search);
+  const from = session.get(LOGIN_FROM_KEY);
+  session.set(LOGIN_FROM_KEY, null);
+  if (isAuth(from) && rest.get('login') !== 'ok') authNote = accountNote;
   rest.delete('login');
-  history.replaceState(null, '', location.pathname + (rest.size ? `?${rest}` : '') + location.hash);
+  history.replaceState(null, '', location.pathname + (rest.size ? `?${rest}` : '') + (isAuth(from) ? from : location.hash));
 }
 const form = document.getElementById('profile');
 const today = new Date().toISOString().slice(0, 10);
@@ -68,6 +82,8 @@ const routeBody = document.getElementById('route-body');
 const todayScreen = document.getElementById('today');
 const todayBody = document.getElementById('today-body');
 const startScreen = document.getElementById('start');
+const landingScreen = document.getElementById('landing');
+const authScreen = document.getElementById('auth');
 let guidedStart=false;
 try { guidedStart=sessionStorage.getItem('nerio-guided-start')==='1'; } catch { /* подсказки доступны и без хранилища */ }
 
@@ -119,6 +135,10 @@ function showScreen(name) {
   const previous=document.body.dataset.screen;
   document.body.dataset.screen = name;
   startScreen.hidden=name!=='start';
+  landingScreen.hidden = name !== 'landing';
+  authScreen.hidden = name !== 'auth';
+  if (name === 'landing') renderLanding();
+  if (name === 'auth') renderAuth(previous !== 'auth');
   if(name==='start'){
     setGuidedStart(true);renderStartView();
     if(routeState.goals.length||startWork(routeState))openRoute().then(()=>{if(!startScreen.hidden)renderStartView();});
@@ -146,7 +166,7 @@ function showScreen(name) {
   if (back && answerScroll) requestAnimationFrame(() => window.scrollTo({ top: answerScroll, behavior: 'instant' }));
   if (name === 'route' || name === 'today') openRoute();
   if (lead) lead.hidden = true;
-  tabbar.show(true);
+  tabbar.show(name !== 'landing' && name !== 'auth');
   tabbar.sync();
   if(guidedStart&&previous!==name)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
 }
@@ -156,6 +176,8 @@ const PROGRAM_PREFIX = '#program/';
 
 function screenFromHash() {
   if (location.hash === '#start') return 'start';
+  if (isAuth(location.hash)) return 'auth';
+  if (isLanding(location.hash, owned())) return 'landing';
   if (location.hash === '#route' || location.hash.startsWith('#route/')) return 'route';
   if (location.hash === '#profile') return 'profile';
   if (location.hash === '#today' || location.hash.startsWith('#today/work/')) return 'today';
@@ -170,6 +192,27 @@ const openAnswer = () => { location.hash = 'programs'; };
 
 function programIdFromHash() {
   try { return decodeURIComponent(location.hash.slice(PROGRAM_PREFIX.length)); } catch { return ''; }
+}
+
+// Что уже есть в этом браузере.
+function owned() {
+  return { hasGoals: routeState.goals.length > 0, hasWorks: Boolean(routeState.portfolio?.experiences?.length), hasAnswers: profileReady(readForm(form)) };
+}
+function renderLanding() { paintLanding(landingScreen, { programs, today, done: owned().hasAnswers }); }
+function renderAuth(opened = false) {
+  const state = account.state();
+  paintAuth(authScreen, location.hash, { note: authNote, waiting: Boolean(state.user) || (!accountKnown && signedBefore()), off: accountKnown && !state.enabled });
+  if (opened) window.scrollTo({ top: 0, behavior: 'instant' });
+}
+// Вошедшему лендинг и экран входа не нужны: ведём к плану, списку или анкете.
+function leaveAuth(state) {
+  if (document.body.dataset.screen !== 'landing' && document.body.dataset.screen !== 'auth') return;
+  const to = afterLogin(state, { back: session.get(LOGIN_BACK_KEY), ...owned() });
+  if (!to) return;
+  session.set(LOGIN_BACK_KEY, null);
+  if (to === '#check') setGuidedStart(true);
+  history.replaceState(null, '', toInternal(to));
+  syncScreen();
 }
 
 // Новые адреса (#plan, #me, #check) подменяются нынешними внутренними до выбора экрана.
@@ -556,7 +599,7 @@ function renderRouteView() {
     guidedStart,
     focusExperience: portfolioFocus,
     todayFocus,
-    inPath: location.hash.startsWith('#today'),
+    account: account.state(),
     profileDone: profileReady(readForm(form)),
     profile: readForm(form),
     study: route ? buildStudyPlan({ steps:hasPreparationGoals(route,routeState)?route.steps:[], tracks:routeTracks, plans, state:routeState, today }) : null,
@@ -924,10 +967,11 @@ finished = profileReady(saved);
 if (finished) wizard.end(); else wizard.start();
 // Пустой адрес: куда вести, зависит от анкеты и целей, поэтому решаем после их восстановления.
 if (location.hash === '') {
-  const to = homeHash({ hasAnswers: profileReady(readForm(form)), hasGoals: routeState.goals.length > 0 });
+  const to = homeHash({ ...owned(), signedIn: signedBefore() });
   if (to) history.replaceState(null, '', to);
 }
 syncScreen();
+document.documentElement.removeAttribute('data-known');
 
 // Слушатель на захвате, потому что обработчик из setupProfileBox сворачивает
 // анкету безусловно, а при пропущенном обязательном она должна остаться.
@@ -1074,7 +1118,24 @@ const showOffline = () => { offlineNote.hidden = navigator.onLine; };
 window.addEventListener('online', showOffline);
 window.addEventListener('offline', showOffline);
 showOffline();
-account.start();
+function onAccount() {
+  const state = account.state();
+  paintLogin(document, state, { known: accountKnown, hint: signedBefore() });
+  if (!authScreen.hidden) renderAuth();
+  leaveAuth(state);
+}
+account.subscribe(onAccount);
+document.addEventListener('click', ({ target }) => {
+  // «Войти» в шапке раздела: после входа вернём туда же.
+  if (target.closest?.('[data-login-open]')) session.set(LOGIN_BACK_KEY, ['landing', 'auth'].includes(document.body.dataset.screen) ? null : location.hash);
+  if (target.closest?.('[data-google]')) session.set(LOGIN_FROM_KEY, location.hash);
+  if (target.closest?.('[data-guest]')) { authNote = null; setGuidedStart(true); }
+});
+onAccount();
+account.start().then(() => {
+  accountKnown = true;
+  onAccount();
+});
 // Вернулся на вкладку — свериться с другим устройством; уходит — сразу
 // отправить сделанное, не дожидаясь паузы.
 let checkedAt = Date.now();
@@ -1092,11 +1153,13 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
 
+const onPlanScreen = () => !routeScreen.hidden || !todayScreen.hidden;
 loadIndex()
   .then((index) => {
     indexLoading = false;
     programs = index.programs ?? [];
     updatePreview();
+    if (!landingScreen.hidden) renderLanding();
     priority.setCountries(
       [...new Set(programs.map((program) => program.hostCountry).filter(Boolean))].sort(),
       programs,
@@ -1116,13 +1179,14 @@ loadIndex()
     loadRouteData().then(() => {
       // И для разделов пути (#route/preparation и т. п.): прямая ссылка туда
       // могла открыться раньше списка программ и показать «не загрузился».
-      if (/^#(route|today)(\/|$)/.test(location.hash)) openRoute();
+      // Смотрим на экран, а не на адрес: у «Моего плана» адрес бывает пустым.
+      if (onPlanScreen()) openRoute();
     });
   })
   .catch(() => {
     indexLoading = false;
     showLoadError();
-    if (/^#(route|today)(\/|$)/.test(location.hash)) renderRouteView();
+    if (onPlanScreen()) renderRouteView();
   });
 
 // Счёт «вернулся через неделю»: скрипт статистики Vercel грузится после этого

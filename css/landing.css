@@ -1,0 +1,96 @@
+/* Лендинг и экран аккаунта. Отдельный файл: нужен только главной странице.
+   Цвета и тени — токены из style.css, новых нет. Отступы кратны 4. */
+.landing{display:grid;gap:clamp(64px,8vw,112px)}
+.landing h2{margin:0;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.landing :is(p,dl,dd){margin:0}
+.landing :is(ul,ol){margin:0;padding:0;list-style:none}
+
+[data-known] .landing{display:none}
+body:is([data-screen=landing],[data-screen=auth]) .brand,.brand:has(+.tabbar[hidden]){margin-right:auto!important}
+.land-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;padding:clamp(40px,5vw,64px) clamp(24px,4vw,56px);background:var(--accent);color:var(--on-accent);border:var(--b);border-radius:24px;box-shadow:var(--sh2)}
+.land-hero h2{font-size:clamp(32px,4.6vw,60px);line-height:1.06;text-wrap:initial}
+.land-pitch>p{margin-top:24px;max-width:44ch;font-size:clamp(16px,1.4vw,18px)}
+.land-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.land-actions .button:first-child{background:var(--mark);color:#141414}
+.land-demo{background:var(--surface);color:var(--fg);border:var(--b);border-radius:16px}
+.land-who{padding:16px 20px;font-size:14px;color:var(--muted);border-bottom:var(--b)}
+.land-who b{display:block;color:var(--fg)}
+.land-demo li+li{border-top:1px solid var(--line)}
+/* Высота строки с запасом: ответ приходит после загрузки и ничего не двигает. */
+.land-demo a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-content:start;min-height:134px;padding:16px 20px;font-size:14px;color:var(--muted);text-decoration:none}
+.land-demo li b{font-size:16px;line-height:1.25;color:var(--fg)}
+.land-demo a>:nth-child(n+3){grid-column:1/-1}
+.land-demo li:last-child a{border-radius:0 0 14px 14px}
+.land-demo a:hover{background:var(--hover)}
+.land-verdict{justify-self:start;padding:0 8px;font-weight:700;line-height:24px;border-radius:4px;color:var(--check);background:var(--check-bg)}
+.land-verdict[data-bucket=yes]{color:var(--yes);background:var(--yes-bg)}
+.land-verdict[data-bucket=likely]{color:var(--likely);background:var(--likely-bg)}
+.land-verdict[data-bucket=no]{color:var(--no);background:var(--no-bg)}
+
+.land-part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
+.land-part>h2{font-size:clamp(28px,3vw,40px);line-height:1.1}
+/* Маршрут: квадратики плана на одной линии. */
+.land-route li{position:relative;padding:0 0 32px 48px}
+.land-route li:last-child{padding-bottom:0}
+.land-route li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;box-sizing:border-box;border:2px solid var(--fg);border-radius:8px;background:var(--mark)}
+.land-route li:not(:last-child)::after{content:"";position:absolute;left:11px;top:24px;bottom:0;border-left:2px solid var(--fg)}
+.land-route b,.land-facts dt{font-size:20px;font-weight:800;line-height:24px}
+.land-route p{margin-top:8px;max-width:56ch}
+.land-countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:0 32px}
+.land-countries a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.land-countries a:hover{border-color:var(--fg)}
+.land-countries b{color:var(--accent-text);font-variant-numeric:tabular-nums}
+.land-part .link-button{margin-top:16px}
+.land-facts dt{padding-right:32px}
+.land-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.land-facts :is(dt,dd){padding-block:20px;border-top:1px solid var(--line)}
+.land-facts :is(dt,dd):nth-of-type(1){padding-top:0;border:0}
+.land-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-top:48px;border-top:var(--b)}
+.land-end h2{flex:1 1 18ch;font-size:clamp(28px,3.6vw,44px);line-height:1.1}
+
+.auth{max-width:480px;margin:0 auto;padding:40px;background:var(--surface);border:var(--b);border-radius:24px;box-shadow:var(--sh2)}
+.auth h2{margin:0;font-size:clamp(28px,3.2vw,36px);font-weight:800;line-height:1.1}
+.auth>p{margin:12px 0 0}
+.auth-actions{display:grid;gap:16px;margin-top:24px}
+.auth-google{display:grid;gap:16px}
+.auth-google .button,.auth-actions>.link-button{width:100%;justify-content:center;min-height:52px}
+.g-mark{flex:none}
+.auth-note{margin:0;font-size:14px;color:var(--muted)}
+.auth-or{display:flex;align-items:center;gap:16px;margin:4px 0;color:var(--muted)}
+.auth-or::before,.auth-or::after{content:"";flex:1;border-top:1px solid var(--line-strong)}
+.auth-switch{margin:8px 0 0}
+.auth-note a,.auth-switch a{display:inline-block;padding:12px 4px;margin:-12px -4px;font-weight:700;color:var(--accent-text)}
+
+body:is([data-screen=landing],[data-screen=auth]) .data-cleanup{display:none}
+body[data-screen=auth] .topbar [data-login]{display:none}
+
+@media(max-width:1023px){
+#app body:is([data-screen=landing],[data-screen=auth]){padding-bottom:32px}
+.land-hero{grid-template-columns:1fr;gap:40px}
+.land-part{grid-template-columns:1fr}
+}
+@media(max-width:639px){
+.land-hero{padding:32px 20px;border-radius:16px}
+.land-actions .button,.land-end .button{width:100%}
+.land-demo a,.land-who{padding-inline:16px}
+.land-demo a{min-height:156px}
+.land-countries{grid-template-columns:1fr}
+.land-countries a{min-height:44px}
+.land-facts{grid-template-columns:1fr}
+.land-facts dt{padding-bottom:4px}
+.land-facts dd,.land-facts dt:nth-of-type(1){border:0;padding-top:0}
+.auth{padding:32px 20px;border-radius:16px}
+}
+/* Самые узкие телефоны: шапка остаётся одной строкой. */
+@media(max-width:339px){
+body:is([data-screen=landing],[data-screen=auth]) .help-link{display:none}
+#app .topbar .button-small{padding-inline:12px}
+}
+@media(max-width:299px){
+body:not([data-screen=landing],[data-screen=auth]) .topbar .button-small{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+/* Только движение, без прозрачности: замри анимация — всё равно видно. */
+.land-demo{animation:land-rise .3s var(--ease) backwards}
+@keyframes land-rise{from{transform:translateY(12px)}}
+}

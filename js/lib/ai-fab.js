@@ -1,12 +1,11 @@
 // Кнопка «Спросить Nero»: когда её показывать и какие быстрые кнопки дать в панели.
 // Чистые функции, их проверяет tests/ai-fab.test.js. Работа с DOM — в js/ai-fab.js.
 
-// screen — document.body.dataset.screen; landing — на «Сегодня» стоит первый экран.
-// На анкете и на первом экране кнопка мешала бы главному действию.
+// screen — document.body.dataset.screen.
+// На анкете, лендинге и экране входа кнопка мешала бы главному действию.
 // nero — открыта вкладка Nero: чат уже на экране, а кнопка закрывала бы «Отправить».
-export function fabShown({ screen, landing = false, enabled = true, nero = false }) {
-  if (!enabled || nero || !screen || screen === 'profile' || screen === 'start') return false;
-  return !(screen === 'today' && landing);
+export function fabShown({ screen, enabled = true, nero = false }) {
+  return enabled && !nero && Boolean(screen) && !['profile', 'start', 'landing', 'auth'].includes(screen);
 }
 
 // Быстрые кнопки над чатом. program — открыта страница программы (#program/…):

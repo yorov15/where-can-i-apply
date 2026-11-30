@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script src="js/early.js"></script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/landing.css">
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/routes.js">
 <link rel="modulepreload" href="js/profile.js">
@@ -61,6 +62,8 @@
 <link rel="modulepreload" href="js/route-state.js">
 <link rel="modulepreload" href="js/account.js">
 <link rel="modulepreload" href="js/account-view.js">
+<link rel="modulepreload" href="js/login-entry.js">
+<link rel="modulepreload" href="js/landing-view.js">
 <link rel="modulepreload" href="js/sync-merge.js">
 <link rel="modulepreload" href="js/goal-status.js">
 <link rel="modulepreload" href="js/route-combined.js">
@@ -134,11 +137,12 @@
 <a class="skip-link" href="#main">К содержимому</a>
 <div class="topbar">
   <a class="brand" href="./">Nerio</a>
-  <nav id="tabbar" class="tabbar" aria-label="Разделы сайта">
+  <nav id="tabbar" class="tabbar" aria-label="Разделы сайта" hidden>
   <a class="tab" data-tab="programs" href="#programs">Программы</a>
   <a class="tab" data-tab="plan" href="#plan">Мой план <span class="tab-count"></span></a>
   <a class="tab" data-tab="me" href="#me">Я</a>
 </nav>
+  <a class="button button-small button-quiet" data-login data-login-open href="#login">Войти</a>
   <a class="help-link" href="faq.html" aria-label="Справка" title="Справка">?</a>
   <button type="button" id="theme-toggle" class="theme-toggle" hidden>Тёмная</button>
 </div>
@@ -148,13 +152,81 @@
 </header>
 
 <main id="main">
+<section id="landing" class="landing" aria-label="О сервисе">
+  <div class="land-hero">
+    <div class="land-pitch">
+      <h2>Узнай, куда за границу ты можешь подать документы</h2>
+      <p data-landing-line>Университеты и стипендии за границей. Условия и сроки взяты с официальных сайтов программ.</p>
+      <div class="land-actions">
+        <a class="button" data-landing-cta href="#signup">Начать бесплатно</a>
+        <a class="button button-quiet" href="#programs">Посмотреть программы</a>
+      </div>
+    </div>
+    <div class="land-demo" data-landing-demo>
+      <p class="land-who"><b>Пример анкеты</b> Таджикистан, 11 классов, средний балл 4,7, IELTS 6.5, SAT 1400. Отбор проводит сам вуз.</p>
+      <ul>
+        <li><a href="#program/harvard-college"><b>Гарвардский колледж</b><span>США</span></a></li>
+        <li><a href="#program/eth-zurich"><b>ETH Zurich</b><span>Швейцария</span></a></li>
+        <li><a href="#program/toronto"><b>University of Toronto</b><span>Канада</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="land-part" aria-labelledby="land-how">
+    <h2 id="land-how">Как составить план</h2>
+    <ol class="land-route">
+      <li><b>Ответь на вопросы</b><p>Гражданство, школа, оценки, экзамены. Пять шагов, 2–3 минуты. Балл не знаешь? Пропусти.</p></li>
+      <li><b>Выбери программы</b><p>По каждой видно, проходишь ли ты, чего не хватает и до какого числа ждут заявку.</p></li>
+      <li><b>Делай по срокам</b><p>Сайт соберёт дела: экзамены, документы, эссе. План открывается и на телефоне, и на компьютере.</p></li>
+    </ol>
+  </section>
+
+  <section class="land-part" aria-labelledby="land-where">
+    <h2 id="land-where">Страны в каталоге</h2>
+    <div>
+      <ul class="land-countries" data-landing-countries><li><a href="countries/">Список стран</a></li></ul>
+      <a class="link-button" href="#countries">Открыть все страны</a>
+    </div>
+  </section>
+
+  <section class="land-part" aria-labelledby="land-why">
+    <h2 id="land-why">Данные, помощник и цена</h2>
+    <dl class="land-facts">
+      <dt>Условия</dt><dd>У программы есть ссылка на официальную страницу. Чего вуз не написал, того мы не выдумываем.</dd>
+      <dt>Nero, ИИ-помощник</dt><dd>Объясняет условия простыми словами и раскладывает неделю по делам.</dd>
+      <dt>Цена</dt><dd>Бесплатно, аккаунт тоже. Каталог открыт и без аккаунта.</dd>
+    </dl>
+  </section>
+
+  <section class="land-end" aria-labelledby="land-end">
+    <h2 id="land-end">Начни с анкеты: пять шагов, и список готов</h2>
+    <a class="button" data-landing-cta href="#signup">Начать бесплатно</a>
+  </section>
+</section>
+
+<section id="auth" class="auth" aria-label="Вход и регистрация" hidden>
+  <h2 data-auth="title">Создай аккаунт</h2>
+  <p data-auth="lead" role="status">План, сроки и анкета будут и на телефоне, и на компьютере.</p>
+  <p class="route-warn" data-auth="note" role="alert" hidden></p>
+  <div class="auth-actions" data-auth="actions">
+    <div class="auth-google" data-login>
+      <a class="button button-quiet" href="/api/auth" data-google><svg class="g-mark" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M47.5 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h13.2a11.3 11.3 0 0 1-4.9 7.4v6.1h7.9c4.6-4.3 7.3-10.6 7.3-18z"/><path fill="#34A853" d="M24 48c6.6 0 12.2-2.2 16.2-5.9l-7.9-6.1a14.6 14.6 0 0 1-21.8-7.7H2.4v6.3A24 24 0 0 0 24 48z"/><path fill="#FBBC05" d="M10.5 28.3a14.5 14.5 0 0 1 0-9.2v-6.2H2.4a24 24 0 0 0 0 21.6z"/><path fill="#EA4335" d="M24 9.5c3.6 0 6.8 1.2 9.3 3.6l7-7A24 24 0 0 0 2.4 12.9l8.1 6.2A14.4 14.4 0 0 1 24 9.5z"/></svg>Продолжить с Google</a>
+      <p class="auth-note">Пароль придумывать не нужно. Google передаст нам имя и почту. <a href="privacy.html">Что мы храним</a></p>
+      <p class="auth-or"><span>или</span></p>
+    </div>
+    <a class="link-button" href="#check" data-guest>Продолжить без аккаунта</a>
+    <p class="auth-note">Без аккаунта ответы остаются только на этом устройстве.</p>
+    <p class="auth-switch" data-login><span data-auth="ask">Уже есть аккаунт?</span> <a data-auth="switch" href="#login">Войти</a></p>
+  </div>
+</section>
+
 <section id="start-guide" class="start-guide" aria-label="Следующий шаг" hidden></section>
 <aside id="screen-tip" class="hint" aria-label="Подсказка" hidden></aside>
 <section id="start" aria-label="Начать подготовку" hidden></section>
 <p id="offline" class="summary-note" role="status" hidden>Нет сети. Показано то, что сохранилось на этом устройстве при прошлом заходе: сроки могли измениться, сверяй их на сайтах программ.</p>
   <header id="profile-intro" class="page-heading" hidden>
     <h2>Пять шагов — и увидишь, куда можно подать</h2>
-    <p>Обязательны только первые два шага. Баллы и экзамены не знаешь — пропусти. Ответы остаются на этом устройстве.</p>
+    <p>Обязательны только первые два шага. Баллы и экзамены не знаешь — пропусти. <span data-login-note>Без аккаунта ответы остаются только на этом устройстве.</span></p>
   </header>
   <details id="profile-box" class="profile-box" open hidden>
     <summary>
@@ -383,27 +455,8 @@
     <div id="program-body"></div>
   </section>
 
-  <section id="today" aria-label="Сегодня">
+  <section id="today" aria-label="Сегодня" hidden>
     <div id="today-body">
-      <div class="start-space" data-initial-home>
-        <div class="start-statement">
-          <h2>Узнай, куда за границу ты можешь подать документы</h2>
-          <p>Университеты и стипендии за границей. Условия и сроки — с официальных сайтов программ.</p>
-        </div>
-        <section class="start-entry">
-          <a class="button" href="#profile">Начать проверку</a>
-          <p class="start-note">Бесплатно и без регистрации. Ответы остаются на этом устройстве.</p>
-          <ul class="start-steps">
-            <li><b>5 шагов, 2–3 минуты.</b> Школа, оценки, экзамены.</li>
-            <li><b>Получишь</b> список: куда уже можно подать и до какого срока.</li>
-            <li><b>Баллов не знаешь —</b> пропусти, ответ всё равно будет.</li>
-          </ul>
-          <div class="start-more">
-            <a class="link-button" href="programs/">Сразу в каталог</a>
-            <a class="link-button" href="#route/new">Начать с портфолио</a>
-          </div>
-        </section>
-      </div>
     </div>
   </section>
 

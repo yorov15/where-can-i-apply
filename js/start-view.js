@@ -18,10 +18,10 @@ function button(text,run,primary=false){const node=el('button',primary?'button':
 export const VALUE_TITLE = 'Узнай, куда за границу ты можешь подать документы';
 export function catalogLine(programs) {
   const n = programs?.length ?? 0;
-  const tail = 'Условия и сроки — с официальных сайтов программ.';
+  const tail = 'Условия и сроки взяты с официальных сайтов программ.';
   if (!n) return `Университеты и стипендии за границей. ${tail}`;
   const c = new Set(programs.map((program) => program.hostCountry).filter(Boolean)).size;
-  return `${n} ${plural(n, 'программа', 'программы', 'программ')} — университеты и стипендии в ${c} ${plural(c, 'стране', 'странах', 'странах')}. ${tail}`;
+  return `${n} ${plural(n, 'программа', 'программы', 'программ')}: университеты и стипендии в ${c} ${plural(c, 'стране', 'странах', 'странах')}. ${tail}`;
 }
 // Что человек получит, сколько это займёт и что держать под рукой —
 // до кнопки, а не после (образец — стартовые страницы GOV.UK).

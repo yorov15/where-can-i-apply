@@ -35,8 +35,11 @@ export function toInternal(hash) {
 }
 
 // Куда вести с пустого адреса: с целями остаётся «Сегодня» (пустой адрес),
-// с ответами без целей — каталог, без того и другого — остаётся первый экран (пустой адрес).
-export function homeHash({ hasAnswers, hasGoals }) {
+// с ответами без целей — каталог, с работами без целей — «Мой план», вошедшего
+// без единого ответа — в анкету. Остальным пустой адрес показывает лендинг.
+export function homeHash({ hasAnswers, hasGoals, hasWorks = false, signedIn = false }) {
   if (hasGoals) return '';
-  return hasAnswers ? '#programs' : '';
+  if (hasAnswers) return '#programs';
+  if (hasWorks) return '#today';
+  return signedIn ? '#profile' : '';
 }

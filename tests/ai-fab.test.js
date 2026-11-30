@@ -5,7 +5,7 @@ import { fabShown, quickActions, explainState, weekState } from '../js/lib/ai-fa
 test('кнопки нет на анкете, на первом экране и на вводном старте', () => {
   assert.equal(fabShown({ screen: 'profile' }), false);
   assert.equal(fabShown({ screen: 'start' }), false);
-  assert.equal(fabShown({ screen: 'today', landing: true }), false);
+  assert.equal(fabShown({ screen: 'landing' }), false);
   assert.equal(fabShown({ screen: undefined }), false);
   assert.equal(fabShown({ screen: 'route', nero: true }), false, 'the Nero tab has the chat itself');
 });
