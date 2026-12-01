@@ -1,0 +1,202 @@
+{
+  "id": "gettysburg-college",
+  "status": "published",
+  "name": {
+    "ru": "Gettysburg — помощь иностранцам по нужде, но конкурс и ограниченные средства",
+    "orig": "Gettysburg College — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Колледж старается закрыть посчитанную нужду принятым иностранцам, но прямо говорит: конкурс высокий, средства ограничены. Грант может дойти до полной стоимости обучения, но обычно меньше; в пакете бывают кредиты и работа, вклад семьи ожидается. Зимние и летние каникулы помощью не покрываются."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "The College welcomes applications from international students who can read, write, speak, and understand the English language with considerable proficiency."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют: просят аттестат и пояснение системы оценок"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 90,
+          "evidence": "TOEFL: 90"
+        },
+        {
+          "test": "IELTS",
+          "min": 7.0,
+          "evidence": "IELTS: 7.0"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 120,
+          "evidence": "Duolingo English Test: 120"
+        }
+      ],
+      "advisory": true,
+      "evidence": "Gettysburg College requires international applicants to submit English proficiency testing if English has not been the language of instruction in the classroom for at least two years, or if English is not the first language."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "SAT or ACT scores may be submitted as self-reported or official scores, but are not required."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Колледж старается закрыть нужду принятым иностранцам, но конкурс высокий, а средства ограничены. Это не гарантия полной помощи.",
+      "evidence": "We strive to meet the demonstrated financial need for all admitted international students; however, the financial aid process is highly competitive and funds are limited.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Грант может быть равен полной стоимости обучения, но обычно так не бывает. В пакете часто есть кредиты и работа, и семья тоже вносит свою часть.",
+      "evidence": "International students have the potential to receive a grant amount equal to full tuition but that is not ordinarily the case. Awards of loan and employment are usually part of a financial aid package. There is also an expectation that families will contribute to the student's educational costs.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Зимние и летние каникулы помощью не покрываются: жильё и еду в это время студент оплачивает сам.",
+      "evidence": "Financial aid does not cover housing or food during winter or summer breaks.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Медицинская страховка колледжа обязательна для зачисленных иностранцев и стоит 2 784 доллара.",
+      "evidence": "The College Student Health Insurance Plan of $2,784 is mandatory for matriculated international students.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Нужны две формы: International Student Financial Statement — всем иностранцам, и Financial Aid Application for International Students — тем, кто просит помощь. Обе подают к сроку приёма.",
+      "evidence": "Gettysburg College requires two forms from international students who wish to apply for financial aid.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "CSS Profile колледж от иностранцев не требует.",
+      "evidence": "Gettysburg does not require the CSS Profile for international applicants.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Помощь дают при зачислении. Если поступил без неё, позже просить уже нельзя.",
+      "evidence": "If an international student does not apply for and receive financial aid when they are admitted, they are not eligible to apply for financial aid in future years.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сертификат по английскому нужен, если английский не первый язык или школа не вела обучение на английском хотя бы два года.",
+      "evidence": "Gettysburg College requires international applicants to submit English proficiency testing if English has not been the language of instruction in the classroom for at least two years, or if English is not the first language.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Порога для подачи нет, но названы баллы конкурентных абитуриентов: TOEFL 90, IELTS 7.0, Duolingo 120.",
+      "evidence": "While Gettysburg does not have a minimum score to apply, the minimum scores of competitive applicants are indicated below.",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "SAT и ACT не обязательны: можно подать самостоятельно или официально.",
+      "evidence": "SAT or ACT scores may be submitted as self-reported or official scores, but are not required.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Обычный срок подачи — 15 января.",
+      "evidence": "Regular Decision: January 15",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Интервью не обязательно, но колледж его предлагает.",
+      "evidence": "While interviews are not required, Gettysburg College does value the opportunity to learn more about you, beyond your application.",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.gettysburg.edu/admissions-aid/admissions/international",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один колледж: Gettysburg College, штат Пенсильвания"
+    }
+  },
+  "source": {
+    "url": "https://www.gettysburg.edu/admissions-aid/admissions/international/accepted-steps/financial-aid",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.gettysburg.edu/admissions-aid/admissions/international/accepted-steps/financial-aid",
+        "contentHash": "sha256:7b5256dd008e37d79da400fe4107cf6032435315ebb2e472c5b0f9b959e03251"
+      },
+      {
+        "url": "https://www.gettysburg.edu/admissions-aid/admissions/international",
+        "contentHash": "sha256:290379305034cb8eed81879f0acf4eb29f4a99c538a2ee7595eaee1d2ae3e658"
+      }
+    ]
+  }
+}
