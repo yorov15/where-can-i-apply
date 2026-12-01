@@ -104,6 +104,23 @@
       "evidence": "A 100% discount on tuition fees only",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "Документы иностранца: аттестат о среднем образовании (12 класс) или его эквивалент, подтверждение английского по требованиям вуза, справка об эквивалентности от Министерства образования ОАЭ для аттестатов не по программе Минобра.",
+      "evidence": "Completion of High School (Grade 12) Certificate, or its equivalent from an accredited educational institution. Fulfilling the university-approved English language proficiency requirements. Obtaining equivalency certificate issued by the Ministry of Education in the UAE, for all High School Certificates that does not follow the MOE curriculum.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за заявку на бакалавриат — 210 дирхамов, включая 5% НДС.",
+      "evidence": "Fees (inclusive of 5% VAT): 210 AED",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 210,
+        "currency": "AED",
+        "evidence": "Fees (inclusive of 5% VAT): 210 AED"
+      }
     }
   ],
   "deadline": {
@@ -129,14 +146,18 @@
       },
       {
         "url": "https://www.uaeu.ac.ae/en/dvcsae/student_account_office/program-and-housing-rates-international-students-undergraduate-students.shtml",
-        "contentHash": "sha256:c099350d8adf5cf7f172707312c3e10bfd8cb44f51101a7b4574357e3da5df1f"
+        "contentHash": "sha256:68a9fc629de32ff9629a0277e566543eda31d0327270a8856588de605e5597cf"
       },
       {
         "url": "https://www.uaeu.ac.ae/en/admission/undergraduate-scholarships.shtml",
-        "contentHash": "sha256:de8e7882849b9bb0994e2fef8b71c1175d3be6c9d0391c835192204b44df9d6c"
+        "contentHash": "sha256:e8a2f515c146ee2e959aaf920977fad15772c20b7729cb5698fad7a1d215261a"
+      },
+      {
+        "url": "https://coreservices.uaeu.ac.ae/ServiceCatalog/details?serviceId=89",
+        "contentHash": "sha256:29bf1fda8a0ca1d3626b12da237a3984f705d8761e2912d1aa7e9175b60a78fd"
       }
     ],
-    "lastVerified": "2026-09-29",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
