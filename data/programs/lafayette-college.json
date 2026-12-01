@@ -1,0 +1,218 @@
+{
+  "id": "lafayette-college",
+  "status": "published",
+  "name": {
+    "ru": "Lafayette — гарантия закрыть нужду, но приём need-aware и не все расходы входят",
+    "orig": "Lafayette College — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Колледж обещает закрыть 100% посчитанной нужды всем принятым, включая иностранцев. Но приём need-aware: достаток семьи учитывают. И закрыть нужду не значит оплатить всё — летние и промежуточные расходы обычно остаются на студенте и семье."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Lafayette College welcomes students from around the world!"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 100,
+          "evidence": "Lafayette typically looks for minimum score of TOEFL 100 (new TOEFL 5), IELTS 7, or Duolingo 130."
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 5,
+          "evidence": "Lafayette typically looks for minimum score of TOEFL 100 (new TOEFL 5), IELTS 7, or Duolingo 130."
+        },
+        {
+          "test": "IELTS",
+          "min": 7,
+          "evidence": "Lafayette typically looks for minimum score of TOEFL 100 (new TOEFL 5), IELTS 7, or Duolingo 130."
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 130,
+          "evidence": "Lafayette typically looks for minimum score of TOEFL 100 (new TOEFL 5), IELTS 7, or Duolingo 130."
+        }
+      ],
+      "advisory": true,
+      "evidence": "English language proficiency test, such as the TOEFL, IELTS, or Duolingo, is required for international students."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "For applicants applying for matriculation for fall 2027 and fall 2028, submission of standardized test scores (SAT and/or ACT) is optional."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Колледж обещает закрыть полную посчитанную нужду всем принятым, и иностранцам тоже.",
+      "evidence": "Lafayette is proud to be one of only a select few colleges in the United States to guarantee to meet full demonstrated financial need of all admitted students, both domestic and international.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Приём need-aware: финансовое положение студента учитывают при решении о зачислении.",
+      "evidence": "Lafayette College is need aware and considers a student's financial situation when making admission decisions.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Закрыть нужду не значит оплатить всё: летние и промежуточные расходы помощью не покрываются и обычно остаются на студенте и семье.",
+      "evidence": "Meeting demonstrated need does not mean that all expenses will be covered by financial aid, nor does it mean that summer or interim expenses will be covered by financial aid. These costs are typically the responsibility of the student and student's family.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Помощь бывает четырёх видов: гранты, стипендии, кредиты и работа.",
+      "evidence": "Through grants, scholarships, loans, and work study, Lafayette is committed to helping students reach their personal and professional dreams.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Тем, кто просит помощь по нужде, нужно подать CSS Profile. Если плата за него тяжела, есть альтернатива из FAQ для иностранцев.",
+      "evidence": "If you are applying for need-based financial aid please submit the CSS Profile form online.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Для помощи нужны CSS Profile, FAFSA и налоговые документы студента и родителей через IDOC.",
+      "evidence": "To apply for financial aid, you must fill out the College Scholarship Service (CSS) PROFILE, the Free Application for Federal Student Aid (FAFSA), and submit tax returns for both students and parents through the College Board Institutional Documentation Service (IDOC).",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за подачу — 65 долларов. При трудностях можно попросить снятие через вопрос о fee waiver в заявке.",
+      "evidence": "An application fee of $65 USD.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 65,
+        "currency": "USD",
+        "evidence": "An application fee of $65 USD."
+      }
+    },
+    {
+      "ru": "При зачислении нужно внести невозвратный депозит 750 долларов.",
+      "evidence": "Students who accept an offer of admission must submit the enrollment form electronically and post a $750 nonrefundable deposit electronically.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Коды для формы: CSS Profile 2361, FAFSA 003284.",
+      "evidence": "Lafayette Codes CSS Profile: 2361 FAFSA: 003284",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сертификат по английскому нужен иностранцам.",
+      "evidence": "English language proficiency test, such as the TOEFL, IELTS, or Duolingo, is required for international students.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Тест по английскому снимают, если английский первый язык или школа учила на английском последние три года: нужно подать подтверждающую форму.",
+      "evidence": "If English is your first language or you have received academic instruction in English for the past 3 years, you will be asked to submit a form attesting that you meet this requirement so that the English proficiency test is waived.",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "SAT и ACT для набора осени 2027 и 2028 необязательны. Если подаёшь свои баллы, при зачислении нужны официальные.",
+      "evidence": "For applicants applying for matriculation for fall 2027 and fall 2028, submission of standardized test scores (SAT and/or ACT) is optional.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Ранний тур I — 15 ноября. Обычный тур и ранний тур II — 15 января.",
+      "evidence": "Early Decision I applications are due November 15. Regular Decision and Early Decision II applications are due by January 15.",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admissions.lafayette.edu/apply/international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один колледж: Lafayette College, штат Пенсильвания"
+    }
+  },
+  "source": {
+    "url": "https://admissions.lafayette.edu/apply/international-students/",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://admissions.lafayette.edu/apply/international-students/",
+        "contentHash": "sha256:44df1a88ffc334884b1f0b99fd7ac3ff1faa1f23485963159fb79c6c93adfd4c"
+      },
+      {
+        "url": "https://admissions.lafayette.edu/financial-aid/",
+        "contentHash": "sha256:b3b1b0afa74f3db74334e0ae09e127453190a9136bb8e576619640bc52436f98"
+      }
+    ]
+  }
+}
