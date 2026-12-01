@@ -64,7 +64,7 @@
         {
           "test": "TOEFL_IBT",
           "min": 100,
-          "evidence": "The minimum score required for consideration is 100 on the TOEFL, 7 on the IELTS and 130 on Duolingo."
+          "evidence": "The minimum score required for consideration is 5 on the TOEFL (100 on the legacy scale), 7 on the IELTS and 130 on Duolingo."
         },
         {
           "test": "IELTS",
@@ -144,8 +144,8 @@
       "kind": "note"
     },
     {
-      "ru": "Английский подтверждают одним из двух способов: освобождение (если все предметы с 9 по 12 класс шли на английском, кроме языков) или официальный сертификат: TOEFL 100, IELTS 7, Duolingo 130. Освобождение запрашивают в личном кабинете после подачи Common App. Колледж настойчиво советует прислать подтверждение всем иностранцам, даже тем, кто имеет право на освобождение.",
-      "evidence": "The minimum score required for consideration is 100 on the TOEFL, 7 on the IELTS and 130 on Duolingo.",
+      "ru": "Английский подтверждают одним из двух способов: освобождение (если все предметы с 9 по 12 класс шли на английском, кроме языков) или официальный сертификат: TOEFL 5 (100 по старой шкале), IELTS 7, Duolingo 130. Освобождение запрашивают в личном кабинете после подачи Common App. Колледж настойчиво советует прислать подтверждение всем иностранцам, даже тем, кто имеет право на освобождение.",
+      "evidence": "The minimum score required for consideration is 5 on the TOEFL (100 on the legacy scale), 7 on the IELTS and 130 on Duolingo.",
       "field": "language",
       "kind": "workaround"
     },
@@ -216,7 +216,7 @@
       "kind": "documents"
     },
     {
-      "ru": "Подтверждение владения английским — сертификат TOEFL (от 100), IELTS (от 7) или Duolingo (от 130) либо освобождение; колледж настоятельно советует прислать подтверждение всем иностранцам, даже тем, кто вправе на освобождение.",
+      "ru": "Подтверждение владения английским — сертификат TOEFL (от 5, по старой шкале от 100), IELTS (от 7) или Duolingo (от 130) либо освобождение; колледж настоятельно советует прислать подтверждение всем иностранцам, даже тем, кто вправе на освобождение.",
       "evidence": "we strongly recommend that all international applicants submit a demonstration of their English proficiency regardless of their eligibility for a waiver.",
       "field": null,
       "kind": "documents"
@@ -235,13 +235,13 @@
     },
     {
       "ru": "CSS Profile (код колледжа 2049) — в срок подачи заявки; если родители разведены, живут раздельно или не состояли в браке, CSS Profile подают оба домохозяйства родителей.",
-      "evidence": "Submit your CSS Profile using Bryn Mawr College code #2049 . If your parents are divorced, separated, or never married, both parents' households must submit a CSS Profile.",
+      "evidence": "If your parents are divorced, separated, or never married, both parents' households must submit a CSS Profile.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Если родители разведены, живут раздельно или не состояли в браке — заполнить и подписать College Board Non-Custodial Parent Petition Waiver; к запросу приложить письменное подтверждение от третьего лица (консультант, соцработник, учитель, священник, судебные документы или подобное) и отправить на finaid@brynmawr.edu.",
-      "evidence": "You and your custodial parent should complete and sign the College Board Non-Custodial Parent Petition Waiver . A statement written by a third party (e.g. high school counselor, social worker, teacher, clergy, court documents or similar) certifying your situation must also be submitted with your waiver request",
+      "ru": "Если со вторым родителем нет связи — College Board Non-Custodial Parent Petition Waiver: заполнить и отправить на finaidintl@brynmawr.edu вместе с подписанным письмом на бланке от третьего лица (соцработник, школьный консультант, психолог, суд). Письма родственников и друзей не примут.",
+      "evidence": "International students should complete and submit the waiver form along with an additional signed statement on letterhead from a trusted third-party who can attest to your situation to finaidintl@brynmawr.edu .",
       "field": null,
       "kind": "documents"
     },
@@ -283,18 +283,18 @@
     "pages": [
       {
         "url": "https://www.brynmawr.edu/admissions-aid/apply/international-students",
-        "contentHash": "sha256:4ef98fa2577e95ac91a8a42c62de7d609256b8092453303f3ad960a675d11a6d"
+        "contentHash": "sha256:b1e51aa964a0d8fb1c3cbb4fd5212e861be87ba183f277dfda78e9c70db71ad2"
       },
       {
-        "url": "https://www.brynmawr.edu/admissions-aid/financial-aid/international-first-year-applicants",
-        "contentHash": "sha256:0346c7518783412136f20875862062f1f51a212c7dd2abeb8af960216eb9f439"
+        "url": "https://www.brynmawr.edu/admissions-aid/tuition-financial-aid/apply-financial-aid",
+        "contentHash": "sha256:11cf4a5d9cedd78487dd87f1aec7552e4b3ae721776a726d5012e305ef71fdfc"
       },
       {
         "url": "https://www.brynmawr.edu/admissions-aid/policies-resources/admissions-policies",
-        "contentHash": "sha256:f0e5f54f9631560420c24c2d3d098630fdea88bddafa25b812550d033020ce3d"
+        "contentHash": "sha256:52f990bf1cbe0dbc4299413ccbe0fb7f3260e3da4ddbd27174eb620e1d86ab11"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-01",
     "humanChecked": false
   }
 }

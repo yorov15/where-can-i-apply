@@ -1,58 +1,7 @@
 {
   "id": "psl",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-01",
   "items": [
-    {
-      "type": "essay",
-      "need": "some",
-      "count": null,
-      "limit": null,
-      "prompt": null,
-      "who": null,
-      "language": "en",
-      "via": "platform",
-      "ru": "I-BE³ (инженерия, Sophia Antipolis): в пакет заявки входит сопроводительное письмо — cover letter.",
-      "evidence": "The initial selection is based on a complete application file, which must include: Academic transcripts from the last two years A cover letter A résumé (CV) Two letters of recommendation",
-      "source": {
-        "url": "https://www.psl.eu/en/education/international-bachelor-environmentally-engaged-engineering-i-be3",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:c01b9d729c40a2d18bedc1472f225a6a2c1d035328e48b112a3eb79bcd10428a"
-      }
-    },
-    {
-      "type": "cv",
-      "need": "some",
-      "count": null,
-      "limit": null,
-      "prompt": null,
-      "who": null,
-      "language": "en",
-      "via": "platform",
-      "ru": "I-BE³: в пакет заявки входит резюме (CV).",
-      "evidence": "The initial selection is based on a complete application file, which must include: Academic transcripts from the last two years A cover letter A résumé (CV) Two letters of recommendation",
-      "source": {
-        "url": "https://www.psl.eu/en/education/international-bachelor-environmentally-engaged-engineering-i-be3",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:c01b9d729c40a2d18bedc1472f225a6a2c1d035328e48b112a3eb79bcd10428a"
-      }
-    },
-    {
-      "type": "recommendation",
-      "need": "some",
-      "count": 2,
-      "limit": null,
-      "prompt": null,
-      "who": null,
-      "language": "en",
-      "via": "platform",
-      "ru": "I-BE³: в пакет заявки входят две рекомендации.",
-      "evidence": "The initial selection is based on a complete application file, which must include: Academic transcripts from the last two years A cover letter A résumé (CV) Two letters of recommendation",
-      "source": {
-        "url": "https://www.psl.eu/en/education/international-bachelor-environmentally-engaged-engineering-i-be3",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:c01b9d729c40a2d18bedc1472f225a6a2c1d035328e48b112a3eb79bcd10428a"
-      }
-    },
     {
       "type": "interview",
       "need": "some",
@@ -62,12 +11,12 @@
       "who": null,
       "language": "en",
       "via": null,
-      "ru": "I-BE³: допущенных кандидатов приглашают на мотивационное собеседование по видеосвязи на английском.",
-      "evidence": "Eligible candidates will then be invited to a motivational interview conducted in English via videoconference.",
+      "ru": "I-BE³: онлайн-заявка, затем допущенных кандидатов зовут на собеседование на английском по видеосвязи.",
+      "evidence": "Application procedure Online application + Interview conducted in English via videoconference for eligible candidates",
       "source": {
-        "url": "https://www.psl.eu/en/education/international-bachelor-environmentally-engaged-engineering-i-be3",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:c01b9d729c40a2d18bedc1472f225a6a2c1d035328e48b112a3eb79bcd10428a"
+        "url": "https://www.psl.eu/en/training/choose-your-training/bachelors-degree/international-bachelor-of-environmentally-engaged-engineering-i-be%c2%b3/",
+        "lastVerified": "2026-12-01",
+        "contentHash": "sha256:7c1f352a72ad83cf2bf0c81b3ed5677ee64c2b674747866a5ad712816d59ad08"
       }
     },
     {
@@ -82,63 +31,26 @@
       "ru": "IBSAI (бакалавриат по ИИ, Париж): в пакет заявки входит мотивационное письмо об интересе к программе.",
       "evidence": "A motivation letter explaining the interest in the IBSAI Bachelor program.",
       "source": {
-        "url": "https://www.psl.eu/en/education/international-bachelor-science-ai",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:05f15bf91dbc8b0bdeddb2e12199e88f2d64fd9a19e8eccbac4aea74cbd2d9f7"
-      }
-    },
-    {
-      "type": "essay",
-      "need": "some",
-      "count": null,
-      "limit": null,
-      "prompt": null,
-      "who": null,
-      "language": null,
-      "via": "platform",
-      "ru": "Sustainability Sciences: мотивацию подают через Parcoursup — раздел «Projet de formation motivé» заменяет сопроводительное письмо, других документов о мотивации не нужно.",
-      "evidence": "When applying for Year 1, you should provide your motivational project (Projet de formation motivé) via Parcoursup. This section on the platform is the equivalent of a cover letter.",
-      "source": {
-        "url": "https://www.psl.eu/en/education/psl-bachelors-degree-sustainability-sciences",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:95797704d9c4acdc2ac496daeb23f90d96e0ae5dee2a5fca4cf7aa036a1f82b9"
-      }
-    },
-    {
-      "type": "recommendation",
-      "need": "some",
-      "count": null,
-      "limit": null,
-      "prompt": null,
-      "who": "teacher",
-      "language": null,
-      "via": "platform",
-      "ru": "Sustainability Sciences: письмо-рекомендацию прикладывать не нужно — учителя сами заполняют на ученика индивидуальную учебную анкету в Parcoursup.",
-      "evidence": "Your teachers will fill out an individual educational form for you via Parcoursup. You do not have to upload any letters onto the platform.",
-      "source": {
-        "url": "https://www.psl.eu/en/education/psl-bachelors-degree-sustainability-sciences",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:95797704d9c4acdc2ac496daeb23f90d96e0ae5dee2a5fca4cf7aa036a1f82b9"
+        "url": "https://www.psl.eu/en/training/choose-your-training/license/international-bachelor-of-science-in-ai/",
+        "lastVerified": "2026-12-01",
+        "contentHash": "sha256:38935cea4f149673059f7980bbf6f97cc1d852b62e322559e8c9cd1dcc7d90be"
       }
     },
     {
       "type": "interview",
       "need": "some",
       "count": null,
-      "limit": {
-        "unit": "minutes",
-        "max": 20
-      },
+      "limit": null,
       "prompt": null,
       "who": null,
       "language": null,
       "via": null,
-      "ru": "Sustainability Sciences: собеседование длится 20 минут, жюри состоит из двух человек.",
-      "evidence": "Each interview will last 20 minutes. The juries will consist of a two-person team.",
+      "ru": "Sustainability Sciences: отбирают по заявке и собеседованию, смотрят на учёбу, вовлечённость и мотивацию.",
+      "evidence": "Students are admitted to this program on the basis of an application and interview, using criteria such as academic performance, level of commitment and motivation.",
       "source": {
-        "url": "https://www.psl.eu/en/education/psl-bachelors-degree-sustainability-sciences",
-        "lastVerified": "2026-09-30",
-        "contentHash": "sha256:95797704d9c4acdc2ac496daeb23f90d96e0ae5dee2a5fca4cf7aa036a1f82b9"
+        "url": "https://www.psl.eu/en/training/choose-your-training/license/sustainability-sciences/",
+        "lastVerified": "2026-12-01",
+        "contentHash": "sha256:b5ce6bca98485c47166aba75992bb49242b3f34464ee575ce4100063336bcd45"
       }
     }
   ],
@@ -147,7 +59,9 @@
     "awards",
     "studyPlan",
     "video",
-    "certificates"
+    "certificates",
+    "cv",
+    "recommendation"
   ],
-  "note": "Набор 2026/27 — прошлый: I-BE³ стартовал в сентябре 2026, у IBSAI и Sustainability календарь Parcoursup 2026. Требования есть только у этих трёх программ; ENSAD, CNSAD и остальные бакалавриаты в снимке не описаны, их конкурс и портфолио не проверены. Сертификаты о языке (TOEFL, DELF и т.п.) — документы, а не материалы. Вовлечённость у Sustainability оценивают по разделу Parcoursup — это критерий, а не отдельный документ."
+  "note": "Приём 2027. Требования есть только у трёх программ: I-BE³, IBSAI и Sustainability Sciences; остальные бакалавриаты в снимке не описаны, их конкурс и портфолио не проверены. На новом сайте PSL списка документов I-BE³ нет: только онлайн-заявка и собеседование. Сертификаты о языке (TOEFL, DELF и т.п.) — документы, а не материалы."
 }

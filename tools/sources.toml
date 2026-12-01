@@ -1353,7 +1353,7 @@ approvedAt = "2026-09-26"
 name = "Bryn Mawr College (США): помощь иностранцам"
 urls = [
   "https://www.brynmawr.edu/admissions-aid/apply/international-students",
-  "https://www.brynmawr.edu/admissions-aid/financial-aid/international-first-year-applicants",
+  "https://www.brynmawr.edu/admissions-aid/tuition-financial-aid/apply-financial-aid",
   "https://www.brynmawr.edu/admissions-aid/policies-resources/admissions-policies",
 ]
 approvedBy = "human"
@@ -2228,6 +2228,8 @@ urls = [
   "https://www.sle.kit.edu/english/vorstudium/88.php",
   "https://www.sle.kit.edu/english/vorstudium/85.php",
   "https://www.sle.kit.edu/english/vorstudium/3968.php",
+  "https://www.sle.kit.edu/english/vorstudium/3972.php",
+  "https://www.sle.kit.edu/english/vorstudium/3928.php",
   "https://www.sle.kit.edu/english/imstudium/703.php",
   # Английская страница сборов про плату с иностранцев не говорит вовсе;
   # правило про 1 500 евро за семестр лежит только на немецкой. Без неё
@@ -3789,19 +3791,14 @@ approvedAt = "2026-09-30"
 # python.exe не в сети (McAfee 30.09.2026) — снято curl, origin=manual.
 [psl]
 name = "Université PSL (Франция): приём иностранцев на бакалавриат"
-files = [
-  { path = "manual/psl/00-home.html", url = "https://www.psl.eu/en" },
-  { path = "manual/psl/01-undergraduate-admissions.html", url = "https://www.psl.eu/en/education/admissions/undergraduate-admissions" },
-  { path = "manual/psl/02-international-students.html", url = "https://www.psl.eu/en/education/international-students" },
-  { path = "manual/psl/03-bachelors-degree.html", url = "https://www.psl.eu/en/education/find-your-curriculum/bachelors-degree" },
-  { path = "manual/psl/04-admissions.html", url = "https://www.psl.eu/en/education/admissions" },
-  { path = "manual/psl/05-financial-aid.html", url = "https://www.psl.eu/en/lifepsl/campus-life-paris/financial-aids" },
-  { path = "manual/psl/06-applying-bachelors.html", url = "https://www.psl.eu/en/education/applying-bachelors-degree" },
-  { path = "manual/psl/07-international-procedures.html", url = "https://www.psl.eu/en/international-admissions-procedures-psl" },
-  { path = "manual/psl/08-faq-undergrad.html", url = "https://www.psl.eu/en/education/faq-undergraduate-admissions" },
-  { path = "manual/psl/09-international-bachelor-science-ai.html", url = "https://www.psl.eu/en/education/international-bachelor-science-ai" },
-  { path = "manual/psl/10-sustainability-sciences.html", url = "https://www.psl.eu/en/education/psl-bachelors-degree-sustainability-sciences" },
-  { path = "manual/psl/11-ibe3.html", url = "https://www.psl.eu/en/education/international-bachelor-environmentally-engaged-engineering-i-be3" },
+urls = [
+  "https://www.psl.eu/en/admission/international-students/",
+  "https://www.psl.eu/en/admission/international-students/international-admissions-procedures-at-psl/",
+  "https://www.psl.eu/en/admission/applications/undergraduate-admissions/faq-undergraduate-admissions/",
+  "https://www.psl.eu/en/training/choose-your-training/bachelors-degree/international-bachelor-of-environmentally-engaged-engineering-i-be%c2%b3/",
+  "https://www.psl.eu/en/training/choose-your-training/license/international-bachelor-of-science-in-ai/",
+  "https://www.psl.eu/en/training/choose-your-training/license/sustainability-sciences/",
+  "https://www.psl.eu/en/student-life/services-and-support/funding-your-studies/",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-30"
@@ -3858,7 +3855,6 @@ files = [
   { path = "manual/paris-saclay/02-undergraduate-programmes.html", url = "https://www.universite-paris-saclay.fr/en/node/42117" },
   { path = "manual/paris-saclay/03-premier-cycle.html", url = "https://www.universite-paris-saclay.fr/en/education/premier-cycle" },
   { path = "manual/paris-saclay/04-physique.html", url = "https://www.universite-paris-saclay.fr/en/education/licence-undergraduate-programme/physique" },
-  { path = "manual/paris-saclay/05-l3-physique.html", url = "https://www.universite-paris-saclay.fr/en/education/licence-undergraduate-programme/physique/l3-physique" },
   { path = "manual/paris-saclay/06-tuition-fees.html", url = "https://www.universite-paris-saclay.fr/en/admission/tuition-fees" },
   { path = "manual/paris-saclay/07-scholarships.html", url = "https://www.universite-paris-saclay.fr/en/admission/scholarships-and-financial-support" },
   { path = "manual/paris-saclay/08-undergraduate-application-registration.html", url = "https://www.universite-paris-saclay.fr/en/admission/undergraduate-application-and-registration" },
@@ -5082,18 +5078,12 @@ approvedAt = "2026-10-01"
 # ???????? ?????? ??????????? ?????? ??????? ?? ????????? ????? ? ????? curl (origin=manual).
 [webster-tashkent]
 name = "Webster University in Tashkent (??????????)"
-files = [
-  { path = "manual/webster-tashkent/00-admissions.html", url = "https://www.webstertashkent.uz/admissions/index.php" },
-  { path = "manual/webster-tashkent/01-tuition-fees.html", url = "https://www.webstertashkent.uz/financialinformation/tuitionandfees.php" },
-  { path = "manual/webster-tashkent/02-financial-aid.html", url = "https://www.webstertashkent.uz/financialinformation/financialaid.php" },
-  { path = "manual/webster-tashkent/03-undergraduate.html", url = "https://www.webstertashkent.uz/academics/undergraduate/index.php" },
-  { path = "manual/webster-tashkent/04-academic-calendar.html", url = "https://www.webstertashkent.uz/academics/academic-calendar.php" },
-  { path = "manual/webster-tashkent/05-international.html", url = "https://ciep.webster.uz/en/international.php" },
-  { path = "manual/webster-tashkent/06-apply.html", url = "https://ciep.webster.uz/en/apply_en.php" },
-  { path = "manual/webster-tashkent/07-tuition-fee.html", url = "https://ciep.webster.uz/en/tuition-fee.php" },
-  { path = "manual/webster-tashkent/08-grants.html", url = "https://ciep.webster.uz/en/grants.php" },
-  { path = "manual/webster-tashkent/09-faq.html", url = "https://ciep.webster.uz/en/faq.php" },
-  { path = "manual/webster-tashkent/10-bachelor.html", url = "https://ciep.webster.uz/en/bachelor-degree.php" },
+urls = [
+  "https://www.webstertashkent.uz/admissions/index.php",
+  "https://www.webstertashkent.uz/financialinformation/tuitionandfees.php",
+  "https://www.webstertashkent.uz/financialinformation/financialaid.php",
+  "https://www.webstertashkent.uz/academics/undergraduate/index.php",
+  "https://www.webstertashkent.uz/academics/academic-calendar.php",
 ]
 approvedBy = "human"
 approvedAt = "2026-10-01"
@@ -5408,17 +5398,14 @@ approvedAt = "2026-10-01"
 # Страницы внутри одобренного домена сняты вручную (Cloudflare режет сборщика), origin=manual.
 [vilnius]
 name = "Vilnius University (Вильнюсский университет) — приём иностранцев на бакалавриат"
-files = [
-  { path = "manual/vilnius/00.html", url = "https://www.vu.lt/en/admissions/admissions-to-bachelor-studies" },
-  { path = "manual/vilnius/01.html", url = "https://www.vu.lt/en/required-attachments" },
-  { path = "manual/vilnius/02.html", url = "https://admissions.vu.lt/how-to-apply" },
-  { path = "manual/vilnius/03.html", url = "https://www.vu.lt/en/studies/bachelor-studies/multilingualism-and-digital-technologies" },
-  { path = "manual/vilnius/04.html", url = "https://www.vu.lt/en/students/services-for-students/finance" },
-  { path = "manual/vilnius/05.html", url = "https://www.vu.lt/en/students/services-for-students/finance/IIRPS-masters" },
-  { path = "manual/vilnius/06.html", url = "https://www.vu.lt/en/studies/bachelor-studies/lithuanian-studies" },
-  { path = "manual/vilnius/07.html", url = "https://admissions.vu.lt/" },
-  { path = "manual/vilnius/08.html", url = "https://www.vu.lt/en/admissions/state-funded-bachelor-s-admission" },
-  { path = "manual/vilnius/09.html", url = "https://admissions.vu.lt/en/all-news/study-without-financial-burden-vilnius-university-offers-a-variety-of-funding-opportunities-1" },
+urls = [
+  "https://www.vu.lt/en/admissions/admissions-to-bachelor-studies",
+  "https://www.vu.lt/en/required-attachments",
+  "https://www.vu.lt/en/admissions",
+  "https://www.vu.lt/en/studies/bachelor-studies/multilingualism-and-digital-technologies",
+  "https://www.vu.lt/en/students/services-for-students/finance",
+  "https://www.vu.lt/en/studies/bachelor-studies/lithuanian-studies",
+  "https://www.vu.lt/en/admissions/state-funded-bachelor-s-admission",
 ]
 approvedBy = "human"
 approvedAt = "2026-10-01"
