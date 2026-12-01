@@ -22,7 +22,7 @@ const read = (storage, key) => { try { const value = JSON.parse(storage.getItem(
 const normalRoute = route => route ? importState(JSON.stringify(route)) : null;
 
 // apply({profile, route, reset}) — показать новые данные на экране; reset —
-// план заменён целиком ('account', 'merge'). Вернёт 'reload', если страница
+// план заменён целиком ('account', 'merge') или пришёл в пустой браузер ('first'). Вернёт 'reload', если страница
 // перезагружается: старый экран больше ничего не запишет.
 // busy() — человек печатает: подменять экран под рукой нельзя.
 // fresh — страница открыта сразу после входа через Google.
@@ -149,7 +149,8 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
         if (plan.route && !next.route) { ask = { reason: 'big', server }; ready = false; return; }
         write(next);
         setBase(server);
-        await show(next, !known && 'account');
+        // Браузер был пуст — терять на экране нечего, перезагрузка не нужна.
+        await show(next, !known && (isEmptyLocal(data) ? 'first' : 'account'));
         if (me !== session) return;
         ready = true;
         data = local();

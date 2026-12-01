@@ -2,15 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { showLogin, loginLine, safeBack, isAuth, isLanding, afterLogin, paintAuth, paintLogin, NOTE_IN, NOTE_OUT } from '../js/account/login-entry.js';
-import { demoRows, topCountries } from '../js/start/landing-view.js';
+import { catalogLine, demoRows, topCountries } from '../js/start/landing-view.js';
 
 const user = { id: 'a', email: 'a@example.com' };
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const none = { hasGoals: false, hasWorks: false, hasAnswers: false };
 
-test('пустой адрес — лендинг, пока нет ни целей, ни работ', () => {
+test('пустой адрес — лендинг только для нового человека', () => {
   assert.equal(isLanding('', none), true);
-  assert.equal(isLanding('', { ...none, hasAnswers: true }), true);
+  assert.equal(isLanding('', { ...none, hasAnswers: true }), false);
+  assert.equal(isLanding('', { ...none, signedIn: true }), false);
   assert.equal(isLanding('', { ...none, hasGoals: true }), false);
   assert.equal(isLanding('', { ...none, hasWorks: true }), false);
   assert.equal(isLanding('#programs', none), false);
@@ -39,21 +40,19 @@ test('строка обещает аккаунт только вошедшему
   assert.equal(loginLine(undefined), NOTE_OUT);
 });
 
-test('после входа: к плану, к списку, а нового — в анкету', () => {
+test('после входа — на Главную или туда, откуда вошли', () => {
   const ready = { enabled: true, user, ready: true };
-  assert.equal(afterLogin(ready, none), '#welcome');
-  assert.equal(afterLogin(ready, { ...none, hasAnswers: true }), '#welcome');
-  assert.equal(afterLogin(ready, { ...none, hasAnswers: true, hasGoals: true }), '#plan');
-  assert.equal(afterLogin(ready, { ...none, hasWorks: true }), '#plan');
-  assert.equal(afterLogin(ready, { ...none, back: '#program/kaist' }), '#program/kaist');
+  assert.equal(afterLogin(ready), '#today');
+  assert.equal(afterLogin(ready, { back: '#login' }), '#today');
+  assert.equal(afterLogin(ready, { back: '#program/kaist' }), '#program/kaist');
 });
 
 test('после входа ждём сверки; вопрос и ошибку показывает «Я»; гостя никуда не ведём', () => {
-  assert.equal(afterLogin({ enabled: true, user, ready: false }, none), null);
-  assert.equal(afterLogin({ enabled: true, user, ask: { reason: 'both' } }, { ...none, back: '#programs' }), '#me');
-  assert.equal(afterLogin({ enabled: true, user, error: 'net' }, none), '#me');
-  assert.equal(afterLogin({ enabled: true, user: null }, none), null);
-  assert.equal(afterLogin(undefined, none), null);
+  assert.equal(afterLogin({ enabled: true, user, ready: false }), null);
+  assert.equal(afterLogin({ enabled: true, user, ask: { reason: 'both' } }, { back: '#programs' }), '#me');
+  assert.equal(afterLogin({ enabled: true, user, error: 'net' }), '#me');
+  assert.equal(afterLogin({ enabled: true, user: null }), null);
+  assert.equal(afterLogin(undefined), null);
 });
 
 test('вернуть можно только на свой адрес', () => {
@@ -120,14 +119,21 @@ test('index.html: лендинг открыт, экран аккаунта и в
   assert.match(html, /<section id="landing"[^>]*aria-label="[^"]+">/);
   assert.match(html, /<section id="auth"[^>]* hidden>/);
   assert.match(html, /<nav id="tabbar"[^>]* hidden>/);
-  assert.equal((html.match(/data-landing-cta href="#signup"/g) ?? []).length, 2);
+  assert.equal((html.match(/data-landing-cta href="#check"/g) ?? []).length, 2);
   assert.match(html, /data-login data-login-open href="#login">Войти</);
   assert.match(html, /href="\/api\/auth" data-google>/);
-  assert.match(html, /href="#welcome" data-guest>/);
+  assert.match(html, /href="#today" data-guest>/);
 });
 
 test('план пересобирается после загрузки программ и при пустом адресе', () => {
   const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
   assert.match(main, /const onPlanScreen = \(\) => !routeScreen\.hidden \|\| !todayScreen\.hidden;/);
   assert.match(main, /if \(onPlanScreen\(\)\) openRoute\(\);/);
+});
+
+test('объём каталога — из данных', () => {
+  const p = hostCountry => ({ hostCountry });
+  assert.equal(catalogLine([p('KR'), p('KR'), p('JP')]), '3 программы: университеты и стипендии в 2 странах. Условия и сроки взяты с официальных сайтов программ.');
+  assert.equal(catalogLine([p('KR')]), '1 программа: университеты и стипендии в 1 стране. Условия и сроки взяты с официальных сайтов программ.');
+  assert.equal(catalogLine(undefined), 'Университеты и стипендии за границей. Условия и сроки взяты с официальных сайтов программ.');
 });

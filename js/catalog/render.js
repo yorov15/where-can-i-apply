@@ -172,7 +172,7 @@ function planBlock(planned, today, details, onOpenProgram, plan, entries, onOpen
   box.append(agendaGroups([{ title: 'По срокам', rows }], today, onOpenProgram));
   const cost = costText(planCost(planned, details));
   if (cost) box.append(el('p', 'summary-line', cost));
-  box.append(el('p', 'hint', 'Все дела и отметки — в общем маршруте. Здесь выбирай цели и сравнивай программы.'));
+  box.append(el('p', 'hint', 'Здесь выбирай цели и сравнивай программы. Дела и отметки — по кнопке «Все дела».'));
   if (entries.length > 1) box.append(compareBlock(entries, details, today));
 
   const old = planned.filter((p) => isStale(details.programs?.[p.id]?.source?.lastVerified, today));
@@ -216,7 +216,7 @@ function planBlock(planned, today, details, onOpenProgram, plan, entries, onOpen
   // Маршрут — это действия, а не карточки: на телефоне до него доходит
   // нижняя вкладка, на широком экране её нет, поэтому нужна кнопка.
   if (onOpenRoute) {
-    const route = el('button', 'button', 'Маршрут до оффера');
+    const route = el('button', 'button', 'Все дела');
     route.type = 'button';
     route.addEventListener('click', () => onOpenRoute());
     actions.append(route);
@@ -270,7 +270,7 @@ export function renderResults(nodes, profile, programs, today, details) {
 
   // Просмотр каталога не требует анкеты. Без неё нет персональных вердиктов.
   if (!profileReady(profile)) {
-    summaryNode.append(el('p', 'summary-note', 'Программы открыты целиком. Нажми «Начать проверку», когда захочешь сверить условия с собой.'));
+    summaryNode.append(el('p', 'summary-note', 'Программы открыты целиком. Нажми «Проверить по моей анкете», когда захочешь сверить условия с собой.'));
     if (!skipCards) {
       const section = el('section', 'group');
       const heading = el('h2', 'group-title', `Программы (${programs.length})`);

@@ -127,3 +127,38 @@ test('an already sufficient accepted certificate is preferred over a lower score
     profile: { ...profile, languageTests: [{ test: 'IELTS', score: 5 }, { test: 'TOEFL_IBT_2026', score: 5 }] } });
   assert.equal(route.steps.find(step => step.kind === 'test').id, 'test:toefl');
 });
+
+// «Сейчас» на Главной — первое дело недели. Оно всегда из программы с ближайшим
+// сроком: у Гарварда дела записаны не с глагола («Личное эссе»), и раньше
+// неделя молча брала «Запросить список документов» для дальней Турции.
+const note = (ru) => ({ kind: 'documents', ru });
+const goalOf = (id, closes, ...texts) => ({ ...context(id, undefined, closes), conditions: texts.map(note) });
+const weekTitles = (contexts, state) => build(contexts, state).week.filter((step) => step.kind !== 'inquiry').map((step) => step.title);
+
+test('the week starts with the nearest deadline even when its tasks are not phrased as actions', () => {
+  const near = goalOf('near', '2026-12-28', 'Две рекомендации от учителей.');
+  const far = goalOf('far', '2027-02-20', 'Подготовить копию паспорта.');
+  assert.equal(weekTitles([far, near])[0], 'Две рекомендации от учителей.');
+  assert.ok(weekTitles([far, near]).includes('Подготовить копию паспорта.'));
+});
+
+test('the week never opens with optional, post-admission or exam-result papers', () => {
+  const near = goalOf('near', '2026-12-28', 'Видео-дополнение — необязательно.', 'Final School Report — только для зачисленных.',
+    'Результаты SAT или ACT.', 'Другие документы по запросу приёмной комиссии.', 'Личное эссе по темам Common Application.');
+  assert.deepEqual(weekTitles([near]).filter((title) => !/деньг|плату/.test(title)), ['Личное эссе по темам Common Application.']);
+});
+
+test('a goal already sent gives the week nothing', () => {
+  const near = goalOf('near', '2026-12-28', 'Подготовить анкету.');
+  const far = goalOf('far', '2027-02-20', 'Подготовить копию паспорта.');
+  const state = { ...empty(), statuses: { near: { status: 'submitted', since: today } } };
+  assert.ok(weekTitles([near, far], state).every((title) => !/анкету|28 декабря/.test(title)));
+});
+
+test('when everything for the nearest goal is done, applying is next, before the papers of a distant goal', () => {
+  const near = { ...goalOf('near', '2026-12-28', 'Подготовить анкету.') };
+  const far = goalOf('far', '2027-02-20', 'Подготовить копию паспорта.');
+  let state = empty();
+  for (const step of build([near, far]).steps) if (step.programIds.includes('near') && step.kind !== 'apply') state = toggleStep(state, step.id, today);
+  assert.equal(build([far, near], state).week[0].id, 'apply:near');
+});

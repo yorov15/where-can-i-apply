@@ -4,6 +4,7 @@ import { buildRoute, weekOf } from './route.js';
 import { isDone } from './route-state.js';
 import { taskKey } from '../catalog/plan.js';
 import { testName } from '../catalog/wording.js';
+import { isSent, statusOf } from '../lib/goal-status.js';
 
 const TRACK = { IELTS: 'ielts', TOEFL_IBT: 'toefl', TOEFL_IBT_2026: 'toefl', SAT: 'sat', ACT: 'act', DUOLINGO: 'duolingo', HSK: 'hsk', TOPIK: 'topik' };
 const TEST = { ielts: 'IELTS', toefl: 'TOEFL_IBT_2026', sat: 'SAT', act: 'ACT', duolingo: 'DUOLINGO', hsk: 'HSK', topik: 'TOPIK' };
@@ -113,6 +114,6 @@ export function buildCombinedRoute({ contexts = [], profile, today, tracks = {},
     gapNotes: uniq(routes.flatMap(({ route }) => route.gapNotes ?? [])),
     applyNotes: routes.flatMap(({ route }) => route.applyNotes.map(note => `${route.goal.name}: ${note}`)),
     notes: uniq(routes.flatMap(({ route }) => route.notes)),
-    week: weekOf(steps, goal, today), stats: { total, done, percent: total ? Math.round(done / total * 100) : 0 },
+    week: weekOf(steps, goals.filter(goal => !isSent(statusOf(state, goal.id).status)), today), stats: { total, done, percent: total ? Math.round(done / total * 100) : 0 },
   };
 }

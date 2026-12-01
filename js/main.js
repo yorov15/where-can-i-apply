@@ -4,9 +4,10 @@ import { setupWizard } from './profile/steps.js';
 import { setupCatalogFilter } from './catalog/filter-view.js';
 import { setupBarHide } from './shell/barscroll.js';
 import { setupTabbar } from './shell/tabbar.js';
-import { setupAiFab } from './nero/ai-fab.js';
+import { programOf } from './lib/nero-chat.js';
+import { NERO_HASH } from './nero/mentor-view.js';
 import { setupPriority } from './catalog/priority.js';
-import { loadIndex, loadDetails, loadConditions, loadRuleNotes, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
+import { takeEarly, loadIndex, loadDetails, loadConditions, loadRuleNotes, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
 import { renderResults } from './catalog/render.js';
 import { countStep, countReturn, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
 import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
@@ -25,11 +26,11 @@ import { renderRoute } from './route/route-view.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
-import { paintWelcome } from './start/welcome-view.js';
 import { paintLanding } from './start/landing-view.js';
 import { interviewLive } from './application/interview-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from './lib/config.js';
-import { renderToday } from './today/today-view.js';
+import { renderHome } from './today/home-view.js';
+import { HOME_KEY, homeSnapshot } from './today/home.js';
 import { renderProgram, programRow } from './catalog/program-view.js';
 import { annotateTerms } from './guide/glossary-view.js';
 import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
@@ -41,18 +42,19 @@ import { clearApplicationDrafts } from './application/application-view.js';
 import { clearApplicationNotesDrafts } from './application/application-notes-view.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
 import { hasPreparationGoals } from './lib/goal-status.js';
-import { renderStart, renderStartGuide, startWork } from './start/start-view.js';
 import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
 import { renderCountry, renderCountries } from './catalog/country-view.js';
-import { toInternal, homeHash } from './shell/routes.js';
+import { toInternal } from './shell/routes.js';
 
 // Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
 // но запись плана или анкеты после входа уходит и в аккаунт.
-const account = createAccount({ storage: localStorage, apply: showAccountData, busy: typing,
-  fresh: new URLSearchParams(location.search).get('login') === 'ok' });
+// Первый ответ «кто вошёл» уже запрошен в early.js.
+const justLogged = new URLSearchParams(location.search).get('login') === 'ok';
+const account = createAccount({ storage: localStorage, apply: showAccountData, busy: typing, fresh: justLogged,
+  fetcher: async (url, init = {}) => (!init.method && await takeEarly(url)) || fetch(url, init) });
 const store = account.storage;
 let accountNote = loginNote(location.search);
-// Вход начат с экрана аккаунта — на него и возвращаем: там видно, что вышло.
+// Вход начат с экрана аккаунта: если не вышло, возвращаем на него, там видно почему.
 const session = {
   get(key) { try { return sessionStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value); } catch { /* вернёмся в «Я» */ } },
@@ -61,13 +63,16 @@ const session = {
 const signedBefore = () => { try { return JSON.parse(localStorage.getItem(SYNC_META_KEY) ?? 'null')?.on === true; } catch { return false; } };
 let accountKnown = false;
 let authNote = null;
+// Вход начат с экрана аккаунта: пока план не приехал, человек ждёт на Главной.
+let loginFrom = null;
 if (new URLSearchParams(location.search).has('login')) {
   const rest = new URLSearchParams(location.search);
   const from = session.get(LOGIN_FROM_KEY);
   session.set(LOGIN_FROM_KEY, null);
   if (isAuth(from) && rest.get('login') !== 'ok') authNote = accountNote;
   rest.delete('login');
-  history.replaceState(null, '', location.pathname + (rest.size ? `?${rest}` : '') + (isAuth(from) ? from : location.hash));
+  history.replaceState(null, '', location.pathname + (rest.size ? `?${rest}` : '') + (isAuth(from) ? (justLogged ? '' : from) : location.hash));
+  if (isAuth(from) && justLogged) loginFrom = from;
 }
 const form = document.getElementById('profile');
 const today = new Date().toISOString().slice(0, 10);
@@ -82,47 +87,19 @@ const routeScreen = document.getElementById('route');
 const routeBody = document.getElementById('route-body');
 const todayScreen = document.getElementById('today');
 const todayBody = document.getElementById('today-body');
-const startScreen = document.getElementById('start');
 const landingScreen = document.getElementById('landing');
 const authScreen = document.getElementById('auth');
-const welcomeScreen = document.getElementById('first-steps');
-let guidedStart=false;
-try { guidedStart=sessionStorage.getItem('nerio-guided-start')==='1'; } catch { /* подсказки доступны и без хранилища */ }
-
-function setGuidedStart(active){
-  guidedStart=active;document.body.dataset.guided=String(active);
-  try{if(active)sessionStorage.setItem('nerio-guided-start','1');else sessionStorage.removeItem('nerio-guided-start');}catch{ /* режим на время этой страницы */ }
-  updateStartGuide();
-}
-function updateStartGuide(){
-  document.body.dataset.guided=String(guidedStart);
-  document.body.dataset.guideStep=guidedStart&&location.hash==='#route/new'?'work':'';
-  const guide=document.getElementById('start-guide');
-  renderStartGuide(guide,{active:guidedStart,screen:document.body.dataset.screen,workPath:location.hash==='#route/new',onExit:()=>setGuidedStart(false)});
+function updateTip(){
   const tip=document.getElementById('screen-tip');
-  if(tip)renderTip(tip,tipFor(document.body.dataset.screen,{hasPlan:routeState.goals.length>0,guided:!guide.hidden,seen:readSeen()}),(key)=>markSeen(key));
+  if(tip)renderTip(tip,tipFor(document.body.dataset.screen,{hasPlan:routeState.goals.length>0,seen:readSeen(),hash:location.hash}),owned().hasAnswers,(key)=>markSeen(key));
   placeTip();
 }
-// В «Моём пути» подсказка стоит под первым делом (на «Сегодня») или под
-// плитками этапов (в «Подготовке»), а не над ними: первое дело должно быть на первом экране. Перед перерисовкой её возвращаем на место,
+// В «Подготовке» подсказка стоит под плитками этапов, а не над ними: первое дело
+// должно быть на первом экране. Перед перерисовкой её возвращаем на место,
 // иначе она удалилась бы вместе со старым содержимым.
-function parkTip(){const tip=document.getElementById('screen-tip');if(tip&&(todayBody.contains(tip)||routeBody.contains(tip)))document.getElementById('start-guide').after(tip);}
-function placeTip(){const tip=document.getElementById('screen-tip'),slot=todayScreen.hidden?routeBody.querySelector('.route-phases'):todayBody.querySelector('.today-now');if(!tip)return;if(slot)slot.after(tip);else parkTip();}
-function renderStartView(){
-  const work=startWork(routeState);
-  renderStart(startScreen,{state:routeState,programs,hasTask:Boolean(work&&weeklySnapshot?.week.tasks.some(task=>!task.done&&task.experienceId===work.id)),handlers:{
-    onCatalog(){location.hash='programs';},onProfile(){location.hash='profile';},onWork(){location.hash='route/new';},
-    onFinish(){
-      const entry=startWork(routeState),planned=entry&&weeklySnapshot?.week.tasks.some(task=>!task.done&&task.experienceId===entry.id);
-      setGuidedStart(false);
-      if(planned)location.hash=`today/work/${encodeURIComponent(entry.id)}`;
-      else if(entry){portfolioFocus=entry.id;location.hash='route';}
-      else location.hash='today';
-      window.scrollTo({top:0,behavior:'instant'});
-    },onSkip(){setGuidedStart(false);location.hash='programs';},
-  }});
-}
-// Маршрут и «Сегодня» питаются одним состоянием; фокус после перерисовки
+function parkTip(){const tip=document.getElementById('screen-tip');if(tip&&routeBody.contains(tip))authScreen.after(tip);}
+function placeTip(){const tip=document.getElementById('screen-tip'),slot=todayScreen.hidden?routeBody.querySelector('.route-phases'):null;if(!tip)return;if(slot)slot.after(tip);else parkTip();}
+// Маршрут и Главная питаются одним состоянием; фокус после перерисовки
 // возвращаем на том экране, который сейчас открыт.
 const activeBody = () => (todayScreen.hidden ? routeBody : todayBody);
 
@@ -136,21 +113,11 @@ const lead = document.querySelector('.lead');
 function showScreen(name) {
   const previous=document.body.dataset.screen;
   document.body.dataset.screen = name;
-  startScreen.hidden=name!=='start';
   landingScreen.hidden = name !== 'landing';
   authScreen.hidden = name !== 'auth';
-  welcomeScreen.hidden = name !== 'welcome';
-  if (name === 'welcome') renderWelcome();
   if (name === 'landing') renderLanding();
   if (name === 'auth') renderAuth(previous !== 'auth');
-  if(name==='start'){
-    setGuidedStart(true);renderStartView();
-    if(routeState.goals.length||startWork(routeState))openRoute().then(()=>{if(!startScreen.hidden)renderStartView();});
-  }
-  // В «Мой путь» с целью в плане можно прийти и нижней панелью, минуя кнопку
-  // «Перейти к делам»: подсказка «Шаг 1 — выбери программу» тогда уже неправда.
-  if(name==='today'&&guidedStart&&routeState.goals.length)setGuidedStart(false);
-  updateStartGuide();
+  updateTip();
   // Уходя на экран программы, запоминаем место в списке: назад человек
   // возвращается к тому же вузу, а не в начало трёхсот строк.
   if (name === 'program' && !answerScreen.hidden) answerScroll = window.scrollY;
@@ -172,17 +139,15 @@ function showScreen(name) {
   if (lead) lead.hidden = true;
   tabbar.show(name !== 'landing' && name !== 'auth');
   tabbar.sync();
-  if(guidedStart&&previous!==name)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
+  if (name === 'today' && previous !== name) requestAnimationFrame(() => { if (!todayScreen.hidden) window.scrollTo({ top: 0, behavior: 'instant' }); });
 }
 
 let answerScroll = 0;
 const PROGRAM_PREFIX = '#program/';
 
 function screenFromHash() {
-  if (location.hash === '#start') return 'start';
   if (isAuth(location.hash)) return 'auth';
-  if (location.hash === '#welcome') return 'welcome';
-  if (isLanding(location.hash, owned())) return 'landing';
+  if (isLanding(location.hash, { ...owned(), signedIn: awaiting() || Boolean(account.state().user) })) return 'landing';
   if (location.hash === '#route' || location.hash.startsWith('#route/')) return 'route';
   if (location.hash === '#profile') return 'profile';
   if (location.hash === '#today' || location.hash.startsWith('#today/work/')) return 'today';
@@ -199,6 +164,9 @@ function programIdFromHash() {
   try { return decodeURIComponent(location.hash.slice(PROGRAM_PREFIX.length)); } catch { return ''; }
 }
 
+// Вошёл, а ответ сервера ещё не пришёл: показываем ожидание, а не чужой экран.
+const awaiting = () => !accountKnown && (justLogged || signedBefore());
+
 // Что уже есть в этом браузере.
 function owned() {
   return { hasGoals: routeState.goals.length > 0, hasWorks: Boolean(routeState.portfolio?.experiences?.length), hasAnswers: profileReady(readForm(form)) };
@@ -207,26 +175,36 @@ function renderLanding() {
   const { hasAnswers, hasGoals, hasWorks } = owned();
   paintLanding(landingScreen, { programs, today, done: hasAnswers, planned: hasGoals || hasWorks });
 }
-function renderWelcome() { paintWelcome(welcomeScreen, { user: account.state().user, ...owned() }); }
 function renderAuth(opened = false) {
   const state = account.state();
   paintAuth(authScreen, location.hash, { note: authNote, waiting: Boolean(state.user) || (!accountKnown && signedBefore()), off: accountKnown && !state.enabled });
   if (opened) window.scrollTo({ top: 0, behavior: 'instant' });
 }
-// Вошедшему лендинг и экран входа не нужны: ведём к плану, списку или анкете.
+// Вошедшему лендинг и экран входа не нужны: ведём на Главную или туда, откуда вошли.
 function leaveAuth(state) {
   // «О Nerio» человек открыл сам: с него не уводим.
   if (location.hash === ABOUT) return;
-  if (document.body.dataset.screen !== 'landing' && document.body.dataset.screen !== 'auth') return;
-  const to = afterLogin(state, { back: session.get(LOGIN_BACK_KEY), ...owned() });
-  if (!to) return;
+  const screen = document.body.dataset.screen;
+  // Пока ждали ответ, человек ушёл в другой раздел: не дёргаем его оттуда.
+  if (loginFrom && location.hash !== '') loginFrom = null;
+  if (!loginFrom && screen !== 'landing' && screen !== 'auth') return;
+  const to = afterLogin(state, { back: session.get(LOGIN_BACK_KEY) });
+  if (!to) {
+    // Google впустил, а сервер входа не увидел: возвращаем туда, откуда начали.
+    if (!loginFrom || !accountKnown || state.user) return;
+    authNote = 'Войти не получилось. Попробуй ещё раз.';
+    history.replaceState(null, '', loginFrom);
+    loginFrom = null;
+    syncScreen();
+    return;
+  }
+  loginFrom = null;
   session.set(LOGIN_BACK_KEY, null);
-  if (to === '#welcome') setGuidedStart(true);
   history.replaceState(null, '', toInternal(to));
   syncScreen();
 }
 
-// Новые адреса (#plan, #me, #check) подменяются нынешними внутренними до выбора экрана.
+// Новые адреса (#plan, #nero, #me, #check) подменяются нынешними внутренними до выбора экрана.
 // replaceState не кладёт запись в историю, поэтому «Назад» ведёт на прошлый экран.
 function applyAlias() {
   const internal = toInternal(location.hash);
@@ -280,26 +258,26 @@ const catalogFilter = setupCatalogFilter({
 });
 setupBarHide(document.querySelector('.catalog-bar'));
 
-// Нижняя панель вкладок (телефон). Экраны переключаются адресом, как и кнопками.
+// Четыре вкладки и кружок «Я». Экраны переключаются адресом, как и кнопками.
 const tabbar = setupTabbar({
   bar: document.getElementById('tabbar'),
+  me: document.querySelector('.me-link'),
   hash: () => location.hash,
   watch: document.getElementById('catalog-tools'),
-  // С выбранной целью «Мой путь» открывается на «Сегодня», без цели — на портфолио.
-  home: () => (plan.ids.length ? 'plan' : null),
+  // Пустой адрес — Главная. На лендинге вкладка не горит.
+  home: () => (document.body.dataset.screen === 'today' ? 'home' : null),
   go(name) {
     // Сразу внутренний адрес: повторное нажатие на ту же вкладку не кладёт запись в историю.
-    if (name === 'plan') location.hash = toInternal(plan.ids.length ? '#plan' : '#plan/materials').slice(1);
-    else if (name === 'me') location.hash = toInternal('#me').slice(1);
-    else location.hash = 'programs';
+    if (name === 'home') location.hash = location.hash === '' && !todayScreen.hidden ? '' : 'today';
+    else if (name === 'programs') location.hash = 'programs';
+    else location.hash = toInternal(`#${name}`).slice(1);
     window.scrollTo({ top: 0 });
   },
 });
 
-// «Спросить Nero»: одна кнопка с чатом и быстрыми кнопками, сама следит за экраном.
-// Чату нужны только id целей и дела недели; анкета, имя и баллы не уходят.
-setupAiFab({ fab: document.getElementById('ai-fab'), panel: document.getElementById('ai-panel'), programBody, todayBody, routeBody,
-  enabled: Boolean(EXPLAIN_URL), mentorOn: MENTOR_ON, chatContext: () => ({ goalIds: routeState.goals, week: weeklySnapshot?.week ?? null, today }) });
+// Nero открыли со страницы программы — помним какой, чтобы вопрос был про неё.
+let neroProgram = '';
+addEventListener('hashchange', (event) => { neroProgram = location.hash === NERO_HASH ? programOf(event.oldURL) : ''; });
 
 // План живёт отдельно от анкеты: анкету можно поправить, не потеряв отмеченное.
 let routeState = loadRouteState(localStorage);
@@ -326,9 +304,7 @@ const plan = {
     // строка в плане была бы пустой до раскрытия карточки.
     if (plan.ids.includes(id)) details.ensure(id).then(() => refresh());
     if (!routeScreen.hidden || !todayScreen.hidden) openRoute();
-    if(guidedStart&&adding){location.hash='start';window.scrollTo({top:0});}
   },
-  get guided(){return guidedStart;},
   // «Не моё» в каталоге: хранится в том же состоянии и уходит в экспорт маршрута.
   get setAside(){return routeState.dismissed ?? [];},
   toggleSetAside(id) {
@@ -344,7 +320,7 @@ const nodes = {
   agendaNode: document.getElementById('agenda'),
   resultsNode: document.getElementById('results'),
   onOpenProgram: openProgram,
-  onOpenRoute: () => { location.hash = 'route'; },
+  onOpenRoute: () => { location.hash = 'route/preparation'; },
   // Список не на экране — карточки не пересобираем (см. renderResults).
   skipCards: () => answerScreen.hidden && !forceCards,
 };
@@ -377,6 +353,7 @@ if (EXPLAIN_URL) {
 
 let programs = [];
 let indexLoading = true;
+let indexFailed = false;
 
 // programs — лёгкие детали по всем программам; conditions — условия тех,
 // которые уже раскрывали. Значение null значит «файл не приехал»: это не то
@@ -411,9 +388,16 @@ let route = null;
 let routeStatus = '';
 let applicationFocus = null;
 let portfolioFocus = null;
+let stepFocus = null;
 let routeLoading = false;
+// Для каких целей план уже пробовали собрать: до этого пустой план значит
+// «грузится», а не «сломалось».
+let routeTried = null;
+const routeKey = () => routeState.goals.join(',');
 let routeRequest = 0;
 
+// Цели, которые есть в данных: снятую программу ждать незачем.
+const knownGoals = () => routeState.goals.filter((id) => programs.some((program) => program.id === id));
 const programById = (id) => programs.find((program) => program.id === id);
 
 function loadRouteData() {
@@ -438,9 +422,11 @@ async function showAccountData({ reset }) {
     clearApplicationDrafts();
     clearApplicationNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
-    if (reset === 'account') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY]) localStorage.removeItem(key);
-    location.reload();
-    return 'reload';
+    if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY]) localStorage.removeItem(key);
+    if (reset !== 'first') {
+      location.reload();
+      return 'reload';
+    }
   }
   routeState = loadRouteState(localStorage);
   plan.ids = [...routeState.goals];
@@ -448,7 +434,7 @@ async function showAccountData({ reset }) {
   writeForm(form, profile);
   priority.set(profile);
   form.elements.hoursPerWeek.value = routeState.hoursPerWeek;
-  await refreshRoute();
+  if (onPlanScreen()) await openRoute(); else await refreshRoute();
   refresh();
 }
 
@@ -503,7 +489,10 @@ async function openRoute() {
     routeStatus = 'Не удалось загрузить маршрут. Попробуй ещё раз.';
   } finally {
     routeLoading = false;
+    routeTried = programs.length ? routeKey() : null;
     renderRouteView();
+    // Дело с Главной найдено и в последней перерисовке: дальше не возвращаем к нему.
+    if (location.hash === '#route/preparation') stepFocus = null;
   }
 }
 
@@ -595,25 +584,34 @@ function stepProgramsOf(step) {
     sourceUrl: details.programs[id]?.source?.url, conditions: details.conditions[id] ?? [] }));
 }
 
+// Последний вид Главной: home-early.js нарисует его при следующем открытии.
+function rememberHome(view) {
+  const shot = view && homeSnapshot(view, routeState.goals);
+  try {
+    if (shot) localStorage.setItem(HOME_KEY, JSON.stringify(shot));
+    else if (view) localStorage.removeItem(HOME_KEY);
+  } catch { /* приватный режим: покажем заготовку */ }
+}
+
 function renderRouteView() {
   // Условия программы догружаются в фоне. Они не должны заменять открытую
   // форму новой работы между вводом и нажатием кнопки сохранения.
   if (!routeScreen.hidden && location.hash==='#route/new' && !portfolioFocus
-    && routeBody.dataset.editorGuide===String(guidedStart)
     && routeBody.querySelector('[data-work-picker][open] form')) return;
   // Идёт репетиция собеседования: фоновая перерисовка сбила бы фокус в поле ответа.
   if (!routeScreen.hidden && location.hash.startsWith('#route/interview') && interviewLive()) return;
-  if (!routeScreen.hidden) routeBody.dataset.editorGuide=String(guidedStart);
   let todayFocus=null;
   if(location.hash.startsWith('#today/work/')){try{todayFocus=decodeURIComponent(location.hash.slice('#today/work/'.length))||null;}catch{ /* повреждённая ссылка возвращает общий план */ }}
   const plans = Object.fromEntries((route?.steps ?? []).filter(step => routeTracks[step.track]).map(step => [step.id, examForStep(step)]));
   // Вопрос к Nero на вкладке Nero: фоновая перерисовка не должна выбивать курсор из поля.
   const typing=document.activeElement?.matches?.('#route-body [data-nero-chat] textarea')?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
   parkTip();
-  (todayScreen.hidden ? renderRoute : renderToday)(todayScreen.hidden ? routeBody : todayBody, {
-    guidedStart,
+  const homeView = (todayScreen.hidden ? renderRoute : renderHome)(todayScreen.hidden ? routeBody : todayBody, {
+    // Первая работа — короткая форма с примером, дальше полная.
+    guidedStart: !owned().hasWorks,
     focusExperience: portfolioFocus,
     todayFocus,
+    neroProgram: programs.find((item) => item.id === neroProgram) ? { id: neroProgram, name: programs.find((item) => item.id === neroProgram).name?.ru ?? neroProgram } : null,
     account: account.state(),
     profileDone: profileReady(readForm(form)),
     profile: readForm(form),
@@ -630,7 +628,10 @@ function renderRouteView() {
     planIds: plan.ids,
     tracks: routeTracks,
     status: routeStatus,
-    loading: routeLoading || indexLoading,
+    loading: routeLoading || indexLoading || (Boolean(knownGoals().length) && !route && routeTried !== routeKey()),
+    waiting: awaiting() || (Boolean(account.state().user) && !account.state().ready && !account.state().error && !account.state().ask),
+    failed: indexFailed || (Boolean(knownGoals().length) && !route && !routeLoading && routeTried === routeKey()),
+    hasGoals: indexLoading || indexFailed ? routeState.goals.length > 0 : knownGoals().length > 0,
     applyUrl: routeState.goals.length === 1 ? details.programs?.[routeState.goals[0]]?.applyUrl ?? null : null,
     handlers: {
       getRouteState: () => routeState,
@@ -676,8 +677,7 @@ function renderRouteView() {
       onSaveTaskOutcome(input) { return persistPortfolio(saveTaskOutcome(routeState,input,today),'Результат сохранён в «Моём плане».'); },
       onRemoveTaskOutcome(week,taskId) { return persistPortfolio(removeTaskOutcome(routeState,week,taskId),'Результат удалён. Галочка задания не изменилась.'); },
       onStartPortfolioWork(input) {
-        const response=persistWork(startPortfolioWork(routeState,input,today),'Работа добавлена. Следующий шаг — на «Сегодня», если есть место в плане.');
-        if(response.ok&&guidedStart)queueMicrotask(()=>{location.hash='start';window.scrollTo({top:0});});
+        const response=persistWork(startPortfolioWork(routeState,input,today),'Работа добавлена. Следующий шаг — на Главной, если есть место в плане.');
         return {...response,id:input.id};
       },
       onPausePortfolioWork(id,paused) { return persistWork(setPortfolioWorkPaused(routeState,id,paused,today),paused?'Работа на паузе. Записанные результаты сохранены.':'Работа продолжена. Проверь дела недели.'); },
@@ -699,8 +699,13 @@ function renderRouteView() {
         return persistWork(next,'Учебная запись сохранена.');
       },
       onOpenPortfolio(id) { portfolioFocus=id;if(location.hash==='#route')renderRouteView();else location.hash='route'; },
-      // «Сегодня» после закрытия шага работы: показать следующее дело.
-      onRedraw() { renderRouteView(); },
+      // Главная после закрытия шага работы: показать следующее дело.
+      onRedraw() {
+        // Перерисовка заменяет узлы: человек остаётся на том же деле.
+        const step = document.activeElement?.dataset?.step;
+        renderRouteView();
+        if (step) activeBody().querySelector(`[data-step="${CSS.escape(step)}"]`)?.focus();
+      },
       getExamPlan: examForStep,
       stepMentor:MENTOR_STEP_ON&&EXPLAIN_URL?{
         busyId:stepAsk.busyId,errors:stepAsk.errors,left:STEP_PER_DAY-stepUsage(localStorage,today),
@@ -840,6 +845,7 @@ function renderRouteView() {
           () => 'Браузер не дал скопировать. Открой «Что войдёт в отчёт» ниже и скопируй текст оттуда или сохрани «Отчёт в PDF».',
         );
       },
+      onNeroOther() { neroProgram = ''; renderRouteView(); routeBody.querySelector('[data-nero-chat] textarea')?.focus(); },
       renderAccount() { const card = renderAccount(account, accountNote); accountNote = null; return card; },
       onExport() {
         try {
@@ -894,10 +900,9 @@ function renderRouteView() {
         location.hash = plan.ids.length ? 'route/preparation' : 'route';
       },
       onStartWork() { location.hash = 'route/new'; },
-      onBeginPreparation(){location.hash='start';},
-      onStartProfile(){setGuidedStart(true);location.hash='profile';},
-      onOpenResults(){setGuidedStart(true);openAnswer();},
-      onExploreCatalog(){setGuidedStart(false);openAnswer();},
+      onStartProfile() { location.hash = 'profile'; },
+      onOpenStep(id) { stepFocus = id; location.hash = 'route/preparation'; },
+      onRetryHome() { if (indexFailed) location.reload(); else openRoute(); },
       onOpenToday() {
         location.hash = 'today';
       },
@@ -917,6 +922,7 @@ function renderRouteView() {
       onStatus: showRouteStatus,
     },
   });
+  if (!todayScreen.hidden) rememberHome(homeView);
   if(typing){const input=routeBody.querySelector('[data-nero-chat] textarea');if(input){input.focus({preventScroll:true});input.setSelectionRange(...typing);}}
   // В «Моём пути» — только строки из данных маршрута, не тексты самого ученика.
   placeTip();
@@ -924,6 +930,12 @@ function renderRouteView() {
   if(applicationFocus&&!routeLoading&&!routeScreen.hidden){
     const goal=routeBody.querySelector(`[data-application-goal="${CSS.escape(applicationFocus)}"]`);
     if(goal){goal.open=true;goal.scrollIntoView({block:'start'});goal.querySelector('summary')?.focus();applicationFocus=null;}
+  }
+  if (stepFocus && !routeLoading && !routeScreen.hidden) {
+    const check = routeBody.querySelector(`[data-step="${CSS.escape(stepFocus)}"]`);
+    for (let box = check?.closest('details'); box; box = box.parentElement.closest('details')) box.open = true;
+    check?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    check?.focus({ preventScroll: true });
   }
   if(portfolioFocus&&!routeLoading&&!routeScreen.hidden){
     const entry=routeBody.querySelector(`[data-experience="${CSS.escape(portfolioFocus)}"]`);
@@ -980,13 +992,10 @@ const wizard = setupWizard({
 // видит ответ. Новичок идёт по шагам.
 finished = profileReady(saved);
 if (finished) wizard.end(); else wizard.start();
-// Пустой адрес: куда вести, зависит от анкеты и целей, поэтому решаем после их восстановления.
-if (location.hash === '') {
-  const to = homeHash({ ...owned(), signedIn: signedBefore() });
-  if (to) history.replaceState(null, '', to);
-}
 syncScreen();
 document.documentElement.removeAttribute('data-known');
+document.documentElement.removeAttribute('data-home');
+document.documentElement.removeAttribute('data-signed');
 
 // Слушатель на захвате, потому что обработчик из setupProfileBox сворачивает
 // анкету безусловно, а при пропущенном обязательном она должна остаться.
@@ -1007,10 +1016,8 @@ function refresh(profile = readForm(form)) {
   if (hours!==routeState.hoursPerWeek) { routeState=setStudyHours(routeState,hours);persistRoute(); }
   saveProfile(profile, store);
   profileBox.update(profile);
-  tabbar.setPlanCount(plan.ids.length);
   cardsStale = Boolean(renderResults(nodes, profile, programs, today, details)?.skippedCards);
   if (!programScreen.hidden) renderProgramView();
-  if (!startScreen.hidden) renderStartView();
   // Маршрут строится из анкеты: поправил балл — маршрут и неделя другие.
   if (!routeScreen.hidden || !todayScreen.hidden) {
     rebuildRoute();
@@ -1069,7 +1076,6 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   // Стираем этот браузер, а не аккаунт: сначала выходим, чтобы пустая анкета не ушла в копию.
   account.logout({ forget: true });
   clearPortfolioDrafts();
-  setGuidedStart(false);
   clearApplicationDrafts();
   clearApplicationNotesDrafts();delete routeBody.dataset.notesView;
   applicationFocus=null;
@@ -1089,6 +1095,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
     localStorage.removeItem(TIPS_KEY);
     localStorage.removeItem(MENTOR_KEY);
     localStorage.removeItem(STEP_KEY);
+    localStorage.removeItem(HOME_KEY);
   } catch { /* приватный режим: стирать нечего */ }
   routeState = loadRouteState(localStorage);
   weeklySnapshot=null;
@@ -1135,17 +1142,20 @@ window.addEventListener('offline', showOffline);
 showOffline();
 function onAccount() {
   const state = account.state();
-  paintLogin(document, state, { known: accountKnown, hint: signedBefore() });
+  tabbar.setUser(state.user);
+  paintLogin(document, state, { known: accountKnown, hint: justLogged || signedBefore() });
   if (!authScreen.hidden) renderAuth();
-  if (!welcomeScreen.hidden) renderWelcome();
   leaveAuth(state);
+  // Ответ сервера меняет и Главную: что ждать, кого звать войти.
+  if (location.hash === '') syncScreen();
+  if (!todayScreen.hidden && !typing()) renderRouteView();
 }
 account.subscribe(onAccount);
 document.addEventListener('click', ({ target }) => {
   // «Войти» в шапке раздела: после входа вернём туда же.
   if (target.closest?.('[data-login-open]')) session.set(LOGIN_BACK_KEY, ['landing', 'auth'].includes(document.body.dataset.screen) ? null : location.hash);
   if (target.closest?.('[data-google]')) session.set(LOGIN_FROM_KEY, location.hash);
-  if (target.closest?.('[data-guest]')) { authNote = null; setGuidedStart(true); }
+  if (target.closest?.('[data-guest]')) authNote = null;
 });
 onAccount();
 account.start().then(() => {
@@ -1195,12 +1205,13 @@ loadIndex()
     loadRouteData().then(() => {
       // И для разделов пути (#route/preparation и т. п.): прямая ссылка туда
       // могла открыться раньше списка программ и показать «не загрузился».
-      // Смотрим на экран, а не на адрес: у «Моего плана» адрес бывает пустым.
+      // Смотрим на экран, а не на адрес: у Главной адрес бывает пустым.
       if (onPlanScreen()) openRoute();
     });
   })
   .catch(() => {
     indexLoading = false;
+    indexFailed = true;
     showLoadError();
     if (onPlanScreen()) renderRouteView();
   });

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { graduationExample, gpaExample } from '../js/profile/form.js';
-import { tipFor, readSeen, markSeen, TIPS } from '../js/shell/screen-tips.js';
+import { tipFor, tipText, readSeen, markSeen, TIPS } from '../js/shell/screen-tips.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -27,14 +27,22 @@ test('every wizard step shows an example outside the field', () => {
   }
 });
 
-test('tips appear once, only where needed, never over the guided hint', () => {
+test('tips appear once and only where needed', () => {
   const seen = new Set();
-  assert.equal(tipFor('answer', { hasPlan: false, guided: false, seen }), 'answer');
-  assert.equal(tipFor('answer', { hasPlan: false, guided: true, seen }), null);
-  assert.equal(tipFor('today', { hasPlan: false, guided: false, seen }), null, 'first screen explains itself');
-  assert.equal(tipFor('today', { hasPlan: true, guided: false, seen }), 'path');
-  assert.equal(tipFor('answer', { hasPlan: false, guided: false, seen: new Set(['answer']) }), null);
+  assert.equal(tipFor('answer', { hasPlan: false, seen }), 'answer');
+  for (const hasPlan of [false, true]) assert.equal(tipFor('today', { hasPlan, seen }), null, 'Главная объясняет себя сама');
+  assert.equal(tipFor('route', { hasPlan: true, seen }), 'path');
+  assert.equal(tipFor('answer', { hasPlan: false, seen: new Set(['answer']) }), null);
   assert.equal(Object.keys(TIPS).length, 3);
+  // На странах нет кнопок, о которых говорит подсказка программы, а «Я» — не план.
+  for (const hash of ['#countries', '#country/JP']) assert.equal(tipFor('program', { seen, hash }), null);
+  assert.equal(tipFor('program', { seen, hash: '#program/princeton' }), 'program');
+  assert.equal(tipFor('route', { hasPlan: true, seen, hash: '#route/files' }), null);
+});
+
+test('the catalogue tip promises matches on top only after the questionnaire', () => {
+  assert.match(tipText('answer', { hasAnswers: true }), /Сверху те, куда ты подходишь/);
+  assert.doesNotMatch(tipText('answer', { hasAnswers: false }), /Сверху те/);
 });
 
 test('seen tips survive broken storage', () => {

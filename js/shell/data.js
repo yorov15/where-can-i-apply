@@ -2,23 +2,26 @@
 // подачу, источник и заметка о деньгах: без них не собрать план. Тексты
 // условий едут отдельным файлом на программу и только когда карточку
 // раскрыли: раньше они приезжали вместе с деталями, и за них платил каждый.
+//
+// Запрос мог стартовать раньше, из early.js. Берём его один раз; если он не
+// удался или ответил ошибкой, грузим обычным путём.
+export async function takeEarly(path) {
+  const started = globalThis.__nerioEarly?.[path];
+  if (!started) return null;
+  delete globalThis.__nerioEarly[path];
+  const res = await started;
+  return res?.ok ? res : null;
+}
+
 async function loadJson(path) {
+  const early = await takeEarly(path);
+  if (early) return early.json();
   const res = await fetch(path, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Не удалось загрузить данные: ${res.status}`);
   return res.json();
 }
 
-// Запрос мог стартовать раньше, из early.js. Берём его один раз; если он не
-// удался или ответил ошибкой, грузим обычным путём.
-export async function loadIndex() {
-  const early = globalThis.__nerioIndex;
-  globalThis.__nerioIndex = null;
-  if (early) {
-    const res = await early;
-    if (res && res.ok) return res.json();
-  }
-  return loadJson('data/index.json');
-}
+export const loadIndex = () => loadJson('data/index.json');
 export const loadDetails = () => loadJson('data/details.json');
 
 // Маршрут: один маленький файл со списком программ, у которых маршрут

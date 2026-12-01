@@ -24,23 +24,27 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var button = document.getElementById('theme-toggle');
-    if (!button) return;
 
     // Кнопка называет то, что случится по нажатию, а не то, что включено сейчас.
     function paint() {
       var next = current() === 'dark' ? 'light' : 'dark';
+      var name = next === 'dark' ? 'Тёмная' : 'Светлая';
+      // Кнопка в «Я» перерисовывается вместе с разделом, поэтому ищем её каждый раз.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (node) { node.textContent = name + ' тема'; });
+      if (!button) return;
       button.setAttribute('data-to', next);
-      button.textContent = next === 'dark' ? 'Тёмная' : 'Светлая';
+      button.textContent = name;
       button.setAttribute('aria-label', next === 'dark' ? 'Включить тёмную тему' : 'Включить светлую тему');
     }
 
-    button.addEventListener('click', function () {
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest || !event.target.closest('#theme-toggle,[data-theme-toggle]')) return;
       var next = current() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem(KEY, next); } catch (e) { /* режим без хранилища: тема живёт до закрытия вкладки */ }
       paint();
     });
-    button.hidden = false;
+    if (button) button.hidden = false;
     paint();
   });
 })();

@@ -217,3 +217,21 @@ test('в заголовок идёт дело человека, а не молч
   assert.equal(headline(verdict, {}), 'Можно, но сначала: балл ниже рекомендованного и ещё 1');
   assert.deepEqual(orderReasons(verdict.reasons).map((r) => r.code), ['language.below-advisory', 'schoolYears.not-measured']);
 });
+
+// Вуз требует сертификат, а числа не называет (16 программ): «TOEFL от null»
+// вместо экзамена. Пустой порог — просто название экзамена.
+test('язык без порога: ни слова про null', () => {
+  const none = [{ test: 'TOEFL_IBT', min: null }, { test: 'IELTS' }];
+  for (const [state, params] of [
+    ['no-certificate', { options: none, advisory: false }], ['no-certificate', { options: none, advisory: true }],
+    ['score-missing', { options: none, advisory: false, marked: ['IELTS'] }], ['score-missing', { options: none, advisory: true, marked: ['TOEFL_IBT'] }],
+    ['below', { options: none }], ['below-advisory', { options: none }],
+    ['other-test', { tests: ['HSK'], options: none, advisory: false }], ['parts-unknown', { test: 'IELTS', min: null }],
+  ]) {
+    const { short, detail } = reasonText({ field: 'language', status: 'unknown', code: `language.${state}`, params });
+    assert.doesNotMatch(`${short} ${detail}`, /null|undefined|\(\)| от(?=[ ,.):]|$)/, `language.${state}`);
+  }
+  const { short, detail } = reasonText({ field: 'language', status: 'unknown', code: 'language.no-certificate', params: { options: none, advisory: false } });
+  assert.equal(short, 'сдать английский (TOEFL по старой шкале)');
+  assert.match(detail, /Нужен сертификат: TOEFL по старой шкале или IELTS\./);
+});

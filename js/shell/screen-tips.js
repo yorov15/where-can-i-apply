@@ -7,8 +7,12 @@ export const TIPS_KEY = 'nerio-tips';
 export const TIPS = {
   answer: 'Это каталог. Сверху те, куда ты подходишь по условиям. Нажми на программу — увидишь срок и что собрать, а «В мой план» сохранит её у тебя.',
   program: 'Сверху — срок и что оплачивает программа. «В мой план» сохранит её, «Открыть сайт программы» ведёт на официальную страницу.',
-  path: 'Здесь твой план: дела на эту неделю и сроки. Сделал дело — отметь его. Не знаешь, с чего начать, — нажми «Спросить Nero».',
+  path: 'Здесь твой план: экзамены, документы и заявки. Сделал дело — отметь его. Не знаешь, с чего начать, — спроси Nero.',
 };
+
+// Без анкеты каталог никого не ставит выше: обещать «сверху подходящие» нельзя.
+const GUEST_ANSWER = 'Это каталог. Нажми на программу — увидишь срок и что собрать, а «В мой план» сохранит её у тебя. Ответишь на вопросы — сверху встанут те, куда ты подходишь по условиям.';
+export const tipText = (key, { hasAnswers }) => (key === 'answer' && !hasAnswers ? GUEST_ANSWER : TIPS[key]);
 
 export function readSeen(storage = globalThis.localStorage) {
   try {
@@ -26,21 +30,21 @@ export function markSeen(name, storage = globalThis.localStorage) {
 }
 
 // Какую подсказку показать: экран сайта → ключ TIPS или null.
-// Пока виден блок «Шаг 1 из 2», вторую подсказку не добавляем.
-export function tipFor(screen, { hasPlan, guided, seen }) {
-  if (guided) return null;
+export function tipFor(screen, { hasPlan, seen, hash = '' }) {
+  // Список стран и страна живут на экране программы, «Я» и Nero — на экране плана.
+  if (hash === '#countries' || hash.startsWith('#country/') || hash === '#route/files' || hash === '#route/nero') return null;
   const key = screen === 'answer' ? 'answer'
     : screen === 'program' ? 'program'
-      : (screen === 'today' || screen === 'route') && hasPlan ? 'path' : null;
+      : screen === 'route' && hasPlan ? 'path' : null;
   return key && !seen.has(key) ? key : null;
 }
 
-export function renderTip(box, key, onClose) {
+export function renderTip(box, key, hasAnswers, onClose) {
   box.textContent = '';
   box.hidden = !key;
   if (!key) return;
   const text = document.createElement('span');
-  text.textContent = `${TIPS[key]} `;
+  text.textContent = `${tipText(key, { hasAnswers })} `;
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'link-button';

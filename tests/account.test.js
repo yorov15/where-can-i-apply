@@ -232,7 +232,7 @@ test('новое устройство получает план; повторн�
   const tab = laptop.tab();
   await tab.account.start();
   assert.deepEqual(goalsIn(laptop.storage), ['kaist']);
-  assert.equal(tab.shown[0].reset, 'account');
+  assert.equal(tab.shown[0].reset, 'first');
   for (const device of [phone, laptop]) {
     device.puts.length = 0;
     const again = device.tab();

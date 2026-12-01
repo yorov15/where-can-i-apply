@@ -1,21 +1,16 @@
-// Экран «Сегодня»: одно дело сейчас, неделя, английский «сейчас → нужно» и
-// ближайшие даты. Ничего не считается заново: данные приходят из движка
+// Данные и блоки Главной: одно дело сейчас, неделя, английский «сейчас → нужно»
+// и ближайшие даты. Собирает их home-view.js. Ничего не считается заново: данные приходят из движка
 // маршрута (route.js), недельного плана (weekly.js) и плана экзамена
 // (exam-plan.js). Здесь только выбор того, что показать первым.
 import { formatDate, plural, daysBetween } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { renderWeekReview } from './weekly-view.js';
 import { GOAL_STATUSES, statusOf, isSent, goalProgress, progressLine } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/portfolio-view.js';
 import { applicationActions } from '../application/application.js';
-import { renderOfferActions } from '../application/application-view.js';
 import { pendingPractice } from '../portfolio/portfolio-learning.js';
-import { ENTRY_STEPS } from '../start/start-view.js';
-import { loginLine } from '../account/login-entry.js';
-import { renderRecommenderToday } from '../application/recommenders-view.js';
-import { stepRow, pathNav, howBlock } from '../route/route-view.js';
+import { howBlock } from '../route/route-view.js';
 import { countryName } from '../lib/countries.js';
-import { DAYS, weekDates, neroLink } from '../nero/mentor-view.js';
+import { DAYS, weekDates } from '../nero/mentor-view.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const shortName = (name) => String(name ?? '').split(' — ')[0];
@@ -82,7 +77,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
   }).sort((a, b) => Number(a.sent) - Number(b.sent) || (a.closes ?? '9999').localeCompare(b.closes ?? '9999'));
 
   return {
-    upcoming, queue, goals,
+    upcoming, queue, goals, steps: byDue,
     openSteps: (route?.steps ?? []).filter(step => !step.done && step.kind !== 'apply').length,
     offerActions:applicationActions(routeState,today),
     nearest,
@@ -133,7 +128,8 @@ function taskLabel(task,state) {
   return {title:practice?`Учебная проба: ${practice.lesson.title}`:step?.title??task.title,context:step?entry.title:null};
 }
 
-function nowCard(model, props) {
+// Карточка следующего дела недели; home-view рисует её первой.
+export function nowCard(model, props) {
   const {handlers,routeState}=props;
   const { next, week } = model;
   const card = el('section', 'today-now');
@@ -146,13 +142,13 @@ function nowCard(model, props) {
     card.append(el('p', null, week?.tasks.length ? 'Всё из плана недели сделано.' : 'Дел на эту неделю пока нет. Добавь программы в «Мой план».'));
     return card;
   }
-  card.append(el('p', 'today-tag', `Сейчас · ${next.minutes} мин`));
+  card.append(el('p', 'today-tag', 'Следующее дело'));
   const label=taskLabel(next,routeState);
   const step=next.routeId?props.route?.steps.find(item=>item.id===next.routeId):null;
   card.append(el('h3', 'today-now-title', step?.title??label.title));
   if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
   const how=step?howBlock(step):null;
-  if(how){how.open=true;card.append(how);}
+  if(how)card.append(how);
   if(label.context)card.append(el('p','route-detail',`Работа: ${label.context}`));
   if(next.expected)card.append(el('p','route-detail',`Результат шага: ${next.expected}`));
   const entry=routeState.portfolio?.experiences.find(item=>item.id===next.experienceId);
@@ -179,7 +175,7 @@ function nowCard(model, props) {
   return card;
 }
 
-function weekList(model, props) {
+export function weekList(model, props) {
   const { handlers } = props;
   const { week, tasks } = model;
   const box = el('section', 'route-week');
@@ -216,7 +212,7 @@ function weekList(model, props) {
   return box;
 }
 
-function levelBlock(model) {
+export function levelBlock(model) {
   if (!model.levels.length) return null;
   const box = el('section', 'route-week');
   box.append(el('h3', 'route-phase-title', 'Твой уровень'));
@@ -237,7 +233,7 @@ function levelBlock(model) {
   return box;
 }
 
-function datesBlock(model) {
+export function datesBlock(model) {
   if (!model.dates.length) return null;
   const box = el('section', 'route-week');
   box.append(el('h3', 'route-phase-title', 'Ближайшие даты'));
@@ -251,7 +247,7 @@ function datesBlock(model) {
   return box;
 }
 
-function applicationsBlock(model) {
+export function applicationsBlock(model) {
   if (!model.applications.length) return null;
   const box = el('section', 'route-week');
   box.dataset.applications = '';
@@ -266,127 +262,4 @@ function applicationsBlock(model) {
   }
   box.append(list);
   return box;
-}
-
-function queueBlock(model, handlers, first) {
-  const box = el('section', 'route-week');
-  box.dataset.upcoming = '';
-  if (!model.queue.length) {
-    box.append(el('p', 'route-detail', 'Все дела по целям отмечены. Осталось подать заявку до срока.'));
-    return box;
-  }
-  box.append(el('h3', 'route-phase-title', first ? 'Ближайшие дела' : 'Дальше по срокам'),
-    el('p', 'route-detail', 'Одна очередь на все цели, по сроку. Отметь галочкой, когда сделаешь.'));
-  const list = el('ol', 'route-week-list');
-  model.queue.forEach((step, index) => {
-    const item = el('li', first && index === 0 ? 'route-week-item route-week-now' : 'route-week-item');
-    item.append(stepRow(step, `today-${index}`, { tracks: null, onToggle: handlers.onToggle, compact: true }));
-    list.append(item);
-  });
-  box.append(list);
-  if (model.openSteps > model.queue.length) {
-    const all = el('a', 'link-button', `Все дела (${model.openSteps}) — в «Подготовке»`);
-    all.href = '#route/preparation';
-    box.append(all);
-  }
-  return box;
-}
-
-// Цели свёрнутыми строками: раскрыл — увидел, что осталось, и ссылку на заявку.
-function goalsBlock(model) {
-  if (!model.goals.length) return null;
-  const box = el('section', 'route-week');
-  box.dataset.goals = '';
-  box.append(el('h3', 'route-phase-title', `Мои цели (${model.goals.length})`));
-  for (const goal of model.goals) {
-    const row = el('details', 'fold');
-    row.dataset.goal = goal.id;
-    const when = goal.sent ? GOAL_STATUSES.find(([code]) => code === goal.status)[1]
-      : goal.closes ? `подача до ${formatDate(goal.closes)}${goal.expected ? ' (ожидаемо)' : ''}, через ${goal.days} ${plural(goal.days, 'день', 'дня', 'дней')}` : 'срок не назван';
-    const left = goal.sent ? '' : ` · осталось ${goal.left} ${plural(goal.left, 'дело', 'дела', 'дел')}`;
-    row.append(el('summary', null, [goal.name, goal.country, when].filter(Boolean).join(' · ') + left),
-      el('p', 'route-goal-meta', goal.line));
-    const open = el('a', 'link-button', 'Материалы и статус — в «Заявках»');
-    open.href = '#route/applications';
-    row.append(open, el('p'));
-    box.append(row);
-  }
-  return box;
-}
-
-export function renderToday(root, props) {
-  const { handlers, loading, route } = props;
-  root.textContent = '';
-  if (loading) {
-    root.append(el('p', 'route-detail', 'Собираю план…'));
-    return;
-  }
-  const model = todayModel(props);
-  if (!route && !props.weekly?.week.tasks.length && !model.offerActions.length) {
-    const hasWorks = Boolean(props.routeState?.portfolio?.experiences.length);
-    const done = Boolean(props.profileDone);
-    const quiet = (text, run) => { const node = el('button', 'link-button', text); node.type = 'button'; node.addEventListener('click', run); return node; };
-    // Одна главная кнопка — первой, чтобы на телефоне 360×640 её не закрывала
-    // нижняя панель. Под ней — сколько займёт и что получишь; другие входы —
-    // тихой строкой в конце, чтобы не спорили с главным.
-    const entry = el('section', 'start-entry');
-    const path = el('button', 'button', done ? 'Открыть результаты' : 'Начать проверку');
-    path.type = 'button';
-    path.addEventListener('click', done ? handlers.onOpenResults : handlers.onStartProfile);
-    const note = el('p', 'start-note', loginLine(props.account));
-    note.dataset.loginNote = '';
-    entry.append(path, note);
-    if (done) entry.append(el('p', null, 'Анкета заполнена. В результатах по каждой программе видно, можно ли подавать и чего не хватает.'));
-    else {
-      const steps = el('ul', 'start-steps');
-      for (const [lead, text] of ENTRY_STEPS) {
-        const item = el('li');
-        item.append(el('b', null, lead), ` ${text}`);
-        steps.append(item);
-      }
-      entry.append(steps);
-    }
-    const more = el('div', 'start-more');
-    more.append(quiet(done ? 'Весь каталог' : 'Сразу в каталог', handlers.onExploreCatalog),
-      hasWorks ? quiet('Продолжить подготовку', handlers.onBeginPreparation) : quiet('Начать с портфолио', handlers.onStartWork));
-    entry.append(more);
-    const page = el('header', 'page-heading');
-    page.append(el('h2', null, 'Мой план'));
-    root.append(page, pathNav('today'),
-      el('p', 'empty', 'Здесь появятся ближайшие дела и сроки, когда в плане будет хотя бы одна программа.'), entry);
-    return;
-  }
-  // «Сегодня» — первый раздел «Моего пути»: тот же заголовок и та же строка вкладок.
-  const page = el('header', 'page-heading');
-  page.append(el('h2', null, 'Мой план'));
-  root.append(page, pathNav('today'));
-  // Счёт дней до подачи живёт в строках целей ниже: над делом он отодвигал само дело.
-  const head = el('header', 'today-head');
-  head.append(el('h3', 'today-title', 'Что сделать сегодня'));
-  root.append(head);
-  const offers=renderOfferActions(model.offerActions,props);if(offers)root.append(offers);
-  const letters=renderRecommenderToday(props);if(letters)root.append(letters);
-  const review = props.weekly ? renderWeekReview(props.weekly.review, handlers) : null;
-  if (review) root.append(review);
-  const now = Boolean(model.week?.tasks.length);
-  if (now) root.append(nowCard(model, props));
-  if (route && (!model.offerActions.length || model.queue.length)) root.append(queueBlock(model, handlers, !now));
-  // Сам наставник — на вкладке Nero; здесь одна строка-ссылка туда.
-  const nero = model.week ? neroLink(model, props) : null;
-  if (nero) root.append(nero);
-  const goals = goalsBlock(model);
-  if (goals) root.append(goals);
-  if (model.week?.tasks.length) {
-    const week = el('details', 'fold');
-    week.append(el('summary', null, `Вся неделя · ${model.doneCount} из ${model.tasks.length}`), weekList(model, props));root.append(week);
-  }
-  if(props.weekly?.workBacklog)root.append(el('p','route-detail',`Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Моём плане».`));
-  // Статус заявок уже в строках целей; здесь — уровень экзаменов и все даты.
-  const reference = el('details', 'fold');reference.append(el('summary', null, 'Уровень и даты'));
-  for(const block of [levelBlock(model), datesBlock(model), model.goals.length ? null : applicationsBlock(model)])if(block)reference.append(block);
-  if(reference.children.length>1)root.append(reference);
-  const more = el('button', 'button button-quiet', 'Открыть весь план');
-  more.type = 'button';
-  more.addEventListener('click', handlers.onOpenRoute);
-  root.append(more);
 }

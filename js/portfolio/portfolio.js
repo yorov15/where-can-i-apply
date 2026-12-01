@@ -246,7 +246,7 @@ export function togglePortfolioWorkStep(state,id,stepId,today) {
   });
 }
 
-// Результат шага из самой работы пишется туда же, куда его пишет «Сегодня»:
+// Результат шага из самой работы пишется туда же, куда его пишет Главная:
 // неделя сегодняшнего дня и id дела этого шага. Потом шаг отмечается готовым.
 export function finishWorkStep(state,id,stepId,input,today) {
   if(!object(input)||!day(today))return null;

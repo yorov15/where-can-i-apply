@@ -1,13 +1,22 @@
 // Лендинг лежит в index.html целиком и виден до загрузки скриптов. Отсюда в
 // него приходят только числа и страны: они берутся из данных, а не из текста.
-import { catalogLine } from './start-view.js';
 import { countryName } from '../lib/countries.js';
 import { countryHref } from '../catalog/country-view.js';
 import { evaluate } from '../catalog/verdict.js';
 import { deadlineState } from '../lib/deadline.js';
 import { cardModel } from '../catalog/card-model.js';
+import { plural } from '../lib/format.js';
 import { shortName } from '../materials/portfolio-plan.js';
 import { splitHeadline } from '../catalog/render.js';
+
+// Объём каталога берём из данных: цифра в тексте не должна устаревать.
+export function catalogLine(programs) {
+  const n = programs?.length ?? 0;
+  const tail = 'Условия и сроки взяты с официальных сайтов программ.';
+  if (!n) return `Университеты и стипендии за границей. ${tail}`;
+  const c = new Set(programs.map((program) => program.hostCountry).filter(Boolean)).size;
+  return `${n} ${plural(n, 'программа', 'программы', 'программ')}: университеты и стипендии в ${c} ${plural(c, 'стране', 'странах', 'странах')}. ${tail}`;
+}
 
 // Пример на первом экране: ответ считает тот же движок, что и в каталоге.
 // Анкета совпадает с подписью над примером в index.html. Программ больше трёх:
@@ -59,8 +68,8 @@ export function topCountries(programs, limit = 12) {
 
 export function paintLanding(root, { programs, today, done = false, planned = false }) {
   for (const cta of root.querySelectorAll('[data-landing-cta]')) {
-    cta.textContent = planned ? 'Открыть мой план' : done ? 'Открыть результаты' : 'Создать аккаунт';
-    cta.setAttribute('href', planned ? '#plan' : done ? '#programs' : '#signup');
+    cta.textContent = planned ? 'Открыть мой план' : done ? 'Открыть результаты' : 'Узнать, куда я могу подать';
+    cta.setAttribute('href', planned ? '#plan' : done ? '#programs' : '#check');
   }
   if (!programs?.length) return;
   root.querySelector('[data-landing-line]').textContent = catalogLine(programs);

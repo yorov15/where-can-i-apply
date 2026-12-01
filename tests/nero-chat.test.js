@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CHAT_ERRORS, CHAT_PER_DAY, CHAT_USAGE_KEY, CHAT_HISTORY_KEY, HISTORY_KEEP,
-  chatScreen, questionOk, chatUsage, reserveChat, chatRequest, chatErrorKind, chatAnswer,
+  programOf, questionOk, chatUsage, reserveChat, chatRequest, chatErrorKind, chatAnswer,
   readHistory, writeHistory, answerParts,
 } from '../js/lib/nero-chat.js';
 import { askChat, chatDeviceId, chatAvailable } from '../js/nero/nero-chat.js';
@@ -14,13 +14,11 @@ const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new
 const UUID = '11111111-2222-4333-8444-555555555555';
 const reply = (status, value) => async () => ({ ok: status < 400, status, json: async () => value });
 
-test('экран для сервера: программа, «Сегодня», путь, каталог, остальное', () => {
-  assert.equal(chatScreen('program'), 'program');
-  assert.equal(chatScreen('today'), 'today');
-  assert.equal(chatScreen('route'), 'path');
-  assert.equal(chatScreen('answer'), 'catalog');
-  assert.equal(chatScreen('profile'), 'other');
-  assert.equal(chatScreen(undefined), 'other');
+test('с какой программы человек пришёл к Nero', () => {
+  assert.equal(programOf('https://x.org/#program/harvard-college'), 'harvard-college');
+  assert.equal(programOf('https://x.org/?a=1#program/a%20b'), 'a b');
+  assert.equal(programOf('https://x.org/#program/%E0%A4%A'), '');
+  for (const url of ['https://x.org/', 'https://x.org/#programs', 'https://x.org/#country/us', '']) assert.equal(programOf(url), '', url);
 });
 
 test('вопрос — от 3 до 500 знаков без пробелов по краям', () => {

@@ -1,4 +1,4 @@
-// Карточка «Аккаунт» во вкладке «Я». Вход — обычная ссылка на /api/auth:
+// Карточка «Аккаунт» в разделе «Я». Вход — обычная ссылка на /api/auth:
 // никаких скриптов Google на странице нет.
 const LOGIN_NOTES = {
   ok: 'Вход через Google прошёл.',
@@ -19,6 +19,9 @@ const when = iso => {
   const date = new Date(iso);
   return Number.isFinite(date.getTime()) ? date.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : null;
 };
+
+// «1 декабря в 15:12» — когда план последний раз сошёлся с аккаунтом.
+export const savedWhen = account => (account?.lastSync ? when(account.lastSync) : null);
 
 export function loginNote(search) {
   const value = new URLSearchParams(search).get('login');

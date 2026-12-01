@@ -127,6 +127,6 @@ export function renderApplicationNotes(root,props) {
   nav.append(anchor('← Подготовка','#route/preparation'));
   for(const [id,title] of [['stories','Банк историй'],['school','Сведения о школе']]){const link=anchor(title,`#route/${id}`);if(hash===link.getAttribute('href'))link.setAttribute('aria-current','page');nav.append(link);}
   box.append(nav);(hash.endsWith('/school')?schoolView:storiesView)(box,props);
-  box.append(el('p','route-detail','Сохранённое остаётся в этом браузере. Для переноса сохрани файл во вкладке «Я». Несохранённый ввод исчезнет после перезагрузки.'));
+  box.append(el('p','route-detail','Сохранённое остаётся в этом браузере. Для переноса сохрани файл в разделе «Я». Несохранённый ввод исчезнет после перезагрузки.'));
   root.append(box);return true;
 }

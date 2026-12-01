@@ -1,4 +1,4 @@
-/* Лендинг и экран аккаунта. Отдельный файл: нужен только главной странице.
+/* Лендинг, экран аккаунта и Главная. Отдельный файл: нужен только index.html.
    Цвета и тени — токены из style.css, новых нет. Отступы кратны 4. */
 .landing{display:grid;gap:clamp(64px,8vw,112px)}
 .landing h2{margin:0;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
@@ -11,6 +11,8 @@ body:is([data-screen=landing],[data-screen=auth]) .brand,.brand:has(+.tabbar[hid
 .land-hero h2{font-size:clamp(32px,4.6vw,60px);line-height:1.06;text-wrap:initial}
 .land-pitch>p{margin-top:24px;max-width:44ch;font-size:clamp(16px,1.4vw,18px)}
 .land-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.land-note{margin-top:16px!important;font-size:14px}
+.land-note a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
 .land-actions .button:first-child{background:var(--mark);color:#141414}
 .land-demo{background:var(--surface);color:var(--fg);border:var(--b);border-radius:16px}
 .land-who{padding:16px 20px;font-size:14px;color:var(--muted);border-bottom:var(--b)}
@@ -61,26 +63,43 @@ body:is([data-screen=landing],[data-screen=auth]) .brand,.brand:has(+.tabbar[hid
 .auth-switch{margin:8px 0 0}
 .auth-note a,.auth-switch a{display:inline-block;padding:12px 4px;margin:-12px -4px;font-weight:700;color:var(--accent-text)}
 
-/* Экран после входа: один цветной шаг, остальные спокойные. */
-.welcome{max-width:760px;margin:0 auto}
-.welcome h2{margin:0;font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
-.welcome>p{margin:12px 0 0;max-width:60ch}
-.welcome-steps{display:grid;gap:16px;margin:32px 0 0;padding:0;list-style:none}
-.welcome-steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:24px;background:var(--surface);border:var(--b);border-radius:16px}
-.welcome-steps h3,.welcome-where{margin:0;font-size:20px;font-weight:800;line-height:1.2}
-.welcome-steps p{grid-column:1/-1;margin:0;max-width:56ch}
-.welcome-steps a{grid-column:1/-1;justify-self:start;margin-top:8px}
-.welcome-steps [data-state=now]{background:var(--mark);color:#141414;box-shadow:var(--sh2)}
-.welcome-mark{padding:0 8px;font-size:14px;font-weight:700;line-height:24px;border-radius:4px;background:var(--hover);color:var(--muted)}
-[data-state=now] .welcome-mark{background:#141414;color:var(--mark)}
-[data-state=done] .welcome-mark{background:var(--yes-bg);color:var(--yes)}
-.welcome-where{margin:48px 0 20px}
-.welcome dl{margin:0 0 32px}
-.welcome dd{margin:0}
-.welcome dt a{display:inline-block;padding:10px 0;margin:-10px 0;color:var(--accent-text)}
+/* Главная. Единственная карточка с тенью — следующее дело.
+   Заготовка до модулей: main.js ещё не снял hidden (js/early.js ставит data-home). */
+html[data-home] #today[hidden]{display:block!important}
+/* Вошедшему не показываем «Войти», пока main.js не знает, кто это. */
+html[data-signed] [data-login]{display:none!important}
+/* Про сбой загрузки Главная говорит сама. */
+body[data-screen=today] main>.state-error{display:none}
+.home h2,.home h3{margin:0}
+.home-head{margin:0 0 24px}
+.home-head h2{font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.home-head p{margin:8px 0 0;max-width:60ch;color:var(--muted)}
+.home-start{display:grid;justify-items:start;gap:16px;max-width:60ch}
+.home-start p{margin:0}
+.home-start .home-note{font-size:14px;color:var(--muted)}
+.home-block{margin:32px 0 0}
+.home-block-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.home-block-head h3{font-size:20px;font-weight:800;line-height:1.2}
+.home .agenda-item{padding-inline:0;border-radius:0}
+.home-links{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.home-saved{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:24px 0 0;font-size:14px;color:var(--muted)}
+.home-login{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent-text)}
+.home-past{display:grid;gap:12px;margin:0 0 24px;padding:16px;background:var(--soft);border-radius:var(--r-control)}
+.home-past p{margin:0}
+.home-more{margin:32px 0 0}
+.home .fold{box-shadow:none}
+.home-main>:first-child{margin-top:0}
+.home .today-now details{margin:0}
+@media(min-width:1024px){
+.home-side>:first-child{margin-top:0}
+.home-cols{display:grid;grid-template-columns:minmax(0,680px) minmax(0,400px);justify-content:space-between;gap:48px;align-items:start}
+.home-cols>:only-child{grid-column:1/-1}
+}
 
 body:is([data-screen=landing],[data-screen=auth]) .data-cleanup{display:none}
 body[data-screen=auth] .topbar [data-login]{display:none}
+/* Внутри сайта тема живёт в «Я»; в шапке она только там, где «Я» нет. */
+#app body[data-screen]:not([data-screen=landing],[data-screen=auth]) .theme-toggle,#app[data-known] body:not([data-screen]) .theme-toggle{display:none}
 
 @media(max-width:1023px){
 #app body:is([data-screen=landing],[data-screen=auth]){padding-bottom:32px}
@@ -101,11 +120,7 @@ body[data-screen=auth] .topbar [data-login]{display:none}
 }
 /* Самые узкие телефоны: шапка остаётся одной строкой. */
 @media(max-width:339px){
-body:is([data-screen=landing],[data-screen=auth]) .help-link{display:none}
 #app .topbar .button-small{padding-inline:12px}
-}
-@media(max-width:299px){
-body:not([data-screen=landing],[data-screen=auth]) .topbar .button-small{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
 /* Только движение, без прозрачности: замри анимация — всё равно видно. */

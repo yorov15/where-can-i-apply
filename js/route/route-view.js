@@ -533,9 +533,8 @@ function emptyNotice({ prepared, failed, onRetry }) {
   return box;
 }
 
-// Разделы «Моего пути». «Сегодня» — отдельный экран (#today), но для человека
-// это первый раздел пути: одна строка вкладок на обоих экранах.
-const PATH_SECTIONS = [['today', 'Сегодня', '#today'], ['nero', 'Nero', '#route/nero'], ['preparation', 'Подготовка', '#route/preparation'],
+// Разделы вкладки «План». Главная, Nero и «Я» стоят отдельно.
+const PATH_SECTIONS = [['preparation', 'Подготовка', '#route/preparation'],
   ['applications', 'Заявки', '#route/applications'], ['works', 'Портфолио', '#route'],
   ['interview', 'Собеседование', '#route/interview']];
 export function pathNav(current) {
@@ -547,6 +546,12 @@ export function pathNav(current) {
     if (id === current) link.setAttribute('aria-current', 'page');
     navigation.append(link);
   }
+  // Ряд шире телефона: без прокрутки текущий раздел остался бы за краем.
+  // Меряем после вставки в страницу — её делает тот, кто позвал.
+  queueMicrotask(() => {
+    const here = navigation.querySelector('[aria-current]');
+    if (here) navigation.scrollLeft = here.offsetLeft - navigation.offsetLeft - (navigation.clientWidth - here.offsetWidth) / 2;
+  });
   return navigation;
 }
 
@@ -573,6 +578,22 @@ function mineBlock() {
   return box;
 }
 
+// Тема и справка. Нажатие на кнопку темы слушает js/theme.js, он же меняет подпись.
+function settingsBlock() {
+  const box = el('div', 'file-card');
+  box.append(el('h4', null, 'Вид и справка'));
+  const theme = el('button', 'button button-quiet', document.documentElement.dataset.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема');
+  theme.type = 'button';
+  theme.dataset.themeToggle = '';
+  box.append(theme);
+  for (const [title, href] of [['Вопросы и ответы', 'faq.html'], ['Словарь приёма', 'glossary.html']]) {
+    const item = el('a', 'button button-quiet', title);
+    item.href = href;
+    box.append(item);
+  }
+  return box;
+}
+
 const openedGoals = new Set();
 export function routeSection(hash) {
   const section = hash.split('/')[1];
@@ -589,8 +610,8 @@ export function renderRoute(root, props) {
   root.textContent = '';
   const section = routeSection(location.hash);
   root.dataset.layer = section;
-  // «Я» — отдельная вкладка сайта, разделов плана над ней нет.
-  if (section !== 'files') root.append(pathNav(section));
+  // «Я» и Nero — отдельные разделы сайта, разделов плана над ними нет.
+  if (!['files', 'nero'].includes(section)) root.append(pathNav(section));
   // Вкладка Nero: наставник недели, чат и куда ещё зовут Nero (js/nero/mentor-view.js).
   if (section === 'nero') {
     renderNero(root, props);
@@ -622,11 +643,11 @@ export function renderRoute(root, props) {
   }
   if (section === 'files') {
     const head = el('header', 'page-heading');
-    head.append(el('h2', null, 'Я'), el('p', null, 'Аккаунт, ответы анкеты и резервная копия плана.'));
+    head.append(el('h2', null, 'Я'), el('p', null, 'Аккаунт, ответы анкеты, резервная копия, тема и справка.'));
     root.append(head);
     if (handlers.renderAccount) root.append(handlers.renderAccount());
     const actions = actionsBlock(route, handlers, status, applyUrl);
-    actions.prepend(mineBlock());
+    actions.prepend(mineBlock(), settingsBlock());
     root.append(actions);
     return;
   }
@@ -712,7 +733,7 @@ export function renderRoute(root, props) {
     return;
   }
   const intro = el('header', 'section-heading');
-  intro.append(el('h3', null, 'Что нужно для твоих целей'), el('p', null, 'Экзамены, документы и учебный план. Конкретные дела недели — на «Сегодня».'));
+  intro.append(el('h3', null, 'Что нужно для твоих целей'), el('p', null, 'Экзамены, документы и учебный план. Следующее дело и неделя — на Главной.'));
   main.append(intro);
   const preparing=hasPreparationGoals(route,props.routeState);
 
@@ -732,8 +753,8 @@ export function renderRoute(root, props) {
   }
 
   if (props.weekly) {
-    // Дела недели живут на «Сегодня»; здесь только ссылка, чтобы не вести два списка.
-    const today = el('button', 'button button-quiet', 'Дела этой недели — на «Сегодня»');
+    // Дела недели живут на Главной; здесь только ссылка, чтобы не вести два списка.
+    const today = el('button', 'button button-quiet', 'Следующее дело и неделя');
     today.type = 'button';
     today.addEventListener('click', handlers.onOpenToday);
     main.append(today);

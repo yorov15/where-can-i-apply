@@ -1,4 +1,4 @@
-// Новые адреса сайта (#plan, #me, #check) пока живут поверх нынешних экранов:
+// Новые адреса сайта (#plan, #nero, #me, #check) пока живут поверх нынешних экранов:
 // toInternal переводит новый адрес в тот внутренний, который уже умеет
 // показывать приложение. Экраны не меняются. На этапах 3–5 строки таблицы
 // переворачиваются: внутренними станут новые адреса, а старые будут вести на них.
@@ -13,11 +13,17 @@ const MATERIALS = {
   recommenders: '#route/recommenders',
 };
 
+// Первый раздел «Плана».
+const PLAN = '#route/preparation';
+
 // Новый адрес → нынешний внутренний; всё остальное возвращается как есть.
 export function toInternal(hash) {
   if (hash === '#check') return '#profile';
   if (hash === '#me' || hash.startsWith('#me/')) return '#route/files';
-  if (hash === '#plan') return '#today';
+  // Главная одна: прежние «С чего начать» и «Начать подготовку» теперь она же.
+  if (hash === '#welcome' || hash === '#start') return '#today';
+  if (hash === '#nero') return '#route/nero';
+  if (hash === '#plan') return PLAN;
   if (!hash.startsWith('#plan/')) return hash;
 
   const parts = hash.slice('#plan/'.length).split('/');
@@ -31,15 +37,5 @@ export function toInternal(hash) {
     if (parts.length === 1) return '#route';
     return Object.hasOwn(MATERIALS, parts[1]) ? MATERIALS[parts[1]] : '#route';
   }
-  return '#today';
-}
-
-// Куда вести с пустого адреса: с целями остаётся «Сегодня» (пустой адрес),
-// с ответами без целей — каталог, с работами без целей — «Мой план», вошедшего
-// без единого ответа — на объяснение «С чего начать». Остальным пустой адрес показывает лендинг.
-export function homeHash({ hasAnswers, hasGoals, hasWorks = false, signedIn = false }) {
-  if (hasGoals) return '';
-  if (hasAnswers) return '#programs';
-  if (hasWorks) return '#today';
-  return signedIn ? '#welcome' : '';
+  return PLAN;
 }

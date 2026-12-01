@@ -99,7 +99,7 @@ export function renderWorkPlan(entry,props,onSaved){
       row.append(button('Вернуться к этому шагу',()=>change(props.handlers.onPortfolioWorkStep(entry.id,step.id))));
     }else if(next.id===step.id&&!plan.paused){
       if(pendingPractice(plan)){row.append(el('p','route-detail','Сначала закончи или отложи учебную пробу ниже. Потом запиши результат этого шага.'));box.append(row);continue;}
-      // Та же запись, что и на «Сегодня»: результат шага на этой неделе.
+      // Та же запись, что и на Главной: результат шага на этой неделе.
       const key=`work-result:${entry.id}:${step.id}`,saved=workStepOutcome(props.handlers.getRouteState(),entry.id,step.id,props.today);
       const value=drafts.get(key)??saved??{},result=el('form','journey-form');result.dataset.workResult=step.id;
       field(result,'Что получилось?','text',value.text,{required:true,max:2000});
@@ -107,7 +107,7 @@ export function renderWorkPlan(entry,props,onSaved){
       field(optional,'Ссылка на результат','url',value.url,{short:true,max:2000}).type='url';
       field(optional,'Что понял или доработаешь?','reflection',value.reflection,{max:2000});result.append(optional);
       const finish=el('button','button','Сохранить результат и закончить шаг');finish.type='submit';result.append(finish);
-      result.append(el('p','route-detail','Нажми, когда сам считаешь шаг законченным. Результат появится и на «Сегодня».'));
+      result.append(el('p','route-detail','Нажми, когда сам считаешь шаг законченным. Результат появится и на Главной.'));
       bindForm(result,key,data=>props.handlers.onFinishPortfolioWorkStep(entry.id,step.id,data),response=>onSaved(entry.id,response.message));
       row.append(result);
     }

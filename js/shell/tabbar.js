@@ -1,30 +1,37 @@
-// Три раздела сайта: Программы (анкета, каталог, страны, конкурсы), Мой план
-// (Сегодня и дела по целям) и Я (профиль, файлы, настройки). Справка — не
-// вкладка, а ссылка «?» рядом с кнопкой темы. На телефоне это нижняя панель:
-// большой палец достаёт до низа экрана. Та же панель стоит на отдельных
-// страницах, там вкладки — обычные ссылки на index.html. Решение Мурода
-// 29.11.2026, этап 1 перестройки.
+// Четыре раздела сайта: Главная, Программы (анкета, каталог, страны, конкурсы),
+// План (дела, заявки, портфолио) и Nero. «Я» — кружок в шапке: аккаунт, ответы,
+// тема и справка. На телефоне вкладки — нижняя панель: большой палец достаёт до
+// низа экрана. Те же вкладки стоят на отдельных страницах обычными ссылками на
+// index.html. Решение Мурода 01.12.2026 (docs/decisions/0009-four-tabs.md).
 //
-// Выбор вкладки — чистая функция, она покрыта тестом. setupTabbar только
+// Выбор вкладки и буква — чистые функции, они покрыты тестом. setupTabbar только
 // слушает нажатия и, как вся работа с DOM в проекте, тестами не покрыта.
 
-// home — вкладка для пустого адреса: у вернувшегося с целями там «Сегодня»,
-// то есть «Мой план», а у нового человека — главная, где вкладка не горит.
+// home — вкладка для пустого адреса: у вернувшегося там Главная, а у нового
+// человека — лендинг, где вкладка не горит.
 export function activeTab(hash, home = null) {
   if (!hash) return home;
-  if (['#start', '#welcome', '#about'].includes(hash)) return null;
+  if (hash === '#about') return null;
   if (hash === '#me' || hash.startsWith('#me/') || hash === '#route/files') return 'me';
-  for (const base of ['#plan', '#today', '#route']) {
+  if (hash === '#nero' || hash === '#route/nero') return 'nero';
+  if (hash === '#today' || hash.startsWith('#today/')) return 'home';
+  for (const base of ['#plan', '#route']) {
     if (hash === base || hash.startsWith(`${base}/`)) return 'plan';
   }
   return 'programs';
 }
 
-// bar — сама панель; hash и bucket говорят, что сейчас на экране;
+// Первая буква имени, а без имени — почты. Не вошёл — пусто, стоит значок.
+export function meLetter(user) {
+  const text = [user?.name, user?.email].map((value) => String(value ?? '').trim()).find(Boolean) ?? '';
+  return ([...text][0] ?? '').toLocaleUpperCase('ru');
+}
+
+// bar — панель, me — кружок «Я»; hash говорит, что сейчас на экране;
 // go(name) переключает экран; watch — узел, нажатия в котором меняют фильтр.
-export function setupTabbar({ bar, hash, go, watch, home = () => null }) {
-  const tabs = [...bar.querySelectorAll('[data-tab]')];
-  const count = bar.querySelector('.tab-count');
+export function setupTabbar({ bar, me, hash, go, watch, home = () => null }) {
+  const tabs = [...bar.querySelectorAll('[data-tab]'), me];
+  const letter = me.querySelector('.me-letter');
 
   const sync = () => {
     const now = activeTab(hash(), home());
@@ -46,7 +53,7 @@ export function setupTabbar({ bar, hash, go, watch, home = () => null }) {
 
   return {
     sync,
-    setPlanCount(n) { count.textContent = n > 0 ? String(n) : ''; },
-    show(on) { bar.hidden = !on; },
+    setUser(user) { letter.textContent = meLetter(user); },
+    show(on) { bar.hidden = !on; me.hidden = !on; },
   };
 }

@@ -23,9 +23,9 @@ export function joinOr(items) {
   return `${items.slice(0, -1).join(', ')} или ${items.at(-1)}`;
 }
 
-const optionList = (options) => joinOr(options.map((o) => `${testName(o.test)} от ${o.min}`));
-// Порога у SAT и ACT часто нет: тогда называем просто экзамен.
-const examItems = (options) => options.map((o) => (o.min == null ? testName(o.test) : `${testName(o.test)} от ${o.min}`));
+// Порога часто нет — и у SAT с ACT, и у языка: тогда называем просто экзамен.
+const withMin = (o) => (o.min == null ? testName(o.test) : `${testName(o.test)} от ${o.min}`);
+const examItems = (options) => options.map(withMin);
 const examOptions = (options) => joinOr(examItems(options));
 
 const TITLE = {
@@ -205,13 +205,13 @@ const SPECIAL = {
   'language.score-missing': ({ options, advisory, marked = [] }) => {
     const need = options.find((option) => marked.includes(option.test)) ?? options[0];
     return {
-      short: `вписать балл ${testName(need.test)} (${advisory ? 'рекомендуют' : 'нужно'} от ${need.min})`,
-      detail: `Ты отметил экзамен, но не вписал балл. ${advisory ? 'Программа советует' : 'Нужен'} ${optionList(options)}.`,
+      short: `вписать балл ${testName(need.test)}${need.min == null ? '' : ` (${advisory ? 'рекомендуют' : 'нужно'} от ${need.min})`}`,
+      detail: `Ты отметил экзамен, но не вписал балл. ${advisory ? 'Программа советует' : 'Нужен'} ${examOptions(options)}.`,
     };
   },
   'language.parts-unknown': ({ test, min }) => ({
     short: 'сверить баллы по частям экзамена',
-    detail: `Общий балл подходит: ${testName(test)} от ${min}. Но программа требует ещё и минимумы по отдельным частям — сверь с ними свои.`,
+    detail: `Общий балл подходит: ${withMin({ test, min })}. Но программа требует ещё и минимумы по отдельным частям — сверь с ними свои.`,
   }),
   'exam.score-missing': ({ options, marked = [] }) => {
     const need = options.find((option) => marked.includes(option.test)) ?? options[0];
@@ -242,26 +242,26 @@ const SPECIAL = {
   }),
   'language.below-advisory': ({ options }) => ({
     short: 'балл ниже рекомендованного',
-    detail: `Программа называет ${optionList(options)}, твой результат ниже. Это не отказ по баллу: число не является жёстким порогом подачи. Сам сертификат может быть обязателен — проверь условия экзамена.`,
+    detail: `Программа называет ${examOptions(options)}, твой результат ниже. Это не отказ по баллу: число не является жёстким порогом подачи. Сам сертификат может быть обязателен — проверь условия экзамена.`,
   }),
   'language.below': ({ options }) => ({
     short: 'результат экзамена ниже порога',
-    detail: `Программе нужен ${optionList(options)}, твой результат ниже. Экзамен можно пересдать.`,
+    detail: `Программе нужен ${examOptions(options)}, твой результат ниже. Экзамен можно пересдать.`,
   }),
   'language.other-test': ({ tests, options, advisory }) => ({
     short: 'уточнить, примут ли твой экзамен',
-    detail: `Твой ${joinOr(tests.map(testName))} программа не называет — она ${advisory ? 'советует' : 'требует'} ${optionList(options)}. Спроси у программы, примут ли твой экзамен.`,
+    detail: `Твой ${joinOr(tests.map(testName))} программа не называет — она ${advisory ? 'советует' : 'требует'} ${examOptions(options)}. Спроси у программы, примут ли твой экзамен.`,
   }),
   'language.no-certificate': ({ options, advisory }) => {
-    const first = `${testName(options[0].test)} от ${options[0].min}`;
+    const first = withMin(options[0]);
     return advisory
       ? {
         short: `сдать английский (желательно ${first})`,
-        detail: `Программа советует ${optionList(options)}, но это не порог — решает отбор. Сертификат всё равно понадобится.`,
+        detail: `Программа советует ${examOptions(options)}, но это не порог — решает отбор. Сертификат всё равно понадобится.`,
       }
       : {
         short: `сдать английский (${first})`,
-        detail: `Нужен сертификат: ${optionList(options)}. Сертификата пока нет — сдать ещё успеешь.`,
+        detail: `Нужен сертификат: ${examOptions(options)}. Сертификата пока нет — сдать ещё успеешь.`,
       };
   },
 };

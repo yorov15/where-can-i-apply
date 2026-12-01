@@ -361,8 +361,8 @@ test('денег в условиях нет — шаг уточнить плат
 
 test('неделя: невыполненные дела по фазам, подача при далёком сроке не входит', () => {
   const week = build().week;
-  assert.equal(week.length, 1);
-  assert.deepEqual(week.map((step) => step.phase), ['inquiry']);
+  // Документы KAIST названы без глагола: действий с бумагами у неё нет, поэтому берём их.
+  assert.deepEqual(week.map((step) => step.phase), ['inquiry', 'docs', 'docs']);
   assert.equal(week.some((step) => step.kind === 'apply'), false);
 });
 

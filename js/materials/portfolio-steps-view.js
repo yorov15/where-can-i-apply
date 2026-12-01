@@ -20,7 +20,7 @@ export const PORTFOLIO_STEPS = [
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; };
 
 export function portfolioStep(hash, focusExperience = null) {
-  // Переход из «Сегодня» к конкретной работе открывает шаг с работами.
+  // Переход с Главной к конкретной работе открывает шаг с работами.
   if (focusExperience || hash === '#route/new' || hash === '#route/pack') return 'work';
   return PORTFOLIO_STEPS.find(step => step.hash === hash)?.id ?? 'have';
 }

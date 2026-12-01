@@ -19,7 +19,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const CHAT_SENDS = 'Уйдут: твой вопрос, экран, id программы и целей, дела недели, три прошлых вопроса и ответа, случайный код устройства. Анкета, имя и баллы не уходят.';
 export const CHAT_ERRORS = {
   rate: 'На сегодня вопросы к Nero закончились. Завтра можно снова.',
-  off: 'Чат с Nero сейчас недоступен. Быстрые кнопки и вкладка Nero работают.',
+  off: 'Чат с Nero сейчас недоступен. Кнопки «Спросить Nero» в плане работают.',
   model: 'Nero не дал ответа, который прошёл проверку. Попробуй спросить иначе.',
   network: 'Нет связи с Nero. Проверь интернет и попробуй позже.',
   bad: `Nero не принял вопрос. Напиши его от ${QUESTION_MIN} до ${QUESTION_MAX} знаков.`,
@@ -29,13 +29,11 @@ export const CHAT_ERRORS = {
 
 const clip = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max).trim() : '');
 
-// body.dataset.screen → экран для сервера. «Мой путь» (#route/…) — 'path',
-// список программ — 'catalog'.
-export function chatScreen(screen) {
-  if (screen === 'program' || screen === 'today') return screen;
-  if (screen === 'route') return 'path';
-  if (screen === 'answer') return 'catalog';
-  return 'other';
+// С какой программы человек открыл вкладку Nero: id из адреса или ''.
+export function programOf(url) {
+  const hash = String(url).split('#')[1] ?? '';
+  if (!hash.startsWith('program/')) return '';
+  try { return decodeURIComponent(hash.slice('program/'.length)); } catch { return ''; }
 }
 
 export function questionOk(text) {

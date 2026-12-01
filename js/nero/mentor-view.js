@@ -1,7 +1,7 @@
-// Наставник недели и вкладка Nero в «Моём пути» (#route/nero). Наставник
+// Наставник недели и вкладка Nero (#route/nero). Наставник
 // раскладывает дела недели по дням с «зачем» и «первым шагом»; сами дела,
-// минуты и сроки те же, что на «Сегодня»: ответ модели прошёл проверку на
-// сервере, а дни ставятся только по кнопке человека. На «Сегодня» от
+// минуты и сроки те же, что на Главной: ответ модели прошёл проверку на
+// сервере, а дни ставятся только по кнопке человека. На Главной от
 // наставника осталась одна строка-ссылка сюда.
 import { formatDate } from '../lib/format.js';
 import { statusOf, isSent } from '../lib/goal-status.js';
@@ -21,7 +21,7 @@ const el = (tag, className, text) => {
 };
 
 // Ближайшие даты: выбранные дни дел, последний день сдать экзамен, сроки
-// подачи. Их видит «Сегодня» («Уровень и даты») и получает наставник.
+// подачи. Их видит Главная («Уровень и даты») и получает наставник.
 export function weekDates({ route, routeState, weekly, study, today }) {
   const dates = [];
   for (const task of weekly?.week?.tasks ?? []) {
@@ -95,7 +95,7 @@ export function mentorBlock(model, props) {
   return box;
 }
 
-// Строка на «Сегодня» вместо блока наставника.
+// Строка на Главной вместо блока наставника.
 export function neroLink(model, props) {
   if (!props.mentor || !model.tasks.some((task) => !task.done)) return null;
   const link = el('a', 'link-button', 'Nero разложит неделю по дням →');
@@ -114,25 +114,40 @@ export function renderNero(root, props) {
   const model = { week, tasks: week?.tasks ?? [], dates: weekDates(props) };
   const page = el('div');
   page.dataset.nero = '';
+  const head = el('header', 'page-heading');
+  head.append(el('h2', null, 'Nero'), el('p', null, 'ИИ-помощник. Объясняет программы, сроки и дела твоего плана. Может ошибаться: важное сверяй на сайте вуза.'));
+  page.append(head);
   const mentor = week ? mentorBlock(model, props) : null;
   if (mentor) page.append(mentor);
   else {
     const box = el('section', 'route-week');
-    // Пока план собирается, блока наставника нет: «Разложи мою неделю» из панели ждёт его.
-    if (!props.loading) box.dataset.mentor = '';
+    box.dataset.mentor = '';
     const why = props.loading ? 'Собираю план…'
       : !MENTOR_ON ? 'Наставник недели сейчас выключен. Чат и кнопки у шага работают.'
         : model.tasks.length ? 'На этой неделе все дела уже сделаны. Nero разложит новые, когда они появятся.'
-          : 'Nero разложит дела недели по дням, когда в плане будут дела. Выбери программы — дела появятся на «Сегодня».';
+          : 'Nero разложит дела недели по дням, когда в плане будут дела. Выбери программы — дела появятся на Главной.';
     box.append(el('h3', 'route-phase-title', 'Nero, ИИ-наставник'), el('p', 'route-detail', why));
     page.append(box);
   }
 
   const chat = el('section', 'route-week');
-  chat.append(el('h3', 'route-phase-title', 'Спросить Nero'),
+  // Пришёл со страницы программы: вопрос про неё, и это видно до отправки.
+  const about = props.neroProgram;
+  chat.append(el('h3', 'route-phase-title', about ? `Спросить про ${shortName(about.name)}` : 'Спросить Nero'),
     el('p', 'route-detail', 'Свой вопрос о плане, сроках или программе. Nero объясняет то, что посчитал сайт, и не меняет план.'),
-    neroChat({ context: () => ({ screen: 'path', goalIds: props.routeState?.goals ?? [], week, today: props.today }) }));
-  page.append(chat);
+    neroChat({ context: () => ({ screen: about ? 'program' : 'path', programId: about?.id ?? '', goalIds: props.routeState?.goals ?? [], week, today: props.today }) }));
+  if (about) {
+    const row = el('div', 'ask-actions');
+    const back = el('a', 'link-button', '← К программе');
+    back.href = `#program/${encodeURIComponent(about.id)}`;
+    const other = el('button', 'link-button', 'Спросить о другом');
+    other.type = 'button';
+    other.addEventListener('click', props.handlers.onNeroOther);
+    row.append(back, other);
+    chat.append(row);
+  }
+  // Со страницы программы пришли спросить про неё: чат выше недели.
+  if (about) head.after(chat); else page.append(chat);
 
   const more = el('section', 'route-week');
   more.append(el('h3', 'route-phase-title', 'Ещё Nero помогает'));

@@ -258,7 +258,7 @@ export function setRecommenderStatus(state, id, goalId, status, today) {
   return withSection(state, { ...section, people: section.people.map(item => item.id === id ? { ...entry, goals, askedOn } : item) });
 }
 
-// «Попросил» сразу по всем целям, где ещё не просил (кнопка на «Сегодня»).
+// «Попросил» сразу по всем целям, где ещё не просил (кнопка на Главной).
 export function markAsked(state, id, today) {
   const section = recommendersOf(state);
   const entry = section.people.find(item => item.id === id);
@@ -291,7 +291,7 @@ export function askByDate(closes, weeks = DEFAULT_LEAD_WEEKS) {
 const openGoal = (goal, state, today) => goal?.deadline?.closes && goal.deadline.state !== 'closed'
   && goal.deadline.closes >= today && !isSent(statusOf(state, goal.id).status);
 
-// Дела для «Сегодня»: одно на человека, которого ещё не попросил, если до
+// Дела для Главной: одно на человека, которого ещё не попросил, если до
 // нашей даты «попроси до» неделя или меньше (или она уже прошла).
 export function recommenderActions(state, goals, today) {
   if (!day(today)) return [];

@@ -326,7 +326,7 @@ export function renderRecommenders(props) {
   function say(message) { const node = panel.querySelector('.route-status'); if (node) node.textContent = message; }
 
   draw();
-  // Переход с «Сегодня»: фокус ставим, когда условия уже загружены, иначе
+  // Переход с Главной: фокус ставим, когда условия уже загружены, иначе
   // следующая перерисовка его сбросит.
   if (focusPanel && route.goals.every(goal => sources.get(goal.id)?.status !== 'loading')) {
     focusPanel = false;
@@ -335,7 +335,7 @@ export function renderRecommenders(props) {
   return panel;
 }
 
-// «Сегодня»: одно дело на человека, которого пора попросить. Ничего не
+// Главная: одно дело на человека, которого пора попросить. Ничего не
 // показываем, если никого не нужно просить на этой неделе.
 export function renderRecommenderToday(props) {
   const { route, handlers, today, routeState } = props;

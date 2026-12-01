@@ -402,29 +402,45 @@ function deadlineOf(program, today) {
   return { closes, confidence: deadline?.confidence ?? null, state, daysLeft, next };
 }
 
-// Неделя — не второй маршрут, а его первые пять дел. Подача сама по себе
-// в неделю не попадает: это дедлайн, а не недельное дело. Но когда до него
-// осталось меньше месяца, она встаёт в конец списка, чтобы не потеряться.
-// До полноценного планировщика R4–R6 берём только явные действия.
-// Описательные условия остаются в полном маршруте, экзамен на месяцы
-// нельзя выдавать за дело на ближайшую неделю.
+// Неделя — не второй маршрут, а его первые пять дел: сначала дела программы с
+// ближайшим сроком. Подача встаёт в конец списка, когда до неё меньше месяца,
+// и на место дел программы, когда больше в ней делать нечего.
+// Берём явные действия. Описательные условия остаются в полном маршруте,
+// экзамен на месяцы нельзя выдавать за дело на ближайшую неделю.
 const WEEK_ACTION = /^(?:Уточнить|Запросить|Подготовить|Заказать|Получить|Попросить|Заполнить|Загрузить|Приложить|Оплатить|Проверить|Связаться|Отправить|Перевести|Собрать|Зарегистрироваться|Написать|Подписать|Описать|Скачать|Выбрать)(?:\s|$)/u;
+// Вузы часто называют документ без глагола («Личное эссе», «Две рекомендации»).
+// Если действий с документами у программы нет, берём такие: иначе программа с
+// ближайшим сроком молчала бы, а «Сейчас» показывало дело далёкой.
+// Кроме того, что делать рано, необязательно или не бумага.
+const NOT_NOW = /необязательн|нельзя|только для зачисленных|по запросу|только если|^Если\s|^Результат|^Сертификат/iu;
 
-export function weekOf(steps, goal, today = null) {
-  const undone = steps.filter((step) => !step.done && step.kind !== 'apply'
-    && step.kind !== 'test' && WEEK_ACTION.test(step.title)
-    && (!step.sourceTitle || step.sourceTitle === step.title || WEEK_ACTION.test(step.sourceTitle)));
-  const sorted = [...undone].sort((a, b) => {
-    const dueDiff = (a.due ?? '9999').localeCompare(b.due ?? '9999');
-    if (dueDiff !== 0) return dueDiff;
-    return PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase);
+const isAction = (step) => WEEK_ACTION.test(step.title)
+  && (!step.sourceTitle || step.sourceTitle === step.title || WEEK_ACTION.test(step.sourceTitle));
+const isNamedDocument = (step) => step.kind === 'document' && !NOT_NOW.test(step.title) && !NOT_NOW.test(step.sourceTitle ?? '');
+
+// goals — только те, куда заявка ещё не подана.
+export function weekOf(steps, goals, today = null) {
+  const closesOf = ({ deadline }) => (deadline?.closes && deadline.state !== 'closed' ? deadline.closes : '9999');
+  const ordered = [...goals].sort((a, b) => closesOf(a).localeCompare(closesOf(b)));
+  const byPhase = (a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase);
+  const soon = (step) => step.due && today && daysBetween(today, step.due) >= 0 && daysBetween(today, step.due) <= SOON_DAYS;
+  const open = steps.filter((step) => !step.done);
+  const week = new Set();
+  ordered.forEach((goal, order) => {
+    // У маршрута одной программы programIds нет: все шаги её.
+    const own = open.filter((step) => !step.programIds || step.programIds.includes(goal.id));
+    const paper = own.filter((step) => step.kind !== 'apply' && step.kind !== 'test');
+    const actions = paper.filter(isAction);
+    const named = actions.some((step) => step.kind === 'document') ? [] : paper.filter(isNamedDocument);
+    const tasks = [...actions, ...named].sort(byPhase);
+    const apply = own.find((step) => step.kind === 'apply' && step.due);
+    const last = apply && !tasks.length && (soon(apply) || (order === 0 && own.every((step) => step === apply)));
+    for (const step of last ? [apply] : tasks) week.add(step);
   });
-  const applications = steps.filter(step => step.kind === 'apply' && !step.done && step.due && today
-    && daysBetween(today, step.due) >= 0 && daysBetween(today, step.due) <= SOON_DAYS)
+  const applications = open.filter((step) => step.kind === 'apply' && !week.has(step) && soon(step)
+    && (!step.programIds || goals.some((goal) => step.programIds.includes(goal.id))))
     .sort((a, b) => a.due.localeCompare(b.due)).slice(0, WEEK_MAX);
-  const week = sorted.slice(0, WEEK_MAX - applications.length);
-  week.push(...applications);
-  return week;
+  return [...[...week].slice(0, WEEK_MAX - applications.length), ...applications];
 }
 
 function statsOf(steps) {
@@ -481,7 +497,7 @@ export function buildRoute({
     gaps: verdict.reasons,
     gapNotes: context.gapNotes,
     steps,
-    week: weekOf(steps, goal, today),
+    week: weekOf(steps, [goal], today),
     applyNotes: conditionsOf(conditions, 'steps').map((condition) => condition.ru),
     notes: prepared?.note ? [prepared.note] : [],
     stats: statsOf(steps),
