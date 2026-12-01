@@ -17,7 +17,7 @@
   "hostCountry": "MY",
   "level": "bachelor",
   "coverage": {
-    "tuition": null,
+    "tuition": false,
     "living": null,
     "travel": null,
     "note": {
@@ -130,6 +130,18 @@
       "evidence": "Faculty of Arts and Social Sciences Faculty of Engineering and Technology Faculty of Medical and Life Sciences Faculty of Business and Law School of Global Futures & Sustainable Innovation School of Education School of Hospitality and Tourism Management School of Mathematical Sciences",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "При подаче приложить: анкету, декларацию о здоровье, цифровые фото 3,5×4,5 см, скан паспорта (все страницы, включая пустые), заверенные копии аттестата и подтверждение английского (IELTS/TOEFL, если обучение было не на английском).",
+      "evidence": "Completed Application Form Completed Health Declaration Form Digital copy of Passport-sized photographs (White background - size 3.5cm X 4.5cm) Colour scan copy of passport (ALL pages including cover page, blank pages, 2 pages per A4 sheet, single side)",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "При зачислении платят невозвратный сбор 742 ринггита (включая 6% налога SST); визовый сбор студенческого пропуска оплачивается отдельно в EMGS.",
+      "evidence": "RM 742 Enrolment Fee (non-refundable, non-transferable) - inclusive of 6% Sales and Service Tax (SST)",
+      "field": null,
+      "kind": "money"
     }
   ],
   "deadline": {
@@ -160,9 +172,13 @@
       {
         "url": "https://sunwayuniversity.edu.my/campus-life/academic-calendar",
         "contentHash": "sha256:de839da3827f52eaba8a88e6bd36c3b7d4f7d29bc3981cf4f71e8c7b28fb9225"
+      },
+      {
+        "url": "https://sunwayuniversity.edu.my/international/apply-today",
+        "contentHash": "sha256:a83ef34a7c151d66023ca7b205e3e934a086bab9dc5c86abe309d671caf0ae64"
       }
     ],
-    "lastVerified": "2026-11-29",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
