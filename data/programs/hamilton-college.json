@@ -1,0 +1,215 @@
+{
+  "id": "hamilton-college",
+  "status": "published",
+  "name": {
+    "ru": "Hamilton — принятым с помощью закрывают нужду на четыре года, но приём need-aware",
+    "orig": "Hamilton College — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Принятым иностранцам, которые попросили помощь при подаче, закрывают 100% посчитанной нужды на все четыре года. Бюджет считают вместе с проездом и книгами. Но приём не need-blind: достаток семьи может повлиять на решение. Пакет — стипендия и работа в кампусе."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Hamilton welcomes applications from students from around the world."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы не ограничивают: заявку оценивают в контексте системы образования страны"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 100,
+          "evidence": "Minimum score of 100"
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 5.0,
+          "evidence": "Minimum score of 5.0"
+        },
+        {
+          "test": "IELTS",
+          "min": 7.5,
+          "evidence": "IELTS: Minimum score of 7.5"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 130,
+          "evidence": "Duolingo English Test: Minimum score of 130"
+        }
+      ],
+      "advisory": true,
+      "evidence": "Hamilton College requires proof of English proficiency for non-native English speaking students."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "Applicants may choose to submit standardized testing scores, such as the ACT or the SAT, but they are not required."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Принятым иностранцам, которые попросили помощь при подаче и показали нужду, закрывают 100% посчитанной нужды на все четыре года.",
+      "evidence": "Hamilton's generous financial aid commitment includes a promise to meet the full-demonstrated need of its students for all four years. This policy includes international students who applied for aid and demonstrated financial need at the time of admission.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Приём не need-blind для не-граждан США: достаток семьи может повлиять на решение. Поэтому сумму, которую семья может платить, лучше указывать честно.",
+      "evidence": "Although Hamilton has one of the most generous international financial aid programs in the U.S., the College is not need-blind in admission for non-U.S. citizens. This means that a family's ability to pay may be a factor in the admission decision for international candidates",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Пакет обычно состоит из стипендии Hamilton и работы в кампусе. В расчёт нужды входят и прямые платы, и косвенные расходы — книги и проезд.",
+      "evidence": "Most of our need-based financial aid awards consist of a Hamilton College Scholarship and campus employment, and the budget we use to build awards includes both direct (billable) costs and indirect expenses such as books and travel.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Помощь просят только при подаче. После решения о приёме заявки не принимают, и без помощи при поступлении её не дадут ни в один из четырёх лет.",
+      "evidence": "Financial Aid applications will not be accepted or considered after admission decisions have been made, and those who do not apply or qualify for financial aid at the point of admission will not be eligible to receive financial aid for any of their four years at Hamilton.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Всем иностранцам нужна Certification of Finances, даже если помощь не просят. Тем, кто просит помощь, может понадобиться CSS Profile.",
+      "evidence": "Hamilton requires the Certification of Finances, available in your applicant portal, for all international applicants, regardless of whether you are applying for financial aid.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Работа в кампусе доступна тем, кто получает помощь. Обычно студенты работают не больше 10 часов в неделю.",
+      "evidence": "Most students limit employment to 10 hours a week.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Сертификат по английскому обязателен для тех, у кого английский не родной.",
+      "evidence": "Hamilton College requires proof of English proficiency for non-native English speaking students.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Суперскоринг не принимают. Баллы должны быть официальными: самостоятельно указанные не засчитывают.",
+      "evidence": "Hamilton does not accept 'super scoring' from any English language proficiency test, including the TOEFL MyBest score.",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Порог английского можно обойти, если средняя школа вела обучение на английском, или запросить отказ через форму в кабинете.",
+      "evidence": "Students may also demonstrate English proficiency through their studies at a secondary school where English is the primary medium of instruction.",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "SAT и ACT не обязательны: подавать их или нет — личное решение.",
+      "evidence": "Applicants may choose to submit standardized testing scores, such as the ACT or the SAT, but they are not required.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Обычный срок подачи — 4 января, решение сообщают в конце марта.",
+      "evidence": "Hamilton's Regular Decision application deadline is January 4",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Интервью для иностранцев проводят онлайн, оно не обязательно.",
+      "evidence": "While not required, these interviews provide you with the opportunity to learn more about Hamilton and for Hamilton to learn more about you.",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-04",
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.hamilton.edu/admission/international",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один колледж: Hamilton College, штат Нью-Йорк"
+    }
+  },
+  "source": {
+    "url": "https://www.hamilton.edu/admission/international",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.hamilton.edu/admission/international",
+        "contentHash": "sha256:c23df591959e7fd505a608c44eb339e4ac7b293261ba5f9eee2fd6056eccfb3e"
+      },
+      {
+        "url": "https://www.hamilton.edu/admission/finaid/international",
+        "contentHash": "sha256:daa54a50c1764a88de13e09fc82e21d2b24cbc4abcec12f04005117907cb14b0"
+      },
+      {
+        "url": "https://www.hamilton.edu/admission/apply/international/english-language-proficiency",
+        "contentHash": "sha256:4505867f69201f7c4e91542274d67cb12ae71ff1841f5ff7738b4217e193ca80"
+      },
+      {
+        "url": "https://www.hamilton.edu/admission/apply/first-year",
+        "contentHash": "sha256:e602efa1fbebccc0aecabc8a217d423d2e74bd1e7f1191d3e13fc96bfda7114b"
+      }
+    ]
+  }
+}
