@@ -61,10 +61,15 @@
   },
   "textConditions": [
     {
-      "ru": "Сбор за заявку на одну программу — 85 злотых. Если есть письменный экзамен, устный экзамен или собеседование — 100 злотых.",
+      "ru": "Сбор за заявку на одну программу — 85 злотых.",
       "evidence": "Amount of application fee for registration to one chosen field of studies as well as level and form of studies is 85 PLN .",
       "field": null,
-      "kind": "money"
+      "kind": "money",
+      "fee": {
+        "amount": 85,
+        "currency": "PLN",
+        "evidence": "Amount of application fee for registration to one chosen field of studies as well as level and form of studies is 85 PLN ."
+      }
     },
     {
       "ru": "Если экзамен или собеседование проверяют только знание польского или английского, сбор остаётся 85 злотых.",
@@ -83,6 +88,18 @@
       "evidence": "Candidate makes the application fee payment in PLN or foreign currency using individual bank account number, generated for each candidate by IRK system.",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "На бакалавриат иностранец подаёт оригинал аттестата о среднем образовании и приложение с оценками, дающие право учиться в вузе страны выдачи.",
+      "evidence": "in case of application to first (BA) or long-cycle (MA) studies - the original of secondary school (maturity) certificate and transcript of grades, entitling to undertake university-level study in country in which the certificate / document was issued",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Если нужен письменный или устный экзамен либо собеседование, сбор за заявку — 100 злотых.",
+      "evidence": "If the candidate is obliged to participate in written exam, oral exam or qualification interview, the amount of application fee is 100 PLN .",
+      "field": null,
+      "kind": "money"
     }
   ],
   "deadline": {
@@ -104,18 +121,26 @@
     "pages": [
       {
         "url": "https://rekrutacja.uw.edu.pl/en/admission-rules-and-application-deadlines-for-studies-provided-in-english-for-the-academic-year-2026-2027",
-        "contentHash": "sha256:45ced8ac6138ca550f04424cc9cd502d47115419088775c8e0462b460aa1acf6"
+        "contentHash": "sha256:347fe056153b64cac1d2870e454291c355f88fe843d7f8dae23008133dfcb55d"
       },
       {
         "url": "https://rekrutacja.uw.edu.pl/en/application-and-tuition-fees",
-        "contentHash": "sha256:1410ce82b4ffdd97c1595ccca16b26ece0d572d76678439bae38245607ea303f"
+        "contentHash": "sha256:c122a2def45659c315ad25869884dcf7702421873ccdf6cc09b7bc1028e3a258"
       },
       {
         "url": "https://rekrutacja.uw.edu.pl/en/scholarships",
-        "contentHash": "sha256:3b28a40946ee090aa3797bf7e35753e16b3563ba5865869530bb1e5deb325aad"
+        "contentHash": "sha256:3bc99400b18d9898498b1777e4e2a0f07902d475a2d6f9243130ebbdcd74d3a9"
+      },
+      {
+        "url": "https://rekrutacja.uw.edu.pl/en/how-to-apply/",
+        "contentHash": "sha256:ebcf74ad4e8c23ed2fca0cf454c9e30492c161f5b8d4a7ed487e737475f2c5dc"
+      },
+      {
+        "url": "https://rekrutacja.uw.edu.pl/en/required-documents/",
+        "contentHash": "sha256:6846b8bc10bbb4873e999e27b38bd06b017de20158afc5eb3b93917a1ea1d322"
       }
     ],
-    "lastVerified": "2026-09-29",
+    "lastVerified": "2026-11-26",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
