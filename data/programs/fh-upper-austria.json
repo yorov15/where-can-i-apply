@@ -1,0 +1,148 @@
+{
+  "id": "fh-upper-austria",
+  "status": "published",
+  "name": {
+    "ru": "Университет прикладных наук Верхней Австрии (Австрия): 726,72 евро за семестр для третьих стран",
+    "orig": "FH Upper Austria — admission requirements and tuition fees for international students"
+  },
+  "hostCountry": "AT",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для граждан стран вне ЕС/ЕЭЗ обучение стоит 726,72 евро за семестр, для граждан ЕС/ЕЭЗ — 363,36 евро. Сверху обязателен взнос ÖH 26,20 евро за семестр, он включает страхование ответственности студентов. Стипендия вуза покрывает 50% платы за обучение и только после первого семестра при среднем балле ниже 2 и сданном курсе немецкого. Проживание, питание, учебные материалы и медицинская страховка около 65 евро в месяц не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "At FH Upper Austria, every application with an international educational background is carefully reviewed."
+    },
+    "schoolCountry": {
+      "notMeasured": true,
+      "evidence": "International school-leaving certificates can be considered equivalent to an Austrian school-leaving examination (Matura), granting access to higher education."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Число лет школы не названо ни на странице требований, ни на странице оплаты: нужен аттестат, признанный эквивалентным австрийскому (Matura); для A-levels — 3 предмета A-level и не меньше 5 предметов O-level."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Год выпуска не назван ни на странице требований, ни на странице оплаты: требуется аттестат о среднем образовании, признанный в Австрии."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Возраст не упоминается ни на странице требований, ни на странице оплаты."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Порога среднего балла нет ни на странице требований, ни на странице оплаты: для A-levels названы только минимальные оценки C по трём предметам."
+    },
+    "language": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Порог английского не назван ни на странице требований, ни на странице оплаты: страница говорит лишь, что в зависимости от программы могут понадобиться языковые сертификаты, конкретные экзамены и баллы не указаны."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Для граждан стран вне ЕС/ЕЭЗ обучение стоит 726,72 евро за семестр; это касается третьих стран с видом на жительство студента.",
+      "evidence": "For students from third countries : € 726.72 per semester This applies to third-country nationals who hold a student residence permit (Section 64 of the Settlement and Residence Act).",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сверх обучения обязателен взнос ÖH 26,20 евро за семестр; он включает страхование ответственности студентов.",
+      "evidence": "Currently, the ÖH fee is set at € 26.20 per semester and must be paid in addition to the tuition fee. The student contribution includes student liability insurance.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "При подтверждённой близкой связи с Австрией плату снижают с 726,72 до 363,36 евро по письменному заявлению на studienbeitrag@fh-ooe.at.",
+      "evidence": "the tuition fee can be reduced from €726.72 to €363.36 upon written request by the student to studienbeitrag@fh-ooe.at",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендия вуза покрывает 50% платы за обучение, но только после первого семестра, при среднем балле ниже 2 и сданном курсе немецкого за семестр.",
+      "evidence": "Available only after the 1st semester Grade average < 2 Successful completion of a German language course per semester Covers 50% of the semester tuition fee",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Образовательные документы загружают все страницы, лицевую и обратную, на языке оригинала и с переводом, если он нужен.",
+      "evidence": "Please always upload all pages (front and back) in original language and translations, if applicable.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Если иностранный аттестат не признают эквивалентным австрийскому, можно пройти подготовительный год — International Foundation Program.",
+      "evidence": "If the foreign school certificate is not deemed equivalent, we offer the opportunity to complete a preparatory year - the International Foundation Program",
+      "field": "schoolCountry",
+      "kind": "workaround"
+    },
+    {
+      "ru": "В зависимости от программы могут понадобиться языковые сертификаты, портфолио и другие документы; конкретные экзамены и баллы страница не называет.",
+      "evidence": "Depending on the chosen study program you may need to have additional documents ready, such as language certificates, portfolios, etc.",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Если не уверен, что проходишь по требованиям, советуют всё равно подавать: каждую заявку рассматривают индивидуально.",
+      "evidence": "If you are not sure whether you meet the entry requirements, we advise you to apply anyway. Each application is reviewed individually and you will receive qualified information quickly!",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://fh-ooe.at/en/application-admission/admission",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Университет прикладных наук Верхней Австрии (FH Upper Austria) с кампусами в Хагенберге, Линце, Штайре и Вельсе"
+    }
+  },
+  "source": {
+    "url": "https://fh-ooe.at/en/application-admission/admission",
+    "pages": [
+      {
+        "url": "https://fh-ooe.at/en/application-admission/admission",
+        "contentHash": "sha256:1c6a065197583984a9afeecb0b17783abaf2006f3f5d5b4018ad631819e39dd1"
+      },
+      {
+        "url": "https://fh-ooe.at/en/study-information/financial-matters",
+        "contentHash": "sha256:4fc60bfe02ca3c8c8a6a1d25744d72eddb33959a2db7df05cdb9646c65e97aeb"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
