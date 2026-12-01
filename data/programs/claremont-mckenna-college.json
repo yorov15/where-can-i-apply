@@ -1,0 +1,192 @@
+{
+  "id": "claremont-mckenna-college",
+  "status": "published",
+  "name": {
+    "ru": "Claremont McKenna — помощь по нужде, при отборе смотрят на достаток",
+    "orig": "Claremont McKenna College — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "CMC принимает иностранцев с оглядкой на достаток: просьба о помощи может повлиять на решение о приёме. Принятым закрывают посчитанную нужду, но в пакете бывают ограниченные кредиты и работа. Вклад семьи фиксируют на все четыре года, ежегодно помощь не пересматривают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Prospective first-year students, regardless of citizenship, follow CMC's standard first-year application guidelines and requirements."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы страницы не ограничивают: приёмная комиссия оценивает заявку в контексте школы, региона и доступных возможностей"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 7.5,
+          "evidence": "IELTS) - 7.5 minimum recommended score"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 100,
+          "evidence": "We recommend a minimum TOEFL iBT score of 100."
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 5.5,
+          "evidence": "We recommend a minimum TOEFL iBT score of 5.5."
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 130,
+          "evidence": "Duolingo English Test - 130 minimum recommended score"
+        }
+      ],
+      "advisory": true,
+      "evidence": "All international applicants, regardless of their country of citizenship, whose first language is not English or who do not attend a school in which English is the primary language of instruction for a minimum of three years, must submit score results from one of the following approved English language tests."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Иностранцев принимают с оглядкой на достаток: просьба о помощи может повлиять на решение о приёме.",
+      "evidence": "Claremont McKenna College (CMC) is need-aware in its admission process for all international students (non-U.S. citizens and non-U.S. permanent residents). This means that an applicant's financial need may be considered as part of the admission decision.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Если приняли, колледж обязуется закрыть посчитанную на момент приёма нужду. Пакет обычно состоит из грантов, стипендий, работы и кредитов.",
+      "evidence": "However, if admitted, CMC is committed to meeting demonstrated need as determined at the time of admission.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В пакет могут входить гранты и стипендии CMC, ограниченные кредиты и самообеспечение — летние сбережения и работа в кампусе. То есть нужда закрывается не только безвозвратными деньгами.",
+      "evidence": "Financial aid packages may include CMC grants and scholarships, limited loans, and self-help (student summer savings and work-study).",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Вклад семьи считают один раз при приёме и фиксируют на все четыре года. Ежегодно помощь не пересматривают, гранты растут, чтобы догонять рост стоимости.",
+      "evidence": "your annual family contribution will remain fixed for all four years.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Просить помощь нужно при подаче и в срок. Поздние заявки не рассматривают: денег ограниченно.",
+      "evidence": "International students seeking financial assistance must apply for need-based financial aid at the time of admission and by the published deadlines.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Заявку на помощь иностранцы подают не через CSS Profile и не через ISFAA, а через собственную форму CMC в личном кабинете. Без неё заявку на приём не рассматривают.",
+      "evidence": "CMC does not accept the IFSAA or CSS Profile for international applicants.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Если помощь не попросил или не дали при приёме, позже её уже не получить — на всё время учёбы.",
+      "evidence": "If you do not apply for, or are not awarded, need-based financial aid at the time of admission, you will not be eligible for financial aid in future years while you are enrolled at CMC.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Английский сертификат нужен всем иностранцам, кроме тех, у кого английский родной или кто не меньше трёх лет учился в школе с обучением на английском. Баллы названы рекомендованными: IELTS 7.5, TOEFL iBT 100 по старой шкале или 5.5 по новой, Duolingo 130.",
+      "evidence": "All international applicants, regardless of their country of citizenship, whose first language is not English or who do not attend a school in which English is the primary language of instruction for a minimum of three years, must submit score results from one of the following approved English language tests.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "За стипендией CMC отдельно не подают: её назначает приёмная комиссия. Чтобы её рассмотрели в первую очередь, заявку и документы нужно подать до 1 декабря.",
+      "evidence": "For priority consideration for merit scholarships, your application for admission and all supporting credentials must be submitted by December 1.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Для иностранцев предпочтительно интервью InitialView, принимают и Vericant. Видеоответ не заменяет интервью для тех, у кого английский не родной.",
+      "evidence": "For international students, IntialView is the preferred interview option to include with your application.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Не смотреть на помощь при приёме — это только для граждан США и приравненных к ним. На иностранцев эта политика не распространяется.",
+      "evidence": "100% Need-blind for U.S. citizens and eligible non-citizens*",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.cmc.edu/admission/international",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один колледж: Claremont McKenna College, штат Калифорния"
+    }
+  },
+  "source": {
+    "url": "https://www.cmc.edu/financial-aid",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.cmc.edu/financial-aid",
+        "contentHash": "sha256:e80f612e42e92e8cc950694c04c5addc51097ec04d49dbee27037073472189f4"
+      },
+      {
+        "url": "https://www.cmc.edu/admission/international",
+        "contentHash": "sha256:9b5727d969063812b35cb69a9d15742e019616463ee10a8d7cef68b90ced2ab4"
+      },
+      {
+        "url": "https://www.cmc.edu/financial-aid/applications-and-deadlines",
+        "contentHash": "sha256:241595981a1d6c556fd02eb4104e41148c278bfbfc531166d0f82f1aa03c510d"
+      }
+    ]
+  }
+}
