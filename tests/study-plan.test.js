@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildStudyPlan, mondayOf, weekKey, studyAdvice } from '../js/study-plan.js';
-import { loadRouteState, recordMock, setStudyHours, toggleStudyTask, exportState, importState } from '../js/route-state.js';
+import { buildStudyPlan, mondayOf, weekKey, studyAdvice } from '../js/exams/study-plan.js';
+import { loadRouteState, recordMock, setStudyHours, toggleStudyTask, exportState, importState } from '../js/route/route-state.js';
 const track=code=>JSON.parse(readFileSync(new URL(`../data/prep/exams/${code}.json`,import.meta.url),'utf8'));
 const state=()=>({...loadRouteState(),studyStarted:'2026-10-27'});
 const step={ id:'test:ielts', track:'ielts', target:{test:'IELTS',min:6.5} };

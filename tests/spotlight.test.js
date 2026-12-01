@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, exportState, importState, saveRouteState } from '../js/route-state.js';
-import { saveExperience, removeExperience } from '../js/portfolio.js';
+import { loadRouteState, exportState, importState, saveRouteState } from '../js/route/route-state.js';
+import { saveExperience, removeExperience } from '../js/portfolio/portfolio.js';
 import { saveSpotlight, spotlightOf, spotlightName, spotlightHint, spotlightEntries, spotlightTips, spotlightText,
-  activityNotes, lineLength, LINE_MAX, SPOTLIGHT_MAX } from '../js/spotlight.js';
-import { spotlightRoute, spotlightHash } from '../js/spotlight-view.js';
+  activityNotes, lineLength, LINE_MAX, SPOTLIGHT_MAX } from '../js/portfolio/spotlight.js';
+import { spotlightRoute, spotlightHash } from '../js/portfolio/spotlight-view.js';
 
 const TODAY = '2026-11-04';
 const empty = () => loadRouteState({ getItem: () => null });

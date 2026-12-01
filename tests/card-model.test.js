@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cardModel } from '../js/card-model.js';
+import { cardModel } from '../js/catalog/card-model.js';
 
 const today = '2026-09-14';
 const fail = { field: 'schoolYears', status: 'fail', code: 'schoolYears.below-min', params: { min: 12, mine: 11 } };

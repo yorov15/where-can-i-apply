@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scheduleRoute,routeCalendarEvents } from '../js/agenda.js';
-import { buildEventsIcs } from '../js/plan.js';
+import { scheduleRoute,routeCalendarEvents } from '../js/catalog/agenda.js';
+import { buildEventsIcs } from '../js/catalog/plan.js';
 const today='2026-10-27';
 const goal=(id,closes,confidence='confirmed')=>({id,name:id,deadline:{closes,confidence}});
 const step=(id,kind,extra={})=>({id,kind,phase:kind==='document'?'docs':kind==='test'?'tests':kind,programIds:['a','b'],members:[{name:'A'},{name:'B'}],title:id,...extra});

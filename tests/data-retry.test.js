@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadTrack } from '../js/data.js';
+import { loadTrack } from '../js/shell/data.js';
 
 test('failed exam loads can be retried and successful loads are cached',async()=>{
   const original=globalThis.fetch;

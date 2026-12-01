@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkGpa } from '../js/rules.js';
+import { checkGpa } from '../js/catalog/rules.js';
 
 const me = (value, scale = 'TJ_5') => ({ gpa: { value, scale } });
 const need = (min, scale = 'PERCENT') => ({ min, scale, evidence: 'x' });

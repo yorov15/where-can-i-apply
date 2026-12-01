@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stepView, progressLine } from '../js/steps.js';
+import { stepView, progressLine } from '../js/profile/steps.js';
 
 test('подпись раздела: номер, всего и следующий раздел', () => {
   assert.equal(progressLine(stepView(1, 5), 'Оценки'), 'Раздел 2 из 5. Дальше: Оценки');

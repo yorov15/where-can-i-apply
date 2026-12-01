@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { norm, countryName, matchesFilter, bucketCounts, acceptsDuolingo, byDeadline, COUNTRY_RU } from '../js/filter.js';
+import { norm, matchesFilter, bucketCounts, acceptsDuolingo, byDeadline } from '../js/catalog/filter.js';
+import { countryName, COUNTRY_RU } from '../js/lib/countries.js';
 import { KINDS, KIND_LABEL, KIND_FILTER } from '../js/lib/kinds.js';
 
 const harvard = { title: 'Гарвардский колледж — помощь по достатку семьи', orig: 'Harvard College — need-based financial aid', country: 'US', bucket: 'yes', kind: 'need-aid' };
@@ -160,7 +161,7 @@ test('для каждой страны из данных есть русское
 });
 
 test('длинные группы режутся страницами, а поиск показывает всё найденное', async () => {
-  const { PAGE, pageLimit } = await import('../js/filter.js');
+  const { PAGE, pageLimit } = await import('../js/catalog/filter.js');
   assert.equal(pageLimit(PAGE, false), PAGE);
   assert.equal(pageLimit(PAGE, true), Infinity);
 });
@@ -173,7 +174,7 @@ test('гостевые карточки (корзина «all») не удваи
 test('render.js не трогает карточки каталога общим селектором [data-bucket]', () => {
   // У карточки тоже есть data-bucket; общий селектор раскрывал все 323 карточки гостя
   // сразу после того, как фильтр спрятал их за «Показать ещё».
-  const source = readFileSync(new URL('../js/render.js', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../js/catalog/render.js', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /querySelectorAll\('\[data-bucket\]'\)/);
 });
 
@@ -206,9 +207,9 @@ test('порядок «сначала ближайший срок»: откры�
 });
 
 test('отложенные («Не моё») не входят в фильтр и счётчики каталога', () => {
-  const source = readFileSync(new URL('../js/filter.js', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../js/catalog/filter-view.js', import.meta.url), 'utf8');
   assert.match(source, /querySelectorAll\('\.group \.card'\)/);
-  const render = readFileSync(new URL('../js/render.js', import.meta.url), 'utf8');
+  const render = readFileSync(new URL('../js/catalog/render.js', import.meta.url), 'utf8');
   assert.match(render, /setAsideBlock/);
   assert.doesNotMatch(render, /'group[^']*set-aside/);
 });

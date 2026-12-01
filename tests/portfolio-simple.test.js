@@ -2,11 +2,11 @@
 // что и с «Сегодня». Старые файлы без новых записей читаются как раньше.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, exportState, importState } from '../js/route-state.js';
+import { loadRouteState, exportState, importState } from '../js/route/route-state.js';
 import { startPortfolioWork, saveTaskOutcome, togglePortfolioWorkStep, finishWorkStep, workStepOutcome,
-  nextPortfolioTasks, saveExperience, updatePortfolioLearning, setPortfolioWorkPaused } from '../js/portfolio.js';
-import { learningEvidence } from '../js/portfolio-learning.js';
-import { prepareCurrentWeek } from '../js/weekly.js';
+  nextPortfolioTasks, saveExperience, updatePortfolioLearning, setPortfolioWorkPaused } from '../js/portfolio/portfolio.js';
+import { learningEvidence } from '../js/portfolio/portfolio-learning.js';
+import { prepareCurrentWeek } from '../js/today/weekly.js';
 const TODAY='2026-11-04',WEEK='2026-W45',route={steps:[],week:[]};
 const base=()=>startPortfolioWork(loadRouteState(),{id:'work-1',templateId:'data',title:'Моя работа',aim:'Разобраться',expectedResult:'Вывод',goals:[]},TODAY);
 const week=state=>prepareCurrentWeek(state,route,null,TODAY);

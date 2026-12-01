@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { showLogin, loginLine, safeBack, isAuth, isLanding, afterLogin, paintAuth, paintLogin, NOTE_IN, NOTE_OUT } from '../js/login-entry.js';
-import { demoRows, topCountries } from '../js/landing-view.js';
+import { showLogin, loginLine, safeBack, isAuth, isLanding, afterLogin, paintAuth, paintLogin, NOTE_IN, NOTE_OUT } from '../js/account/login-entry.js';
+import { demoRows, topCountries } from '../js/start/landing-view.js';
 
 const user = { id: 'a', email: 'a@example.com' };
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');

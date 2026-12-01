@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate } from '../js/verdict.js';
+import { evaluate } from '../js/catalog/verdict.js';
 
 const me = {
   citizenship: 'TJ',

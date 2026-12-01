@@ -11,6 +11,9 @@ const css = read('css/style.css');
 const landing = read('css/landing.css');
 const PAGES = ['index.html', 'faq.html', 'glossary.html', 'opportunities.html', 'privacy.html', '404.html'];
 
+// Код лежит в папках-разделах: без recursive сторож видел бы только входные файлы.
+const jsFiles = () => readdirSync(join(root, 'js'), { recursive: true }).map(String).filter((name) => name.endsWith('.js'));
+
 // Обёртки, на которые опирается только JS: стиль им не нужен.
 const UNSTYLED = new Set(['explain-answer']);
 
@@ -29,7 +32,7 @@ function classesUsed() {
       splitClasses(match[1]).forEach((name) => used.add(name));
     }
   }
-  for (const file of readdirSync(join(root, 'js')).filter((name) => name.endsWith('.js'))) {
+  for (const file of jsFiles()) {
     const source = read(`js/${file}`);
     for (const match of source.matchAll(/el\(\s*'[a-z0-9]+'\s*,\s*(?:'([^']+)'|`([^`]+)`)/g)) {
       splitClasses(match[1] ?? match[2]).forEach((name) => used.add(name));
@@ -107,7 +110,7 @@ test('в разметке нет атрибутов style (CSP их не пус�
   for (const page of PAGES) {
     assert.doesNotMatch(read(page), /\sstyle\s*=/, page);
   }
-  for (const file of readdirSync(join(root, 'js')).filter((name) => name.endsWith('.js'))) {
+  for (const file of jsFiles()) {
     assert.doesNotMatch(read(`js/${file}`), /setAttribute\(\s*['"]style['"]/, file);
   }
 });

@@ -1,6 +1,6 @@
 // Чат с Nero: чистая логика без DOM и сети. Тело запроса, суточный предел на
 // устройстве, история в sessionStorage, тексты ошибок и разбор ссылок в ответе.
-// Тесты — tests/nero-chat.test.js. Сеть — js/nero-chat.js, вид — js/nero-chat-view.js.
+// Тесты — tests/nero-chat.test.js. Сеть — js/nero/nero-chat.js, вид — js/nero/nero-chat-view.js.
 import { safeHttpUrl } from './url.js';
 
 export const CHAT_USAGE_KEY = 'nerio-chat-usage';

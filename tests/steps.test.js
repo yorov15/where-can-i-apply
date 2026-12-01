@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stepView, firstMissing, STEP_REQUIRED } from '../js/steps.js';
-import { profileReady, emptyProfile } from '../js/profile.js';
+import { stepView, firstMissing, STEP_REQUIRED } from '../js/profile/steps.js';
+import { profileReady, emptyProfile } from '../js/profile/profile.js';
 
 test('на первом шаге назад нет, дальше есть, «показать» нет', () => {
   assert.deepEqual(stepView(0, 4), { progressText: 'Раздел 1 из 4', showBack: false, showNext: true, showFinish: false });

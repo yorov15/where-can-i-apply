@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { programModel, programRow, stepTag } from '../js/program-view.js';
-import { activeTab } from '../js/tabbar.js';
+import { programModel, programRow, stepTag } from '../js/catalog/program-view.js';
+import { activeTab } from '../js/shell/tabbar.js';
 
 const today = '2026-10-27';
 const me = {

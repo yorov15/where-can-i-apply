@@ -43,7 +43,7 @@ class SeoTest(unittest.TestCase):
 
     def test_only_published_approved_records_get_urls_and_stale_pages_leave(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);(root/'js').mkdir();(root/'js/filter.js').write_text("export const COUNTRY_RU = {TR: 'Турция'};",encoding='utf-8')
+            root=Path(tmp);(root/'js/lib').mkdir(parents=True);(root/'js/lib/countries.js').write_text("export const COUNTRY_RU = {TR: 'Турция'};",encoding='utf-8')
             p=copy.deepcopy(PROGRAM);draft=copy.deepcopy(PROGRAM);draft.update(id='draft',status='draft')
             write_public_pages(root,publishable([p,draft]))
             folder=root/'programs'
@@ -72,8 +72,8 @@ def make(pid,country,**changes):
 class CountryTopicPagesTest(unittest.TestCase):
     def build(self,programs,today='2026-11-27'):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
-        root=Path(tmp.name);(root/'js').mkdir()
-        (root/'js/filter.js').write_text("export const COUNTRY_RU = {CN: 'Китай', TJ: 'Таджикистан', TR: 'Турция'};",encoding='utf-8')
+        root=Path(tmp.name);(root/'js/lib').mkdir(parents=True)
+        (root/'js/lib/countries.js').write_text("export const COUNTRY_RU = {CN: 'Китай', TJ: 'Таджикистан', TR: 'Турция'};",encoding='utf-8')
         write_public_pages(root,programs,today=today)
         return root
 
@@ -139,8 +139,8 @@ class FactsTest(unittest.TestCase):
 
     def site(self,programs,today='2026-11-30'):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
-        root=Path(tmp.name);(root/'js').mkdir()
-        (root/'js/filter.js').write_text("export const COUNTRY_RU = {CN: 'Китай'};",encoding='utf-8')
+        root=Path(tmp.name);(root/'js/lib').mkdir(parents=True)
+        (root/'js/lib/countries.js').write_text("export const COUNTRY_RU = {CN: 'Китай'};",encoding='utf-8')
         write_public_pages(root,programs,today=today)
         return root
 

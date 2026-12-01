@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { balanceWarnings, visibleBalance, MAX_WARNINGS } from '../js/balance.js';
-import { hideBalance, exportState, importState, loadRouteState, saveRouteState, MAX_BALANCE_HIDDEN } from '../js/route-state.js';
+import { balanceWarnings, visibleBalance, MAX_WARNINGS } from '../js/route/balance.js';
+import { hideBalance, exportState, importState, loadRouteState, saveRouteState, MAX_BALANCE_HIDDEN } from '../js/route/route-state.js';
 
 const TODAY = '2026-11-04';
 const IELTS_TOEFL = { anyOf: [{ test: 'IELTS', min: 6 }, { test: 'TOEFL_IBT', min: 80 }, { test: 'TOEFL_IBT_2026', min: 4 }] };

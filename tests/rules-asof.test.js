@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAge } from '../js/rules.js';
+import { checkAge } from '../js/catalog/rules.js';
 
 // Настоящий случай из венгерского «Call for Applications»:
 // «Applicants born after 31 August 2008 (= applicants under 18 years old

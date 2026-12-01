@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, importState,
-  reconcileProgress, isDone, MAX_GOALS, setGoalStatus } from '../js/route-state.js';
+  reconcileProgress, isDone, MAX_GOALS, setGoalStatus } from '../js/route/route-state.js';
 const TODAY = '2026-10-27';
 const storage = values => {
   const map = new Map(Object.entries(values ?? {}).map(([key, value]) => [key, JSON.stringify(value)]));
@@ -128,7 +128,7 @@ test('unavailable storage does not crash load or save', () => {
 });
 
 test('«Не моё»: отложенные программы сохраняются, переживают экспорт/импорт и возвращаются', async () => {
-  const { toggleDismissed } = await import('../js/route-state.js');
+  const { toggleDismissed } = await import('../js/route/route-state.js');
   const base = setGoals(empty(), ['kaist']);
   assert.equal(Object.hasOwn(base, 'dismissed'), false, 'пустой список не хранится');
   const one = toggleDismissed(base, 'aalto');

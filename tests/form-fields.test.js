@@ -10,8 +10,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { SCORE_LIMITS } from '../js/lib/limits.js';
-import { LANG_TESTS, EXAM_TESTS } from '../js/form.js';
-import { COUNTRY } from '../js/profile.js';
+import { LANG_TESTS, EXAM_TESTS } from '../js/profile/form.js';
+import { COUNTRY } from '../js/profile/profile.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const html = read('index.html');

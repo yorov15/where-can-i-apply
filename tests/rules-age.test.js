@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAge } from '../js/rules.js';
+import { checkAge } from '../js/catalog/rules.js';
 
 const me = { birthDate: '2008-08-09' };
 const confirmed = { deadline: { opens: '2027-01-10', closes: '2027-02-20', confidence: 'confirmed' } };

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {
   checkCitizenship, checkSchoolCountry, checkSchoolYears, checkGraduationYear,
   checkAge, checkGpa, checkLanguage,
-} from '../js/rules.js';
-import { reasonText } from '../js/wording.js';
+} from '../js/catalog/rules.js';
+import { reasonText } from '../js/catalog/wording.js';
 
 const deadline = { closes: '2027-02-20', confidence: 'confirmed' };
 const ctx = { deadline, today: '2026-09-14' };

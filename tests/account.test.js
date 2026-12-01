@@ -6,9 +6,9 @@ import {
   validateWrite, blobStoreId, userPath, ownerId, blobRead, blobWrite, blobDelete, saveDoc, sameSiteWrite, SESSION_COOKIE,
 } from '../api/_account-core.js';
 import accountHandler from '../api/account.js';
-import { createAccount, SYNC_META_KEY } from '../js/account.js';
-import { ROUTE_STATE_KEY } from '../js/route-state.js';
-import { STORAGE_KEY } from '../js/profile.js';
+import { createAccount, SYNC_META_KEY } from '../js/account/account.js';
+import { ROUTE_STATE_KEY } from '../js/route/route-state.js';
+import { STORAGE_KEY } from '../js/profile/profile.js';
 
 const SECRET = 'x'.repeat(40);
 const TOKEN = 'vercel_blob_rw_AbCdStore_secretpart';

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { todayModel } from '../js/today-view.js';
+import { todayModel } from '../js/today/today-view.js';
 
 const today = '2026-10-27';
 const goal = (id, closes, extra = {}) => ({ id, name: `${id} — программа`, deadline: { closes, state: 'open', confidence: 'confirmed', ...extra } });

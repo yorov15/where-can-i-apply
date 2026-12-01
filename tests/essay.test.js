@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {askEssay,draftSize,essayUsage,essayAvailable,draftContacts} from '../js/essay.js';
+import {askEssay,draftSize,essayUsage,essayAvailable,draftContacts} from '../js/application/essay.js';
 import {reviewEssay,parseEssayFeedback,inspectEssayFeedback,essayInput,createEssayLimiter,ESSAY_SYSTEM,ESSAY_PUBLIC} from '../api/_essay-core.js';
 const text='В кружке я собрал простой датчик и сравнил показания при разных условиях. Самая сложная часть состояла в проверке собственных предположений.';
 const feedback={response:['Объясни, какой вопрос ты хотел проверить.'],structure:['Покажи связь между опытом и выбором программы.'],questions:['Как ты проверил, что датчик работает правильно?']};

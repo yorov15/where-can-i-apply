@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextBarState } from '../js/barscroll.js';
+import { nextBarState } from '../js/shell/barscroll.js';
 
 const H = 120;
 

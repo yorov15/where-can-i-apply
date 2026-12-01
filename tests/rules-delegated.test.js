@@ -8,7 +8,7 @@ import {
   checkAge,
   checkGpa,
   checkLanguage,
-} from '../js/rules.js';
+} from '../js/catalog/rules.js';
 
 // Настоящий случай из венгерского «Call for Applications»:
 // «Students shall have a level of proficiency in the language of education

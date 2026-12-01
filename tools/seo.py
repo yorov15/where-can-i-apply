@@ -51,7 +51,7 @@ def json_ld(value):
 
 
 def country_names(root):
-    source = (root / "js" / "filter.js").read_text(encoding="utf-8")
+    source = (root / "js" / "lib" / "countries.js").read_text(encoding="utf-8")
     block = source.split("export const COUNTRY_RU = {", 1)[1].split("};", 1)[0]
     return dict(re.findall(r"([A-Z]{2}):\s*'([^']+)'", block))
 

@@ -5,9 +5,9 @@ import {
   chatScreen, questionOk, chatUsage, reserveChat, chatRequest, chatErrorKind, chatAnswer,
   readHistory, writeHistory, answerParts,
 } from '../js/lib/nero-chat.js';
-import { askChat, chatDeviceId, chatAvailable } from '../js/nero-chat.js';
-import { MENTOR_KEY } from '../js/mentor.js';
-import { ESSAY_DEVICE_KEY } from '../js/essay.js';
+import { askChat, chatDeviceId, chatAvailable } from '../js/nero/nero-chat.js';
+import { MENTOR_KEY } from '../js/nero/mentor.js';
+import { ESSAY_DEVICE_KEY } from '../js/application/essay.js';
 
 const memory = () => { const map = new Map(); return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)), map }; };
 const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } };

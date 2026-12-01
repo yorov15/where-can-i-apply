@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { money, feeOf, feeCell, planCost, costText } from '../js/cost.js';
-import { feeWaiverInquiry, waiverTitle } from '../js/fee-waiver.js';
+import { money, feeOf, feeCell, planCost, costText } from '../js/catalog/cost.js';
+import { feeWaiverInquiry, waiverTitle } from '../js/application/fee-waiver.js';
 
 const prog = (id, name) => ({ id, name: { ru: name } });
 test('запрос снятия взноса не исключает его из расходов, даже со старым waivedForAid',()=>{

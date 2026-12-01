@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reasonText, orderReasons, headline, joinOr, programSideOnly } from '../js/wording.js';
+import { reasonText, orderReasons, headline, joinOr, programSideOnly } from '../js/catalog/wording.js';
 
 const FIELDS = ['citizenship', 'schoolCountry', 'schoolYears', 'graduationYear', 'age', 'gpa', 'language'];
 const opts = [{ test: 'IELTS', min: 6.5 }, { test: 'TOEFL_IBT', min: 90 }, { test: 'DUOLINGO', min: 125 }];

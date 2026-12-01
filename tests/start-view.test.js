@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startStage, catalogLine, renderStartGuide, VALUE_TITLE } from '../js/start-view.js';
-import { todayModel } from '../js/today-view.js';
+import { startStage, catalogLine, renderStartGuide, VALUE_TITLE } from '../js/start/start-view.js';
+import { todayModel } from '../js/today/today-view.js';
 
 test('первый вход предлагает выбрать цель; обычный опыт не подменяет учебную работу',()=>{
   assert.equal(startStage({goals:[]}), 'goal');

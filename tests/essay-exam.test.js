@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { caseInput, judge } from '../tools/essay-exam.mjs';
-import { draftContacts } from '../js/essay.js';
+import { draftContacts } from '../js/application/essay.js';
 import { reviewEssay, createEssayLimiter } from '../api/_essay-core.js';
 
 // Набор экзамена М3 (tests/fixtures/essay-exam/cases.json) и судья tools/essay-exam.mjs.

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { loadProfile, profileReady, emptyProfile, STORAGE_KEY } from '../js/profile.js';
-import { importState, exportState } from '../js/route-state.js';
+import { loadProfile, profileReady, emptyProfile, STORAGE_KEY } from '../js/profile/profile.js';
+import { importState, exportState } from '../js/route/route-state.js';
 
 const BASE = new URL('./fixtures/students/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, BASE), 'utf8');

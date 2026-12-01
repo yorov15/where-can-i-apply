@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState,exportState,importState,setGoals,clearProgress } from '../js/route-state.js';
-import { saveExperience,removeExperience } from '../js/portfolio.js';
-import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,applicationActions } from '../js/application.js';
-import { hasPreparationGoals } from '../js/goal-status.js';
+import { loadRouteState,exportState,importState,setGoals,clearProgress } from '../js/route/route-state.js';
+import { saveExperience,removeExperience } from '../js/portfolio/portfolio.js';
+import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,applicationActions } from '../js/application/application.js';
+import { hasPreparationGoals } from '../js/lib/goal-status.js';
 const TODAY='2026-10-29';
 const empty=()=>setGoals(loadRouteState(),['kaist']);
 const draft={id:'material-1',versionId:'version-1',goalId:'kaist',title:'Мой ответ',kind:'essay',prompt:'Почему это направление?',sourceUrl:'https://example.org/rules',text:'Мой собственный ответ',url:'',note:'Первый вариант',experienceIds:[]};

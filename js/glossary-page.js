@@ -1,8 +1,8 @@
 // Страница «Словарь» (glossary.html): список терминов и поиск по полю без
-// перезагрузки. Все слова лежат в js/glossary.js, сеть для поиска не нужна;
+// перезагрузки. Все слова лежат в js/guide/glossary.js, сеть для поиска не нужна;
 // после первого открытия страницу отдаёт из кэша воркер (sw.js).
-import { TERMS, GROUPS, searchTerms } from './glossary.js';
-import { cacheReferencePage } from './offline-page.js';
+import { TERMS, GROUPS, searchTerms } from './guide/glossary.js';
+import { cacheReferencePage } from './guide/offline-page.js';
 
 const list = document.getElementById('glossary-list');
 const input = document.getElementById('glossary-search');
@@ -63,4 +63,4 @@ render();
 if (document.readyState === 'complete') openFromHash();
 else addEventListener('load', () => setTimeout(openFromHash, 0), { once: true });
 
-cacheReferencePage(['/js/glossary-page.js', '/js/glossary.js']);
+cacheReferencePage(['/js/glossary-page.js', '/js/guide/glossary.js']);

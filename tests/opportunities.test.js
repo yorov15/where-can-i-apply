@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { opportunityStatus, opportunityCostText, selectOpportunities } from '../js/opportunities.js';
+import { opportunityStatus, opportunityCostText, selectOpportunities } from '../js/guide/opportunities.js';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const items = JSON.parse(read('data/opportunities.json'));

@@ -1,12 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, exportState, importState } from '../js/route-state.js';
-import { saveExperience, removeExperience, setEntryOrder, portfolioOf, startPortfolioWork, savePortfolioReview } from '../js/portfolio.js';
-import { WORK_REVIEW_ASKED, WORK_REVIEW_FIELDS } from '../js/portfolio-work.js';
-import { loadPlan, needTone, modeLine, dueLine, gapAction, shortName } from '../js/portfolio-plan.js';
-import { limitText } from '../js/portfolio-needs-view.js';
-import { limitFor, packLines, counterText } from '../js/portfolio-pack-view.js';
-import { portfolioStep, workView } from '../js/portfolio-steps-view.js';
+import { loadRouteState, exportState, importState } from '../js/route/route-state.js';
+import { saveExperience, removeExperience, setEntryOrder, portfolioOf, startPortfolioWork, savePortfolioReview } from '../js/portfolio/portfolio.js';
+import { WORK_REVIEW_ASKED, WORK_REVIEW_FIELDS } from '../js/portfolio/portfolio-work.js';
+import { loadPlan, needTone, modeLine, dueLine, gapAction, shortName } from '../js/materials/portfolio-plan.js';
+import { limitText } from '../js/materials/portfolio-needs-view.js';
+import { limitFor, packLines, counterText } from '../js/materials/portfolio-pack-view.js';
+import { portfolioStep, workView } from '../js/materials/portfolio-steps-view.js';
 
 const TODAY = '2026-11-26';
 const empty = () => loadRouteState({ getItem: () => null });

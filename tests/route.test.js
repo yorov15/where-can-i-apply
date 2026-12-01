@@ -14,12 +14,12 @@ import {
   buildRoute,
   routeText,
   clipTitle,
-} from '../js/route.js';
-import { evaluate } from '../js/verdict.js';
+} from '../js/route/route.js';
+import { evaluate } from '../js/catalog/verdict.js';
 import { readFileSync } from 'node:fs';
-import { readySummary } from '../js/summary.js';
-import { bucketCounts } from '../js/filter.js';
-import { bucketOf, reasonText } from '../js/wording.js';
+import { readySummary } from '../js/catalog/summary.js';
+import { bucketCounts } from '../js/catalog/filter.js';
+import { bucketOf, reasonText } from '../js/catalog/wording.js';
 
 const TODAY = '2026-10-27';
 

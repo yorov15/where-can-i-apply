@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { buildCombinedRoute } from '../js/route-combined.js';
-import { loadRouteState, reconcileProgress, toggleStep } from '../js/route-state.js';
-import { taskKey } from '../js/plan.js';
+import { buildCombinedRoute } from '../js/route/route-combined.js';
+import { loadRouteState, reconcileProgress, toggleStep } from '../js/route/route-state.js';
+import { taskKey } from '../js/catalog/plan.js';
 const root = new URL('../data/', import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 const documents = Object.fromEntries(readdirSync(new URL('prep/docs/', root)).map(file => [file.slice(0, -5), read(`prep/docs/${file}`)]));

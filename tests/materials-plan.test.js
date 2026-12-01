@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { materialsTable, portfolioMode, materialGaps, MATERIAL_TYPES, NEED_LABELS, GAP_KINDS, PACK_DAYS, GROW_DAYS } from '../js/materials-plan.js';
-import { TYPES } from '../js/materials-data.js';
+import { materialsTable, portfolioMode, materialGaps, MATERIAL_TYPES, NEED_LABELS, GAP_KINDS, PACK_DAYS, GROW_DAYS } from '../js/portfolio/materials-plan.js';
+import { TYPES } from '../js/materials/materials-data.js';
 
 const TODAY = '2026-11-25';
 const item = (type, need, extra = {}) => ({ type, need, count: null, limit: null, prompt: null, who: null, language: 'en', via: 'platform',

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countryStats, countryList, coverageText, examText, schoolText, countryHref, byDate } from '../js/country-view.js';
-import { materialLine } from '../js/program-view.js';
+import { countryStats, countryList, coverageText, examText, schoolText, countryHref, byDate } from '../js/catalog/country-view.js';
+import { materialLine } from '../js/catalog/program-view.js';
 
 const program = (id, extra = {}) => ({
   id, hostCountry: 'KR', name: { ru: id }, coverage: { tuition: null, living: null, travel: null },

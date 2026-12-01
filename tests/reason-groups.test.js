@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reasonGroups, reasonLine, bestChange, summaryLines, REASON_GROUPS_MAX } from '../js/summary.js';
+import { reasonGroups, reasonLine, bestChange, summaryLines, REASON_GROUPS_MAX } from '../js/catalog/summary.js';
 
 const today = '2026-09-14';
 const me = {

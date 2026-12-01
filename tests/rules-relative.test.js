@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAge, checkGraduationYear } from '../js/rules.js';
+import { checkAge, checkGraduationYear } from '../js/catalog/rules.js';
 
 const confirmed = (closes) => ({
   deadline: { opens: null, closes, confidence: 'confirmed' },

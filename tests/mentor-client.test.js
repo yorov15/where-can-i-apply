@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mentorRequest, askMentor, savedMentorPlan, mentorUsage, MENTOR_KEY, MENTOR_PER_DAY } from '../js/mentor.js';
+import { mentorRequest, askMentor, savedMentorPlan, mentorUsage, MENTOR_KEY, MENTOR_PER_DAY } from '../js/nero/mentor.js';
 
 const memory = () => { const map = new Map(); return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)), map }; };
 const week = { key: '2026-W48', start: '2026-11-23', end: '2026-11-29', tasks: [

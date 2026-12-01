@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { measure, count, MISSING_LABELS } from '../js/formats/measure.js';
-import { activityLine } from '../js/formats/activity.js';
-import { awardLine } from '../js/formats/award.js';
-import { cv } from '../js/formats/cv.js';
-import { preflight } from '../js/formats/preflight.js';
+import { measure, count, MISSING_LABELS } from '../js/materials/formats/measure.js';
+import { activityLine } from '../js/materials/formats/activity.js';
+import { awardLine } from '../js/materials/formats/award.js';
+import { cv } from '../js/materials/formats/cv.js';
+import { preflight } from '../js/materials/formats/preflight.js';
 
 const club = { id: 'e1', kind: 'community', title: 'Шахматный клуб', role: 'Организовал клуб.', actions: 'Набрал 12 учеников;',
   result: 'Турнир раз в месяц', period: '2025–2026', hoursPerWeek: 3, weeksPerYear: 30, grades: [10, 11], goals: [{ goalId: 'alpha', why: '' }] };

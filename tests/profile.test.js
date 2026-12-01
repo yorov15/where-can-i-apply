@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyProfile, saveProfile, loadProfile, missingFields, profileSummary, profileReady } from '../js/profile.js';
+import { emptyProfile, saveProfile, loadProfile, missingFields, profileSummary, profileReady } from '../js/profile/profile.js';
 
 function fakeStorage(initial = {}) {
   const map = new Map(Object.entries(initial));

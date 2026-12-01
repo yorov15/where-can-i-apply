@@ -1,13 +1,13 @@
 // Наставник, режим «шаг» (М2): объяснить один шаг маршрута — что это за дело
 // и как его сделать из своей страны. Шаг, его фазу, срок и условия программы
-// уже посчитал сайт (js/route.js); модель только объясняет их словами и может
+// уже посчитал сайт (js/route/route.js); модель только объясняет их словами и может
 // задать один уточняющий вопрос. Всё, что она вернула, проверяет
 // inspectStepAnswer: число или дата, которых не было на входе, ссылка, почта
 // или телефон не из условий программы, «шанс», латиница вместо русского — и
 // ответ отбрасывается. Тогда человек видит шаг, как без наставника.
 // Устроено как М1 (api/_mentor-core.js): модель предлагает, проверяет код.
 import { grounded } from './_explain-core.js';
-import { testName } from '../js/wording.js';
+import { testName } from '../js/catalog/wording.js';
 import { CONTROL, FORBIDDEN, MONTHS, onlyKeys, cleanText, realDay } from './_mentor-core.js';
 
 export const STEP_LIMITS = {
@@ -27,7 +27,7 @@ function httpsUrl(value) {
   try { return new URL(value).protocol === 'https:'; } catch { return false; }
 }
 
-// Запрос собирает браузер из шага маршрута (js/mentor-step.js). Принимаем
+// Запрос собирает браузер из шага маршрута (js/nero/mentor-step.js). Принимаем
 // только эту форму: без имени, даты рождения, баллов и анкеты целиком.
 export function validateStepRequest(body) {
   if (!onlyKeys(body, ['mode', 'deviceId', 'step', 'programs', 'person']) || body.mode !== 'mentor-step') return null;

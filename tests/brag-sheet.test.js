@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, exportState, importState, saveRouteState } from '../js/route-state.js';
-import { saveExperience, removeExperience } from '../js/portfolio.js';
-import { saveSpotlight } from '../js/spotlight.js';
+import { loadRouteState, exportState, importState, saveRouteState } from '../js/route/route-state.js';
+import { saveExperience, removeExperience } from '../js/portfolio/portfolio.js';
+import { saveSpotlight } from '../js/portfolio/spotlight.js';
 import { saveRecommender, setRecommenderSheet, setRecommenderStatus, recommendersOf, normalizeSheet, sheetFilled,
-  teacherMemo, SHEET_MAX, SHEET_FIELDS } from '../js/recommenders.js';
-import { bragSheetText, bragSheetHash, bragSheetRoute, sheetWorks, sheetSections, sheetFrom, SHEET_FORM, FROM_BLANK } from '../js/brag-sheet.js';
+  teacherMemo, SHEET_MAX, SHEET_FIELDS } from '../js/application/recommenders.js';
+import { bragSheetText, bragSheetHash, bragSheetRoute, sheetWorks, sheetSections, sheetFrom, SHEET_FORM, FROM_BLANK } from '../js/application/brag-sheet.js';
 
 const TODAY = '2026-11-04';
 const exp = { kind: 'project', period: '', role: '', actions: '', result: '', reflection: '', url: '', goals: [] };

@@ -1,50 +1,50 @@
-import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile.js';
-import { readForm, writeForm, onProfileChange, setupProfileBox } from './form.js';
-import { setupWizard } from './steps.js';
-import { setupCatalogFilter } from './filter.js';
-import { setupBarHide } from './barscroll.js';
-import { setupTabbar } from './tabbar.js';
-import { setupAiFab } from './ai-fab.js';
-import { setupPriority } from './priority.js';
-import { loadIndex, loadDetails, loadConditions, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './data.js';
-import { renderResults } from './render.js';
+import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile/profile.js';
+import { readForm, writeForm, onProfileChange, setupProfileBox } from './profile/form.js';
+import { setupWizard } from './profile/steps.js';
+import { setupCatalogFilter } from './catalog/filter-view.js';
+import { setupBarHide } from './shell/barscroll.js';
+import { setupTabbar } from './shell/tabbar.js';
+import { setupAiFab } from './nero/ai-fab.js';
+import { setupPriority } from './catalog/priority.js';
+import { loadIndex, loadDetails, loadConditions, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
+import { renderResults } from './catalog/render.js';
 import { countStep, countReturn, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
-import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './screen-tips.js';
-import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, savedMentorPlan } from './mentor.js';
-import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './mentor-step.js';
-import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './plan.js';
-import { scheduleRoute, routeCalendarEvents } from './agenda.js';
-import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance } from './route-state.js';
-import { examPlan } from './exam-plan.js';
-import { buildStudyPlan } from './study-plan.js';
-import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './weekly.js';
-import { parentReport,printParentReport } from './parent-report.js';
-import { planCost } from './cost.js';
-import { buildCombinedRoute } from './route-combined.js';
-import { renderRoute } from './route-view.js';
-import { createAccount, SYNC_META_KEY } from './account.js';
-import { renderAccount, loginNote } from './account-view.js';
-import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './login-entry.js';
-import { paintWelcome } from './welcome-view.js';
-import { paintLanding } from './landing-view.js';
-import { interviewLive } from './interview-view.js';
-import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from './config.js';
-import { renderToday } from './today-view.js';
-import { renderProgram, programRow } from './program-view.js';
-import { annotateTerms } from './glossary-view.js';
+import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
+import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, savedMentorPlan } from './nero/mentor.js';
+import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
+import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
+import { scheduleRoute, routeCalendarEvents } from './catalog/agenda.js';
+import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance } from './route/route-state.js';
+import { examPlan } from './exams/exam-plan.js';
+import { buildStudyPlan } from './exams/study-plan.js';
+import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
+import { parentReport,printParentReport } from './today/parent-report.js';
+import { planCost } from './catalog/cost.js';
+import { buildCombinedRoute } from './route/route-combined.js';
+import { renderRoute } from './route/route-view.js';
+import { createAccount, SYNC_META_KEY } from './account/account.js';
+import { renderAccount, loginNote } from './account/account-view.js';
+import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
+import { paintWelcome } from './start/welcome-view.js';
+import { paintLanding } from './start/landing-view.js';
+import { interviewLive } from './application/interview-view.js';
+import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from './lib/config.js';
+import { renderToday } from './today/today-view.js';
+import { renderProgram, programRow } from './catalog/program-view.js';
+import { annotateTerms } from './guide/glossary-view.js';
 import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
-  togglePortfolioWorkStep, savePortfolioBrief, savePortfolioReview, updatePortfolioLearning } from './portfolio.js';
-import { clearPortfolioDrafts } from './portfolio-view.js';
-import { forgetLearningDrafts } from './portfolio-learning-view.js';
-import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf } from './application.js';
-import { clearApplicationDrafts } from './application-view.js';
-import { clearApplicationNotesDrafts } from './application-notes-view.js';
-import { saveSpotlight } from './spotlight.js';
-import { hasPreparationGoals } from './goal-status.js';
-import { renderStart, renderStartGuide, startWork } from './start-view.js';
-import { previewCount, previewLine, hasAnswers } from './summary.js';
-import { renderCountry, renderCountries } from './country-view.js';
-import { toInternal, homeHash } from './routes.js';
+  togglePortfolioWorkStep, savePortfolioBrief, savePortfolioReview, updatePortfolioLearning } from './portfolio/portfolio.js';
+import { clearPortfolioDrafts } from './portfolio/portfolio-view.js';
+import { forgetLearningDrafts } from './portfolio/portfolio-learning-view.js';
+import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf } from './application/application.js';
+import { clearApplicationDrafts } from './application/application-view.js';
+import { clearApplicationNotesDrafts } from './application/application-notes-view.js';
+import { saveSpotlight } from './portfolio/spotlight.js';
+import { hasPreparationGoals } from './lib/goal-status.js';
+import { renderStart, renderStartGuide, startWork } from './start/start-view.js';
+import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
+import { renderCountry, renderCountries } from './catalog/country-view.js';
+import { toInternal, homeHash } from './shell/routes.js';
 
 // Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
 // но запись плана или анкеты после входа уходит и в аккаунт.
@@ -265,7 +265,7 @@ function renderProgramView() {
       onProfile: () => { location.hash = 'profile'; },
     },
   });
-  // Английские термины в условиях и цитатах — с кнопкой-объяснением (js/glossary-view.js).
+  // Английские термины в условиях и цитатах — с кнопкой-объяснением (js/guide/glossary-view.js).
   annotateTerms(programBody);
   // Условия едут отдельным файлом: попросили — и после их прихода рисуем
   // заново. Повтора не будет: после ensure условия уже не «ожидаются».
@@ -380,7 +380,7 @@ let indexLoading = true;
 
 // programs — лёгкие детали по всем программам; conditions — условия тех,
 // которые уже раскрывали. Значение null значит «файл не приехал»: это не то
-// же самое, что «условий нет», и карточка их различает (js/card-model.js).
+// же самое, что «условий нет», и карточка их различает (js/catalog/card-model.js).
 const details = {
   status: 'loading',
   programs: {},

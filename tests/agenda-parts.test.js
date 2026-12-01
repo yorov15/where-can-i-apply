@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agendaParts } from '../js/render.js';
+import { agendaParts } from '../js/catalog/render.js';
 import { formatDate, timeLeft } from '../js/lib/format.js';
 
 test('срок известен: дата и остаток идут раздельно', () => {

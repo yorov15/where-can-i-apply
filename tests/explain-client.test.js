@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { explainPayload, explainKey, askExplain, cachedAnswer, parseAnswer, ExplainError, HEADINGS } from '../js/explain.js';
+import { explainPayload, explainKey, askExplain, cachedAnswer, parseAnswer, ExplainError, HEADINGS } from '../js/catalog/explain.js';
 
 const model = (id = 'oxford-reach') => ({
   id,

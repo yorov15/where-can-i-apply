@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadPlan, savePlan, togglePlan, planPrograms, planText, buildIcs, fold, PLAN_KEY, DONE_KEY, loadDone, saveDone, taskKey, planTasks } from '../js/plan.js';
+import { loadPlan, savePlan, togglePlan, planPrograms, planText, buildIcs, fold, PLAN_KEY, DONE_KEY, loadDone, saveDone, taskKey, planTasks } from '../js/catalog/plan.js';
 
 const store = (initial) => {
   const map = new Map(initial ? [[PLAN_KEY, initial]] : []);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { activeTab } from '../js/tabbar.js';
-import { routeSection } from '../js/route-view.js';
+import { activeTab } from '../js/shell/tabbar.js';
+import { routeSection } from '../js/route/route-view.js';
 
 test('программы, анкета и страницы программ — вкладка «Программы»', () => {
   assert.equal(activeTab('#programs'), 'programs');
@@ -49,7 +49,7 @@ test('границы адресов: #planets и #measure не считаютс�
 });
 
 test('вкладка «Я» — отдельный экран, в разделах плана её нет', async () => {
-  const source = await (await import('node:fs/promises')).readFile(new URL('../js/route-view.js', import.meta.url), 'utf8');
+  const source = await (await import('node:fs/promises')).readFile(new URL('../js/route/route-view.js', import.meta.url), 'utf8');
   const sections = source.match(/const PATH_SECTIONS = \[[\s\S]*?\]\];/)[0];
   assert.doesNotMatch(sections, /#route\/files/);
   assert.match(source, /if \(section !== 'files'\) root\.append\(pathNav\(section\)\)/);

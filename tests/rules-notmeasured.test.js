@@ -8,7 +8,7 @@ import {
   checkAge,
   checkGpa,
   checkLanguage,
-} from '../js/rules.js';
+} from '../js/catalog/rules.js';
 
 // Пятое состояние: требование названо в источнике, но инструмент его не
 // считает — итальянский B2 у Полимеха, «все пятёрки» у UBC.

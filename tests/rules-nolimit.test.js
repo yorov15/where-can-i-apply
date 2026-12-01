@@ -8,8 +8,8 @@ import {
   checkAge,
   checkGpa,
   checkLanguage,
-} from '../js/rules.js';
-import { evaluate } from '../js/verdict.js';
+} from '../js/catalog/rules.js';
+import { evaluate } from '../js/catalog/verdict.js';
 
 // Правило, которым человек ручается: требования на странице нет.
 // Значений в нём быть не может — только подпись.

@@ -754,7 +754,7 @@ class TestFee(unittest.TestCase):
         self.assertEqual(validate_program(self.program(fee), SNAPSHOT + " " + quote), [])
 
     def test_every_fee_currency_has_a_russian_name_in_cost_js(self):
-        cost_js = (Path(__file__).resolve().parents[2] / "js/cost.js").read_text(encoding="utf-8")
+        cost_js = (Path(__file__).resolve().parents[2] / "js/catalog/cost.js").read_text(encoding="utf-8")
         for code in FEE_CURRENCIES:
             with self.subTest(currency=code):
                 self.assertRegex(cost_js, rf"\b{code}: '")

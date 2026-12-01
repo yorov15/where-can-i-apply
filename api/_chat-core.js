@@ -6,8 +6,8 @@
 // дата или число, которых нет во входе, ссылка не из фактов, «шанс»,
 // «гарантия», готовый текст эссе от первого лица — и ответ отбрасывается.
 // Устроено как М1–М3 (LLM-Modulo): модель предлагает, проверяет код.
-import { testName } from '../js/wording.js';
-import { countryName } from '../js/filter.js';
+import { testName } from '../js/catalog/wording.js';
+import { countryName } from '../js/lib/countries.js';
 import { deadlineLine, coverageLine } from '../js/lib/format.js';
 import { CONTROL, MONTHS, onlyKeys, cleanText, realDay } from './_mentor-core.js';
 import { draftNames } from './_essay-core.js';

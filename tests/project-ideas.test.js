@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROJECT_IDEAS, IDEA_DIRECTIONS } from '../js/project-ideas.js';
-import { startPortfolioWork, portfolioOf } from '../js/portfolio.js';
-import { loadRouteState, exportState, importState } from '../js/route-state.js';
+import { PROJECT_IDEAS, IDEA_DIRECTIONS } from '../js/portfolio/project-ideas.js';
+import { startPortfolioWork, portfolioOf } from '../js/portfolio/portfolio.js';
+import { loadRouteState, exportState, importState } from '../js/route/route-state.js';
 test('каждая идея создаёт переносимую работу со своими четырьмя шагами',()=>{
   assert.equal(new Set(PROJECT_IDEAS.map(item=>item.id)).size,PROJECT_IDEAS.length);
   for(const [direction] of IDEA_DIRECTIONS)assert.ok(PROJECT_IDEAS.filter(item=>item.direction===direction).length>=3);

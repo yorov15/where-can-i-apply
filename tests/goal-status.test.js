@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { statusOf, isGoalStatus, isSent, goalProgress, progressLine } from '../js/goal-status.js';
+import { statusOf, isGoalStatus, isSent, goalProgress, progressLine } from '../js/lib/goal-status.js';
 
 test('status defaults to thinking; only the four human choices are valid', () => {
   for (const state of [null, {}, { statuses: { a: { status: 'unknown' } } }]) {

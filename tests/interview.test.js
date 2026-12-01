@@ -7,8 +7,8 @@ import {
   interviewFor, quoteLang, questionsFor, GENERAL_QUESTIONS, startSession, advance, skip, remaining, milestone,
   formatClock, spoken, normalizeInterview, saveAnswer, setChecks, removeAnswer, addQuestion, removeQuestion,
   setSettings, settingsOf, answersFor, interviewOf, CHECKS, MAX_ANSWERS, MAX_CUSTOM, DEFAULT_SETTINGS,
-} from '../js/interview.js';
-import { exportState, importState, loadRouteState, saveRouteState, ROUTE_STATE_KEY } from '../js/route-state.js';
+} from '../js/application/interview.js';
+import { exportState, importState, loadRouteState, saveRouteState, ROUTE_STATE_KEY } from '../js/route/route-state.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(root, 'data/interview.json'), 'utf8'));

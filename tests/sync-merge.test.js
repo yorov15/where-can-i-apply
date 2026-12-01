@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { same, sameData, isEmptyLocal, merge3, mergeRoute, mergeProfile, decideSync } from '../js/sync-merge.js';
-import { importState } from '../js/route-state.js';
+import { same, sameData, isEmptyLocal, merge3, mergeRoute, mergeProfile, decideSync } from '../js/account/sync-merge.js';
+import { importState } from '../js/route/route-state.js';
 
 const route = over => ({ version: 2, goals: [], hoursPerWeek: 4, scores: {}, examDates: {}, examFormats: {}, retakeBuffers: {}, done: {}, weekPlan: {}, carryTasks: [], studyStarted: null, lastReview: null, statuses: {}, ...over });
 const EMPTY = { profile: null, route: null };

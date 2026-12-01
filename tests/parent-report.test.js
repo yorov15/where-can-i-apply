@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parentReport } from '../js/parent-report.js';
-import { planCost } from '../js/cost.js';
-import { loadRouteState,clearProgress } from '../js/route-state.js';
+import { parentReport } from '../js/today/parent-report.js';
+import { planCost } from '../js/catalog/cost.js';
+import { loadRouteState,clearProgress } from '../js/route/route-state.js';
 
 const goal=(id,closes='2027-01-14',confidence='confirmed')=>({id,name:id,deadline:{closes,confidence}});
 const emptyCost=()=>({totals:[],paid:[],free:[],waived:[],unknown:[]});

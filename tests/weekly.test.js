@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepareCurrentWeek,pendingReview,reviewWeeks,setTaskDay,studyCalendarEvents } from '../js/weekly.js';
-import { loadRouteState,toggleStudyTask,exportState,importState } from '../js/route-state.js';
+import { prepareCurrentWeek,pendingReview,reviewWeeks,setTaskDay,studyCalendarEvents } from '../js/today/weekly.js';
+import { loadRouteState,toggleStudyTask,exportState,importState } from '../js/route/route-state.js';
 const route={steps:[{id:'doc:a'}],week:[{id:'doc:a',title:'Подготовить копию паспорта'}]};
 const study=(key='2026-W44')=>({active:[{plan:{code:'ielts'}}],weeks:[{key,tasks:['L','R','W','S'].map(part=>({id:`study:${key}:${part}`,code:'ielts',title:`Потренировать ${part}`,kind:'practice',minutes:60,url:'https://ielts.org'}))}]});
 const build=(state=loadRouteState(),today='2026-10-27',material=study())=>prepareCurrentWeek(state,route,material,today);

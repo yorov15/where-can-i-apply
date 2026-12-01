@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { examPlan } from '../js/exam-plan.js';
-import { loadRouteState, setExamPlan, exportState, importState } from '../js/route-state.js';
+import { examPlan } from '../js/exams/exam-plan.js';
+import { loadRouteState, setExamPlan, exportState, importState } from '../js/route/route-state.js';
 const track = code => JSON.parse(readFileSync(new URL(`../data/prep/exams/${code}.json`, import.meta.url), 'utf8'));
 const state = () => loadRouteState();
 const build = (overrides = {}) => examPlan({ step: { id: 'test:ielts', track: 'ielts', target: { test: 'IELTS', min: 6.5 } }, track: track('ielts'), state: state(), profile: { languageTests: [{ test: 'IELTS', score: 6 }] }, today: '2026-10-27', deadline: { closes: '2027-01-14', confidence: 'confirmed' }, ...overrides });

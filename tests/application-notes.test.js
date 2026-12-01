@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, saveRouteState, exportState, importState, clearProgress } from '../js/route-state.js';
-import { applicationNotesOf, normalizeApplicationNotes, saveStory, removeStory, saveSchool, schoolText, storyText } from '../js/application-notes.js';
-import { saveExperience, removeExperience } from '../js/portfolio.js';
+import { loadRouteState, saveRouteState, exportState, importState, clearProgress } from '../js/route/route-state.js';
+import { applicationNotesOf, normalizeApplicationNotes, saveStory, removeStory, saveSchool, schoolText, storyText } from '../js/application/application-notes.js';
+import { saveExperience, removeExperience } from '../js/portfolio/portfolio.js';
 const day='2026-11-05',empty=()=>loadRouteState();
 const entry={id:'first',prompt:'mistake',title:'Исправили протечку',context:'После дождя',actions:'Вместе проверили крышу',result:'Протечка устранена',lesson:'Проверять причину до ремонта',useFor:'Вопрос о работе в команде'};
 test('личные факты переживают хранение, экспорт, импорт и сброс учебных галочек',()=>{

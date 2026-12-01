@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toInternal, homeHash } from '../js/routes.js';
+import { toInternal, homeHash } from '../js/shell/routes.js';
 
 test('новые разделы переводятся в нынешние внутренние адреса', () => {
   assert.equal(toInternal('#plan'), '#today');

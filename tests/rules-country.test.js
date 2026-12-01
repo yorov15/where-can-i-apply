@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCitizenship, checkSchoolCountry } from '../js/rules.js';
+import { checkCitizenship, checkSchoolCountry } from '../js/catalog/rules.js';
 
 const me = { citizenship: 'TJ', schoolCountry: 'TJ' };
 

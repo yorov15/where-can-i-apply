@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, exportState, importState } from '../js/route-state.js';
-import { startPortfolioWork, savePortfolioBrief, saveExperience, experiencesBySkill, EXPERIENCE_SKILLS } from '../js/portfolio.js';
-import { WORK_TEMPLATES, WORK_FORMATS, workFormatLabel } from '../js/portfolio-work.js';
-import { essayCount } from '../js/essay.js';
+import { loadRouteState, exportState, importState } from '../js/route/route-state.js';
+import { startPortfolioWork, savePortfolioBrief, saveExperience, experiencesBySkill, EXPERIENCE_SKILLS } from '../js/portfolio/portfolio.js';
+import { WORK_TEMPLATES, WORK_FORMATS, workFormatLabel } from '../js/portfolio/portfolio-work.js';
+import { essayCount } from '../js/application/essay.js';
 
 const TODAY = '2026-11-04';
 const empty = () => loadRouteState({ getItem: () => null });

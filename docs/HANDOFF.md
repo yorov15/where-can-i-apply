@@ -69,7 +69,7 @@ API и Мурод решает про него сам. Если 5-часовой
 
 ## Статус на 2026-09-25: визуальный редизайн
 
-- Спека: `docs/superpowers/specs/2026-09-25-visual-redesign-design.md`, план: `docs/superpowers/plans/2026-09-25-visual-redesign.md`.
+- Спека: `docs/archive/superpowers/specs/2026-09-25-visual-redesign-design.md`, план: `docs/archive/superpowers/plans/2026-09-25-visual-redesign.md`.
 - Сделано на ветке `ui/redesign`: новые токены и стили (`css/style.css`), сегментный индикатор шагов, календарь сроков в два столбца, закреплённая панель каталога, скелетоны и состояния ошибок, ссылка «к содержимому». Логика, `wording.js` и данные не менялись.
 - `tests/css-guard.test.js` страхует связку «класс в HTML или JS есть, правила в CSS нет». Добавляя класс в разметку, допиши правило в CSS.
 - Закреплённая панель каталога работает, потому что `.catalog-tools` имеет `display: contents`: липнуть она может только внутри `#catalog`, а не внутри своей обёртки. Не убирай.

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEARNING_LESSONS, normalizeLearning, learningOf, pendingPractice, learningEvidence } from '../js/portfolio-learning.js';
-import { startPortfolioWork, updatePortfolioLearning, saveExperience, saveTaskOutcome, removeTaskOutcome, togglePortfolioWorkStep, nextPortfolioTasks } from '../js/portfolio.js';
-import { loadRouteState, importState, exportState } from '../js/route-state.js';
-import { prepareCurrentWeek } from '../js/weekly.js';
+import { LEARNING_LESSONS, normalizeLearning, learningOf, pendingPractice, learningEvidence } from '../js/portfolio/portfolio-learning.js';
+import { startPortfolioWork, updatePortfolioLearning, saveExperience, saveTaskOutcome, removeTaskOutcome, togglePortfolioWorkStep, nextPortfolioTasks } from '../js/portfolio/portfolio.js';
+import { loadRouteState, importState, exportState } from '../js/route/route-state.js';
+import { prepareCurrentWeek } from '../js/today/weekly.js';
 const TODAY='2026-10-30',base=()=>startPortfolioWork(loadRouteState(),{id:'work-1',templateId:'data',title:'Моя работа',aim:'Разобраться',expectedResult:'Понятный вывод'},TODAY);
 const plan=state=>state.portfolio.experiences[0].workPlan;
 const change=(state,action,input={})=>updatePortfolioLearning(state,'work-1',action,input,TODAY);

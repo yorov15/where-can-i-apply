@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, exportState, importState, clearProgress } from '../js/route-state.js';
+import { loadRouteState, exportState, importState, clearProgress } from '../js/route/route-state.js';
 import { startPortfolioWork, setPortfolioWorkPaused, togglePortfolioWorkStep, savePortfolioReview, savePortfolioBrief,
-  nextPortfolioTasks, saveExperience, saveTaskOutcome, removeExperience } from '../js/portfolio.js';
-import { WORK_TEMPLATES } from '../js/portfolio-work.js';
-import { prepareCurrentWeek, reviewWeeks, studyCalendarEvents } from '../js/weekly.js';
+  nextPortfolioTasks, saveExperience, saveTaskOutcome, removeExperience } from '../js/portfolio/portfolio.js';
+import { WORK_TEMPLATES } from '../js/portfolio/portfolio-work.js';
+import { prepareCurrentWeek, reviewWeeks, studyCalendarEvents } from '../js/today/weekly.js';
 const TODAY='2026-10-29', WEEK='2026-W44';
 const route={steps:[],week:[]};
 const empty=()=>loadRouteState();

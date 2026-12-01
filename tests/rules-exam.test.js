@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkExam } from '../js/rules.js';
-import { evaluate } from '../js/verdict.js';
-import { reasonText } from '../js/wording.js';
+import { checkExam } from '../js/catalog/rules.js';
+import { evaluate } from '../js/catalog/verdict.js';
+import { reasonText } from '../js/catalog/wording.js';
 
 const need = (min = 1400) => ({ anyOf: [{ test: 'SAT', min }, { test: 'ACT', min: 32 }], evidence: 'x' });
 const me = (...exams) => ({ exams });

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { graduationExample, gpaExample } from '../js/form.js';
-import { tipFor, readSeen, markSeen, TIPS } from '../js/screen-tips.js';
+import { graduationExample, gpaExample } from '../js/profile/form.js';
+import { tipFor, readSeen, markSeen, TIPS } from '../js/shell/screen-tips.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 

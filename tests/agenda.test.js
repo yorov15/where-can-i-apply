@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { horizonOf, agenda } from '../js/agenda.js';
+import { horizonOf, agenda } from '../js/catalog/agenda.js';
 
 const TODAY = '2026-09-20';
 

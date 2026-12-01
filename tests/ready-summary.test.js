@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readySummary, summaryLines } from '../js/summary.js';
+import { readySummary, summaryLines } from '../js/catalog/summary.js';
 
 const today = '2026-09-14';
 const me = {

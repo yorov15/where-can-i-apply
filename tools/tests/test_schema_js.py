@@ -15,7 +15,7 @@ from tools.schema import EXAM_TESTS, LANGUAGE_TESTS
 
 ROOT = Path(__file__).resolve().parents[2]
 LIMITS_JS = ROOT / "js" / "lib" / "limits.js"
-FORM_JS = ROOT / "js" / "form.js"
+FORM_JS = ROOT / "js" / "profile" / "form.js"
 
 
 def _limits_keys() -> set:
@@ -27,17 +27,17 @@ def _limits_keys() -> set:
 
 
 def _form_list(name: str) -> set:
-    """Элементы массива LANG_TESTS или EXAM_TESTS из js/form.js."""
+    """Элементы массива LANG_TESTS или EXAM_TESTS из js/profile/form.js."""
     text = FORM_JS.read_text(encoding="utf-8")
     block = re.search(rf"{name}\s*=\s*\[(.*?)\];", text, re.S)
-    assert block, f"не нашёл {name} в js/form.js"
+    assert block, f"не нашёл {name} в js/profile/form.js"
     return set(re.findall(r"'([A-Z_0-9]+)'", block.group(1)))
 
 
 def test_language_tests_python_and_js_agree():
     js = _form_list("LANG_TESTS")
     assert js == set(LANGUAGE_TESTS), (
-        f"js/form.js: {sorted(js)}; tools/schema.py: {sorted(LANGUAGE_TESTS)}"
+        f"js/profile/form.js: {sorted(js)}; tools/schema.py: {sorted(LANGUAGE_TESTS)}"
     )
 
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sortRows, groupRows } from '../js/render.js';
-import { bucketOf } from '../js/wording.js';
+import { sortRows, groupRows } from '../js/catalog/render.js';
+import { bucketOf } from '../js/catalog/wording.js';
 
 const row = (id, status, closes, deadline = 'upcoming') => ({
   program: { id, deadline: closes ? { closes } : null },

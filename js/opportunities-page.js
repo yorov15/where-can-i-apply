@@ -1,5 +1,5 @@
-import { selectOpportunities, opportunityStatus, opportunityCostText, freeRegistrationClosed } from './opportunities.js';
-import { cacheReferencePage } from './offline-page.js';
+import { selectOpportunities, opportunityStatus, opportunityCostText, freeRegistrationClosed } from './guide/opportunities.js';
+import { cacheReferencePage } from './guide/offline-page.js';
 
 const list = document.getElementById('opportunity-list');
 const status = document.getElementById('opportunity-status');
@@ -45,7 +45,7 @@ async function load() {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error('Неверный формат');
     items = data; render();
-    cacheReferencePage(['/js/opportunities-page.js', '/js/opportunities.js', '/data/opportunities.json']);
+    cacheReferencePage(['/js/opportunities-page.js', '/js/guide/opportunities.js', '/data/opportunities.json']);
   } catch {
     status.textContent = 'Не удалось загрузить каталог. Проверь соединение и попробуй ещё раз.';
     const retry = el('button', 'Попробовать ещё раз', 'button button-quiet');

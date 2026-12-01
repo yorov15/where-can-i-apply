@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildCombinedRoute } from '../js/route-combined.js';
-import { loadRouteState, toggleStep, reconcileProgress } from '../js/route-state.js';
-import { taskKey } from '../js/plan.js';
+import { buildCombinedRoute } from '../js/route/route-combined.js';
+import { loadRouteState, toggleStep, reconcileProgress } from '../js/route/route-state.js';
+import { taskKey } from '../js/catalog/plan.js';
 const today = '2026-10-27';
 const profile = { citizenship: 'TJ', schoolCountry: 'TJ', schoolYears: 11, graduationYear: 2027,
   birthDate: '2008-08-09', gpa: { value: 4.8, scale: 'TJ_5' }, languageTests: [{ test: 'IELTS', score: 6 }], exams: [] };

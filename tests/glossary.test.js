@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TERMS, GROUPS, searchTerms, segmentText, findTerms, normalize, termById, termHref } from '../js/glossary.js';
+import { TERMS, GROUPS, searchTerms, segmentText, findTerms, normalize, termById, termHref } from '../js/guide/glossary.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const ids = (list) => list.map((term) => term.id);

@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, exportState, importState } from '../js/route-state.js';
-import { saveExperience, answerSurvey, normalizePortfolio, portfolioOf } from '../js/portfolio.js';
-import { INVENTORY, nextQuestion, surveyProgress, recordStatus, inventoryOf } from '../js/portfolio-inventory.js';
-import { portfolioStep, PORTFOLIO_STEPS } from '../js/portfolio-steps-view.js';
+import { loadRouteState, exportState, importState } from '../js/route/route-state.js';
+import { saveExperience, answerSurvey, normalizePortfolio, portfolioOf } from '../js/portfolio/portfolio.js';
+import { INVENTORY, nextQuestion, surveyProgress, recordStatus, inventoryOf } from '../js/portfolio/portfolio-inventory.js';
+import { portfolioStep, PORTFOLIO_STEPS } from '../js/materials/portfolio-steps-view.js';
 
 const TODAY = '2026-11-25';
 const empty = () => loadRouteState({ getItem: () => null });

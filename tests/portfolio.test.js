@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRouteState, saveRouteState, exportState, importState, setGoals, toggleStep, clearProgress } from '../js/route-state.js';
-import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, normalizePortfolio } from '../js/portfolio.js';
-import { prepareCurrentWeek } from '../js/weekly.js';
+import { loadRouteState, saveRouteState, exportState, importState, setGoals, toggleStep, clearProgress } from '../js/route/route-state.js';
+import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, normalizePortfolio } from '../js/portfolio/portfolio.js';
+import { prepareCurrentWeek } from '../js/today/weekly.js';
 
 const TODAY = '2026-10-28';
 const WEEK = '2026-W44';

@@ -1,0 +1,56 @@
+# Команды, которые стирают чужую работу или чужую историю. Те же запреты — в .claude/settings.json.
+# Формат и набор взяты из проекта vibe (Apache-2.0) и дополнены правилами Nerio.
+
+prefix_rule(
+    pattern = ["git", "stash"],
+    decision = "forbidden",
+    justification = "В каталоге работают несколько агентов: stash прячет чужие правки. Сделай коммит своих файлов.",
+    match = ["git stash", "git stash pop"],
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Стирает незакоммиченную работу. Спроси Мурода.",
+    match = ["git reset --hard", "git reset --hard HEAD~1"],
+    not_match = ["git reset HEAD file.txt"],
+)
+
+prefix_rule(
+    pattern = ["git", "clean"],
+    decision = "forbidden",
+    justification = "Удаляет неотслеженные файлы: manual/, снимки, чужие черновики.",
+    match = ["git clean -fd"],
+)
+
+prefix_rule(
+    pattern = ["git", ["checkout", "restore"], ["--", "."]],
+    decision = "forbidden",
+    justification = "Откатывает чужие правки. Верни только свой файл по явному пути и после git diff.",
+    match = ["git checkout -- js/main.js", "git checkout .", "git restore ."],
+    not_match = ["git checkout main"],
+)
+
+prefix_rule(
+    pattern = ["git", "add", ["-A", "--all", "."]],
+    decision = "forbidden",
+    justification = "Захватывает чужие файлы. Перечисли свои пути явно.",
+    match = ["git add -A", "git add ."],
+    not_match = ["git add js/main.js"],
+)
+
+prefix_rule(
+    pattern = ["git", "commit", ["-a", "-am"]],
+    decision = "forbidden",
+    justification = "Захватывает чужие правки. Сначала git add с явными путями.",
+    match = ["git commit -am текст"],
+    not_match = ["git commit -m текст"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Робот каждый день пишет в main: force push сотрёт его коммиты.",
+    match = ["git push --force", "git push -f origin main"],
+    not_match = ["git push --ipv4 origin main"],
+)

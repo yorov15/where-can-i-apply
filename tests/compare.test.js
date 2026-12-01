@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareTable, examCell } from '../js/compare.js';
+import { compareTable, examCell } from '../js/catalog/compare.js';
 
 const today = '2026-09-26';
 const mit = {

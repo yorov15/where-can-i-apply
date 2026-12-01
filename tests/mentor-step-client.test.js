@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stepRequest, askStepMentor, savedStepAnswer, stepUsage, STEP_KEY, STEP_PER_DAY } from '../js/mentor-step.js';
+import { stepRequest, askStepMentor, savedStepAnswer, stepUsage, STEP_KEY, STEP_PER_DAY } from '../js/nero/mentor-step.js';
 import { validateStepRequest } from '../api/_step-core.js';
 
 const memory = () => { const map = new Map(); return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)), map }; };

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSchoolYears, checkGraduationYear } from '../js/rules.js';
+import { checkSchoolYears, checkGraduationYear } from '../js/catalog/rules.js';
 
 const me = { schoolYears: 11, graduationYear: 2027 };
 

@@ -6,8 +6,8 @@
 ## Формат файлов
 
 - `<id>/profile.json` — анкета в том виде, в каком сайт хранит её под ключом
-  `eligibility-profile` (`js/profile.js`, поля `emptyProfile()`).
-- `<id>/route.json` — результат `exportState()` (`js/route-state.js`); тот же файл,
+  `eligibility-profile` (`js/profile/profile.js`, поля `emptyProfile()`).
+- `<id>/route.json` — результат `exportState()` (`js/route/route-state.js`); тот же файл,
   который сайт скачивает кнопкой экспорта как `nerio-route.json`.
 - `index.json` — список 10 учеников и 6 файлов истории; тест читает его и проверяет
   каждый файл.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { welcomeSteps } from '../js/welcome-view.js';
+import { welcomeSteps } from '../js/start/welcome-view.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const states = owned => welcomeSteps(owned).map(step => step.state);

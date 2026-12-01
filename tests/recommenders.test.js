@@ -5,8 +5,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectRecommendations, countInQuote, countLine, needLine, normalizeRecommenders, recommendersOf, saveRecommender,
   removeRecommender, setRecommenderStatus, setAskedOn, setLeadWeeks, leadWeeksOf, markAsked, askByDate, recommenderActions,
-  requestText, teacherMemo, DEFAULT_LEAD_WEEKS } from '../js/recommenders.js';
-import { importState, exportState, loadRouteState } from '../js/route-state.js';
+  requestText, teacherMemo, DEFAULT_LEAD_WEEKS } from '../js/application/recommenders.js';
+import { importState, exportState, loadRouteState } from '../js/route/route-state.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const program = id => JSON.parse(readFileSync(join(root, 'data/programs', `${id}.json`), 'utf8'));

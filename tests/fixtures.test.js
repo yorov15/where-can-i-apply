@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { evaluate } from '../js/verdict.js';
+import { evaluate } from '../js/catalog/verdict.js';
 
 const load = async (name) =>
   JSON.parse(await readFile(new URL(`./fixtures/programs/${name}.json`, import.meta.url), 'utf8'));

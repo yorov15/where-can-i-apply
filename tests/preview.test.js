@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { previewCount, previewLine, hasAnswers } from '../js/summary.js';
-import { emptyProfile } from '../js/profile.js';
+import { previewCount, previewLine, hasAnswers } from '../js/catalog/summary.js';
+import { emptyProfile } from '../js/profile/profile.js';
 
 // Предварительное число в анкете: открытые программы без единого отказа по
 // уже введённым ответам. Пустое поле — «неизвестно», не отказ.
