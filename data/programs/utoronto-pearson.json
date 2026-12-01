@@ -139,13 +139,31 @@
       "evidence": "does not interact with agencies or educational \"agents\" to recruit students or offer scholarships",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "Последний срок для самого ученика — 6 ноября 2026: к этой дате надо дослать заявку на стипендию и все документы.",
+      "evidence": "The deadline to complete the Pearson International Scholarship application and submit all required documentation is November 6, 2026",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "После подачи заявки загрузи полные транскрипты за все годы средней и высшей школы, подтверждение английского, при необходимости результаты стандартных тестов (SAT, ACT, IB, AP). Документы не на английском или французском — с нотариальным переводом.",
+      "evidence": "You must provide full documentation (transcripts) for all secondary and post-secondary studies attempted. Depending on your academic background and the areas you've applied to, you may also need to submit:",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за международную заявку — 196 долларов, невозвратный.",
+      "evidence": "The application fee is $196. This fee is non-refundable.",
+      "field": null,
+      "kind": "money"
     }
   ],
   "deadline": {
     "opens": "2026-07-06",
-    "closes": "2026-10-09",
+    "closes": "2026-11-06",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://future.utoronto.ca/pearson-scholarships",
   "coversInstitutions": {
@@ -157,20 +175,32 @@
   },
   "source": {
     "url": "https://future.utoronto.ca/pearson-scholarships",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "pages": [
       {
         "url": "https://future.utoronto.ca/pearson-scholarships",
-        "contentHash": "sha256:67c554d301910b3384e1e11af450a441e68b5b7ec0b4b24c7118e29b8d5551e2"
+        "contentHash": "sha256:95fe548e16c11644882dbb6a493d1bfbb26d6d39fb9bf05bcee9a4fd5281229a"
       },
       {
         "url": "https://future.utoronto.ca/english-language-requirements",
-        "contentHash": "sha256:bad081455ba92b1b9af0783c65008e19fcdacb289bea5c1839d6d6d636f836b1"
+        "contentHash": "sha256:86007db61d9947d92ec3d850b65824eb3b3dbb14683e0e5ca734413573787c17"
       },
       {
         "url": "https://future.utoronto.ca/international-high-school-requirements-country?page=6",
-        "contentHash": "sha256:a14b8ad197d1611522c7bdd5eb12d9bc6c5cd4350a50cb7d4c8dbe726aaff4a1"
+        "contentHash": "sha256:c4562809af8b4263267ec310d0780dc5cbdafc751a03c929969a97be7e0f7831"
+      },
+      {
+        "url": "https://future.utoronto.ca/required-documents",
+        "contentHash": "sha256:eba70b8e54e0f433d10f4f0aa5d1e37e539137881802f88b612cfaa0691f39cf"
+      },
+      {
+        "url": "https://future.utoronto.ca/applications",
+        "contentHash": "sha256:ecb4112040585923bcea86ac8e1682f0b7bf6a135209bb2fe07e0823501f357a"
+      },
+      {
+        "url": "https://future.utoronto.ca/deadlines",
+        "contentHash": "sha256:c4ab4a83e3613c62542f114fefcbd695167fb55e58d7dfbeb0c29932e9177628"
       }
     ],
     "approvedBy": "assistant"
