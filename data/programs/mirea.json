@@ -1,0 +1,147 @@
+{
+  "id": "mirea",
+  "status": "published",
+  "name": {
+    "ru": "МИРЭА — Российский технологический университет (Россия): бакалавриат, бюджет для граждан Таджикистана",
+    "orig": "RTU MIREA — admission requirements for foreign citizens enrolling in bachelor's and specialist degree programs"
+  },
+  "hostCountry": "RU",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Бесплатный путь — бюджетные места наравне с россиянами для граждан Таджикистана, Беларуси, Казахстана и Кыргызстана, а также квота Правительства РФ и статус соотечественника. Остальные иностранцы учатся платно по договору; стоимость страница не называет. Общежития и гостиницы в Москве упомянуты только для платников, цен нет. Дорогу страница не упоминает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Studies can be pursued on a state-funded or contract (tuition-paying) basis, depending on the applicant's citizenship"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Страну школы не ограничивают: нужен документ о полном среднем образовании, признанный эквивалентным российскому аттестату; списка стран нет, отдельно упомянуты только страны с соглашениями о взаимном признании документов. Смотрели страницу Admission Requirements for Foreign Citizens Enrolling in Bachelor's and Specialist Degree Programs."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Число лет школы не названо: требуется аттестат о полном среднем общем образовании и выписка изученных предметов, требования о 12 годах обучения нет. 11-летнюю школу уточнять в приёмной комиссии. Смотрели страницу Admission Requirements for Foreign Citizens Enrolling in Bachelor's and Specialist Degree Programs."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Год окончания школы не назван: страница требует оригинал аттестата и выписку, ограничения по году выпуска нет. Смотрели страницу Admission Requirements for Foreign Citizens Enrolling in Bachelor's and Specialist Degree Programs."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Возраст не упоминается на странице Admission Requirements for Foreign Citizens Enrolling in Bachelor's and Specialist Degree Programs."
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Порога среднего балла нет: страница перечисляет документы и способы финансирования, балл аттестата не назван. Смотрели страницу Admission Requirements for Foreign Citizens Enrolling in Bachelor's and Specialist Degree Programs."
+    },
+    "language": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Порог русского языка не назван: есть подготовительное отделение для иностранцев с недостаточным знанием русского, но баллов и экзаменов страница не приводит; английские сертификаты не упомянуты. Смотрели страницу Admission Requirements for Foreign Citizens Enrolling in Bachelor's and Specialist Degree Programs."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Граждане Таджикистана, Беларуси, Казахстана и Кыргызстана могут поступать на бюджетные места наравне с россиянами.",
+      "evidence": "citizens of the Republic of Belarus, the Republic of Kazakhstan, the Kyrgyz Republic, and the Republic of Tajikistan",
+      "field": "citizenship",
+      "kind": "money"
+    },
+    {
+      "ru": "Второй бесплатный путь — квота Правительства РФ; заявку на отбор подают на education-in-russia.com.",
+      "evidence": "If included in the quota for the education of foreign citizens and stateless persons in the Russian Federation, established by the Government of the Russian Federation (via the Ministry of Science and Higher Education of Russia). The official website for foreign citizens to apply for selection under the quota is https://education-in-russia.com",
+      "field": "citizenship",
+      "kind": "money"
+    },
+    {
+      "ru": "Платное обучение — по договору, стоимость страница не называет.",
+      "evidence": "Studies can be pursued on a state-funded or contract (tuition-paying) basis, depending on the applicant's citizenship",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Для первого курса нужны оригинал аттестата о полном среднем общем образовании с выпиской изученных предметов, нотариальный перевод аттестата и выписки, паспорт и его нотариальный перевод.",
+      "evidence": "When applying for the first year of bachelor's and specialist degree programs, foreign citizens must submit the following documents",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Каждый иностранный документ об образовании должен сопровождаться свидетельством о признании, кроме документов из стран с соглашениями о взаимном признании.",
+      "evidence": "Every foreign educational document (except for those from countries that have mutual recognition agreements with the Russian Federation) must be accompanied by a recognition certificate",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "С 2026 года иностранцы подают документы в российские вузы только через приложение ruID.",
+      "evidence": "Starting from 2026, foreign citizens are required to submit application documents for entrance to Russian universities exclusively through the mobile app \"ruID.\"",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Порог русского языка не назван: иностранцам с недостаточным знанием предлагают подготовительное отделение, баллов и экзаменов страница не приводит. Английские сертификаты не упомянуты.",
+      "evidence": "Foreign citizens with insufficient Russian language proficiency may attend the Preparatory Department for Foreign Citizens",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Страница описывает приём 2026/2027: дат подачи и сроков набора 2027/2028 нет, на 2027 не опубликовано. Уточнять в приёмной комиссии.",
+      "evidence": "Admission of foreign citizens to the University in 2026 is governed by the Admission Rules for Bachelor's, Specialist, and Master's Degree Programs for the 2026/2027 Academic Year",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://english.mirea.ru/admission/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Российский технологический университет МИРЭА (RTU MIREA), Москва."
+    }
+  },
+  "source": {
+    "url": "https://english.mirea.ru/admission/",
+    "pages": [
+      {
+        "url": "https://english.mirea.ru/admission/",
+        "contentHash": "sha256:4d2f9dbf62c6dfe12390ea553afc5d6397946c754035ed42b15f77e3e52c2819"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}

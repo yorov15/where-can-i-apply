@@ -1,0 +1,151 @@
+{
+  "id": "uist-ohrid",
+  "status": "published",
+  "name": {
+    "ru": "Университет информационных наук и технологий «Св. Павел Апостол» (Северная Македония): 600 евро за семестр",
+    "orig": "University of Information Science and Technology \"St. Paul the Apostle\" Ohrid — bachelor admission for international students"
+  },
+  "hostCountry": "MK",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Иностранцы платят 600 евро за семестр. Для сравнения: в государственной квоте обучение 200 евро, в частной и на заочной форме — 400 евро. Заявка стоит 500 денаров плюс административный сбор 50 денаров. Проживание и дорогу страница не упоминает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "All interested international students who want to apply at the University of Information Science and Technology for undergraduate and graduate studies, should contact at: contact@uist.edu.mk."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Страну школы не ограничивают: страницы приёма и требований говорят об иностранных студентах в целом, списка стран нет. Смотрели How to apply и Admission Requirements."
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Число лет школы не названо: требуется аттестат о среднем образовании, но числа лет на страницах нет. 11-летнюю школу уточнять в приёмной."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Года выпуска страницы не называют: нужен аттестат о среднем образовании, ограничения по году нет. Смотрели How to apply и Admission Requirements."
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "Возрастного ограничения страницы не называют. Смотрели How to apply и Admission Requirements."
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "The selection of the candidates will be based on: High School GPA"
+    },
+    "language": {
+      "notMeasured": true,
+      "evidence": "Certificate of English language proficiency (only for the foreign students)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Для иностранцев на бакалавриате обучение стоит 600 евро за семестр.",
+      "evidence": "International students are required to pay a tuition fee of €600 per semester.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В государственной квоте обучение 200 евро, в частной и на заочной форме — 400 евро.",
+      "evidence": "Tuition for full - time students in the state quota is 200€, while for students in the private quota is 400€. Tuition for part - time students is 400€.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Заявка стоит 500 денаров, административный сбор — 50 денаров; платят на счёт университета.",
+      "evidence": "500 denars on the bank account of the University for Application for enrollment according to the price list of UINT, and payment of administrative fee of 50.00 denars.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "К заявке прикладывают оригиналы свидетельств за все классы, документ о сданном выпускном экзамене, свидетельство о рождении, подтверждение гражданства и для иностранцев — сертификат английского.",
+      "evidence": "Original certificates from all classes; 3. Document for passed the High School State Examination or International High School Examination.; (Original certificate for completed secondary education) 4. Birth certificate; 5. Proof of citizenship (certificate or decision); 6. Certificate of English language proficiency (only for the foreign students)",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Подача: прислать по почте и принести лично банковскую квитанцию, заявление и другие документы; после проверки требований оплатить обучение и административные сборы.",
+      "evidence": "5. Submit through email and in person: Bank receipt (obtained in step 4) Application form Other relevant documentation 6. If you meet the admission requirements, you need to proceed to pay tuition and administrative fees.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Кандидатов отбирают по среднему баллу аттестата средней школы.",
+      "evidence": "The selection of the candidates will be based on: High School GPA",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Иностранцам нужен сертификат о знании английского языка.",
+      "evidence": "Certificate of English language proficiency (only for the foreign students)",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "На странице подачи сказано, что туров зачисления три, а даты вынесены в раздел Important Dates; конкретных дат на 2027 год на страницах снимка нет.",
+      "evidence": "You have three opportunities to enroll in a program at a school of your interest: see Important Dates above.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Стипендии и освобождения от платы вуз обещает только на первый год, и на странице указан учебный год 2023/2024 — для набора 2027 это не подтверждено.",
+      "evidence": "The University will award scholarships or exemptions from paying tuition fees for the first year of university studies in the academic 2023/2024",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://uist.edu.mk/admissions/how-to-apply/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Университет информационных наук и технологий «Св. Павел Апостол» в Охриде"
+    }
+  },
+  "source": {
+    "url": "https://uist.edu.mk/admissions/how-to-apply/",
+    "pages": [
+      {
+        "url": "https://uist.edu.mk/admissions/how-to-apply/",
+        "contentHash": "sha256:1d122174552f1ba7be186afa23b9197ad4fc9b88feeeecaafe3efe3c16aa1db6"
+      },
+      {
+        "url": "https://uist.edu.mk/admissions/requirements/",
+        "contentHash": "sha256:b7ecefaedee51e18a77de65214861441b873c5dd643eb163abd0ef2204a611a6"
+      }
+    ],
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  }
+}
