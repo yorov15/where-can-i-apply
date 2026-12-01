@@ -6,7 +6,7 @@ import { setupBarHide } from './shell/barscroll.js';
 import { setupTabbar } from './shell/tabbar.js';
 import { setupAiFab } from './nero/ai-fab.js';
 import { setupPriority } from './catalog/priority.js';
-import { loadIndex, loadDetails, loadConditions, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
+import { loadIndex, loadDetails, loadConditions, loadRuleNotes, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
 import { renderResults } from './catalog/render.js';
 import { countStep, countReturn, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
 import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
@@ -385,12 +385,16 @@ const details = {
   status: 'loading',
   programs: {},
   conditions: {},
+  ruleNotes: {},
   retry: fetchDetails,
   // Возвращает промис, по которому карточка перерисовывает себя: файл
   // условий едет по требованию, а не вместе со всеми деталями.
   ensure(id) {
     if (details.conditions[id] !== undefined) return Promise.resolve();
-    return loadConditions(id).then((list) => { details.conditions[id] = list ?? null; });
+    return Promise.all([loadConditions(id), loadRuleNotes(id)]).then(([list, notes]) => {
+      details.conditions[id] = list ?? null;
+      details.ruleNotes[id] = notes;
+    });
   },
 };
 

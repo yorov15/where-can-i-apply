@@ -76,17 +76,19 @@ async function essaySpecFor(id) {
   }catch{return null;}
 }
 
+// В том же файле — заметки под правилами (ruleNotes): они нужны чату.
 async function conditionsFor(id) {
   const hit = conditions.get(id);
-  if (hit && Date.now() - hit.at < DATA_TTL_MS) return hit.list;
+  if (hit && Date.now() - hit.at < DATA_TTL_MS) return hit.file;
   try {
     const res = await fetch(`${DATA_BASE}conditions/${encodeURIComponent(id)}.json`, { signal: AbortSignal.timeout(8_000) });
     if (!res.ok) throw new Error(String(res.status));
-    const list = (await res.json()).textConditions ?? [];
-    conditions.set(id, { at: Date.now(), list });
-    return list;
+    const data = await res.json();
+    const file = { list: data.textConditions ?? [], ruleNotes: data.ruleNotes ?? {} };
+    conditions.set(id, { at: Date.now(), file });
+    return file;
   } catch {
-    return hit ? hit.list : null;
+    return hit ? hit.file : null;
   }
 }
 
@@ -108,8 +110,8 @@ async function materialsFor(id) {
   }
 }
 const chatExtraFor = async (id) => {
-  const [list, items] = await Promise.all([conditionsFor(id), materialsFor(id)]);
-  return { conditions: list ?? [], materials: items };
+  const [file, items] = await Promise.all([conditionsFor(id), materialsFor(id)]);
+  return { conditions: file?.list ?? [], ruleNotes: file?.ruleNotes, materials: items };
 };
 
 // Детали программы вместе с её условиями — то, что раньше лежало в общем
@@ -118,8 +120,8 @@ async function withConditions(details, body) {
   const id = body && typeof body.programId === 'string' ? body.programId : null;
   const entry = id ? details.programs?.[id] : null;
   if (!entry) return details;
-  const list = await conditionsFor(id);
-  return { ...details, programs: { ...details.programs, [id]: { ...entry, textConditions: list ?? [] } } };
+  const file = await conditionsFor(id);
+  return { ...details, programs: { ...details.programs, [id]: { ...entry, textConditions: file?.list ?? [] } } };
 }
 
 // Одновременные запросы делят одну загрузку.

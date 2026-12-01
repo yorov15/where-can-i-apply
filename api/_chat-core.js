@@ -96,11 +96,13 @@ function cut(text, max) {
 }
 
 // Требования из eligibility короткими строками; поле без данных пропускаем.
-export function requirementLines(eligibility) {
+// Заметки под правилами лежат в файле условий (notes); rule.note — старая копия данных.
+export function requirementLines(eligibility, notes) {
   const lines = [];
   for (const [field, rule] of Object.entries(eligibility ?? {})) {
     if (!rule || typeof rule !== 'object' || !Object.hasOwn(FIELD, field)) continue;
-    const name = FIELD[field], note = rule.note ? ` — ${rule.note}` : '';
+    const text = notes?.[field] ?? rule.note;
+    const name = FIELD[field], note = text ? ` — ${text}` : '';
     if (rule.noLimit) { lines.push(`${name}: не ограничено${note}`); continue; }
     if (rule.notMeasured) { lines.push(`${name}: программа условия не называет${note}`); continue; }
     if (rule.definedBy) { lines.push(`${name}: решает сам вуз${note}`); continue; }
@@ -128,7 +130,8 @@ function programLinks(extra) {
   return [...new Set(links.filter((url) => typeof url === 'string' && /^https?:\/\/\S+$/.test(url)))];
 }
 
-// Факты о программах. extras: id → { conditions, materials } (data/conditions и data/materials).
+// Факты о программах. extras: id → { conditions, ruleNotes, materials } (data/conditions и data/materials).
+// Заметки идут в требования каждой программы; условия и документы — только подробным.
 export function chatPrograms(req, { index, details }, extras = new Map(), today = todayIso()) {
   const { ids, detailed } = chatProgramIds(req, index);
   return ids.map((id) => {
@@ -147,7 +150,7 @@ export function chatPrograms(req, { index, details }, extras = new Map(), today 
       },
       coverage: coverageLine(program.coverage ?? {}),
       ...(extra.coverageNote ? { money: extra.coverageNote } : {}),
-      requirements: requirementLines(program.eligibility),
+      requirements: requirementLines(program.eligibility, extras.get(id)?.ruleNotes),
     };
     if (detailed.includes(id)) {
       const { conditions = [], materials = [] } = extras.get(id) ?? {};
@@ -344,8 +347,8 @@ export async function chat({ body, ip, now = new Date() }, { loadData, extraFor,
   const data = await loadData();
   if (!data) return { status: 503, json: { error: 'off' } };
   const today = todayIso(now);
-  const { detailed } = chatProgramIds(req, data.index);
-  const extras = new Map(await Promise.all(detailed.map(async (id) => [id, (await Promise.resolve().then(() => extraFor(id)).catch(() => null)) ?? {}])));
+  const { ids } = chatProgramIds(req, data.index);
+  const extras = new Map(await Promise.all(ids.map(async (id) => [id, (await Promise.resolve().then(() => extraFor(id)).catch(() => null)) ?? {}])));
   const input = buildChatInput(req, chatPrograms(req, data, extras, today), today);
   // Ответы не кэшируем: в вопросе могут быть личные сведения.
   if (limiter.allow(ip) || !deviceLimiter.allow(req.deviceId)) return { status: 429, json: { error: 'rate' } };

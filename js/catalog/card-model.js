@@ -25,11 +25,15 @@ const FIELD_TITLES = {
 // Подпись ассистента помечается прямо в строке. Человек, решающий по
 // карточке, вправе знать, что страницу читала модель, а не человек, —
 // иначе доверие к строке было бы взято взаймы.
-export function notLimitedItems(program, fields) {
+//
+// Заметки приезжают с файлом условий (notes). Из правила берём их только
+// ради старой копии индекса в кэше: там они ещё лежат внутри.
+export function notLimitedItems(program, fields, notes) {
   return fields.map((field) => {
     const title = FIELD_TITLES[field] ?? field;
     const rule = program.eligibility?.[field];
-    const line = rule?.note ? `${title}: ${rule.note}` : `${title}: не ограничено`;
+    const note = notes?.[field] ?? rule?.note;
+    const line = note ? `${title}: ${note}` : `${title}: не ограничено`;
     return rule?.checkedBy === 'assistant' ? `${line} (проверил ассистент)` : line;
   });
 }
@@ -53,7 +57,7 @@ export function extraFor(details, id) {
   const entry = details?.programs?.[id];
   if (!entry) return null;
   const list = details.conditions?.[id];
-  return { ...entry, textConditions: list, conditionsPending: list === undefined };
+  return { ...entry, textConditions: list, ruleNotes: details.ruleNotes?.[id], conditionsPending: list === undefined };
 }
 
 export function cardModel({ program, verdict, deadline }, extra, today) {
@@ -119,7 +123,7 @@ export function cardModel({ program, verdict, deadline }, extra, today) {
   ].filter((s) => hasDetails && s.items.length);
 
   const attested = verdict.status !== 'no' && verdict.attested?.length
-    ? notLimitedItems(program, verdict.attested)
+    ? notLimitedItems(program, verdict.attested, extra?.ruleNotes)
     : [];
 
   const checked = extra?.source?.lastVerified;

@@ -59,20 +59,24 @@ export function loadDocument(code) {
 // чтобы второе раскрытие не начало вторую загрузку.
 const conditions = new Map();
 
-// Список условий программы или null, если файл не приехал. null отличается
-// от пустого списка: пустой значит «условий нет», null — «ещё не знаем», и
-// карточка не должна выдавать второе за первое.
-export function loadConditions(id) {
+function loadConditionsFile(id) {
   if (!conditions.has(id)) {
     conditions.set(
       id,
-      loadJson(`data/conditions/${encodeURIComponent(id)}.json`)
-        .then((data) => data.textConditions ?? [])
-        .catch(() => null),
+      loadJson(`data/conditions/${encodeURIComponent(id)}.json`).catch(() => null),
     );
   }
   return conditions.get(id);
 }
+
+// Список условий программы или null, если файл не приехал. null отличается
+// от пустого списка: пустой значит «условий нет», null — «ещё не знаем», и
+// карточка не должна выдавать второе за первое.
+export const loadConditions = (id) =>
+  loadConditionsFile(id).then((data) => data && (data.textConditions ?? []));
+
+// Заметки под правилами («ограничения нет» и подробности) из того же файла.
+export const loadRuleNotes = (id) => loadConditionsFile(id).then((data) => data?.ruleNotes ?? {});
 
 // Файл условий не приехал: забываем неудачную попытку, иначе «Повторить»
 // вернёт тот же null из памяти и ничего не перезапросит.

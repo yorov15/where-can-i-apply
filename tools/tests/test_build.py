@@ -132,7 +132,7 @@ class TestIndexEntry(unittest.TestCase):
         ]
         self.assertTrue(index_entry(program)["hasDocuments"])
 
-    def test_no_limit_flag_and_note_both_reach_the_site(self):
+    def test_no_limit_flag_stays_in_index_and_note_travels_with_the_card(self):
         # Без флага движок не отличит «человек проверил, требования нет»
         # от «не знаем» — и карточка снова станет жёлтой.
         program = json.loads(json.dumps(PROGRAM))
@@ -151,7 +151,9 @@ class TestIndexEntry(unittest.TestCase):
         self.assertNotIn("checkedAt", entry["eligibility"]["age"])
         # Заметка — это и есть информация: без неё карточка говорила
         # «не ограничивает: возраст», и человек читал это как «данных нет».
-        self.assertEqual(entry["eligibility"]["age"]["note"], "длинная заметка человека")
+        # Читает её только раскрывший карточку, поэтому она едет с условиями.
+        self.assertNotIn("note", entry["eligibility"]["age"])
+        self.assertEqual(conditions_entry(program)["ruleNotes"], {"age": "длинная заметка человека"})
 
 
 class TestBuildIndex(unittest.TestCase):
@@ -421,6 +423,18 @@ class TestDetails(unittest.TestCase):
             {"ru": "без тегов"},
         ])
         self.assertEqual(len(text.strip().splitlines()), 4)
+
+    def test_rule_notes_read_back_from_the_conditions_file(self):
+        program = self.tagged()
+        program["eligibility"]["gpa"] = {"noLimit": True, "evidence": None, "note": "балл не называют"}
+        text = conditions_text(conditions_entry(program))
+        self.assertEqual(json.loads(text)["ruleNotes"], {"gpa": "балл не называют"})
+        self.assertEqual(len(json.loads(text)["textConditions"]), 2)
+
+    def test_card_without_notes_keeps_the_old_file_shape(self):
+        entry = conditions_entry(self.tagged())
+        self.assertNotIn("ruleNotes", entry)
+        self.assertNotIn("ruleNotes", conditions_text(entry))
 
     def test_conditions_limit_is_smaller_than_details_limit(self):
         # Один файл условий — это одна карточка, а не каталог: предел должен

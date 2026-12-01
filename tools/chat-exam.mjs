@@ -37,10 +37,12 @@ export function caseBody(item, deviceId = randomUUID()) {
 export function caseInput(item, today = todayIso()) {
   const req = chatInput(caseBody(item, '00000000-0000-4000-8000-000000000000'));
   if (!req) return null;
-  const extras = new Map(chatProgramIds(req, data.index).detailed.map((id) => {
+  const extras = new Map(chatProgramIds(req, data.index).ids.map((id) => {
     const file = (dir) => `../data/${dir}/${id}.json`;
+    const card = existsSync(path(file('conditions'))) ? read(file('conditions')) : {};
     return [id, {
-      conditions: existsSync(path(file('conditions'))) ? read(file('conditions')).textConditions ?? [] : [],
+      conditions: card.textConditions ?? [],
+      ruleNotes: card.ruleNotes,
       materials: existsSync(path(file('materials'))) ? read(file('materials')).items ?? [] : [],
     }];
   }));

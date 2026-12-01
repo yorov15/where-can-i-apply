@@ -9,7 +9,7 @@ import { createDeviceLimiter } from '../api/_mentor-core.js';
 // Ядро чата с Nero (М4) на настоящих данных: kaist, auca, aalto-finland.
 const read = (path) => JSON.parse(readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8'));
 const data = { index: read('index.json'), details: read('details.json') };
-const extra = (id) => ({ conditions: read(`conditions/${id}.json`).textConditions, materials: read(`materials/${id}.json`).items });
+const extra = (id) => { const card = read(`conditions/${id}.json`); return { conditions: card.textConditions, ruleNotes: card.ruleNotes, materials: read(`materials/${id}.json`).items }; };
 const extras = new Map(['kaist', 'auca', 'aalto-finland'].map((id) => [id, extra(id)]));
 const TODAY = '2026-11-27';
 const DEVICE = '00000000-0000-4000-8000-000000000001';
