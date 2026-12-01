@@ -1,0 +1,194 @@
+{
+  "id": "franklin-marshall-college",
+  "status": "published",
+  "name": {
+    "ru": "Franklin & Marshall — принятым иностранцам закрывают нужду на четыре года",
+    "orig": "Franklin & Marshall College — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Принятым иностранцам закрывают 100% посчитанной нужды на все четыре года в кампусе. Но помощь ограниченна: чем больше нужда, тем конкурснее приём, и подавать советуют раньше. Вклад семьи ожидается, часть пакета бывает кредитами и работой."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "If you're applying to F&M as an international student, you will be asked to follow the standard application procedures and also supply some additional information, including proof of proficiency in the English language."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": null
+        },
+        {
+          "test": "IELTS",
+          "min": null
+        },
+        {
+          "test": "DUOLINGO",
+          "min": null
+        },
+        {
+          "test": "PTE",
+          "min": null
+        }
+      ],
+      "evidence": "An English Proficiency Test Score is required for students whose native language is not English. We accept the following English Proficiency Tests: TOEFL (Test of English as a Foreign Language), IELTS (International English Language Testing System), Duolingo English Test (DET), or Pearson PTE Academic (PTEA)."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "we have been proudly test-optional for more than 30 years: when you apply to F&M, you choose whether or not to submit your standardized test (SAT or ACT) scores with your application."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Принятым иностранцам закрывают 100% посчитанной нужды на все четыре года в кампусе. Расчёт держится на вкладе семьи и данных, поданных до приёма.",
+      "evidence": "If you're admitted to F&M, we will meet 100% of your institutionally determined financial need for all four years on campus based upon your family contribution and the information provided to F&M prior to admission.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Помощь щедрая, но ограниченная. Чем выше нужда, тем конкурснее приём — это отдельное условие, а не скрытое.",
+      "evidence": "Please keep in mind that while the amount of aid is generous, it is also limited. If you require a high level of aid, the admission process becomes more competitive.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Вклад семьи ожидается: минимум 1 550 долларов от студента в первый год и по 2 150 долларов в каждый из следующих трёх лет.",
+      "evidence": "A minimum student earning contribution of $1,550 is expected in the first academic year. A minimum contribution of $2,150 will be expected for each of the next three (3) academic years.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Помощь бывает трёх видов: гранты и стипендии, кредиты и работа.",
+      "evidence": "Financial aid typically comes in three forms: grants and scholarships, loans, and work-study.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Если поступил без помощи в первый год, позже её уже не дадут. Просить нужно до приёма.",
+      "evidence": "If you're admitted to F&M without financial aid in your first year, you will not be eligible for financial assistance in subsequent years.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Иностранцы просят помощь через CSS Profile (цикл Fall 2027/Spring 2028) или через International Aid Form.",
+      "evidence": "If you intend to apply for financial aid as an international student, you will need to submit the CSS Profile (Fall 2027/Spring 2028) or the International Aid Form",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "CSS Profile платный: 25 долларов за первую заявку и 16 за каждую следующую. Если доход родителей ниже 100 000 долларов, плату снимают.",
+      "evidence": "The first application is $25. Reports to additional schools are $16 each.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сертификат по английскому нужен, если английский не родной. Освобождают тех, кто не меньше трёх лет учился в школе с обучением на английском, и выпускников IB с нужным баллом по английскому.",
+      "evidence": "You will not be required to complete a language proficiency exam if: English is your native language You've been studying at a school for at least 3 years where the main language of instruction in all courses is English",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "SAT и ACT необязательны: колледж уже больше 30 лет без обязательных тестов. Не подавать баллы не вредит приёму.",
+      "evidence": "we have been proudly test-optional for more than 30 years: when you apply to F&M, you choose whether or not to submit your standardized test (SAT or ACT) scores with your application.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Обычный срок подачи — 15 января, решение до 1 апреля. Ранние туры: 15 ноября и 15 января.",
+      "evidence": "Regular Decision Deadline January 15 (Notified by April 1)",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.fandm.edu/apply/international-student-admission/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один колледж: Franklin & Marshall College, штат Пенсильвания"
+    }
+  },
+  "source": {
+    "url": "https://www.fandm.edu/financial-aid",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.fandm.edu/financial-aid",
+        "contentHash": "sha256:dd13da1e46f47a9fa4760c47bbde609369baa11688d5f93fd4481f5153bcb975"
+      },
+      {
+        "url": "https://www.fandm.edu/apply/international-student-admission/index.html",
+        "contentHash": "sha256:884c4e3b7e6dd12d216d2ad524c9d90de44dc2c1a2bf06749530810065d3f583"
+      },
+      {
+        "url": "https://www.fandm.edu/financial-aid/apply.html",
+        "contentHash": "sha256:b4e0d3341e9b6fc94d6b9ff51839f39d62c32a860ff6a3f6df337ee8090c9779"
+      }
+    ]
+  }
+}
