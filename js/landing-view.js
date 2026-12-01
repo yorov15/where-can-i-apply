@@ -57,10 +57,10 @@ export function topCountries(programs, limit = 12) {
   return [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit);
 }
 
-export function paintLanding(root, { programs, today, done = false }) {
+export function paintLanding(root, { programs, today, done = false, planned = false }) {
   for (const cta of root.querySelectorAll('[data-landing-cta]')) {
-    cta.textContent = done ? 'Открыть результаты' : 'Начать бесплатно';
-    cta.setAttribute('href', done ? '#programs' : '#signup');
+    cta.textContent = planned ? 'Открыть мой план' : done ? 'Открыть результаты' : 'Создать аккаунт';
+    cta.setAttribute('href', planned ? '#plan' : done ? '#programs' : '#signup');
   }
   if (!programs?.length) return;
   root.querySelector('[data-landing-line]').textContent = catalogLine(programs);

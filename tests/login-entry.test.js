@@ -14,6 +14,8 @@ test('пустой адрес — лендинг, пока нет ни целе�
   assert.equal(isLanding('', { ...none, hasGoals: true }), false);
   assert.equal(isLanding('', { ...none, hasWorks: true }), false);
   assert.equal(isLanding('#programs', none), false);
+  // «О Nerio» — тот же лендинг для тех, у кого план уже есть.
+  assert.equal(isLanding('#about', { ...none, hasGoals: true }), true);
 });
 
 test('экран аккаунта живёт на #signup и #login', () => {
@@ -39,8 +41,8 @@ test('строка обещает аккаунт только вошедшему
 
 test('после входа: к плану, к списку, а нового — в анкету', () => {
   const ready = { enabled: true, user, ready: true };
-  assert.equal(afterLogin(ready, none), '#check');
-  assert.equal(afterLogin(ready, { ...none, hasAnswers: true }), '#programs');
+  assert.equal(afterLogin(ready, none), '#welcome');
+  assert.equal(afterLogin(ready, { ...none, hasAnswers: true }), '#welcome');
   assert.equal(afterLogin(ready, { ...none, hasAnswers: true, hasGoals: true }), '#plan');
   assert.equal(afterLogin(ready, { ...none, hasWorks: true }), '#plan');
   assert.equal(afterLogin(ready, { ...none, back: '#program/kaist' }), '#program/kaist');
@@ -121,7 +123,7 @@ test('index.html: лендинг открыт, экран аккаунта и в
   assert.equal((html.match(/data-landing-cta href="#signup"/g) ?? []).length, 2);
   assert.match(html, /data-login data-login-open href="#login">Войти</);
   assert.match(html, /href="\/api\/auth" data-google>/);
-  assert.match(html, /href="#check" data-guest>/);
+  assert.match(html, /href="#welcome" data-guest>/);
 });
 
 test('план пересобирается после загрузки программ и при пустом адресе', () => {

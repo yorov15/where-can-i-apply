@@ -61,6 +61,24 @@ body:is([data-screen=landing],[data-screen=auth]) .brand,.brand:has(+.tabbar[hid
 .auth-switch{margin:8px 0 0}
 .auth-note a,.auth-switch a{display:inline-block;padding:12px 4px;margin:-12px -4px;font-weight:700;color:var(--accent-text)}
 
+/* Экран после входа: один цветной шаг, остальные спокойные. */
+.welcome{max-width:760px;margin:0 auto}
+.welcome h2{margin:0;font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.welcome>p{margin:12px 0 0;max-width:60ch}
+.welcome-steps{display:grid;gap:16px;margin:32px 0 0;padding:0;list-style:none}
+.welcome-steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:24px;background:var(--surface);border:var(--b);border-radius:16px}
+.welcome-steps h3,.welcome-where{margin:0;font-size:20px;font-weight:800;line-height:1.2}
+.welcome-steps p{grid-column:1/-1;margin:0;max-width:56ch}
+.welcome-steps a{grid-column:1/-1;justify-self:start;margin-top:8px}
+.welcome-steps [data-state=now]{background:var(--mark);color:#141414;box-shadow:var(--sh2)}
+.welcome-mark{padding:0 8px;font-size:14px;font-weight:700;line-height:24px;border-radius:4px;background:var(--hover);color:var(--muted)}
+[data-state=now] .welcome-mark{background:#141414;color:var(--mark)}
+[data-state=done] .welcome-mark{background:var(--yes-bg);color:var(--yes)}
+.welcome-where{margin:48px 0 20px}
+.welcome dl{margin:0 0 32px}
+.welcome dd{margin:0}
+.welcome dt a{display:inline-block;padding:10px 0;margin:-10px 0;color:var(--accent-text)}
+
 body:is([data-screen=landing],[data-screen=auth]) .data-cleanup{display:none}
 body[data-screen=auth] .topbar [data-login]{display:none}
 

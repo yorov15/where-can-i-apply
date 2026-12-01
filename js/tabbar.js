@@ -12,7 +12,7 @@
 // то есть «Мой план», а у нового человека — главная, где вкладка не горит.
 export function activeTab(hash, home = null) {
   if (!hash) return home;
-  if (hash === '#start') return null;
+  if (['#start', '#welcome', '#about'].includes(hash)) return null;
   if (hash === '#me' || hash.startsWith('#me/') || hash === '#route/files') return 'me';
   for (const base of ['#plan', '#today', '#route']) {
     if (hash === base || hash.startsWith(`${base}/`)) return 'plan';

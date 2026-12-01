@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const source = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
 // Воркер грузится в песочнице с поддельными self, caches и fetch.
-function load({ cached = null, fetchImpl }) {
+function load({ cached = null, match = async () => cached, fetchImpl }) {
   const handlers = {};
   const stored = new Map();
   const cache = { put: async (req, res) => { stored.set(req.url, res); } };
@@ -18,9 +18,9 @@ function load({ cached = null, fetchImpl }) {
       clients: { claim: async () => {} },
     },
     caches: {
-      match: async () => cached,
+      match,
       open: async () => cache,
-      keys: async () => ['old', 'kuda-podat-v1'],
+      keys: async () => ['old', 'kuda-podat-v1', 'nerio-v2'],
       delete: async (key) => { stored.set(`deleted:${key}`, true); return true; },
     },
     fetch: fetchImpl,
@@ -71,11 +71,26 @@ test('чужие адреса и не-GET воркер не трогает', asy
   assert.equal(await ask(handlers, request('https://site.test/api', 'POST')), undefined);
 });
 
+test('вход и аккаунт воркер не трогает и в кэш не кладёт', async () => {
+  const { handlers, stored } = load({ cached: response('чужое'), fetchImpl: async () => response('x') });
+  for (const path of ['/api/account?do=status', '/api/account?do=data', '/api/auth']) {
+    assert.equal(await ask(handlers, request(`https://site.test${path}`)), undefined, path);
+  }
+  assert.equal(stored.size, 0);
+});
+
+test('медленный кэш не задерживает сеть', async () => {
+  const { handlers } = load({ match: () => new Promise(() => {}), fetchImpl: async () => response('свежее') });
+  assert.equal((await ask(handlers, request('https://site.test/js/main.js'))).body, 'свежее');
+});
+
 test('при активации чистятся чужие кэши, свой остаётся', async () => {
   const { handlers, stored } = load({ fetchImpl: async () => response('x') });
   let done;
   handlers.activate({ waitUntil: (p) => { done = p; } });
   await done;
   assert.equal(stored.get('deleted:old'), true);
-  assert.equal(stored.has('deleted:kuda-podat-v1'), false);
+  // В v1 лежат ответы аккаунта — этот кэш должен исчезнуть.
+  assert.equal(stored.get('deleted:kuda-podat-v1'), true);
+  assert.equal(stored.has('deleted:nerio-v2'), false);
 });

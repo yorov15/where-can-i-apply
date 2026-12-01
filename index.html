@@ -53,6 +53,7 @@
 <link rel="modulepreload" href="js/summary.js">
 <link rel="modulepreload" href="js/lib/format.js">
 <link rel="modulepreload" href="js/wording.js">
+<link rel="modulepreload" href="js/welcome-view.js">
 <link rel="modulepreload" href="js/card-model.js">
 <link rel="modulepreload" href="js/agenda.js">
 <link rel="modulepreload" href="js/lib/url.js">
@@ -158,7 +159,7 @@
       <h2>Узнай, куда за границу ты можешь подать документы</h2>
       <p data-landing-line>Университеты и стипендии за границей. Условия и сроки взяты с официальных сайтов программ.</p>
       <div class="land-actions">
-        <a class="button" data-landing-cta href="#signup">Начать бесплатно</a>
+        <a class="button" data-landing-cta href="#signup">Создать аккаунт</a>
         <a class="button button-quiet" href="#programs">Посмотреть программы</a>
       </div>
     </div>
@@ -200,8 +201,26 @@
 
   <section class="land-end" aria-labelledby="land-end">
     <h2 id="land-end">Начни с анкеты: пять шагов, и список готов</h2>
-    <a class="button" data-landing-cta href="#signup">Начать бесплатно</a>
+    <a class="button" data-landing-cta href="#signup">Создать аккаунт</a>
   </section>
+</section>
+
+<section id="first-steps" class="welcome" aria-labelledby="welcome-title" hidden>
+  <h2 id="welcome-title" data-welcome="title">С чего начать</h2>
+  <p data-welcome="lead"></p>
+  <ol class="welcome-steps">
+    <li data-welcome-step><h3>Ответь на вопросы</h3><span class="welcome-mark" data-welcome-mark></span><p>Гражданство, школа, оценки, экзамены. 2–3 минуты. Балл не знаешь? Пропусти.</p><a class="button" data-welcome-go href="#check">Ответить на вопросы</a></li>
+    <li data-welcome-step><h3>Выбери программы</h3><span class="welcome-mark" data-welcome-mark></span><p>Сверху те, куда ты проходишь по условиям. Нажми «В мой план» у той, что нравится.</p><a class="link-button" data-welcome-go href="#programs">Открыть программы</a></li>
+    <li data-welcome-step><h3>Делай по срокам</h3><span class="welcome-mark" data-welcome-mark></span><p>Сайт соберёт дела и сроки. Сделал дело, отметь его.</p><a class="link-button" data-welcome-go href="#plan">Открыть мой план</a></li>
+  </ol>
+  <h3 class="welcome-where">Где что лежит</h3>
+  <dl class="land-facts">
+    <dt><a href="#programs">Программы</a></dt><dd>Каталог, страны и условия. Здесь ты выбираешь, куда подавать.</dd>
+    <dt><a href="#plan">Мой план</a></dt><dd>Дела на неделю, сроки, эссе и портфолио.</dd>
+    <dt><a href="#me">Я</a></dt><dd>Аккаунт, анкета, файлы и настройки. Выйти тоже здесь.</dd>
+    <dt>Nero</dt><dd>ИИ-помощник. Объясняет условия и отвечает на вопросы по твоему плану.</dd>
+  </dl>
+  <a class="link-button" href="#about">Что такое Nerio</a>
 </section>
 
 <section id="auth" class="auth" aria-label="Вход и регистрация" hidden>
@@ -214,7 +233,7 @@
       <p class="auth-note">Пароль придумывать не нужно. Google передаст нам имя и почту. <a href="privacy.html">Что мы храним</a></p>
       <p class="auth-or"><span>или</span></p>
     </div>
-    <a class="link-button" href="#check" data-guest>Продолжить без аккаунта</a>
+    <a class="link-button" href="#welcome" data-guest>Продолжить без аккаунта</a>
     <p class="auth-note">Без аккаунта ответы остаются только на этом устройстве.</p>
     <p class="auth-switch" data-login><span data-auth="ask">Уже есть аккаунт?</span> <a data-auth="switch" href="#login">Войти</a></p>
   </div>
@@ -480,6 +499,8 @@
 <footer class="site-footer">
   <nav aria-label="О сайте">
     <a href="programs/">Университеты и стипендии</a>
+    <a href="#about">О Nerio</a>
+    <a href="#welcome">С чего начать</a>
     <a href="faq.html">Вопросы и ответы</a>
     <a href="glossary.html">Словарь приёма</a>
     <a href="opportunities.html">Конкурсы и олимпиады</a>

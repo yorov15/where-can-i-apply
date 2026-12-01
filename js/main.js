@@ -24,7 +24,8 @@ import { buildCombinedRoute } from './route-combined.js';
 import { renderRoute } from './route-view.js';
 import { createAccount, SYNC_META_KEY } from './account.js';
 import { renderAccount, loginNote } from './account-view.js';
-import { LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './login-entry.js';
+import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './login-entry.js';
+import { paintWelcome } from './welcome-view.js';
 import { paintLanding } from './landing-view.js';
 import { interviewLive } from './interview-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from './config.js';
@@ -84,6 +85,7 @@ const todayBody = document.getElementById('today-body');
 const startScreen = document.getElementById('start');
 const landingScreen = document.getElementById('landing');
 const authScreen = document.getElementById('auth');
+const welcomeScreen = document.getElementById('first-steps');
 let guidedStart=false;
 try { guidedStart=sessionStorage.getItem('nerio-guided-start')==='1'; } catch { /* подсказки доступны и без хранилища */ }
 
@@ -137,6 +139,8 @@ function showScreen(name) {
   startScreen.hidden=name!=='start';
   landingScreen.hidden = name !== 'landing';
   authScreen.hidden = name !== 'auth';
+  welcomeScreen.hidden = name !== 'welcome';
+  if (name === 'welcome') renderWelcome();
   if (name === 'landing') renderLanding();
   if (name === 'auth') renderAuth(previous !== 'auth');
   if(name==='start'){
@@ -177,6 +181,7 @@ const PROGRAM_PREFIX = '#program/';
 function screenFromHash() {
   if (location.hash === '#start') return 'start';
   if (isAuth(location.hash)) return 'auth';
+  if (location.hash === '#welcome') return 'welcome';
   if (isLanding(location.hash, owned())) return 'landing';
   if (location.hash === '#route' || location.hash.startsWith('#route/')) return 'route';
   if (location.hash === '#profile') return 'profile';
@@ -198,7 +203,11 @@ function programIdFromHash() {
 function owned() {
   return { hasGoals: routeState.goals.length > 0, hasWorks: Boolean(routeState.portfolio?.experiences?.length), hasAnswers: profileReady(readForm(form)) };
 }
-function renderLanding() { paintLanding(landingScreen, { programs, today, done: owned().hasAnswers }); }
+function renderLanding() {
+  const { hasAnswers, hasGoals, hasWorks } = owned();
+  paintLanding(landingScreen, { programs, today, done: hasAnswers, planned: hasGoals || hasWorks });
+}
+function renderWelcome() { paintWelcome(welcomeScreen, { user: account.state().user, ...owned() }); }
 function renderAuth(opened = false) {
   const state = account.state();
   paintAuth(authScreen, location.hash, { note: authNote, waiting: Boolean(state.user) || (!accountKnown && signedBefore()), off: accountKnown && !state.enabled });
@@ -206,11 +215,13 @@ function renderAuth(opened = false) {
 }
 // Вошедшему лендинг и экран входа не нужны: ведём к плану, списку или анкете.
 function leaveAuth(state) {
+  // «О Nerio» человек открыл сам: с него не уводим.
+  if (location.hash === ABOUT) return;
   if (document.body.dataset.screen !== 'landing' && document.body.dataset.screen !== 'auth') return;
   const to = afterLogin(state, { back: session.get(LOGIN_BACK_KEY), ...owned() });
   if (!to) return;
   session.set(LOGIN_BACK_KEY, null);
-  if (to === '#check') setGuidedStart(true);
+  if (to === '#welcome') setGuidedStart(true);
   history.replaceState(null, '', toInternal(to));
   syncScreen();
 }
@@ -1122,6 +1133,7 @@ function onAccount() {
   const state = account.state();
   paintLogin(document, state, { known: accountKnown, hint: signedBefore() });
   if (!authScreen.hidden) renderAuth();
+  if (!welcomeScreen.hidden) renderWelcome();
   leaveAuth(state);
 }
 account.subscribe(onAccount);

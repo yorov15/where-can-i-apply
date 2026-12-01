@@ -7,8 +7,10 @@ export const NOTE_OUT = 'Без аккаунта ответы остаются �
 export const NOTE_IN = 'Ответы и план сохраняются в твоём аккаунте.';
 
 export const isAuth = hash => hash === '#signup' || hash === '#login';
-// Пустой адрес — лендинг, пока в браузере нет ни целей, ни работ.
-export const isLanding = (hash, { hasGoals, hasWorks }) => hash === '' && !hasGoals && !hasWorks;
+// Пустой адрес — лендинг, пока в браузере нет ни целей, ни работ. #about
+// показывает его всем: у кого есть план, тот иначе лендинга не увидит.
+export const ABOUT = '#about';
+export const isLanding = (hash, { hasGoals, hasWorks }) => hash === ABOUT || (hash === '' && !hasGoals && !hasWorks);
 
 // known — сервер уже ответил; hint — раньше здесь входили. До ответа ссылку
 // видит тот, кто не входил: иначе она появлялась бы с задержкой.
@@ -22,11 +24,11 @@ export const safeBack = saved => (typeof saved === 'string' && /^#[\w/%.:~-]+$/.
 
 // Человек с аккаунтом оказался на лендинге или на экране входа: куда его
 // вести. null — ждём, пока сайт сверит план с аккаунтом.
-export function afterLogin(state, { back = null, hasGoals, hasWorks, hasAnswers }) {
+export function afterLogin(state, { back = null, hasGoals, hasWorks }) {
   if (!state?.user) return null;
   if (state.ask || state.error) return '#me';
   if (!state.ready) return null;
-  return safeBack(back) ?? (hasGoals || hasWorks ? '#plan' : hasAnswers ? '#programs' : '#check');
+  return safeBack(back) ?? (hasGoals || hasWorks ? '#plan' : '#welcome');
 }
 
 const AUTH_TEXT = {

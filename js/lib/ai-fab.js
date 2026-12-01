@@ -5,7 +5,7 @@
 // На анкете, лендинге и экране входа кнопка мешала бы главному действию.
 // nero — открыта вкладка Nero: чат уже на экране, а кнопка закрывала бы «Отправить».
 export function fabShown({ screen, enabled = true, nero = false }) {
-  return enabled && !nero && Boolean(screen) && !['profile', 'start', 'landing', 'auth'].includes(screen);
+  return enabled && !nero && Boolean(screen) && !['profile', 'start', 'welcome', 'landing', 'auth'].includes(screen);
 }
 
 // Быстрые кнопки над чатом. program — открыта страница программы (#program/…):

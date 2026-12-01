@@ -38,6 +38,7 @@ test('homeHash: куда вести с пустого адреса', () => {
   assert.equal(homeHash({ hasAnswers: true, hasGoals: false }), '#programs');
   assert.equal(homeHash({ hasAnswers: true, hasGoals: true }), '');
   assert.equal(homeHash({ hasAnswers: false, hasGoals: true }), '');
+  assert.equal(homeHash({ hasAnswers: false, hasGoals: false, signedIn: true }), '#welcome');
 });
 
 test('запасные ветки: неизвестный материал, лишний хвост цели, косые черты на конце', () => {
