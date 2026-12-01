@@ -120,6 +120,23 @@
       "evidence": "Online Application → Required Document Submission → Qualification Evaluation → Screening → Admission Decision → Additional Document Submission → Registration → Acceptance Letter → Course Registration → Semester Starts",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Иностранец подаёт аттестат и транскрипт за все годы школы. Документы, выданные за пределами Кореи, заверяют в корейском консульстве или апостилем.",
+      "evidence": "The transcripts and diplomas (and other documents, if required) issued by high schools outside of Korea must be certified by a consular officer at a Korean Consulate in the country where the school is located. Documents from a member nation of the Apostille Convention may be authenticated with an Apostille.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 150 000 вон; отдельно платёжный сбор онлайн-платформы Jinhakapply 8 000 вон.",
+      "evidence": "Application fee : 150,000 Won",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 150000,
+        "currency": "KRW",
+        "evidence": "Application fee : 150,000 Won"
+      }
     }
   ],
   "deadline": {
@@ -142,30 +159,34 @@
     "pages": [
       {
         "url": "https://www.hongik.ac.kr/en/admissions/admissions-guide.do",
-        "contentHash": "sha256:40b4ab592a192a4b3391190ac9c701d27557d1e8140c36f6a5d9889c45747fd1"
+        "contentHash": "sha256:363ddfb9daf163cef5afde1f8ae8d235b942d4cd5336377ff489feae8e95f51c"
       },
       {
         "url": "https://www.hongik.ac.kr/en/admissions/apply.do",
-        "contentHash": "sha256:625fa0d6b2666148d04bd06f7273fec69eaa51772372d7ade2c3487ee2bec790"
+        "contentHash": "sha256:6e4531d20471706c39475dfd94417b6b6c2b8579f35797ee66cd4e3359fbce93"
       },
       {
         "url": "https://www.hongik.ac.kr/en/academics/intro-faculty-detail.do",
-        "contentHash": "sha256:8e887d6f8b494c7a7e2a04eb6007f1fc2ab6b86073c238e82e126780ae1ec6e0"
+        "contentHash": "sha256:cf641aa5e2342a8c179c3b26f0db7eea75d42719d12e71630f1df7cee60d9ad9"
       },
       {
         "url": "https://www.hongik.ac.kr/en/academics/hongik-global-scholarship.do",
-        "contentHash": "sha256:c6c705c015cab290d738cf467aede665dc862e69c1bd410e5f36df6b544c3f6a"
+        "contentHash": "sha256:79068aec245072b8837fcbec58e83b527003119e9becb82ece01983142b749db"
       },
       {
         "url": "https://www.hongik.ac.kr/kr/admission/recruitment-is.do",
-        "contentHash": "sha256:37f70849297041a2f3b4ca9d2e5d00d698269264f6c321c9ab23fe120c51a3d2"
+        "contentHash": "sha256:08c79933bf3b814128ba96bcdd365bfc42b098b45793bead29647bc193fb1dcf"
+      },
+      {
+        "url": "https://www.hongik.ac.kr/kr/admission/recruitment-is.do?mode=download&articleNo=153270&attachNo=89407",
+        "contentHash": "sha256:fac889b985cb4bcb161b8c1250a4602df66f2dc7974550b1ba99226f808c237a"
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-01",
     "humanChecked": false
   }
 }
