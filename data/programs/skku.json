@@ -13,17 +13,17 @@
     "medicine"
   ],
   "name": {
-    "ru": "Sungkyunkwan University (SKKU) — один из старейших вузов Кореи, есть английский трек, а для граждан Таджикистана — шанс на скидку 50% платы",
+    "ru": "Sungkyunkwan University (SKKU) — один из старейших вузов Кореи, есть английский трек и стипендии по итогам отбора",
     "orig": "Sungkyunkwan University"
   },
   "hostCountry": "KR",
   "level": "bachelor",
   "coverage": {
-    "tuition": null,
+    "tuition": false,
     "living": null,
     "travel": null,
     "note": {
-      "ru": "Полного покрытия по умолчанию нет. Скидка при поступлении 10–100% платы по итогам отбора; за язык на первый семестр: TOPIK 6 или IELTS 8,0 / TOEFL iBT 5,5 (по новой шкале) — 100% платы, TOPIK 5 или IELTS 7,0 / TOEFL 5,0 — 50%. Таджикистан входит в список стран стипендии Global Leader (тип A): 50% платы на все 8 семестров при среднем балле от 3,5; номинируют из сильнейших первокурсников, гарантии нет. Лучшим отбирают Samsung Global Sungkyun: вся плата, 3,4 млн вон в семестр на содержание и приоритет в общежитии. Дорогу не покрывают"
+      "ru": "Полного покрытия по умолчанию нет. Стипендии назначают по итогам приёма, без отдельной заявки. SKKU Global Leader (тип A) — для стран из списка OECD DAC, включая Таджикистан; для критериев B/C гид называет 50% платы. Samsung Global Sungkyun (тип A) — вся плата в пределах нормативного срока плюс 3 400 000 вон в семестр на содержание и приоритет в общежитии. За язык на первый семестр: IELTS 8,0 / TOEFL iBT 5,5 — 100% платы, IELTS 7,0 / TOEFL 5,0 — 50%. Дорогу не покрывают"
     }
   },
   "eligibility": {
@@ -41,10 +41,7 @@
       "checkedAt": "2026-09-26",
       "note": "страна школы не ограничена: подходит школа любой страны"
     },
-    "schoolYears": {
-      "notMeasured": true,
-      "evidence": "you must have completed more than twelve years of elementary to secondary education"
-    },
+    "schoolYears": null,
     "graduationYear": {
       "notMeasured": true,
       "evidence": "Applicants who graduated from high school ( or expected to graduate before M a r . 2 0 2 7 )"
@@ -141,32 +138,26 @@
       "kind": "money"
     },
     {
-      "ru": "Скидка при поступлении — от 10 до 100% платы по итогам отбора, отдельной заявки нет; результат сообщают в день объявления итогов (только на первый семестр).",
-      "evidence": "10-100% of Dues (including entrance fee) will be waived for remarkable freshmen",
-      "field": null,
-      "kind": "money"
-    },
-    {
       "ru": "Скидка за язык, только на первый семестр: TOPIK 6 (или курс 6 в Sungkyun Language Institute) — 100% платы, TOPIK 5 — 50%; для выпускников зарубежных школ. Английский: IELTS 8,0 / TOEFL iBT 5,5 по новой шкале — 100%, IELTS 7,0 / TOEFL iBT 5,0 — 50%.",
       "evidence": "IELTS 8 . 0 / TOEFL iBT 5 . 5 ( 110 for tests taken before Jan 21 , 2026 ) or higher : 100 % tuition waiver",
       "field": "language",
       "kind": "money"
     },
     {
-      "ru": "Стипендия SKKU Global Leader (тип A): для граждан стран из списка помощи развитию ОЭСР, где в SKKU учатся трое и меньше; Таджикистан в списке 2027 года есть. Номинируют среди лучших первокурсников, отдельной заявки нет, собеседование возможно. Список пересматривают каждый год.",
-      "evidence": "Yemen, Jordan, Iraq, Tajikistan, Turkmenistan",
+      "ru": "Таджикистан входит в список стран для стипендии SKKU Global Leader (тип A) — стипендию номинируют по итогам приёма, отдельной заявки нет.",
+      "evidence": "Cook Islands, Kyrgyzstan, Tajikistan, Tonga, Pakistan, Palau, Fiji, Philippines, Republic of Korea",
       "field": "citizenship",
       "kind": "money"
     },
     {
-      "ru": "Global Leader (тип A) даёт 50% платы на 4 года (8 семестров), но при условии: минимум 12 кредитов в семестре (9 перед последним) и средний балл от 3,5 без единой F. Дважды не выполнил — стипендию снимают.",
-      "evidence": "Completion of at least 12 credits in the previous semester (9 credits for semester previous to the final semester) with a GPA of 3.5 or higher (without any F grades)",
+      "ru": "Стипендия Global Leader (критерий C, 50% платы) продлевается, если брать не меньше 12 кредитов за прошлый семестр (9 — в предвыпускном) и держать GPA 3,5 без F.",
+      "evidence": "Taking 12 credits or more for the previous semester ( 9 credits for semester previous to the final semester ) and getting an GPA of 3 . 5 or higher ( excluding F grades )",
       "field": "gpa",
       "kind": "must"
     },
     {
-      "ru": "Samsung Global Sungkyun: номинируют лучших первокурсников по итогам отбора, отдельной заявки нет. Полная плата за 8 семестров, 3,4 млн вон в семестр на содержание, приоритет в общежитии. Условие — средний балл от 3,7 (в первых двух семестрах от 3,5).",
-      "evidence": "Full Dues for 4 academic years (8 semesters, including Entrance fee)",
+      "ru": "Samsung Global Sungkyun (тип A): вся плата в пределах нормативного срока обучения. Нужно брать не меньше 12 кредитов и держать GPA 3,7 без F (в 1-м и 2-м семестрах — 3,5).",
+      "evidence": "TYPE A • Full Dues within the regular study period Student should meet one of the following ①, ② : ➀ Student should take at least 12 credits (taking 9 credits is only allowed for the 7 th semester) and achieve GPA of 3.7 or above without any \"F\" grade (In case of 1 st and 2 nd semester : GPA of 3.5 or above)",
       "field": null,
       "kind": "money"
     },
@@ -181,18 +172,6 @@
       "evidence": "It is impossible to modify or withdraw application after the payment.",
       "field": null,
       "kind": "must"
-    },
-    {
-      "ru": "Министерство образования Кореи пишет в своём FAQ, что иностранец должен иметь больше двенадцати лет школы. В Таджикистане школа одиннадцатилетняя. Засчитают ли такой аттестат, источник не говорит: спроси вуз или посольство до подачи.",
-      "evidence": "you must have completed more than twelve years of elementary to secondary education",
-      "field": "schoolYears",
-      "kind": "note"
-    },
-    {
-      "ru": "Правила приёма иностранцев корейские вузы устанавливают каждый сам — министерство прямо отсылает спрашивать вуз. Значит про одиннадцать лет школы отвечает приёмная комиссия письмом, и спросить надо до оплаты взноса.",
-      "evidence": "decided differently by each university, so you will then need to contact universities directly",
-      "field": "schoolYears",
-      "kind": "note"
     },
     {
       "ru": "Онлайн-заявка (Application)",
@@ -274,31 +253,27 @@
     "url": "https://admission-global.skku.edu/eng/grad/scholarship_undergrad.html",
     "pages": [
       {
-        "url": "https://admission-global.skku.edu/eng/grad/scholarship_undergrad.html",
-        "contentHash": "sha256:7a93b4a4b1ccec1447cf94d57f004bf49b407cadc50108daf4c4087de42729bb"
+        "url": "https://admission-global.skku.edu/eng/undergraduate_view.html?idx=59072",
+        "contentHash": "sha256:779b3bdd0b738550bf92300b75df180f9007c9e8986898700790252f0e00cb4e"
+      },
+      {
+        "url": "https://admission-global.skku.edu/common/download.php?fpath=board/20261104163812E4JXRE.pdf&fname=%5BEN%5D+Undergraduate+Freshmen+Admission+Guide_2027+Spring.pdf",
+        "contentHash": "sha256:5ad2be22f0d8ea07d100034b402c53a0793aaffb9788d5bcc505b0eb8bb018de"
+      },
+      {
+        "url": "https://admission-global.skku.edu/eng/undergraduate_view.html?idx=59079",
+        "contentHash": "sha256:ec401d3a2af01599b8b7c50b70afcc05cee1398f7dac42fb1311df613067b404"
+      },
+      {
+        "url": "https://admission-global.skku.edu/eng/undergraduate_view.html?idx=59069",
+        "contentHash": "sha256:83cb04325e90c565462281cf8f184f7d4eb0f1df690c0751cc836a8316df01fd"
       },
       {
         "url": "https://www.skku.edu/eng/International/StudySKKU/Application.do",
         "contentHash": "sha256:41b49be348435110746dc8d2971b4259dfa2b66fcd51cec8b81d6ee1fe213ee0"
-      },
-      {
-        "url": "https://admission-global.skku.edu/bbs/filedown.php?bbsid=global_notice_re_eng&file_seq=11473",
-        "contentHash": "sha256:606c619335cde76f49933b2d0ec684fa499853623649f5e607f67973fd0bd82a"
-      },
-      {
-        "url": "https://admission-global.skku.edu/bbs/filedown.php?bbsid=global_notice_re_eng&file_seq=11413",
-        "contentHash": "sha256:2a3204db0a1ad346fd0c28cae75e7705cfad4052aa15516c238fb6fbdab3f328"
-      },
-      {
-        "url": "https://admission-global.skku.edu/eng/etc/bbs_list.html?bbsid=global_notice_re_eng&ctg_cd=&page=1&skey=&keyword=&mode=view&bltn_seq=53798",
-        "contentHash": "sha256:1a77a6e54aea7ab03a766cafc7017ae0ddd9825d1d8f9b68129cd277d6baf81e"
-      },
-      {
-        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-01",
     "humanChecked": false
   }
 }
