@@ -40,7 +40,7 @@
     },
     "graduationYear": {
       "notMeasured": true,
-      "evidence": "You must fulfil all graduation requirements for your diploma prior to the start of the academic year at TU Delft; it is not allowed to have results pending after 31 August."
+      "evidence": "You must have completed all admission requirements before the start of the academic year. It is not allowed to have results pending after 31 August."
     },
     "age": {
       "noLimit": true,
@@ -74,7 +74,7 @@
           "evidence": "TOEFL test reports obtained from January 21, 2026: A TOEFL iBT with an overall band score of 5 ."
         }
       ],
-      "evidence": "BSc programmes with language of instruction English: Aerospace Engineering, Computer Science and Engineering English Track, Earth, Climate and Technology (Applied Earth Sciences), Nanobiology"
+      "evidence": "English taught BSc programmes: Aerospace Engineering (English track), Computer Science and Engineering (English track), Earth, Climate and Technology, Nanobiology."
     },
     "exam": null
   },
@@ -99,13 +99,13 @@
     },
     {
       "ru": "Аттестат должен быть получен до начала учебного года: результатов, оставшихся несданными после 31 августа, быть не должно.",
-      "evidence": "You must fulfil all graduation requirements for your diploma prior to the start of the academic year at TU Delft; it is not allowed to have results pending after 31 August.",
+      "evidence": "You must have completed all admission requirements before the start of the academic year. It is not allowed to have results pending after 31 August.",
       "field": "graduationYear",
       "kind": "must"
     },
     {
       "ru": "Английский требуют только программы с английским языком обучения (Aerospace Engineering, Computer Science and Engineering English Track, Earth Climate and Technology, Nanobiology). Остальные бакалаврские программы читаются по-нидерландски.",
-      "evidence": "BSc programmes with language of instruction English: Aerospace Engineering, Computer Science and Engineering English Track, Earth, Climate and Technology (Applied Earth Sciences), Nanobiology",
+      "evidence": "English taught BSc programmes: Aerospace Engineering (English track), Computer Science and Engineering (English track), Earth, Climate and Technology, Nanobiology.",
       "field": "language",
       "kind": "note"
     },
@@ -141,7 +141,7 @@
     },
     {
       "ru": "Для бакалаврских программ на нидерландском языке нужен нидерландский на уровне додипломного VWO, и удовлетворить это требование надо до начала учёбы.",
-      "evidence": "A good command of the Dutch language is required. For the Dutch taught Bachelor programmes the entrance requirement is Dutch at pre-university VWO level.",
+      "evidence": "A good command of the Dutch language is required. The required proficiency level corresponds to Dutch VWO level.",
       "field": "language",
       "kind": "must"
     },
@@ -199,38 +199,38 @@
       "kind": "steps"
     },
     {
-      "ru": "Аттестат о среднем образовании: оригинал или заверенная копия на языке оригинала.",
-      "evidence": "Graduated: An original or *certified copy of your secondary school diploma (or certificate(s) in the original language.",
+      "ru": "Аттестат о среднем образовании: официальная копия на языке оригинала.",
+      "evidence": "Graduated: upload an official copy of your secondary school diploma (or certificate(s) in the original language.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Если вы ещё учитесь в школе (последний год), вместо аттестата приложите заверенную справку из школы о типе диплома (и профиле/специализации), который получите, если это не ясно из табеля.",
-      "evidence": "Provide a *certified statement from your school confirming the type of diploma (and profile / specialisation if applicable) you will obtain, if this is not already clear from the transcript you are uploading.",
+      "ru": "Если вы ещё учитесь в школе, вместо аттестата приложите официальную справку из школы о типе диплома (и профиле/специализации), который получите.",
+      "evidence": "Upload an official statement of enrollment from your school confirming the type of diploma (and profile / specialisation if applicable) you will obtain.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Заверенное подтверждение получения диплома: для зачисления при положительном решении оно обязательно; диплом должен быть получен до начала учебного года.",
-      "evidence": "While we can assess your initial eligibility based on the required documents, providing *certified proof of graduation is mandatory for your enrolment in case of a positive admission decision.",
+      "ru": "Подтверждение получения диплома, которое вуз может проверить: для зачисления при положительном решении оно обязательно; диплом должен быть получен до начала учебного года.",
+      "evidence": "While we can assess your initial eligibility based on the required documents, verifiable proof of graduation is mandatory for enrolment if you receive a positive admission decision.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Заверенный перевод аттестата, если он не на английском и не на нидерландском языке.",
-      "evidence": "If the diploma is in a language other than English or Dutch, a *certified translation is also required.",
+      "ru": "Перевод аттестата или справки из школы, если они не на английском и не на нидерландском языке.",
+      "evidence": "diploma / statement of enrollment is issued in a language other than English or Dutch, a translation is required.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Табель успеваемости (транскрипт) или список оценок: оригинал либо заверенная копия на языке оригинала; если ещё не выпустились — последний официальный табель.",
-      "evidence": "An original document or a certified copy of your final transcript or list of grades in the original language.",
+      "ru": "Табель успеваемости: официальная копия итогового табеля от школы; если ещё не выпустились — последний официальный табель.",
+      "evidence": "Graduated: Upload an official copy of your final secondary school transcript issued by your school / Education board. Not graduated yet: Upload an official copy of your most recent transcript issued by your school.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Заверенный перевод табеля, если он выдан не на английском и не на нидерландском языке.",
-      "evidence": "If your transcript is issued in a language other than English or Dutch, you must also provide a certified* translation.",
+      "ru": "Перевод табеля, если он выдан не на английском и не на нидерландском языке.",
+      "evidence": "If your transcript is issued in a language other than English or Dutch, a translation is required.",
       "field": null,
       "kind": "documents"
     },
@@ -247,8 +247,8 @@
       "kind": "documents"
     },
     {
-      "ru": "Сертификат английского языка — один из: TOEFL iBT (при регистрации указать институциональный код TU Delft 0031), IELTS (academic version), Cambridge Assessment English — FCE (только для нидерландских программ), C1 Advanced или C2 Proficiency.",
-      "evidence": "The following English language certificates are accepted: TOEFL iBT When registering for the test, indicate TU Delft's institutional code, 0031. If you have already taken the test and did not indicate TU Delft's institutional code, then check the test organisation's website on how to provide TU Delft access to your scores. IELTS (academic version) Cambridge Assessment English First Certificate in English (FCE) (only for Dutch taught programmes) C1 Advanced (Certificate of Advanced English) C2 Proficiency (Certificate of Proficiency in English)",
+      "ru": "Сертификат английского языка — один из: TOEFL iBT (при регистрации указать институциональный код TU Delft 0031), IELTS (academic version) или Cambridge Assessment English.",
+      "evidence": "The following English language certificates are accepted: TOEFL iBT When registering for the test, indicate TU Delft's institutional code, 0031. If you have already taken the test and did not indicate TU Delft's institutional code, then check the test organisation's website on how to provide TU Delft access to your scores. IELTS (academic version) Cambridge Assessment English",
       "field": null,
       "kind": "documents"
     },
@@ -303,46 +303,46 @@
     "pages": [
       {
         "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma",
-        "contentHash": "sha256:6941591308575f4e02ed25d838612c56776c87b579adcbafc115d35e163b937c"
+        "contentHash": "sha256:b09575db54fbf1291849f47ec0003494c1df1c504c2d51cde3a079a36a373882"
       },
       {
         "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements",
-        "contentHash": "sha256:e4f14bd72b7db8f9db11a6832e6046d10a15e35ff4f4960a61aeede37040a3ef"
+        "contentHash": "sha256:3ea6a1f93b223963bf756a328fd89ffa19f12832f159d3f62286e440eb669e26"
       },
       {
         "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/required-documents",
-        "contentHash": "sha256:5bd185d3c1be7b6792bba32039529c09fb94d4b602dc2454ea695239d5a0eeb5"
+        "contentHash": "sha256:2aff4a4eacf66316084b7354686fe3f76e7d5b0e24d05495e9224e39a2ba7805"
       },
       {
         "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/country-specific-requirements",
-        "contentHash": "sha256:77d3bb8d7503533037e391e8a51abfa1068b68080dba1f3da8d4e4b77cacd77f"
+        "contentHash": "sha256:654ee4cfa2dc482473ed846dcf111c27491419acea13f90a5b7c62161bc6b482"
       },
       {
         "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/application-procedure",
-        "contentHash": "sha256:4b84266e9038fb33e6e6151dab0c201c2497a9d96217f8578e08deaf0035dd03"
+        "contentHash": "sha256:0f0df8ee8c4dadf604a9194f7cdd6a9b236b934c3244f2b588e7d9ab72fb732f"
       },
       {
         "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/dates-deadlines",
-        "contentHash": "sha256:74eadf7126125ee02932f5f593a3e196368d2a15a91f4d33879fccb7829166e9"
+        "contentHash": "sha256:4bc0af430d493391711cab278496a94d938b61bde4ed3e4ae062047a528cace0"
       },
       {
         "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances",
-        "contentHash": "sha256:e6313da2f41217df13481b4862b082d9b65b55b8e69f6b255fcbf5f89bdd7cb3"
+        "contentHash": "sha256:4f84f1937665f04aad802946d79ab6c04c3604cb9a0a018853c2f31846cfbaf8"
       },
       {
         "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships",
-        "contentHash": "sha256:f2d7355e16e9dd00ed976635d00d70243f4f56f19cfea0db046715f639aed411"
+        "contentHash": "sha256:ab06923f2c1db29c83d47666ab19118d4628f25590cb7289379717855af37be6"
       },
       {
         "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/scholarships-from-other-providers",
-        "contentHash": "sha256:60a08c60cc6b84683d305837262eb1bef933bb4d1fd04721a25efcc2d791ace2"
+        "contentHash": "sha256:875bde46c3f9799eb90e1a2b674b7e21559eb2897a16559b31b2f47787bf6060"
       },
       {
         "url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/numerus-clausus-programmes",
-        "contentHash": "sha256:58c1942eef880c7b1123dd0fe190770b4c9dd99297729da79819e2b7f2f275bd"
+        "contentHash": "sha256:b5bbd873a2dd87aa06214d77fb78e7ea14c9de8951ef05a0732eecff78ca61bb"
       }
     ],
-    "lastVerified": "2026-09-30",
+    "lastVerified": "2026-12-01",
     "humanChecked": false
   }
 }

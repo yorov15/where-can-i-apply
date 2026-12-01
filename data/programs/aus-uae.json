@@ -52,7 +52,7 @@
     "gpa": {
       "scale": "PERCENT",
       "min": 85,
-      "evidence": "The minimum required average to apply for admission consideration is the equivalent of 85% or above in the final year of secondary school"
+      "evidence": "applicants must have an average equivalent to 85% or higher, depending on the education system, and as calculated by AUS, in each of the last three years of secondary education"
     },
     "language": {
       "anyOf": [
@@ -73,8 +73,8 @@
   },
   "textConditions": [
     {
-      "ru": "Минимальный средний балл для подачи — 85% за выпускной год (или лучшие два из трёх последних лет). Это ориентир: приём конкурсный, для части направлений планка выше.",
-      "evidence": "The minimum required average to apply for admission consideration is the equivalent of 85% or above in the final year of secondary school",
+      "ru": "Минимальный средний балл для подачи — 85% в каждом из последних трёх лет школы. Это ориентир: приём конкурсный, для части направлений планка выше.",
+      "evidence": "applicants must have an average equivalent to 85% or higher, depending on the education system, and as calculated by AUS, in each of the last three years of secondary education",
       "field": "gpa",
       "kind": "must"
     },
@@ -176,18 +176,18 @@
     "pages": [
       {
         "url": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
-        "contentHash": "sha256:cbe1b7cc4efe28ce6a7695e27529a8d923c93d25feaafaed30df341fc66a632c"
+        "contentHash": "sha256:85a23af8cde4209227ef04a4dc7c7d460335fb43d27dbe645f4ec4944f156ae8"
       },
       {
         "url": "https://www.aus.edu/admissions/bachelors-degrees/undergraduate-tuition-and-fees",
-        "contentHash": "sha256:5767255c2b20082a22ed445568c7c2f70038bfae2d9f53423c10f9dadaf5deac"
+        "contentHash": "sha256:41df327d41c811190e52f392b34894cc29b614101ee31952dc2237163b3e95b2"
       },
       {
         "url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
-        "contentHash": "sha256:9ada210edc06ba223f67b64cf78c6cba82a7b4410fc6e3cc79b291cba6eff241"
+        "contentHash": "sha256:eb84a0a441f965d5801e41ac024f4a1cc5a13903be2df14e8fa0e59d10a96937"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

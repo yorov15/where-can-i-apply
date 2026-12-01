@@ -62,7 +62,7 @@
         {
           "test": "IELTS",
           "min": 5.5,
-          "evidence": "IELTS 5.5 5.5 7.0"
+          "evidence": "IELTS 5.5 6.0 7.0"
         },
         {
           "test": "TOEFL_IBT",
@@ -137,7 +137,7 @@
     },
     {
       "ru": "Пороги для бакалавриата: IELTS 5.5; TOEFL IBT 72 (CBT 173, PBT 543).",
-      "evidence": "Required English Language Test Scores: Test Type BSc MSc PhD TOEFL IBT 72 72 95 TOEFL CBT 173 173 213 TOEFL PBT 543 543 627 IELTS 5.5 5.5 7.0",
+      "evidence": "Required English Language Test Scores: Test Type BSc MSc PhD TOEFL IBT 72 72 95 TOEFL CBT 173 173 213 TOEFL PBT 543 543 627 IELTS 5.5 6.0 7.0",
       "field": "language",
       "kind": "must"
     },
@@ -160,20 +160,14 @@
       "kind": "workaround"
     },
     {
-      "ru": "Вступительный экзамен - часть приёма на бакалавриат.",
-      "evidence": "Entrance Tests are part of the application process for Bachelor studies at Obuda University.",
+      "ru": "Вступительный экзамен — часть приёма на бакалавриат: экзамены и собеседования идут с марта по июнь.",
+      "evidence": "Entrance examinations and interviews begin in March and continue through June.",
       "field": "exam",
       "kind": "must"
     },
     {
-      "ru": "После проверки документов вуз открывает доступ к онлайн-вступительным тестам; по их итогам зачисляют на 1-й курс бакалавриата.",
-      "evidence": "During the application process, once your entry documents get verified positively by Obuda University, you will be given access to Entrance Test(s). They are online tests that enable us to assign you to an appropriate study path: entering 1st year of Bachelor studies.",
-      "field": "exam",
-      "kind": "must"
-    },
-    {
-      "ru": "Набор экзамена зависит от программы: бизнес - математика; информатика - математика, физика или информатика; инженерия - математика и физика; плюс устный экзамен.",
-      "evidence": "Level Program Specialisation(s) Entrance Exam Requirements BSc Business Administration and Management Digital manager Mathematics, Oral exam",
+      "ru": "Набор экзамена зависит от программы: бизнес — письменная математика; информатика и электротехника — математика и физика; экология — математика и физика, химия, биология или информатика; плюс устный экзамен.",
+      "evidence": "BSc Business Administration and Management Sport Innovation Written exam in Mathematics, Oral exam",
       "field": "exam",
       "kind": "note"
     },
@@ -202,7 +196,7 @@
     },
     {
       "ru": "Плата за обучение зависит от программы: в таблице отдельные колонки для граждан ЕЭП и вне ЕЭП.",
-      "evidence": "Level Program Specialisation(s) Tuition Fee/semester EU/EEA Non-EEA",
+      "evidence": "Level Programme Specialisation(s) Tuition Fee/semester EU/EEA Non-EEA",
       "field": null,
       "kind": "money"
     },
@@ -255,8 +249,8 @@
       "kind": "money"
     },
     {
-      "ru": "Срок подачи на осенний семестр - 31 мая; на странице указан 31 мая 2026 года.",
-      "evidence": "Fall Semester Application deadline: 31th May, 2026",
+      "ru": "Срок подачи на осенний семестр 2027 на странице записан с опечаткой, «3st May, 2027»: это 3 или 31 мая. Ориентируйся на 3 мая и уточни в приёмной.",
+      "evidence": "Fall Semester Application deadline: 3st May, 2027",
       "field": null,
       "kind": "steps"
     },
@@ -328,54 +322,54 @@
     "pages": [
       {
         "url": "https://uni-obuda.hu/how-to-apply/",
-        "contentHash": "sha256:1e9bb73e8de12edb6f81a085c4e69c51b94ad11761c962b7b7f13388a18a209e"
+        "contentHash": "sha256:67a5d31ff0f4b5e4b88d230fefc104eac8588a18bc292d58ee53b31a0831f887"
       },
       {
         "url": "https://uni-obuda.hu/application-deadlines/",
-        "contentHash": "sha256:da9fabd06eead4219bee3675c54e130a90b284703cac28a35199f7d765ff1795"
+        "contentHash": "sha256:678c4de6e7c572093a7586938af79ee22e49c5d58b6e46637f235ad5f6518209"
       },
       {
         "url": "https://uni-obuda.hu/required-documents/",
-        "contentHash": "sha256:b91aebfc0c88d0c3ac5e78522ed3a28bc346fa49f1d866dcce94d7115ea5f016"
+        "contentHash": "sha256:70fc217bec5c0b68082ddf6ddb9cdc68844cd24cfd692fc2d2fc3c62e1e25c84"
       },
       {
         "url": "https://uni-obuda.hu/entrance-tests/",
-        "contentHash": "sha256:3459528aaf9a1017163700fadd1253ab2b464e5a2a0090fe49918f682d7dcbf0"
+        "contentHash": "sha256:894dfb6c85e26b33d0419d4d915ae8b1a592c3fded8640dadcd6d32fcac91ac9"
       },
       {
         "url": "https://uni-obuda.hu/undergraduate-programs/",
-        "contentHash": "sha256:ff906408d5e71be52fead031c7ac97425d06bd8a909605a364e593c38f38d1bb"
+        "contentHash": "sha256:892f884142c338b5efaebf7ff6232a7e399238076e3a8f4b4d8b1ec1b578de69"
       },
       {
         "url": "https://uni-obuda.hu/tuition-fees/",
-        "contentHash": "sha256:e2b2d2a415aef7d316f24acf2fdde4caeca8eec5f0384ef94e1dfbf77a5eede0"
+        "contentHash": "sha256:878c4ae2f9e52b884d3b4a035524c91f8600d92474c7dd022080ca3ae9b00f1f"
       },
       {
         "url": "https://uni-obuda.hu/stipendium-hungaricum/",
-        "contentHash": "sha256:c1df62d5a0fe2ff7cb06b432c23ab8145703590857ecbe18c40b13b0aadd19ff"
+        "contentHash": "sha256:b1d8037a967befa026410b5fd8efd559aa778e20c06a7be489242fac63648eee"
       },
       {
         "url": "https://uni-obuda.hu/fees-and-scholarships/",
-        "contentHash": "sha256:5b22a3932c5b54ee79ae5fd1c1f2f3641171fd36a218d5457c1a32de98bdd1ae"
+        "contentHash": "sha256:c0adb44ea797c571108d1396328e84c80fe4cd43427369eff77de246ab08b878"
       },
       {
         "url": "https://uni-obuda.hu/preparatory-undergraduate-program-prebsc/",
-        "contentHash": "sha256:eae05e6d4e96d654e4ac5a01ecf8b285d1ed0da564c9c31fad6258d70f870fcf"
+        "contentHash": "sha256:a11cc565871f18343e85dc766bca8610979ac4a75465aadf0d2ad7e153a5c3c3"
       },
       {
         "url": "https://uni-obuda.hu/faq/",
-        "contentHash": "sha256:af1cd160f4b8cd06ebc01b14c86db8342cca869c3214ce6437b6d690d30cc639"
+        "contentHash": "sha256:58ed897661c1f812b3998f46735521eea1d6a0be9690bd5c76efa90aaff5c2bf"
       },
       {
         "url": "https://uni-obuda.hu/visa-information/",
-        "contentHash": "sha256:0b7cfd81cac6647977a0622b09795729614bf67845f8ad5bd83ca361fadc02f4"
+        "contentHash": "sha256:6bde2052185d879a36e72abf7a4a19082344a54b7b6cd37f5e42c0fcc57640fc"
       },
       {
         "url": "https://uni-obuda.hu/scholarship-for-christian-young-people/",
-        "contentHash": "sha256:dce5c3aec42d26e0029698b981879ecf7f6fe78ed35b37e81304d2bc89c4046a"
+        "contentHash": "sha256:ac7be6a9ee6c6f2d325dd71735563615ea9841a0aaa625333afbff20bc11637e"
       }
     ],
-    "lastVerified": "2026-10-01",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "approvedBy": "assistant"
   }

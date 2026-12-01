@@ -16,13 +16,13 @@
     "living": false,
     "travel": false,
     "note": {
-      "ru": "Обучение платное: 24 000–26 000 юаней в год на китайском. Стипендия вуза для новых студентов на бакалавриате покрывает только плату за обучение и даётся всего 5 студентам на весь вуз; проживание и содержание — за счёт студента. Полное покрытие (обучение, жильё, содержание, страховка) даёт только правительственная стипендия Китая, она подаётся отдельно."
+      "ru": "Обучение платное: 24 000–26 000 юаней в год на китайском. Стипендия вуза для новых студентов бакалавриата: 5 мест с обучением и 2 500 юаней в месяц, 20 мест с полным обучением, 70 мест с половиной. Полное покрытие (обучение, жильё, содержание, страховка) даёт правительственная стипендия Китая, она подаётся отдельно."
     }
   },
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Applicants must be non-Chinese citizens aged between 18 and 30 by September 1st, 2026"
+      "evidence": "Applicants must be non-Chinese citizens aged between 18 and 30 by September 1st, 2027"
     },
     "schoolCountry": {
       "noLimit": true,
@@ -48,7 +48,7 @@
     "age": {
       "min": 18,
       "max": 30,
-      "evidence": "aged between 18 and 30 by September 1st, 2026"
+      "evidence": "aged between 18 and 30 by September 1st, 2027"
     },
     "gpa": {
       "noLimit": true,
@@ -71,8 +71,8 @@
   },
   "textConditions": [
     {
-      "ru": "Подают иностранцы с действующим обычным паспортом, 18–30 лет на 1 сентября 2026, здоровые. Тем, у кого родители граждане Китая и живут за границей, нужно не меньше 4 лет иностранного паспорта и 2 лет фактической жизни за рубежом за последние 4 года.",
-      "evidence": "Applicants must be non-Chinese citizens aged between 18 and 30 by September 1st, 2026",
+      "ru": "Подают иностранцы с действующим обычным паспортом, 18–30 лет на 1 сентября 2027, здоровые. Тем, у кого родители граждане Китая и живут за границей, нужно не меньше 4 лет иностранного паспорта и 2 лет фактической жизни за рубежом за последние 4 года.",
+      "evidence": "Applicants must be non-Chinese citizens aged between 18 and 30 by September 1st, 2027",
       "field": "citizenship",
       "kind": "must"
     },
@@ -83,8 +83,8 @@
       "kind": "must"
     },
     {
-      "ru": "Возраст — от 18 до 30 лет на 1 сентября 2026. Тем, кому нет 18, нужна гарантийная справка; у каждой стипендии могут быть свои возрастные пределы.",
-      "evidence": "aged between 18 and 30 by September 1st, 2026",
+      "ru": "Возраст — от 18 до 30 лет на 1 сентября 2027. Тем, кому нет 18, нужна гарантийная справка; у стипендии вуза предел ниже — младше 25 лет.",
+      "evidence": "aged between 18 and 30 by September 1st, 2027",
       "field": "age",
       "kind": "must"
     },
@@ -117,14 +117,14 @@
       }
     },
     {
-      "ru": "Стипендия вуза для новых иностранных студентов на бакалавриате — «второй класс»: покрывает только плату за обучение, всего 5 мест на весь вуз. Проживание и содержание она не покрывает. Подают после зачисления.",
-      "evidence": "Second-class Tuition fee only.",
+      "ru": "Стипендия вуза для новых студентов бакалавриата: первый класс — обучение и 2 500 юаней в месяц (5 мест), второй — обучение (20 мест), третий — половина обучения (70 мест). Нужно быть младше 25 лет на 1 сентября. Подают после зачисления, с 1 декабря 2026 по 30 апреля 2027.",
+      "evidence": "Second-class Tuition fee 20",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Сроки цикла 2026: правительственная стипендия Китая — с 1 декабря 2025 по 15 февраля 2026; стипендия вуза, провинции Фуцзянь — до 10 апреля 2026; самоплатные — до 10 мая 2026. Подача через онлайн-систему application.xmu.edu.cn, результаты в июне–июле. Сроки 2027 ещё не названы.",
-      "evidence": "Dec. 1, 2025 Feb. 15, 2026 Chinese Government Scholarships",
+      "ru": "Сроки на 2027 год: правительственная стипендия Китая (Type B) — с 1 декабря 2026 по 20 февраля 2027; стипендии вуза и провинции Фуцзянь — до 30 апреля 2027; самоплатные — до 31 мая 2027. Подача через онлайн-систему application.xmu.edu.cn.",
+      "evidence": "Dec. 1, 2026 Feb. 20, 2027 Chinese Government Scholarships (Type B)",
       "field": null,
       "kind": "steps"
     },
@@ -135,8 +135,8 @@
       "kind": "steps"
     },
     {
-      "ru": "Скан первой страницы обычного паспорта (действителен минимум до 31 октября 2026).",
-      "evidence": "A scanned copy of the first page of the passport (regular passport, valid at least through October 31, 2026)",
+      "ru": "Скан первой страницы обычного паспорта (действителен минимум до 31 октября 2027).",
+      "evidence": "A scanned copy of the first page of the passport (regular passport, valid at least through October 31, 2027)",
       "field": null,
       "kind": "documents"
     },
@@ -233,18 +233,18 @@
     "pages": [
       {
         "url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
-        "contentHash": "sha256:6d6a31957d7cb9614e4f20518186d8dbfdda7aee9e52a6efefd574551cca58ed"
+        "contentHash": "sha256:ff8a2ef4288521846e709ce306b3e9627bbc2e479e53d6b5e04ad8d53ed9369c"
       },
       {
         "url": "https://admissions.xmu.edu.cn/info/1061/3880.htm",
-        "contentHash": "sha256:d2f51d2475ad549453294546df1b17f281d3f4122b45b9219addff814d9fb060"
+        "contentHash": "sha256:1a4213d8c3a217e240d9945a63d5b30c36a3e172c2d6d61f74c5d2287dd50032"
       },
       {
         "url": "https://admissions.xmu.edu.cn/Admissions/Costs.htm",
         "contentHash": "sha256:38f34275ced645e56d173c5b4aa87bdaea488ca456c6c4520041835ff36f4d4c"
       }
     ],
-    "lastVerified": "2026-10-01",
+    "lastVerified": "2026-12-01",
     "humanChecked": false
   }
 }

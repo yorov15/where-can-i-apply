@@ -537,7 +537,7 @@ function emptyNotice({ prepared, failed, onRetry }) {
 // это первый раздел пути: одна строка вкладок на обоих экранах.
 const PATH_SECTIONS = [['today', 'Сегодня', '#today'], ['nero', 'Nero', '#route/nero'], ['preparation', 'Подготовка', '#route/preparation'],
   ['applications', 'Заявки', '#route/applications'], ['works', 'Портфолио', '#route'],
-  ['interview', 'Собеседование', '#route/interview'], ['files', 'Файл и данные', '#route/files']];
+  ['interview', 'Собеседование', '#route/interview']];
 export function pathNav(current) {
   const navigation = el('nav', 'path-nav');
   navigation.setAttribute('aria-label', 'Разделы моего пути');
@@ -548,6 +548,29 @@ export function pathNav(current) {
     navigation.append(link);
   }
   return navigation;
+}
+
+// Ответы, цели и данные: короткие пути к тому, что человек вводил сам.
+function mineBlock() {
+  const box = el('div', 'file-card');
+  box.append(el('h4', null, 'Ответы и данные'));
+  for (const [title, href] of [['Ответы анкеты', '#profile'], ['Цели и заявки', '#route/applications'], ['Конфиденциальность', 'privacy.html']]) {
+    const item = el('a', 'button button-quiet', title);
+    item.href = href;
+    box.append(item);
+  }
+  const erase = el('button', 'link-button', 'Удалить данные с этого устройства');
+  erase.type = 'button';
+  // Само удаление одно на весь сайт: раскрытие в подвале с кнопкой и подтверждением.
+  erase.addEventListener('click', () => {
+    const cleanup = document.querySelector('.data-cleanup');
+    if (!cleanup) return;
+    cleanup.open = true;
+    cleanup.scrollIntoView({ block: 'center' });
+    cleanup.querySelector('button')?.focus({ preventScroll: true });
+  });
+  box.append(erase);
+  return box;
 }
 
 const openedGoals = new Set();
@@ -566,7 +589,8 @@ export function renderRoute(root, props) {
   root.textContent = '';
   const section = routeSection(location.hash);
   root.dataset.layer = section;
-  root.append(pathNav(section));
+  // «Я» — отдельная вкладка сайта, разделов плана над ней нет.
+  if (section !== 'files') root.append(pathNav(section));
   // Вкладка Nero: наставник недели, чат и куда ещё зовут Nero (js/mentor-view.js).
   if (section === 'nero') {
     renderNero(root, props);
@@ -597,11 +621,13 @@ export function renderRoute(root, props) {
     return;
   }
   if (section === 'files') {
-    const head = el('header', 'section-heading');
-    head.append(el('h3', null, 'Твои данные'), el('p', null, 'Сохрани файл перед сменой устройства или очисткой браузера. В него входят цели, работы, результаты и версии заявки.'));
+    const head = el('header', 'page-heading');
+    head.append(el('h2', null, 'Я'), el('p', null, 'Аккаунт, ответы анкеты и резервная копия плана.'));
     root.append(head);
     if (handlers.renderAccount) root.append(handlers.renderAccount());
-    root.append(actionsBlock(route, handlers, status, applyUrl));
+    const actions = actionsBlock(route, handlers, status, applyUrl);
+    actions.prepend(mineBlock());
+    root.append(actions);
     return;
   }
 

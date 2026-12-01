@@ -47,3 +47,11 @@ test('границы адресов: #planets и #measure не считаютс�
   assert.equal(activeTab('#plan/materials'), 'plan');
   assert.equal(activeTab('#route'), 'plan');
 });
+
+test('вкладка «Я» — отдельный экран, в разделах плана её нет', async () => {
+  const source = await (await import('node:fs/promises')).readFile(new URL('../js/route-view.js', import.meta.url), 'utf8');
+  const sections = source.match(/const PATH_SECTIONS = \[[\s\S]*?\]\];/)[0];
+  assert.doesNotMatch(sections, /#route\/files/);
+  assert.match(source, /if \(section !== 'files'\) root\.append\(pathNav\(section\)\)/);
+  for (const href of ['#profile', '#route/applications', 'privacy.html']) assert.ok(source.includes(`'${href}'`), href);
+});
