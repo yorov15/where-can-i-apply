@@ -1,0 +1,193 @@
+{
+  "id": "reed-college",
+  "status": "published",
+  "name": {
+    "ru": "Reed — помощь по нужде, но для иностранцев средства ограничены",
+    "orig": "Reed College — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Колледж обещает закрывать 100% посчитанной нужды всем принятым, но для иностранцев средства прямо названы ограниченными. Размер помощи фиксируют на все четыре года и не пересматривают из-за изменения доходов семьи или курса валют. Просить помощь нужно при подаче."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "You are considered an international applicant if you are neither a US citizen nor a permanent resident of the United States."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "advisory": true,
+      "evidence": "International applicants whose native language is not English are encouraged but not required to submit results of English proficiency."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "Self-reported SAT or ACT scores, if available (neither will be used in our evaluation)"
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Для иностранцев средства ограничены: размер помощи фиксируют на четыре года, и колледж не пересматривает её из-за изменения доходов семьи или курса валют.",
+      "evidence": "Given the limited funding available to international students, Reed will not consider changes in family financial circumstances or exchange rate fluctuations in subsequent years.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Общее обещание колледжа — закрывать 100% посчитанной нужды всем принятым на все четыре года разными видами помощи. Для иностранцев при этом действует оговорка про ограниченные средства.",
+      "evidence": "Through our generous financial aid program, we meet 100 percent of demonstrated need with various types of aid for all admitted students for all four years.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Надо указать в заявке, что просишь помощь. Если ответить «нет», помощь не дадут уже никогда во время учёбы.",
+      "evidence": "International applicants who indicate \"no\" to the \"do you intend to apply for need-based financial aid\" question on their admission application are not eligible to apply for financial aid at any time during their enrollment at Reed .",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "CSS Profile обязателен для иностранцев, которые просят помощь. Если плата за него тяжела, есть форма Reed ISFAA.",
+      "evidence": "CSS Profile is required for international applicants who wish to apply for financial aid.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Альтернатива CSS Profile — форма Reed College International Student Financial Aid Application (ISFAA). Её дают только тем, кому плата за CSS неподъёмна.",
+      "evidence": "we offer the Reed College International Student Financial Aid Application (ISFAA) as an alternative application.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Если поступил без помощи, позже её не дадут.",
+      "evidence": "International applicants admitted without financial aid are not eligible to receive financial aid during their time at Reed.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сертификат по английскому не обязателен: иностранцев с родным не-английским просят подать результаты, но не требуют. Учёба в школе с обучением на английском освобождает от теста.",
+      "evidence": "International applicants whose native language is not English are encouraged but not required to submit results of English proficiency.",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Названы не пороги, а средние баллы: SAT 600+ по чтению и письму, ACT 28+ по чтению и английскому, TOEFL 5.0+ по новой шкале или 110+ по старой, IELTS 7+, Duolingo 145+.",
+      "evidence": "While there is no minimum score that we are looking for, these are the average scores we see: SAT: 600+ for the evidence-based reading/writing score ACT: Reading and English scores of 28+ TOEFL: 5.0+ ( prior scoring system: 110+ ) IELTS: 7+ Duolingo: 145+",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "SAT и ACT в оценке заявки не используют, их можно указать при наличии.",
+      "evidence": "Self-reported SAT or ACT scores, if available (neither will be used in our evaluation)",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Сроки набора 2027/28: ранний тур I и EA — 1 ноября 2026, ранний тур II и обычный — 15 января 2027.",
+      "evidence": "Financial Aid Application Deadlines 2027-28 November 1, 2026 Early Decision I & Early Action January 15, 2027 Early Decision II January 15, 2027 Regular Decision",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Код Reed для CSS Profile и TOEFL — 4654.",
+      "evidence": "Reed College's test codes are 4654 (TOEFL) and 4654 (Reed College PROFILE).",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Интервью необязательно: его проводят InitialView или Vericant.",
+      "evidence": "Consider taking advantage of the optional interview component in the Reed application process.",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.reed.edu/admission-aid/how-to-apply/international.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один колледж: Reed College, штат Орегон"
+    }
+  },
+  "source": {
+    "url": "https://www.reed.edu/admission-aid/costs-and-financial-aid/financial-aid/international.html",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.reed.edu/admission-aid/costs-and-financial-aid/financial-aid/international.html",
+        "contentHash": "sha256:cb953459b50b613beec25ed2a5ee7e37cab7342dfdb072e9a2cfd398a7b4c181"
+      },
+      {
+        "url": "https://www.reed.edu/admission-aid/costs-and-financial-aid/financial-aid/index.html",
+        "contentHash": "sha256:696ae1b463e32ca54a0b9f2136cf9afe70d10e4f2222c6350e1d4797804e76c7"
+      },
+      {
+        "url": "https://www.reed.edu/admission-aid/how-to-apply/international.html",
+        "contentHash": "sha256:83a3db75dcd171f99ff2abbecb616a04163b007b1d6743e7d9b5dbb7fccdde9b"
+      },
+      {
+        "url": "https://www.reed.edu/admission-aid/how-to-apply/first-year.html",
+        "contentHash": "sha256:f7c1c2f6aebb54c96c2f88bcfe1c235e1c1bdd5226c49778cfcaf3dab6fa21f4"
+      }
+    ]
+  }
+}
