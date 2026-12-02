@@ -1,0 +1,68 @@
+{
+  "id": "kwansei-gakuin",
+  "checkedAt": "2026-12-02",
+  "items": [
+    {
+      "type": "essay",
+      "need": "some",
+      "count": 2,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": "en",
+      "via": "platform",
+      "ru": "Если нет баллов стандартизованного теста или национального вступительного экзамена, нужно два эссе по темам из списка, каждое не меньше 600 слов без списка литературы. Об использовании ИИ надо заявить.",
+      "evidence": "If you cannot submit \"Standardized Test Scores/National University Entrance Examination Results,\" you must submit essays on prescribed topics. Please choose TWO of the following five statements, and describe your opinions with reasons and/or examples from your own experience, observations, or reading. Each essay should be no less than 600 words in length excluding the reference list. If you use AI services such as ChatGPT to write essays, you must state it at the outset.",
+      "source": {
+        "url": "https://www.kwansei.ac.jp/en/assets/List_of_Application_Documents2027.pdf",
+        "lastVerified": "2026-12-02",
+        "contentHash": "sha256:bfe51c3989d28b114e165a2331c1fc39ac22cce74caa1d231e9a089f968ae8b7"
+      }
+    },
+    {
+      "type": "studyPlan",
+      "need": "required",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": "en",
+      "via": "platform",
+      "ru": "Statement of Purpose: не меньше 450 слов. Если писал с помощью ИИ, надо это указать.",
+      "evidence": "Please complete a Statement of Purpose in no less than 450 words. If you use AI services such as ChatGPT to write statement of purpose, you must state it at the outset.",
+      "source": {
+        "url": "https://www.kwansei.ac.jp/en/assets/List_of_Application_Documents2027.pdf",
+        "lastVerified": "2026-12-02",
+        "contentHash": "sha256:bfe51c3989d28b114e165a2331c1fc39ac22cce74caa1d231e9a089f968ae8b7"
+      }
+    },
+    {
+      "type": "recommendation",
+      "need": "required",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": "teacher",
+      "language": "en",
+      "via": "platform",
+      "ru": "Рекомендательное письмо от учителя из последней школы, которую окончил; отправляет его сам рекомендатель через TAO.",
+      "evidence": "Your recommender should be a teacher from an educational institution where you were most recently enrolled (high school, Japanese language school, or university) and who knows you well. If you are unable to request such a teacher for any reason, please consult with your educational institution. ・Letter of Recommendation must be submitted directly from a recommender to the School of International Studies via TAO.",
+      "source": {
+        "url": "https://www.kwansei.ac.jp/en/assets/List_of_Application_Documents2027.pdf",
+        "lastVerified": "2026-12-02",
+        "contentHash": "sha256:bfe51c3989d28b114e165a2331c1fc39ac22cce74caa1d231e9a089f968ae8b7"
+      }
+    }
+  ],
+  "notStated": [
+    "activities",
+    "cv",
+    "awards",
+    "portfolio",
+    "video",
+    "interview",
+    "certificates",
+    "other"
+  ],
+  "note": "Эссе и Statement of Purpose пишут по-английски. Рекомендацию отправляет учитель напрямую через TAO."
+}
