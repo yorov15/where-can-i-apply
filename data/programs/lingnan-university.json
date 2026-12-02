@@ -1,0 +1,148 @@
+{
+  "id": "lingnan-university",
+  "status": "published",
+  "name": {
+    "ru": "Lingnan University — полная стипендия по конкурсу, обучение стоит 205 000 HKD",
+    "orig": "Lingnan University — non-local student scholarships"
+  },
+  "hostCountry": "HK",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Стипендии для нелокальных студентов дают автоматически по конкурсу: полная покрывает обучение, общежитие и часть учебных и бытовых расходов, ещё есть полная и половинная только за обучение. Всё возобновляемое при хорошей успеваемости. Без стипендии обучение на 2027/28 стоит 205 000 гонконгских долларов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "We welcome students from around the globe to excel together with Lingnan in the digital era."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "страну школы не ограничивают: принимают международные квалификации и отдельные национальные программы"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "возраст на страницах приёма и стипендий не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 6.0,
+          "evidence": "e.g. IELTS: Overall band score of 6.0 in Academic Module (One Skill Retake is accepted)"
+        }
+      ],
+      "evidence": "Fulfil one of IELTS, TOEFL, IB English, GCE/GCSE/IGCSE English, etc."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Нелокальных студентов на первый курс рассматривают на стипендии автоматически: полная покрывает обучение, общежитие и часть учебных и бытовых расходов; есть полная и половинная только за обучение. Стипендия возобновляемая, но зависит от ежегодной успеваемости.",
+      "evidence": "Applicants of the University's UGC-funded first-year programme will be considered automatically for the following scholarships: Full Scholarship (covering tuition, hostel, and partial academic and living expenses) Full-tuition Scholarship Half-tuition Scholarship Each awarded scholarship is renewable and tenable for a period of up to the normative duration of study, subject to the annual review of academic performance and other renewable criteria as stipulated in the terms and conditions of the scholarship.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Без стипендии обучение для нелокальных студентов на 2027/28 стоит 205 000 гонконгских долларов.",
+      "evidence": "For non-local students # and local students who are not eligible for government-subsidised post-secondary student places, the tuition fee is HK$205,000 for the 2027-28 academic year.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сроки: приём открывается 8 октября 2026, ранний тур — 30 ноября 2026, основной — 28 февраля 2027, последний тур для нелокальных — 30 июня 2027.",
+      "evidence": "Next Key Date: 8 Oct 2026 Application Open Next Key Date : 30 November 2026 Early Round Deadline Next Key Date : 28 February 2027 Main Round Deadline Next Key Date: 30 June 2027 Final Round Deadline for NON-LOCAL applicants",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Английский подтверждают одним из: IELTS, TOEFL, IB English, GCE/GCSE/IGCSE English и другими.",
+      "evidence": "Fulfil one of IELTS, TOEFL, IB English, GCE/GCSE/IGCSE English, etc.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Для IELTS назван балл 6.0 по Academic Module; пересдачу одной секции принимают.",
+      "evidence": "e.g. IELTS: Overall band score of 6.0 in Academic Module (One Skill Retake is accepted)",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Принимают IB, GCE A-level / IAL, HKDSE и отдельные национальные программы.",
+      "evidence": "Recognised qualifications include IB, GCEAL/IAL, HKDSE, selected National Curricula, etc.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "IB, SAT, AP и ACT нужно отправить через экзаменационную организацию, указав Lingnan получателем.",
+      "evidence": "IB, SAT, AP, And ACT Holders should request via the respective examination board portal to include Lingnan University as recipient of your score report/transcript.",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-08",
+    "closes": "2027-02-28",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ln.edu.hk/admissions/ug/apply-now/overseas-and-mainland-applicants-holding-international-qualifications",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Lingnan University, Гонконг"
+    }
+  },
+  "source": {
+    "url": "https://www.ln.edu.hk/admissions/ug/apply-now/overseas-and-mainland-applicants-holding-international-qualifications",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.ln.edu.hk/admissions/ug/apply-now/overseas-and-mainland-applicants-holding-international-qualifications",
+        "contentHash": "sha256:d83a793e945b68543a9c3711d87170a3a5cf44a32f2dc505f5480bb917219c23"
+      },
+      {
+        "url": "https://www.ln.edu.hk/admissions/ug/your-future-begins-now-apply/fees-and-scholarships",
+        "contentHash": "sha256:e8345c60e0d754aae20e8cc8ff84c096268fa53e2a197a2f81642928beafc05a"
+      }
+    ]
+  }
+}
