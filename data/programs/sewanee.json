@@ -1,0 +1,206 @@
+{
+  "id": "sewanee",
+  "status": "published",
+  "name": {
+    "ru": "Sewanee — 7 полных стипендий в год для иностранцев, но по конкурсу",
+    "orig": "The University of the South (Sewanee) — international aid and Global Scholarships"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Каждый год 7 иностранцам дают Global Scholarship: полную оплату обучения, жилья, питания и взносов на четыре года. Это конкурс для сильных и очень нуждающихся, а не гарантия. Остальным помощь по нужде дают частично — стипендиями, грантами и работой, без кредитов. Сверх обучения, жилья, питания и взносов вуз расходы не покрывает: на косвенные расходы первого года нужно около 5 000 долларов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Any student who is not a U.S. citizen will qualify as an international applicant."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 95,
+          "evidence": "Recommended minimum scores Duolingo : 115+ IELTS : 7.0+ TOEFL iBT : 95+"
+        },
+        {
+          "test": "IELTS",
+          "min": 7.0,
+          "evidence": "Recommended minimum scores Duolingo : 115+ IELTS : 7.0+ TOEFL iBT : 95+"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 115,
+          "evidence": "Recommended minimum scores Duolingo : 115+ IELTS : 7.0+ TOEFL iBT : 95+"
+        }
+      ],
+      "advisory": true,
+      "evidence": "Sewanee requires an English Proficiency Exam from all international applicants and applicants educated outside of the United States."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "Applicants choose on the Common Application if they would like to submit SAT/ACT scores or apply test-optional"
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Каждый год 7 Global Scholarships дают принятым иностранцам, которые не граждане США. Стипендия покрывает обучение, жильё, питание и взносы на четыре года. Её дают сильным и очень нуждающимся; без заявки на помощь её не рассматривают.",
+      "evidence": "Sewanee awards 7 Global Scholarships to admitted international applicants (non-US Citizens) each year. Global Scholars are awarded the direct costs of tuition, room, board, and fees for four consecutive years of study at Sewanee. These scholarships are given to international applicants with a strong academic profile and who demonstrated high financial need. Priority is given to first-year applicants, however fall transfers are considered. Applicants must apply for need-based financial aid to be considered.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Пакет иностранцам собирают из стипендий, грантов и работы. Кредиты в пакет не кладут.",
+      "evidence": "Admitted international students are presented financial aid packages that include scholarships, grant aid, and/or a work-study stipend. We do not package international students with loans.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Право на помощь по нужде считают по финансовым данным семьи из CSS Profile.",
+      "evidence": "A student must have need-based aid eligibility, computed on the basis of family financial information submitted from the CSS Profile",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "На косвенные расходы первого года нужно около 5 000 долларов. Сверх обучения, жилья, питания и взносов вуз расходы не покрывает.",
+      "evidence": "International students should budget approximately $5,000 of funding for their first year indirect costs.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Все иностранцы подают финансовые документы, чтобы претендовать на помощь. Если поступил без заявки на помощь, позже её не дают.",
+      "evidence": "All international applicants applying to Sewanee are required to submit financial documents to be considered for aid.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Если помощи не просил, можно не подавать CSS Profile, но нужно заполнить Certificate of Finances.",
+      "evidence": "We require a Certificate of Finances form to be completed by applicants who are not applying for need-based financial aid.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "CSS Profile открывается 1 октября, код Sewanee — 1842. Плату за форму не снимают и другие документы вместо неё не принимают.",
+      "evidence": "We do not provide CSS Profile fee waivers nor do we accept any documents in lieu of the CSS Profile.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сертификат по английскому обязателен всем иностранцам и тем, кто учился вне США.",
+      "evidence": "Sewanee requires an English Proficiency Exam from all international applicants and applicants educated outside of the United States.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Рекомендованные минимумы: Duolingo 115, IELTS 7.0, TOEFL iBT 95.",
+      "evidence": "Recommended minimum scores Duolingo : 115+ IELTS : 7.0+ TOEFL iBT : 95+",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Тест можно обойти по заявке на waiver или подтвердить учёбой: четыре года в англоязычной школе с B+ и выше по английскому каждый год.",
+      "evidence": "Applicants can request a waiver or submit one of the exams we accept below.",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "SAT и ACT необязательны: можно подать или выбрать test-optional.",
+      "evidence": "Applicants choose on the Common Application if they would like to submit SAT/ACT scores or apply test-optional",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Сроки: ранний тур I — 15 ноября, EA — 1 декабря, ранний тур II — 15 января, обычный тур — 1 февраля.",
+      "evidence": "Early Decision I Nov. 15 Nov. 19 Early December Jan. 15 Early Action Dec. 1 Dec. 6 Late January April 1 Early Decision II Jan. 15 Jan. 21 Early February March 1 Regular Decision Feb. 1 Feb. 8 Early March April 1",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-01",
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://new.sewanee.edu/admission-aid/application-process/application-review/international-applicant/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: The University of the South (Sewanee), штат Теннесси"
+    }
+  },
+  "source": {
+    "url": "https://new.sewanee.edu/admission-aid/application-process/application-review/international-applicant/",
+    "lastVerified": "2026-12-02",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://new.sewanee.edu/admission-aid/application-process/application-review/international-applicant/",
+        "contentHash": "sha256:0e360ea4ccf6bd9af5b1baec3bba5b4e3cfef984eb9c5b54590cd46fc5c1afae"
+      },
+      {
+        "url": "https://new.sewanee.edu/admission-aid/application-process/application-review/international-applicant/international-aid/",
+        "contentHash": "sha256:dd0eecf714b1fedfad04725c8507c0f0d31d6271c6e7eadf33f725251f962a9a"
+      },
+      {
+        "url": "https://new.sewanee.edu/admission-aid/application-process/application-review/international-applicant/english-proficiency/",
+        "contentHash": "sha256:31f4fdc08dd42eae538cc628a1a72c21f3e4b78b912e4c2ad092ad4043191af9"
+      }
+    ]
+  }
+}
