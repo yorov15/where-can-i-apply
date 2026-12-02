@@ -131,6 +131,18 @@
       "evidence": "A medical certificate, including a certificate of absence of the AIDS virus, hepatitis B and C;",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "На государственном портале portal.edu.az взноса за заявку нет — подача через него бесплатна.",
+      "evidence": "We would like to emphasize again that there is no application fee on portal.edu.az.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "evidence": "We would like to emphasize again that there is no application fee on portal.edu.az.",
+        "unconditional": true
+      }
     }
   ],
   "deadline": {
@@ -161,9 +173,13 @@
       {
         "url": "https://wcu.edu.az/en/page/scholarship",
         "contentHash": "sha256:4b476fce706f75f426cb58020fa6102f2ea2311337f88479933c9f5c94d66930"
+      },
+      {
+        "url": "https://international.wcu.edu.az/az/page/online-application-1.html",
+        "contentHash": "sha256:39820e4bfcdfc9bb0ea0bb5ce4b6bc976c8936fe2e06a0e9d831216b5ba664fd"
       }
     ],
-    "lastVerified": "2026-11-09",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
