@@ -51,7 +51,7 @@ test('facts come from data only: unknown ids are dropped, three programs get det
   assert.deepEqual({ closes: kaist.deadline.closes, confidence: kaist.deadline.confidence }, { closes: '2027-01-14', confidence: 'подтверждена' });
   assert.match(kaist.deadline.line, /14 января 2027/);
   assert.equal(aalto.deadline.confidence, 'подтверждена');
-  assert.equal(auca.deadline.closes, undefined);
+  assert.equal(auca.deadline.closes, '2027-06-11');
   assert.match(kaist.money, /350 000 вон/);
   assert.ok(kaist.links.includes('https://admission.kaist.ac.kr/intl-undergraduate/before/sub02'));
   assert.ok(kaist.requirements.some((line) => /IELTS от 6\.5/.test(line)));

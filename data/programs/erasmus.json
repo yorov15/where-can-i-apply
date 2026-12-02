@@ -16,7 +16,7 @@
     "living": false,
     "travel": false,
     "note": {
-      "ru": "Стипендий для иностранца на бакалавриате не найдено: Entrepreneurial Spirit — только для граждан ЕЭС, остальные стипендии на странице вуза — для магистратуры и докторантуры. Обучение для не-ЕС стоит 13 500–32 200 евро в год, и это без жизни в Роттердаме."
+      "ru": "Стипендий для иностранца на бакалавриате не найдено: Entrepreneurial Spirit — только для граждан ЕЭС, остальные стипендии на странице вуза — для магистратуры и докторантуры. Обучение для не-ЕС на 2027/28 стоит 14 700–35 000 евро в год, и это без жизни в Роттердаме."
     }
   },
   "eligibility": {
@@ -25,7 +25,7 @@
       "evidence": null,
       "checkedBy": "assistant",
       "checkedAt": "2026-09-27",
-      "note": "гражданство не ограничивают: для не-ЕС меняется только тариф — вместо государственных 2 694 евро вуз берёт свой, от 13 500"
+      "note": "гражданство не ограничивают: для не-ЕС меняется только тариф — вместо государственных 2 694 евро вуз берёт свой, от 14 700 (2027/28)"
     },
     "schoolCountry": {
       "definedBy": "institution",
@@ -81,12 +81,6 @@
       "evidence": "Since entry requirements and selection procedures for each programme at Erasmus University Rotterdam are decided by the programmes themselves, they differ per programme.",
       "field": null,
       "kind": "must"
-    },
-    {
-      "ru": "Обучение для не-ЕС на 2026/2027: 13 500 евро в год на большинстве факультетов, 14 000 в школе менеджмента (RSM), 16 300 в университетском колледже (EUC), 32 200 в медицинском центре.",
-      "evidence": "Non-EEA Students: €13.500",
-      "field": null,
-      "kind": "money"
     },
     {
       "ru": "Голландский тариф 2 694 евро тебе не положен: для него нужно гражданство ЕЭС, Швейцарии или Суринама. Иностранцу с не-нидерландским аттестатом достаётся тариф вуза.",
@@ -153,6 +147,12 @@
       "evidence": "If your diploma can be verified online via your institution or the Ministry of Education of your country, please provide the necessary information.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Обучение для не-ЕС на 2027/28: 14 700 евро в год на большинстве факультетов (ESSB, ESPhil, ESHCC, ESHPM, ESL, ESE), 15 200 в RSM, 17 800 в EUC и 35 000 в Erasmus MC.",
+      "evidence": "Bachelor Institutional fees bachelor 2027-2028 ESSB, ESPhil, ESHCC, ESHPM, ESL, ESE EEA Students: €8.600 Non-EEA Students: €14.700 Deviating rates ESPhil Philosophy parttime and Philosophy of a specific discipline equal to statutory fee: €2.771 EUC EEA Students and Non-EEA Students: €17.800 RSM EEA Students: €8.600 Non-EEA Students: €15.200 Erasmus Medical Center EEA Students: €29.300 Non-EEA Students: €35.000",
+      "field": null,
+      "kind": "money"
     }
   ],
   "deadline": {
@@ -180,6 +180,14 @@
       {
         "url": "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2026-2027",
         "contentHash": "sha256:e36455cbcf46fd32ada89b472487b09201de107bafcbc6b24b91d3d8b50d1162"
+      },
+      {
+        "url": "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2027-2028",
+        "contentHash": "sha256:909bf607c2fd6a4e0974e40993556d45bf07502effeb1b3d042e64a63d7af9d8"
+      },
+      {
+        "url": "https://www.eur.nl/en/education/practical-matters/registration/application-fee",
+        "contentHash": "sha256:7108efdb4e8dca3d1aa4c0ae9f10d0c1e479a028d6a875b47434afd288d098c4"
       },
       {
         "url": "https://www.eur.nl/en/scholarship/entrepreneurial-spirit-scholarship",

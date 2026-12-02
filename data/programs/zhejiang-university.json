@@ -40,9 +40,8 @@
       "note": "года выпуска не ограничивают: выпускники текущего года подают с справкой, диплом донести до регистрации"
     },
     "age": {
-      "min": 18,
-      "maxExclusive": 25,
-      "evidence": "In principle, between 18 and 25 years of age."
+      "evidence": "In principle, between 18 and 25 years of age.",
+      "max": 25
     },
     "gpa": {
       "noLimit": true,
@@ -65,7 +64,7 @@
       "kind": "must"
     },
     {
-      "ru": "Возраст — от 18 до 25 лет.",
+      "ru": "Возраст — в принципе от 18 до 25 лет. Тем, кому меньше 18, нужно письмо о гарантии опекуна (см. документы).",
       "evidence": "In principle, between 18 and 25 years of age.",
       "field": "age",
       "kind": "must"
@@ -155,7 +154,7 @@
   ],
   "deadline": {
     "opens": null,
-    "closes": "2027-05-31",
+    "closes": "2027-02-28",
     "recurring": "annual",
     "confidence": "confirmed"
   },
