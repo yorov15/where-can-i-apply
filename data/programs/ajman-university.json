@@ -120,7 +120,12 @@
       "fee": {
         "amount": 1300,
         "currency": "AED",
-        "evidence": "The application and admission fee for undergraduate programs and the postgraduate diploma programs is AED 1,300."
+        "evidence": "The application and admission fee for undergraduate programs and the postgraduate diploma programs is AED 1,300.",
+        "source": {
+          "url": "https://www.ajman.ac.ae/upload/files/financial_documents/2026-27/Booklet_2026-2027_V02.pdf",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:14bc4868cb3ad6d773d79b45f515eea70e27f8086fa6dbc344af16229997862e"
+        }
       }
     },
     {
@@ -170,6 +175,18 @@
       "evidence": "registration@ajman.ac.ae",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "На бакалавриат загружают сканы: школьный аттестат и транскрипт, заверенные Министерством образования ОАЭ; для иностранного аттестата — сертификат эквивалентности того же министерства; паспорт с действующим видом на жительство; копию Emirates ID; справку о несудимости; цветное фото 3×4 см; медицинский отчёт по форме вуза (отчёты, сделанные вне ОАЭ, не принимают).",
+      "evidence": "Prepare and upload clear scans of the following required documents: Official secondary school certificate/transcripts certified by the Ministry of Education and Scientific Research in the UAE. Equivalency Certificate from the Ministry of Education and Scientific Research in the UAE for foreign high school certificates and high school certificates issued by schools outside the UAE. A valid passport copy with a valid residence permit. A valid UAE national ID copy. A valid certificate of good conduct issued by the official authorities. Status of UAE National Service or exemption of the Military National Service (for UAE male applicants). A recent colored photograph (size 3×4 cm). Medical report Click here to download the form . Medical reports made outside the UAE are not accepted.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Иностранцу аттестат и транскрипт дополнительно заверяют в учебном ведомстве своей страны, в МИД своей страны и в посольстве ОАЭ.",
+      "evidence": "For International Students: Official secondary school certificate/transcripts certified by the authorized educational authority in the country of origin, the country's Ministry of Foreign Affairs, and the UAE Embassy.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -191,15 +208,15 @@
     "pages": [
       {
         "url": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
-        "contentHash": "sha256:e745ab1a0c9bbaeaa71f8af518370f84a3399247fd62047c86e4ee5898e1061f"
+        "contentHash": "sha256:e3cf36cc51d2c3b66b52120271b11940dd9327c3e8ef4e998f69984cab9a420f"
       },
       {
         "url": "https://www.ajman.ac.ae/en/admissions/office-of-scholarship-financial-aid",
-        "contentHash": "sha256:d378238445e89e653cd019bfadfbf99c0603381ec4cb0fb887bdeb85b856466b"
+        "contentHash": "sha256:7aabfabf57e2591a455ae5b1b2bb79596dc9a22d9e95a76fbc838ef5e8f4a133"
       },
       {
         "url": "https://www.ajman.ac.ae/en/admissions/undergraduate/tuition-fees",
-        "contentHash": "sha256:2056d4b8013eca18ac7576bb40bc5b7829fa3f21b386ccc9529f2e30d282e06c"
+        "contentHash": "sha256:ffe20b4a07c95821c73cd028e89ee2f2c2f198a3ed2de030be309b53ea95cda3"
       },
       {
         "url": "https://www.ajman.ac.ae/upload/files/financial_documents/2026-27/Booklet_2026-2027_V02.pdf",
@@ -207,10 +224,10 @@
       },
       {
         "url": "https://www.ajman.ac.ae/en/student-life/residence-life-and-housing/rooms-and-fees",
-        "contentHash": "sha256:ed21f929b7d98f53b8d21784017405e179e75c70ec30e5b0dc3e0e6d20e1fab0"
+        "contentHash": "sha256:c75efbb73ba4a49bdb8cfe1810a922b3fc7e97ab298e666fa32148fa02decce3"
       }
     ],
-    "lastVerified": "2026-11-29",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

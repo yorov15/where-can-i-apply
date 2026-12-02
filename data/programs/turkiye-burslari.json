@@ -16,7 +16,7 @@
     "living": true,
     "travel": true,
     "note": {
-      "ru": "Обучение, ежемесячная стипендия 4500 лир для бакалавриата, проживание, медстраховка, годовой курс турецкого языка и перелёт в обе стороны — в начале учёбы и при выпуске"
+      "ru": "Обучение, ежемесячная стипендия 6 500 лир для бакалавриата, проживание, медстраховка, годовой курс турецкого языка и перелёт в обе стороны — в начале учёбы и при выпуске"
     }
   },
   "eligibility": {
@@ -67,7 +67,7 @@
   "textConditions": [
     {
       "ru": "Нельзя подавать, если уже учишься в турецком вузе на той же ступени образования.",
-      "evidence": "Individuals who are currently enrolled in programs in Turkish universities at the level of education will apply.",
+      "evidence": "Ineligible Groups: Turkish citizens and individuals who have lost Turkish citizenship Individuals who are currently enrolled in programs in Turkish universities at the level of education will apply.",
       "field": null,
       "kind": "must"
     },
@@ -88,6 +88,38 @@
       "evidence": "Ineligible Groups: Turkish citizens and individuals who have lost Turkish citizenship",
       "field": "citizenship",
       "kind": "note"
+    },
+    {
+      "ru": "Документ личности: ID-карта или паспорт.",
+      "evidence": "A valid identity document, ID card or passport",
+      "field": null,
+      "kind": "documents",
+      "doc": "passport",
+      "docTitle": "Подготовить паспорт или ID"
+    },
+    {
+      "ru": "Фото кандидата, сделанное за последний год.",
+      "evidence": "A photograph of the candidate taken within the last 1 year",
+      "field": null,
+      "kind": "documents",
+      "doc": "photo",
+      "docTitle": "Подготовить фотографию"
+    },
+    {
+      "ru": "Диплом или временная справка о выпуске и транскрипт.",
+      "evidence": "Diploma or temporary graduation certificate Transcript",
+      "field": null,
+      "kind": "documents",
+      "doc": "diploma",
+      "docTitle": "Подготовить диплом и транскрипт"
+    },
+    {
+      "ru": "Результаты национального экзамена (если есть), международных экзаменов (GRE, GMAT, SAT) и языковой тест, если требует программа. Для PhD ещё нужен исследовательский проект.",
+      "evidence": "National exam results (if any) Diploma or temporary graduation certificate Transcript International exam results (GRE, GMAT, SAT, etc.) if required by the chosen university or program International language test results such as TOEFL, DELF if required by the chosen university or program A proposal for a research topic and a written example of the research you have carried out (only for PhD applications)",
+      "field": null,
+      "kind": "documents",
+      "doc": "other-document",
+      "docTitle": "Подготовить результаты экзаменов"
     }
   ],
   "deadline": {
@@ -106,7 +138,7 @@
   },
   "source": {
     "url": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
-    "lastVerified": "2026-11-29",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "pages": [
       {
@@ -120,6 +152,14 @@
       {
         "url": "https://turkiyeburslari.gov.tr/fulltimeprograms",
         "contentHash": "sha256:872b6cc99f1e7cc66633bebd521a6c97be1784639de0975ada86d68bc71feaf0"
+      },
+      {
+        "url": "https://turkiyeburslari.gov.tr/evaluationandselectionprocess",
+        "contentHash": "sha256:92d44bd18367bba5ef6566bc208d0cf628a5688676da1baa34c849801364ae02"
+      },
+      {
+        "url": "https://turkiyeburslari.gov.tr/applysteps",
+        "contentHash": "sha256:07963aacf2f7af749dbf8f4becb4e104462452e5e42a31f66b99902436cc9ba0"
       }
     ],
     "approvedBy": "assistant"

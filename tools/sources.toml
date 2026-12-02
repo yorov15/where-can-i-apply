@@ -2160,6 +2160,9 @@ urls = [
   # Тарифы названы числом только на этой странице; общая про плату — одна
   # навигация без цифр.
   "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2026-2027",
+  # 02.12.2026: тарифы 2027/28 и отдельная страница взноса за заявку.
+  "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2027-2028",
+  "https://www.eur.nl/en/education/practical-matters/registration/application-fee",
   # Единственная бакалаврская стипендия Эразмуса без ограничения по
   # гражданству. Вторая бакалаврская, G&D Europe, — только для граждан
   # Китая, поэтому её в источники не берём.
@@ -2208,6 +2211,8 @@ urls = [
   # Партия 3C: порядок подачи и требования к поступающим (материалы заявки).
   "https://www.uni-heidelberg.de/en/study/application-enrolment/starting-the-first-academic-semester-of-your-degree-programme",
   "https://www.uni-heidelberg.de/en/study/application-enrolment/study-requirements",
+  # 02.12.2026: PDF-мануал heiCO — перечень документов для заявки бакалавра.
+  "https://www.uni-heidelberg.de/en/documents/manual-application-to-an-admission-free-bachelors-degree-programme/download",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-27"
@@ -2405,13 +2410,16 @@ approvedAt = "2026-09-27"
 
 [unist]
 name = "UNIST (Корея): бакалавриат для иностранцев"
+# 02.12.2026: https://www.unist.ac.kr/en/admissions/ не открывается из Python
+# (WinError 10060), curl отдаёт 301. Англоязычный раздел приёма — на admu-intl.
 urls = [
-  "https://www.unist.ac.kr/en/admissions/",
   "https://www.unist.ac.kr/unist/admissions/admissions.do",
   "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
   # Партия 3C: приём иностранцев — требования и вопросы personal statement/study plan.
   "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do",
   "https://admu-intl.unist.ac.kr/admission-eng/contact/faq.do",
+  # Гид приёма на осень 2027: сроки, документы, взнос.
+  "https://admu-intl.unist.ac.kr/_attach/unist/file/2026/08/ZPKdOcrcvGhdnIBqrOMzYdBxNb.pdf",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-27"
@@ -2647,9 +2655,10 @@ approvedAt = "2026-09-28"
 # выбраны по меню приёма иностранцев.
 [usm]
 name = "Universiti Sains Malaysia — международный приём на бакалавриат"
+# 02.12.2026: страницы how-to-apply-international и fee-ugi отдают 404,
+# сайт приёма перестроен. Международный бакалавриат теперь на одной странице.
 urls = [
-  "https://admission.usm.my/undergraduate/undergraduate-international/how-to-apply-international",
-  "https://admission.usm.my/index.php/undergraduate/undergraduate-international/fee-ugi",
+  "https://admission.usm.my/index.php/main/undergraduate/international",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
@@ -2808,8 +2817,10 @@ approvedAt = "2026-09-28"
 [zhejiang-university]
 name = "Zhejiang University (Китай): англоязычный бакалавриат"
 urls = [
-  "https://iczu.zju.edu.cn/admissionsen/2024/1030/c68988a2981659/page.htm",
-  "https://iczu.zju.edu.cn/admissionsen/wcholarships/list.htm",
+  # 02.12.2026: старый guide отдаёт форму входа, список стипендий пуст.
+  # Новые страницы: Application Guide 2027 и стипендии бакалавриата.
+  "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+  "https://iczu.zju.edu.cn/admissionsen/95568/list.htm",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
@@ -2899,6 +2910,9 @@ urls = [
   "https://www.upol.cz/en/students/degree-students/rights-obligations-fees",
   "https://www.upol.cz/en/students/degree-students/scholarships-and-bursaries",
   "https://www.upol.cz/fileadmin/userdata/UP/Studenti/Studenti-EN/2026_27_informace_pro_uchazece_ze_zahr_EN.pdf",
+  # 02.12.2026: сроки и сборы 2027/28 на факультете естественных наук.
+  "https://www.prf.upol.cz/en/prospective-students/",
+  "https://www.prf.upol.cz/en/prospective-students/bachelors-studies/",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
@@ -3001,6 +3015,9 @@ urls = [
   # Партия 3C: как подавать и документы бакалавриата.
   "https://welcome.uj.edu.pl/en_GB/admission/how-to-apply",
   "https://welcome.uj.edu.pl/en_GB/admission/documents/undergraduate",
+  # 02.12.2026: расписание набора и страница взносов в новом разделе /en/.
+  "https://welcome.uj.edu.pl/en/admission/schedule/schedule-undergraduate-programmes",
+  "https://welcome.uj.edu.pl/en/admission/fees",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
@@ -5286,6 +5303,8 @@ urls = [
   "https://oic.nccu.edu.tw/Post/15404",
   # Партия 3C: список документов для иностранцев (общий).
   "https://nccuadmission.nccu.edu.tw/Post/204",
+  # 02.12.2026: страница оплаты — сумма взноса за заявку.
+  "https://nccuadmission.nccu.edu.tw/Post/269",
 ]
 approvedBy = "human"
 approvedAt = "2026-10-01"
@@ -5888,6 +5907,8 @@ urls = [
   "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070101",
   "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070103a",
   "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070102a",
+  # 02.12.2026: Apply Now — здесь личное эссе названо критерием отбора.
+  "https://www.solbridge.ac.kr/story/page/index.jsp?code=solbridge_n070104",
 ]
 approvedBy = "human"
 approvedAt = "2026-11-28"
@@ -5909,6 +5930,8 @@ urls = [
   "https://www.kwansei.ac.jp/en/academics/undergraduate/international-studies/admission.html",
   "https://www.kwansei.ac.jp/en/admissions-aid/financial-information.html",
   "https://www.kwansei.ac.jp/en/assets/International_Admission_2027_Application_Handbook.pdf",
+  # 02.12.2026: отдельный список документов заявки на 2027 год.
+  "https://www.kwansei.ac.jp/en/assets/List_of_Application_Documents2027.pdf",
 ]
 approvedBy = "human"
 approvedAt = "2026-11-28"
@@ -6009,6 +6032,10 @@ urls = [
   "https://international.unicam.it/admissions-info",
   "https://international.unicam.it/admissions/tuition-fees-2025-26",
   "https://international.unicam.it/tuition-fees",
+  # 02.12.2026: страница предзачисления на 2027/28 (появилась в меню).
+  "https://international.unicam.it/admissions/pre-admissions-2027-2028",
+  # 02.12.2026: как готовить документы к предзачислению.
+  "https://international.unicam.it/admissions/how-to-prepare",
 ]
 approvedBy = "human"
 approvedAt = "2026-11-30"
@@ -6045,6 +6072,10 @@ name = "Университет прикладных наук Верхней Ав
 urls = [
   "https://fh-ooe.at/en/application-admission/admission",
   "https://fh-ooe.at/en/study-information/financial-matters",
+  # 02.12.2026: сроки 2027/28, FAQ с документами и языковые пороги.
+  "https://fh-ooe.at/en/application-admission/application",
+  "https://fh-ooe.at/en/help-advice/faq",
+  "https://fh-ooe.at/en/application-admission/language-certificates",
 ]
 approvedBy = "human"
 approvedAt = "2026-11-30"

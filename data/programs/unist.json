@@ -140,13 +140,83 @@
           "contentHash": "sha256:3245173a22cb2a601c5a5f4aeefebd3afd2ca43c39940aa3ebfeee4a03885425"
         }
       }
+    },
+    {
+      "ru": "Онлайн-заявка и загрузка документов на осень 2027 открылись 2 декабря 2026 года в 9:00 и закрываются 22 января 2027 года в 16:00 по корейскому времени. Оценку документов ведут с 8 марта по 9 апреля 2027, собеседование могут назначить с 29 марта по 9 апреля, результаты объявят 7 мая 2027.",
+      "evidence": "Online application Dec. 2, 2026 (Wed) 9:00 Jan. 22, 2027 (Fri) 16:00 (KST) https://studyinkorea.go.kr/ Submission of documents Dec. 2, 2026 (Wed) 9:00 Jan. 22, 2027 (Fri) 16:00 (KST) Online Submission Evaluation Mar. 8, 2027 (Mon) - Apr. 9, 2027 (Fri) * Interview may be scheduled between Mar . 29, 2027 (Mon) - Apr . 9, 2027 (Fri). * Interview dates cannot be changed due to personal circumstances. Announcement May 7, 2027 (Fri) Expected",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Анкета (Application form) подаётся в онлайн-системе studyinkorea.go.kr и на сайте UNIST.",
+      "evidence": "1 Application form ● ● Download https://studyinkorea.go.kr/ https://admu-intl.unist.ac.kr/",
+      "field": null,
+      "kind": "documents",
+      "doc": "application",
+      "docTitle": "Заполнить анкету в онлайн-системе"
+    },
+    {
+      "ru": "Школьный транскрипт за последние 3 года; если в стране 2-летняя старшая школа — за последние 2 года. Оригинал или заверенная копия.",
+      "evidence": "2 High school transcript (Recent 3 years) * If the applicant's home country has a 2-year high school system, transcripts for the most recent 2 years may be submitted. ● ● Original or certified copy",
+      "field": null,
+      "kind": "documents",
+      "doc": "transcript",
+      "docTitle": "Запросить школьный транскрипт за 3 года"
+    },
+    {
+      "ru": "Аттестат о среднем образовании или справка об ожидаемом выпуске с официальной печатью директора. Оригинал или заверенная копия.",
+      "evidence": "3 High school diploma or Certificate of expected graduation with Principal's official seal ● ● Original or certified copy",
+      "field": null,
+      "kind": "documents",
+      "doc": "diploma",
+      "docTitle": "Подготовить аттестат или справку о выпуске"
+    },
+    {
+      "ru": "Отчёт об официальном тесте по английскому (TOEFL с кодом 8807, IELTS, TEPS, TOEIC) — его включают в обязательный PDF. Оригинал или заверенная копия.",
+      "evidence": "4 English test report :TOEFL(Code:8807), IELTS, TEPS, TOEIC An official English test report must be included in the required PDF ● ● Original or certified copy",
+      "field": null,
+      "kind": "documents",
+      "doc": "other-document",
+      "docTitle": "Подготовить отчёт об английском тесте"
+    },
+    {
+      "ru": "Копия паспорта или национального удостоверения заявителя с указанием гражданства. Оригинал или заверенная копия.",
+      "evidence": "5 Copy of the applicant's passport or national ID card (Indicating their nationality) ● ● Original or certified copy",
+      "field": null,
+      "kind": "documents",
+      "doc": "passport",
+      "docTitle": "Подготовить копию паспорта заявителя"
+    },
+    {
+      "ru": "Копии паспортов обоих родителей или официальные документы об их гражданстве. Оригинал или заверенная копия.",
+      "evidence": "6 Copy of both parents' passports or official documents indicating their nationalities ● ● Original or certified copy",
+      "field": null,
+      "kind": "documents",
+      "doc": "passport",
+      "docTitle": "Подготовить копии паспортов родителей"
+    },
+    {
+      "ru": "Официальный документ о родстве заявителя с родителями. Оригинал или заверенная копия.",
+      "evidence": "7 Official document specifying parent-child relationship ● ● Original or certified copy",
+      "field": null,
+      "kind": "documents",
+      "doc": "other-document",
+      "docTitle": "Подготовить документ о родстве и справку о въезде"
+    },
+    {
+      "ru": "Документы на другом языке подают с нотариально заверенным переводом на английский.",
+      "evidence": "All documents must be submitted in English. Any document in another language must be accompanied by a notarized English translation.",
+      "field": null,
+      "kind": "documents",
+      "doc": "translation",
+      "docTitle": "Перевести документы на английский"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2026-12-02",
+    "closes": "2027-01-22",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.unist.ac.kr/en/admissions/",
   "coversInstitutions": {
@@ -161,19 +231,27 @@
     "url": "https://www.unist.ac.kr/en/admissions/",
     "pages": [
       {
-        "url": "https://www.unist.ac.kr/en/admissions/",
-        "contentHash": "sha256:ab8496da190078913e597c503acc919d8e8f6ff0b98f4cf2ae94a874e83d918b"
-      },
-      {
         "url": "https://www.unist.ac.kr/unist/admissions/admissions.do",
-        "contentHash": "sha256:6a67a0d8edcabbc8f52413f6413e9c04305256eb713769fdbbe391222553104d"
+        "contentHash": "sha256:57e6cbc817c49ea109cb7716ad60767b4dde36e01ea2cd381a7c4874e5c26657"
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      },
+      {
+        "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do",
+        "contentHash": "sha256:d444d29bab1d6c9c3307ea69605ef1722ebc81d2701895b1d9481a028906ce40"
+      },
+      {
+        "url": "https://admu-intl.unist.ac.kr/admission-eng/contact/faq.do",
+        "contentHash": "sha256:ba863f59a6953ab65dfddf094d71e7b2c0fdd3d754dd9d7265f083d568e300e7"
+      },
+      {
+        "url": "https://admu-intl.unist.ac.kr/_attach/unist/file/2026/08/ZPKdOcrcvGhdnIBqrOMzYdBxNb.pdf",
+        "contentHash": "sha256:3245173a22cb2a601c5a5f4aeefebd3afd2ca43c39940aa3ebfeee4a03885425"
       }
     ],
-    "lastVerified": "2026-09-27",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   },
   "applyChannel": {

@@ -83,13 +83,41 @@
       "evidence": "only once all required documents are uploaded and the application fee paid your application be considered as complete!",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Иностранец подаёт документы о среднем образовании с выпускным экзаменом, обзор поданных заявлений и другие документы, которые попросит факультет, в срок и по адресу факультета. Признание прежнего образования обязательно: документ о признании равенства или нострификация.",
+      "evidence": "The applicant shall provide documents proving the attainment of the prerequisite of achieving secondary education with a school-leaving exam, an overview of the submitted study applications, and possibly other documents within the term and to the address set by the particular Faculty.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Английские программы факультета естественных наук на 2027/28 принимают заявки с 1 ноября 2026 по 15 марта 2027.",
+      "evidence": "English Study programmes for the academic year 2027/2028 Applications open Application deadline Bachelor 1 November 2026 15 March 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "На английских программах факультета естественных наук заявка стоит 50 евро за каждую; платить онлайн картой.",
+      "evidence": "Application fee of 50 EUR is paid for the administrative costs connected with each application.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 50,
+        "currency": "EUR",
+        "evidence": "Application fee of 50 EUR is paid for the administrative costs connected with each application.",
+        "source": {
+          "url": "https://www.prf.upol.cz/en/prospective-students/",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:385cdb677b219e7ed952481abbc4f06bd06d072a5b90bb3a6bf80d964e69e8e7"
+        }
+      }
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2026-11-01",
+    "closes": "2027-03-15",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.studuj.upol.cz/en/admissions",
   "coversInstitutions": {
@@ -113,9 +141,21 @@
       {
         "url": "https://www.upol.cz/en/students/degree-students/scholarships-and-bursaries",
         "contentHash": "sha256:a3b33ac142c3173725e654f46537710dc17dcf83fda5d4fd14eb4bda75c0e334"
+      },
+      {
+        "url": "https://www.upol.cz/fileadmin/userdata/UP/Studenti/Studenti-EN/2026_27_informace_pro_uchazece_ze_zahr_EN.pdf",
+        "contentHash": "sha256:b0a7ec23509e5cff2f601c0b40d3eb6106ba535001980335e18335d3a3045240"
+      },
+      {
+        "url": "https://www.prf.upol.cz/en/prospective-students/",
+        "contentHash": "sha256:385cdb677b219e7ed952481abbc4f06bd06d072a5b90bb3a6bf80d964e69e8e7"
+      },
+      {
+        "url": "https://www.prf.upol.cz/en/prospective-students/bachelors-studies/",
+        "contentHash": "sha256:8e96e314aa333390db7bd9bedb0d6fd37d3e61cf27ea72ef453c828247f6340c"
       }
     ],
-    "lastVerified": "2026-11-28",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

@@ -64,40 +64,26 @@
         {
           "test": "TOEFL_IBT_2026",
           "min": 5,
-          "evidence": "TOEFL score of at least 5 on the 1-6 band scale."
+          "evidence": "TOEFL 5 or higher on the 1-6 band scale."
         },
         {
           "test": "TOEFL_IBT",
           "min": 100,
-          "evidence": "For scores reported on the previous 0-120 scale, a minimum score of 100 is required."
+          "evidence": "For scores on the previous 0-120 scale, a minimum of 100 is required."
         },
         {
           "test": "IELTS",
           "min": 7,
-          "evidence": "IELTS score of at least 7"
+          "evidence": "IELTS 7 or higher."
         },
         {
           "test": "DUOLINGO",
           "min": 120,
-          "evidence": "Duolingo English Test score of at least 120"
+          "evidence": "Duolingo English Test 120 or higher."
         }
       ],
       "advisory": true,
-      "evidence": "Our test score guidelines are: TOEFL score of at least 5 on the 1-6 band scale."
-    },
-    "exam": {
-      "optional": true,
-      "anyOf": [
-        {
-          "test": "SAT",
-          "min": null
-        },
-        {
-          "test": "ACT",
-          "min": null
-        }
-      ],
-      "evidence": "You do not need to take the SAT or ACT to apply to Bard."
+      "evidence": "Our minimum scores are: TOEFL 5 or higher on the 1-6 band scale. (For scores on the previous 0-120 scale, a minimum of 100 is required.)"
     }
   },
   "textConditions": [
@@ -150,62 +136,50 @@
       "kind": "steps"
     },
     {
-      "ru": "Баллы SAT и ACT необязательны: колледж обходится без них более 50 лет.",
-      "evidence": "Bard College has been test-optional for over 50 years.",
-      "field": null,
-      "kind": "note"
+      "ru": "Английский нужен всем, для кого он не первый: принимают TOEFL, IELTS или Duolingo.",
+      "evidence": "English proficiency test: TOEFL , IELTS or Duolingo English Test . All international applicants for whom English is not their primary language must submit one, unless they qualify for a waiver.",
+      "field": "language",
+      "kind": "must"
     },
     {
-      "ru": "Английский нужен всем, для кого он не родной: подходят TOEFL, IELTS или Duolingo. Ориентиры колледжа: TOEFL не ниже 5 по новой шкале 1–6 (или 100 по старой), IELTS не ниже 7, Duolingo не ниже 120.",
-      "evidence": "All international applicants for whom English is not their primary language must submit one of the approved English proficiency tests.",
+      "ru": "Освобождение от языкового экзамена можно попросить уже после подачи, если последние три года школы учили полностью на английском.",
+      "evidence": "You may request a waiver after you submit your application if: • you attended a secondary school with full English instruction for at least the 3 most recent years of your education (for transfer students, at least 4 semesters of college work), or • you grew up in a country where English is the primary language.",
       "field": "language",
       "kind": "workaround"
     },
     {
-      "ru": "Освобождение от экзамена по английскому можно попросить после подачи заявки, если последние три года школы прошли полностью на английском или ты вырос в стране, где английский основной язык.",
-      "evidence": "Students who have attended a secondary school with full English instruction, for at least the 3 most recent years of their education, may request an English proficiency test waiver after they submit their application",
-      "field": "language",
-      "kind": "workaround"
-    },
-    {
-      "ru": "Нужны табель, который школа присылает напрямую, школьный отчёт консультанта и две рекомендации учителей. Рекомендации должны прийти от самих авторов, загружать их самому нельзя.",
-      "evidence": "Teacher recommendations: Two are required.",
+      "ru": "Нужны две рекомендации учителей: одна от школьного консультанта или советника по поступлению, вторая от школьного учителя.",
+      "evidence": "Teacher recommendations: two are required. One must come from a guidance or college counselor and one from a high school teacher. If you don't have a college counselor, this letter can come from another teacher or an advisor, administrator, coach or employer.",
       "field": null,
       "kind": "must"
     },
     {
-      "ru": "Сроки: ранний тур (Early Action, Early Decision I, Immediate Decision Plan) — до 1 ноября, Early Decision II и обычный — до 15 января. Одна страница называет для анкеты помощи в обычном туре срок 1 января, другая 15 января, поэтому лучше уложиться в 1 января.",
-      "evidence": "Jan. 15 Applications Due Jan. 15 Financial Aid Application Due",
+      "ru": "Сроки: январский тур (Early Decision II и обычный) — до 15 января, тогда же финансовая помощь; осенний — до 1 марта; ранние туры — до 1 ноября.",
+      "evidence": "Jan. 15 Applications due Jan. 15 Financial aid application due Download the Financial Aid application for international students. Jan. 15 Scholarship applications due This deadline applies to Bard College Scholarship only. (Optional and if applicable.) Feb. Decision notification for Early Decision II Mar. 1 Fall applications due Mar. 1 Fall financial aid application due Visit the International Student Financial Aid page for more information. Late Mar. Decision notification for Regular Fall applicants May 1 Deposit due",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Аттестат (справка о завершении школы): официальный школьный транскрипт, который школа отправляет напрямую в Bard College в электронном виде.",
-      "evidence": "High School transcript sent directly by your high school to Bard College electronically (include mid-year senior grades if available at the time you apply.)",
+      "ru": "Аттестат: официальный школьный транскрипт школа отправляет напрямую в Bard; если уже есть оценки за первое полугодие выпускного класса, их добавляют.",
+      "evidence": "High school transcript sent directly by your high school to Bard College electronically (include mid-year senior grades if available at the time you apply).",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Школьный отчёт School Report — форму обычно заполняет школьный консультант; включает профиль школы.",
-      "evidence": "School Report (form is generally completed by a high school counselor and includes a school profile.)",
+      "ru": "Школьный отчёт School Report заполняет школьный консультант, в него входит профиль школы.",
+      "evidence": "School Report (the form is generally completed by a high school counselor and includes a school profile).",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Две рекомендации от учителей: одна от консультанта или советника по поступлению, одна от школьного учителя.",
-      "evidence": "Teacher recommendations: Two are required. One must come from a guidance or college counselor and one from a High School teacher.",
+      "ru": "Английский тест: TOEFL, IELTS или Duolingo English Test.",
+      "evidence": "English proficiency test: TOEFL , IELTS or Duolingo English Test . All international applicants for whom English is not their primary language must submit one, unless they qualify for a waiver.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Результаты теста по английскому языку: TOEFL, IELTS или Duolingo English Test.",
-      "evidence": "TOEFL exam or IELTS exam or Duolingo English Test are acceptable English proficiency tests.",
-      "field": null,
-      "kind": "documents"
-    },
-    {
-      "ru": "Заполненная заявка на финансовую помощь Bard International Financial Aid Application (BISFAA) — обязательна, если просишь помощь.",
-      "evidence": "Completed Bard International Financial Aid Application (BISFAA).",
+      "ru": "Для помощи нужна заполненная анкета Bard International Financial Aid Application (BISFAA); другие формы не принимают.",
+      "evidence": "Completed Bard International Financial Aid Application (BISFAA) , required if you are applying for financial aid.",
       "field": null,
       "kind": "documents"
     },
@@ -247,14 +221,14 @@
     "pages": [
       {
         "url": "https://www.bard.edu/admission/international/",
-        "contentHash": "sha256:326c2c55cc967628bd0051e941d48ff920a8e587a132e152e09e86ab1eac30db"
+        "contentHash": "sha256:c821b0876892c509a689d02e7634eab7e5346aef4b20006b025f98a302bfdaf1"
       },
       {
         "url": "https://www.bard.edu/sfs/international/",
-        "contentHash": "sha256:f81ded0e9d2bc4833ee87a14ad5aee94cd1040ef3d7f23598b3a65f43bd78228"
+        "contentHash": "sha256:d8c9865f893bca3570c27e1e3ba1e57e5c370c78c453bbc017224546448e8a52"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }
