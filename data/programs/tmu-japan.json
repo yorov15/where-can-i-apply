@@ -35,7 +35,10 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают: требований к стране школы на страницах нет"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants who have completed or are expected to complete 12 years of formal school education between April 1, 2027, and September 30, 2027"
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
@@ -113,7 +116,7 @@
       "kind": "documents"
     },
     {
-      "ru": "Приём на осень 2027 идёт 12–16 апреля 2027; документы должны прийти до 20:00 по Японии 16 апреля.",
+      "ru": "Приём на осень 2027 (биологические науки) идёт 12–16 апреля 2027; документы должны прийти до 20:00 по Японии 16 апреля.",
       "evidence": "Application Period: April 12 (Mon), 2027, to April 16 (Fri), 2027, 8:00 p.m. (JST)",
       "field": null,
       "kind": "steps"
@@ -128,6 +131,18 @@
         "currency": "JPY",
         "evidence": "Entrance Examination Fee : 17,000 JPY"
       }
+    },
+    {
+      "ru": "Нужны 12 лет школы. Для более короткой школы инструкция называет два пути: программа от 11 лет, отвечающая требованиям министерства образования Японии, или назначенный им подготовительный курс после школы. Подходит ли таджикская 11-летка, не сказано: спроси приёмную комиссию до подачи.",
+      "evidence": "Applicants who have completed a course of study corresponding to high school education in a country where the period of formal school education is less than 12 years (including those who have passed a national certification examination in that country (including an examination equivalent to a national certification examination) that is officially recognized as assessing whether they have academic ability equivalent to or higher than that of persons who have completed such a course), and who have completed a preparatory education course for admissions to Japanese universities at an institution designated by the Minister of Education, Culture, Sports, Science and T echnology of Japan (including those expected to complete such a course between April 1, 2027, and September 30, 2027). ③ Applicants who have completed, or are expected to complete between April 1, 2027, and September 30, 2027, a course of study at a school in a foreign country corresponding to a Japanese upper secondary school and satisfying the requirements specified by the Minister of Education, Culture, Sports, Science and T echnology , including recognition as having completed an educational program of 11 years or more designated by the Minister.",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Нужен результат вступительного экзамена: SAT или ACT, сданный с 1 октября 2025, диплом IB или государственный вступительный экзамен другой страны.",
+      "evidence": "Applicants who meet any of the following ① to ③ ① Applicants who have taken an SAT or ACT (+ Optional Writing T est) administered on or after October 1, 2025. ② Applicants who have obtained or are expected to obtain the International Baccalaureate Diploma from the International Baccalaureate Organization. Mathematics and two subjects from chemistry , biology , and physics must be included in the six subject groups (Any level is acceptable.). ③ Applicants who took the University Entrance Qualification Examination or Unified University Admission Examination in a country other than Japan on or after October 1, 2025",
+      "field": null,
+      "kind": "must"
     }
   ],
   "deadline": {

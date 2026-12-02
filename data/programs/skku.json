@@ -41,7 +41,10 @@
       "checkedAt": "2026-09-26",
       "note": "страна школы не ограничена: подходит школа любой страны"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
     "graduationYear": {
       "notMeasured": true,
       "evidence": "Applicants who graduated from high school ( or expected to graduate before M a r . 2 0 2 7 )"
@@ -83,6 +86,24 @@
       "evidence": "Qualification examinations and programs such as GED, home schooling, cyber schooling, or other high school equivalency certificates are not regarded as high school diploma",
       "field": "schoolYears",
       "kind": "must"
+    },
+    {
+      "ru": "Нужен аттестат об окончании старшей школы, законченной или ожидаемой до марта 2027. GED, домашнее и дистанционное обучение, аттестаты «по экзамену» не засчитывают. 11-летний аттестат в гиде не упомянут: спроси приёмную комиссию до подачи.",
+      "evidence": "Qualification examinations and programs such as GED, home schooling, cyber schooling, or other high school equivalency certificates are not regarded as high school diploma",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Министерство образования Кореи пишет в своём FAQ, что иностранец должен иметь больше двенадцати лет школы. В Таджикистане школа одиннадцатилетняя. Засчитают ли такой аттестат, источник не говорит: спроси вуз или посольство до подачи.",
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "field": "schoolYears",
+      "kind": "note"
+    },
+    {
+      "ru": "Правила приёма иностранцев корейские вузы устанавливают каждый сам — министерство прямо отсылает спрашивать вуз. Значит про одиннадцать лет школы отвечает приёмная комиссия письмом, и спросить надо до оплаты взноса.",
+      "evidence": "decided differently by each university, so you will then need to contact universities directly",
+      "field": "schoolYears",
+      "kind": "note"
     },
     {
       "ru": "Гид на 2027 год — это набор на весенний семестр (занятия с 1 марта 2027), в него принимают только тех, кто закончит школу до марта 2027. Выпускнику таджикской школы, заканчивающему в мае–июне 2027, нужен осенний набор 2027: для него вуз сроков пока не объявил. Часть направлений (Global Economics, Global Business Administration, Biomedical Engineering) вообще набирает только весной.",
@@ -151,13 +172,19 @@
     },
     {
       "ru": "Стипендия Global Leader (критерий C, 50% платы) продлевается, если брать не меньше 12 кредитов за прошлый семестр (9 — в предвыпускном) и держать GPA 3,5 без F.",
-      "evidence": "Taking 12 credits or more for the previous semester ( 9 credits for semester previous to the final semester ) and getting an GPA of 3 . 5 or higher ( excluding F grades )",
+      "evidence": "50 % tuition scholarship will be offered within the regular study period The scholarship will continuously be offered only if the condition below is met Taking 12 credits or more for the previous semester ( 9 credits for semester previous to the final semester ) and getting an GPA of 3 . 5 or higher ( excluding F grades )",
       "field": "gpa",
       "kind": "must"
     },
     {
       "ru": "Samsung Global Sungkyun (тип A): вся плата в пределах нормативного срока обучения. Нужно брать не меньше 12 кредитов и держать GPA 3,7 без F (в 1-м и 2-м семестрах — 3,5).",
       "evidence": "TYPE A • Full Dues within the regular study period Student should meet one of the following ①, ② : ➀ Student should take at least 12 credits (taking 9 credits is only allowed for the 7 th semester) and achieve GPA of 3.7 or above without any \"F\" grade (In case of 1 st and 2 nd semester : GPA of 3.5 or above)",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Samsung Global Sungkyun (тип A) ещё даёт 3 400 000 вон в семестр; общежитие получаешь в первую очередь, и если место дали, его оплачивают полностью.",
+      "evidence": "Academic support fees provided : KRW 3,400,000 per semester • Priority in assignment of dormitory and full dormitory fees provided if assigned",
       "field": null,
       "kind": "money"
     },
@@ -254,7 +281,7 @@
     "pages": [
       {
         "url": "https://admission-global.skku.edu/eng/undergraduate_view.html?idx=59072",
-        "contentHash": "sha256:779b3bdd0b738550bf92300b75df180f9007c9e8986898700790252f0e00cb4e"
+        "contentHash": "sha256:1a531d6e99fa2ab90c2a561a5728291f8ee664ce0cd04f6b2fe714579aa177c4"
       },
       {
         "url": "https://admission-global.skku.edu/common/download.php?fpath=board/20261104163812E4JXRE.pdf&fname=%5BEN%5D+Undergraduate+Freshmen+Admission+Guide_2027+Spring.pdf",
@@ -262,18 +289,22 @@
       },
       {
         "url": "https://admission-global.skku.edu/eng/undergraduate_view.html?idx=59079",
-        "contentHash": "sha256:ec401d3a2af01599b8b7c50b70afcc05cee1398f7dac42fb1311df613067b404"
+        "contentHash": "sha256:8a67610834c04d34fcd5133c902b8d35229b0db64458c67d48d533402304864d"
       },
       {
         "url": "https://admission-global.skku.edu/eng/undergraduate_view.html?idx=59069",
-        "contentHash": "sha256:83cb04325e90c565462281cf8f184f7d4eb0f1df690c0751cc836a8316df01fd"
+        "contentHash": "sha256:5c11de70c13c9eb3c4ce64cd5f406262736910e96a1a019446afb2eb5948e5ea"
       },
       {
         "url": "https://www.skku.edu/eng/International/StudySKKU/Application.do",
         "contentHash": "sha256:41b49be348435110746dc8d2971b4259dfa2b66fcd51cec8b81d6ee1fe213ee0"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }
