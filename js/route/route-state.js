@@ -1,6 +1,7 @@
 // Единое состояние маршрута и выбранных программ. Старые ключи читаются
 // только при миграции; неизвестные отметки остаются в экспорте для переноса.
 import { SCORE_LIMITS } from '../lib/limits.js';
+import { emptyProfile } from '../profile/profile.js';
 import { isGoalStatus } from '../lib/goal-status.js';
 import { normalizePortfolio } from '../portfolio/portfolio.js';
 import { normalizeApplications } from '../application/application.js';
@@ -192,6 +193,23 @@ export function clearProgress(state) {
 }
 
 export function exportState(state) { return JSON.stringify(copy(state)); }
+// Файл «Скачать маршрут»: маршрут и анкета. importState анкету не читает,
+// поэтому старые файлы по-прежнему загружаются.
+export function exportFile(state, profile) { return JSON.stringify({ ...copy(state), profile }); }
+// Анкета из такого файла. Берём только известные поля с подходящим типом.
+export function profileFromFile(text) {
+  try {
+    const saved = JSON.parse(text)?.profile;
+    if (!object(saved)) return null;
+    const next = emptyProfile();
+    for (const key of Object.keys(next)) {
+      const value = saved[key];
+      if (value == null || Array.isArray(value) !== Array.isArray(next[key])) continue;
+      next[key] = Array.isArray(value) ? value.filter(Boolean) : value;
+    }
+    return next;
+  } catch { return null; }
+}
 export function importState(text) {
   if (typeof text !== 'string' || text.length > 500_000) return null;
   try { return normalize(JSON.parse(text)); } catch { return null; }

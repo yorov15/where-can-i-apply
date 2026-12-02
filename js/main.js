@@ -1,5 +1,7 @@
 import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile/profile.js';
 import { readForm, writeForm, onProfileChange, setupProfileBox } from './profile/form.js';
+import { SITE_ORIGIN, SITE_HOST, showMoveNotice } from './lib/site.js';
+import { isEmptyLocal } from './account/sync-merge.js';
 import { setupWizard } from './profile/steps.js';
 import { setupCatalogFilter } from './catalog/filter-view.js';
 import { setupBarHide } from './shell/barscroll.js';
@@ -16,7 +18,7 @@ import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, save
 import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
 import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
 import { scheduleRoute, routeCalendarEvents } from './catalog/agenda.js';
-import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance } from './route/route-state.js';
+import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance } from './route/route-state.js';
 import { examPlan } from './exams/exam-plan.js';
 import { buildStudyPlan } from './exams/study-plan.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
@@ -408,6 +410,24 @@ function loadRouteData() {
       .catch(() => { routeData = null; });
   }
   return routeDataLoading;
+}
+
+// Один файл для «Скачать маршрут» и объявления о переезде.
+function downloadRoute() {
+  try {
+    const blob = new Blob([exportFile(routeState, loadProfile(localStorage))], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const node = document.createElement('a');
+    node.href = url;
+    node.download = 'nerio-route.json';
+    document.body.append(node);
+    node.click();
+    node.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return 'Маршрут, портфолио, заявки и анкета сохранены в файл.';
+  } catch {
+    return 'Браузер не дал сохранить файл.';
+  }
 }
 
 function persistRoute() {
@@ -848,29 +868,17 @@ function renderRouteView() {
       },
       onNeroOther() { neroProgram = ''; renderRouteView(); routeBody.querySelector('[data-nero-chat] textarea')?.focus(); },
       renderAccount() { const card = renderAccount(account, accountNote); accountNote = null; return card; },
-      onExport() {
-        try {
-          const text = exportState(routeState);
-          const blob = new Blob([text], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const node = document.createElement('a');
-          node.href = url;
-          node.download = 'nerio-route.json';
-          document.body.append(node);
-          node.click();
-          node.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          return 'Маршрут, портфолио и заявки сохранены в файл.';
-        } catch {
-          return 'Браузер не дал сохранить файл.';
-        }
-      },
+      onExport: downloadRoute,
       async onImport(picked) {
         try {
           if (picked.size > 500_000) return 'Файл слишком большой для маршрута Nerio.';
-          const imported = importState(await picked.text());
+          const text = await picked.text();
+          const imported = importState(text);
           if (!imported) return 'Это не файл маршрута Nerio.';
-          if (!window.confirm('Заменить текущие данные файлом? Цели, подготовка, портфолио, истории, сведения о школе, материалы заявки и ответы будут заменены. Для резервной копии сначала скачай маршрут.')) return 'Загрузка отменена. Текущие записи сохранены.';
+          // Анкета есть только в новых файлах. Пустой не затираем заполненную.
+          const answers = profileFromFile(text);
+          const withAnswers = answers !== null && !isEmptyLocal({ profile: answers, route: null });
+          if (!window.confirm(`Заменить текущие данные файлом? Цели, подготовка, портфолио, истории, сведения о школе, материалы заявки и ответы${withAnswers ? ', включая анкету,' : ''} будут заменены. Для резервной копии сначала скачай маршрут.`)) return 'Загрузка отменена. Текущие записи сохранены.';
           if (!saveRouteState(imported, store)) return 'Браузер не сохранил файл. Текущий маршрут не заменён.';
           clearPortfolioDrafts();
           clearApplicationDrafts();
@@ -878,11 +886,16 @@ function renderRouteView() {
           applicationFocus=null;
           portfolioFocus=null;
           routeState = imported;
+          if (withAnswers) {
+            writeForm(form, answers);
+            priority.set(answers);
+            if (profileReady(answers)) { finished = true; wizard.end(); }
+          }
           form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
           persistRoute();
           await refreshRoute();
           refresh();
-          return 'Маршрут, портфолио и заявки загружены.';
+          return withAnswers ? 'Маршрут, портфолио, заявки и анкета загружены.' : 'Маршрут, портфолио и заявки загружены.';
         } catch {
           return 'Не получилось прочитать файл.';
         }
@@ -1141,6 +1154,25 @@ const showOffline = () => { offlineNote.hidden = navigator.onLine; };
 window.addEventListener('online', showOffline);
 window.addEventListener('offline', showOffline);
 showOffline();
+
+// Переезд: пока старый адрес не перенаправляет, зовём забрать файл. Записи
+// этого браузера на новый адрес сами не попадут.
+if (showMoveNotice({ host: location.host, empty: isEmptyLocal({ profile: loadProfile(localStorage), route: loadRouteState(localStorage) }) })) {
+  const note = document.getElementById('moved');
+  const link = document.createElement('a');
+  link.href = `${SITE_ORIGIN}/#me`;
+  link.textContent = SITE_HOST;
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.className = 'button button-small';
+  save.textContent = 'Скачать мой план';
+  const done = document.createElement('span');
+  save.addEventListener('click', () => { done.textContent = ` ${downloadRoute()}`; });
+  const text = document.createElement('p');
+  text.append('Nerio переехал на ', link, '. Записи из этого браузера сами туда не перейдут: скачай файл и загрузи его там в «Я» → «Загрузить маршрут».');
+  note.append(text, save, done);
+  note.hidden = false;
+}
 function onAccount() {
   const state = account.state();
   tabbar.setUser(state.user);
