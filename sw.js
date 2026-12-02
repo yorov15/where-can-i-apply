@@ -29,8 +29,13 @@ function store(request, response) {
 function respond(request) {
   const cached = () => caches.match(request).catch(() => undefined);
   const network = fetch(request).then(
-    // Сервер ответил ошибкой, а прежняя копия есть — лучше она.
-    async (response) => (response.ok ? store(request, response) : (await cached()) ?? response),
+    // Сервер ответил ошибкой, а прежняя копия есть — лучше она. Перенаправление
+    // не ошибка: подменив его копией, мы не пустили бы человека на новый адрес.
+    async (response) => {
+      if (response.ok) return store(request, response);
+      if (response.type === 'opaqueredirect') return response;
+      return (await cached()) ?? response;
+    },
     async (problem) => {
       const copy = await cached();
       if (copy) return copy;

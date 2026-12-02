@@ -65,6 +65,15 @@ test('сервер ответил ошибкой, а копия есть — б�
   assert.equal((await ask(load({ fetchImpl: bad }).handlers, request('https://site.test/x'))).body, '502');
 });
 
+// Переход страницы воркер получает с redirect: 'manual', перенаправление приходит
+// как ответ без ok. Копия не должна его подменять: иначе после переезда
+// вернувшийся человек так и видел бы старый адрес из кэша.
+test('перенаправление сервера проходит, даже когда копия есть', async () => {
+  const moved = async () => ({ ...response('', false), type: 'opaqueredirect' });
+  const out = await ask(load({ cached: response('старое'), fetchImpl: moved }).handlers, request('https://site.test/'));
+  assert.equal(out.type, 'opaqueredirect');
+});
+
 test('чужие адреса и не-GET воркер не трогает', async () => {
   const { handlers } = load({ fetchImpl: async () => response('x') });
   assert.equal(await ask(handlers, request('https://where-can-i-apply.vercel.app/api/explain')), undefined);
