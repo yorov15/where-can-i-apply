@@ -50,11 +50,9 @@
       "note": "возраст не ограничивают: требований к возрасту на снятых страницах нет"
     },
     "gpa": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-29",
-      "note": "минимального балла аттестата на снятых страницах не называют: условия задаёт каждый факультет"
+      "min": 60,
+      "scale": "PERCENT",
+      "evidence": "three relevant subjects from high school transcripts, each with a minimum grade of 60% (out of 100), that align with the chosen field of study for the Bachelor's degree"
     },
     "language": null,
     "exam": null
