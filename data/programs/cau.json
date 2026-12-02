@@ -118,13 +118,25 @@
       "evidence": "you must pay the initial 25% contract fee before submitting a scholarship application",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "Приём на 2027/2028 открывается 1 февраля 2027 года; тогда же объявят даты стипендиального экзамена.",
+      "evidence": "Exam dates for the 2027-2028 academic year will be announced when admission opens on 1 February 2027 .",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "После успешной сдачи английского экзамена приглашают на обязательное 10-минутное собеседование с приёмной комиссией: короткий разговор о мотивации и готовности учиться.",
+      "evidence": "Interview: After successfully passing the English exam, applicants are invited to a mandatory 10-minute interview with the Admissions Committee. This is a brief conversation designed to assess the applicant's motivation and readiness for academic study.",
+      "field": null,
+      "kind": "steps"
     }
   ],
   "deadline": {
-    "opens": null,
+    "opens": "2027-02-01",
     "closes": null,
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://centralasian.uz/admissionregulations",
   "coversInstitutions": {
@@ -139,22 +151,22 @@
     "pages": [
       {
         "url": "https://centralasian.uz/internationalstudents",
-        "contentHash": "sha256:0ba48a8eb05822cc645ad6c1d67bc508a8cc7a3b4c74a8007392709b4e6e4882"
+        "contentHash": "sha256:b1b060bdf023f231cbf71ad24e9eb98f8ccc423228c3f2ca4c844be41a484825"
       },
       {
         "url": "https://centralasian.uz/admissionregulations",
-        "contentHash": "sha256:3ef3325b9d059b3526e9205bcadb7781b94c41060a58e887e5da3b37b419e541"
+        "contentHash": "sha256:b5f75f623720c73314bc1d527d6bd9718676e9acbd5a464a93b87ffa0236ece2"
       },
       {
         "url": "https://centralasian.uz/tuitionfees",
-        "contentHash": "sha256:d85de78657592364d57a555aeed9bfbd8df0f4ba5afe09e42b50f45c66290a62"
+        "contentHash": "sha256:f7e3b249999734fb757df78af765fd315b053192cebc140c16e1476050640c88"
       },
       {
         "url": "https://centralasian.uz/scholarshipsfor2026entry",
-        "contentHash": "sha256:3f4e4c59ec979b0889616cddaeb97849d0126a785bf6ada97bc70336ae18944e"
+        "contentHash": "sha256:9a7b76a0916ac05f43208ec3668a56f2100d92a888734e0f995104e938d8bf9f"
       }
     ],
-    "lastVerified": "2026-09-28",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
