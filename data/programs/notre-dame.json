@@ -1,0 +1,184 @@
+{
+  "id": "notre-dame",
+  "status": "published",
+  "name": {
+    "ru": "Notre Dame — need-blind для иностранцев и помощь только грантами",
+    "orig": "University of Notre Dame — need-blind admission and need-based aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Для иностранцев приём need-blind: просьба о помощи не влияет на решение. Принятым закрывают 100% разницы между стоимостью обучения и тем, что семья может платить. В пакете только гранты и стипендии, без кредитов; семья при желании может взять кредит сама. Проезд страница отдельно не называет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "With international students from many countries around the world, we welcome with open arms students from every corner."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "evidence": "Proof of English proficiency will continue to be required for international students."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "The University will remain test optional for those applying for fall 2027."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Для иностранцев приём need-blind: способность платить не влияет на решение о зачислении.",
+      "evidence": "The University of Notre Dame admissions evaluation process for undergraduate international applicants is need-blind. Your ability to pay is not considered when evaluating your application for admission.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Принятым закрывают 100% посчитанной нужды: разницу между полной стоимостью обучения и тем, что семья может разумно платить.",
+      "evidence": "Meet 100% of Financial Need 100% of your demonstrated financial need is met-covering the gap between the cost of attendance and what your family can reasonably contribute.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В пакете помощи только гранты и стипендии, которые не надо возвращать. Семья может взять кредит по желанию, но университет его в пакет не включает.",
+      "evidence": "While your family may choose to borrow to help fund your education, the University's financial aid offer is composed of only grants and scholarships that do not need to be paid back.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В пакет может входить работа студента и университетская стипендия.",
+      "evidence": "which may include student employment and University scholarship assistance.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Иностранцы, которым нужна помощь, заполняют CSS Profile; форма открывается 1 октября.",
+      "evidence": "Prospective first-year international students wishing to be considered for need-based financial assistance must complete the CSS Profile (available October 1).",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Обычный тур: заявка на приём до 1 января 2027, CSS Profile до 15 января 2027, код школы 1841. Ранний тур: заявка до 1 ноября 2026, CSS до 15 ноября 2026.",
+      "evidence": "Regular Decision Priority Date Task January 1, 2027 Admission Application Due January 15, 2027 Complete 2027-28 CSS Profile - School Code 1841",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сертификат по английскому иностранцам нужен. Результаты принимают только напрямую от экзаменационной организации.",
+      "evidence": "Proof of English proficiency will continue to be required for international students. English Proficiency test results must be sent directly from the testing agency.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Для набора осени 2027 SAT и ACT необязательны. Для набора осени 2028 их снова потребуют.",
+      "evidence": "First-year and transfer applicants seeking to enroll in Fall 2028 will need to submit either ACT or SAT scores. The University will remain test optional for those applying for fall 2027.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Вместо SAT/ACT студенты вне США могут подать предсказанные баллы IBDP, CGE Advanced Levels (нужно 3+) или французского бакалавриата.",
+      "evidence": "Predicted scores for the following curriculums are deemed acceptable in lieu of SAT/ACT results ONLY for students studying outside the US: International Baccalaureate Diploma Programme (IBDP), CGE Advanced Levels (3+ required), French Baccalaureate.",
+      "field": "exam",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Минимальных баллов SAT/ACT для приёма нет.",
+      "evidence": "There are no minimum test score requirements for admission",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-01",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admissions.nd.edu/information-for/international-applicants/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: University of Notre Dame, штат Индиана"
+    }
+  },
+  "source": {
+    "url": "https://financialaid.nd.edu/apply-or-renew/international-students/",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://financialaid.nd.edu/apply-or-renew/international-students/",
+        "contentHash": "sha256:d1367f637daa3bca1b5b971eb54c8cf4e848e9c2e666331dcf5a648dfc7cf083"
+      },
+      {
+        "url": "https://financialaid.nd.edu/costs-and-affordability/",
+        "contentHash": "sha256:941b84d2419ba4c922c7675905e998e2d96c875e9d6e174f462ca83659a4cd61"
+      },
+      {
+        "url": "https://admissions.nd.edu/information-for/international-applicants/",
+        "contentHash": "sha256:c4b15449f323599057b1d52462bd7b6e9de23eb9f163f825d14dcfd51f1f80f1"
+      },
+      {
+        "url": "https://admissions.nd.edu/apply/standardized-testing-policy/",
+        "contentHash": "sha256:ab00a4e89ab1cfdb47cb3cbcaeaece5e935fde876d6c58fc6f729f5226a70a2c"
+      },
+      {
+        "url": "https://admissions.nd.edu/apply/faqs/",
+        "contentHash": "sha256:cec43cda98d3548f63f99850598de51b8c2298b6e2131be9bf3b5c041b84ee36"
+      }
+    ]
+  }
+}

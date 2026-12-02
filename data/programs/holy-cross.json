@@ -1,0 +1,183 @@
+{
+  "id": "holy-cross",
+  "status": "published",
+  "name": {
+    "ru": "College of the Holy Cross — нужда закрыта, но денег для иностранцев мало",
+    "orig": "College of the Holy Cross — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Принятым иностранцам колледж закрывает 100% посчитанной нужды. Но средств для иностранцев выделено ограниченно, и помощь очень конкурсная. Нужду считают как разницу между полной стоимостью и ресурсами студента; в пакет могут входить кредиты и работа."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students - those who do not hold U.S. citizenship or U.S. permanent residency - may choose to apply either as a Regular Decision or Early Decision candidate."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 100,
+          "evidence": "Our most competitive applicants score 100+ on the TOEFL, a 7+ on the IELTS or a 120 on the DET."
+        },
+        {
+          "test": "IELTS",
+          "min": 7,
+          "evidence": "Our most competitive applicants score 100+ on the TOEFL, a 7+ on the IELTS or a 120 on the DET."
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 120,
+          "evidence": "Our most competitive applicants score 100+ on the TOEFL, a 7+ on the IELTS or a 120 on the DET."
+        }
+      ],
+      "advisory": true,
+      "evidence": "Students who do not attend an English-speaking high school, and who are not native English speakers, must submit one of the following exams: TOEFL (Test of English as a Foreign Language) and TOEFL Special Home Edition IELTS (International English Language Testing System) and IELTS Indicator DET (Duolingo English Test)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Принятым иностранцам колледж закрывает 100% посчитанной нужды. Но денег для иностранцев ограниченно, поэтому помощь очень конкурсная.",
+      "evidence": "Holy Cross meets 100% of demonstrated financial need at time of admission for all admitted international students. Funding is limited, so financial aid for international applicants is very competitive.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Нужду считают как разницу между полной стоимостью обучения и ресурсами студента.",
+      "evidence": "The difference between the COA and the SAI is the student's financial need - the difference between the cost of attending the school and the student's resources.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Помощь может включать кредиты и работу студента (work-study).",
+      "evidence": "Self-Help Aid Financial aid in the forms of loans and student employment (work-study).",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Иностранцы просят помощь через CSS Profile for International Students. Если плата за форму тяжела, можно просить снятие.",
+      "evidence": "To apply for financial aid, please complete the CSS Profile for International Students found on the College Board's website and carefully follow the directions for submission.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "CSS Profile подают до 15 ноября для раннего тура I или до 15 января для раннего тура II и обычного тура.",
+      "evidence": "Incoming first-year applicants should submit a CSS Profile application before November 15 for Early Decision I or January 15 for Early Decision II and Regular Decision.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Все иностранцы подают International Student Certification of Finances и банковское письмо или финансовую декларацию об источниках денег.",
+      "evidence": "All international candidates must also send the International Student Certification of Finances Form and a Bank Letter or Financial Affidavit detailing their source(s) of financial support.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сертификат по английскому нужен тем, кто не учился в англоязычной школе и у кого английский не родной.",
+      "evidence": "Students who do not attend an English-speaking high school, and who are not native English speakers, must submit one of the following exams",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Названы баллы самых конкурентных абитуриентов: TOEFL 100+, IELTS 7+, Duolingo 120.",
+      "evidence": "Our most competitive applicants score 100+ on the TOEFL, a 7+ on the IELTS or a 120 on the DET.",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Интервью не обязательно, но его советуют. Виртуальных интервью ограниченное число; вместо интервью можно сдать Duolingo.",
+      "evidence": "Although not required, we strongly encourage you to interview. We provide a limited number of virtual Holy Cross interviews to international applicants.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Ранний тур I — 15 ноября. Ранний тур II и обычный тур — 15 января.",
+      "evidence": "Binding \"Early Decision I\": November 15. \"Early Decision II\": January 15. Non-binding \"Regular Decision\": January 15.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Коды для помощи: FAFSA 002141, CSS Profile 3282.",
+      "evidence": "FAFSA: 002141 CSS Profile: 3282",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.holycross.edu/admissions-aid/how-to-apply/international-students",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один колледж: College of the Holy Cross, штат Массачусетс"
+    }
+  },
+  "source": {
+    "url": "https://www.holycross.edu/admissions-aid/how-to-apply/international-students",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.holycross.edu/admissions-aid/how-to-apply/international-students",
+        "contentHash": "sha256:335f68f762393fffe230ff7e1047257b41d66b2f161d51c940fbb31f8b8efda6"
+      },
+      {
+        "url": "https://www.holycross.edu/admissions-aid/tuition-financial-aid/financial-aid",
+        "contentHash": "sha256:82e933886f4bfc2b50a75df6fd8bb1b3dcd993470c8bf5b583280ec706d37c85"
+      }
+    ]
+  }
+}

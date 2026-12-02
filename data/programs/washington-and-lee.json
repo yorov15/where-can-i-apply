@@ -1,0 +1,227 @@
+{
+  "id": "washington-and-lee",
+  "status": "published",
+  "name": {
+    "ru": "Washington and Lee — need-blind для иностранцев и нужда без кредитов",
+    "orig": "Washington and Lee University — need-blind admission and no-loan need-based aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Вуз принимает иностранцев need-blind и закрывает 100% посчитанной нужды без кредитов — грантами и работой на 3 000 долларов. Награды бывают от нескольких тысяч до полной годовой стоимости. Помощь надо просить при подаче: без неё при зачислении позже её не дают. Проезд страница отдельно не называет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "We welcome applicants and enroll students from around the world with a wide variety of academic backgrounds."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "страну школы не ограничивают: каждую заявку оценивают в её контексте"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 100,
+          "evidence": "DET: 130 IELTS: 7 TOEFL: 100 (taken before January 2026); 5 (taken after January 2026)"
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 5,
+          "evidence": "DET: 130 IELTS: 7 TOEFL: 100 (taken before January 2026); 5 (taken after January 2026)"
+        },
+        {
+          "test": "IELTS",
+          "min": 7,
+          "evidence": "DET: 130 IELTS: 7 TOEFL: 100 (taken before January 2026); 5 (taken after January 2026)"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 130,
+          "evidence": "DET: 130 IELTS: 7 TOEFL: 100 (taken before January 2026); 5 (taken after January 2026)"
+        }
+      ],
+      "advisory": true,
+      "evidence": "All students must demonstrate their English proficiency through their application; applicants should choose one or more methods listed below to highlight their proficiency."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "For first-year undergraduate applicants to the Class of 2031, submitting SAT or ACT scores is optional."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Вуз принимает иностранцев need-blind: способность платить не влияет на приём. Нужду принятым закрывают на 100% без кредитов, но награды бывают от нескольких тысяч до полной годовой стоимости. Само зачисление помощь не гарантирует — её надо просить.",
+      "evidence": "Washington and Lee University provides both need-based and merit-based assistance to international students in each entering class. W&L is need-blind in its admissions decisions and meets 100% of demonstrated financial need without loans for every admitted student. Awards range from several thousand dollars to the full annual cost of attendance. Admission to Washington and Lee does not guarantee financial assistance.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Нужду закрывают грантами и работой на 3 000 долларов. Кредит на нужду не предлагают; федеральные кредиты семья может взять только на свой вклад.",
+      "evidence": "We award institutional, federal and state grants plus $3,000 in student employment to meet your individually demonstrated need. No loan will be offered to meet any part of your demonstrated need.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "С 2027/28 семье с доходом меньше 200 000 долларов при обычных активах дают минимум полную оплату обучения. При доходе меньше 75 000 долларов платят ноль за обучение, жильё и питание.",
+      "evidence": "Undergraduate students whose total family income is under $200,000 with typical assets and who meets eligibility requirements will receive a minimum grant covering full tuition beginning in 2027-28. Families earning less than $75,000 will pay no tuition, room, or board.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "65% первого набора получают помощь, средняя награда — 72 676 долларов.",
+      "evidence": "65% of the entering first-year class received some form of financial aid, with an average aid award of $72,676",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Около 44 человек в наборе получают полную стипендию Johnson стоимостью 95 000 долларов в год.",
+      "evidence": "~44 members of the first-year class will win a prestigious full-ride Johnson Scholarship - a $95,000 per year value.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Иностранцы просят помощь через CSS Profile или запрос снятия платы за него — к сроку помощи своего тура.",
+      "evidence": "International applicants seeking need-based aid must take one of the following steps by the financial aid deadline for their chosen application round: Submit the CSS Profile",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сроки помощи: ранний тур I — 1 декабря 2026, ранний тур II — 15 января 2027, обычный тур — 15 февраля 2027.",
+      "evidence": "Financial Aid Deadlines Early Decision I: Dec. 1, 2026 Early Decision II: Jan. 15, 2027 Regular Decision: Feb. 15, 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "International Grant дают на четыре года по первой заявке: он растёт вместе с платой за обучение, документы каждый год не нужны, торговаться нельзя. Если поступил без гранта, позже его не дают.",
+      "evidence": "International Grants are provided for four years based on the evaluation of the initial first-year financial aid application.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Все студенты подтверждают английский через заявку одним или несколькими способами.",
+      "evidence": "All students must demonstrate their English proficiency through their application; applicants should choose one or more methods listed below to highlight their proficiency.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Ориентир по баллам: Duolingo 130, IELTS 7, TOEFL 100 до января 2026 или 5 после. Баллы смотрят в контексте всей заявки.",
+      "evidence": "Successful applicants typically report proficiency levels at or above the following, though we always consider English proficiency scores in context as part of the overall holistic review: DET: 130 IELTS: 7 TOEFL: 100 (taken before January 2026); 5 (taken after January 2026)",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Английский можно подтвердить учёбой в школе с обучением на английском все годы или курсом IBDP English A с баллом 6–7 — без TOEFL и IELTS.",
+      "evidence": "Complete all years of secondary school where instruction is conducted in English Complete an IBDP English A course with a score of 6 or 7",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "SAT и ACT для набора Class of 2031 (осень 2027) необязательны.",
+      "evidence": "For first-year undergraduate applicants to the Class of 2031, submitting SAT or ACT scores is optional.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Сроки приёма: ранний тур I — 1 ноября, ранний тур II и обычный тур — 5 января. Документы к обычному туру — до 1 февраля, помощь — до 15 февраля, решение к 1 апреля.",
+      "evidence": "Early Decision I NOV 1 NOV 15 DEC 1 Late December Johnson Scholarship DEC 1 DEC 15 Varies** Late March Early Decision II JAN 5 JAN 15 JAN 15 Late January Regular Decision JAN 5 FEB 1 FEB 15 by April 1",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Интервью InitialView необязательно, но его советуют, если позволяет стоимость.",
+      "evidence": "We strongly encourage students to consider adding an InitialView interview to their application for consideration.",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-05",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.wlu.edu/admissions/apply/for-international-applicants",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Washington and Lee University, штат Вирджиния"
+    }
+  },
+  "source": {
+    "url": "https://www.wlu.edu/admissions/apply/for-international-applicants",
+    "lastVerified": "2026-12-02",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.wlu.edu/admissions/apply/for-international-applicants",
+        "contentHash": "sha256:803a7ac262da73a17680fbc771bb1ccdd350b5f2cad35b48d4ed5b79b5593d42"
+      },
+      {
+        "url": "https://www.wlu.edu/admissions/financial-aid",
+        "contentHash": "sha256:a4d33e9f6f9bf2980619ac0ca9e6422c3fdde98feeadb0131347bc14691d8cab"
+      },
+      {
+        "url": "https://www.wlu.edu/admissions/apply/for-international-applicants/english-proficiency-policy",
+        "contentHash": "sha256:e8d87443d86e0353c548e70cd023f72a2634fcaccf56327d51cae12f5a0ba821"
+      },
+      {
+        "url": "https://www.wlu.edu/admissions/financial-aid/types-of-aid/international-student-aid",
+        "contentHash": "sha256:3a8b2e924de59ed0fe1fa918dccfe10f429bf76701fbe87a93d7aab8f8d74057"
+      }
+    ]
+  }
+}

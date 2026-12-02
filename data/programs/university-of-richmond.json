@@ -1,0 +1,233 @@
+{
+  "id": "university-of-richmond",
+  "status": "published",
+  "name": {
+    "ru": "University of Richmond — нужда закрыта, но для иностранцев приём need-aware",
+    "orig": "University of Richmond — need-based financial aid for international students"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Принятым иностранцам обещают закрыть полную посчитанную нужду. Но для не-граждан США помощь ограниченна, а приём need-aware: способность оплатить четыре года учитывают. Раньше подашь — больше шансов на помощь. Гранты и стипендии дают до восьми семестров и не на лето."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "The University welcomes applications from all students regardless of citizenship or residency."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "страну школы не ограничивают: заявку оценивают в контексте образовательной среды"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "возраст на страницах приёма и помощи не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-01",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 100,
+          "evidence": "TOEFL iBT or TOEFL iBT Home Edition 100 or 5.5 (updated scoring) IELTS or IELTS Indicator 7.5 Duolingo English Test 135"
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 5.5,
+          "evidence": "TOEFL iBT or TOEFL iBT Home Edition 100 or 5.5 (updated scoring) IELTS or IELTS Indicator 7.5 Duolingo English Test 135"
+        },
+        {
+          "test": "IELTS",
+          "min": 7.5,
+          "evidence": "TOEFL iBT or TOEFL iBT Home Edition 100 or 5.5 (updated scoring) IELTS or IELTS Indicator 7.5 Duolingo English Test 135"
+        },
+        {
+          "test": "DUOLINGO",
+          "min": 135,
+          "evidence": "TOEFL iBT or TOEFL iBT Home Edition 100 or 5.5 (updated scoring) IELTS or IELTS Indicator 7.5 Duolingo English Test 135"
+        }
+      ],
+      "advisory": true,
+      "evidence": "Students for whom English is not their native language must submit official test results from either TOEFL, IELTS, Duolingo, or meet one of our other University-approved waivers for English proficiency."
+    },
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "The University of Richmond has adopted a test optional admission path for first-year students entering in 2027."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Колледж обещает закрыть полную посчитанную нужду всем принятым, включая иностранцев. Но для не-граждан США приём need-aware: учитывают способность оплатить четыре года.",
+      "evidence": "The University of Richmond is committed to meeting the full demonstrated financial need of all admitted students. For international applicants, admission is need-aware, meaning an applicant's ability to finance four years at Richmond is considered during the review process.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Для не-граждан США помощь по нужде ограниченна, и приём need-aware во всех турах. Часть сильных ранних кандидатов могут перевести в обычный тур, чтобы закрыть им нужду при зачислении.",
+      "evidence": "For non-U.S. citizens/non-U.S. permanent residents, need-based financial aid is limited and the admission process for Early Decision, Early Action, and Regular Decision is need-aware.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В 2026/27 средняя помощь иностранцам — 78 340 долларов.",
+      "evidence": "In 2026-27, the average financial aid offer for international students is $78,340",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Гранты и стипендии дают до восьми семестров очной учёбы в учебном году; на лето они не действуют.",
+      "evidence": "Institutional grants and scholarships are available for up to eight semesters of full-time enrollment during the academic year and are not available for summer study.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Если помощь не дали при поступлении, позже её обычно не дают — только если изменились обстоятельства семьи и есть средства.",
+      "evidence": "International students who do not receive financial aid as entering students generally are not eligible for institutional aid in subsequent years unless family circumstances change and funding is available.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Все не-граждане и не-постоянные резиденты США подают Certification of Financial Responsibility, даже если помощь не просят.",
+      "evidence": "All non-U.S. citizens and permanent residents must submit this form to be considered for admission to UR, even if you do not intend to apply for need-based aid.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Для помощи на 2027/28 нужен CSS Profile, код 5569. При разводе родителей каждый заполняет свою форму.",
+      "evidence": "2027-28 CSS Profile application to the College Board. Our CSS Profile code is 5569.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Сроки помощи: ранний тур I и EA — 15 ноября, ранний тур II и обычный тур — 1 февраля. Поздняя заявка уменьшает грант: до 60 дней — на 10%, дальше помощь не дают.",
+      "evidence": "Type of Applicant Deadline Early Decision 1 November 15 Early Action November 15 Early Decision II February 1 Regular Decision February 1",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "За стипендиями Richmond Scholars советуют подать заявку на приём до 1 декабря.",
+      "evidence": "International students are eligible for all Richmond merit scholarships, except the Army ROTC scholarship program, and should submit the admission application by December 1 for full consideration.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Плату за подачу иностранцам и другим абитуриентам за рубежом снимают.",
+      "evidence": "We are pleased to waive the application fee for international students and other applicants living abroad.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Сертификат по английскому нужен тем, у кого английский не родной.",
+      "evidence": "Students for whom English is not their native language must submit official test results from either TOEFL, IELTS, Duolingo, or meet one of our other University-approved waivers for English proficiency.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Названы конкурентные, а не минимальные баллы: TOEFL 100 по старой шкале или 5.5 по новой, IELTS 7.5, Duolingo 135. Ниже — не отказ.",
+      "evidence": "TOEFL iBT or TOEFL iBT Home Edition 100 or 5.5 (updated scoring) IELTS or IELTS Indicator 7.5 Duolingo English Test 135",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Английский снимают, если не меньше четырёх лет учился в требовательной школе с обучением на английском, или получил A/B по английскому AP, IB или A-level.",
+      "evidence": "We will also waive the English proficiency requirement if you have been enrolled in an academically rigorous, English-medium secondary school for at least 4 years",
+      "field": "language",
+      "kind": "workaround"
+    },
+    {
+      "ru": "SAT и ACT для первокурсников 2027 года необязательны.",
+      "evidence": "The University of Richmond has adopted a test optional admission path for first-year students entering in 2027.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Обычный тур: заявка до 1 января, решение в середине марта.",
+      "evidence": "Regular Decision is a non-binding option with a January 1 deadline and decisions released in mid-March.",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-01",
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admission.richmond.edu/process/international/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: University of Richmond, штат Вирджиния"
+    }
+  },
+  "source": {
+    "url": "https://admission.richmond.edu/process/international/index.html",
+    "lastVerified": "2026-12-02",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://admission.richmond.edu/process/international/index.html",
+        "contentHash": "sha256:c8fd1f3e12c7d1f2447edea761b9b428973c1b7270acdf47db6aabcee83d7681"
+      },
+      {
+        "url": "https://financialaid.richmond.edu/applying/international.html",
+        "contentHash": "sha256:b3be7a5d69192f355f156444328806fd5ab98e368da25fecb0b5a5a9a914f727"
+      },
+      {
+        "url": "https://admission.richmond.edu/process/regular-decision.html",
+        "contentHash": "sha256:15ede806090e8ebe6d5a86196ca1f8ff1af3a807e5e2ecc923dbd478f0e82f43"
+      },
+      {
+        "url": "https://admission.richmond.edu/process/international/english-proficiency.html",
+        "contentHash": "sha256:41a22e992c9fed6c3fc8de18eee18a5019b098af0a26c1b8565f9a04b2ef840a"
+      }
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "university-of-macau",
+  "status": "published",
+  "name": {
+    "ru": "University of Macau — стипендия закрывает обучение и общежитие, но без содержания",
+    "orig": "University of Macau — International Student Scholarship"
+  },
+  "hostCountry": "MO",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "International Student Scholarship даёт полное или половинное освобождение от платы за обучение и общежитие, но только на время обычного срока учёбы и с ежегодной проверкой успеваемости. Стипендия по конкурсу, отдельной заявки нет — всех подходящих рассматривают при приёме. Содержания на жизнь стипендия не даёт."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "This page is applicable to international students holding a foreign passport."
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "страну школы не ограничивают; приоритет у тех, кто учился вне Китая, Макао, Гонконга и Тайваня"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "возраст на страницах приёма и стипендий не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "порога по среднему баллу страницы не называют"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOEFL_IBT",
+          "min": 80,
+          "evidence": "Applicants who have attained the following results may be exempted from the said interview: 1) TOEFL Internet-based test: a minimum score of 80 (for tests taken before 21 Jan 2026) or 4.5 out of 6 (for tests taken on or after 21 Jan 26); (Score validity period is two years from the test-date); or 2) International English Language Testing System (IELTS): Band 6.0 or above"
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 4.5,
+          "evidence": "Applicants who have attained the following results may be exempted from the said interview: 1) TOEFL Internet-based test: a minimum score of 80 (for tests taken before 21 Jan 2026) or 4.5 out of 6 (for tests taken on or after 21 Jan 26); (Score validity period is two years from the test-date); or 2) International English Language Testing System (IELTS): Band 6.0 or above"
+        },
+        {
+          "test": "IELTS",
+          "min": 6.0,
+          "evidence": "Applicants who have attained the following results may be exempted from the said interview: 1) TOEFL Internet-based test: a minimum score of 80 (for tests taken before 21 Jan 2026) or 4.5 out of 6 (for tests taken on or after 21 Jan 26); (Score validity period is two years from the test-date); or 2) International English Language Testing System (IELTS): Band 6.0 or above"
+        }
+      ],
+      "advisory": true,
+      "evidence": "Students applying for a programme with English as the main teaching medium have to attend an interview to evaluate the applicant's English proficiency for admission."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Полная стипендия — это 100% освобождения от платы за обучение и от платы за общежитие Residential College (общая комната). Половинная — 50% и 50%.",
+      "evidence": "Bachelor's Degree Scholarship Package Full Scholarship: 100% waiver of Bachelor's Degree Programme tuition fee 100% waiver of Residential College accommodation fee (shared bedroom) Half Scholarship: 50% waiver of Bachelor's Degree Programme tuition fee 50% waiver of Residential College accommodation fee (shared bedroom)",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендия действует обычный срок учёбы, продлевается каждый год при удовлетворительной успеваемости.",
+      "evidence": "The Scholarship is granted for the normal period of study, with its continuation from year to year subject to a successful annual review of the awardee's satisfactory academic performance.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Отдельной заявки на стипендию нет: всех подходящих рассматривают при оценке заявки на приём.",
+      "evidence": "No separate application is required for the scholarship. All eligible students will automatically be considered during the admission evaluation process.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Право на стипендию: иностранцы с действующим зарубежным паспортом на бакалавриате или магистратуре, выполнившие требования программы. Экзамен Joint Admission Examination не считается.",
+      "evidence": "International applicants of full-time Bachelor's and Master's degree programmes (excluding executive degree programmes) of UM who meet the following requirements are eligible to apply for the Scholarship. valid foreign passport holders; and fulfill the admission requirements of the respective degree programme.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Для Direct Admission приём идёт с 3 февраля по 8 апреля 2027.",
+      "evidence": "03 Feb - 08 Apr 2027 Application period for Direct Admission (submitted via On-line Application System)",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за подачу на Direct Admission — 300 патак (MOP).",
+      "evidence": "Admission Examination 250 Direct Admission 300",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Обучение для нелокальных на 2026/27: 490 400 MOP за четыре года, по 61 300 MOP за семестр.",
+      "evidence": "4-year Bachelor's Degree Programmes Non-local Students 490,400 Tuition fee to be settled by 8 installments (8 semesters) for 4-year programme with fee per installment as follows: Non-local students: MOP61,300",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Общежитие Residential College стоит 16 500 MOP; комната на двоих.",
+      "evidence": "Residential College Cost Accommodation Fee (MOP) Remarks 16,500 Room type is double occupancy.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "На программах с обучением на английском проходят интервью для оценки английского.",
+      "evidence": "Students applying for a programme with English as the main teaching medium have to attend an interview to evaluate the applicant's English proficiency for admission.",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "От интервью освобождают TOEFL iBT 80 до 21 января 2026 или 4.5 из 6 после, IELTS 6.0 или английский IGCSE C/5.",
+      "evidence": "Applicants who have attained the following results may be exempted from the said interview: 1) TOEFL Internet-based test: a minimum score of 80 (for tests taken before 21 Jan 2026) or 4.5 out of 6 (for tests taken on or after 21 Jan 26); (Score validity period is two years from the test-date); or 2) International English Language Testing System (IELTS): Band 6.0 or above",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Среди принимаемых квалификаций — SAT и AP College Board.",
+      "evidence": "Scholastic Assessment Test (SAT) & American College Board Advanced Placement (AP)",
+      "field": null,
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-02-03",
+    "closes": "2027-04-08",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://reg.um.edu.mo/admissions/nonlocal/others-regions/news/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: University of Macau"
+    }
+  },
+  "source": {
+    "url": "https://reg.um.edu.mo/admissions/nonlocal/others-regions/news/",
+    "lastVerified": "2026-12-02",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://reg.um.edu.mo/admissions/nonlocal/others-regions/news/",
+        "contentHash": "sha256:6d3d13876fc887f6cb28bf492fd90d8805641429210ed019b8e5d1dc6fa1e34a"
+      },
+      {
+        "url": "https://gao.um.edu.mo/international-admission/scholarship-assistantship-academic-prizes/admission-scholarship/",
+        "contentHash": "sha256:d05c94bb974744bb19e17c8533067be330e9cf19f86dca3fcdbff00128de9263"
+      },
+      {
+        "url": "https://reg.um.edu.mo/admissions/nonlocal/others-regions/important-dates/",
+        "contentHash": "sha256:81c33e4497f44226b35d457a0cbbfa1928b390e057c7666d2461ed870a8de0d3"
+      },
+      {
+        "url": "https://reg.um.edu.mo/admissions/nonlocal/others-regions/app-adm-rules/",
+        "contentHash": "sha256:3e1638bbb3ea972dfa53785515a87ce3248ab905725327f537e15afb9416d5ff"
+      },
+      {
+        "url": "https://reg.um.edu.mo/admissions/nonlocal/others-regions/fees/",
+        "contentHash": "sha256:4f922c5265ae30fca63b2bf78643f9bec3a51b71964d1d253b96dd238a5e93a4"
+      }
+    ]
+  }
+}
