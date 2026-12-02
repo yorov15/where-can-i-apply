@@ -140,6 +140,17 @@
       "evidence": "A unique opportunity for international applicants to study at MNU with a 20-99% scholarship based on your academic potential and motivation. Application deadline April 30, 2026",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "Вступительный взнос — 60 000 тенге; для участников Early Admission — 50 000 тенге (реестр стоимости услуг на 2026 год).",
+      "evidence": "One-time admission fee. * 60,000 One-time admission fee for participants of the Early Admission programme. * 50,000",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 60000,
+        "currency": "KZT",
+        "evidence": "One-time admission fee. * 60,000 One-time admission fee for participants of the Early Admission programme. * 50,000"
+      }
     }
   ],
   "deadline": {
@@ -174,9 +185,13 @@
       {
         "url": "https://admission.mnu.kz/programs/bachelor",
         "contentHash": "sha256:6598be15f40772a64c1d2e33bc5d54b6570fcbd8260f52c8c62630da17e9f56b"
+      },
+      {
+        "url": "https://mnu.kz/en/register-of-the-cost-of-services/",
+        "contentHash": "sha256:01281e53176589dcce7331e5018fe2558cf53a76458cc8efd765fe214a59561b"
       }
     ],
-    "lastVerified": "2026-11-29",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   }
