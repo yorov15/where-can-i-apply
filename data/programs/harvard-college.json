@@ -200,6 +200,17 @@
       "evidence": "Final School Report (for admitted students only)",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за заявку — 95 долларов; при трудностях для семьи можно попросить освобождение.",
+      "evidence": "$95 fee (or request a fee waiver )",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 95,
+        "currency": "USD",
+        "evidence": "$95 fee (or request a fee waiver )"
+      }
     }
   ],
   "deadline": {
@@ -218,25 +229,25 @@
   },
   "source": {
     "url": "https://college.harvard.edu/admissions/apply/international-applicants",
-    "lastVerified": "2026-11-30",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://college.harvard.edu/admissions/apply/international-applicants",
-        "contentHash": "sha256:d48efe29d78a6d345fce4c286116bba86e28429756d1a831effa73f74493fc12"
+        "contentHash": "sha256:5a52e0ce81223a51a8f4790bfb2fa8a0aa0ac1d873f75c58c69d86b6753d87e8"
       },
       {
         "url": "https://college.harvard.edu/financial-aid/how-aid-works",
-        "contentHash": "sha256:cbf617620abbceee5307493789559c0b0f3cbfd12bdb94609ab42648d5f9d70a"
+        "contentHash": "sha256:05d4337dac0e253bcf7809959e6fef0e73feb6395bdb254a1526e952ef0973f5"
       },
       {
         "url": "https://college.harvard.edu/admissions/apply/first-year-applicants",
-        "contentHash": "sha256:ecb5f168869e5e63e531712b8bf102997a945b1af78246537c3ff2d9c6a1335f"
+        "contentHash": "sha256:aeede9a10959b48af70088c9738bbb8b7bd461e24d90906652a3a1f50f36efac"
       },
       {
         "url": "https://college.harvard.edu/admissions/apply/application-requirements",
-        "contentHash": "sha256:d202bc8949c8fddd4025d17c8cd46892ef6d14a9644125b14f527acd06ec0d0f"
+        "contentHash": "sha256:b110d1029bbb8c8c49646e1c56821b44b20f753fa978a2f79267e5dc0e24c4df"
       }
     ]
   },

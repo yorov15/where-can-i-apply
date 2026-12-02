@@ -16,7 +16,7 @@
     "living": null,
     "travel": null,
     "note": {
-      "ru": "Обучение платное; точные цены за семестр в снятые страницы не попали, поэтому назвать их нельзя. Есть английский трек: часть направлений (например, Game Convergence) учат полностью на английском. Вуз берёт иностранцев четыре раза в год. Жильё и дорога не покрываются"
+      "ru": "Обучение платное: сумма за семестр зависит от колледжа. Есть английский трек: часть направлений (например, Game Convergence) учат полностью на английском. Вуз берёт иностранцев четыре раза в год. Жильё и дорога не покрываются"
     }
   },
   "eligibility": {
@@ -58,47 +58,47 @@
         {
           "test": "TOPIK",
           "min": 4,
-          "evidence": "TOPIK Level 4 or higher - TOPIK 3 or higher for Design department/Global School of Arts"
+          "evidence": "TOPIK Level 4 or higher TOPIK 3 or higher for School of Design and School of Global Arts"
         }
       ],
-      "evidence": "TOPIK Level 4 or higher - TOPIK 3 or higher for Design department/Global School of Arts"
+      "evidence": "TOPIK Level 4 or higher TOPIK 3 or higher for School of Design and School of Global Arts"
     },
     "exam": null
   },
   "textConditions": [
     {
       "ru": "Корейский язык: TOPIK 4 и выше, либо окончание 4 уровня при языковом институте CAU или сертифицированного вуза. Для дизайна и Global School of Arts достаточно TOPIK 3.",
-      "evidence": "TOPIK Level 4 or higher - TOPIK 3 or higher for Design department/Global School of Arts",
+      "evidence": "TOPIK Level 4 or higher TOPIK 3 or higher for School of Design and School of Global Arts",
       "field": "language",
       "kind": "must"
     },
     {
       "ru": "На английском треке (занятия полностью на английском, например Game Convergence) нужен TOEFL iBT 60 или IELTS 5.5.",
-      "evidence": "TOEFL iBT 60 (converted score: 3.5)or higher, or IELTS 5.5 or higher",
+      "evidence": "TOEFL iBT 60 (converted score: 3.5)1)or higher, or IELTS 5.5 or higher",
       "field": "language",
       "kind": "workaround"
     },
     {
       "ru": "Есть условное зачисление: если примут, но корейского не хватает, нужно добрать язык в течение двух лет и подать снова на то же направление — тогда зачислят окончательно.",
-      "evidence": "will be finally admitted if they meet the Korean-language requirement within two years and reapply to the same admission unit",
+      "evidence": "will be finally admitted if they meet the Korean language requirements within two years and reapply to the same admission unit",
       "field": "language",
       "kind": "workaround"
     },
     {
-      "ru": "Вуз принимает иностранцев четыре раза в год. Заявка на весну 2027 (первый раунд) шла с 31 августа по 18 сентября 2026.",
-      "evidence": "Online application period: August 31, 2026 (Mon) 10:00 - September 18, 2026 (Fri) 18:00",
+      "ru": "Вуз принимает иностранцев четыре раза в год. Заявка на весну 2027 (второй раунд) шла с 16 по 27 ноября 2026.",
+      "evidence": "Application Submission 2026.11.16(Mon) 10:00 ~ 2026.11.27(Fri) 18:00",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Сбор за подачу зависит от направления: 150 000 вон обычно, 60 000 — для части творческих, 200 000 — для искусств и спорта, 150 000 — для медицины.",
-      "evidence": "College of Arts ad Technology KRW 150,000 KRW 60,000",
+      "ru": "Сбор за подачу: за первое направление 150 000 вон, за второе 60 000; для искусств и спорта 200 000 вон, второе направление недоступно. Повторная подача условно принятого на то же направление — 30 000 вон.",
+      "evidence": "College of Arts and Technology KRW 150,000 KRW 60,000 College of Arts and College of Sport Sciences KRW 200,000 Not Applicable Category Application Fee Reapplication by a Preliminarily admitted applicant to the same admission unit KRW 30,000",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Английский трек — отдельные направления с обучением полностью на английском.",
-      "evidence": "English Track (100% English-Instructed Classes)",
+      "ru": "На направлении Game Convergence занятия идут полностью на английском, поэтому нужен результат языкового теста.",
+      "evidence": "Department of Game Convergence: English language proficiency test result must be submitted as classes are taught 100% in English",
       "field": null,
       "kind": "note"
     },
@@ -110,19 +110,19 @@
     },
     {
       "ru": "Анкета-заявка (Application form) — распечатать после онлайн-подачи.",
-      "evidence": "1 An Application form ○ ○ - Print out after making online application",
+      "evidence": "1 Application form ○ ○ Print out after completing online application",
       "field": null,
       "kind": "documents"
     },
     {
       "ru": "Справка о (предполагаемом) окончании средней школы.",
-      "evidence": "2 A certificate of (expected) graduation from high school",
+      "evidence": "2 Certificate of (expected) graduation from high school",
       "field": null,
       "kind": "documents"
     },
     {
       "ru": "Школьный академический транскрипт (табель успеваемости).",
-      "evidence": "3 A high school academic transcript",
+      "evidence": "3 High school academic transcript",
       "field": null,
       "kind": "documents"
     },
@@ -146,7 +146,7 @@
     },
     {
       "ru": "Диплом (или справка об ожидаемом окончании) университета.",
-      "evidence": "7 University (Expected) Graduation Certificate",
+      "evidence": "7 Certificate of (expected) Graduation from University",
       "field": null,
       "kind": "documents"
     },
@@ -200,7 +200,7 @@
     },
     {
       "ru": "Сертификат TOPIK или справка об окончании корейской языковой программы — если есть.",
-      "evidence": "16 TOPIK Certificate or Korean Language Certificate of Completion of a Korean-Language Program",
+      "evidence": "16 TOPIK Certificate or Korean Language Certificate of Completion of a Korean Language Program Certificate Holder Certificate Holder",
       "field": null,
       "kind": "documents"
     },
@@ -217,14 +217,8 @@
       "kind": "documents"
     },
     {
-      "ru": "Личное заявление и план учёбы — только для School of Medicine, College of Medicine.",
-      "evidence": "19 Personal Statement and Study Plan If Applicable If Applicable - Required for applicants to the School of Medicine, College of Medicine.",
-      "field": null,
-      "kind": "documents"
-    },
-    {
       "ru": "Документы о прочих активностях — если есть (олимпиады, волонтёрство и т.п.).",
-      "evidence": "20 Supporting Documents for Other Activities Certificate Holder Certificate Holder",
+      "evidence": "19 Supporting Documents for Other Activities Certificate Holder Certificate Holder",
       "field": null,
       "kind": "documents"
     }
@@ -259,15 +253,15 @@
         "contentHash": "sha256:1c8f1e695487bc5c6d1ea60a10c549a72a99fbbdc891df1ce13ff19485c065dd"
       },
       {
-        "url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/08/osIrsNiLIsHJiFISatlLQvxjLj.pdf",
-        "contentHash": "sha256:9d9bf3f40ca2a81270f2421d6c9d0cf2f6d77fa61aae56226c6dbc3f2af830bd"
+        "url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+        "contentHash": "sha256:73cedf7f24309253a9657c163027a5ba83971142630ded2fa7b4be7526b096ec"
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

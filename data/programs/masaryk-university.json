@@ -16,7 +16,7 @@
     "living": false,
     "travel": null,
     "note": {
-      "ru": "Англоязычные программы платные, но заметно дешевле западных: факультет социальных исследований — 3 000 евро в год (с осени 2026), факультет науки — 3 000 евро, информатика — 4 500 евро, экономика и управление — 100 000 крон, искусств — 76 000 крон. Программы на чешском бесплатны, но нужен серьёзный чешский. Есть стипендия на жильё и государственная стипендия Чехии по линии Минобразования. Жильё и дорога не покрываются"
+      "ru": "Англоязычные программы платные, но заметно дешевле западных: факультет социальных исследований — 3 000 евро в год (с осени 2026), факультет науки — 3 200 евро, информатика — 4 500 евро, экономика и управление — 100 000 крон, искусств — 76 000 крон. Программы на чешском бесплатны, но нужен серьёзный чешский. Есть стипендия на жильё и государственная стипендия Чехии по линии Минобразования. Жильё и дорога не покрываются"
     }
   },
   "eligibility": {
@@ -70,7 +70,7 @@
       "kind": "must"
     },
     {
-      "ru": "Плата за англоязычное обучение различается по факультетам: социальные исследования — 3 000 евро в год, наука — 3 000 евро, информатика — 4 500 евро, экономика и управление — 100 000 крон, искусств — 76 000 крон.",
+      "ru": "Плата за англоязычное обучение различается по факультетам: социальные исследования — 3 000 евро в год, наука — 3 200 евро, информатика — 4 500 евро, экономика и управление — 100 000 крон, искусств — 76 000 крон.",
       "evidence": "Faculty of Social Studies 3,000 EUR (studies starting in Sep 2026)",
       "field": null,
       "kind": "money"
@@ -152,13 +152,25 @@
       "evidence": "Applicants must submit the following documents: e-application",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Заявки на бакалавриат и магистратуру на 2027/2028 учебный год принимают с 1 ноября 2026 по 28 февраля 2027. У факультетов бывают свои сроки — уточнять на странице факультета.",
+      "evidence": "Přihlášky do studia v akademickém roce 2027/2028 je možné podávat od 1. 11. 2026 do 28. 2. 2027.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за рассмотрение заявки на англоязычный бакалавриат — от 800 до 970 крон в зависимости от факультета; на медицине взноса нет.",
+      "evidence": "Foreign language studies admission procedure fee amount in accordance with section 58, subsection 4 Faculty Bachelor's and long-cycle Master's degree programme Follow-up Master's degree programme Doctoral degree programme Law ----- ----- 850 CZK Med 0 CZK ----- 600 CZK Sci 800 CZK 800 CZK 800 CZK Arts 850 CZK 850 CZK 850 CZK Edu 900 CZK 900 CZK 900 CZK Pharm 970 CZK ----- 970 CZK Econ 850 CZK 750 CZK 900 CZK FI ----- 900 CZK 900 CZK FSS 800 CZK 800 CZK 800 CZK Sport ----- ----- 800 CZK",
+      "field": null,
+      "kind": "money"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2026-11-01",
+    "closes": "2027-02-28",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/how-to-apply",
   "coversInstitutions": {
@@ -173,22 +185,30 @@
     "pages": [
       {
         "url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/how-to-apply",
-        "contentHash": "sha256:6c3b0d9615f7be61b799878f778d1b2aa1e50d5e196351ba4c0bd2186b74c615"
+        "contentHash": "sha256:7b818e0784544e7ff78c16717e205125121d91d77827560a8a80979be8628dec"
       },
       {
         "url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/tuition-fees-and-financial-aid",
-        "contentHash": "sha256:18e5b643f2bd90e87abbc318ae58f8392f3b1e87590b1e395c3d44e9b8cade60"
+        "contentHash": "sha256:96efa8ca0c46be9dab9eb568099a1998a8f8e7d1c542be40ad09bc72842fa92e"
       },
       {
         "url": "https://www.muni.cz/en/students/scholarships",
-        "contentHash": "sha256:5d69ace1e741ecfb07ed0e202329ec9004dd041d45addd014d9925f56c5866e5"
+        "contentHash": "sha256:08e67bc77fe8a312e7aeeb36b8b4c2e47d820729302a4a323e62d8d42ed1ebcf"
       },
       {
         "url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies",
-        "contentHash": "sha256:cc1310aeb59c0183615ef1b395fcbf17aec79147c38c1ace0b9a6963dbfac70c"
+        "contentHash": "sha256:a532ad10028f07cc5613ab6e828c79e717fc5d7a4c01bf83dc48c1eb8da969df"
+      },
+      {
+        "url": "https://www.muni.cz/uchazeci/bakalarske-a-magisterske-studium/terminy-pro-bakalarske-a-magisterske-studium",
+        "contentHash": "sha256:28d4748c56cbfc304f5aa05c0f8f2b1a9e422b8673356c77c99c9aa499ebec6e"
+      },
+      {
+        "url": "https://www.muni.cz/en/about-us/official-notice-board/admission-procedure-fees",
+        "contentHash": "sha256:98ad836b9bde7c06252516608587fa115bd78aadca91c059de728bd0643a4421"
       }
     ],
-    "lastVerified": "2026-09-28",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

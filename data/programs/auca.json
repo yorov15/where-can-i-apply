@@ -242,13 +242,19 @@
       "doc": "application",
       "docVariant": "auca-23",
       "docTitle": "Заполнить заявление на студенческую визу"
+    },
+    {
+      "ru": "Приём 2027 идёт двумя потоками: первый — заявки до 9 апреля 2027, второй — до 11 июня 2027.",
+      "evidence": "Registration deadline: 23.02.27 ELPT+M certification exam: 28.02.27 Registration deadline: 23.03.27 ELPT+M certification exam: 28.03.27 Application deadline: 09.04.27 2nd Cohort: Registration deadline: 27.04.27 ELPT+M certification exam: 02.05.27 Registration deadline: 25.05.27 ELPT+M certification exam: 30.05.27 Application deadline: 11.06.27",
+      "field": null,
+      "kind": "steps"
     }
   ],
   "deadline": {
     "opens": null,
-    "closes": null,
+    "closes": "2027-06-11",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.auca.kg/en/apply_international/",
   "coversInstitutions": {
@@ -260,7 +266,7 @@
   },
   "source": {
     "url": "https://www.auca.kg/en/freshman_applicants/",
-    "lastVerified": "2026-11-25",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -282,7 +288,7 @@
       },
       {
         "url": "https://www.auca.kg/en/merit-based/",
-        "contentHash": "sha256:84590b482a6f6aec41029430211549d88b3cd7b87cbdcfdddc27c56450f5a67c"
+        "contentHash": "sha256:2940addd930cb3f3a02359e964bffc39a59997d2e06bf521eb82ce04356af7df"
       },
       {
         "url": "https://uzbekistan.americancouncils.org/us-caef-en",
@@ -290,11 +296,19 @@
       },
       {
         "url": "https://www.americancouncils.org/programs/us-caef-fellowships",
-        "contentHash": "sha256:b31ed3804f1be34b654cec779e80b6cfe0812b623052d93a62cfbe243534a604"
+        "contentHash": "sha256:59322d0ea7871d55d46d3da04f3b2165668c688b5b913f046d4f7a3a696036f3"
       },
       {
         "url": "https://auca.kg/en/auca_news/6375/",
         "contentHash": "sha256:d58475840d2295da75f165217b705c91da56eb0e07ada33c1bb5aecfdb0da6dc"
+      },
+      {
+        "url": "https://www.auca.kg/en/apply/",
+        "contentHash": "sha256:c633e65ded2ce216405c7ba998cbb1958b2deacf45edd51d35a8bea8b67922f1"
+      },
+      {
+        "url": "https://auca.kg/uploads/Admission%20Sample%20Exams/auca%20brochure%202027%20-%20eng_compressed.pdf",
+        "contentHash": "sha256:d45ca8e3144152c3c535d40e3c3177c14d78ad3191bfadfb108e2c779a5e8617"
       }
     ]
   },

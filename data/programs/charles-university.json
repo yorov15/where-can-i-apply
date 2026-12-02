@@ -89,6 +89,47 @@
       "evidence": "up to two Computer Science Tuition Fee Scholarships for the Bachelor's Programme in Computer Science",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "У каждого факультета свои сроки. На 2027/2028 у социальных наук обычный срок подачи — 30 апреля 2027, ранний — 28 февраля 2027.",
+      "evidence": "Regular deadline 30 April 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за заявку на англоязычный бакалавриат, например на естественных науках, — 100 евро за каждую заявку; сумма зависит от факультета.",
+      "evidence": "The admission fee is 100 EUR and is paid for each application submitted.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 100,
+        "currency": "EUR",
+        "evidence": "The admission fee is 100 EUR and is paid for each application submitted."
+      }
+    },
+    {
+      "ru": "К заявке на естественные науки прикладывают резюме не длиннее одной страницы A4.",
+      "evidence": "Curriculum vitae (max. one A4 page)",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Мотивационное письмо — не длиннее двух страниц A4.",
+      "evidence": "Motivation letter (max. two A4 pages)",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Полный табель (дневник оценок) за последние два оконченных года средней школы; на английском, чешском или словацком либо с официальным переводом.",
+      "evidence": "Complete transcript (report card) for the last two completed years of secondary school",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Аттестат и подтверждающие документы можно дослать позже — до 30 сентября (или до 23 октября, если аттестат выдают в начале осеннего семестра).",
+      "evidence": "The deadline for submitting the supporting documents is September 30, or October 23 for applicants who obtain their secondary school leaving certificate at the start of the autumn term.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -123,9 +164,29 @@
       {
         "url": "https://admission.cuni.cz/ADM-43.html",
         "contentHash": "sha256:cbca7d9b53742341cc116fa8b21696e726c774fb8bb01d89a0ead78ffcd4a31f"
+      },
+      {
+        "url": "https://admission.cuni.cz/ADM-18.html",
+        "contentHash": "sha256:db064706681f0c7a8e8e2cd90953c90bea9cf1f36159f885b8626e1bbe5e7720"
+      },
+      {
+        "url": "https://admission.cuni.cz/ADM-13.html",
+        "contentHash": "sha256:afb930ea9fd3daece76da33102aaa2ad37dddc6d30239128fe9c9b88c949fead"
+      },
+      {
+        "url": "https://study.fsv.cuni.cz/how-to-apply",
+        "contentHash": "sha256:6fd423bc118da797704abed575e1c834c6e5463d194124a56c655494d45543aa"
+      },
+      {
+        "url": "https://www.mff.cuni.cz/en/admissions/costs-and-dates",
+        "contentHash": "sha256:1907e2d19e418ef594ce2acd5c9299d7cf4231ac83bdeab0745df7849885f6a3"
+      },
+      {
+        "url": "https://natur.cuni.cz/en/admissions/bachelor-study/admission-requirements/programmes-taught-in-english",
+        "contentHash": "sha256:c67b7b7142fb564dc255c00d8366d01e52cd07efcd69011acec434878b610f23"
       }
     ],
-    "lastVerified": "2026-11-27",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

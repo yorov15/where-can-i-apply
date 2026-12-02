@@ -1,0 +1,50 @@
+{
+  "id": "dlut",
+  "checkedAt": "2026-12-01",
+  "items": [
+    {
+      "type": "studyPlan",
+      "need": "required",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": "upload",
+      "ru": "Личное заявление и план учёбы на английском или китайском, не меньше 600 слов.",
+      "evidence": "6. Self Statement/Study Plan ： The language should be written in English or Chinese，not less than 600 words",
+      "source": {
+        "url": "https://sie.dlut.edu.cn/info/1179/2480.htm",
+        "lastVerified": "2026-11-29",
+        "contentHash": "sha256:6c2b92f24ff92232863b865b9a0b7d72baedcff56615078eb6a6388e7e2f46ff"
+      }
+    },
+    {
+      "type": "recommendation",
+      "need": "required",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": "any",
+      "language": null,
+      "via": "upload",
+      "ru": "Рекомендательное письмо от директора школы или учителя, с подписью, email и телефоном рекомендателя.",
+      "evidence": "7. Recommendation Letter ： A letter of recommendation from your high school principal or teacher(Signature of referee with email address and contact number).",
+      "source": {
+        "url": "https://sie.dlut.edu.cn/info/1179/2480.htm",
+        "lastVerified": "2026-11-29",
+        "contentHash": "sha256:6c2b92f24ff92232863b865b9a0b7d72baedcff56615078eb6a6388e7e2f46ff"
+      }
+    }
+  ],
+  "notStated": [
+    "essay",
+    "activities",
+    "cv",
+    "awards",
+    "portfolio",
+    "video",
+    "interview"
+  ],
+  "note": null
+}

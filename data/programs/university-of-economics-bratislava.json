@@ -78,6 +78,35 @@
       "evidence": "The student may submit an application for remission, reduction or postponement of the school due date",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "Нужно заполнить онлайн-заявку.",
+      "evidence": "Completed online application form",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Заверенная копия аттестата о среднем образовании на английском или словацком — бумажной почтой и сканом по электронной почте.",
+      "evidence": "Certified true copy of the secondary school graduation certificate in English or Slovak (hard copy sent by post + scan sent by e-mail)",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Заверенная копия признания аттестата — бумажной почтой и сканом по электронной почте.",
+      "evidence": "Certified true copy of the Recognition of secondary school graduation certificate (hard copy sent by post + scan sent by e-mail)",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за заявку — 90 евро, только банковским переводом.",
+      "evidence": "The application fee is 90 €.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 90,
+        "currency": "EUR",
+        "evidence": "The application fee is 90 €."
+      }
     }
   ],
   "deadline": {
@@ -99,18 +128,30 @@
     "pages": [
       {
         "url": "https://euba.sk/en/applicant/admission-procedure/general-information",
-        "contentHash": "sha256:be79d2ab4da6670f35ed4a6d18e0fa47f0cdd6fbc6b5288b220dad9212c9176f"
+        "contentHash": "sha256:bea7d8e8d711650b02546608d5983e5e52734049c8179377f0d30cb5de361810"
       },
       {
         "url": "https://admission.euba.sk/",
-        "contentHash": "sha256:34aa7eea50340b8d4e361d1d32214dde483d395c24e7fabde9100786210a9618"
+        "contentHash": "sha256:4f13198bff50f23ccd2344448edac77b31f11a490d33753c4ccd0f313036cdef"
       },
       {
         "url": "https://euba.sk/en/applicant/fees-related-to-the-study",
-        "contentHash": "sha256:c7b9b5f662ab0e9ec44b3acdc3e10a430d4b0b692e1263a35b52dcffe3934dc6"
+        "contentHash": "sha256:965526620adb253cb552f4cb0b479f9a400c4145575bafbe2be97739eabaf88a"
+      },
+      {
+        "url": "https://euba.sk/en/applicant/prihlaska-na-eu-v-bratislave/navod-na-vyplnenie-e-prihlasky-1-stupen",
+        "contentHash": "sha256:d083bc31ac3c0c3cdd14a7a57cef8384bb40c9dc34d0bd4b0a707479565a5b36"
+      },
+      {
+        "url": "https://admission.euba.sk/programmes/bachelor-in-applied-economics",
+        "contentHash": "sha256:7ff90d621619469457c64e954af99f2ec2615b66296fdca60b76dcb0ec3a4802"
+      },
+      {
+        "url": "https://admission.euba.sk/admission-and-enrollment/tuition-and-payment",
+        "contentHash": "sha256:07133d7466bd1208a2c1ca9be4dc7df1d5b7e21766b8d24a3e34dae494398163"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

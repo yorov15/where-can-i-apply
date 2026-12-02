@@ -104,13 +104,19 @@
       "evidence": "What to do before coming to study at UNIUD What to do after arrival to study at UNIUD",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "Предзапись на 2027/2028 через Universitaly — не позднее 16 августа 2027.",
+      "evidence": "inserire la domanda digitale di PRE-ISCRIZIONE ad un corso di laurea UNIUD per l'anno accademico 2027/2028 entro e non oltre il 16 agosto 2027",
+      "field": null,
+      "kind": "steps"
     }
   ],
   "deadline": {
     "opens": null,
-    "closes": null,
+    "closes": "2027-08-16",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.uniud.it/en/uniud-international/International_Students/ammissione-non-ue",
   "coversInstitutions": {
@@ -130,9 +136,13 @@
       {
         "url": "https://www.uniud.it/en/student-services/tuition-fees",
         "contentHash": "sha256:2792310f9c34f3a5c290d1d3e7c517dbccf6b625e61ba9b590fb5a078505426d"
+      },
+      {
+        "url": "https://www.uniud.it/it/international-area/studenti-internazionali/ammissione-non-ue/prima-arrivo/visto-per-studio",
+        "contentHash": "sha256:da12fc8bd594bf3bec611d9767f3595e33c88bb4ef8a42b3f2d5c3940ec37163"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   }

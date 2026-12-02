@@ -83,6 +83,36 @@
       "evidence": "Procedure of recognition of foreign secondary school diplomas",
       "field": "schoolYears",
       "kind": "steps"
+    },
+    {
+      "ru": "Для признания образования нужна копия или фото документа об образовании, полученного за границей; на первом этапе без легализации — подлинность проверяет вуз.",
+      "evidence": "An electronic copy or photograph of the document(s) certifying the completion of education abroad for which the applicant wishes to be considered in the application and admission procedure, without legal certification.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Нужен заверенный судом перевод документа об образовании на словенский или английский.",
+      "evidence": "An electronic copy or photograph of a court-certified translation into Slovenian or English of the educational certificate referred to in point 1.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Нужны документы, подтверждающие содержание и длительность обучения и выполненные требования программы.",
+      "evidence": "An electronic copy or photograph of the supporting document(s) proving the content and duration of education and the obligations fulfilled during the course of the education.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Нужна краткая хронология обучения с годами — несколько предложений о предыдущем образовании.",
+      "evidence": "An electronic copy or photograph of a brief chronological record of the education relevant to the application procedure for enrolment and recognition of foreign education.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Для части программ нужен экзамен по словенскому на уровне B2.",
+      "evidence": "evidence of the Slovenian language examination at B2 level",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -112,7 +142,7 @@
       },
       {
         "url": "https://www.uni-lj.si/en/study/scholarships",
-        "contentHash": "sha256:1eddca64bec955e0c13dd518db65eb3d60145732398dca697cc7ec4326fd5406"
+        "contentHash": "sha256:f85a1073973f3f9c855f6ccc1e19f991c2b2393a6fb8121ad6f0f36753c856bd"
       },
       {
         "url": "https://www.uni-lj.si/assets/Visokosolska-prijavno-informacijska-sluzba/2026-ANG/2026_zlozenka_3delna_neEU_ang.pdf",
@@ -121,9 +151,13 @@
       {
         "url": "https://www.uni-lj.si/assets/Visokosolska-prijavno-informacijska-sluzba/2026-ANG/Interview-for-applicants-from-countries-with-a-higher-migration-risk-net.pdf",
         "contentHash": "sha256:4833604eed7b7ad5c29640d4cc0956e79f9cd95bb318851f997afab7f78570f3"
+      },
+      {
+        "url": "https://www.uni-lj.si/en/study/bachelors-and-single-cycle-masters-study/call-for-enrolment/recognition-and-validation-procedure",
+        "contentHash": "sha256:e90b1d5a1a4bc407769ae43bbf60a80c026b32b6c6e7efc774d70c605aa8f7d5"
       }
     ],
-    "lastVerified": "2026-11-26",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

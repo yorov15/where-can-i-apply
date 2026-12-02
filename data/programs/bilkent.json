@@ -164,6 +164,29 @@
       "evidence": "Undergraduate applications for the 2026-2027 academic year fall semester will be open between 2 February - 12 July 2026",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Взнос за заявку — 30 долларов, невозвратный; платить до заполнения онлайн-формы.",
+      "evidence": "Bilkent University charges 30 USD application fee for the undergraduate applications. The application fee is non-refundable.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 30,
+        "currency": "USD",
+        "evidence": "Bilkent University charges 30 USD application fee for the undergraduate applications. The application fee is non-refundable."
+      }
+    },
+    {
+      "ru": "Все документы для онлайн-заявки должны быть на английском или турецком.",
+      "evidence": "All documents to be uploaded to the online application form should be either in English or Turkish.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "После зачисления просят привезти оригиналы всех документов, которые подавали с заявкой.",
+      "evidence": "Students who are admitted to the University will be asked to provide the original copies of all the documents submitted with their application.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -182,29 +205,33 @@
   },
   "source": {
     "url": "https://w3.bilkent.edu.tr/international/scholarships-for-international-students/",
-    "lastVerified": "2026-09-24",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://w3.bilkent.edu.tr/international/scholarships-for-international-students/",
-        "contentHash": "sha256:93ebce7e7e60a06800c41aa65024af59deac94de6096444989766b6819e597e5"
+        "contentHash": "sha256:aa77a2f1c7a9d50157b7b403c840ee4efab09726f85e3a5d50d27860ca655edc"
       },
       {
         "url": "https://w3.bilkent.edu.tr/international/how-to-apply/",
-        "contentHash": "sha256:00dce03d6bd8da77686f7bdf4f9a8d083a6418fd1b55a8f8b65ce110f78c9ca7"
+        "contentHash": "sha256:624904c5119d64cd4b1a4b208b4d8398ea43354baaf0ff534dab714c625ce144"
       },
       {
         "url": "https://w3.bilkent.edu.tr/international/english-language-proficiency/",
-        "contentHash": "sha256:2e01c1c06902730a2a0a416ae3cbe27c52b993ca28ff0704319b1338d8577925"
+        "contentHash": "sha256:353ef47fa306523403336f46ad4f0250f8f94da3ba8037d56f257e91b57034f1"
       },
       {
         "url": "https://w3.bilkent.edu.tr/bilkent/international-and-other-students-tuition-fees/",
-        "contentHash": "sha256:e5262c0b990d2945e46cafcb97beb940c86a8334f99f51f9dcc622c6341bcc5a"
+        "contentHash": "sha256:b76805a5fd7431cb1de73c7544d03b37ff9ee075aa831b1321fc9643ef442c89"
       },
       {
         "url": "https://w3.bilkent.edu.tr/form/Ulusal_ve_Uluslararasi_Sinavlarda_Aranan_Asgari_Puanlar.pdf",
         "contentHash": "sha256:1b4e3a96e9deb2dd4db634ded72f4b51b34e79a70242a3151a78d3c090be3982"
+      },
+      {
+        "url": "https://stars.bilkent.edu.tr/intapp/register.php",
+        "contentHash": "sha256:233e8ba82592463dfdbbdc4e0a39753db1eb5623784875701273303757deaede"
       }
     ]
   }

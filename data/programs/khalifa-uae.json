@@ -140,6 +140,42 @@
       "evidence": "Undergraduate Admissions for Fall 2027 are now open. Applications will be accepted until 1 February 2027.",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Во взносе за заявку нет необходимости — для иностранцев подача бесплатная.",
+      "evidence": "No application fee is required.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "evidence": "No application fee is required.",
+        "unconditional": true
+      }
+    },
+    {
+      "ru": "Нужна заверенная копия школьного аттестата; если финальный документ ещё не выдан — справка с оценками за первый триместр 12 класса.",
+      "evidence": "An attested copy of High School certificate.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Нужны результаты TOEFL или IELTS.",
+      "evidence": "TOEFL or IELTS certificates",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Нужны копия паспорта (страница с именем) и фотография; аттестаты зарубежных школ должны быть приравнены и заверены Министерством образования ОАЭ.",
+      "evidence": "For International students outside the UAE: Copy of passport name page",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Вместо собеседования все студенты прикладывают видеозапись.",
+      "evidence": "All students aree required to submit a video recording as part of the application documents, replacing the traditional in-person interview.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -158,7 +194,7 @@
   },
   "source": {
     "url": "https://www.ku.ac.ae/undergraduate-admissions",
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -173,6 +209,10 @@
       {
         "url": "https://www.ku.ac.ae/tuition-fees",
         "contentHash": "sha256:67885e8b999982ab4a9615df9c70379375cc9e358445c7d3de118be2ef2a4423"
+      },
+      {
+        "url": "https://www.ku.ac.ae/undergraduate-admission-faqs",
+        "contentHash": "sha256:5b159c634ffd323924e8414d66d0a743030a29d7e5ae11732a1fcf7fafd0d99b"
       }
     ]
   }

@@ -148,6 +148,23 @@
       "evidence": "Meeting application requirements does not guarantee admission to a program",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "Подача заявки на бакалавриат для иностранцев бесплатна — через онлайн-форму на сайте вуза.",
+      "evidence": "International students apply to undergraduate programs free of charge through the online application form at https://ipo.tedu.edu.tr/.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "evidence": "International students apply to undergraduate programs free of charge through the online application form at https://ipo.tedu.edu.tr/.",
+        "source": {
+          "url": "https://www.tedu.edu.tr/en/frequently-asked-questions",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:f18f20fab853672289441f4a4a8fa5a117970f134696d4e08e8d2fedcaa98f76"
+        },
+        "unconditional": true
+      }
     }
   ],
   "deadline": {
@@ -169,38 +186,42 @@
     "pages": [
       {
         "url": "https://ipo.tedu.edu.tr/en/",
-        "contentHash": "sha256:86c886929bbae4a3e88ff3dfe09c5998dc3cfc0c79e7cce1e53cfbb7a6c332fe"
+        "contentHash": "sha256:424cf6e0388405e3aa99536be09bb3df9af5e8abfe1b114ba6713dceb130a3ac"
       },
       {
         "url": "https://ipo.tedu.edu.tr/en/admission-criteria",
-        "contentHash": "sha256:a945c976fcfc169628b660991160b9a50bb1ea5ca82ca84c0edd3729f925da31"
+        "contentHash": "sha256:363f4af176621809c6b5025aa5e6cafb8a0730f633f730c65cf428f969da1a42"
       },
       {
         "url": "https://ipo.tedu.edu.tr/en/how-apply",
-        "contentHash": "sha256:ded934124db6bc1902abfa562ff4adbf5c9214d94c2b4d6b253295549f2d78a9"
+        "contentHash": "sha256:e6b4c30cdfb8c07860bb02eb10f1530eef0f213669f4f044b3e4f3636d5dffe7"
       },
       {
         "url": "https://ipo.tedu.edu.tr/en/required-documents-tedu-undergraduate-programs",
-        "contentHash": "sha256:dbeb105866fb2ccc63579f00e5026af2ef91ac35ab98d2e981a24a6c7988b408"
+        "contentHash": "sha256:f1a7ef1023efc88843f810b11ccb13aab107667deb116fdef2d2354db5805975"
       },
       {
         "url": "https://ipo.tedu.edu.tr/en/undergraduate-tuition-fees",
-        "contentHash": "sha256:2837dbb053aeb5793fdf217bda7605dadca6f20c04e619891510c357a0ccfa11"
+        "contentHash": "sha256:bf05b1a0fd854ef30f67db486ca776c7ce54f60f639cf4a63674d3b4d82fab38"
       },
       {
         "url": "https://ipo.tedu.edu.tr/en/dormitories",
-        "contentHash": "sha256:8a7d656079b7bbf0941b0c53d7bc6d62d285870df843fb475c962a1df8462dc4"
+        "contentHash": "sha256:0d9ef1c77ad66019571453a95416d5e3edda3bfa68c833b473e59787ff101937"
       },
       {
         "url": "https://ipo.tedu.edu.tr/en/tedu-international-student-quotas",
-        "contentHash": "sha256:6b425e90d729eabf72f6a0325eaf838396dfc8e1854447ff2a69bbde3ec66fd0"
+        "contentHash": "sha256:20fd45b150cb8d60a1a13406dca386c61221f5ef3d61cf8f401c6b45afd549d3"
       },
       {
         "url": "https://ipo.tedu.edu.tr/sites/default/files/inline-files/kys-yn-11_eng_principlesofapplicationadmissionandregistrationtoundergraduateprogramsforinternationalstudents.pdf",
         "contentHash": "sha256:a05ff3194824f75e614ba4593cc4cb3eb13406baa777e3162f0947b89dee3d40"
+      },
+      {
+        "url": "https://www.tedu.edu.tr/en/frequently-asked-questions",
+        "contentHash": "sha256:f18f20fab853672289441f4a4a8fa5a117970f134696d4e08e8d2fedcaa98f76"
       }
     ],
-    "lastVerified": "2026-11-29",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

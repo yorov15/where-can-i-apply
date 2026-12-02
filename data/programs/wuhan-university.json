@@ -104,8 +104,8 @@
       }
     },
     {
-      "ru": "Заявка на осень 2026 шла с 1 октября 2025 по 30 июня 2026. Нужна финансовая справка — вклад от 5 000 долларов, и медосмотр за последние полгода.",
-      "evidence": "Autumn semester 2026: The application period for autumn semester 2026 runs from Oct. 1, 2025 to Jun. 30, 2026 .",
+      "ru": "Заявка на осень 2027 идёт с 1 октября 2026 по 15 июня 2027. Нужна финансовая справка — вклад от 5 000 долларов, и медосмотр за последние полгода.",
+      "evidence": "The application period for autumn semester 202 7 runs from Oct . 1, 202 6 to Jun.15, 20 27 .",
       "field": null,
       "kind": "steps"
     },
@@ -116,14 +116,14 @@
       "kind": "money"
     },
     {
-      "ru": "Копия страницы паспорта с личными данными (паспорт действителен как минимум до декабря 2026) и копия визы, выданной посольством Китая (если есть).",
-      "evidence": "Copy of the passport biographical page (valid at least till December 2026) and copy of the visa issued by a Chinese embassy (if available).",
+      "ru": "Копия страницы паспорта с личными данными (паспорт действителен как минимум до декабря 2027) и копия визы, выданной посольством Китая (если есть).",
+      "evidence": "Copy of the passport biographical page (be valid at least till December 202 7 ) and copy of the visa issued by a Chinese embassy (if available)",
       "field": null,
       "kind": "documents"
     },
     {
       "ru": "Аттестат о среднем образовании (школьный диплом) или справка о скором выпуске (на китайском или английском).",
-      "evidence": "High school graduation diploma or proof of impending graduation (in Chinese or English).",
+      "evidence": "High school graduation diploma or proof of prospective graduation (in Chinese or English)",
       "field": null,
       "kind": "documents"
     },
@@ -134,8 +134,8 @@
       "kind": "documents"
     },
     {
-      "ru": "Транскрипт CSCA (China Scholastic Competency Assessment) (на китайском или английском).",
-      "evidence": "CSCA transcripts (in Chinese or English)",
+      "ru": "Запись теста CSCA и транскрипт (на китайском или английском).",
+      "evidence": "CSCA Test record and transcripts (in Chinese or English)",
       "field": null,
       "kind": "documents"
     },
@@ -171,10 +171,10 @@
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": "2026-06-30",
+    "opens": "2026-10-01",
+    "closes": "2027-06-15",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://admission.whu.edu.cn/info/1121/5802.htm",
   "coversInstitutions": {
@@ -197,10 +197,14 @@
       },
       {
         "url": "https://admission.whu.edu.cn/ADMISSION/SCHOLARSHIPS.htm",
-        "contentHash": "sha256:8060102d1f55169ade05d8001452eb1e99d1f2b09fe5dea10ac85914a2b2e16c"
+        "contentHash": "sha256:b9da6397b8e6f89c98e86b37fc8a1e9f16e415426db3dfe81889a6028a5cd7ed"
+      },
+      {
+        "url": "https://admission.whu.edu.cn/info/1121/6192.htm",
+        "contentHash": "sha256:8e131e4c58e34fd2163eac14683bf324d7d9d000033b788625c14964e1689fc6"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
