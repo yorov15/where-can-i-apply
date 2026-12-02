@@ -1,0 +1,147 @@
+{
+  "id": "harbin-engineering-university",
+  "status": "published",
+  "name": {
+    "ru": "Harbin Engineering University — стипендия вуза трёх уровней",
+    "orig": "Harbin Engineering University — HEU Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия вуза для бакалавров трёх уровней: первый платит обучение и 1 500 юаней в месяц, второй только обучение, третий половину обучения. Есть разовая награда 5 000 юаней. Всё это конкурс для сильных иностранцев, а не гарантия. Страница 2025 года, сроков набора 2027 на ней нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "The Harbin Engineering University (HEU) Scholarship is established to financially support outstanding international students"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "страну школы страницы не ограничивают"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "max": 25,
+      "evidence": "Age limits: Bachelor's candidates: normally ≤ 25"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "порога по среднему баллу страницы не называют, требуют хорошую успеваемость"
+    },
+    "language": {
+      "definedBy": "institution",
+      "evidence": "中文授课 Taught in Chinese 英文授课 Taught in English"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Бакалаврам стипендия даёт три уровня. Первый: полная оплата обучения и 1 500 юаней в месяц. Второй: полная оплата обучения. Третий: половина оплаты обучения.",
+      "evidence": "Bachelor's level (1) First-class: covers full tuition fee, and living allowance RMB 1 , 500/month ; (2) Second-class: covers full tuition fee; (3) Third-class: covers 50% of tuition fee.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендия покрывает весь стандартный срок программы.",
+      "evidence": "scholarship covers the full standard length of the program",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Отдельная разовая награда 5 000 юаней — первокурсникам-бакалаврам с сильным китайским или выдающимися успехами в культуре и спорте, если у них нет другой государственной или корпоративной стипендии.",
+      "evidence": "A one-time award of RMB 5 , 000 granted to first-year bachelor's candidates who: possess high Chinese-language proficiency or outstanding cultural/sports achievements, have strong overall competence, and have NOT received any Chinese government, enterprise or other institutional scholarship.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Кандидат должен быть дружелюбен к Китаю, иметь хорошую репутацию, быть здоровым и без судимостей, показывать сильную успеваемость.",
+      "evidence": "Be friendly toward China and respect Chinese customs ; Demonstrate good moral character, be physically and mentally healthy, and have no criminal record ; Have excellent academic achievements and effective communication skills ;",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Для бакалавров возраст обычно до 25 лет — это ограничение с оговоркой «обычно».",
+      "evidence": "Age limits: Bachelor's candidates: normally ≤ 25",
+      "field": "age",
+      "kind": "note"
+    },
+    {
+      "ru": "Общежитие стоит от 400 до 2 600 юаней в месяц в зависимости от типа комнаты.",
+      "evidence": "Accommodation fees are structured in five tiers based on room type: 400 yuan/month, 800 yuan/month, 1,400 yuan/month, 2,000 yuan/month, and 2,600 yuan/month.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Программы бакалавриата идут на китайском или на английском — язык зависит от выбранной программы.",
+      "evidence": "中文授课 Taught in Chinese 英文授课 Taught in English",
+      "field": "language",
+      "kind": "note"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Bachelor_Programs.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: Harbin Engineering University, Китай"
+    }
+  },
+  "source": {
+    "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Bachelor_Programs.htm",
+    "lastVerified": "2026-12-02",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Bachelor_Programs.htm",
+        "contentHash": "sha256:46d651fe7cbe4d3b1b9b5b29aa5add8462b7969e85b45753896c33f34e9f246d"
+      },
+      {
+        "url": "https://studyheu.hrbeu.edu.cn/en/Scholarships/HEU_Scholarship.htm",
+        "contentHash": "sha256:e8625e37bce4989c1587987a940c2b79e2d194f96c072110d5d8b42baca0ba27"
+      },
+      {
+        "url": "https://studyheu.hrbeu.edu.cn/en/FAQ.htm",
+        "contentHash": "sha256:cf7ac16095b3211ba3a1f5a6cbe3e15055ecf5ce7938a421958f683ba44f71cc"
+      },
+      {
+        "url": "https://studyheu.hrbeu.edu.cn/en/Pre/Admissions_Guide.htm",
+        "contentHash": "sha256:f62d9a8674f9a5a21190236c252a79248259d46ab1ba8aa29c895ab1227eb520"
+      }
+    ]
+  }
+}
