@@ -1,0 +1,181 @@
+{
+  "id": "eduhk",
+  "status": "published",
+  "name": {
+    "ru": "EdUHK — полная стипендия 270 000 HKD для иностранцев по конкурсу",
+    "orig": "The Education University of Hong Kong — non-local entrance scholarship"
+  },
+  "hostCountry": "HK",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Полная стипендия для нелокальных студентов — 270 000 гонконгских долларов в год, но её дают по конкурсу за успехи, личные качества и вклад в сообщество, а не всем. Ниже уровни: 210 000 за обучение и 105 000 за половину. Что именно покрывает полная сумма сверх обучения, страница не расписывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "General International Qualifications GCE Advanced Level (AL) / International Advanced Level (IAL) IB Diploma SAT Reasoning Test"
+    },
+    "schoolCountry": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "требования расписаны по странам; для Таджикистана назван аттестат или год бакалавриата"
+    },
+    "schoolYears": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "числа лет школы страницы не называют"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "года выпуска страницы не называют"
+    },
+    "age": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "возраст на страницах приёма и стипендий не упоминается"
+    },
+    "gpa": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-02",
+      "note": "общего порога по среднему баллу нет; по Таджикистану нужен аттестат с 4 и выше по предметам"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 6,
+          "evidence": "IELTS Academic Overall Band: 6"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 80,
+          "evidence": "For exams taken before January 21, 2026: Minimum total score: 80"
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 4,
+          "evidence": "For exams taken on or after January 21, 2026: Minimum total score: 4"
+        },
+        {
+          "test": "PTE",
+          "min": 62,
+          "evidence": "English Academic (PTE Academic) Overall score of 62 or above"
+        }
+      ],
+      "evidence": "Recognised English Language Qualification(s): General English Language Requirements"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Стипендия для нелокальных студентов: полная — 270 000 гонконгских долларов в год, за обучение — 210 000, за половину обучения — 105 000. Все возобновляемые.",
+      "evidence": "EdUHK Entrance Scholarship for Non-local Students (for full-time Government-funded undergraduates) Full Scholarship: $270,000 p.a. (renewable) Tuition Scholarship: $210,000 p.a. (renewable) Half-tuition Scholarship: $105,000 p.a. (renewable)",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Стипендии дают по конкурсу: смотрят успехи в учёбе, личные качества и вклад в сообщество.",
+      "evidence": "these scholarships are granted on the basis of academic merit, personal qualities and contribution to the community, amongst other factors.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Для Таджикистана: аттестат о среднем полном общем образовании с 4 и выше по каждому предмету по пятибалльной шкале или успешный год бакалавриата в признанном вузе.",
+      "evidence": "Tajikistan One of the following: Attestat o Srednem (Polnom) Obshchem Obrazovanii (Certificate of Completed General Secondary Education) with grade 4 or above (5-point scale) in each of the subjects; or Successful completion of one year's study in a bachelor's degree programme at a recognised university",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Принимают общие международные квалификации: GCE A-level / IAL, диплом IB или SAT Reasoning Test.",
+      "evidence": "General International Qualifications GCE Advanced Level (AL) / International Advanced Level (IAL) IB Diploma SAT Reasoning Test",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Приём на 2027/28 открывается в начале октября 2026. Даты закрытия на странице нет.",
+      "evidence": "Applications for the 2027/28 entry will open in early October 2026.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Мест мало: прошедших требования рассматривают на приём по конкурсу. Минимальный порог не гарантирует зачисление.",
+      "evidence": "Due to quota limit, applicants having satisfied the University's entrance requirements will be considered for admission on a competitive basis.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Подходящих кандидатов могут пригласить на интервью.",
+      "evidence": "Eligible applicants will be requested to attend interviews for further assessment.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Английский подтверждают одним из признанных сертификатов.",
+      "evidence": "Recognised English Language Qualification(s): General English Language Requirements",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Минимумы по английскому: IELTS Academic 6, TOEFL iBT 80 до 21 января 2026 или 4 после, PTE Academic 62. Повторы IELTS по одной секции не принимают.",
+      "evidence": "IELTS Academic Overall Band: 6 * IELTS one-skill retake results are not accepted.",
+      "field": "language",
+      "kind": "note"
+    },
+    {
+      "ru": "Есть стипендия Belt and Road для нелокальных студентов из стран Шёлкового пути, к которым относится и Таджикистан.",
+      "evidence": "This scholarship was established to attract more outstanding non-local students from Belt and Road countries.",
+      "field": null,
+      "kind": "money"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.apply.eduhk.hk/ug/nonlocal",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз: The Education University of Hong Kong"
+    }
+  },
+  "source": {
+    "url": "https://www.apply.eduhk.hk/ug/nonlocal",
+    "lastVerified": "2026-12-01",
+    "humanChecked": false,
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.apply.eduhk.hk/ug/nonlocal",
+        "contentHash": "sha256:e945d9cb62e5a063d1deb36e4439ce490d5043fc705397bad9e8f872ae6bcd18"
+      },
+      {
+        "url": "https://www.apply.eduhk.hk/ug/scholarships",
+        "contentHash": "sha256:45ff696e3d76a7be5dab24889de72cd7941e87e5b92d5f08e9edc89908478a9d"
+      }
+    ]
+  }
+}
