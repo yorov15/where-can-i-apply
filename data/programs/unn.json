@@ -116,13 +116,19 @@
       "evidence": "Начало приема - 20 июня 2026 Окончание приема документов на направления подготовки бакалавриата и специалитета по всем формам обучения - 11 июля (при поступлении по вступительным испытаниям), 25 июля (без сдачи вступительных испытаний)",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "По квоте Правительства РФ на 2027/2028 заявку подают с 15 ноября 2026 по 15 января 2027; это отдельный канал, не общий приём на бакалавриат.",
+      "evidence": "В период с 15 ноября 2026 года по 15 января 2027 года зарегистрируйтесь на официальном сайте",
+      "field": null,
+      "kind": "steps"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2026-11-15",
+    "closes": "2027-01-15",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://enter.unn.ru",
   "coversInstitutions": {
@@ -142,9 +148,13 @@
       {
         "url": "https://www.unn.ru/site/images/docs/priem/2026/Stoimost/Stoimost_VO_2026.pdf",
         "contentHash": "sha256:d0ed8b6ee14a5e8e00a57be3afe1462ee5123af1012f915aa779403f67c16247"
+      },
+      {
+        "url": "https://int.unn.ru/postuplenie-po-mezhpravitelstvennoj-kvote/",
+        "contentHash": "sha256:5b8c89649c842f8de8521dc57066aa82196a7c245a4b1cadeff3ec8600f64808"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   }
