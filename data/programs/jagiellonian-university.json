@@ -89,6 +89,40 @@
       "evidence": "a student may apply for a fee reduction or exemption, but this procedure is not available in the first year of studies.",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "Заявка стоит 100 злотых, и платить нужно за каждую отдельно, не позже последнего дня приёма в этом раунде. Неоплаченные заявки не рассматривают. Платить переводом в злотых или через Przelewy24.",
+      "evidence": "you must pay an application fee of 100 PLN .",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 100,
+        "currency": "PLN",
+        "evidence": "you must pay an application fee of 100 PLN .",
+        "source": {
+          "url": "https://welcome.uj.edu.pl/en/admission/fees",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:e6d9309c0b6c6369f99da22f1bd9977344f1ee7be69990fd837b44ba4c003d87"
+        }
+      }
+    },
+    {
+      "ru": "При зачислении показывают полный комплект оригиналов. Среди них — апостиль или легализация иностранного школьного документа, иногда сертификат знания языка обучения не ниже B2 или индивидуальное признание образования директором NAWA.",
+      "evidence": "To complete enrolment, you must present a complete set of original documents. To ensure the procedure runs smoothly, particular attention should be paid to documents whose issuance may be time-consuming. These may include: apostille or legalisation of international secondary education document and, in certain cases, a certificate confirming knowledge of the language of instruction at a minimum level of B2 or NAWA's Director individual recognition of foreign education.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "На зачислении нужно предъявить действующий паспорт; граждане ЕС могут показать национальное удостоверение личности.",
+      "evidence": "At enrolment, you must present a valid passport for inspection. Citizens of the European Union Member States may also present a national identity card.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "При регистрации в системе IRK могут попросить загрузить документы — чаще всего подтверждение языка нужного уровня. Точный список зависит от выбранной программы.",
+      "evidence": "When submitting your application in the IRK system, you may be asked to upload specific documents, depending on the programme you have selected. In most cases, this will be proof of language proficiency at the required level. Information on whether documents must be uploaded at the registration stage can be found on the relevant programme page",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -110,18 +144,34 @@
     "pages": [
       {
         "url": "https://welcome.uj.edu.pl/en_GB/admission",
-        "contentHash": "sha256:dd14ba2b76c140cbe41bbdfc797cc80794ef903f1bfb9871357f34877278028e"
+        "contentHash": "sha256:733b96ac20d799c7746d56c4b5cd516bd51158c2f55e1e9ed7f08261ee381957"
       },
       {
         "url": "https://internationalstudents.uj.edu.pl/en-GB/studenci/oplaty",
-        "contentHash": "sha256:fc76b3e4536a507d44ea86c96fc65bd39f6180f2761619d4ec103a84a32aeca1"
+        "contentHash": "sha256:c42e9679f54d6a796dd72a57a97170041ef421099069db6a173114f16361ca80"
       },
       {
         "url": "https://internationalstudents.uj.edu.pl/en/studenci/stypendia",
-        "contentHash": "sha256:59c29c931f19b02d8e841a97fed026f63781b562cb4792add994b9e574d510d1"
+        "contentHash": "sha256:1cfcba1b56c2610add29da052429f631bb693c8e68a1d229f974d4d24366be93"
+      },
+      {
+        "url": "https://welcome.uj.edu.pl/en_GB/admission/how-to-apply",
+        "contentHash": "sha256:dee6936595fa906503d5c565e2236b1e4393f08e4ac23c2ecafed38c1079dd8f"
+      },
+      {
+        "url": "https://welcome.uj.edu.pl/en_GB/admission/documents/undergraduate",
+        "contentHash": "sha256:14ee4841331db23ac9138bfdcbb688cfbb6721d93ef81dde2ed963dd6cbca014"
+      },
+      {
+        "url": "https://welcome.uj.edu.pl/en/admission/schedule/schedule-undergraduate-programmes",
+        "contentHash": "sha256:e3527f1f979fc5b9b680225835b8412a916b212e88429d6c512f64b422fc489b"
+      },
+      {
+        "url": "https://welcome.uj.edu.pl/en/admission/fees",
+        "contentHash": "sha256:e6d9309c0b6c6369f99da22f1bd9977344f1ee7be69990fd837b44ba4c003d87"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
