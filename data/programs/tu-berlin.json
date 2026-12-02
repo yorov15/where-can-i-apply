@@ -76,13 +76,49 @@
       "evidence": "For undergraduate degrees (bachelor´s or Staatsexamen), you require either a general or subject-specific university entrance qualification.",
       "field": "schoolCountry",
       "kind": "must"
+    },
+    {
+      "ru": "На зимний семестр 2027/28 программы с ограничением приёма (NC) принимают с 1 июня по 15 июля 2027.",
+      "evidence": "Application period (After the application period, applications for this semester are excluded): 01.06.2027 until 15.07.2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Программы без ограничения приёма (no NC) принимают с 1 июня по 31 августа 2027.",
+      "evidence": "Registration period (After the registration period, enrolments for this semester are excluded): 01.06.2027 until 31.08.2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Нужна предварительная проверка документов (VPD) от uni-assist — подтверждение прямого права поступления в вуз.",
+      "evidence": "Valid preliminary review documentation (VPD) from uni-assist as proof of direct university entrance qualification.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "В uni-assist загружают школьный аттестат и итоговый транскрипт с перечнем предметов и оценок.",
+      "evidence": "Secondary-school final transcript and school-leaving certificate, where available, including summary of subjects and grades",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Нужно подтверждение немецкого языка на требуемом уровне.",
+      "evidence": "Proof of German language skills at the required level",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Документы не на немецком или английском подают с заверенным переводом на немецкий или английский.",
+      "evidence": "If the documents required for the application or registration were not issued in German or English, a certified translation into German or English must also be included.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
-    "opens": null,
+    "opens": "2027-06-01",
     "closes": "2027-07-15",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment",
   "source": {
@@ -90,22 +126,34 @@
     "pages": [
       {
         "url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment",
-        "contentHash": "sha256:0ef21e17522ac247a5ff688311c9cc5d10412b45e70b846d53ee631a30c7a8d4"
+        "contentHash": "sha256:d4232b28948f72ab0748a5e23ca50cf46c28e84d634b46d63df357cb687c9ac2"
       },
       {
         "url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification",
-        "contentHash": "sha256:95648e9165789a3efeba5a4cf750cd4ba947ac3bc6c3de97f0ba52469989403c"
+        "contentHash": "sha256:1617bbc07cb81a966ee7bc4c720af392e580858027e56f4d61ebaf019373e5cc"
       },
       {
         "url": "https://www.tu.berlin/en/studying/applying-and-enrolling/dates-deadlines",
-        "contentHash": "sha256:9c32f00c55958296599b70dc26014fa3987519cac0f429a08b3c960c02169dbd"
+        "contentHash": "sha256:a5cc49f40244a6a456913af297d1e2c08ddd21b79abc4e9d6cdd43fbf162c9c4"
       },
       {
         "url": "https://www.tu.berlin/en/studying/applying-and-enrolling/requirements-for-admission-to-a-degree-program",
-        "contentHash": "sha256:56bb33e44ab7a3bec91ce7bd751f54d2d9aa89800e552f54bd1bf34463762101"
+        "contentHash": "sha256:33fc1ca732b203a20f5309ff95e68271678ad0e0f500921af76f14ef68cb632d"
+      },
+      {
+        "url": "https://www.tu.berlin/en/studierendensekretariat/checklist-for-application-and-registration",
+        "contentHash": "sha256:30ec97c1f257437fa1a42a7557778b6c92bda527bc8bd27359317d8ee4606d09"
+      },
+      {
+        "url": "https://www.tu.berlin/en/studierendensekretariat/dates-deadlines-for-application-and-enrollment-at-tu-berlin",
+        "contentHash": "sha256:bc47a6e5cb4ada032f09be75d48df9ba98df2f2b40cd8aa7228059bc2d3d8183"
+      },
+      {
+        "url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification/admission-requirements",
+        "contentHash": "sha256:78bb394877f809c1ad9b4f7fa18aa67a0bb838bad276507fb064825352cbe6e3"
       }
     ],
-    "lastVerified": "2026-09-27",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
