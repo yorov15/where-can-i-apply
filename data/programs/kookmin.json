@@ -260,6 +260,22 @@
       "evidence": "국내은행통장 사본",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 120 000 вон; для колледжей дизайна и искусств и физкультуры (отбор по видам спорта) — 150 000 вон. Онлайн-сбор 4 500 вон доплачивается отдельно.",
+      "evidence": "All Units (except Colleges of Design & Arts) 120,000 Colleges of Design & Arts College of Physical Education (Sport-Specific Admissions) 150,000 ※ Online Application Charge (additional) of 4,500 Korean Won should be paid by the Applicant",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 120000,
+        "currency": "KRW",
+        "evidence": "All Units (except Colleges of Design & Arts) 120,000 Colleges of Design & Arts College of Physical Education (Sport-Specific Admissions) 150,000 ※ Online Application Charge (additional) of 4,500 Korean Won should be paid by the Applicant",
+        "source": {
+          "url": "https://wfile.kookmin.ac.kr/files-v2/%5B%EC%8B%A0%EC%9E%85%ED%95%99%5D+%5BEN%5D+2027-1+%EB%B6%80%EB%AA%A8%ED%95%99%EC%83%9D%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%8B%A0%EC%9E%85%ED%95%99+%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf?id=12c78ed9f43e0804e3915ee237ceec28",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:a6958f48617718a3733807d3322cc1b5492209367151179bd076ee03fbe137f3"
+        }
+      }
     }
   ],
   "deadline": {
@@ -282,11 +298,11 @@
     "pages": [
       {
         "url": "https://iat.kookmin.ac.kr/admission",
-        "contentHash": "sha256:06c05e4aa7a4b2546d8ec3d22f813575a934ce06d77c0b0e3273b02fd89c29ef"
+        "contentHash": "sha256:664fa3d70d861e1d4a7bda5728653cb43de4345bca7c3bc4e9698083159ea6e7"
       },
       {
         "url": "https://kibs.kookmin.ac.kr/",
-        "contentHash": "sha256:f9ab89530632f7062d1ee3e60acd2d8f8d7724fc6c09270946f3e04d13ad9c7f"
+        "contentHash": "sha256:f94657199505671ed8819563c8337784216d70de63be7d6cb765cffc657aa3c5"
       },
       {
         "url": "https://iat.kookmin.ac.kr/admission/apply/freshman",
@@ -302,10 +318,14 @@
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      },
+      {
+        "url": "https://wfile.kookmin.ac.kr/files-v2/%5B%EC%8B%A0%EC%9E%85%ED%95%99%5D+%5BEN%5D+2027-1+%EB%B6%80%EB%AA%A8%ED%95%99%EC%83%9D%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%8B%A0%EC%9E%85%ED%95%99+%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf?id=12c78ed9f43e0804e3915ee237ceec28",
+        "contentHash": "sha256:a6958f48617718a3733807d3322cc1b5492209367151179bd076ee03fbe137f3"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }
