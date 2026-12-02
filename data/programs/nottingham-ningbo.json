@@ -197,6 +197,24 @@
       "evidence": "University of Nottingham Ningbo China enrolls students from all around the world.",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "Иностранец подаёт рекомендательное письмо на бланке школы с подписью или печатью.",
+      "evidence": "One recommendation letter on headed paper, signed and/or stamped",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Платы за подачу на сентябрь 2027 нет.",
+      "evidence": "For 2027 September entry, there's no application fee required.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "evidence": "For 2027 September entry, there's no application fee required.",
+        "unconditional": true
+      }
     }
   ],
   "deadline": {
@@ -236,9 +254,13 @@
       {
         "url": "https://www.nottingham.edu.cn/en/study-with-us/undergraduate/fees-and-scholarships/international.aspx",
         "contentHash": "sha256:3f114f3bec53c9b0b4a4f5ce76003d4c586a47678386b84fd2b48d780837a4ed"
+      },
+      {
+        "url": "https://www.nottingham.edu.cn/en/study-with-us/undergraduate/faqs.aspx",
+        "contentHash": "sha256:d83d3acd7bc70377944fabe977f3c72c2ee5bf40b93c99a0ff0f12796b4808a9"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }
