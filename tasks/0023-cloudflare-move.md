@@ -49,7 +49,8 @@ Analytics, вносит секреты и добавляет адрес возв
 в authorized domains. Удаляя пробную копию, убрать оба. Вход на пробной копии пишет в то же боевое хранилище
 Blob; с новым `SESSION_SECRET` это отдельный файл, план на основном сайте не трогается.
 
-Секреты Мурод вносит сам: `OPENROUTER_API_KEY` (имя как на Vercel, `OPENCODE_API_KEY` там нет), для входа ещё
+Секреты Мурод вносит сам: `OPENCODE_API_KEY` (ключ OpenCode Go, `oc_sk_…`; по его словам, пользуемся только
+им и только DeepSeek, OpenRouter на Cloudflare не нужен), для входа ещё
 `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `BLOB_READ_WRITE_TOKEN`. Секреты типа Secret Vercel обратно не отдаёт
 (документация Vercel про sensitive variables), старый секрет Google консоль тоже не показывает.
 
