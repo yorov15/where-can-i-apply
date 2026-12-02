@@ -180,6 +180,22 @@
       "evidence": "Apostilled or Embassy confirmed)High School graduation certificate and grade transcript",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 120 000 вон.",
+      "evidence": "Application fee KRW 120,000",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 120000,
+        "currency": "KRW",
+        "evidence": "Application fee KRW 120,000",
+        "source": {
+          "url": "https://global.seoultech.ac.kr/apply/scholar",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:0cfcc1d56fff26677c1c925796ca315b4b2c106716a76603937fe525540bf002"
+        }
+      }
     }
   ],
   "deadline": {
@@ -209,10 +225,10 @@
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
       }
     ],
-    "lastVerified": "2026-11-09",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
