@@ -75,7 +75,17 @@
       "ru": "Семестровый взнос в Гейдельберге — 189,80 евро. Его платят все студенты при зачислении и перед каждым следующим семестром.",
       "evidence": "The current semester fee is €189.80 at Heidelberg University.",
       "field": null,
-      "kind": "money"
+      "kind": "money",
+      "fee": {
+        "amount": 189.8,
+        "currency": "EUR",
+        "evidence": "The current semester fee is €189.80 at Heidelberg University.",
+        "source": {
+          "url": "https://www.uni-heidelberg.de/en/study/management-of-studies/semester-fees",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:9d61ffac5f37325d93e9220443e1f5c5653abd55aa1333f738c026bed969325c"
+        }
+      }
     },
     {
       "ru": "Часть программ набирает по жребию: заявление на зимний семестр принимают с 15 сентября по 15 октября, на летний — с 15 марта по 15 апреля. Заявления раньше или позже этих окон не рассматривают.",
@@ -112,7 +122,7 @@
       },
       {
         "url": "https://www.uni-heidelberg.de/en/study/management-of-studies/key-dates-deadlines",
-        "contentHash": "sha256:d9cd0e2fce612ab91a8d8bf2a45adad2823cdba210260b7508091da022faea66"
+        "contentHash": "sha256:44037c8e6bc2aa60bdf3a584366321035969615ff088c5c6dc7195cfa09530b2"
       },
       {
         "url": "https://www.uni-heidelberg.de/en/study/management-of-studies/semester-fees",
@@ -125,9 +135,17 @@
       {
         "url": "https://www.uni-heidelberg.de/en/study/management-of-studies/semester-fees/tuition-fees-for-international-students",
         "contentHash": "sha256:7f0a435108c974ef85aba713ff1027a0ff281171c5794654b09e78e3cbad9a46"
+      },
+      {
+        "url": "https://www.uni-heidelberg.de/en/study/application-enrolment/starting-the-first-academic-semester-of-your-degree-programme",
+        "contentHash": "sha256:bc4b3fe947cbab73ac77a4539c58f1aa59a1c44534c0ba56dfc12f3c74795248"
+      },
+      {
+        "url": "https://www.uni-heidelberg.de/en/study/application-enrolment/study-requirements",
+        "contentHash": "sha256:6a4d48501c37715dcbeaecfacdfcf9a483742e4388eb1e09f4474ca0c04dfdf5"
       }
     ],
-    "lastVerified": "2026-09-27",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   }
