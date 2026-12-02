@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from './site.js';
+import { AI_ORIGIN } from './site.js';
 
 // Адрес прокси с ИИ-объяснением (api/explain.js, развёрнутый на Vercel).
 //
@@ -6,7 +6,7 @@ import { SITE_ORIGIN } from './site.js';
 // а в самой функции по умолчанию разрешены адреса Pages, nerio-app.vercel.app и прежний kuda-podat.vercel.app. Если
 // поставить null, кнопки «Объяснить» на сайте не будет вовсе, и он
 // вернётся к работе без единого запроса наружу.
-export const EXPLAIN_URL = `${SITE_ORIGIN}/api/explain`;
+export const EXPLAIN_URL = `${AI_ORIGIN}/api/explain`;
 
 // Наш счётчик посещений Counterscale на Cloudflare. Пустая строка — выключен:
 // ни одного запроса. Включая: адрес воркера без косой черты в конце, он же в

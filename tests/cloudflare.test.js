@@ -53,15 +53,13 @@ test('вход: уводит в Google с одной cookie, на возврат
   assert.ok(cookies.some((item) => item.startsWith('nerio_session=')));
 });
 
-test('аккаунт и объяснялка отвечают через обёртку', async () => {
+test('аккаунт отвечает через обёртку, ИИ на Cloudflare нет', async () => {
   const status = await call('/api/account?do=status');
   assert.deepEqual(await status.json(), { enabled: true, user: null });
+  // ИИ остаётся на Vercel: даже с ключом здесь по этому адресу никто не отвечает.
   const ask = await call('/api/explain', { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json' },
-    body: JSON.stringify({ mode: 'essay-status' }) });
-  assert.equal(ask.status, 200);
-  assert.equal(typeof (await ask.json()).available, 'boolean');
-  const foreign = await call('/api/explain', { method: 'POST', headers: { origin: 'https://evil.example' }, body: '{}' });
-  assert.equal(foreign.status, 403);
+    body: JSON.stringify({ mode: 'essay-status' }) }, { ...ENV, OPENCODE_API_KEY: 'oc_sk_test' });
+  assert.equal(ask.status, 404);
   assert.equal((await call('/api/_account-core')).status, 404);
 });
 

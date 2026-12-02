@@ -16,9 +16,10 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { chatInput, chatPrograms, chatProgramIds, buildChatInput, inspectChatAnswer, todayIso } from '../api/_chat-core.js';
 import { SITE_ORIGIN } from '../js/lib/site.js';
+import { EXPLAIN_URL } from '../js/lib/config.js';
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
-const url = arg('url', `${SITE_ORIGIN}/api/explain`);
+const url = arg('url', EXPLAIN_URL);
 const out = arg('out', 'chat-exam-answers.json');
 const min = Number(arg('min', '11'));
 const path = (name) => new URL(name, import.meta.url);

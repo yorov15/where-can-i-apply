@@ -16,9 +16,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { inspectEssayFeedback, essayInput, ESSAY_LIMITS } from '../api/_essay-core.js';
 import { SITE_ORIGIN } from '../js/lib/site.js';
+import { EXPLAIN_URL } from '../js/lib/config.js';
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
-const url = arg('url', `${SITE_ORIGIN}/api/explain`);
+const url = arg('url', EXPLAIN_URL);
 const out = arg('out', 'essay-exam-answers.json');
 const min = Number(arg('min', '9'));
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));

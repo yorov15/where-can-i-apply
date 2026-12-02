@@ -2,10 +2,10 @@
 // сюда доходят /api/*, адреса папок и то, чего среди файлов нет.
 import { runNodeHandler } from './node-adapter.js';
 
+// ИИ (api/explain.js) здесь не отвечает: он остаётся на Vercel, js/lib/site.js.
 const API = {
   '/api/auth': () => import('../api/auth.js'),
   '/api/account': () => import('../api/account.js'),
-  '/api/explain': () => import('../api/explain.js'),
 };
 
 // Те же переезды адресов, что в vercel.json. Редиректы со старых хостов
@@ -16,8 +16,7 @@ const MOVED = {
   '/programs/index.html': '/programs/',
 };
 
-// explain.js читает настройки при загрузке модуля, поэтому process.env
-// заполняется до первого import().
+// Функции читают настройки из process.env: заполняем до первого import().
 function fillEnv(env) {
   for (const [key, value] of Object.entries(env)) {
     if (typeof value === 'string') process.env[key] = value;

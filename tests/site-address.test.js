@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SITE_ORIGIN } from '../js/lib/site.js';
+import { AI_ORIGIN, SITE_ORIGIN } from '../js/lib/site.js';
+import { EXPLAIN_URL } from '../js/lib/config.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -25,4 +26,16 @@ test('canonical, og и sitemap в написанных руками файлах
   const site = read('index.html').match(/"@type":"WebSite","@id":"([^"]+)#website"/)?.[1];
   if (site !== `${SITE_ORIGIN}/`) stale.push('index.html: JSON-LD WebSite');
   assert.deepEqual(stale, []);
+});
+
+test('ИИ остаётся на Vercel, какой бы ни был адрес сайта', () => {
+  assert.ok(AI_ORIGIN.endsWith('.vercel.app'));
+  assert.equal(EXPLAIN_URL, `${AI_ORIGIN}/api/explain`);
+  const csp = read('index.html').match(/connect-src ([^;"]+)/)[1].split(' ');
+  assert.ok(csp.includes(AI_ORIGIN), 'index.html: connect-src');
+  // Функция на Vercel пускает сайт по его адресу без отдельной настройки.
+  assert.match(read('api/explain.js'), /new Set\(\[[^\]]*SITE_ORIGIN/);
+  for (const name of ['chat', 'essay', 'mentor', 'mentor-step']) {
+    assert.ok(read(`tools/${name}-exam.mjs`).includes("arg('url', EXPLAIN_URL)"), name);
+  }
 });
