@@ -2396,13 +2396,16 @@ approvedAt = "2026-09-27"
 
 [unist]
 name = "UNIST (Корея): бакалавриат для иностранцев"
+# 02.12.2026: https://www.unist.ac.kr/en/admissions/ не открывается из Python
+# (WinError 10060), curl отдаёт 301. Англоязычный раздел приёма — на admu-intl.
 urls = [
-  "https://www.unist.ac.kr/en/admissions/",
   "https://www.unist.ac.kr/unist/admissions/admissions.do",
   "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
   # Партия 3C: приём иностранцев — требования и вопросы personal statement/study plan.
   "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do",
   "https://admu-intl.unist.ac.kr/admission-eng/contact/faq.do",
+  # Гид приёма на осень 2027: сроки, документы, взнос.
+  "https://admu-intl.unist.ac.kr/_attach/unist/file/2026/08/ZPKdOcrcvGhdnIBqrOMzYdBxNb.pdf",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-27"
