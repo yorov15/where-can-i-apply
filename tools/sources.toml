@@ -2638,9 +2638,10 @@ approvedAt = "2026-09-28"
 # выбраны по меню приёма иностранцев.
 [usm]
 name = "Universiti Sains Malaysia — международный приём на бакалавриат"
+# 02.12.2026: страницы how-to-apply-international и fee-ugi отдают 404,
+# сайт приёма перестроен. Международный бакалавриат теперь на одной странице.
 urls = [
-  "https://admission.usm.my/undergraduate/undergraduate-international/how-to-apply-international",
-  "https://admission.usm.my/index.php/undergraduate/undergraduate-international/fee-ugi",
+  "https://admission.usm.my/index.php/main/undergraduate/international",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
