@@ -322,8 +322,7 @@ approvedAt = "2026-09-07"
 [polimi]
 name = "Politecnico di Milano — Bachelor of Science"
 urls = [
-  "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/students-with-a-foreign-degree",
-  "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/requirements-to-participate-in-the-admission-test",
+  "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/students-with-non-italian-qualification",
   "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering",
   # Какой английский нужен для программ на английском: страница
   # инженерии только отсылает сюда. Без неё карточка решила, что
@@ -336,6 +335,7 @@ urls = [
   # страниц выше про плату и стипендии не говорит.
   "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships",
   "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes",
+  "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/tol-test-on-line",
   # Конкурс Platinum/Gold 2026-27 сюда не входит: он только для
   # магистратуры, бакалавриату от него ничего не положено.
 ]
@@ -1295,7 +1295,7 @@ approvedAt = "2026-09-25"
 [campus-france]
 name = "Поступление в бакалавриат во Франции (Campus France, DAP)"
 urls = [
-  "https://www.campusfrance.org/en/application-non-EU-student-living-outside-EU-without-etudes-en-france-procedure",
+  "https://www.campusfrance.org/en/application-non-EU-student-living-outside-EU-without-etudes-en-France-procedure",
   "https://www.campusfrance.org/en/faq/which-countries-are-affected-by-the-etudes-en-france-studying-in-france-procedure",
 ]
 approvedBy = "human"
@@ -1377,7 +1377,7 @@ approvedAt = "2026-09-26"
 [kenyon-college]
 name = "Kenyon College (США): помощь иностранцам"
 urls = [
-  "https://www.kenyon.edu/admissions-aid/how-to-apply/international-students/",
+  "https://www.kenyon.edu/admissions-aid/apply-to-kenyon/deadlines-requirements/",
   "https://www.kenyon.edu/admissions-aid/financial-aid-scholarships/apply-for-financial-aid/",
 ]
 approvedBy = "human"
@@ -1765,6 +1765,7 @@ urls = [
   # 26.11.2026, DS-1 партия 3A: страница международного приёма PNU с гидом
   # для иностранцев (тот же вуз, поддомен go.pusan.ac.kr).
   "https://go.pusan.ac.kr/college_2016/pages/index.asp?p=47&mj=06",
+  "https://go.pusan.ac.kr/_common/new_download_file.asp?menu=mojib&page_no=115&field=title_img",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-26"
@@ -2311,6 +2312,7 @@ urls = [
   "https://iat.kookmin.ac.kr/admission/program/department",
   "https://iat.kookmin.ac.kr/admission/scholarship/department",
   "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+  "https://wfile.kookmin.ac.kr/files-v2/%5B%EC%8B%A0%EC%9E%85%ED%95%99%5D+%5BEN%5D+2027-1+%EB%B6%80%EB%AA%A8%ED%95%99%EC%83%9D%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%8B%A0%EC%9E%85%ED%95%99+%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf?id=12c78ed9f43e0804e3915ee237ceec28",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-27"
@@ -3109,7 +3111,7 @@ urls = [
   "https://www.uniroma1.it/en/pagina/tuition-fees-and-benefits",
   "https://www.uniroma1.it/en/pagina/scholarships",
   # Партия 3C: международный приём 2026/27 — документы, рекомендательное письмо.
-  "https://www.uniroma1.it/en/pagina/international-admissions-2026-2027",
+  "https://www.uniroma1.it/en/en/admissions",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
@@ -5273,7 +5275,7 @@ urls = [
   "https://oia.ncku.edu.tw/p/404-1032-230753.php?Lang=en",
   "https://oia.ncku.edu.tw/p/404-1032-229890.php?Lang=en",
   "https://oia.ncku.edu.tw/p/404-1032-229817.php?Lang=en",
-  "https://oia.ncku.edu.tw/var/file/32/1032/img/5041/NCKUAdmissionProspectusforInternationalStudentsFall2026Spring2027v5-3.pdf",
+  "https://oia.ncku.edu.tw/var/file/32/1032/img/5242/NCKUAdmissionProspectusforInternationalStudents2027Fall2028Spring.pdf",
 ]
 approvedBy = "human"
 approvedAt = "2026-10-01"
@@ -5962,6 +5964,10 @@ name = "Финансовый университет при Правительс�
 urls = [
   "https://www.fa.ru/for-applicants/for-foreign-applicants/bak/konkurs/",
   "https://www.fa.ru/for-applicants/for-foreign-applicants/bak/bm-category/",
+  "https://www.fa.ru/for-applicants/bachelor/sroki/",
+  "https://www.fa.ru/for-applicants/bachelor/doc-bak/",
+  "https://www.fa.ru/for-applicants/bachelor/price/",
+  "https://www.fa.ru/for-applicants/olympiads/inter-olymp/",
 ]
 approvedBy = "human"
 approvedAt = "2026-11-30"

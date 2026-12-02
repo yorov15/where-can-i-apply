@@ -112,6 +112,22 @@
       "evidence": "if your language certificate isn't mentioned on our website, you will be invited for the language exam",
       "field": "language",
       "kind": "must"
+    },
+    {
+      "ru": "Взнос за подачу — 20 евро, невозвратный.",
+      "evidence": "Application fee = 20 EUR non refundable",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 20,
+        "currency": "EUR",
+        "evidence": "Application fee = 20 EUR non refundable",
+        "source": {
+          "url": "https://international.tu.kielce.pl/study/fees/",
+          "lastVerified": "2026-12-01",
+          "contentHash": "sha256:8256b49157152387d69e9f70c75d79ac6bd60572dc8a3e94f39ac6af4b95b02e"
+        }
+      }
     }
   ],
   "deadline": {

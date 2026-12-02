@@ -12,11 +12,11 @@
   "hostCountry": "US",
   "level": "bachelor",
   "coverage": {
-    "tuition": null,
+    "tuition": true,
     "living": null,
     "travel": null,
     "note": {
-      "ru": "Помощь даётся по нужде, пакетом: гранты, стипендии, кредиты и работа в кампусе. Сколько именно нужды иностранца колледж закрывает и есть ли отбор без оглядки на деньги, на этих страницах не сказано, полного покрытия они не обещают. Кроме помощи по нужде есть стипендии без учёта нужды, но для иностранцев страницы их отдельно не называют"
+      "ru": "Помощь считают по нужде: пакет из грантов, займов и работы собирают так, чтобы закрыть посчитанную нужду — разницу между взносом семьи и полной стоимостью года. Иностранцу для этого нужен CSS Profile или онлайн-заявка Kenyon."
     }
   },
   "eligibility": {
@@ -203,6 +203,12 @@
       "evidence": "Students are required to submit the results of an English proficiency exam.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Пакет помощи собирают под полную посчитанную нужду: разницу между взносом семьи и стоимостью года закрывают грантами, займами и работой на кампусе.",
+      "evidence": "A financial aid package then provides resources (grants, loans, and employment) to meet this demonstrated need.",
+      "field": null,
+      "kind": "money"
     }
   ],
   "deadline": {
@@ -224,15 +230,15 @@
     "url": "https://www.kenyon.edu/admissions-aid/how-to-apply/international-students/",
     "pages": [
       {
-        "url": "https://www.kenyon.edu/admissions-aid/how-to-apply/international-students/",
-        "contentHash": "sha256:b8c7dcd25b0ba33061b0904756db9275cd707a7ba583e5a274ed2085d5b46215"
+        "url": "https://www.kenyon.edu/admissions-aid/apply-to-kenyon/deadlines-requirements/",
+        "contentHash": "sha256:a7d14aea0bade1b6e94f8b8719d3ef569884161c167212e76ebd727294be37bc"
       },
       {
         "url": "https://www.kenyon.edu/admissions-aid/financial-aid-scholarships/apply-for-financial-aid/",
-        "contentHash": "sha256:07a6065b347d22471bb3f1c2a5682fdaed693cd4eb8d315097b37cc4e037c494"
+        "contentHash": "sha256:d2162c4e9eb6cdfda6e75958bf6c97673e8df2f6d7c08ab80f477415a2350a21"
       }
     ],
-    "lastVerified": "2026-09-26",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }

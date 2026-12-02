@@ -112,6 +112,28 @@
       "evidence": "decided differently by each university, so you will then need to contact universities directly",
       "field": "schoolYears",
       "kind": "note"
+    },
+    {
+      "ru": "Первокурсник-иностранец подаёт подтверждение гражданства и родства (паспорта абитуриента и родителей, документ о родстве), личное заявление с планом учёбы по форме 4, аттестат о среднем образовании или справку об ожидаемом выпуске с апостилем либо консульским подтверждением и табель за годы старшей школы. Нужен сертификат языка: TOPIK или языковой школы PNU; для отделения Global Studies — TOEFL iBT 80, IELTS 5.5 или NewTEPS 327.",
+      "evidence": "Certificate of Nationality & Certificate of Family Relationship [Reference 1] * Applicant and Parents ○ ○ 1) Copies of both applicant's and parents' unexpired passports 2) Family Relationship or Citizenship Certificate * If the applicant's parents are divorced or one is deceased, may be required to submit associated certificate letter * Validity of notarization within 1 year prior to the date of submission ② Copy of Alien Registration Card ○ ○ * Only for holders (Currently residing in Korea must submit) ③ Personal Statement & Study Plan ○ ○ 【Form 4】 Hand writing or typing and submit ④ Certificate of (Expected) High School Graduation ○ ○ 1) Documents written in English or Korean: must be apostilled or consular confirmed. 2) Documents written in other languages: • Documents written in a language other than English or Korean must be submitted with a certified translation • Obtain apostille or consular confirmation on either the original document or the certified translation. * Transcript: Percentile grades indicated * Admitted candidates who are expected to graduate must submit their graduation certificate by Fri, 26 Feb 2027. * Student who graduates in Korean high school must additionally submit school record document. ⑤ Transcripts from High School [Reference 2] ○ ╳ ⑥ Certificate of (Expected) University Graduation ╳ ○ ⑦ Transcript of Undergraduate school [Reference 2] ╳ ○ ⑧ Proof of Language Proficiency ○ ○ * A valid certificate must be submitted as of the submission date. 1) For all Departments (except the Dept. of Global Studies) - Certificate of TOPIK or Language Education Institute - For applicants enrolled in the PNU Language Education Institute who do not yet have TOPIK scores, submission of both a Certificate of Enrollment and an Attendance Record is acceptable in lieu of a TOPIK certificate. (*Certificates from other language institutions are not accepted.) - The certificate of completion from LEI must be submitted by Fri, 29 Jan 2027. otherwise, admission will be canceled. 2) Department of Global Studies (English track) - TOEFL iBT 80(4), IELTS 5.5, NewTEPS 327 or higher",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 144 000 вон (KRW).",
+      "evidence": "Application Fee: KRW 144,000",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 144000,
+        "currency": "KRW",
+        "evidence": "Application Fee: KRW 144,000",
+        "source": {
+          "url": "https://go.pusan.ac.kr/_common/new_download_file.asp?menu=mojib&page_no=115&field=title_img",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:33980510b4e36f08c4e8b3f7ec4a79a3c92068269b52daf58c275478edc98c7f"
+        }
+      }
     }
   ],
   "deadline": {
@@ -142,10 +164,18 @@
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      },
+      {
+        "url": "https://go.pusan.ac.kr/college_2016/pages/index.asp?p=47&mj=06",
+        "contentHash": "sha256:93c4403d7fe5889ceab04f5cc677ad2416629d249c163d856e82f355eaef583a"
+      },
+      {
+        "url": "https://go.pusan.ac.kr/_common/new_download_file.asp?menu=mojib&page_no=115&field=title_img",
+        "contentHash": "sha256:33980510b4e36f08c4e8b3f7ec4a79a3c92068269b52daf58c275478edc98c7f"
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }

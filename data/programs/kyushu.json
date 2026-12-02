@@ -105,6 +105,28 @@
       "evidence": "we do NOT have a \"transfer system\" for this program",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "Пакет отправляют почтой: форма заявки (эссе пишет сам абитуриент, без ИИ и плагиата), квитанция об оплате взноса, паспорт, официальный табель за старшую школу и аттестат или справка об ожидаемом выпуске к 30 сентября 2027, баллы английского и одного стандартизированного теста.",
+      "evidence": "Required Documents (Need to be sent by post) Application Form Please download the \"Application Form\" from our web site and complete it by typing. For essays, the font size must be 16pt or larger , and it is not acceptable for anyone other than the applicant (including generative AI tools) to write it. Pla giarism is also not allowed. (*If any misconduct is discovered, you will be rescinded from admission.) Be sure to sign your name in your own handwriting. Send it along with other necessary documents by post. https://www.kyushu-u.ac.jp/en/admission/faculty/foreign/foreign10/ Receipt of Payment of the Application Fee If you make the payment by bank transfer; Submit a copy of the receipt issued by the bank upon payment of the application fee. Please refer to \"4.2. Application Fee\" for more details. Identification Document * Submit either (A) or (B). (A) For those with a residence status in Japan, submit: * Copies of both sides of your Residence Card (在留カード) or a copy of Residence Certificate (住 民票の写し) from a local government office. (B) For all others, submit: * A copy of your passport, including the pages with your name, nationality and photograph. * If you do not have a passport, please submit an official document to certify your nationality. Official High School Transcripts and Graduation Certificate * Submit any one of (A)(D). (A) If you have already graduated from high school, submit: * The original of the transcript with all your high school grades (two to four years); and * The original of your high school graduation certificate or your diploma. (B) If you are still in high school, submit: * The original of the transcript with all your high school grades up to the latest semester; and * The original of an official document stating that you are expected to graduate by September 30, 2027. *If your school puts an electronic seal on these documents, they must be sealed into the envelope. Please note that once you are admitted, you will be asked to submit the originals of your complete transcript and your high school graduation certificate or your diploma. Additional Notes for (A) and (B) (a) If your transcript does not include your rank or GPA, submit the transcript and other official documents from your school stating your academic standing. (b) If you have attended more than one high school, due to transferring or other reasons, submit the original of your transcript for each high school attended. However, if your current/last high school has certified your academic records from your previous school(s) and issues one transcript with all your high school grades (two to four years), just submit the transcript issued by the final school. *Transcripts may be electronic version at the time of application. Original documents that are SEALED and STAMPED or SIGNED by your school must be submitted after they are accepted. (C) If you have the International Baccalaureate, the German Abitur, the French Baccalaureate, the European Baccalaureate, GCE A Level or International A Level, submit: * The originals or Certified true copies of your qualification diploma and your complete transcript. (D) If you have passed the ad hoc pre-qualification screening by Kyushu University, submit: * A copy of the Certificate of Eligibility for Application to Kyushu University and the original of the transcript with all your high school grades. English Proficiency: Test Scores or Other Proof of Proficiency (Score reports whose test dates are prior to January 2025 are not valid.) * Submit either (A), (B) or (A) TOEFL (including Home Edition) * Log-in the ETS account, and send your score to Kyushu U. *DI code for Kyushu University: 0411 We will not accept printed copies of scores available on the ETS website or downloaded score reports in PDF format. The minimum score requirement for application is as follows: TOEFL iBT the minimum overall score: 4.0. *When submitting a score on the previous 120-point scale, the minimum score is 80. *'MyBest scores' is NOT accepted Mailing Address: Admission Division of Student Affairs Department, Kyushu University 744 Motooka, Nishi-ku, Fukuoka, 819-0395 Japan Email Address: nyu-inquiry@jimu.kyushu-u.ac.jp 10 (C). * Refer to 4.5. (B) IELTS * Submit your official IELTS (Academic Module) test report or IELTS online. The minimum overall band requirement for application is as follows: 6.5 If you input your IELTS Test Report Form (TRF) Number when registering Kyushu University on-line application, you are not required to submit the official score report. (C) Proof of period of study in English * Submit a proof of a period in which study was conducted in English. The minimum period of study is 4 years in secondary education. Score Report of Standardized Test * Refer to 4.6. All applicants are required to submit one of the standardized test official scores as specified by the program they are applying to.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 10 000 иен для иностранца; с японским гражданством (двойным) — 17 000 иен.",
+      "evidence": "Applicants Those who have a foreign nationality only Those who have Japanese nationality* Application Fee 10,000 JPY 17,000 JPY Payment Period December 7, 2026 - December 11, 2026, 5 p.m.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 10000,
+        "currency": "JPY",
+        "evidence": "Applicants Those who have a foreign nationality only Those who have Japanese nationality* Application Fee 10,000 JPY 17,000 JPY Payment Period December 7, 2026 - December 11, 2026, 5 p.m.",
+        "source": {
+          "url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:4d916371b2e8a3f466271e5ecc0ce6548fd094e7ba5d2f52a1fd21f93d9b94f9"
+        }
+      }
     }
   ],
   "deadline": {
@@ -126,7 +148,7 @@
     "pages": [
       {
         "url": "https://www.kyushu-u.ac.jp/en/admission/faculty/foreign/foreign10/",
-        "contentHash": "sha256:30d9cf1d1a231d5827f9e6c862f093aad0e038e871b464979a816a3242378bc9"
+        "contentHash": "sha256:b12ee5f10dad8cdb49fae0140aedeec23d056b4bfdd4a91ffbbe104a948dc211"
       },
       {
         "url": "https://www.isc.kyushu-u.ac.jp/financialaid.html",
@@ -135,9 +157,13 @@
       {
         "url": "https://www.kyushu-u.ac.jp/en/admission/fees/",
         "contentHash": "sha256:e9cff33e5f3b2f6ca9c8647d9b4104c7c67fc11fbd2222fcad1e1f724fc3ab84"
+      },
+      {
+        "url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "contentHash": "sha256:4d916371b2e8a3f466271e5ecc0ce6548fd094e7ba5d2f52a1fd21f93d9b94f9"
       }
     ],
-    "lastVerified": "2026-10-28",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
