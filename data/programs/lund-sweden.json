@@ -101,16 +101,33 @@
     },
     {
       "ru": "Дополнительные документы к заявке, если программа предъявляет специфические требования.",
-      "evidence": "Note that you may need to send additional documents with your application to show that you meet these specific requirements.",
+      "evidence": "No programme-specific documents (such as a CV or letters of recommendation) are required when you apply for this programme.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Заявку на осень 2027 подают до 15 января 2027; поздние заявки обычно не рассматривают.",
+      "evidence": "Apply before the 15 January online application deadline.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за заявку для граждан вне ЕС/ЕЭЗ и Швейцарии — 900 шведских крон, один на семестр независимо от числа программ.",
+      "evidence": "Citizens of countries outside the European Union (EU), European Economic Area (EEA) and Switzerland must pay an application fee of SEK 900 (approximately EUR 80) to University Admissions in Sweden.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 900,
+        "currency": "SEK",
+        "evidence": "Citizens of countries outside the European Union (EU), European Economic Area (EEA) and Switzerland must pay an application fee of SEK 900 (approximately EUR 80) to University Admissions in Sweden."
+      }
     }
   ],
   "deadline": {
     "opens": null,
-    "closes": null,
+    "closes": "2027-01-15",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.lunduniversity.lu.se/study/study-opportunities-lund-university/bachelors-degree-studies",
   "coversInstitutions": {
