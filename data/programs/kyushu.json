@@ -35,7 +35,10 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают: требований к стране школы на страницах нет"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "min": 12,
+      "evidence": "Completed or expected to complete 12 years of schooling outside Japan"
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
@@ -64,6 +67,18 @@
     "exam": null
   },
   "textConditions": [
+    {
+      "ru": "После 11 лет школы есть путь через предварительную проверку вуза: к 30 сентября 2027 тебе должно быть не меньше 18 лет, и вуз должен признать твой уровень не ниже 12 лет школы.",
+      "evidence": "Aged 18 or over as of September 30, 2027 who are recognized, by the University's ad hoc prequalification screening, as having an academic level equivalent to or superior to those who have completed 12 years of schooling",
+      "field": "schoolYears",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Второй путь для стран, где школа короче 12 лет: пройти к 30 сентября 2027 подготовительный курс в Японии, признанный министерством образования.",
+      "evidence": "Those who have received education in a country or region where its elementary and secondary education is completed in less than 12 years",
+      "field": "schoolYears",
+      "kind": "workaround"
+    },
     {
       "ru": "Всем успешно поступившим на англоязычные программы положено освобождение от половины платы за обучение на четыре года.",
       "evidence": "Exemption of Half the Tuition All successful applicants of the international undergraduate programs will be entitled to the exemption of half the tuition for four years.",
@@ -166,8 +181,5 @@
     "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
-  },
-  "leftEmpty": {
-    "schoolYears": "sha256:1dccedeec9debf6f1cea04d55ed6678577bd554372647d711e851eb4a646240b"
   }
 }

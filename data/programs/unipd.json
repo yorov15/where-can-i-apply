@@ -34,7 +34,10 @@
       ],
       "evidence": "hold a foreign secondary school diploma (for students applying for Bachelor's and/or single-cycle degree programmes)"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "min": 12,
+      "evidence": "To be eligible for admission to a bachelor's or a single-cycle degree, you need a minimum 12-year school record"
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
@@ -102,16 +105,26 @@
       "kind": "money"
     },
     {
-      "ru": "Сроки подачи и требования к языку и аттестату эти страницы не называют: они в объявлении о приёме на англоязычные программы. Срок в карточке поэтому не указан.",
+      "ru": "Требования к языку и к оценкам аттестата зависят от программы: смотри объявление о приёме на выбранную англоязычную программу. Общего срока в карточке нет.",
       "evidence": "The scholarship results will be published on the University website according to the deadlines specified in the Admission Notice.",
       "field": "language",
       "kind": "note"
     },
     {
-      "ru": "Первая волна заявок на 2027/2028 названа на 15 сентября 2026 года для большинства программ. Дату закрытия вуз назначает для каждой программы отдельно, на странице приёма её нет.",
-      "evidence": "The first call for application for Academic Year 2027/2028 will open on 15 September 2026 for most of the degree programmes offered by the University of Padua.",
-      "field": null,
+      "ru": "Первая волна заявок на 2027/2028 уже закрыта: она открылась 15 сентября 2026 года и закончилась 15 ноября 2026. Даты следующей волны эти страницы не называют.",
+      "evidence": "The first call will close on 15 November 2026",
       "kind": "steps"
+    },
+    {
+      "ru": "Стипендии в основном берегут для подавших в первую волну. Из второй волны их дают только в виде исключения.",
+      "evidence": "The scholarships are mainly reserved for candidates from the first call",
+      "kind": "money"
+    },
+    {
+      "ru": "После 11 лет школы напрямую не принимают. Нужен ещё год: либо год учёбы в университете со сданными экзаменами, либо квалификация после школы в неуниверситетском вузе, либо подготовительный курс (Foundation) при итальянском университете.",
+      "evidence": "If you have been awarded a final diploma after a shorter programme of study (i.e. less than 12 years), in order to become eligible you must",
+      "field": "schoolYears",
+      "kind": "workaround"
     },
     {
       "ru": "Для заявки загружают: паспорт или удостоверение личности (для граждан ЕС), вид на жительство в Италии (для не-ЕС, кто уже живёт в Италии), школьный транскрипт, аттестат (если уже получен), CV, мотивационное письмо, сертификат английского и дополнительные документы выбранной программы. Всё в PDF.",
@@ -127,10 +140,10 @@
     }
   ],
   "deadline": {
-    "opens": "2026-09-15",
+    "opens": null,
     "closes": null,
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "expected"
   },
   "applyUrl": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
   "coversInstitutions": {
@@ -169,7 +182,6 @@
     ]
   },
   "leftEmpty": {
-    "schoolYears": "sha256:81822c4b05e1290ac6a27b65826250985c72334af665d140cb9db1710faa2a47",
     "gpa": "sha256:81822c4b05e1290ac6a27b65826250985c72334af665d140cb9db1710faa2a47",
     "language": "sha256:81822c4b05e1290ac6a27b65826250985c72334af665d140cb9db1710faa2a47"
   }

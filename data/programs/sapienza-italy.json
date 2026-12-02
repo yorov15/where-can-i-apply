@@ -34,7 +34,10 @@
       "checkedAt": "2026-09-29",
       "note": "страну школы не ограничивают: иностранный аттестат нужно признать, требований к стране нет"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "min": 12,
+      "evidence": "Students applying for a Bachelor's programme must hold a high school diploma earned after at least 12 years of studies"
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
@@ -73,10 +76,10 @@
       "kind": "money"
     },
     {
-      "ru": "Для иностранцев, которым нужна подготовка, есть Foundation Year — подготовительный год при университете.",
-      "evidence": "The Sapienza University Foundation Year was conceived for international students who need",
-      "field": null,
-      "kind": "steps"
+      "ru": "После 11 лет школы напрямую не принимают: нужно не меньше 12 лет учёбы. У вуза есть подготовительный год (Foundation Year), в основном для тех, кому не хватает лет учёбы. Он идёт на итальянском.",
+      "evidence": "The programme is held in Italian and primarily addresses to students who do not meet the minimum schooling requirements",
+      "field": "schoolYears",
+      "kind": "workaround"
     },
     {
       "ru": "Есть стипендиальные возможности — детали вуз даёт на отдельной странице.",
@@ -124,7 +127,6 @@
     "approvedBy": "assistant"
   },
   "leftEmpty": {
-    "schoolYears": "sha256:ca0d779b86dfb294dd82b83f0bedc96e7b1b1c7771df6159c625295cf04ce2d6",
     "language": "sha256:ca0d779b86dfb294dd82b83f0bedc96e7b1b1c7771df6159c625295cf04ce2d6"
   }
 }
