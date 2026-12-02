@@ -140,6 +140,22 @@
       "evidence": "Other documentation required by NCCU and its departments/programs/graduate institutes.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Заявка стоит 1 600 тайваньских долларов или 60 долларов США; в сумму уже входит 100 тайваньских долларов за отправку уведомления о результате.",
+      "evidence": "每一申請件新臺幣1,600元或美金60元 (已內含100元寄發申請結果通知單郵費) 。",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 60,
+        "currency": "USD",
+        "evidence": "每一申請件新臺幣1,600元或美金60元 (已內含100元寄發申請結果通知單郵費) 。",
+        "source": {
+          "url": "https://nccuadmission.nccu.edu.tw/Post/269",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:5c8ba1aeaadc8f58c04623cc9aaefd47509e8d51744d8c8d476d56a650372a03"
+        }
+      }
     }
   ],
   "deadline": {
@@ -183,6 +199,10 @@
       {
         "url": "https://nccuadmission.nccu.edu.tw/Post/204",
         "contentHash": "sha256:d6c3191470a35187698e7f1353bae3b5e93e4dd353ad229b2d27c1e3ed4fc11d"
+      },
+      {
+        "url": "https://nccuadmission.nccu.edu.tw/Post/269",
+        "contentHash": "sha256:5c8ba1aeaadc8f58c04623cc9aaefd47509e8d51744d8c8d476d56a650372a03"
       }
     ],
     "lastVerified": "2026-12-02",

@@ -2153,6 +2153,9 @@ urls = [
   # Тарифы названы числом только на этой странице; общая про плату — одна
   # навигация без цифр.
   "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2026-2027",
+  # 02.12.2026: тарифы 2027/28 и отдельная страница взноса за заявку.
+  "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2027-2028",
+  "https://www.eur.nl/en/education/practical-matters/registration/application-fee",
   # Единственная бакалаврская стипендия Эразмуса без ограничения по
   # гражданству. Вторая бакалаврская, G&D Europe, — только для граждан
   # Китая, поэтому её в источники не берём.
@@ -5278,6 +5281,8 @@ urls = [
   "https://oic.nccu.edu.tw/Post/15404",
   # Партия 3C: список документов для иностранцев (общий).
   "https://nccuadmission.nccu.edu.tw/Post/204",
+  # 02.12.2026: страница оплаты — сумма взноса за заявку.
+  "https://nccuadmission.nccu.edu.tw/Post/269",
 ]
 approvedBy = "human"
 approvedAt = "2026-10-01"
