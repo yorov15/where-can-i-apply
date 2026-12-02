@@ -143,6 +143,22 @@
       "evidence": "* certified copy - the copy of the original document must be certified/legalized/attested by the entitled authorities. For the countries that are members of The Hague Convention that Hague Apostille is required.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Заявка стоит 50 евро: это невозвратный сбор за обработку, платят только после заполнения анкеты.",
+      "evidence": "receipt attesting the payment of the non-refundable of 50 EUR, processing fee; to be paid only after you filled out the application form.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 50,
+        "currency": "EUR",
+        "evidence": "receipt attesting the payment of the non-refundable of 50 EUR, processing fee; to be paid only after you filled out the application form.",
+        "source": {
+          "url": "https://cci.ubbcluj.ro/admission-international-students/candidates-from-other-countries/bachelor",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:820100417e9684a1527380b89fbc46b372c455e595af07731f5cfadca1ad6cdc"
+        }
+      }
     }
   ],
   "deadline": {
@@ -168,14 +184,14 @@
       },
       {
         "url": "https://cci.ubbcluj.ro/admission-international-students/candidates-from-other-countries/bachelor",
-        "contentHash": "sha256:4298188076199b0231c6ba43d10f181641c80d50a7243bd2f6bb69e7c26ead10"
+        "contentHash": "sha256:820100417e9684a1527380b89fbc46b372c455e595af07731f5cfadca1ad6cdc"
       },
       {
         "url": "https://www.ubbcluj.ro/en/taxe/taxe_de_scolarizare",
-        "contentHash": "sha256:195b3ce72cddd31ce8b45efc070685acd7bdbb2bd70abc45d78bfe7aec0bdcdd"
+        "contentHash": "sha256:2a3f243bec7ce2347e333805cba3e1a3ed4ac300379b1a522ac0ea60febfddbc"
       }
     ],
-    "lastVerified": "2026-10-11",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
