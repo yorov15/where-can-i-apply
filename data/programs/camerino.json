@@ -110,13 +110,41 @@
       "evidence": "Information on all Degree courses offered by Italian Universities at http://www.universitaly.it/index.php/ admissions",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Предварительная заявка на 2027/28 открыта для не-ЕС; дедлайн 31 марта 2027. Оценку комитет даёт за 3–4 недели, она не даёт стипендии.",
+      "evidence": "PRELIMINARY EVALUATION APPLICATION FOR PRE-ADMISSION - ACADEMIC YEAR 27/28 (deadline 31 March 2027)",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Заявка на предварительную оценку стоит 20 евро; сбор невозвратный, заявку без оплаты не рассматривают.",
+      "evidence": "Submit your application and pay the fee of 20€.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 20,
+        "currency": "EUR",
+        "evidence": "Submit your application and pay the fee of 20€.",
+        "source": {
+          "url": "https://international.unicam.it/admissions/pre-admissions-2027-2028",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:42e2fc9dbb42602d363bd5416bf2c2898473bdcc841281d47e1dc1403d115051"
+        }
+      }
+    },
+    {
+      "ru": "Для английских программ сертификат Cambridge, IELTS или TOEFL можно загрузить, но он необязателен; для итальянских нужен B2. Если учёба ещё не окончена, принимают временные документы, финальные — при зачислении. Без обязательного документа заявку отклоняют.",
+      "evidence": "For courses taught in English applicants can upload one of the following certificates (not mandatory): Cambridge, IELTS, TOEFL. Do not upload MOI certificates. For courses taught in Italian applicants must upload an official certificate of Italian proficiency at level min. B2. Make sure you have filled in all the mandatory fields and upload all the relevant documents. If even one mandatory document is missing, the application will be rejected. If you are still studying or waiting for your final qualification, provisional documents can be uploaded, but the official/final version is required at the moment of the final enrolment.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
     "opens": null,
-    "closes": null,
+    "closes": "2027-03-31",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.universitaly.it/",
   "coversInstitutions": {
@@ -131,18 +159,26 @@
     "pages": [
       {
         "url": "https://international.unicam.it/admissions-info",
-        "contentHash": "sha256:18de4f52b5b1f3686409a1f8320ebeb1d2cedcb460b0a190d67c712f1692ad82"
+        "contentHash": "sha256:44ad4cb9c88abf1d32762e9b725fac626d54e80985b5b36b48e1b9ba32e72802"
       },
       {
         "url": "https://international.unicam.it/admissions/tuition-fees-2025-26",
-        "contentHash": "sha256:907835751ca27f1f57ca2a7deb948a20e08c58886255f5a0e64b5ef9e89a3128"
+        "contentHash": "sha256:409def1f5174d41e9838adcc09afdd4b8892b62021652e436c851f53f6f32f16"
       },
       {
         "url": "https://international.unicam.it/tuition-fees",
-        "contentHash": "sha256:6b8283685d34236df278a771d115c24857491beb9600ec34b2d16d65522dcb2d"
+        "contentHash": "sha256:cac07c2656cc0749767a1116006f365ace8eb7d55872a2e45893877562af2526"
+      },
+      {
+        "url": "https://international.unicam.it/admissions/pre-admissions-2027-2028",
+        "contentHash": "sha256:42e2fc9dbb42602d363bd5416bf2c2898473bdcc841281d47e1dc1403d115051"
+      },
+      {
+        "url": "https://international.unicam.it/admissions/how-to-prepare",
+        "contentHash": "sha256:c11d6447cbcaeea968e8d4b56c792326270ce12feda53793442d0a7235680725"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   }
