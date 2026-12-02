@@ -31,7 +31,7 @@ Analytics, вносит секреты и добавляет адрес возв
 `nerio.<поддомен аккаунта>.workers.dev`, Version ID `14305773-7de8-4c00-ac5c-aa3aafe624c5`. Файлов 1635, воркер
 44,82 КБ в gzip, запуск 5 мс. Свой домен и маршруты не привязаны.
 
-Прошло (curl и скрипт): все 403 адреса sitemap отвечают 200 без перенаправления и с `noindex`; `/`, `/faq.html`,
+Прошло (curl и скрипт): все адреса sitemap (403 из 403) отвечают 200 без перенаправления и с `noindex`; `/`, `/faq.html`,
 `/data/index.json`, `/sw.js`, `/countries/`, `/programs/`, `security.txt` отдают 200 с `noindex`, HSTS и
 `Access-Control-Allow-Origin: *`; `/countries`, `/programs`, `/index.html`, `/programs/index.html` уводят 308;
 неизвестный адрес даёт 404; 16 служебных путей дают 404; `/api/account?do=status` говорит `enabled: false`;
