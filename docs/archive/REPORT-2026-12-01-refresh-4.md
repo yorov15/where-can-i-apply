@@ -63,10 +63,10 @@
 
 Заблокированы, снимок не снят: hanyang (403 на www.hanyang.ac.kr, PDF-гид не докачивается), unimap (требования только в Google Drive, вне одобренного домена), gist-korea (TLS-обрыв), snu-korea (сервер отдаёт страницы по 1–2 минуты, PDF 3 МБ не скачался).
 
-Не закрыты пометки, потому что на официальных страницах этого нет: В — ncku (TWD), gks-korea, apu (MYR), kyung-hee, sapienza, bologna, inha, newuu, rudn, csc (TJS), princeton, slovakia, lmu, uist (MKD), bhos; Д — kyung-hee, sapienza, kielce (ссылка на документы 404), campus-france; О — csc, campus-france, slovakia; 2027 не объявлен — kyung-hee, sookmyung, ewha, kookmin, bhos, inha, newuu, rudn, ozyegin, ssau, misis (основной приём), uwed, oz.
+Не закрыты пометки, потому что на официальных страницах этого нет: В — ncku (TWD), gks-korea, apu (MYR), kyung-hee, sapienza, bologna, inha, newuu, rudn, csc (TJS), princeton, slovakia, lmu, uist (MKD), bhos; Д — kyung-hee, sapienza, kielce (ссылка на документы 404), campus-france; О — csc, campus-france, slovakia; 2027 не объявлен — kyung-hee, sookmyung, ewha, kookmin, bhos, inha, newuu, rudn, ozyegin, ssau, misis (основной приём), uwed.
 
 Новые домены не подключал — все страницы на уже одобренных доменах и поддоменах. У Мурода на «да» ничего не ждёт.
 
 Тесты на финале: node --test tests/*.test.js — 1065 pass, 0 fail; pytest — 580 passed, 500 subtests passed; tools.build — 0 ошибок, предупреждение ut-austin снято правкой срока.
 
-Последний коммит перед отчётом: 08dfb1d9.
+Последний коммит перед отчётом: aa36e694.
