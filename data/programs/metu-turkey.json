@@ -138,6 +138,29 @@
       "evidence": "Application Period for the 2026-2027 Academic Year: June 1-July 12, 2026",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Загружают в PDF или JPG (до 1,5 МБ на файл): портретное фото, удостоверение личности или страницу паспорта с данными, школьный аттестат или справку об ожидаемом выпуске с датой и баллом, транскрипт со всеми оценками за старшую школу и результат основного экзамена (SAT, A-levels, IB, TR-YÖS и т.п.). Документы не на турецком и не на английском — с официальным переводом.",
+      "evidence": "A portrait photo Official Identification Document (Applicants holding a passport need to upload the ID page of their passports. Other applicants can upload a copy of their national identification card instead of passport) High school diploma/Transitory graduation certificate (The original high school diploma needs to be uploaded. Those who have not yet received their diploma need to upload an official letter -Transitory Graduation Certificate- taken from their high school stating the expected graduation date and the expected CGPA. An Equivalence Letter from the Ministry of Education of Türkiye or from Turkish Embassies which certify that the diploma is equivalent to a Turkish High School Diploma is not required for the application. This document will be required during registration if the applicant receives admission) Transcript showing all the grades throughout high school education (Applicants should submit an official transcript that shows the all courses and grades taken throughout high school) A copy of the primary exam/diploma that will be used in the application (The exam/diploma result to be used in the application -SAT, A-levels, International Baccalaureate, TRYÖS etc.- needs to be uploaded. Only the exams/diplomas listed at the \" Application Requirements \" section are accepted. It is not possible to apply using any other exam/diploma results. An applicant needs to have the minimum acceptable score in order to complete the application.)",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "По объявлению приёма на 2026/2027 взноса за подачу не было — вуз прямо пишет, что платы нет; на 2027/28 объявления ещё нет.",
+      "evidence": "There will be no application fee for applications to the 2026-2027 academic year.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "unconditional": true,
+        "evidence": "There will be no application fee for applications to the 2026-2027 academic year.",
+        "source": {
+          "url": "https://iso.metu.edu.tr/en/required-documents",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:b56273c7459643e8c3ae76cc72d87347afad450fcf06921c66e6ff3e3fc34f92"
+        }
+      }
     }
   ],
   "deadline": {
@@ -156,13 +179,13 @@
   },
   "source": {
     "url": "https://iso.metu.edu.tr/en/who-can-apply",
-    "lastVerified": "2026-09-24",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://iso.metu.edu.tr/en/who-can-apply",
-        "contentHash": "sha256:dc8cc39bde41b7dc04fa801c0d17ded5bbc286855cfa96058f15b3cd09588e63"
+        "contentHash": "sha256:3bded9dfe75764896040e255b514d016aa76e908b8c09ac8cad68a6c3735e8f2"
       },
       {
         "url": "https://iso.metu.edu.tr/en/application-requirements",
@@ -191,6 +214,14 @@
       {
         "url": "https://iso.metu.edu.tr/tr/system/files/2025-2026_tuition_fee_11082025.pdf",
         "contentHash": "sha256:9b7438fb60465c99b081ec81df0dfeacba802d474f4f57443ecaacc6452d4b20"
+      },
+      {
+        "url": "https://iso.metu.edu.tr/en/required-documents",
+        "contentHash": "sha256:b56273c7459643e8c3ae76cc72d87347afad450fcf06921c66e6ff3e3fc34f92"
+      },
+      {
+        "url": "https://iso.metu.edu.tr/en/announcement/how-strengthen-your-application",
+        "contentHash": "sha256:34f5406702d7f08401614d93b36c04f6dde256b1375c04706e253c039320c967"
       }
     ]
   }
