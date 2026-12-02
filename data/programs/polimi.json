@@ -154,6 +154,22 @@
       "evidence": "You can demonstrate that you meet this requirement by uploading one of the accepted language certificates to Politecnico di Milano's Online Services, either during the test registration process or when you enrol.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 35 евро за регистрацию на TOL, невозвратный.",
+      "evidence": "To register for the test, you must pay a €35.00 fee . This fee is non-refundable.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 35,
+        "currency": "EUR",
+        "evidence": "To register for the test, you must pay a €35.00 fee . This fee is non-refundable.",
+        "source": {
+          "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/tol-test-on-line",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:3877ba370c731b90b42b3164cf2d8a29ba197f9a3324b0f242d5eecef6a26dbb"
+        }
+      }
     }
   ],
   "deadline": {
@@ -198,6 +214,10 @@
       {
         "url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes",
         "contentHash": "sha256:b6a60274e40db218b6a4e91deff59373e3f8e5477bdac51d14d9a61c24e7e16c"
+      },
+      {
+        "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/tol-test-on-line",
+        "contentHash": "sha256:3877ba370c731b90b42b3164cf2d8a29ba197f9a3324b0f242d5eecef6a26dbb"
       }
     ],
     "approvedBy": "assistant"
