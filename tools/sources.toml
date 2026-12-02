@@ -2806,8 +2806,10 @@ approvedAt = "2026-09-28"
 [zhejiang-university]
 name = "Zhejiang University (Китай): англоязычный бакалавриат"
 urls = [
-  "https://iczu.zju.edu.cn/admissionsen/2024/1030/c68988a2981659/page.htm",
-  "https://iczu.zju.edu.cn/admissionsen/wcholarships/list.htm",
+  # 02.12.2026: старый guide отдаёт форму входа, список стипендий пуст.
+  # Новые страницы: Application Guide 2027 и стипендии бакалавриата.
+  "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+  "https://iczu.zju.edu.cn/admissionsen/95568/list.htm",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
