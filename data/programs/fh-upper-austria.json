@@ -70,7 +70,17 @@
       "ru": "Для граждан стран вне ЕС/ЕЭЗ обучение стоит 726,72 евро за семестр; это касается третьих стран с видом на жительство студента.",
       "evidence": "For students from third countries : € 726.72 per semester This applies to third-country nationals who hold a student residence permit (Section 64 of the Settlement and Residence Act).",
       "field": null,
-      "kind": "money"
+      "kind": "money",
+      "fee": {
+        "amount": 726.72,
+        "currency": "EUR",
+        "evidence": "For students from third countries : € 726.72 per semester",
+        "source": {
+          "url": "https://fh-ooe.at/en/study-information/financial-matters",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:4fc60bfe02ca3c8c8a6a1d25744d72eddb33959a2db7df05cdb9646c65e97aeb"
+        }
+      }
     },
     {
       "ru": "Сверх обучения обязателен взнос ÖH 26,20 евро за семестр; он включает страхование ответственности студентов.",
@@ -141,7 +151,7 @@
         "contentHash": "sha256:4fc60bfe02ca3c8c8a6a1d25744d72eddb33959a2db7df05cdb9646c65e97aeb"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   }
