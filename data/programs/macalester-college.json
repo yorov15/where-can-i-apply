@@ -298,6 +298,18 @@
       "evidence": "Macalester welcomes an optional art portfolio for students with interest in art, music, theater, or dance.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Платы за подачу в Macalester нет.",
+      "evidence": "Macalester does not have an application fee.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "evidence": "Macalester does not have an application fee.",
+        "unconditional": true
+      }
     }
   ],
   "deadline": {
@@ -320,7 +332,7 @@
     "pages": [
       {
         "url": "https://www.macalester.edu/admissions/international/first-year/",
-        "contentHash": "sha256:76baf1c1c157209fd57b1271e80c183782b77e1dff482a70ee725e8e7b13e0a4"
+        "contentHash": "sha256:34c95e5f05a5e4d4675dcfd84a60a332f4699a390d1ebd7f298d832deea506eb"
       },
       {
         "url": "https://www.macalester.edu/admissions/international/financing-options/",
@@ -328,14 +340,18 @@
       },
       {
         "url": "https://www.macalester.edu/financial-aid/apply/international/",
-        "contentHash": "sha256:11a3d85a7125396949ba51756b289741fe3cbf7a82ef6cb001200ae6abed3858"
+        "contentHash": "sha256:f22c91e1ccc17c367f8eb8f4dc8ad39221b66fba736ac8b117063bf5b7cb903a"
       },
       {
         "url": "https://www.macalester.edu/admissions/international/faq/",
-        "contentHash": "sha256:13217f841c5e324ac32f35dff39173128df196d9ad1008bb670aa1f220d94beb"
+        "contentHash": "sha256:4b101a69388fdc5608c66c851a90463dd2a2b4bd1c22b9dba62a57abefda12fc"
+      },
+      {
+        "url": "https://www.macalester.edu/admissions/international/transfer/",
+        "contentHash": "sha256:9368eda61d9d089d2c4480bf285b8821705fed92e214eb6f8f8193f7728fcae6"
       }
     ],
-    "lastVerified": "2026-09-26",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }
