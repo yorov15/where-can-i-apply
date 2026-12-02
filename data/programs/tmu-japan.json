@@ -111,13 +111,30 @@
       "evidence": "Student Visa Support Request Form",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Приём на осень 2027 идёт 12–16 апреля 2027; документы должны прийти до 20:00 по Японии 16 апреля.",
+      "evidence": "Application Period: April 12 (Mon), 2027, to April 16 (Fri), 2027, 8:00 p.m. (JST)",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за вступительный экзамен — 17 000 иен.",
+      "evidence": "Entrance Examination Fee : 17,000 JPY",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 17000,
+        "currency": "JPY",
+        "evidence": "Entrance Examination Fee : 17,000 JPY"
+      }
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2027-04-12",
+    "closes": "2027-04-16",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.tmu.ac.jp/english/study_at_tmu.html",
   "coversInstitutions": {
@@ -132,7 +149,7 @@
     "pages": [
       {
         "url": "https://www.tmu.ac.jp/english/study_at_tmu.html",
-        "contentHash": "sha256:a9d6cca6a5a42646e5a5faca4e85397910c851e3dbd80befb2dff4af93a76800"
+        "contentHash": "sha256:435d2bcb245f32a2c58ce60c42fcaf23fd761df9f9691e0458f10cf1da6340a6"
       },
       {
         "url": "https://www.tmu.ac.jp/english/education/english-taught_degree_programs.html",
@@ -145,9 +162,21 @@
       {
         "url": "https://www.ic.tmu.ac.jp/english/study_abroad/scholarship_gfs.html",
         "contentHash": "sha256:8b6a1384e207229554486f2e4040712e2ddc7a8222f732072946efd28b828db2"
+      },
+      {
+        "url": "https://www.tmu.ac.jp/extra/download.html?d=assets/files/download/entrance/2027_tg1_bosyuuyoukou_en.pdf",
+        "contentHash": "sha256:4a5016d471989996caafe9ad1ffaa7621fd15847e42bddccde230a34e808656b"
+      },
+      {
+        "url": "https://www.tmu.ac.jp/extra/download.html?d=assets/files/download/entrance/2026_0120_fse_applicationrequirements_en.pdf",
+        "contentHash": "sha256:e3c0db51a93d9996264963cc694774119fa9d508557b5de3b1873875ef341f87"
+      },
+      {
+        "url": "https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_fse_applicationrequirements_en.pdf",
+        "contentHash": "sha256:ad5ad513d06a93087effbfc099e3926fa531b6c59d4a48b207110e3dfe8bc5cb"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
