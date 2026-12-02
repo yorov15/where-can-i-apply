@@ -57,11 +57,20 @@
       "note": "Порога среднего балла нет ни на странице требований, ни на странице оплаты: для A-levels названы только минимальные оценки C по трём предметам."
     },
     "language": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-12-01",
-      "note": "Порог английского не назван ни на странице требований, ни на странице оплаты: страница говорит лишь, что в зависимости от программы могут понадобиться языковые сертификаты, конкретные экзамены и баллы не указаны."
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 6.0,
+          "evidence": "→ IELTS (academic) 6.0"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 78,
+          "evidence": "→ TOEFL iBT 78 or 4.5"
+        }
+      ],
+      "advisory": true,
+      "evidence": "→ TOEFL iBT 78 or 4.5 → IELTS (academic) 6.0"
     },
     "exam": null
   },
@@ -113,23 +122,29 @@
       "kind": "workaround"
     },
     {
-      "ru": "В зависимости от программы могут понадобиться языковые сертификаты, портфолио и другие документы; конкретные экзамены и баллы страница не называет.",
-      "evidence": "Depending on the chosen study program you may need to have additional documents ready, such as language certificates, portfolios, etc.",
-      "field": "language",
-      "kind": "note"
-    },
-    {
       "ru": "Если не уверен, что проходишь по требованиям, советуют всё равно подавать: каждую заявку рассматривают индивидуально.",
       "evidence": "If you are not sure whether you meet the entry requirements, we advise you to apply anyway. Each application is reviewed individually and you will receive qualified information quickly!",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Заявки на 2027/28 принимают с 1 октября 2026. Дедлайн для тех, кому нужна виза, — 31 мая 2027; для граждан ЕС/ЕЭЗ и безвизовых — 30 июня 2027.",
+      "evidence": "Applications for the 2027-28 academic year will be accepted starting October 1, 2026 HAGENBERG CAMPUS General application deadline: June 30, 2027 Applies to individuals with EU/EEA citizenship, a valid residence permit, or visa-free entry Special application deadline: May 31, 2027 Applies to individuals requiring a visa for entry",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "К заявке загружают: школьный аттестат, копию паспорта или ID, мотивационное письмо, полное CV (плюс портфолио для медиа-программ) и подтверждение языка B2 или C1 — для аттестатов из стран вне ЕС обязательно.",
+      "evidence": "To apply for a bachelor 's program, the following documents* (+ country-specific qualifications , translations and legalizations if required) must be uploaded to our online application portal : 1) School leaving certificate (see question 5) 2) Copy of passport or identity card 3) Letter of motivation 4) Complete and up-to-date CV (+ creative portfolio for media study programs only) 5) Proof of language proficiency (B2 or C1) in German or English --> mandatory for applicants with high school diplomas from non-EU countries",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2026-10-01",
+    "closes": "2027-05-31",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://fh-ooe.at/en/application-admission/admission",
   "coversInstitutions": {
@@ -149,6 +164,18 @@
       {
         "url": "https://fh-ooe.at/en/study-information/financial-matters",
         "contentHash": "sha256:4fc60bfe02ca3c8c8a6a1d25744d72eddb33959a2db7df05cdb9646c65e97aeb"
+      },
+      {
+        "url": "https://fh-ooe.at/en/application-admission/application",
+        "contentHash": "sha256:3646366c1162d90595ce83b29ec0cc9868cb8e561a97997e0de25a6c7dfa78b7"
+      },
+      {
+        "url": "https://fh-ooe.at/en/help-advice/faq",
+        "contentHash": "sha256:6882f90c509eaf7655b0e7b219e52bdf064f47137da2f5997bdc100cdbbc9e1c"
+      },
+      {
+        "url": "https://fh-ooe.at/en/application-admission/language-certificates",
+        "contentHash": "sha256:466fa93234d3db36836891967aa47723a13838b6138ec87e94900482e113be0c"
       }
     ],
     "lastVerified": "2026-12-02",
