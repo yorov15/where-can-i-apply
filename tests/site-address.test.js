@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { AI_ORIGIN, SITE_ORIGIN } from '../js/lib/site.js';
+import { AI_ORIGIN, OLD_ORIGIN, SITE_ORIGIN } from '../js/lib/site.js';
 import { EXPLAIN_URL } from '../js/lib/config.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -26,6 +26,11 @@ test('canonical, og и sitemap в написанных руками файлах
   const site = read('index.html').match(/"@type":"WebSite","@id":"([^"]+)#website"/)?.[1];
   if (site !== `${SITE_ORIGIN}/`) stale.push('index.html: JSON-LD WebSite');
   assert.deepEqual(stale, []);
+});
+
+test('прежний адрес не меняется вместе с адресом сайта', () => {
+  // Иначе объявление о переезде молча не покажется никому.
+  assert.equal(OLD_ORIGIN, 'https://nerio-app.vercel.app');
 });
 
 test('ИИ остаётся на Vercel, какой бы ни был адрес сайта', () => {

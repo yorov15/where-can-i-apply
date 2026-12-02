@@ -92,4 +92,4 @@ Google сам вписал домен `<поддомен>.workers.dev` в author
 CORS-заголовки, каждый заход посчитается новым человеком. Включая счётчик, заполнить `COUNTERSCALE_URL`,
 `connect-src` и абзац в `privacy.html`.
 
-**Как проверить.** `node --test tests/*.test.js` (1088), `python -m pytest -q` (580).
+**Как проверить.** `node --test tests/*.test.js` (1089), `python -m pytest -q` (580).
