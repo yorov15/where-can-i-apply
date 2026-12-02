@@ -206,6 +206,23 @@
       "doc": "photo",
       "docVariant": "uca-19",
       "docTitle": "Подготовить фотографию по требованиям программы"
+    },
+    {
+      "ru": "Взноса за подачу нет — вуз прямо пишет, что заявка бесплатная.",
+      "evidence": "There is no application fee to apply to UCA.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "unconditional": true,
+        "evidence": "There is no application fee to apply to UCA.",
+        "source": {
+          "url": "https://ucentralasia.org/admissions/undergraduate/how-to-applyeur",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:900338ccb980c2bc8ab009c9f6197992287d53bcf5992135d5c8ac7db179ea2b"
+        }
+      }
     }
   ],
   "deadline": {
@@ -224,7 +241,7 @@
   },
   "source": {
     "url": "https://admissions.ucentralasia.org/apply/admission-overview/",
-    "lastVerified": "2026-11-26",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
