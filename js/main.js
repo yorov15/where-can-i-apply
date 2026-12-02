@@ -9,7 +9,8 @@ import { NERO_HASH } from './nero/mentor-view.js';
 import { setupPriority } from './catalog/priority.js';
 import { takeEarly, loadIndex, loadDetails, loadConditions, loadRuleNotes, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
 import { renderResults } from './catalog/render.js';
-import { countStep, countReturn, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
+import { countStep, countReturn, addCounter, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
+import { createBeacon } from './lib/beacon.js';
 import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
 import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, savedMentorPlan } from './nero/mentor.js';
 import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
@@ -28,7 +29,7 @@ import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
 import { paintLanding } from './start/landing-view.js';
 import { interviewLive } from './application/interview-view.js';
-import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from './lib/config.js';
+import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON, COUNTERSCALE_URL, COUNTERSCALE_SITE } from './lib/config.js';
 import { renderHome } from './today/home-view.js';
 import { HOME_KEY, homeSnapshot } from './today/home.js';
 import { renderProgram, programRow } from './catalog/program-view.js';
@@ -1218,4 +1219,9 @@ loadIndex()
 
 // Счёт «вернулся через неделю»: скрипт статистики Vercel грузится после этого
 // модуля, поэтому ждём загрузки страницы.
+const beacon = createBeacon({ base: COUNTERSCALE_URL, site: COUNTERSCALE_SITE, location: window.location, request: (url, options) => window.fetch(url, options) });
+if (beacon) {
+  addCounter(beacon.step);
+  beacon.visit(document.referrer);
+}
 window.addEventListener('load', () => countReturn({ today }), { once: true });

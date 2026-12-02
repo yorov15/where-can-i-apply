@@ -1,0 +1,8 @@
+# Что Vercel ставит сам, а Cloudflare нет. Пара к PAGE_HEADERS в cloudflare/worker.js.
+/*
+  Strict-Transport-Security: max-age=63072000
+  Access-Control-Allow-Origin: *
+
+# Пробные адреса Cloudflare в поиск не пускаем: официальный адрес один.
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex

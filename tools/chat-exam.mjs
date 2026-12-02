@@ -15,9 +15,10 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { chatInput, chatPrograms, chatProgramIds, buildChatInput, inspectChatAnswer, todayIso } from '../api/_chat-core.js';
+import { SITE_ORIGIN } from '../js/lib/site.js';
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
-const url = arg('url', 'https://nerio-app.vercel.app/api/explain');
+const url = arg('url', `${SITE_ORIGIN}/api/explain`);
 const out = arg('out', 'chat-exam-answers.json');
 const min = Number(arg('min', '11'));
 const path = (name) => new URL(name, import.meta.url);
@@ -73,7 +74,7 @@ async function main() {
     const started = Date.now();
     let status = 0, json = null;
     try {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://nerio-app.vercel.app', 'X-Explain-Trace': '1' }, body: JSON.stringify(caseBody(item)), signal: AbortSignal.timeout(60000) });
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE_ORIGIN, 'X-Explain-Trace': '1' }, body: JSON.stringify(caseBody(item)), signal: AbortSignal.timeout(60000) });
       status = res.status;
       json = await res.json().catch(() => null);
     } catch (error) { json = { error: String(error.message ?? error) }; }

@@ -13,7 +13,16 @@ export const COUNTED_STEPS = ['check-done', 'plan-added', 'link-shared', 'mentor
 export const COUNT_SINCE_KEY = 'nerio-counted-since';
 export const RETURN_DAYS = 7;
 
-export function countStep(name, { storage = globalThis.localStorage, send = globalThis.window?.va, today = '' } = {}) {
+// Второй получатель шагов (js/lib/beacon.js). Пока его нет, всё как раньше.
+let second = null;
+export function addCounter(counter) { second = counter; }
+function everyCounter() {
+  const vercel = globalThis.window?.va;
+  if (!second) return vercel;
+  return (kind, data) => { vercel?.(kind, data); second(data.path); };
+}
+
+export function countStep(name, { storage = globalThis.localStorage, send = everyCounter(), today = '' } = {}) {
   if (!COUNTED_STEPS.includes(name) || typeof send !== 'function') return false;
   try {
     const done = new Set(JSON.parse(storage.getItem(COUNT_KEY) ?? '[]'));
@@ -32,7 +41,7 @@ export function countStep(name, { storage = globalThis.localStorage, send = glob
 // «Вернулся»: сайт открыт через 7+ дней после первой проверки. Один раз на
 // устройство. Кто прошёл проверку до появления этого счёта, у того дня нет:
 // берём за начало сегодняшний день, и неделя отсчитывается от него.
-export function countReturn({ storage = globalThis.localStorage, send = globalThis.window?.va, today } = {}) {
+export function countReturn({ storage = globalThis.localStorage, send = everyCounter(), today } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today ?? '')) return false;
   try {
     const done = new Set(JSON.parse(storage.getItem(COUNT_KEY) ?? '[]'));

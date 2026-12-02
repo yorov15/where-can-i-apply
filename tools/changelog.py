@@ -16,7 +16,9 @@ from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-BASE = "https://nerio-app.vercel.app/"
+from tools.address import ORIGIN
+
+BASE = ORIGIN + "/"
 # Идентификатор ленты остаётся прежним: смени он значение, читалки решат,
 # что это другая лента, и покажут все записи заново как новые.
 FEED_ID = "https://kuda-podat.vercel.app/"

@@ -1,0 +1,36 @@
+# Чего не отдавать как страницы на Cloudflare. Повторяет .vercelignore из
+# каталога выкладки Vercel и добавляет то, что там закрывал сам Vercel.
+/raw
+/tools
+/tests
+/docs
+/manual
+/tasks
+/api
+/cloudflare
+/node_modules
+/.git
+/.github
+/.claude
+/.codex
+/.impeccable
+/.agents
+/.agent-bridge
+/.wrangler
+/.pytest_cache
+/__pycache__
+/.venv
+*.md
+.env*
+.dev.vars*
+.gitignore
+.gitattributes
+.vercelignore
+.assetsignore
+.mcp.json
+opencode.jsonc
+package.json
+package-lock.json
+requirements.txt
+vercel.json
+wrangler.jsonc

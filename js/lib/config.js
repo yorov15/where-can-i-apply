@@ -1,10 +1,18 @@
+import { SITE_ORIGIN } from './site.js';
+
 // Адрес прокси с ИИ-объяснением (api/explain.js, развёрнутый на Vercel).
 //
 // Функция развёрнута на Vercel, сайт стоит на GitHub Pages: адрес полный,
 // а в самой функции по умолчанию разрешены адреса Pages, nerio-app.vercel.app и прежний kuda-podat.vercel.app. Если
 // поставить null, кнопки «Объяснить» на сайте не будет вовсе, и он
 // вернётся к работе без единого запроса наружу.
-export const EXPLAIN_URL = 'https://nerio-app.vercel.app/api/explain';
+export const EXPLAIN_URL = `${SITE_ORIGIN}/api/explain`;
+
+// Наш счётчик посещений Counterscale на Cloudflare. Пустая строка — выключен:
+// ни одного запроса. Включая: адрес воркера без косой черты в конце, он же в
+// connect-src в index.html и абзац в privacy.html (проверяет tests/beacon.test.js).
+export const COUNTERSCALE_URL = '';
+export const COUNTERSCALE_SITE = 'nerio';
 
 // Наставник на Главной (режим mentor-week той же функции). Включать только
 // после экзамена tools/mentor-exam.mjs на живой функции: 0 выдумок, не меньше 9 из 10.

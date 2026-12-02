@@ -12,9 +12,10 @@ import json
 import re
 from pathlib import Path
 
+from tools.address import ORIGIN
+
 START = "<!-- faq-schema:start -->"
 END = "<!-- faq-schema:end -->"
-ORIGIN = "https://nerio-app.vercel.app"
 PAGE_URL = ORIGIN + "/faq.html"
 
 DETAILS = re.compile(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", re.S)

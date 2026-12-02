@@ -7,6 +7,7 @@
 // хранилище Vercel Blob под именем, которое выводится из id Google и
 // секрета сервера, поэтому по имени файла человека не узнать.
 import { createHmac, createHash, timingSafeEqual, randomBytes } from 'node:crypto';
+import { SITE_ORIGIN } from '../js/lib/site.js';
 
 export const SESSION_COOKIE = 'nerio_session';
 export const STATE_COOKIE = 'nerio_oauth';
@@ -40,7 +41,7 @@ export function accountConfig(env = {}) {
     clientSecret: (env.GOOGLE_CLIENT_SECRET || '').trim(),
     sessionSecret: (env.SESSION_SECRET || '').trim(),
     blobToken: (env.BLOB_READ_WRITE_TOKEN || '').trim(),
-    baseUrl: (env.ACCOUNT_BASE_URL || 'https://nerio-app.vercel.app').trim().replace(/\/+$/, ''),
+    baseUrl: (env.ACCOUNT_BASE_URL || SITE_ORIGIN).trim().replace(/\/+$/, ''),
   };
   config.enabled = Boolean(config.clientId && config.clientSecret && config.sessionSecret.length >= 32 && blobStoreId(config.blobToken));
   return config;

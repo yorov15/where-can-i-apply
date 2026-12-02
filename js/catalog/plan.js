@@ -5,6 +5,7 @@
 import { formatDate, plural } from '../lib/format.js';
 import { deadlineState } from '../lib/deadline.js';
 import { safeHttpUrl } from '../lib/url.js';
+import { SITE_HOST } from '../lib/site.js';
 
 export const PLAN_KEY = 'eligibility-plan';
 
@@ -62,7 +63,7 @@ export function planText(programs, today, urls = {}) {
     const url = safeHttpUrl(urls[program.id] ?? program.applyUrl);
     if (url) lines.push(`   ${url}`);
   });
-  lines.push('', 'Даты сверяй на сайте программы. Собрано на nerio-app.vercel.app');
+  lines.push('', `Даты сверяй на сайте программы. Собрано на ${SITE_HOST}`);
   return lines.join('\n');
 }
 

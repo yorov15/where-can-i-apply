@@ -15,9 +15,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { inspectEssayFeedback, essayInput, ESSAY_LIMITS } from '../api/_essay-core.js';
+import { SITE_ORIGIN } from '../js/lib/site.js';
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
-const url = arg('url', 'https://nerio-app.vercel.app/api/explain');
+const url = arg('url', `${SITE_ORIGIN}/api/explain`);
 const out = arg('out', 'essay-exam-answers.json');
 const min = Number(arg('min', '9'));
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -54,7 +55,7 @@ async function main() {
     const started = Date.now();
     let status = 0, json = null;
     try {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://nerio-app.vercel.app', 'X-Explain-Trace': '1' }, body: JSON.stringify(body), signal: AbortSignal.timeout(60000) });
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE_ORIGIN, 'X-Explain-Trace': '1' }, body: JSON.stringify(body), signal: AbortSignal.timeout(60000) });
       status = res.status;
       json = await res.json().catch(() => null);
     } catch (error) { json = { error: String(error.message ?? error) }; }

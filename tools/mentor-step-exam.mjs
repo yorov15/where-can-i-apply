@@ -12,9 +12,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { validateStepRequest, parseStepAnswer } from '../api/_step-core.js';
+import { SITE_ORIGIN } from '../js/lib/site.js';
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
-const url = arg('url', 'https://nerio-app.vercel.app/api/explain');
+const url = arg('url', `${SITE_ORIGIN}/api/explain`);
 const out = arg('out', 'mentor-step-exam-answers.json');
 const min = Number(arg('min', '9'));
 const { cases } = JSON.parse(readFileSync(new URL('../tests/fixtures/mentor-step/cases.json', import.meta.url), 'utf8'));
@@ -27,7 +28,7 @@ for (const item of cases) {
   const started = Date.now();
   let status = 0, json = null;
   try {
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://nerio-app.vercel.app', 'X-Explain-Trace': '1' }, body: JSON.stringify(body), signal: AbortSignal.timeout(60000) });
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: SITE_ORIGIN, 'X-Explain-Trace': '1' }, body: JSON.stringify(body), signal: AbortSignal.timeout(60000) });
     status = res.status;
     json = await res.json().catch(() => null);
   } catch (error) { json = { error: String(error.message ?? error) }; }

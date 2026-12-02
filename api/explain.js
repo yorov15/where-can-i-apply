@@ -29,6 +29,7 @@ import {
 import { reviewEssay,createEssayLimiter,parseEssayFeedback,ESSAY_LIMITS,ESSAY_PUBLIC } from './_essay-core.js';
 import { mentorWeek, createDeviceLimiter, MENTOR_LIMITS } from './_mentor-core.js';
 import { mentorStep, STEP_LIMITS } from './_step-core.js';
+import { SITE_ORIGIN } from '../js/lib/site.js';
 import { chat, CHAT_LIMITS, CHAT_PUBLIC } from './_chat-core.js';
 
 // Данные берутся с живого сайта, а не лежат внутри функции: карточки
@@ -149,7 +150,8 @@ const chatDevices = createDeviceLimiter({ perDay: CHAT_LIMITS.perDevice });
 // Сайт стоит на GitHub Pages, то есть на другом адресе, чем функция:
 // без списка разрешённых адресов браузер запретил бы ему сюда ходить.
 const configured = (process.env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-const allowed = configured.length ? configured : ['https://yorov15.github.io', 'https://nerio-app.vercel.app', 'https://kuda-podat.vercel.app'];
+// Прежние адреса vercel.app остаются в списке и после переезда на свой домен.
+const allowed = configured.length ? configured : [...new Set(['https://yorov15.github.io', SITE_ORIGIN, 'https://nerio-app.vercel.app', 'https://kuda-podat.vercel.app'])];
 
 // Порядок: сначала те, что лучше пишут по-русски и не рассуждают вслух.
 // Модели пробуются по одной: каждый ответ проверяется (isUsableAnswer), и
