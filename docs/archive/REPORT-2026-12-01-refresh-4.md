@@ -70,3 +70,4 @@
 Тесты на финале: node --test tests/*.test.js — 1065 pass, 0 fail; pytest — 580 passed, 500 subtests passed; tools.build — 0 ошибок, предупреждение ut-austin снято правкой срока.
 
 Последний коммит перед отчётом: aa36e694.
+- unimap — пропустил (blocked): кнопка View Requirements ведёт на Google Drive (drive.google.com), это чужой домен; дат 2027, списка документов и взноса на одобренных страницах нет. Снимок 02.12 совпал со старым и удалён, карточку не менял.
