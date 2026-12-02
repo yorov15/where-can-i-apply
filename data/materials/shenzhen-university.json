@@ -1,0 +1,86 @@
+{
+  "id": "shenzhen-university",
+  "checkedAt": "2026-12-02",
+  "items": [
+    {
+      "type": "cv",
+      "need": "required",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": "upload",
+      "ru": "Нужно резюме с учёбой с начальной школы до сейчас.",
+      "evidence": "Resume (from primary school to now)",
+      "source": {
+        "url": "https://en.szu.edu.cn/info/1023/1903.htm",
+        "lastVerified": "2026-11-29",
+        "contentHash": "sha256:c58b31472a7ef687263c24e1109ba6ae7915abca839d89e2f37d914fd27efb82"
+      }
+    },
+    {
+      "type": "studyPlan",
+      "need": "required",
+      "count": null,
+      "limit": {
+        "unit": "words",
+        "max": 500
+      },
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": "upload",
+      "ru": "Нужен план учёбы примерно на 500 слов.",
+      "evidence": "Two Recommendation Letters(email, phone number and signature should be included.) and a Study Plan (around 500 words) should be provided.",
+      "source": {
+        "url": "https://en.szu.edu.cn/info/1023/1903.htm",
+        "lastVerified": "2026-11-29",
+        "contentHash": "sha256:c58b31472a7ef687263c24e1109ba6ae7915abca839d89e2f37d914fd27efb82"
+      }
+    },
+    {
+      "type": "recommendation",
+      "need": "required",
+      "count": 2,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": "upload",
+      "ru": "Нужны два рекомендательных письма; в них указывают email, телефон и подпись.",
+      "evidence": "Two Recommendation Letters(email, phone number and signature should be included.)",
+      "source": {
+        "url": "https://en.szu.edu.cn/info/1023/1903.htm",
+        "lastVerified": "2026-11-29",
+        "contentHash": "sha256:c58b31472a7ef687263c24e1109ba6ae7915abca839d89e2f37d914fd27efb82"
+      }
+    },
+    {
+      "type": "interview",
+      "need": "some",
+      "count": null,
+      "limit": null,
+      "prompt": null,
+      "who": null,
+      "language": null,
+      "via": null,
+      "ru": "Собеседование проводят при необходимости, дистанционно или вживую.",
+      "evidence": "During the process, long-distance or face-to-face interviews will be conducted, if necessary.",
+      "source": {
+        "url": "https://en.szu.edu.cn/info/1023/1903.htm",
+        "lastVerified": "2026-11-29",
+        "contentHash": "sha256:c58b31472a7ef687263c24e1109ba6ae7915abca839d89e2f37d914fd27efb82"
+      }
+    }
+  ],
+  "notStated": [
+    "activities",
+    "awards",
+    "portfolio",
+    "video",
+    "certificates",
+    "other"
+  ],
+  "note": null
+}
