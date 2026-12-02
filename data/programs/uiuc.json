@@ -258,6 +258,22 @@
       "evidence": "Do not send transcripts that have been evaluated by third parties (ECE, WES, etc.).",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 75 долларов, невозвратный. Освобождение от взноса страница описывает только для своих абитуриентов.",
+      "evidence": "Applicants for admission must submit a $75 application fee to help defray processing costs. This amount is subject to change, and the fee is nonrefundable.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 75,
+        "currency": "USD",
+        "evidence": "Applicants for admission must submit a $75 application fee to help defray processing costs. This amount is subject to change, and the fee is nonrefundable.",
+        "source": {
+          "url": "https://www.admissions.illinois.edu/general-admission-policies/",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:5286cec47da995a31c220c7a216140276932e6b615773b73d328a38e24a3681b"
+        }
+      }
     }
   ],
   "deadline": {
@@ -280,50 +296,54 @@
     "pages": [
       {
         "url": "https://www.admissions.illinois.edu/international-applicants/",
-        "contentHash": "sha256:710601842975742003994d158eb45ce09cf07aff46749b3456661ff6c77ec78d"
+        "contentHash": "sha256:c0c508c01883c6f7c7d1ec1083863434c2e054048b18a5ef7037a7e8693d07ba"
       },
       {
         "url": "https://www.admissions.illinois.edu/international-requirements/",
-        "contentHash": "sha256:d9f07a9cdc74dbdd06e58bd666caa6aa8a66f5067b3cd846774d2bd682ac0762"
+        "contentHash": "sha256:75ee2996790e64f29495c1f0def012f77ded9acbc1d601e8a49f28806981df93"
       },
       {
         "url": "https://www.admissions.illinois.edu/first-year-requirements/",
-        "contentHash": "sha256:fe952d8d43bd2b977955ab2dd3d6b4d76366b4a880ebd38c2e3598f926c1956e"
+        "contentHash": "sha256:bc9515336c2c2a344c8aa72efbbead72d4ad8940cccde0b84633b2e754b1c227"
       },
       {
         "url": "https://www.admissions.illinois.edu/first-year-dates/",
-        "contentHash": "sha256:7d90d320d5115be4f902732d118193039d4e7b4c079872d03c2c92fff8a75370"
+        "contentHash": "sha256:ea26091ba9aaccdadb991a52f3e04f45b0834f4dd8bfd325de5d281dc52191d0"
       },
       {
         "url": "https://www.admissions.illinois.edu/general-admission-policies/",
-        "contentHash": "sha256:93ab6f14e5716168a39d6efed4ac37ccc27c5bfebb168c324b793361f937b62e"
+        "contentHash": "sha256:5286cec47da995a31c220c7a216140276932e6b615773b73d328a38e24a3681b"
       },
       {
         "url": "https://www.admissions.illinois.edu/first-year-apply/",
-        "contentHash": "sha256:4b0a093cc3ee86d1ce2ef75cd51439a0a318881cdf079ebca4dd9b1776ccaa07"
+        "contentHash": "sha256:1985cf8d1a090784f117b50ab3b658e602d0f374dfa2d64624b22f4d979545f9"
       },
       {
         "url": "https://www.admissions.illinois.edu/class-profile/",
-        "contentHash": "sha256:2c3fbf5dd3c409a1a575cb477c256982fac1b21b4ae7d9eceef2428c71287897"
+        "contentHash": "sha256:e552d39d3fb55519a261c76124cac7200571e4d40b7fa63170362a4e99ab1409"
       },
       {
         "url": "https://www.admissions.illinois.edu/tuition/",
-        "contentHash": "sha256:989c3dfca20b9c404225209fca2a8d919176f1c20d81d570693ffd3802ae44cc"
+        "contentHash": "sha256:6ad2615008c28217e93dd56f5fd9f58d28144544266eea805860dbfb5b8311fc"
       },
       {
         "url": "https://www.admissions.illinois.edu/financial-aid/",
-        "contentHash": "sha256:9c4288139321fe1ed86966799e832c20993c3e6f89cb4c3aada474551d97e44c"
+        "contentHash": "sha256:2e9b7bcb1a86febf356ae98c1d1c4c717787c6796c3aeea4543fb6452b7b5389"
       },
       {
         "url": "https://www.admissions.illinois.edu/scholarships/",
-        "contentHash": "sha256:6c97df44b0668db2413975717150f4bdd568b7273152f9defe1b60c94ea60f46"
+        "contentHash": "sha256:867498eea4b1511772980402ff13c8000e7d72e0a254fad47c3af3f34e54eb1e"
       },
       {
         "url": "https://osfa.illinois.edu/types-of-aid/other-aid/international-students/",
-        "contentHash": "sha256:dbab81e02135bd3072c88410a18b3de85d387c729a3fb5ebb1f811e98639b898"
+        "contentHash": "sha256:5ac4ab935b2fb0e8dfcd44833ce67a7f16005b038a1ffb924037a5dc1326ad8a"
+      },
+      {
+        "url": "https://www.admissions.illinois.edu/essays/",
+        "contentHash": "sha256:1b8aeccd8eaa72deccbe462d4dc1e695dc6be67350f3fbcbd8fcc48cc08cbf9f"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }
