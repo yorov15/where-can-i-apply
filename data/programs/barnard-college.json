@@ -173,6 +173,17 @@
       "evidence": "you will be required to submit TOEFL, IELTS, or DET scores.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу — 75 долларов; при трудностях можно запросить освобождение.",
+      "evidence": "$75 non-refundable application fee or fee waiver request",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 75,
+        "currency": "USD",
+        "evidence": "$75 non-refundable application fee or fee waiver request"
+      }
     }
   ],
   "deadline": {
@@ -195,34 +206,38 @@
     "pages": [
       {
         "url": "https://barnard.edu/admissions/internationalstudents",
-        "contentHash": "sha256:305c829ce6423355b16748f5be3b1c4e9e6fe82300b231c6d022ed0203b3d111"
+        "contentHash": "sha256:d17ff754bc1a426da48edc117d903ec2f248482b56c491dfa5eba9e0cd87fab1"
       },
       {
         "url": "https://barnard.edu/admissions/application-rounds",
-        "contentHash": "sha256:78b49cf42efd8ae20d91583d0c9d13d24b90c0df05b39be37790be3a3b64b910"
+        "contentHash": "sha256:4ca4398b6996f2fa7f03b1d4a79cd6b194e0578be290048f13064641a0f053b1"
       },
       {
         "url": "https://barnard.edu/admissions/how-to-apply",
-        "contentHash": "sha256:b7c9dae3619d7ca390f5c802197f7e494ad2dd3b414b56458a8827a5480c6ce9"
+        "contentHash": "sha256:e300458b6d0b78266b8a62d4b5acbc143ef6f365be4298a485e8f5f6c314c5ab"
       },
       {
         "url": "https://barnard.edu/admissions/first-year-applicants",
-        "contentHash": "sha256:8d643e426f2fe20f6cb688646d4f7964e1b5f58613085db98a51adf8941b284c"
+        "contentHash": "sha256:041f42243afd9c4535a61d803a66e252ad87904404f2014f501a7fb6c3addea4"
       },
       {
         "url": "https://barnard.edu/admissions/Womens-College-Eligibility-for-Admission",
-        "contentHash": "sha256:686bfdef1b0399bd0983b0ba6da6070cea120e5442d2cf3b41463921e0a81796"
+        "contentHash": "sha256:87e5403b4f09e8de4811f18a2d075ed06162d65d632c98ee0032a4552ba05a7e"
       },
       {
         "url": "https://barnard.edu/finaid/apply-for-aid",
-        "contentHash": "sha256:921c9c5b8ab642bd95916b0eecc6c05ead5c67ad5689a043f665aa0160e780ea"
+        "contentHash": "sha256:bcb516e2691164b7ef75ac0c3eabce7d3d9e55fe506dc0c2cebcf46116da4c0d"
       },
       {
         "url": "https://barnard.edu/finaid/general-policies",
-        "contentHash": "sha256:1a8fb704c281a45183edd9b6f94943d6a397c60c869547fd2c91cd24bb20ce31"
+        "contentHash": "sha256:36f63a01f3036831a79bc1eb76bd55a4856fb4a0f354f152d6fc5688d867015c"
+      },
+      {
+        "url": "https://barnard.edu/admissions/the-application-process",
+        "contentHash": "sha256:48ee8fbfe8ca909b7412addc5a08d267d567dc1d8606b37f97f44ff68aa68353"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-02",
     "humanChecked": false
   }
 }
