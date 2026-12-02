@@ -8,10 +8,14 @@
 Адрес сайта в `js/lib/site.js` и `tools/address.py`, значение прежнее. Счётчик Counterscale в `js/lib/beacon.js`,
 выключен пустым `COUNTERSCALE_URL`. Копии плана остаются в Vercel Blob: Cloudflare ходит туда по тому же токену.
 
-**Что делает Мурод.** Покупает домен. Заводит аккаунт Cloudflare и поддомен workers.dev. Включает Analytics Engine,
-делает токен с правом Account Analytics. Вносит секреты в панель Cloudflare. Добавляет адрес возврата в Google.
-Разрешает запуск `npx wrangler` и `npx @counterscale/cli`. Установщик Counterscale работает только на macOS и Linux,
-на этом компьютере подходящего WSL нет.
+**Что делает Мурод.** Покупает домен (аккаунт Cloudflare и поддомен workers.dev уже есть). Разрешает скачать
+из npm и запустить `wrangler`, сам нажимает Allow при `wrangler login`. Сам делает токен с правом Account
+Analytics, вносит секреты и добавляет адрес возврата в Google.
+
+**Про Linux.** Сайту он не нужен. macOS или Linux просит только установщик Counterscale. По его коду это команды
+`wrangler` (секреты и выкладка), обёрнутые в `zx`; повторить их с Windows можно попробовать, это не запускалось.
+Встроенный Cloudflare Web Analytics ставится без установки, но своих событий не считает: семь шагов `/event/…`
+с ним пропадут.
 
 **Что проверить на пробном адресе workers.dev** (локально это не проверялось, wrangler не запускался):
 - каждый адрес из `sitemap.xml` отвечает 200 без перенаправления;
