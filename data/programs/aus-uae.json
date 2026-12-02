@@ -155,6 +155,17 @@
       "evidence": "official letter stating completion or exemption of the Military National Service (UAE Male Applicants)",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за заявку — 400 дирхамов плюс 5% НДС, невозвратный.",
+      "evidence": "All applicants are required to pay a non-refundable application fee of AED 400 plus 5% VAT.",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 400,
+        "currency": "AED",
+        "evidence": "All applicants are required to pay a non-refundable application fee of AED 400 plus 5% VAT."
+      }
     }
   ],
   "deadline": {
@@ -187,7 +198,7 @@
         "contentHash": "sha256:eb84a0a441f965d5801e41ac024f4a1cc5a13903be2df14e8fa0e59d10a96937"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
