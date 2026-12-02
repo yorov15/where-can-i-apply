@@ -113,16 +113,33 @@
     },
     {
       "ru": "Мотивационное письмо (для некоторых факультетов)",
-      "evidence": "a motivational letter",
+      "evidence": "A motivation letter must be added to your application.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "На бизнес и менеджмент приём на осень 2027 идёт с 4 января 2027 до 31 мая 2027; у других программ сроки раньше.",
+      "evidence": "Application start 4 Jan 2027 Application deadline 31 May 2027, 23:59:59 Central European Time",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за заявку — 79 евро, невозвратный.",
+      "evidence": "The 79 EUR Application Fee (non-refundable) is payable by programmes",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 79,
+        "currency": "EUR",
+        "evidence": "The 79 EUR Application Fee (non-refundable) is payable by programmes"
+      }
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2027-01-04",
+    "closes": "2027-05-31",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://u-szeged.hu/admission--/--how-to-apply/how-to-apply",
   "coversInstitutions": {
@@ -137,18 +154,26 @@
     "pages": [
       {
         "url": "https://u-szeged.hu/admission--/--how-to-apply/how-to-apply",
-        "contentHash": "sha256:593d2224349731e17fee9d87d5de5c3fbdab4a86cbd2043ea5eeffe5a9afff95"
+        "contentHash": "sha256:b88a7305323e2f9f955bd7fbc695680c0ea62acd778fca480386001798065176"
       },
       {
         "url": "https://u-szeged.hu/english/admissions/tuition-fees",
-        "contentHash": "sha256:17bafa8cf95cae44a2f0476e3e1a638dc64404df4d8b934e919309ad3ca60087"
+        "contentHash": "sha256:0ef8e3a588f78ca9f959c3c5e622c8ef4c7bca828c0245d31154c9437dd43175"
       },
       {
         "url": "https://u-szeged.hu/scholarships",
-        "contentHash": "sha256:6f89bc4f8c397942a99ee845bb98d4e88627a12790d08f08a740366eaa8479a0"
+        "contentHash": "sha256:fbeefb6b8a8ac084a844527dbd4c53fe6fc61c0220be306cc9274490fb943baf"
+      },
+      {
+        "url": "https://apply.u-szeged.hu/en_GB/courses/course/230-bsc-business-administration-and-management",
+        "contentHash": "sha256:0a6deb69d4396935d445f5d16b1822b45bbf700c9dd0defba1751475aa9395f7"
+      },
+      {
+        "url": "https://apply.u-szeged.hu/en_GB/courses/course/474-bsc-computer-science",
+        "contentHash": "sha256:210f01825170da033fb987615bccb9acf1a4706eec43f60c20148aa91cd1fe99"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
