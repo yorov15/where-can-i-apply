@@ -115,7 +115,17 @@
       "ru": "После зачисления платят депозит 7 000 юаней и сбор за заявку 500; при отказе от учёбы по личным причинам они не возвращаются.",
       "evidence": "Admitted students are required to pre-pay a deposit of 7,000 RMB and an application fee of 500 RMB",
       "field": null,
-      "kind": "money"
+      "kind": "money",
+      "fee": {
+        "amount": 500,
+        "currency": "CNY",
+        "evidence": "(1) Application Fee: 500 RMB (Pay after admission. Chinese Government Scholarship winners don't need to pay.)",
+        "source": {
+          "url": "https://sie.tju.edu.cn/en/xwxm/UNDERGRADUATE/202609/t20260930_324729.html",
+          "lastVerified": "2026-12-02",
+          "contentHash": "sha256:4888445dfb43960978fb3997418e7303106bcdb9af9907b1c4302632a5ee1872"
+        }
+      }
     },
     {
       "ru": "Государственная стипендия Китая (CSC Type A) — только для китайскоязычных программ; для англоязычных — Qiushi и стипендии Тяньцзиньского университета.",
@@ -238,7 +248,7 @@
         "contentHash": "sha256:a1fd7f58edc3cec9782da667cbb31754fdaffd4de2ffa44b9fd4a5a97ef8faa1"
       }
     ],
-    "lastVerified": "2026-11-25",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
