@@ -106,13 +106,31 @@
       "evidence": "The scholarship results will be published on the University website according to the deadlines specified in the Admission Notice.",
       "field": "language",
       "kind": "note"
+    },
+    {
+      "ru": "Первая волна заявок на 2027/2028 названа на 15 сентября 2026 года для большинства программ. Дату закрытия вуз назначает для каждой программы отдельно, на странице приёма её нет.",
+      "evidence": "The first call for application for Academic Year 2027/2028 will open on 15 September 2026 for most of the degree programmes offered by the University of Padua.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Для заявки загружают: паспорт или удостоверение личности (для граждан ЕС), вид на жительство в Италии (для не-ЕС, кто уже живёт в Италии), школьный транскрипт, аттестат (если уже получен), CV, мотивационное письмо, сертификат английского и дополнительные документы выбранной программы. Всё в PDF.",
+      "evidence": "In order to submit your application, you will need to upload the following documents: • Valid Passport/Valid ID card (only for EU - or equivalent - applicants) ; • Italian Residence permit (only for non-EU applicants already residing in Italy) ; • Academic transcript/Marksheet ; • Upper secondary school certificate/Academic qualification (if already obtained) Please verify country-based specific entry title requirements at the following link ; • Curriculum Vitae ; • Motivation Letter ; • Language proficiency certificate A full list of accepted English language certificates , minimum scores and exemptions is available at the following link ; • Other specific documents required for the chosen degree programme Please note that all documents must be uploaded in a .pdf format. This is a general list, some programmes may require different or specific documents.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Дипломы и транскрипты принимают только официальные: с печатью учреждения и подписью ответственного. Язык — итальянский или английский; документы на другом языке подают с официальным переводом.",
+      "evidence": "Diplomas and Transcripts must be official (i.e. provided with the stamp of the Institution and the signature of the person in charge of issuing the document) and written/translated in Italian OR in English . If your documents are issued only in a language other that Italian OR English, you will have to upload them together with official translations in Italian OR in English.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
-    "opens": null,
+    "opens": "2026-09-15",
     "closes": null,
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
   "coversInstitutions": {
@@ -124,13 +142,13 @@
   },
   "source": {
     "url": "https://www.unipd.it/en/borse-studio-agevolazioni-studenti-internazionali",
-    "lastVerified": "2026-11-13",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://www.unipd.it/en/borse-studio-agevolazioni-studenti-internazionali",
-        "contentHash": "sha256:e8df01bad740179a85afb88d4a8e53380da649408ab0eb848b0a92f863774878"
+        "contentHash": "sha256:0062a66209d3801fd0ecbfafa1bf7820b3e23f1577a233812246c24ccd0c3507"
       },
       {
         "url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
@@ -139,6 +157,14 @@
       {
         "url": "https://www.unipd.it/en/esoneri-totali-studenti-internazionali",
         "contentHash": "sha256:b57136265ce4d909d4d011fd9269ebf3bb7a4f33ae03fe633c9d31155f5adbc6"
+      },
+      {
+        "url": "https://www.unipd.it/en/how-apply",
+        "contentHash": "sha256:f46d283fa8e08e5ecda177820ab128fe4952077c543cf039638beb996740912e"
+      },
+      {
+        "url": "https://apply.unipd.it/news/new/13-documents-required-your-application",
+        "contentHash": "sha256:55aa0622492c8296deeeb96c49390eff46fce4a94169958fcea5864c85672c25"
       }
     ]
   },
