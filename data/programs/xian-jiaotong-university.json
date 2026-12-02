@@ -180,6 +180,23 @@
       "evidence": "11. Other supporting documents. (if you have any)",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Приём 2027 идёт в два раунда: до 15 мая 2027 и до 30 июня 2027 (время Пекина).",
+      "evidence": "Round 1: November 1, 2026 - May 15, 2027 (Beijing Time) Round 2: May 16, 2027 - June 30, 2027 (Beijing Time)",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за подачу для платной программы — 500 юаней.",
+      "evidence": "Self-sponsored program: RMB 500",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 500,
+        "currency": "CNY",
+        "evidence": "Self-sponsored program: RMB 500"
+      }
     }
   ],
   "deadline": {
@@ -205,10 +222,18 @@
       },
       {
         "url": "https://sie.xjtu.edu.cn/en/Programs/Degree_Program/Bachelor_Program.htm",
-        "contentHash": "sha256:8633bd7accc2a33ae97d5a7aebc7b5265d3dd6242f3774ca21cb32ff284f9767"
+        "contentHash": "sha256:225d1d0cd7d2f2799782534915b6d25ef6ccb5e86d8278fdf62267cac597b844"
+      },
+      {
+        "url": "https://sie.xjtu.edu.cn/en/info/1119/3271.htm",
+        "contentHash": "sha256:c89180dd724b16b7356ea7c2e628f789680214e1c15313988ed2dd21bf3edbc6"
+      },
+      {
+        "url": "https://sie.xjtu.edu.cn/en/info/1119/3286.htm",
+        "contentHash": "sha256:466c2ec9be5d9bd5c2094a026694b566bac2598302f2b35cd3f761b330d613af"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

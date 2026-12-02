@@ -134,6 +134,23 @@
       "evidence": "Non-local students should allow at least four to six weeks for an assessment and eight to ten weeks for a visa application upon receiving an offer.",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Иностранец подаёт одно личное заявление (personal statement) — на все выбранные программы.",
+      "evidence": "One personal statement (regardless of the number of your programme choice(s))",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу на набор 2027 — 780 гонконгских долларов, невозвратный.",
+      "evidence": "The application fee is HK$780 (2027 Admissions Intake).",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 780,
+        "currency": "HKD",
+        "evidence": "The application fee is HK$780 (2027 Admissions Intake)."
+      }
     }
   ],
   "deadline": {
@@ -152,25 +169,33 @@
   },
   "source": {
     "url": "https://admissions.hku.hk/apply/international-qualifications",
-    "lastVerified": "2026-09-24",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://admissions.hku.hk/apply/international-qualifications",
-        "contentHash": "sha256:b90c40a99ae5b88bf80a41c5ce7754b08f237b4dce763454db174465336d5ae9"
+        "contentHash": "sha256:ab5b369604e52262f629dd67902752830896fb14e31dd71ad630d55a8600dae0"
       },
       {
         "url": "https://admissions.hku.hk/apply/international-qualifications/english-language-requirement",
-        "contentHash": "sha256:b8c81189942f21e0b7d81d0b3c4a6e98c5ed2a880a03333d18f8afc2f1ed5db0"
+        "contentHash": "sha256:a765f46b23bf42096ded7faf66fc7aeea2a6bfa3998f5db974da4301493ec621"
       },
       {
         "url": "https://admissions.hku.hk/fees-and-scholarships/fees",
-        "contentHash": "sha256:7aed106ae50d19482f62ef79393a9db3002ce63c693a322c86a65c481cc83263"
+        "contentHash": "sha256:b6275d493a810ba6c7c92ac4f950a27cb455daa8ab1a95a6d51efc529e10ac2a"
       },
       {
         "url": "https://admissions.hku.hk/fees-and-scholarships/scholarships",
-        "contentHash": "sha256:32d72d7a4cd3c5e19a1f99efe490d08d978391ab7e45342a4f30532dacd0dcd4"
+        "contentHash": "sha256:1fe5ec616278ac1250bc6e9352f8a2ec0bf8a1adbeecc8c186452138f85657bb"
+      },
+      {
+        "url": "https://admissions.hku.hk/sites/default/files/2026-09/UG_NJ_Admissions%20StepbyStep%20Guide_2027Intake.pdf",
+        "contentHash": "sha256:e57e9d6b09201fb1dd051142d7a7f5292ffe8a48bceb55180146c94f58c043d4"
+      },
+      {
+        "url": "https://admissions.hku.hk/node/172",
+        "contentHash": "sha256:2aa9f6b4fe48f57b5f421e7cb498a296134ea21fda7a3a95d851307aa451ef06"
       }
     ]
   },

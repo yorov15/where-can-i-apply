@@ -140,6 +140,17 @@
       "evidence": "For documents not written in English or Japanese, please also upload an official translation that includes the translator's name, address, contact details, and signature or official seal.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Взнос за подачу для иностранца — 5 000 иен плюс комиссия за платёж.",
+      "evidence": "Application Fee: JPY5,000 (+ Transaction Fee)",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 5000,
+        "currency": "JPY",
+        "evidence": "Application Fee: JPY5,000 (+ Transaction Fee)"
+      }
     }
   ],
   "deadline": {
@@ -161,7 +172,7 @@
     "pages": [
       {
         "url": "https://www.nucba.ac.jp/en/admission/",
-        "contentHash": "sha256:67446e4eff10b35cae53ed41ff28f6e7f40b1d50c620e8742aad07cbc55800c0"
+        "contentHash": "sha256:c79c0467fcfa7b5c3d78c2ec20fd418d5ede00344ba376e6ed487035273a6dd3"
       },
       {
         "url": "https://www.nucba.ac.jp/en/scholarship/",
@@ -173,10 +184,14 @@
       },
       {
         "url": "https://www.nucba.ac.jp/en/admission/faq/",
-        "contentHash": "sha256:090d5d4fbff76ceaa15177b8bd00310a8f2f7b1a659b1df479dcaa94063b6523"
+        "contentHash": "sha256:71f104f4c06052f1ab0e9ea6c76dcdc3d98ccafc9505ba2f881f1d7b4a7855f6"
+      },
+      {
+        "url": "https://exam.nucba.ac.jp/nete/exam/1-select.html",
+        "contentHash": "sha256:f03c55828b0b337f4e7c7887607798e044f18d331e1908880f8c0b9cd7ccb0d3"
       }
     ],
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

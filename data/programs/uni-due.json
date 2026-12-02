@@ -152,6 +152,12 @@
       "evidence": "if applicable, proof of withdrawal from the register of your previous university in Germany",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Каждый семестр платят студенческий взнос: 367,80 € за лето 2027, столько же было зимой 2026/27. Это не плата за обучение. Сумму на зиму 2027/28 вуз ещё не опубликовал.",
+      "evidence": "Der Sozial- und Studierendenschaftsbeitrag beträgt für das Sommersemester 2027 insgesamt 367,80 € und bleibt damit unverändert im direkten Vergleich zum Wintersemester 2026/27.",
+      "field": null,
+      "kind": "money"
     }
   ],
   "deadline": {
@@ -181,10 +187,14 @@
       },
       {
         "url": "https://www.uni-due.de/ise/admission.php",
-        "contentHash": "sha256:43e9d39270cc3232a5611d3d1b3e8d92665a282b19d26d67ba1d3bb0de8f064f"
+        "contentHash": "sha256:abbc9d2409bef0a9ad8018d662c08654666e3f3402ae159246b55c797132a435"
+      },
+      {
+        "url": "https://www.uni-due.de/studierendensekretariat/sozial_studierendenschaftsbeitrag",
+        "contentHash": "sha256:b993fc2e0f77dd1f7a589418f2438645997680fc2030adc46d68f43e903365af"
       }
     ],
-    "lastVerified": "2026-11-09",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

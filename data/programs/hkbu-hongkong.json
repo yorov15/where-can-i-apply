@@ -110,13 +110,30 @@
       "evidence": "Applicants should possess music qualification, including but not limited to ABRSM or Rockschool Practical grade / performance grade Grade 8 or above, as well as music theory qualifications, such as ABRSM or Rockschool Grade 5 or above.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Для иностранцев есть продлённый раунд: заявки принимают до 31 мая 2027 года.",
+      "evidence": "Extended Round 2 Feb 2027 - 31 May 2027, 11:59 pm",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Взнос за подачу — 450 гонконгских долларов за одну заявку, невозвратный.",
+      "evidence": "applicants are required to pay a non-transferrable and non-refundable application fee online of HKD450 for each application",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 450,
+        "currency": "HKD",
+        "evidence": "applicants are required to pay a non-transferrable and non-refundable application fee online of HKD450 for each application"
+      }
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2026-10-02",
+    "closes": "2027-05-31",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://admissions.hkbu.edu.hk/admissions/international-qualifications.html",
   "coversInstitutions": {
@@ -131,7 +148,7 @@
     "pages": [
       {
         "url": "https://admissions.hkbu.edu.hk/admissions/international-qualifications.html",
-        "contentHash": "sha256:23c54a38b80ec6a04916b084e43970ffbbd59bf67b1cfb24fe04a1b6327943ef"
+        "contentHash": "sha256:7f94fced72eb73c7ba0a0fe252d4a13c575bcc4003127f3419786c141aea75e3"
       },
       {
         "url": "https://admissions.hkbu.edu.hk/fees-and-scholarships.html",
@@ -144,9 +161,17 @@
       {
         "url": "https://admissions.hkbu.edu.hk/faq.html",
         "contentHash": "sha256:3d6bc590aae7326372c1b5ce3555c8a89fa04e1e3f5f04b00376108ed2ea9842"
+      },
+      {
+        "url": "https://admissions.hkbu.edu.hk/content/ito/en/_jcr_content.ssocheck.json?pathPdf=%2Fcontent%2Fdam%2Fao-assets%2Fdocument%2Fnon-jupas%2Fapplication_guidelines.pdf",
+        "contentHash": "sha256:db7f71fd9c0ee5ad618636465c530272fe14e654fc97cd57592c4d6459e72e92"
+      },
+      {
+        "url": "https://admissions.hkbu.edu.hk/content/ito/en/_jcr_content.ssocheck.json?pathPdf=%2Fcontent%2Fdam%2Fao-assets%2Fdocument%2Fnon-jupas%2Fsupporting_documents_checklist.pdf",
+        "contentHash": "sha256:24c750cf18d1c32337bbe2f5c2761e3439dc9d570dbbbe5f67b8378b3e476ee4"
       }
     ],
-    "lastVerified": "2026-11-26",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

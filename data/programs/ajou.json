@@ -30,7 +30,7 @@
       "deny": [
         "KR"
       ],
-      "evidence": "you are not of a Korean nationality"
+      "evidence": "Prospective student and both parents must be non-Korean citizens"
     },
     "schoolCountry": {
       "noLimit": true,
@@ -121,6 +121,18 @@
       "evidence": "Institutions with this status receive administrative benefits, including simplified visa screening procedures for international students",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "Иностранец подаёт официальный документ о родстве с родителями — свидетельство о рождении или семейный реестр.",
+      "evidence": "It is necessary to submit an official document (i.e., applicant's birth certificate or family register) that proves you and your parents' relationship.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Сертификаты об образовании принимают только с апостилем или консульским подтверждением Кореи; частный нотариат и просто оригиналы не подходят.",
+      "evidence": "The required certificates must be apostilled or confirmed by Korean Consulate or Embassy. Notarized by private company or original documents are not acceptable for the required certificates.",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -143,7 +155,7 @@
     "pages": [
       {
         "url": "https://www.ajou.ac.kr/iadmissions_en/index.do",
-        "contentHash": "sha256:417bc64980b9f1040e3b9ed99f40f871b6e181b3f0610bd5e2b4e8a62ca65391"
+        "contentHash": "sha256:4e44674702ae7e85e948af9c25bd04c20f96077d56e3779e1e9bca5c74d2c166"
       },
       {
         "url": "https://www.ajou.ac.kr/en/admission/overview.do",
@@ -155,26 +167,38 @@
       },
       {
         "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/intro.do",
-        "contentHash": "sha256:e611071ca6aa357e1b179889bec8e95ea2c35bd8a18d5cfb011075908b2d867b"
+        "contentHash": "sha256:e7444449e99cb47c19ed53ecd38d8ec365e17258ed3e8347fe1f8a626d9782a6"
       },
       {
         "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/major.do",
-        "contentHash": "sha256:6950d01d9ecf9d588dc18820cb24f8c32e584bd9799d792d85984942dfd2ba0f"
+        "contentHash": "sha256:9d58feb28ea6162096865f60894f92fc10881eebfd1c13dab0a902566c29e0ad"
       },
       {
         "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/tuition.do",
-        "contentHash": "sha256:ea7fee4d643105622c3152e6b1a1081a00bb960f8dfc8985e939a81382be1516"
+        "contentHash": "sha256:e6f74115a9066726981b0ab494a61827b10b1f4928b47f45670455c3181f7523"
       },
       {
         "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/scholarship.do",
-        "contentHash": "sha256:5d3bf3f06538479125200b16c6416bbcff975d4d887d171a1c413394f979cf98"
+        "contentHash": "sha256:9ead0c6995e507d8db1cab18a80e99ed9a122c1621b915e972c38b06da7a8cf3"
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
-        "contentHash": "sha256:279b5dcecba40ba2b3af1c735702c7353a8ebcd90e3ef828537faa4c4bc8a535"
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      },
+      {
+        "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/guideline.do",
+        "contentHash": "sha256:899f58a7cca425fd69a1d3145da213375153a7adffc54dc9037bdf785458a0fb"
+      },
+      {
+        "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/faqs.do",
+        "contentHash": "sha256:babd17a15781f9af345ca406bd6c6bd302612010e9d2aa9483ebedd1b825c5c7"
+      },
+      {
+        "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/qualification.do",
+        "contentHash": "sha256:7bfaba597846e9c75308b902104061dafd65bc52cd36b06058e93771d619f7ed"
       }
     ],
-    "lastVerified": "2026-09-27",
+    "lastVerified": "2026-12-01",
     "humanChecked": false
   }
 }

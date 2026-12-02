@@ -102,6 +102,12 @@
       "evidence": "Admission method in admission round A SAT or ACT test results.",
       "field": "exam",
       "kind": "must"
+    },
+    {
+      "ru": "Иностранец подаёт документы об образовании, которое даёт право поступать, с переводами.",
+      "evidence": "Documents of the qualification giving you eligibility to apply (with translations, if applicable)",
+      "field": null,
+      "kind": "documents"
     }
   ],
   "deadline": {
@@ -123,14 +129,22 @@
     "pages": [
       {
         "url": "https://www.aalto.fi/en/admission-services/apply-to-bachelors-programmes-in-english",
-        "contentHash": "sha256:227fac5b3f9e871afd09c84ad3f45435cf5ff29c6784e23261995de4428d17c5"
+        "contentHash": "sha256:7f2cdc4d6c6fb3d57a3428e1870c4fd9b9307ad9f466f067181e82d8edb59c2c"
       },
       {
         "url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
-        "contentHash": "sha256:2af6f737a0dd245c40b92e6ee5cabf7cfe66c753e372851ed9008ace14e93a5c"
+        "contentHash": "sha256:72c7bc35da6b11b7931161317648a33ee11ba82a37979bb44a3bb9672f3c5bfc"
+      },
+      {
+        "url": "https://www.aalto.fi/en/admission-services/admission-to-bachelors-programme-in-design-and-media-bachelor-and-master-of-arts-3-yrs-2-yrs",
+        "contentHash": "sha256:dc9e25f671fcbb410778db9148765b3cf32205a5f2d756a5dcba9874a519a6d4"
+      },
+      {
+        "url": "https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-i-am-applying-with-a-high-school-diploma",
+        "contentHash": "sha256:03dfc2ca4cda40ff9a7ce2e5e92fd6b91ee255bad0d006c5488fc40ef3c1d995"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-02",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

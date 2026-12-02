@@ -251,6 +251,18 @@
       "evidence": "medical history form",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Подать заявку в Berea можно бесплатно: платы за рассмотрение нет.",
+      "evidence": "Apply to Berea College for free here",
+      "field": null,
+      "kind": "money",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "evidence": "Apply to Berea College for free here",
+        "unconditional": true
+      }
     }
   ],
   "deadline": {
@@ -269,12 +281,12 @@
   },
   "source": {
     "url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-01",
     "humanChecked": false,
     "pages": [
       {
         "url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
-        "contentHash": "sha256:39e594c21c13f52841d42e3823f36018b3fe75d5067ab66f9451ffd19c254951"
+        "contentHash": "sha256:811bab0a699632fde28c08ff493c882078c7333a0ba4258d236cf711cd5bba5d"
       },
       {
         "url": "https://www.berea.edu/admissions/admission-information/deadlines-and-important-dates",
@@ -282,7 +294,15 @@
       },
       {
         "url": "https://www.berea.edu/admissions/admission-information/am-i-eligible",
-        "contentHash": "sha256:9c1ee3b360fa065f64a704c6ba6abc340168e276d6628d5e7fe026ed36ea850b"
+        "contentHash": "sha256:9ae6dcd11d9b6504f6f11d1171cf9730714ff2e967b3231eaafe69871caeceb7"
+      },
+      {
+        "url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/",
+        "contentHash": "sha256:be9c6787d040de42af5d512dc03c324cdc6269ac633a48170e218b38b47252e4"
+      },
+      {
+        "url": "https://www.berea.edu/admissions",
+        "contentHash": "sha256:a469d1d18910681ef505635cfd56c78e316e29d79223ec96ccc6ec2c3b1dd3cd"
       }
     ],
     "approvedBy": "assistant"
