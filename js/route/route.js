@@ -421,7 +421,7 @@ const isAction = (step) => WEEK_ACTION.test(step.title)
   && (!step.sourceTitle || step.sourceTitle === step.title || WEEK_ACTION.test(step.sourceTitle));
 // «Экзамен можно не сдавать», «школа может дослать» — это сведения, а не дела:
 // с кнопкой «Готово» на Главной они читаются как задание.
-const INFO = /(?<![а-яё])(?:можно|может|могут|не нужн|не требу|необязательн|не обязательн)/iu;
+const INFO = /необязательн|не обязательн|не нужн|не требу|по желанию|(?<![а-яё])(?:можно|может|могут)\s+(?:дополнительно\s+|вообще\s+)?(?:не\s|дослать|запросить|потребовать|попросить|понадобиться)/iu;
 const isNamedDocument = (step) => step.kind === 'document' && !NOT_NOW.test(step.title) && !NOT_NOW.test(step.sourceTitle ?? '')
   && !INFO.test(displayTitle(step));
 
