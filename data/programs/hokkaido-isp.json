@@ -35,11 +35,12 @@
       "note": "страна школы не ограничена: подходит школа любой страны"
     },
     "schoolYears": {
-      "min": 11,
-      "evidence": "deemed to be equivalent to 11 years or more of school education completed in that country"
+      "notMeasured": true,
+      "evidence": "deemed to be equivalent to 11 years or more of school education completed in that country",
+      "askBelow": 12
     },
     "graduationYear": {
-      "maxRelative": "applicationYear",
+      "max": 2027,
       "evidence": "Individuals who have completed, or are expected to complete, 12 years of school education in a country other than Japan by September 30, 2027"
     },
     "age": {
