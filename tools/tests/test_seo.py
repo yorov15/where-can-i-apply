@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.build import publishable
-from tools.seo import MARKER, ORIGIN, json_ld, program_html, program_path, safe_url, write_public_pages
+from tools.seo import MARKER, ORIGIN, json_ld, program_html, program_path, programs_word, safe_url, write_public_pages
 from tools.tests.test_build import PROGRAM
 
 
@@ -79,6 +79,12 @@ class SeoTest(unittest.TestCase):
 def make(pid,country,**changes):
     p=copy.deepcopy(PROGRAM);p.update(id=pid,hostCountry=country,kind='university');p['name']={'ru':pid.upper()}
     p.update(changes);return p
+
+
+class ProgramsWordTest(unittest.TestCase):
+    def test_russian_plural(self):
+        for count,word in [(1,'программа'),(3,'программы'),(5,'программ'),(11,'программ'),(14,'программ'),(21,'программа'),(24,'программы'),(111,'программ')]:
+            self.assertEqual(programs_word(count),word,count)
 
 
 class CountryTopicPagesTest(unittest.TestCase):

@@ -393,6 +393,14 @@ def by_name(program):
     return program_name(program)
 
 
+def programs_word(count):
+    if count % 10 == 1 and count % 100 != 11:
+        return "программа"
+    if count % 10 in (2, 3, 4) and count % 100 not in (12, 13, 14):
+        return "программы"
+    return "программ"
+
+
 def country_html(code, programs, countries, today, topic_pages):
     country = countries.get(code, code)
     where = LOCATIVE[code]
@@ -400,7 +408,7 @@ def country_html(code, programs, countries, today, topic_pages):
     free = sum(free_tuition(p) for p in programs)
     dated = sum(bool(open_deadline(p, today)) for p in programs)
     title = f"Учёба {where} для иностранцев: университеты и стипендии"
-    description = f"Учёба {where} после школы: {len(programs)} программ в Nerio, условия, финансирование и сроки подачи по официальным источникам. Бесплатно, без регистрации."
+    description = f"Учёба {where} после школы: {len(programs)} {programs_word(len(programs))} в Nerio, условия, финансирование и сроки подачи по официальным источникам. Бесплатно, без регистрации."
     body = f'<nav class="breadcrumbs" aria-label="Путь"><a href="../">Nerio</a><span>/</span><a href="./">Страны</a></nav><h1>Учёба {esc(where)}: университеты и стипендии</h1>'
     body += f'<p class="intro">Программ {esc(where)} в Nerio: {len(programs)}. Бесплатная учёба возможна в {free}, из них вместе с оплатой проживания — в {full}. Подтверждённый срок подачи, который ещё не прошёл, — у {dated}.</p>'
     body += '<p class="notice">Условия могли измениться. Проверь официальный источник перед подачей. Эта страница не определяет, подходишь ли ты программе.</p>'
