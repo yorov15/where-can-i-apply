@@ -28,6 +28,18 @@ class SeoTest(unittest.TestCase):
         self.assertEqual(result.count('<h1>'),1)
         self.assertIn('Турция',result)
 
+    def test_long_program_names_get_a_short_title_and_keep_the_full_h1(self):
+        p=copy.deepcopy(PROGRAM)
+        def head(name):
+            p['name']['ru']=name
+            result=program_html(p,{'TR':'Турция'})
+            return re.search(r'<title>(.*?)</title>',result).group(1),re.search(r'<h1>(.*?)</h1>',result).group(1)
+        self.assertEqual(head('Стипендия Брунея')[0],'Стипендия Брунея — Nerio')
+        long='Университет Аалто (Финляндия) — англоязычный бакалавриат с платой и стипендиями для иностранцев'
+        self.assertEqual(head(long),('Университет Аалто (Финляндия): условия и сроки — Nerio',long))
+        title=head('International Christian University (ICU, Митака, пригород Токио) — бакалавриат на английском')[0]
+        self.assertEqual(title,'International Christian University: условия и сроки — Nerio')
+
     def test_structured_data_has_matching_csp_hash(self):
         tag,digest=json_ld({'name':'</script>\u2028'})
         raw=tag.split('>',1)[1].rsplit('</script>',1)[0]
