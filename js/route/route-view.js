@@ -755,7 +755,8 @@ export function renderRoute(root, props) {
   progress.max = route.stats.total || 1;
   progress.value = route.stats.done;
   progress.setAttribute('aria-label', `Сделано ${route.stats.done} из ${route.stats.total}`);
-  main.append(progress);
+  // Пустая полоска читается как поломка: показываем, когда что-то уже сделано.
+  if (route.stats.done) main.append(progress);
   main.append(el('p', 'route-progress', `Сделано ${route.stats.done} из ${route.stats.total} · ${route.stats.percent}%`));
 
   const warn = conditionsWarn(route, handlers.onRetry);

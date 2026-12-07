@@ -13,7 +13,8 @@ const countryEn = new Intl.DisplayNames(['en'], { type: 'region' });
 const english = (code) => (/^[A-Z]{2}$/.test(code ?? '') ? countryEn.of(code) : '');
 const ALIASES = [['KAIST', 'кайст'], ['POSTECH', 'постех'], ['Nazarbayev', 'назарбаев'], ['Harvard', 'гарвард'],
   ['Massachusetts Institute', 'мит'], ['Oxford', 'оксфорд'], ['Cambridge', 'кембридж'], ['Seoul National', 'сеульский'],
-  ['Moscow Institute of Physics', 'физтех'], ['HSE University', 'вшэ'], ['ITMO', 'итмо']];
+  ['Moscow Institute of Physics', 'физтех'], ['HSE University', 'вшэ'], ['ITMO', 'итмо'],
+  ['Tokyo', 'токио'], ['Osaka', 'осака'], ['Toronto', 'торонто']];
 const alias = (orig) => ALIASES.filter(([latin]) => orig.includes(latin)).map(([, ru]) => ru).join(' ');
 
 // Только явный список принимаемых экзаменов: упоминание в тексте может быть запретом.

@@ -7,6 +7,7 @@
 
 import { KINDS, KIND_FILTER } from '../lib/kinds.js';
 import { countryName } from '../lib/countries.js';
+import { plural } from '../lib/format.js';
 import { matchesFilter, byDeadline, PAGE, pageLimit, bucketCounts, DEADLINE_FILTER } from './filter.js';
 
 const state = { query: '', bucket: 'all', country: '', kind: '', duolingo: false, noFee: false, deadline: '', sort: '' };
@@ -185,7 +186,7 @@ function fillCountries(programs) {
   for (const code of codes) {
     const count = counts.get(code);
     ui.country.append(
-      new Option(`${countryName(code)} · ${count.programs} программ / ${count.universities} вузов`, code),
+      new Option(`${countryName(code)} · ${count.programs} ${plural(count.programs, 'программа', 'программы', 'программ')} / ${count.universities} ${plural(count.universities, 'вуз', 'вуза', 'вузов')}`, code),
     );
   }
 }

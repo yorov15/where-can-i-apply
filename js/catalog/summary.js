@@ -113,7 +113,7 @@ export function summaryLines(profile, programs, today) {
   // человеку важно знать, что жёлтых карточек у него не тридцать шесть.
   const likely = rows.filter((row) => programSideOnly(row.verdict));
   if (likely.length) {
-    lines.push(`Ещё ${likely.length} ${programsWord(likely.length)} — похоже, можно: точных требований они не называют, но в твоей анкете ничего не мешает.`);
+    lines.push(`Ещё ${likely.length} ${programsWord(likely.length)} — похоже, можно: точных требований они не называют, но в твоей анкете ничего не мешает. Считаем только те, где срок не прошёл.`);
   }
 
   const ladder = examLadder(profile, open, today);

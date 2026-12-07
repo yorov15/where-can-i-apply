@@ -446,7 +446,7 @@ export function countLine(rows) {
   const all = yes + closedYes;
   line.append(el('strong', null, String(all)), ` ${plural(all, 'подходит', 'подходят', 'подходят')} по условиям`);
   line.append(closedYes ? `: у ${yes} приём открыт, у ${closedYes} сейчас закрыт` : ', приём открыт');
-  if (rest) line.append(' · ', el('strong', null, String(rest)), ' нужно проверить или доделать');
+  if (rest) line.append(' · ', el('strong', null, String(rest)), ' с открытым приёмом — проверить или доделать');
   return line;
 }
 
