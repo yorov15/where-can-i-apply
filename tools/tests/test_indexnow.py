@@ -32,7 +32,7 @@ class IndexNowTest(unittest.TestCase):
 
     def test_payload_points_to_live_key(self):
         body = indexnow.payload([ORIGIN + "/"], "c" * 32)
-        self.assertEqual(body["host"], "nerio-app.vercel.app")
+        self.assertEqual(body["host"], "nerio.study")
         self.assertEqual(body["keyLocation"], ORIGIN + "/" + "c" * 32 + ".txt")
 
     def test_without_send_nothing_leaves_the_machine(self):

@@ -39,4 +39,4 @@ Nerio не рассчитывает вероятность поступлени�
 
 ## Статус записи
 
-Обновлено 30 ноября 2026 года (main `713b6a1c`). С кодом и `https://nerio-app.vercel.app/` сверены вход, хранение данных, Nero, вкладки, первый экран, вид и числа; остальные абзацы прежние. История выпусков — в `docs/archive/JOURNAL.md`, решения — в `docs/decisions/`, устройство экранов — в `docs/superpowers/specs/2026-11-29-site-structure-design.md`, вход — в `privacy.html`. Проверка на учениках по `docs/USER-TEST.md` не подтверждена.
+Обновлено 30 ноября 2026 года (main `713b6a1c`). С кодом и `https://nerio.study/` сверены вход, хранение данных, Nero, вкладки, первый экран, вид и числа; остальные абзацы прежние. История выпусков — в `docs/archive/JOURNAL.md`, решения — в `docs/decisions/`, устройство экранов — в `docs/superpowers/specs/2026-11-29-site-structure-design.md`, вход — в `privacy.html`. Проверка на учениках по `docs/USER-TEST.md` не подтверждена.

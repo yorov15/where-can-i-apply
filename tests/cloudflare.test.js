@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import worker, { PAGE_HEADERS } from '../cloudflare/worker.js';
 import { toNodeRequest, runNodeHandler } from '../cloudflare/node-adapter.js';
 
-const ORIGIN = 'https://nerio-app.vercel.app';
+const ORIGIN = 'https://nerio.study';
 const ENV = { GOOGLE_CLIENT_ID: 'cid.apps.googleusercontent.com', GOOGLE_CLIENT_SECRET: 's', SESSION_SECRET: 'x'.repeat(40),
   BLOB_READ_WRITE_TOKEN: 'vercel_blob_rw_AbCdStore_secretpart' };
 const call = (path, init, env = ENV) => worker.fetch(new Request(`${ORIGIN}${path}`, init), env);

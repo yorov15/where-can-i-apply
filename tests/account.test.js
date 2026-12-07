@@ -20,7 +20,7 @@ test('вход выключен, пока нет всех настроек; ко
   assert.equal(accountConfig(ENV).enabled, true);
   for (const key of Object.keys(ENV)) assert.equal(accountConfig({ ...ENV, [key]: '' }).enabled, false, key);
   assert.equal(accountConfig({ ...ENV, SESSION_SECRET: 'short' }).enabled, false);
-  assert.equal(accountConfig(ENV).baseUrl, 'https://nerio-app.vercel.app');
+  assert.equal(accountConfig(ENV).baseUrl, 'https://nerio.study');
 });
 
 test('сессия: подпись проверяется, подделка и истёкший срок отклоняются', () => {
@@ -43,7 +43,7 @@ test('cookie: HttpOnly, Secure, SameSite=Lax; разбор заголовка', 
 test('адрес Google: код, свой адрес возврата, state', () => {
   const url = new URL(googleAuthUrl(accountConfig(ENV), 'st8'));
   assert.equal(url.origin + url.pathname, 'https://accounts.google.com/o/oauth2/v2/auth');
-  assert.equal(url.searchParams.get('redirect_uri'), 'https://nerio-app.vercel.app/api/auth');
+  assert.equal(url.searchParams.get('redirect_uri'), 'https://nerio.study/api/auth');
   assert.equal(url.searchParams.get('response_type'), 'code');
   assert.equal(url.searchParams.get('state'), 'st8');
   assert.equal(url.searchParams.get('scope'), 'openid email profile');
@@ -101,9 +101,9 @@ test('хранилище: id из токена, имя файла не соде�
 
 test('изменения принимаются только со своего сайта и со своим заголовком', () => {
   const config = accountConfig(ENV);
-  assert.equal(sameSiteWrite({ origin: 'https://nerio-app.vercel.app', 'x-nerio': '1' }, config), true);
+  assert.equal(sameSiteWrite({ origin: 'https://nerio.study', 'x-nerio': '1' }, config), true);
   assert.equal(sameSiteWrite({ origin: 'https://evil.example', 'x-nerio': '1' }, config), false);
-  assert.equal(sameSiteWrite({ origin: 'https://nerio-app.vercel.app' }, config), false);
+  assert.equal(sameSiteWrite({ origin: 'https://nerio.study' }, config), false);
   assert.equal(sameSiteWrite({ 'x-nerio': '1' }, config), false);
 });
 
@@ -148,7 +148,7 @@ function world(t) {
   t.after(() => { for (const key of Object.keys(ENV)) { if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key]; } });
   const request = async (jar, url, init = {}) => {
     const req = Readable.from(init.body ? [Buffer.from(init.body)] : []);
-    Object.assign(req, { url, method: init.method ?? 'GET', headers: { origin: 'https://nerio-app.vercel.app', cookie: jar.session ? `${SESSION_COOKIE}=${jar.session}` : '', ...(init.headers ?? {}) } });
+    Object.assign(req, { url, method: init.method ?? 'GET', headers: { origin: 'https://nerio.study', cookie: jar.session ? `${SESSION_COOKIE}=${jar.session}` : '', ...(init.headers ?? {}) } });
     let body = '';
     const res = { statusCode: 200, setHeader(name, value) { if (name === 'Set-Cookie' && String(value).includes('Max-Age=0')) jar.session = null; }, end(text) { body = text; } };
     await accountHandler(req, res);

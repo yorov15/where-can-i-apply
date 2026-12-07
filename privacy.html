@@ -15,12 +15,12 @@
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
 <meta name="description" content="Как Nerio хранит анкету и план поступления на твоём устройстве, какие данные не отправляет и как удалить сохранённую информацию.">
-<link rel="canonical" href="https://nerio-app.vercel.app/privacy.html">
+<link rel="canonical" href="https://nerio.study/privacy.html">
 <meta property="og:site_name" content="Nerio">
 <meta property="og:title" content="Конфиденциальность и хранение анкеты — Nerio">
 <meta property="og:description" content="Как Nerio хранит анкету и план поступления на твоём устройстве, какие данные не отправляет и как удалить сохранённую информацию.">
-<meta property="og:url" content="https://nerio-app.vercel.app/privacy.html">
-<meta property="og:image" content="https://nerio-app.vercel.app/icons/icon-512.png">
+<meta property="og:url" content="https://nerio.study/privacy.html">
+<meta property="og:image" content="https://nerio.study/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Nerio — поступление за границу">
@@ -70,7 +70,7 @@
   </ul>
 
   <h2>Счётчик заходов</h2>
-  <p>Чтобы понимать, сколько людей пользуется сайтом, главная страница считает заходы через Vercel Web Analytics. Он работает без куки и не видит, кто ты: учитывает адрес страницы, страну, тип устройства и браузер. Ещё он отмечает шаги — «прошёл проверку», «добавил программу в путь», «поделился ссылкой», «спросил Nero» (на Главной и у шага) и «вернулся через неделю». Каждый уходит один раз с устройства, как заход на адрес вида /event/check-done, без ответов и без названия программы. Для «вернулся» в браузере хранится только день первой проверки, и сам день никуда не отправляется. Ответы анкеты, план и всё остальное, что хранится у тебя в браузере, счётчику не передаются.</p>
+  <p>Своего счётчика посещений на сайте сейчас нет: страница не загружает скрипты статистики и не отправляет отметки о твоих шагах. Сайт размещён на Cloudflare, и мы можем видеть там общую статистику запросов, например их число и страны. Ответы анкеты, план и всё остальное, что хранится у тебя в браузере, туда не передаются.</p>
 
   <h2>Кнопка «Объяснить (ИИ)»</h2>
   <p>Пока ты её не нажал, ничего наружу не уходит. Если нажал, на сервер на Vercel отправляются <strong>коды причин ответа по одной программе и числа из них</strong> — в том числе твои: годы школы, год выпуска, балл, результат экзамена. Имя, дата рождения и анкета целиком не отправляются.</p>
@@ -97,7 +97,7 @@
   <p><strong>Не пиши в вопрос имя, почту, телефон и другие личные сведения:</strong> для ответа они не нужны. Лимит — 20 вопросов в день на устройство. Код устройства нужен только для этого лимита, и провайдер модели его не получает.</p>
 
   <h2>Кто видит твой адрес в сети</h2>
-  <p>Любой сайт видит IP-адрес, с которого к нему обратились. Сайт и ИИ-функция размещены на Vercel, и он может записывать адреса в свои журналы. OpenCode и OpenRouter твоего адреса не видят: к ним обращается наша функция. Что и как долго они хранят, описано в их политиках: <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener">Vercel</a>, <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">OpenRouter</a>, <a href="https://opencode.ai/legal/privacy-policy" target="_blank" rel="noopener">OpenCode</a>.</p>
+  <p>Любой сайт видит IP-адрес, с которого к нему обратились. Сайт и вход размещены на Cloudflare, ИИ-функция и копии планов — на Vercel; оба могут записывать адреса в свои журналы. OpenCode и OpenRouter твоего адреса не видят: к ним обращается наша функция. Что и как долго они хранят, описано в их политиках: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>, <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener">Vercel</a>, <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">OpenRouter</a>, <a href="https://opencode.ai/legal/privacy-policy" target="_blank" rel="noopener">OpenCode</a>.</p>
 
   <h2>Ссылки на другие сайты</h2>
   <p>Карточки ведут на официальные сайты программ. У них свои правила обработки данных, и когда ты подаёшь там документы, действуют они, а не эта страница.</p>
