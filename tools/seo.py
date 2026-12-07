@@ -23,7 +23,7 @@ MAX_TITLE = 70
 BRAND = " — Nerio"
 TITLE_TAIL = ": условия и сроки"
 MAX_QUOTED_FEE = 160
-ORGANIZATION = {"@type": "Organization", "@id": ORIGIN + "/#organization", "name": "Nerio", "alternateName": "Нерио", "url": ORIGIN + "/", "logo": ORIGIN + "/icons/icon-512.png"}
+ORGANIZATION = {"@type": "Organization", "@id": ORIGIN + "/#organization", "name": "Nerio", "alternateName": ["Нерио", "Nerio Study"], "url": ORIGIN + "/", "logo": ORIGIN + "/icons/icon-512.png"}
 GROUPS = {"must": "Условия", "workaround": "Другие пути", "money": "Финансирование", "steps": "Как подавать", "documents": "Документы", "note": "Что учесть"}
 
 
@@ -81,7 +81,7 @@ def page(title, description, path, body, crumbs, extra=None):
 <link rel="stylesheet" href="../css/catalog.css">{schema}
 </head><body>{MARKER}
 <a class="skip" href="#main">К содержимому</a>
-<header><a class="brand" href="../"><img src="../icons/logo.svg" width="25" height="30" alt="">Nerio</a><nav aria-label="Разделы"><a href="../programs/">Все программы</a><a href="../countries/">Страны</a><a href="../faq.html">Вопросы и ответы</a></nav></header>
+<header><a class="brand" href="../">Nerio</a><nav aria-label="Разделы"><a href="../programs/">Программы</a><a href="../countries/">Страны</a><a href="../faq.html">Вопросы</a></nav></header>
 <main id="main">{body}</main>
 <footer><span>Nerio (Нерио) — бесплатный инструмент для поступления за границу</span><a href="../privacy.html">Конфиденциальность</a><a href="../#profile">Проверить по своей анкете</a></footer>
 </body></html>
@@ -172,6 +172,13 @@ def source_urls(program):
     return [address for address in dict.fromkeys(addresses) if safe_url(address)]
 
 
+def program_facts_card(program, country, today):
+    closes = open_deadline(program, today)
+    deadline = f'<time datetime="{closes}">{ru_date(closes)}</time>' if closes else "уточняется"
+    facts = [("Страна", esc(country)), ("Деньги", coverage_label(program)), ("Подать до", deadline)]
+    return '<dl class="facts">' + ''.join(f'<div><dt>{name}</dt><dd>{value}</dd></div>' for name, value in facts) + '</dl>'
+
+
 def program_html(program, countries, today=None):
     today = today or build_day()
     name = (program.get("name") or {}).get("ru") or program["id"]
@@ -183,12 +190,13 @@ def program_html(program, countries, today=None):
     body += f'<h1>{esc(name)}</h1>'
     if original and original != name:
         body += f'<p class="original">{esc(original)}</p>'
-    body += '<p class="meta">' + esc(country)
     checked = source.get("lastVerified")
+    body += program_facts_card(program, country, today)
     if checked:
-        body += f' · Данные проверены <time datetime="{esc(checked)}">{esc(checked)}</time>'
-    body += '</p>' + program_summary(program, country, today) + '<p class="notice">Условия могли измениться. Проверь официальный источник перед подачей. Эта страница не определяет, подходишь ли ты программе.</p>'
+        shown = ru_date(checked) if iso_day(checked) else checked
+        body += f'<p class="meta">Данные проверены <time datetime="{esc(checked)}">{esc(shown)}</time></p>'
     body += '<p><a class="primary" href="../#profile">Проверить по моей анкете</a></p>'
+    body += program_summary(program, country, today) + '<p class="notice">Условия могли измениться. Проверь официальный источник перед подачей. Эта страница не определяет, подходишь ли ты программе.</p>'
     coverage = (program.get("coverage") or {}).get("note") or {}
     if coverage.get("ru"):
         body += f'<section><h2>Финансирование и расходы</h2><p>{esc(coverage["ru"])}</p></section>'
@@ -224,8 +232,8 @@ def catalog_html(programs, countries, country_pages=(), topic_pages=()):
     body = '<h1>Университеты и стипендии за рубежом</h1><p class="intro">Программы для поступления после школы: условия, документы, финансирование и официальные источники. Каталог открыт без анкеты и регистрации.</p>'
     body += f'<p class="meta">Программ в каталоге: {len(programs)}. Соответствие требованиям зависит от твоей анкеты.</p><p><a class="primary" href="../#profile">Проверить, куда могу подать</a></p>'
     if topic_pages:
-        body += '<nav class="countries" aria-label="Подборки">' + ''.join(f'<a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a>' for slug in topic_pages) + '</nav>'
-    body += '<nav class="countries" aria-label="Страны">' + ''.join(f'<a href="#country-{esc(code)}">{esc(countries.get(code, code))}</a>' for code in ordered) + '</nav>'
+        body += '<nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a>' for slug in topic_pages) + '</nav>'
+    body += '<nav class="country-grid" aria-label="Страны">' + ''.join(f'<a href="#country-{esc(code)}"><span>{esc(countries.get(code, code))}</span><b>{len(groups[code])}</b></a>' for code in ordered) + '</nav>'
     for code in ordered:
         body += f'<section id="country-{esc(code)}"><h2>{esc(countries.get(code, code))}</h2>'
         if code in country_pages:
@@ -377,7 +385,7 @@ def program_rows(programs, countries, today, show_country):
         facts.append(f'подача до <time datetime="{closes}">{ru_date(closes)}</time>' if closes else "срок уточняется")
         if show_country:
             facts.insert(0, esc(countries.get(program.get("hostCountry"), program.get("hostCountry") or "")))
-        rows += f'<li><a href="../{esc(program_path(program))}">{esc(program_name(program))}</a><br><span class="meta">{" · ".join(facts)}</span></li>'
+        rows += f'<li><a href="../{esc(program_path(program))}"><b>{esc(program_name(program))}</b><span class="meta">{" · ".join(facts)}</span></a></li>'
     return rows + '</ul>'
 
 
@@ -399,7 +407,7 @@ def country_html(code, programs, countries, today, topic_pages):
     body += '<p><a class="primary" href="../#profile">Проверить по моей анкете</a></p>'
     body += f'<section><h2>Программы {esc(where)}</h2>' + program_rows(sorted(programs, key=by_name), countries, today, False) + '</section>'
     if topic_pages:
-        body += '<section><h2>Подборки по всем странам</h2><ul>' + ''.join(f'<li><a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a></li>' for slug in topic_pages) + '</ul></section>'
+        body += '<section><h2>Подборки по всем странам</h2><nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a>' for slug in topic_pages) + '</nav></section>'
     body += '<section class="next"><h2>Что проверить дальше</h2><p>Гражданство, страну и годы школы, возраст, оценки и экзамены. Заполни анкету: Nerio покажет, какие условия подходят, а что нужно уточнить.</p><a class="primary" href="../#profile">Открыть анкету Nerio</a></section>'
     return page(title + " — Nerio", description, country_path(code), body, [("Nerio", ORIGIN + "/"), ("Страны", ORIGIN + "/countries/"), (country, ORIGIN + "/" + country_path(code))])
 
@@ -407,9 +415,9 @@ def country_html(code, programs, countries, today, topic_pages):
 def countries_index_html(groups, countries, topic_pages):
     ordered = sorted(groups, key=lambda code: countries.get(code, code))
     body = '<h1>Учёба за рубежом по странам</h1><p class="intro">Университеты и стипендии для поступления после школы, собранные по странам: финансирование и сроки подачи по официальным источникам.</p>'
-    body += '<ul class="program-list">' + ''.join(f'<li><a href="{esc(country_path(code).split("/", 1)[1])}">{esc(countries.get(code, code))}</a> <span class="meta">· программ: {len(groups[code])}</span></li>' for code in ordered) + '</ul>'
+    body += '<nav class="country-grid" aria-label="Страны">' + ''.join(f'<a href="{esc(country_path(code).split("/", 1)[1])}"><span>{esc(countries.get(code, code))}</span><b>{len(groups[code])}</b></a>' for code in ordered) + '</nav>'
     if topic_pages:
-        body += '<section><h2>Подборки</h2><ul>' + ''.join(f'<li><a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a></li>' for slug in topic_pages) + '</ul></section>'
+        body += '<section><h2>Подборки</h2><nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a>' for slug in topic_pages) + '</nav></section>'
     body += '<p><a href="../programs/">Все программы одним списком</a></p>'
     return page("Учёба за рубежом по странам — Nerio", "Университеты и стипендии за рубежом по странам: финансирование и сроки подачи по официальным источникам. Бесплатно, без регистрации.", "countries/", body, [("Nerio", ORIGIN + "/"), ("Страны", ORIGIN + "/countries/")])
 
@@ -431,7 +439,7 @@ def topic_html(slug, programs, countries, today, topic_pages):
     body += program_rows(programs, countries, today, True)
     others = [other for other in topic_pages if other != slug]
     if others:
-        body += '<section><h2>Другие подборки</h2><ul>' + ''.join(f'<li><a href="{esc(other)}.html">{esc(TOPICS[other]["short"])}</a></li>' for other in others) + '</ul></section>'
+        body += '<section><h2>Другие подборки</h2><nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="{esc(other)}.html">{esc(TOPICS[other]["short"])}</a>' for other in others) + '</nav></section>'
     body += '<p><a href="../countries/">Программы по странам</a></p>'
     return page(topic["title"] + " — Nerio", description, topic_path(slug), body, [("Nerio", ORIGIN + "/"), ("Программы", ORIGIN + "/programs/"), (topic["short"], ORIGIN + "/" + topic_path(slug))])
 

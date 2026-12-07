@@ -13,9 +13,10 @@
 - В `.vercelignore` (каталог `nerio-deploy`) добавить `/cloudflare`, `/wrangler.jsonc`, `/_headers`, `/.wrangler`.
 - `www.nerio.study` — в том же проекте с переходом 308 на `nerio.study`, в Spaceship CNAME `www` →
   `369693b1611d90c8.vercel-dns-017.com`.
-- Вместе с перенаправлением старого адреса поправить `vercel.json`: правила для `kuda-podat` и `where-can-i-apply`
-  ведут на `nerio-app.vercel.app` (получится двойной переход), а `/index.html → /` ограничен тем же старым хостом,
-  поэтому `nerio.study/index.html` отдаёт 200 вторым адресом главной.
+- 07.12.2026 `vercel.json` поправлен: старые `kuda-podat` и `where-can-i-apply` ведут сразу на `nerio.study`,
+  `/index.html → /` действует и на `nerio.study`.
+- Вместе с перенаправлением старого адреса поменять ответ в `faq.html` про записи со старого адреса: он ведёт на
+  `nerio-app.vercel.app/#route/files` за резервной копией, после перенаправления эта ссылка копию не отдаст.
 
 **Что нужно человеку.** Сайт открывается на своём домене с Cloudflare, вход и ИИ работают как раньше, Мурод видит посещения.
 

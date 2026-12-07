@@ -7,19 +7,19 @@
     {
       "source": "/",
       "has": [{ "type": "host", "value": "(?:kuda-podat|where-can-i-apply)\\.vercel\\.app" }],
-      "destination": "https://nerio-app.vercel.app/",
+      "destination": "https://nerio.study/",
       "permanent": true
     },
     {
       "source": "/programs/:path*",
       "has": [{ "type": "host", "value": "(?:kuda-podat|where-can-i-apply)\\.vercel\\.app" }],
-      "destination": "https://nerio-app.vercel.app/programs/:path*",
+      "destination": "https://nerio.study/programs/:path*",
       "permanent": true
     },
     {
       "source": "/:section(countries|topics)/:path*",
       "has": [{ "type": "host", "value": "(?:kuda-podat|where-can-i-apply)\\.vercel\\.app" }],
-      "destination": "https://nerio-app.vercel.app/:section/:path*",
+      "destination": "https://nerio.study/:section/:path*",
       "permanent": true
     },
     {
@@ -30,18 +30,18 @@
     {
       "source": "/:page(faq|privacy|glossary|opportunities).html",
       "has": [{ "type": "host", "value": "(?:kuda-podat|where-can-i-apply)\\.vercel\\.app" }],
-      "destination": "https://nerio-app.vercel.app/:page.html",
+      "destination": "https://nerio.study/:page.html",
       "permanent": true
     },
     {
       "source": "/sitemap.xml",
       "has": [{ "type": "host", "value": "(?:kuda-podat|where-can-i-apply)\\.vercel\\.app" }],
-      "destination": "https://nerio-app.vercel.app/sitemap.xml",
+      "destination": "https://nerio.study/sitemap.xml",
       "permanent": true
     },
     {
       "source": "/index.html",
-      "has": [{ "type": "host", "value": "nerio-app.vercel.app" }],
+      "has": [{ "type": "host", "value": "(?:nerio-app\\.vercel\\.app|(?:www\\.)?nerio\\.study)" }],
       "destination": "/",
       "permanent": true
     },

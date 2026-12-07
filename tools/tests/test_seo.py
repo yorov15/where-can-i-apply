@@ -163,6 +163,15 @@ class FactsTest(unittest.TestCase):
         self.assertLess(page.index('<h1>'),lead);self.assertLess(lead,page.index('class="notice"'))
         self.assertIn('По данным Nerio, проверенным 3 сентября 2026',self.lead(p))
 
+    def test_facts_card_states_only_a_confirmed_open_deadline(self):
+        card=lambda p:re.search(r'<dl class="facts">(.*?)</dl>',self.html(p)).group(1)
+        confirmed=card(self.make())
+        self.assertIn('<dt>Страна</dt><dd>Китай</dd>',confirmed)
+        self.assertIn('<dt>Деньги</dt><dd>Возможно полное покрытие учёбы и проживания</dd>',confirmed)
+        self.assertIn('<time datetime="2027-01-22">22 января 2027</time>',confirmed)
+        for deadline in [None,{'opens':None,'closes':'2027-01-22','confidence':'expected'},{'opens':None,'closes':'2026-11-29','confidence':'confirmed'}]:
+            self.assertIn('<dt>Подать до</dt><dd>уточняется</dd>',card(self.make(deadline=deadline)))
+
     def test_opened_round_shows_only_the_closing_date(self):
         d=self.description(self.make(deadline={'opens':'2026-10-01','closes':'2027-01-22','confidence':'confirmed'}))
         self.assertIn('подача до 22 января 2027',d);self.assertNotIn('октября',d)

@@ -52,7 +52,7 @@ test('на всех страницах одни и те же четыре вкл
   for (const page of ['index', 'faq', 'glossary', 'opportunities', 'privacy', '404']) {
     const html = readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8');
     const bar = html.slice(html.indexOf('<nav id="tabbar"') < 0 ? html.indexOf('<nav class="tabbar"') : html.indexOf('<nav id="tabbar"')).split('</nav>')[0];
-    const tabs = [...bar.matchAll(/<a class="tab"[^>]*href="([^"]+)"[^>]*>.*?<\/a>/gs)].map(([all, href]) => [href.replace(/^(\/|index\.html)/, ''), all.replace(/<[^>]+>/g, '').trim()]);
+    const tabs = [...bar.matchAll(/<a class="tab"[^>]*href="([^"]+)"[^>]*>.*?<\/a>/gs)].map(([all, href]) => [href.replace(/^(\.\/|\/|index\.html)/, ''), all.replace(/<[^>]+>/g, '').trim()]);
     assert.deepEqual(tabs, [['#today', 'Главная'], ['#programs', 'Программы'], ['#plan', 'План'], ['#nero', 'Nero']], page);
     assert.ok(/<a class="me-link"[^>]*href="[^"]*#me"[^>]*aria-label="Я/.test(html), page);
     assert.ok(!/help-link|ai-fab/.test(html), page);
