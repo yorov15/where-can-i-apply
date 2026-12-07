@@ -163,6 +163,8 @@ def index_entry(program: dict) -> dict:
         # Тексты условий уехали в details.json. Здесь остаётся только то,
         # что нужно свёрнутой карточке и сводке.
         "workaroundFields": workaround_fields(program),
+        # Женский вуз: без этого правила программа вышла бы «Подходишь» кому угодно.
+        **({"womenOnly": True} if program.get("womenOnly") else {}),
         # Метка «Документы» на свёрнутой карточке: сами документы лежат в
         # условиях, а метке нужен только факт, что они есть.
         "hasDocuments": any(

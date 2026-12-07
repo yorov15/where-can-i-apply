@@ -31,7 +31,11 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают: требований к стране школы на страницах приёма нет"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "askBelow": 12
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
@@ -221,6 +225,12 @@
       "evidence": "19 Supporting Documents for Other Activities Certificate Holder Certificate Holder",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Министерство образования Кореи пишет в своём FAQ, что иностранец должен иметь больше двенадцати лет школы. В Таджикистане школа одиннадцатилетняя. Засчитают ли такой аттестат, источник не говорит: спроси вуз или посольство до подачи.",
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "field": "schoolYears",
+      "kind": "note"
     }
   ],
   "deadline": {

@@ -34,7 +34,11 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают: требований к стране школы на страницах нет"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have graduated or be scheduled from a 12-year standard education curriculum",
+      "askBelow": 12
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,

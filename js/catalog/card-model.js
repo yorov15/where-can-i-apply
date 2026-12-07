@@ -43,7 +43,7 @@ export function notLimitedItems(program, fields, notes) {
 // PROGRAM_SIDE_STATES в wording.js: там — «человеку делать нечего», и
 // минимумов по частям экзамена в том списке нет, потому что свои баллы
 // человек как раз сверить может.
-const SAYS_STATES = new Set(['not-measured', 'by-institution', 'missing-rule', 'parts-unknown']);
+const SAYS_STATES = new Set(['not-measured', 'by-institution', 'missing-rule', 'parts-unknown', 'ask-school']);
 
 // К лёгкой записи программы подмешиваются её условия. Пока файл не приехал,
 // textConditions остаётся undefined, и карточка знает, что программу ещё не

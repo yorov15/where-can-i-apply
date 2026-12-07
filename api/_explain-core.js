@@ -22,7 +22,7 @@ export const LIMITS = {
   cacheTtlMs: 24 * 60 * 60 * 1000,
 };
 
-const FIELDS = new Set(['citizenship', 'schoolCountry', 'schoolYears', 'graduationYear', 'age', 'gpa', 'language']);
+const FIELDS = new Set(['citizenship', 'schoolCountry', 'schoolYears', 'graduationYear', 'age', 'gpa', 'language', 'exam', 'gender']);
 const STATUSES = new Set(['fail', 'unknown']);
 const WHY = new Set(['no-dates', 'cycle-guessed', 'asof-unknown', 'unconfirmed']);
 const TEST_CODE = /^[A-Z0-9_]{2,20}$/;
@@ -47,8 +47,9 @@ function cleanOptions(list) {
   const out = [];
   for (const item of list) {
     if (!item || typeof item !== 'object') return null;
-    if (typeof item.test !== 'string' || !TEST_CODE.test(item.test) || !isNum(item.min)) return null;
-    out.push({ test: item.test, min: item.min });
+    // Порога у экзамена может не быть: тогда называем только сам экзамен.
+    if (typeof item.test !== 'string' || !TEST_CODE.test(item.test) || (item.min != null && !isNum(item.min))) return null;
+    out.push({ test: item.test, min: item.min ?? null });
   }
   return out;
 }
@@ -138,7 +139,7 @@ export const SYSTEM_PROMPT = `Ты — помощник сайта «Nerio». С
 const KIND = { must: 'обязательно', workaround: 'обходной путь', money: 'деньги', steps: 'как подавать', note: 'заметка' };
 const FIELD_NAME = {
   citizenship: 'гражданство', schoolCountry: 'страна школы', schoolYears: 'годы школы',
-  graduationYear: 'год выпуска', age: 'возраст', gpa: 'средний балл', language: 'язык',
+  graduationYear: 'год выпуска', age: 'возраст', gpa: 'средний балл', language: 'язык', exam: 'экзамен',
 };
 
 export function verdictWord(reasons) {

@@ -39,6 +39,12 @@ export function evaluate(profile, program, today = null) {
     ...fn(profile, program.eligibility?.[field] ?? null, ctx),
   }));
 
+  // Пол анкета не спрашивает, поэтому женский вуз не может дать «Подходишь»:
+  // условие остаётся видимым, а проверяет его сам человек.
+  if (program.womenOnly) {
+    results.push({ field: 'gender', status: 'unknown', code: 'gender.women-only', params: {} });
+  }
+
   const fails = results.filter((x) => x.status === 'fail');
   const unknowns = results.filter((x) => x.status === 'unknown');
 

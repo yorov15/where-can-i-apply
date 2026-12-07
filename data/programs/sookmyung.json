@@ -42,7 +42,8 @@
     },
     "schoolYears": {
       "notMeasured": true,
-      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "askBelow": 12
     },
     "graduationYear": {
       "notMeasured": true,
@@ -289,5 +290,8 @@
     ],
     "lastVerified": "2026-12-02",
     "humanChecked": false
+  },
+  "womenOnly": {
+    "evidence": "1. Female students whose parents both hold foreign nationalities"
   }
 }

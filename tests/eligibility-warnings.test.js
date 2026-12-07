@@ -1,0 +1,56 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { evaluate } from '../js/catalog/verdict.js';
+import { headline, bucketOf, reasonText } from '../js/catalog/wording.js';
+import { validateRequest } from '../api/_explain-core.js';
+
+const read = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
+const index = read('index.json');
+const byId = (id) => index.programs.find((p) => p.id === id);
+const me = {
+  citizenship: 'TJ', schoolCountry: 'TJ', schoolYears: 11, graduationYear: 2027, birthDate: '2009-03-01',
+  gpa: { value: 4.7, scale: 'TJ_5' }, languageTests: [{ test: 'IELTS', score: 6.5 }], exams: [{ test: 'SAT', score: 1400 }],
+};
+const today = '2026-12-07';
+const WOMEN = ['barnard-college', 'bryn-mawr-college', 'ewha', 'mount-holyoke-college', 'smith-college', 'sookmyung', 'wellesley-college'];
+
+test('женский вуз никогда не «Подходишь», и это сказано в заголовке', () => {
+  for (const id of WOMEN) {
+    const program = byId(id);
+    const verdict = evaluate(me, program, today);
+    assert.notEqual(verdict.status, 'yes', id);
+    assert.ok(verdict.reasons.some((r) => r.code === 'gender.women-only'), id);
+    assert.notEqual(bucketOf(verdict), 'likely', id);
+    if (verdict.status !== 'no') assert.match(headline(verdict, program), /^Женский вуз/, id);
+  }
+  assert.deepEqual(index.programs.filter((p) => p.womenOnly).map((p) => p.id).sort(), WOMEN);
+});
+
+test('11 лет школы там, где источник называет 12: «спроси», а не «похоже, можно»', () => {
+  for (const id of ['kaist', 'snu-korea', 'yonsei', 'washu', 'um-malaya', 'nucb', 'chung-ang']) {
+    const program = byId(id);
+    const verdict = evaluate(me, program, today);
+    const reason = verdict.reasons.find((r) => r.field === 'schoolYears');
+    assert.equal(reason?.code, 'schoolYears.ask-school', id);
+    assert.equal(bucketOf(verdict), verdict.status, id);
+    assert.match(reasonText(reason).detail, /не отказ/);
+    const twelve = evaluate({ ...me, schoolYears: 12 }, program, today);
+    assert.ok(!twelve.reasons.some((r) => r.field === 'schoolYears'), id);
+  }
+});
+
+test('объяснялка принимает причины по экзамену и женскому вузу', () => {
+  const details = read('details.json');
+  for (const id of ['barnard-college', 'kaist']) {
+    const program = byId(id);
+    const { reasons } = evaluate({ ...me, exams: [] }, program, today);
+    const got = validateRequest({ programId: id, reasons }, index, details);
+    assert.equal(got.ok, true, id);
+  }
+  for (const program of index.programs) {
+    const { reasons } = evaluate({ ...me, exams: [], languageTests: [] }, program, today);
+    if (reasons.length > 8) continue;
+    assert.equal(validateRequest({ programId: program.id, reasons }, index, details).ok, true, program.id);
+  }
+});

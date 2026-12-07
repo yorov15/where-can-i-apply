@@ -31,6 +31,7 @@ const examOptions = (options) => joinOr(examItems(options));
 const TITLE = {
   citizenship: 'Гражданство', schoolCountry: 'Страна школы', schoolYears: 'Школа',
   graduationYear: 'Год выпуска', age: 'Возраст', gpa: 'Средний балл', language: 'Язык', exam: 'Экзамен',
+  gender: 'Кто может подать',
 };
 // «требование к …»
 const TO = {
@@ -125,6 +126,14 @@ function generic(field, state) {
 }
 
 const SPECIAL = {
+  'gender.women-only': () => ({
+    short: 'это женский вуз',
+    detail: 'Это женский вуз: кого именно он принимает, сказано в его условиях. Анкета пол не спрашивает, поэтому это сайт за тебя не проверяет.',
+  }),
+  'schoolYears.ask-school': ({ need, mine }) => ({
+    short: `спросить, засчитают ли ${mine} лет школы`,
+    detail: `Источник пишет про ${need} лет школы, а у тебя ${mine}. Это не отказ: засчитают ли твой аттестат, решает вуз. Напиши в приёмную комиссию до подачи и оплаты взноса.`,
+  }),
   'citizenship.denied': () => ({
     short: 'не принимает граждан твоей страны',
     detail: 'Программа не принимает граждан твоей страны.',
@@ -281,6 +290,7 @@ const stateOf = (reason) => reason.code.split('.')[1];
 export function orderReasons(reasons) {
   const rank = (r) => {
     if (r.status === 'fail') return 0;
+    if (r.field === 'gender') return 0.5;
     if (USER_SIDE_STATES.has(stateOf(r))) return 1;
     return PROGRAM_SIDE_STATES.has(stateOf(r)) ? 3 : 2;
   };
@@ -303,6 +313,7 @@ export function headline(verdict, program) {
   }
   const more = ordered.length - 1;
   const tail = more > 0 ? ` и ещё ${more}` : '';
+  if (first.field === 'gender') return `Женский вуз: анкета это не проверяет${tail}`;
   const lead = programSideOnly(verdict) ? 'Похоже, можно' : 'Можно, но сначала';
   return `${lead}: ${text.short}${tail}`;
 }

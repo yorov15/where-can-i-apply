@@ -36,7 +36,8 @@
     },
     "schoolYears": {
       "notMeasured": true,
-      "evidence": "Undergraduate Freshman Applicants Those who are graduates (or expected graduates) of high school or those with an equivalent educational background."
+      "evidence": "Undergraduate Freshman Applicants Those who are graduates (or expected graduates) of high school or those with an equivalent educational background.",
+      "askBelow": 12
     },
     "graduationYear": {
       "notMeasured": true,
@@ -103,6 +104,12 @@
       "evidence": "Contact Information http://oia.sogang.ac.kr/enter/html/admission/guide.asp applysogang@sogang.ac.kr",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Министерство образования Кореи пишет в своём FAQ, что иностранец должен иметь больше двенадцати лет школы. В Таджикистане школа одиннадцатилетняя. Засчитают ли такой аттестат, источник не говорит: спроси вуз или посольство до подачи.",
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "field": "schoolYears",
+      "kind": "note"
     }
   ],
   "deadline": {

@@ -52,6 +52,14 @@ def validate_program(
     for extra in sorted(set(eligibility) - set(FIELDS)):
         problems.append(f"лишнее поле в eligibility: {extra}")
 
+    women = program.get("womenOnly")
+    if women is not None:
+        quote = women.get("evidence") if isinstance(women, dict) else None
+        if not quote:
+            problems.append("womenOnly: нет цитаты из источника")
+        elif normalize(quote) not in haystack:
+            problems.append(f"womenOnly: цитата не найдена в тексте источника — {quote!r}")
+
     for field in FIELDS:
         rule = eligibility.get(field)
         if rule is None:
@@ -61,6 +69,13 @@ def validate_program(
                     "нужно правило или явное «ограничения нет» с цитатой"
                 )
             continue
+
+        if "askBelow" in rule:
+            years = rule["askBelow"]
+            if field != "schoolYears" or rule.get("notMeasured") is not True:
+                problems.append(f"{field}: askBelow бывает только у schoolYears с notMeasured")
+            elif not isinstance(years, int) or not 10 <= years <= 14:
+                problems.append(f"{field}: askBelow — число лет школы, а не {years!r}")
 
         if rule.get("noLimit") is True:
             problems.extend(_check_absence(field, rule))

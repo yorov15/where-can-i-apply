@@ -104,8 +104,14 @@ export function checkSchoolYears(profile, rule, ctx) {
   if (!rule) return r('unknown', 'schoolYears.missing-rule');
   if (noLimit(rule)) return r('pass');
   if (delegated(rule)) return r('unknown', 'schoolYears.by-institution');
-  if (notMeasured(rule)) return r('unknown', 'schoolYears.not-measured');
+  // askBelow: источник называет, сколько лет школы ждёт, но засчитают ли
+  // более короткую, решает вуз. Это не отказ и не «программа числа не называет».
+  if (notMeasured(rule) && rule.askBelow == null) return r('unknown', 'schoolYears.not-measured');
   if (profile.schoolYears == null) return r('unknown', 'schoolYears.no-value');
+  if (rule.askBelow != null) {
+    if (profile.schoolYears >= rule.askBelow) return r('pass');
+    return r('unknown', 'schoolYears.ask-school', { need: rule.askBelow, mine: profile.schoolYears });
+  }
   if (rule.min == null) return r('pass');
   if (profile.schoolYears < rule.min) {
     return r('fail', 'schoolYears.below-min', { min: rule.min, mine: profile.schoolYears });
