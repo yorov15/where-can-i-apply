@@ -147,6 +147,11 @@ export function nowCard(model, props) {
   card.append(el('p', 'today-tag', step?.kind === 'document' ? 'Следующее дело · документ' : 'Следующее дело'));
   card.append(el('h3', 'today-now-title', step?displayTitle(step):label.title));
   if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
+  if(step?.kind==='apply'){
+    // «Подать заявку» не должно читаться так, будто документы уже не нужны.
+    const left=props.route.steps.filter(item=>!item.done&&item.phase==='docs'&&item.programIds?.some(id=>step.programIds?.includes(id))).length;
+    if(left)card.append(el('p','route-detail',`Сначала собери документы: не отмечено ${left}. Они в «Плане».`));
+  }
   const how=step?howBlock(step):null;
   if(how)card.append(how);
   if(label.context)card.append(el('p','route-detail',`Работа: ${label.context}`));

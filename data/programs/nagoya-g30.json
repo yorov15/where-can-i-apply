@@ -32,8 +32,9 @@
       "note": "страна школы не ограничена: подходит школа любой страны"
     },
     "schoolYears": {
-      "min": 12,
-      "evidence": "The applicant has completed, or is expected to complete, a 12 -year curriculum by September 30, 2027, in an education institution located in a foreign country"
+      "notMeasured": true,
+      "evidence": "The applicant has completed, or is expected to complete, a 12 -year curriculum by September 30, 2027, in an education institution located in a foreign country",
+      "askBelow": 12
     },
     "graduationYear": {
       "notMeasured": true,

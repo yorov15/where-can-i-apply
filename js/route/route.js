@@ -258,6 +258,11 @@ function inquirySteps({ program, gaps, profile, conditions, page }) {
 const DOCS_FALLBACK = 'Запросить список документов на странице приёма';
 const MONEY_FALLBACK = 'Уточнить плату за подачу на странице приёма';
 
+// Что присылают уже зачисленные: в декабре это не дело и срок подачи к нему
+// не относится, поэтому такие бумаги уходят в «После подачи».
+export const AFTER_ADMISSION = /только для зачисленн|всем зачисленным|^после зачисления|после зачисления досыла|после выпуска нужно дослать|поступающий обязан прислать до конца|итоговый (?:табель|транскрипт)[^.]{0,40}(?:после (?:окончания|зачисления)|в июне|как только)/iu;
+const docPhase = (condition) => (AFTER_ADMISSION.test(condition.ru) ? 'after' : 'docs');
+
 // Документы: по шагу на условие, один и тот же текст — одна галочка.
 // null — условия ещё не приехали. Врать «документов нет» нельзя, а
 // перезапросить их может только UI: ждём его и шагов не строим.
@@ -267,7 +272,7 @@ function documentSteps({ program, conditions, documents: library, page }) {
   if (documents.length) {
     return documents.filter((condition) => !condition.test).flatMap((condition) => {
       if (!condition.doc) return [{ ...makeStep(program, {
-        phase: 'docs',
+        phase: docPhase(condition),
         kind: 'document',
         title: condition.ru,
         detail: 'Это пункт из списка документов программы. Выясни, кто готовит бумагу (ты, школа или учитель), и попроси заранее.',
@@ -427,8 +432,8 @@ const isNamedDocument = (step) => step.kind === 'document' && !NOT_NOW.test(step
 
 // Что можно ставить на Главную как дело. Обходные пути (inquiry без глагола)
 // и сведения остаются в полном плане.
-export const isTask = (step) => WEEK_ACTION.test(step.title)
-  || (step.kind !== 'inquiry' && !(step.kind === 'document' && INFO.test(displayTitle(step))));
+export const isTask = (step) => step.phase !== 'after' && (WEEK_ACTION.test(step.title)
+  || (step.kind !== 'inquiry' && !(step.kind === 'document' && INFO.test(displayTitle(step)))));
 
 // goals — только те, куда заявка ещё не подана.
 export function weekOf(steps, goals, today = null) {
@@ -441,7 +446,7 @@ export function weekOf(steps, goals, today = null) {
   ordered.forEach((goal, order) => {
     // У маршрута одной программы programIds нет: все шаги её.
     const own = open.filter((step) => !step.programIds || step.programIds.includes(goal.id));
-    const paper = own.filter((step) => step.kind !== 'apply' && step.kind !== 'test');
+    const paper = own.filter((step) => step.kind !== 'apply' && step.kind !== 'test' && step.phase !== 'after');
     const actions = paper.filter(isAction);
     const named = actions.some((step) => step.kind === 'document') ? [] : paper.filter(isNamedDocument);
     const tasks = [...actions, ...named].sort(byPhase);

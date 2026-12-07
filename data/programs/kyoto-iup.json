@@ -40,8 +40,9 @@
       "note": "страна школы не ограничена: подходит школа любой страны"
     },
     "schoolYears": {
-      "min": 12,
-      "evidence": "Have completed or be expected to complete at least 12 years of primary to secondary education, or less than 12 years of formal education that is recognized as equivalent by the Japanese Ministry of Education, Culture, Sports, Science and Technology (MEXT)"
+      "notMeasured": true,
+      "evidence": "Have completed or be expected to complete at least 12 years of primary to secondary education, or less than 12 years of formal education that is recognized as equivalent by the Japanese Ministry of Education, Culture, Sports, Science and Technology (MEXT)",
+      "askBelow": 12
     },
     "graduationYear": {
       "notMeasured": true,
