@@ -32,11 +32,9 @@
       "note": "Страну школы не ограничивают: страница приёма говорит о не-ЕС студентах в целом, списка стран нет. Смотрели страницу приёма для не-ЕС и страницу платы."
     },
     "schoolYears": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-12-01",
-      "note": "Число лет школы не названо: на снятых страницах нет требований к аттестату, только общие разделы о поступлении. 11-летнюю школу уточнять в приёмной."
+      "notMeasured": true,
+      "evidence": "conseguito con almeno 12 anni di scolarità",
+      "askBelow": 12
     },
     "graduationYear": {
       "noLimit": true,
@@ -110,6 +108,12 @@
       "evidence": "inserire la domanda digitale di PRE-ISCRIZIONE ad un corso di laurea UNIUD per l'anno accademico 2027/2028 entro e non oltre il 16 agosto 2027",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Общее правило Италии для иностранцев (циркуляр на портале Universitaly, 2026/2027): аттестат получают не меньше чем после 12 лет учёбы. В Таджикистане школа одиннадцатилетняя: спроси вуз, чем добрать год, до подачи.",
+      "evidence": "conseguito con almeno 12 anni di scolarità",
+      "field": "schoolYears",
+      "kind": "note"
     }
   ],
   "deadline": {
@@ -140,6 +144,10 @@
       {
         "url": "https://www.uniud.it/it/international-area/studenti-internazionali/ammissione-non-ue/prima-arrivo/visto-per-studio",
         "contentHash": "sha256:da12fc8bd594bf3bec611d9767f3595e33c88bb4ef8a42b3f2d5c3940ec37163"
+      },
+      {
+        "url": "https://universitaly-private.cineca.it/uploads/universitaly-pubblico/Circolare_2026-2027_studenti_internazionali.pdf",
+        "contentHash": "sha256:0e688c8df57d90cabe6fefaad9e4349d1ae0dae9d310b7cfd35fcd8aad358bd7"
       }
     ],
     "lastVerified": "2026-12-02",

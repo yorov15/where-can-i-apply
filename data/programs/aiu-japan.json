@@ -36,7 +36,11 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают: принимают аттестаты из любой страны"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The International Examination is designed for applicants who have completed a 12-year school education program, either in Japan or abroad.",
+      "askBelow": 12
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,

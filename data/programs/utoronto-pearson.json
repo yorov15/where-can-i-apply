@@ -64,22 +64,26 @@
       "anyOf": [
         {
           "test": "IELTS",
-          "min": 6.5
+          "min": 6.5,
+          "parts": true
         },
         {
           "test": "TOEFL_IBT",
           "min": 89,
-          "evidence": "the minimum requirement is a total score of 89 with 22 in each of Speaking and Writing"
+          "evidence": "the minimum requirement is a total score of 89 with 22 in each of Speaking and Writing",
+          "parts": true
         },
         {
           "test": "TOEFL_IBT_2026",
           "min": 4.5,
-          "evidence": "The minimum requirement is an overall score of 4.5 with 4.5 in Writing and 4.0 in Speaking."
+          "evidence": "The minimum requirement is an overall score of 4.5 with 4.5 in Writing and 4.0 in Speaking.",
+          "parts": true
         },
         {
           "test": "DUOLINGO",
           "min": 120,
-          "evidence": "The minimum requirement for tests completed on or after July 1st, 2024 is an overall score of 120 with a score of 120 in Production."
+          "evidence": "The minimum requirement for tests completed on or after July 1st, 2024 is an overall score of 120 with a score of 120 in Production.",
+          "parts": true
         }
       ],
       "evidence": "The minimum requirement is an overall band of 6.5, with no band below 6.0."

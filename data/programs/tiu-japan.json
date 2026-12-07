@@ -36,7 +36,11 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают; отдельные правила есть только для выпускников школ в Японии и Китае по составу документов"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Students from certain countries with an 11-year curriculum are eligible to apply to TIU E-Track only after obtaining additional education as per the Japanese Ministry of Education's (MEXT) regulations*.",
+      "askBelow": 12
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,

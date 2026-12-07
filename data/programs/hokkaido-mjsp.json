@@ -35,8 +35,9 @@
       "note": "страна школы не ограничена: подходит школа любой страны"
     },
     "schoolYears": {
-      "min": 11,
-      "evidence": "deemed to be equivalent to 11 years or more of school education completed in that country"
+      "notMeasured": true,
+      "evidence": "deemed to be equivalent to 11 years or more of school education completed in that country",
+      "askBelow": 12
     },
     "graduationYear": {
       "maxRelative": "applicationYear",

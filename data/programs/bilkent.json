@@ -62,7 +62,8 @@
       "anyOf": [
         {
           "test": "IELTS",
-          "min": 6.5
+          "min": 6.5,
+          "parts": true
         },
         {
           "test": "TOEFL_IBT",

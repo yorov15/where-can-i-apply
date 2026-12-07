@@ -32,11 +32,9 @@
       "note": "Страну школы не ограничивают: страницы приёма и цен говорят об иностранных студентах в целом, списка стран нет. Смотрели Admissions info и две страницы платы."
     },
     "schoolYears": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-12-01",
-      "note": "Число лет школы не названо: на снятых страницах нет требований к аттестату, только общие разделы о документах. 11-летнюю школу уточнять в приёмной."
+      "notMeasured": true,
+      "evidence": "conseguito con almeno 12 anni di scolarità",
+      "askBelow": 12
     },
     "graduationYear": {
       "noLimit": true,
@@ -138,6 +136,12 @@
       "evidence": "For courses taught in English applicants can upload one of the following certificates (not mandatory): Cambridge, IELTS, TOEFL. Do not upload MOI certificates. For courses taught in Italian applicants must upload an official certificate of Italian proficiency at level min. B2. Make sure you have filled in all the mandatory fields and upload all the relevant documents. If even one mandatory document is missing, the application will be rejected. If you are still studying or waiting for your final qualification, provisional documents can be uploaded, but the official/final version is required at the moment of the final enrolment.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Общее правило Италии для иностранцев (циркуляр на портале Universitaly, 2026/2027): аттестат получают не меньше чем после 12 лет учёбы. В Таджикистане школа одиннадцатилетняя: спроси вуз, чем добрать год, до подачи.",
+      "evidence": "conseguito con almeno 12 anni di scolarità",
+      "field": "schoolYears",
+      "kind": "note"
     }
   ],
   "deadline": {
@@ -176,6 +180,10 @@
       {
         "url": "https://international.unicam.it/admissions/how-to-prepare",
         "contentHash": "sha256:c11d6447cbcaeea968e8d4b56c792326270ce12feda53793442d0a7235680725"
+      },
+      {
+        "url": "https://universitaly-private.cineca.it/uploads/universitaly-pubblico/Circolare_2026-2027_studenti_internazionali.pdf",
+        "contentHash": "sha256:0e688c8df57d90cabe6fefaad9e4349d1ae0dae9d310b7cfd35fcd8aad358bd7"
       }
     ],
     "lastVerified": "2026-12-02",

@@ -35,11 +35,9 @@
       "note": "Страна школы сама по себе вход не закрывает: отказа по стране не названо. В таблице зачисления по странам Таджикистана нет, для стран вне списка вуз даёт глобальные строки IB и A-Level; это условие «уточни или подавай через IB/A-Level», а не запрет. Смотрели страницы требований, PDF «Undergraduate admission by country» и пути поступления."
     },
     "schoolYears": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-30",
-      "note": "Число лет школы вуз числом не задаёт: требования выражены баллами по квалификации и предметными prerequisites. Про 11-летнюю школу ничего не сказано — уточнять. Смотрели страницы требований, подачи и PDF по странам."
+      "notMeasured": true,
+      "evidence": "Global / IB International Baccalaureate (IB) Diploma Minimum total score of 25",
+      "askBelow": 12
     },
     "graduationYear": {
       "noLimit": true,

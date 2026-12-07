@@ -37,7 +37,11 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают: принимают аттестаты разных систем, требований к стране школы нет"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Have completed a standard 11-year education in one of the designated curriculums of countries specified by MEXT e.g., Belarus, Kazakhstan, Myanmar, Peru, Russia, Sudan, Ukraine, Uzbekistan",
+      "askBelow": 12
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,

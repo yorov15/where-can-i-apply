@@ -39,11 +39,9 @@
       "note": "Страна школы вход не закрывает: LSE смотрит квалификацию, а не страну. Для Таджикистана есть отдельная страница, где сказано, что школьный аттестат напрямую не принимают и надо смотреть альтернативы, — но это про квалификацию, а не запрет страны."
     },
     "schoolYears": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-30",
-      "note": "Числа лет школы LSE не называет (ни 11, ни 12): решает квалификация. Таджикский аттестат 11-летней школы напрямую не принимается — путь идёт через принимаемые альтернативы (AP, International Foundation Programme британского вуза, год учёбы в вузе), поэтому точный случай надо уточнять в приёмной."
+      "notMeasured": true,
+      "evidence": "The Certificate of Completed Secondary Education isn't acceptable as an entry qualification for LSE. Please view information on other accepted international qualifications for alternative options.",
+      "askBelow": 12
     },
     "graduationYear": {
       "noLimit": true,

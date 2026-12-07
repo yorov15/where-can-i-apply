@@ -42,11 +42,9 @@
       "note": "Страна школы сама по себе вход не закрывает: требования к квалификации смотрят по стране, страницы Таджикистана нет, но отказа по стране нет — эквивалент аттестата надо уточнять в приёмной."
     },
     "schoolYears": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-30",
-      "note": "Числа лет школы страницы приёма не называют: требования выражены квалификацией и оценками, а не длиной обучения. Отдельного требования «12 лет» нет; при неполной квалификации есть годичный International Foundation Programme."
+      "notMeasured": true,
+      "evidence": "Applicants with the International Baccalaureate (IB) Diploma or A-Levels will be considered for direct admission to our undergraduate degree programmes.",
+      "askBelow": 12
     },
     "graduationYear": {
       "noLimit": true,

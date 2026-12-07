@@ -34,7 +34,11 @@
       "checkedAt": "2026-09-29",
       "note": "страну школы не ограничивают, но аттестат не по программе Минобра ОАЭ нужно подтвердить справкой об эквивалентности"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Completion of High School (Grade 12) Certificate, or its equivalent from an accredited educational institution. Fulfilling the university-approved English language proficiency requirements. Obtaining equivalency certificate issued by the Ministry of Education in the UAE, for all High School Certificates that does not follow the MOE curriculum.",
+      "askBelow": 12
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
