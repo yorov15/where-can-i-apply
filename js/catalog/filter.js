@@ -8,6 +8,14 @@ import { countryName } from '../lib/countries.js';
 // NFD отделяет значки от букв, и они отбрасываются с обеих сторон.
 export const norm = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
+// Страну набирают и по-английски (Korea), а несколько вузов — по-русски.
+const countryEn = new Intl.DisplayNames(['en'], { type: 'region' });
+const english = (code) => (/^[A-Z]{2}$/.test(code ?? '') ? countryEn.of(code) : '');
+const ALIASES = [['KAIST', 'кайст'], ['POSTECH', 'постех'], ['Nazarbayev', 'назарбаев'], ['Harvard', 'гарвард'],
+  ['Massachusetts Institute', 'мит'], ['Oxford', 'оксфорд'], ['Cambridge', 'кембридж'], ['Seoul National', 'сеульский'],
+  ['Moscow Institute of Physics', 'физтех'], ['HSE University', 'вшэ'], ['ITMO', 'итмо']];
+const alias = (orig) => ALIASES.filter(([latin]) => orig.includes(latin)).map(([, ru]) => ru).join(' ');
+
 // Только явный список принимаемых экзаменов: упоминание в тексте может быть запретом.
 export const acceptsDuolingo = program => (program.eligibility?.language?.anyOf ?? []).some(option => option.test === 'DUOLINGO');
 
@@ -22,7 +30,8 @@ export function matchesFilter(item, { query, bucket, country, kind, duolingo, no
   const words = norm(query).split(/\s+/).filter(Boolean);
   if (!words.length) return true;
   // Тип показан в карточке словами, поэтому его можно и набрать.
-  const haystack = norm(`${item.title} ${item.orig ?? ''} ${countryName(item.country)} ${KIND_LABEL[item.kind] ?? ''}`);
+  const names = `${item.title} ${item.orig ?? ''}`;
+  const haystack = norm(`${names} ${alias(names)} ${countryName(item.country)} ${english(item.country)} ${KIND_LABEL[item.kind] ?? ''}`);
   return words.every((word) => haystack.includes(word));
 }
 

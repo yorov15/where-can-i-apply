@@ -229,6 +229,21 @@ class TestMergeProposed(unittest.TestCase):
         self.assertEqual(field_changes(current, merge_proposed(current, proposed)), [])
 
 
+class TestMergeKeepsHandFlags(unittest.TestCase):
+    def test_flags_survive_new_extraction(self):
+        current = {"womenOnly": {"evidence": "women only"},
+                   "eligibility": {"schoolYears": {"notMeasured": True, "evidence": "twelve", "askBelow": 12}}}
+        proposed = {"eligibility": {"schoolYears": {"notMeasured": True, "evidence": "new text"}}}
+        merged = merge_proposed(current, proposed)
+        self.assertEqual(merged["womenOnly"], {"evidence": "women only"})
+        self.assertEqual(merged["eligibility"]["schoolYears"]["askBelow"], 12)
+
+    def test_real_threshold_replaces_the_flag(self):
+        current = {"eligibility": {"schoolYears": {"notMeasured": True, "evidence": "twelve", "askBelow": 12}}}
+        proposed = {"eligibility": {"schoolYears": {"min": 12, "evidence": "at least 12"}}}
+        self.assertNotIn("askBelow", merge_proposed(current, proposed)["eligibility"]["schoolYears"])
+
+
 class TestEmptyFields(unittest.TestCase):
     def test_lists_only_null_rules(self):
         program = {

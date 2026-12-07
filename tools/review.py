@@ -104,6 +104,15 @@ def merge_proposed(current, proposed: dict) -> dict:
     # ставит review, а предложение модели про них не знает. Без переноса
     # память об отказах стиралась бы при первой же следующей записи, и
     # вопросы возвращались бы все разом.
+    # Пометки, которых модель не извлекает: женский вуз и «спроси, засчитают ли
+    # школу». Повторное извлечение не должно их молча снимать.
+    if (current or {}).get("womenOnly") and "womenOnly" not in merged:
+        merged["womenOnly"] = copy.deepcopy(current["womenOnly"])
+    years = merged["eligibility"].get("schoolYears")
+    kept = current_rules.get("schoolYears") or {}
+    if kept.get("askBelow") and years and years.get("notMeasured") and "askBelow" not in years:
+        years["askBelow"] = kept["askBelow"]
+
     declined = (current or {}).get("leftEmpty")
     if declined:
         merged["leftEmpty"] = copy.deepcopy(declined)

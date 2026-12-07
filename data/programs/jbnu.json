@@ -31,7 +31,11 @@
       "checkedAt": "2026-09-28",
       "note": "страну школы не ограничивают: есть два типа абитуриентов, один из них — окончившие все ступени образования за рубежом, ограничений по конкретной стране нет"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "askBelow": 12
+    },
     "graduationYear": {
       "noLimit": true,
       "evidence": null,
@@ -211,6 +215,12 @@
       "evidence": "15 Portfolio, USB, etc △ △",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Министерство образования Кореи пишет в своём FAQ, что иностранец должен иметь больше двенадцати лет школы. В Таджикистане школа одиннадцатилетняя. Засчитают ли такой аттестат, источник не говорит: спроси вуз или посольство до подачи.",
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "field": "schoolYears",
+      "kind": "note"
     }
   ],
   "deadline": {
@@ -245,6 +255,10 @@
       {
         "url": "https://top.jbnu.ac.kr/sites/ioffice/file/2-1%20English.pdf",
         "contentHash": "sha256:992afb89e0289aee1cb1d0616b602228b2f194d9c9accb17c52e7fd60868e73c"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
       }
     ],
     "lastVerified": "2026-12-02",

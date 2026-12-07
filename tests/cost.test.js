@@ -51,7 +51,7 @@ test('плата берётся из первой размеченной усл�
 });
 
 test('ячейка сравнения: нет платы, не указана, сумма, снимается', () => {
-  assert.equal(feeCell(null), 'Не указана');
+  assert.equal(feeCell(null), 'Не указан');
   assert.equal(feeCell({ amount: 0, currency: 'KRW' }), 'Нет');
   assert.equal(feeCell({ amount: 75, currency: 'USD' }), '75 долл. США');
   assert.match(feeCell({ amount: 70, currency: 'USD', waivedForAid: true }), /снимается при заявке на помощь/);

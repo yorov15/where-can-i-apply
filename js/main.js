@@ -112,7 +112,17 @@ let finished = false;
 // только отодвигает ответ вниз: на телефоне это пять строк до первого слова.
 const lead = document.querySelector('.lead');
 
+// Заголовок вкладки называет открытый экран; у лендинга остаётся тот, что в index.html.
+const HOME_TITLE = document.title;
+function setTitle(name) {
+  const section = location.hash.split('/')[1];
+  const label = { answer: 'Программы', today: 'Главная', profile: 'Анкета', auth: 'Вход', program: 'Программы',
+    route: section === 'nero' ? 'Nero' : section === 'files' ? 'Я' : 'Мой план' }[name];
+  document.title = label ? `${label} — Nerio` : HOME_TITLE;
+}
+
 function showScreen(name) {
+  setTitle(name);
   const previous=document.body.dataset.screen;
   document.body.dataset.screen = name;
   landingScreen.hidden = name !== 'landing';
@@ -233,6 +243,7 @@ function renderProgramView() {
   }
   const id = programIdFromHash();
   const program = programs.find((item) => item.id === id);
+  if (program?.name?.ru) document.title = `${program.name.ru.split(' — ')[0]} — Nerio`;
   renderProgram(programBody, {
     countryTotal: program ? programs.filter((item) => item.hostCountry === program.hostCountry).length : 0,
     row: program ? programRow(program, readForm(form), today) : null,

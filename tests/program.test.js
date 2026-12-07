@@ -43,7 +43,7 @@ test('взнос показывается только после загрузк
   assert.match(loaded.facts[2][1], /^90\s+долл\. США$/u);
 
   const none = programModel(row, { programs: { demo: {} }, conditions: { demo: [] } }, today);
-  assert.equal(none.facts[2][1], 'Не указана');
+  assert.equal(none.facts[2][1], 'Не указан');
 });
 
 test('у взноса есть собственные источник и дата, без подмены даты остальных правил', () => {

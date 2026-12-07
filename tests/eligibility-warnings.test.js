@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { evaluate } from '../js/catalog/verdict.js';
 import { headline, bucketOf, reasonText } from '../js/catalog/wording.js';
 import { validateRequest } from '../api/_explain-core.js';
+import { matchesFilter } from '../js/catalog/filter.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
 const index = read('index.json');
@@ -28,7 +29,7 @@ test('женский вуз никогда не «Подходишь», и эт�
 });
 
 test('11 лет школы там, где источник называет 12: «спроси», а не «похоже, можно»', () => {
-  for (const id of ['kaist', 'snu-korea', 'yonsei', 'washu', 'um-malaya', 'nucb', 'chung-ang']) {
+  for (const id of ['kaist', 'snu-korea', 'yonsei', 'washu', 'um-malaya', 'nucb', 'chung-ang', 'dgist', 'gist-korea', 'solbridge']) {
     const program = byId(id);
     const verdict = evaluate(me, program, today);
     const reason = verdict.reasons.find((r) => r.field === 'schoolYears');
@@ -53,4 +54,16 @@ test('объяснялка принимает причины по экзамен
     if (reasons.length > 8) continue;
     assert.equal(validateRequest({ programId: program.id, reasons }, index, details).ok, true, program.id);
   }
+});
+
+test('ни одна корейская программа не выглядит «похоже, можно» после 11 лет школы', () => {
+  const korea = index.programs.filter((p) => p.hostCountry === 'KR');
+  for (const program of korea) assert.notEqual(bucketOf(evaluate(me, program, today)), 'likely', program.id);
+});
+
+test('поиск понимает страну по-английски и вуз по-русски', () => {
+  const find = (query) => index.programs.filter((p) => matchesFilter({ title: p.name.ru, orig: p.name.orig ?? '', country: p.hostCountry, kind: p.kind, bucket: 'all' }, { query, bucket: 'all' }));
+  assert.equal(find('Korea').length >= index.programs.filter((p) => p.hostCountry === 'KR').length, true);
+  assert.equal(find('Japan').length >= index.programs.filter((p) => p.hostCountry === 'JP').length, true);
+  assert.deepEqual(find('кайст').map((p) => p.id), ['kaist']);
 });

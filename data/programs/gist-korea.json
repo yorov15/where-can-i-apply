@@ -34,7 +34,11 @@
       "checkedAt": "2026-09-13",
       "note": "страну школы не ограничивают; только международные школы в самой Корее не считаются иностранными"
     },
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "askBelow": 12
+    },
     "graduationYear": {
       "maxRelative": "applicationYear",
       "evidence": "Applicants who have graduated from high school by August 31st, 2026"
@@ -261,6 +265,12 @@
       "doc": "recommendation",
       "docVariant": "gist-korea-25",
       "docTitle": "Решить, прикладывать ли профиль школы"
+    },
+    {
+      "ru": "Министерство образования Кореи пишет в своём FAQ, что иностранец должен иметь больше двенадцати лет школы. В Таджикистане школа одиннадцатилетняя. Засчитают ли такой аттестат, источник не говорит: спроси вуз или посольство до подачи.",
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "field": "schoolYears",
+      "kind": "note"
     }
   ],
   "deadline": {
@@ -306,6 +316,10 @@
       {
         "url": "https://www.gist.ac.kr/iuadm/img/main/2026_Undergraduate_Guide_for_Ebook_single.pdf",
         "contentHash": "sha256:51050b095fec440e0984a09f3e599b4dadf96c9f35de1d5d1e87a18914eaf7ac"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
       }
     ]
   },

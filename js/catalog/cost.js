@@ -27,7 +27,7 @@ export function feeOf(extra) {
 
 // Для таблицы сравнения.
 export function feeCell(fee) {
-  if (!fee) return 'Не указана';
+  if (!fee) return 'Не указан';
   if (fee.amount === 0) return 'Нет';
   return `${money(fee.amount, fee.currency)}${fee.waivedForAid ? ', снимается при заявке на помощь' : ''}`;
 }

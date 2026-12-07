@@ -37,7 +37,8 @@ export const programRow = (program, profile, today) => ({
 // Метка у шага: чья это работа. Состояния из PROGRAM_SIDE_STATES человек не
 // закроет сам — их называет только вуз, поэтому «Уточнить у вуза».
 export function stepTag(reason) {
-  if (PROGRAM_SIDE_STATES.has(reason.code.split('.')[1])) return 'Уточнить у вуза';
+  const state = reason.code.split('.')[1];
+  if (PROGRAM_SIDE_STATES.has(state) || state === 'ask-school') return 'Уточнить у вуза';
   return reason.status === 'fail' ? 'Не хватает' : 'Проверить';
 }
 

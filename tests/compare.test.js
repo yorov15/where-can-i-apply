@@ -43,5 +43,5 @@ test('таблица: по столбцу на программу, строки 
   assert.match(table.rows[1].cells[0].text, /4 января 2027/);
   const fee = table.rows.find((r) => r.label === 'Плата за подачу').cells;
   assert.match(fee[0].text, /^75 долл/);
-  assert.equal(fee[1].text, 'Не указана');
+  assert.equal(fee[1].text, 'Не указан');
 });

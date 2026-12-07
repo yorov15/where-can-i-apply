@@ -27,7 +27,7 @@ const ORDER = { yes: 0, likely: 1, check: 2, no: 3 };
 const GROUPS = [
   ['yes', 'Подходишь по условиям'],
   ['likely', 'Похоже, можно — программа не называет чисел'],
-  ['check', 'Можно, если выполнишь условие'],
+  ['check', 'Доделать или уточнить'],
   ['no', 'Сейчас нельзя'],
 ];
 
@@ -438,10 +438,10 @@ export function countLine(rows) {
   const yes = open.filter((row) => bucketOf(row.verdict) === 'yes').length;
   const rest = open.filter((row) => ['likely', 'check'].includes(bucketOf(row.verdict))).length;
   const line = el('p', 'summary-count');
-  // Закрытые «подходят» тоже есть в фильтре «Можно подавать»: называем их
+  // Закрытые «подходят» тоже есть в фильтре «Подходишь»: называем их
   // отдельно, иначе 22 здесь и 29 на кнопке фильтра выглядят как ошибка.
   const closedYes = rows.filter((row) => row.deadline === 'closed' && bucketOf(row.verdict) === 'yes').length;
-  // Первым — то же число, что на фильтре «Можно подавать» и в заголовке группы;
+  // Первым — то же число, что на фильтре «Подходишь» и в заголовке группы;
   // сразу за ним — сколько из них открыто сейчас.
   const all = yes + closedYes;
   line.append(el('strong', null, String(all)), ` ${plural(all, 'подходит', 'подходят', 'подходят')} по условиям`);

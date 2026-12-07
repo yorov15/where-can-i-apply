@@ -33,7 +33,8 @@ export function demoRows(programs, today) {
     .map(({ program, deadline }) => {
       const model = cardModel({ program, verdict: evaluate(DEMO_PROFILE, program, today), deadline }, null, today);
       return { id: program.id, name: shortName(program).replace(/ \(.*|, .*/, ''), country: countryName(program.hostCountry),
-        bucket: model.bucket, ...splitHeadline(model.headline), deadline: model.deadlineLine,
+        // Хвост «и ещё N» в примере некуда раскрыть, поэтому его нет.
+        bucket: model.bucket, ...splitHeadline(model.headline.replace(/ и ещё \d+$/, '')), deadline: model.deadlineLine,
         // Помощь зависит от дохода семьи: без этих слов «покрывает учёбу» обещало бы лишнее.
         aid: program.kind === 'need-aid' && program.coverage?.tuition ? `${model.coverageLine} по достатку семьи` : '' };
     });
