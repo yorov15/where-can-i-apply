@@ -7,7 +7,7 @@
 // хранилище Vercel Blob под именем, которое выводится из id Google и
 // секрета сервера, поэтому по имени файла человека не узнать.
 import { createHmac, createHash, timingSafeEqual, randomBytes } from 'node:crypto';
-import { SITE_ORIGIN } from '../js/lib/site.js';
+import { SITE_ORIGIN, OLD_ORIGIN } from '../js/lib/site.js';
 
 export const SESSION_COOKIE = 'nerio_session';
 export const STATE_COOKIE = 'nerio_oauth';
@@ -205,6 +205,7 @@ export async function blobDelete(fetcher, token, path) {
 
 // Изменяющие запросы принимаются только со своего сайта и со своим
 // заголовком: чужая страница не может отправить его без разрешения CORS.
+// Прежний адрес тоже наш: кто вошёл там до переезда, сохраняет копию дальше.
 export function sameSiteWrite(headers, config) {
-  return headers['x-nerio'] === '1' && headers.origin === config.baseUrl;
+  return headers['x-nerio'] === '1' && (headers.origin === config.baseUrl || headers.origin === OLD_ORIGIN);
 }

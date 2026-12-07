@@ -1,7 +1,7 @@
 // Переезд на свой домен: кого зовём забрать файл и что этот файл переносит.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { showMoveNotice } from '../js/lib/site.js';
+import { isOldHost, loginHref, showMoveNotice } from '../js/lib/site.js';
 import { exportFile, exportState, importState, profileFromFile } from '../js/route/route-state.js';
 import { emptyProfile } from '../js/profile/profile.js';
 
@@ -15,6 +15,18 @@ test('объявление — только на старом адресе по�
   }
   // До переключения адрес один: звать некуда.
   assert.equal(showMoveNotice({ oldOrigin: addresses.oldOrigin, siteOrigin: addresses.oldOrigin, host: 'old.example.app', empty: false }), false);
+});
+
+test('старые адреса: объявление и вход на новом', () => {
+  for (const host of ['nerio-app.vercel.app', 'kuda-podat.vercel.app', 'where-can-i-apply.vercel.app']) {
+    assert.equal(isOldHost(host), true, host);
+    assert.equal(showMoveNotice({ host, empty: false }), true, host);
+    assert.equal(loginHref(host), 'https://nerio.study/api/auth', host);
+  }
+  for (const host of ['nerio.study', 'localhost:8765', 'yorov15.github.io', '']) {
+    assert.equal(isOldHost(host), false, host);
+    assert.equal(loginHref(host), '/api/auth', host);
+  }
 });
 
 test('файл переносит маршрут и анкету', () => {

@@ -1,5 +1,7 @@
 // Карточка «Аккаунт» в разделе «Я». Вход — обычная ссылка на /api/auth:
 // никаких скриптов Google на странице нет.
+import { isOldHost, loginHref, SITE_HOST } from '../lib/site.js';
+
 const LOGIN_NOTES = {
   ok: 'Вход через Google прошёл.',
   cancel: 'Вход отменён.',
@@ -72,8 +74,10 @@ export function renderAccount(account, note = null) {
     if (NOTICES[current.notice]) card.append(el('p', 'route-detail', NOTICES[current.notice]));
     if (!current.user) {
       card.append(el('p', 'journey-meta', 'Войди через Google, и план с анкетой из этого браузера сохранятся в аккаунте и откроются на телефоне и компьютере. Без входа всё хранится только в этом браузере.'));
+      const host = globalThis.location?.host ?? '';
+      if (isOldHost(host)) card.append(el('p', 'route-warn', `Вход откроет ${SITE_HOST}. Записи из этого браузера туда сами не перейдут: сначала скачай файл ниже.`));
       const login = el('a', 'button', 'Войти через Google');
-      login.href = '/api/auth';
+      login.href = loginHref(host);
       card.append(login);
       return;
     }

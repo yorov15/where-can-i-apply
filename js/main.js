@@ -1,6 +1,6 @@
 import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile/profile.js';
 import { readForm, writeForm, onProfileChange, setupProfileBox } from './profile/form.js';
-import { SITE_ORIGIN, SITE_HOST, showMoveNotice } from './lib/site.js';
+import { SITE_ORIGIN, SITE_HOST, showMoveNotice, loginHref } from './lib/site.js';
 import { isEmptyLocal } from './account/sync-merge.js';
 import { setupWizard } from './profile/steps.js';
 import { setupCatalogFilter } from './catalog/filter-view.js';
@@ -1173,6 +1173,8 @@ if (showMoveNotice({ host: location.host, empty: isEmptyLocal({ profile: loadPro
   note.append(text, save, done);
   note.hidden = false;
 }
+// На старом адресе кнопка Google ведёт на новый: иначе вход не завершится.
+for (const link of document.querySelectorAll('a[data-google]')) link.setAttribute('href', loginHref(location.host));
 function onAccount() {
   const state = account.state();
   tabbar.setUser(state.user);

@@ -102,6 +102,10 @@ test('хранилище: id из токена, имя файла не соде�
 test('изменения принимаются только со своего сайта и со своим заголовком', () => {
   const config = accountConfig(ENV);
   assert.equal(sameSiteWrite({ origin: 'https://nerio.study', 'x-nerio': '1' }, config), true);
+  assert.equal(sameSiteWrite({ origin: 'https://nerio-app.vercel.app', 'x-nerio': '1' }, config), true);
+  assert.equal(sameSiteWrite({ origin: 'https://nerio-app.vercel.app' }, config), false);
+  assert.equal(sameSiteWrite({ origin: 'https://nerio-app.vercel.app.evil.example', 'x-nerio': '1' }, config), false);
+  assert.equal(sameSiteWrite({ origin: 'https://kuda-podat.vercel.app', 'x-nerio': '1' }, config), false);
   assert.equal(sameSiteWrite({ origin: 'https://evil.example', 'x-nerio': '1' }, config), false);
   assert.equal(sameSiteWrite({ origin: 'https://nerio.study' }, config), false);
   assert.equal(sameSiteWrite({ 'x-nerio': '1' }, config), false);
