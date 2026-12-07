@@ -43,7 +43,8 @@ const OPTION_LISTS = ['options'];
 const TEST_LISTS = ['tests', 'marked'];
 
 function cleanOptions(list) {
-  if (!Array.isArray(list) || list.length > 8) return null;
+  // Пустой список дал бы обрывок вроде «Программе нужен , твой результат ниже».
+  if (!Array.isArray(list) || !list.length || list.length > 8) return null;
   const out = [];
   for (const item of list) {
     if (!item || typeof item !== 'object') return null;

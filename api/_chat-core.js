@@ -104,6 +104,7 @@ export function requirementLines(eligibility, notes) {
     const text = notes?.[field] ?? rule.note;
     const name = FIELD[field], note = text ? ` — ${text}` : '';
     if (rule.noLimit) { lines.push(`${name}: не ограничено${note}`); continue; }
+    if (rule.askBelow) { lines.push(`${name}: источник пишет про ${rule.askBelow} лет школы; засчитают ли более короткую, решает вуз${note}`); continue; }
     if (rule.notMeasured) { lines.push(`${name}: программа условия не называет${note}`); continue; }
     if (rule.definedBy) { lines.push(`${name}: решает сам вуз${note}`); continue; }
     const parts = [];
@@ -150,7 +151,8 @@ export function chatPrograms(req, { index, details }, extras = new Map(), today 
       },
       coverage: coverageLine(program.coverage ?? {}),
       ...(extra.coverageNote ? { money: extra.coverageNote } : {}),
-      requirements: requirementLines(program.eligibility, extras.get(id)?.ruleNotes),
+      requirements: [...(program.womenOnly ? ['Женский вуз: кого именно он принимает, сказано в его условиях'] : []),
+        ...requirementLines(program.eligibility, extras.get(id)?.ruleNotes)],
     };
     if (detailed.includes(id)) {
       const { conditions = [], materials = [] } = extras.get(id) ?? {};

@@ -1,4 +1,7 @@
+import json
+import tomllib
 import unittest
+from pathlib import Path
 
 from tools.sources import check_sources
 
@@ -76,6 +79,26 @@ class TestCheckSources(unittest.TestCase):
         del broken["approvedBy"]
         problems = check_sources({"a-b": broken})
         self.assertTrue(any("approvedBy" in p for p in problems))
+
+
+class TestSourcesFile(unittest.TestCase):
+    """Адрес, дописанный скриптом в чужую секцию, иначе никто не заметит."""
+
+    def test_no_repeats_and_ministry_page_is_in_the_right_sections(self):
+        root = Path(__file__).resolve().parents[2]
+        sources = tomllib.loads((root / "tools" / "sources.toml").read_text(encoding="utf-8"))
+        for name, entry in sources.items():
+            urls = entry.get("urls") or []
+            self.assertEqual(len(urls), len(set(urls)), name)
+            record = root / "data" / "programs" / f"{name}.json"
+            if not record.exists():
+                continue
+            pages = json.loads(record.read_text(encoding="utf-8"))["source"].get("pages") or []
+            self.assertEqual(
+                any("english.moe.go.kr" in url for url in urls),
+                any("english.moe.go.kr" in page["url"] for page in pages),
+                name,
+            )
 
 
 if __name__ == "__main__":
