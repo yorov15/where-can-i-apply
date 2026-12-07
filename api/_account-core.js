@@ -206,6 +206,9 @@ export async function blobDelete(fetcher, token, path) {
 // Изменяющие запросы принимаются только со своего сайта и со своим
 // заголовком: чужая страница не может отправить его без разрешения CORS.
 // Прежний адрес тоже наш: кто вошёл там до переезда, сохраняет копию дальше.
+// Ему верим только в запросе на него же.
 export function sameSiteWrite(headers, config) {
-  return headers['x-nerio'] === '1' && (headers.origin === config.baseUrl || headers.origin === OLD_ORIGIN);
+  const own = headers.origin === config.baseUrl;
+  const previous = headers.origin === OLD_ORIGIN && headers.host === new URL(OLD_ORIGIN).host;
+  return headers['x-nerio'] === '1' && (own || previous);
 }

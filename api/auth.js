@@ -4,7 +4,7 @@
 //                               id_token, ставим cookie сессии, ведём в «Я».
 // Настройки в Vercel: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET
 // (не короче 32 знаков), BLOB_READ_WRITE_TOKEN (закрытое хранилище Blob),
-// ACCOUNT_BASE_URL (по умолчанию https://nerio-app.vercel.app). В Google
+// ACCOUNT_BASE_URL (по умолчанию SITE_ORIGIN из js/lib/site.js). В Google
 // Cloud адрес возврата: <ACCOUNT_BASE_URL>/api/auth.
 import {
   accountConfig, googleAuthUrl, redirectUri, randomToken, cookie, clearCookie, parseCookies, signSession,
