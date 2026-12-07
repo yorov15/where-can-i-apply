@@ -497,9 +497,9 @@ function card(row, today, details, plan, guest = false, order = 0) {
   if (why && !guest) box.append(el('p', 'card-reason', why));
 
   const actions = el('div', 'card-actions');
-  const open = el('a', 'card-open', 'Открыть программу →');
-  open.href = href;
-  actions.append(open, planButton(id, plan));
+  // Открывает программу вся карточка (ссылка в названии растянута в style.css),
+  // поэтому из кнопок здесь только то, что меняет список.
+  actions.append(planButton(id, plan));
   // Цель из «Моего пути» не откладывают: сначала её убирают из пути.
   if (plan.setAside && !plan.ids.includes(id)) actions.append(setAsideButton(id, plan, model.title));
   box.append(actions);

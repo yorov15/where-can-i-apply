@@ -85,7 +85,7 @@ test('paintAuth: регистрация и вход — разные текст�
   assert.equal(nodes.switch.attrs.href, '#login');
   assert.equal(nodes.note.hidden, true);
   paintAuth(root, '#login', { note: 'Вход отменён.' });
-  assert.equal(nodes.title.textContent, 'С возвращением');
+  assert.equal(nodes.title.textContent, 'Вход');
   assert.equal(nodes.switch.attrs.href, '#signup');
   assert.deepEqual([nodes.note.textContent, nodes.note.hidden], ['Вход отменён.', false]);
   paintAuth(root, '#login', { waiting: true });

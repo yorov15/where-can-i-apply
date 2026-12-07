@@ -133,7 +133,7 @@ export function renderNero(root, props) {
   const chat = el('section', 'route-week');
   // Пришёл со страницы программы: вопрос про неё, и это видно до отправки.
   const about = props.neroProgram;
-  chat.append(el('h3', 'route-phase-title', about ? `Спросить про ${shortName(about.name)}` : 'Спросить Nero'),
+  chat.append(el('h3', 'route-phase-title', about ? `Спросить про ${shortName(about.name)}` : 'Чат с Nero'),
     el('p', 'route-detail', 'Свой вопрос о плане, сроках или программе. Nero объясняет то, что посчитал сайт, и не меняет план.'),
     neroChat({ context: () => ({ screen: about ? 'program' : 'path', programId: about?.id ?? '', goalIds: props.routeState?.goals ?? [], week, today: props.today }) }));
   if (about) {

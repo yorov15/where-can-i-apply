@@ -102,10 +102,12 @@ const SHORT_TITLE = 110;
 
 export function splitTitle(title) {
   const text = String(title ?? '').trim();
-  if (text.length <= SHORT_TITLE) return { short: text, rest: '' };
+  // Название дела — не предложение: точка в конце не нужна.
+  const tidy = (value) => value.replace(/(?<![.…])\.$/, '');
+  if (text.length <= SHORT_TITLE) return { short: tidy(text), rest: '' };
   const cut = text.slice(0, SHORT_TITLE);
   const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '), cut.lastIndexOf(', '));
   const at = stop > 40 ? stop + 1 : cut.lastIndexOf(' ');
   const short = text.slice(0, at > 0 ? at : SHORT_TITLE).trim();
-  return { short: short.endsWith('.') || short.endsWith('…') ? short : `${short}…`, rest: text };
+  return { short: short.endsWith('.') || short.endsWith('…') ? tidy(short) : `${short}…`, rest: text };
 }

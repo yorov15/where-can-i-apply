@@ -35,7 +35,9 @@ function hash(text) {
 // несколько одинаковых «Проверить расходы…». Полный текст остаётся в detail.
 const TITLE_MAX = 80;
 export function clipTitle(text) {
-  const value = String(text ?? '').trim();
+  // Условия на карточке идут подряд, поэтому текст бывает начат с «Но» или
+  // «Или»; отдельным делом такое начало читается как обрывок.
+  const value = String(text ?? '').trim().replace(/^(?:Но|Или|Зато|Однако)\s+(.)/, (_, first) => first.toUpperCase());
   if (value.length <= TITLE_MAX) return value;
   const stops = ['. ', '; ', ' — ', ': ', ', '].map(mark => value.indexOf(mark)).filter(at => at >= 15 && at <= 72);
   if (stops.length) return value.slice(0, Math.min(...stops));

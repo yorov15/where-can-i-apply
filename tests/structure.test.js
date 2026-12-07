@@ -17,7 +17,7 @@ const ENTRIES = ['early.js', 'glossary-page.js', 'home-early.js', 'main.js', 'op
 // Экраны без -view в имени. Новый экран называть <имя>-view.js, сюда не дописывать.
 const SCREENS = ['catalog/render.js', 'catalog/priority.js', 'profile/form.js', 'profile/steps.js',
   'today/parent-report.js', 'guide/offline-page.js',
-  'shell/tabbar.js', 'shell/barscroll.js', 'shell/screen-tips.js'];
+  'shell/tabbar.js', 'shell/screen-tips.js'];
 
 const files = readdirSync(join(root, 'js'), { recursive: true }).map((name) => String(name).replaceAll('\\', '/'))
   .filter((name) => name.endsWith('.js'));

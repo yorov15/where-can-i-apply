@@ -245,15 +245,17 @@ export function renderProgram(root, props) {
     cell.append(el('dt', null, 'Как подавать'), value);
     facts.append(cell);
   }
-  root.append(facts);
+  // На широком экране сроки, деньги и кнопки стоят справа и не уезжают.
+  const aside = el('div', 'program-aside');
+  aside.append(facts);
   const waiver=renderFeeWaiver(view.feeWaiver,view.applicationFee,model.title,today);
-  if(waiver)root.append(waiver);
+  if(waiver)aside.append(waiver);
   if (view.feeSource) {
     const reference = link(view.feeSource.url, 'Источник взноса');
     if (reference) {
       const note = el('p', 'card-source', `Взнос проверен ${formatDate(view.feeSource.lastVerified)}. `);
       note.append(reference);
-      root.append(note);
+      aside.append(note);
     }
   }
 
@@ -272,7 +274,8 @@ export function renderProgram(root, props) {
     links.append(country);
   }
   links.append(shareButton(model.title, id));
-  root.append(links);
+  aside.append(links);
+  root.append(aside);
 
   if (model.conditionsFailed) {
     root.append(el('p', 'details-state', 'Условия программы не загрузились. Проверь интернет и обнови страницу.'));

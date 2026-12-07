@@ -313,7 +313,7 @@ export function headline(verdict, program) {
   }
   const more = ordered.length - 1;
   const tail = more > 0 ? ` и ещё ${more}` : '';
-  if (first.field === 'gender') return `Женский вуз: анкета это не проверяет${tail}`;
+  if (first.field === 'gender') return `Женский вуз: проверь, кого он принимает${tail}`;
   const lead = programSideOnly(verdict) ? 'Похоже, можно' : 'Можно, но сначала';
   return `${lead}: ${text.short}${tail}`;
 }

@@ -4,7 +4,6 @@ import { SITE_ORIGIN, SITE_HOST, showMoveNotice, loginHref } from './lib/site.js
 import { isEmptyLocal } from './account/sync-merge.js';
 import { setupWizard } from './profile/steps.js';
 import { setupCatalogFilter } from './catalog/filter-view.js';
-import { setupBarHide } from './shell/barscroll.js';
 import { setupTabbar } from './shell/tabbar.js';
 import { programOf } from './lib/nero-chat.js';
 import { NERO_HASH } from './nero/mentor-view.js';
@@ -259,7 +258,6 @@ const catalogFilter = setupCatalogFilter({
   root: document.getElementById('catalog-tools'),
   resultsNode: document.getElementById('results'),
 });
-setupBarHide(document.querySelector('.catalog-bar'));
 
 // Четыре вкладки и кружок «Я». Экраны переключаются адресом, как и кнопками.
 const tabbar = setupTabbar({

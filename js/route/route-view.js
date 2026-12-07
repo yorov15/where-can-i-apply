@@ -479,7 +479,7 @@ function actionsBlock(route, handlers, statusText, applyUrl) {
   for(const line of (route.parentReport??'').split('\n')) preview.append(el('p','route-detail',line));
   share.append(preview);
 
-  const print = el('button', 'button button-quiet', 'Печать или PDF');
+  const print = el('button', 'button button-quiet', 'Распечатать маршрут');
   print.type = 'button';
   print.addEventListener('click', () => handlers.onPrint());
   share.append(print);
@@ -564,7 +564,7 @@ function mineBlock() {
     item.href = href;
     box.append(item);
   }
-  const erase = el('button', 'link-button', 'Удалить данные с этого устройства');
+  const erase = el('button', 'link-button danger', 'Удалить данные с этого устройства');
   erase.type = 'button';
   // Само удаление одно на весь сайт: раскрытие в подвале с кнопкой и подтверждением.
   erase.addEventListener('click', () => {
@@ -735,6 +735,19 @@ export function renderRoute(root, props) {
   const intro = el('header', 'section-heading');
   intro.append(el('h3', null, 'Что нужно для твоих целей'), el('p', null, 'Экзамены, документы и учебный план. Следующее дело и неделя — на Главной.'));
   main.append(intro);
+  // Сначала сами программы и их сроки: ради чего все дела ниже.
+  if (route.goals.length) {
+    const targets = el('ul', 'plan-goals');
+    for (const goal of route.goals) {
+      const item = el('li');
+      const open = el('a', null, shortName({ name: { ru: goal.name } }));
+      open.href = `#program/${encodeURIComponent(goal.id)}`;
+      const sent = isSent(statusOf(props.routeState, goal.id).status);
+      item.append(open, el('span', 'route-goal-meta', sent ? 'Заявка отправлена' : deadlineLine(goal)));
+      targets.append(item);
+    }
+    main.append(targets);
+  }
   const preparing=hasPreparationGoals(route,props.routeState);
 
   if(preparing){
