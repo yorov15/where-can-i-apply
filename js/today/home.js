@@ -6,6 +6,7 @@ import { statusOf, isSent } from '../lib/goal-status.js';
 import { deadlineState } from '../lib/deadline.js';
 import { evaluate } from '../catalog/verdict.js';
 import { bucketOf } from '../catalog/wording.js';
+import { isTask } from '../route/route.js';
 
 export const HOME_KEY = 'nerio-home';
 
@@ -47,12 +48,13 @@ export function homePlan(model, { route, routeState, today }) {
 
   // Очередь — по сроку, без дел тех целей, куда уже подано.
   const open = model.steps.filter((step) => !step.programIds?.length || step.programIds.some((id) => !sent.has(id)));
-  const now = model.next ? open.find((step) => step.id === model.next.routeId) ?? null : open[0] ?? null;
+  const tasks = open.filter(isTask);
+  const now = model.next ? open.find((step) => step.id === model.next.routeId) ?? null : tasks[0] ?? open[0] ?? null;
   const left = !model.next && !open.length && near;
   return {
     title, line, past, now,
     closes: near?.deadline.closes ?? null,
-    next: open.filter((step) => step !== now).slice(0, 3),
+    next: tasks.filter((step) => step !== now).slice(0, 3),
     finish: left ? { id: near.id, name: shortName(near.name), text: `Все дела отмечены. Осталось подать заявку до ${date}.` } : null,
   };
 }

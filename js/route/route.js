@@ -7,7 +7,7 @@
 // Если данных нет, шаг не появляется, а не заполняется догадкой.
 import { evaluate } from '../catalog/verdict.js';
 import { testName } from '../catalog/wording.js';
-import { formatDate, daysBetween, nextIntakeLine } from '../lib/format.js';
+import { formatDate, daysBetween, nextIntakeLine, displayTitle } from '../lib/format.js';
 import { deadlineState } from '../lib/deadline.js';
 import { money } from '../catalog/cost.js';
 
@@ -270,6 +270,7 @@ function documentSteps({ program, conditions, documents: library, page }) {
         phase: 'docs',
         kind: 'document',
         title: condition.ru,
+        detail: 'Это пункт из списка документов программы. Выясни, кто готовит бумагу (ты, школа или учитель), и попроси заранее.',
       }), links: pageLinks(page) }];
       return [{ code: condition.doc, title: condition.docTitle, variant: condition.docVariant }, ...(condition.docExtras ?? [])]
         .map(reference => {
@@ -418,7 +419,16 @@ const NOT_NOW = /необязательн|нельзя|только для за�
 
 const isAction = (step) => WEEK_ACTION.test(step.title)
   && (!step.sourceTitle || step.sourceTitle === step.title || WEEK_ACTION.test(step.sourceTitle));
-const isNamedDocument = (step) => step.kind === 'document' && !NOT_NOW.test(step.title) && !NOT_NOW.test(step.sourceTitle ?? '');
+// «Экзамен можно не сдавать», «школа может дослать» — это сведения, а не дела:
+// с кнопкой «Готово» на Главной они читаются как задание.
+const INFO = /(?<![а-яё])(?:можно|может|могут|не нужн|не требу|необязательн|не обязательн)/iu;
+const isNamedDocument = (step) => step.kind === 'document' && !NOT_NOW.test(step.title) && !NOT_NOW.test(step.sourceTitle ?? '')
+  && !INFO.test(displayTitle(step));
+
+// Что можно ставить на Главную как дело. Обходные пути (inquiry без глагола)
+// и сведения остаются в полном плане.
+export const isTask = (step) => WEEK_ACTION.test(step.title)
+  || (step.kind !== 'inquiry' && !(step.kind === 'document' && INFO.test(displayTitle(step))));
 
 // goals — только те, куда заявка ещё не подана.
 export function weekOf(steps, goals, today = null) {

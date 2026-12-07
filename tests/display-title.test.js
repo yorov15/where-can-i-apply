@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { clipTitle } from '../js/route/route.js';
+import { clipTitle, isTask } from '../js/route/route.js';
 import { displayTitle } from '../js/lib/format.js';
 
 const shown = (ru) => displayTitle({ title: clipTitle(ru), sourceTitle: ru });
@@ -31,4 +31,12 @@ test('на всех условиях каталога название не рв
     }
   }
   assert.deepEqual(bad, []);
+});
+
+test('сведения не встают на Главную как дела', () => {
+  const info = 'Экзамен по английскому можно вообще не сдавать';
+  assert.equal(isTask({ kind: 'inquiry', title: info }), false);
+  assert.equal(isTask({ kind: 'document', title: 'Школьные отчёты школа может дослать после срока' }), false);
+  assert.equal(isTask({ kind: 'inquiry', title: 'Уточнить у приёмной комиссии, принимают ли 11-летнюю школу' }), true);
+  assert.equal(isTask({ kind: 'document', title: 'Копия паспорта' }), true);
 });

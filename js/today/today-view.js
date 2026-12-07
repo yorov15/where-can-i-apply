@@ -142,9 +142,9 @@ export function nowCard(model, props) {
     card.append(el('p', null, week?.tasks.length ? 'Всё из плана недели сделано.' : 'Дел на эту неделю пока нет. Добавь программы в «Мой план».'));
     return card;
   }
-  card.append(el('p', 'today-tag', 'Следующее дело'));
   const label=taskLabel(next,routeState);
   const step=next.routeId?props.route?.steps.find(item=>item.id===next.routeId):null;
+  card.append(el('p', 'today-tag', step?.kind === 'document' ? 'Следующее дело · документ' : 'Следующее дело'));
   card.append(el('h3', 'today-now-title', step?displayTitle(step):label.title));
   if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
   const how=step?howBlock(step):null;

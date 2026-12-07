@@ -168,7 +168,7 @@ function renderPlan(root, props) {
   for (const part of [renderOfferActions(model.offerActions, props), renderRecommenderToday(props),
     props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
   if (view.next.length) main.append(rows('Дальше', view.next.map((step) => dateRow({
-    date: step.due ?? null, title: displayTitle(step), note: stepFor(step) || 'без срока', run: () => handlers.onOpenStep(step.id),
+    date: step.due ?? null, title: displayTitle(step), note: [step.kind === 'document' ? 'Документ' : '', stepFor(step)].filter(Boolean).join(' · ') || 'без срока', run: () => handlers.onOpenStep(step.id),
   })), link('Все дела', '#route/preparation')));
 
   const cols = el('div', 'home-cols');
