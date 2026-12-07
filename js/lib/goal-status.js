@@ -2,7 +2,7 @@
 // «Мой путь» и «Сегодня» рисуют то, что вернули они, и ничего не досчитывают.
 // Идея — из трекеров Naviance, Scoir и ApplyBoard (docs/PLATFORMS.md): список
 // «рассматриваю → подаю → подал» и «чего не хватает» по каждой заявке.
-import { formatDate, splitTitle } from './format.js';
+import { formatDate, splitTitle, displayTitle } from './format.js';
 
 export const GOAL_STATUSES = [
   ['thinking', 'Рассматриваю'],
@@ -30,7 +30,7 @@ export const hasPreparationGoals = (route,state) => (route?.goals??[]).some(goal
 export function goalProgress(route, goalId) {
   const steps = (route?.steps ?? []).filter((step) => step.programIds?.includes(goalId));
   const missing = steps.filter((step) => !step.done)
-    .map((step, order) => ({ id: step.id, title: splitTitle(step.title).short, due: step.due ?? null, order }))
+    .map((step, order) => ({ id: step.id, title: splitTitle(displayTitle(step)).short, due: step.due ?? null, order }))
     .sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || a.order - b.order);
   return { total: steps.length, done: steps.length - missing.length, missing };
 }

@@ -2,7 +2,7 @@
 // и ближайшие даты. Собирает их home-view.js. Ничего не считается заново: данные приходят из движка
 // маршрута (route.js), недельного плана (weekly.js) и плана экзамена
 // (exam-plan.js). Здесь только выбор того, что показать первым.
-import { formatDate, plural, daysBetween } from '../lib/format.js';
+import { formatDate, plural, daysBetween, displayTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { GOAL_STATUSES, statusOf, isSent, goalProgress, progressLine } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/portfolio-view.js';
@@ -125,7 +125,7 @@ function taskLabel(task,state) {
   const entry=state?.portfolio?.experiences.find(item=>item.id===task.experienceId);
   const step=entry?.workPlan?.steps.find(item=>item.id===task.workStepId);
   const practice=pendingPractice(entry?.workPlan);
-  return {title:practice?`Учебная проба: ${practice.lesson.title}`:step?.title??task.title,context:step?entry.title:null};
+  return {title:practice?`Учебная проба: ${practice.lesson.title}`:step?displayTitle(step):task.title,context:step?entry.title:null};
 }
 
 // Карточка следующего дела недели; home-view рисует её первой.
@@ -145,7 +145,7 @@ export function nowCard(model, props) {
   card.append(el('p', 'today-tag', 'Следующее дело'));
   const label=taskLabel(next,routeState);
   const step=next.routeId?props.route?.steps.find(item=>item.id===next.routeId):null;
-  card.append(el('h3', 'today-now-title', step?.title??label.title));
+  card.append(el('h3', 'today-now-title', step?displayTitle(step):label.title));
   if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
   const how=step?howBlock(step):null;
   if(how)card.append(how);
@@ -194,7 +194,7 @@ export function weekList(model, props) {
     const body = el('div', 'route-step-body');
     const display=taskLabel(task,props.routeState);
     const step=task.routeId?props.route?.steps.find(item=>item.id===task.routeId):null;
-    const label = el('label', 'route-step-title', `${step?.title??display.title} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
+    const label = el('label', 'route-step-title', `${step?displayTitle(step):display.title} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
     label.htmlFor = check.id;
     body.append(label, dayPicker(week, task, handlers));
     const how=step?howBlock(step):null;

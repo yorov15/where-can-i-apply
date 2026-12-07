@@ -1,6 +1,6 @@
 // Экран «Главная»: пустой адрес, #today и логотип. Отвечает на два вопроса:
 // где я и что дальше. Что показать, решает home.js; здесь только разметка.
-import { formatDate, dateTile, daysBetween, plural } from '../lib/format.js';
+import { formatDate, dateTile, daysBetween, plural, displayTitle } from '../lib/format.js';
 import { renderOfferActions } from '../application/application-view.js';
 import { renderRecommenderToday } from '../application/recommenders-view.js';
 import { neroLink } from '../nero/mentor-view.js';
@@ -125,7 +125,7 @@ function renderChoose(root, props) {
 // Дело из маршрута, когда в неделе его нет: та же карточка, галочка — в маршрут.
 function stepCard(step, handlers) {
   const card = el('section', 'today-now');
-  card.append(el('p', 'today-tag', 'Следующее дело'), el('h3', 'today-now-title', step.title));
+  card.append(el('p', 'today-tag', 'Следующее дело'), el('h3', 'today-now-title', displayTitle(step)));
   if (stepFor(step)) card.append(el('p', 'route-detail', stepFor(step)));
   const how = howBlock(step);
   if (how) card.append(how);
@@ -168,7 +168,7 @@ function renderPlan(root, props) {
   for (const part of [renderOfferActions(model.offerActions, props), renderRecommenderToday(props),
     props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
   if (view.next.length) main.append(rows('Дальше', view.next.map((step) => dateRow({
-    date: step.due ?? null, title: step.title, note: stepFor(step) || 'без срока', run: () => handlers.onOpenStep(step.id),
+    date: step.due ?? null, title: displayTitle(step), note: stepFor(step) || 'без срока', run: () => handlers.onOpenStep(step.id),
   })), link('Все дела', '#route/preparation')));
 
   const cols = el('div', 'home-cols');

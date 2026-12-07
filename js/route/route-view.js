@@ -8,7 +8,7 @@
 // Разделы справочника — раскрывающиеся: иначе экран превращается в стену
 // текста, и «что делать» теряется среди «что вообще бывает».
 import { reasonText } from '../catalog/wording.js';
-import { formatDate, plural, splitTitle } from '../lib/format.js';
+import { formatDate, plural, splitTitle, displayTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
 import { renderEssays } from '../application/essay-view.js';
@@ -327,7 +327,7 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
   check.addEventListener('change', () => onToggle(step.id));
   const body = el('div', 'route-step-body');
   // В неделе нужен короткий заголовок: там строка одна на дело, а не абзац.
-  const parts = compact ? { short: step.title, rest: '' } : splitTitle(step.title);
+  const parts = compact ? { short: displayTitle(step), rest: '' } : splitTitle(displayTitle(step));
   const label = el('label', 'route-step-title', parts.short);
   label.htmlFor = check.id;
   body.append(label);

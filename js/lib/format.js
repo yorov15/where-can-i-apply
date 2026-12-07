@@ -111,3 +111,34 @@ export function splitTitle(title) {
   const short = text.slice(0, at > 0 ? at : SHORT_TITLE).trim();
   return { short: short.endsWith('.') || short.endsWith('…') ? tidy(short) : `${short}…`, rest: text };
 }
+
+// Название на экране. step.title трогать нельзя: из него складываются номера
+// шагов, и сохранённые галочки потерялись бы. Но «…» посреди фразы не даёт
+// понять, что делать, поэтому показываем первое предложение целиком, а слишком
+// длинное режем по запятой или тире — не внутри скобок и кавычек.
+const SHOW_MAX = 150;
+const NO_COMMA_MAX = 200;
+export function displayTitle(step) {
+  const title = String(step?.title ?? '');
+  if (!title.endsWith('…') || !step.sourceTitle) return title;
+  const text = String(step.sourceTitle).trim().replace(/^(?:Но|Или|Зато|Однако)\s+(.)/, (_, first) => first.toUpperCase());
+  let depth = 0;
+  let end = text.length;
+  let clause = 0;
+  let word = 0;
+  for (let at = 0; at < text.length; at += 1) {
+    const ch = text[at];
+    if (ch === '(' || ch === '«') depth += 1;
+    else if (ch === ')' || ch === '»') depth -= 1;
+    else if (ch === ' ' && !depth) {
+      if (/[.!?;]/.test(text[at - 1]) && /^[«"(]?[А-ЯЁA-Z]/.test(text.slice(at + 1))) { end = at; break; }
+      if (at < SHOW_MAX) {
+        word = at;
+        if (at > 40 && (/[,;:]/.test(text[at - 1]) || text[at + 1] === '—')) clause = at;
+      }
+    }
+  }
+  const first = text.slice(0, end).replace(/[.;]$/, '');
+  if (first.length <= SHOW_MAX || (!clause && first.length <= NO_COMMA_MAX)) return first;
+  return `${first.slice(0, clause || word || SHOW_MAX).replace(/[,;:—\s]+$/, '')}…`;
+}
