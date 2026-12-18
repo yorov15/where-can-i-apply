@@ -221,8 +221,12 @@ export function decisionSource(decision, goalId, pages) {
   if (goalId && decision?.rule === 'saved-status' && decision.field === 'statuses')
     return { href: '#route/applications', label: 'Открыть сохранённую заявку', applicationId: goalId };
   if (!goalId || !decision?.field) return { href: PLAN_RULE, label: 'Правило плана' };
-  const signed = pages?.[goalId]?.source;
-  const official = signed?.approvedBy && signed.lastVerified ? safeHttpUrl(signed.url) : null;
+  const page = pages?.[goalId];
+  const signed = page?.source;
+  const reviewed = signed?.approvedBy && signed.lastVerified;
+  const direct = reviewed && decision.field === 'deadline.closes' && safeHttpUrl(page.deadlineSources?.primary?.url);
+  if (direct) return { href: direct, label: 'Источник срока' };
+  const official = reviewed ? safeHttpUrl(signed.url) : null;
   return official ? { href: official, label: 'Источник условий' }
     : { href: `#program/${encodeURIComponent(goalId)}`, label: 'Данные программы' };
 }
@@ -233,8 +237,32 @@ export function explainWeekTask(task, props, week = props.weekly?.week) {
   const rule = queueRule(task, week.tasks);
   const id = why.basis.goalId ?? why.basis.goalIds?.[0];
   const basisLink = decisionSource(id && { field: why.basis.field ?? why.code }, id, props.details?.programs ?? props.pages);
-  const source = why.code === 'submitted' && id ? decisionSource({ rule:'saved-status', field:'statuses' },id)
+  // В очередь попала задача из локального ответа. Ссылка открывает именно
+  // эту заявку, не отдавая текст оффера, внутренний id условия или его дату.
+  const privateGoal = (task.privateAction || task.afterAction) && task.programIds?.length === 1
+    && task.programIds[0];
+  const submittedId = (why.code === 'submitted' && id) || (privateGoal
+    && isSent(statusOf(props.routeState, privateGoal).status) ? privateGoal : null);
+  const source = submittedId ? decisionSource({ rule:'saved-status', field:'statuses' },submittedId)
     : id && why.code !== 'previous-done' ? basisLink : null;
-  return { ...why, rule: rule ?? 'week-order', queueText: rule ? queueNotes[rule] : '',
+  // Мягкая дата дела не отменяет объявленный вузом срок, названный
+  // выше. Не приклеиваем к точному сроку фразу «не срок вуза».
+  const soft = why.code === 'filing-deadline' && ['planned-date','helps-plan','chosen-day'].includes(rule);
+  const queueText = !rule ? '' : !soft ? queueNotes[rule]
+    : rule === 'chosen-day' ? 'Ты выбрал день для дела. Срок вуза указан выше.'
+      : 'День этого дела выбрал план. Официальный срок указан выше.';
+  return { ...why, rule: rule ?? 'week-order', queueText,
     ruleLink: { href: PLAN_RULE, label: 'Правило очереди' }, source };
+}
+
+// Дело может быть общим для двух заявок. Рядом с конкретной программой
+// показываем только её доказательство (либо общее правило), не срок другой.
+export function explainCheckpointTask(goal, task, props, week) {
+  if (!goal?.id || !task) return null;
+  const why = explainWeekTask(task,props,week);
+  if (!why || ['scheduled','submitted'].includes(why.code)) return null;
+  if (why.basis.goalId && why.basis.goalId !== goal.id) return null;
+  if (why.basis.goalIds?.some(id => id !== goal.id)) return null;
+  if (why.source?.applicationId && why.source.applicationId !== goal.id) return null;
+  return why;
 }

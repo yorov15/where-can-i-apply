@@ -17,7 +17,7 @@ import { renderApplicationMoney } from './application-money-view.js';
 import { renderReadiness, renderFutureReadiness } from './filing-readiness-view.js';
 import { profileConflict } from '../profile/profile.js';
 import { homeStage, homePlan, homeChoose, missingPlanAnswers, stepFor, daysText } from './home.js';
-import { decisionSource } from './week-why.js';
+import { decisionSource, explainCheckpointTask } from './week-why.js';
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -301,17 +301,19 @@ function checkpoints(plan, props) {
   box.dataset.planCheckpoints = '';
   box.append(el('h3', null, 'Следующий шаг по каждой программе'));
   const rows = el('ul', 'route-gaps');
-  const byId = new Map(plan.weeks.flatMap((week) => week.tasks).map((task) => [task.taskId, task]));
+  const byId = new Map(plan.weeks.flatMap(week => week.tasks.map(task => [task.taskId, {task,week}])));
   for (const goal of plan.goals) {
     const row = el('li');
     row.append(link(goal.name.split(' — ')[0], `#program/${encodeURIComponent(goal.id)}`));
     if (ROLES[goal.role]) row.append(el('p', 'route-detail', ROLES[goal.role]));
     const point = goal.checkpoint;
     if (point) {
-      const task = byId.get(point.taskId);
+      const {task,week} = byId.get(point.taskId) ?? {};
       row.append(el('p', null, task ? weekTaskTitle(task, props) : point.title));
       const date = checkpointDateText(goal, task, props.today);
       if (date) row.append(el('p', point.privateDue && point.date < props.today ? 'route-warn' : 'route-detail', date));
+      const trace = explainCheckpointTask(goal,task,props,week);
+      if (trace) appendWeekWhy(row,task,props,week,trace,'Почему этот шаг');
     }
     if (goal.reason) appendDecision(row, goal, props);
     rows.append(row);

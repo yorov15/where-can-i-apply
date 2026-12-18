@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { orderWeekTasks, queueRule, PLAN_RULE } from '../js/route/week-priority.js';
-import { decisionSource, explainWeekTask } from '../js/today/week-why.js';
+import { decisionSource, explainWeekTask, explainCheckpointTask } from '../js/today/week-why.js';
 import { buildCase, cases } from './paired-learner-eval.mjs';
 
 test('основания очереди повторяют использованные сроки и зависимости и не попадают в запись', () => {
@@ -49,4 +49,34 @@ test('реальные планы объясняют роль, отказ и о�
     if (built.plan.backup) assert.ok(built.plan.backup.decision.rule && built.plan.backup.reason);
   }
   assert.ok(checked > 30);
+});
+
+test('точный срок не называют ориентиром, а ссылка ведёт к источнику именно этой даты', () => {
+  const current = { id:'gist', name:'GIST', deadline:{ closes:'2027-01-29', state:'open', confidence:'confirmed' } };
+  const other = { id:'other', name:'Другой вуз', deadline:{} };
+  const tasks = orderWeekTasks([{ taskId:'g:prep', checkpointKind:'documents', priorityDate:'2027-01-27', programIds:['gist','other'] }]);
+  const week = { start:'2027-01-25', end:'2027-01-31', tasks };
+  const props = { today:'2027-01-26', route:{ goals:[current,other] },
+    pages:{ gist:{ source:{ approvedBy:'assistant',lastVerified:'2026-12-19',url:'https://example.edu/admissions' },
+      deadlineSources:{ primary:{url:'https://example.edu/current-announcement'} } } } };
+  const why = explainCheckpointTask(current,tasks[0],props,week);
+  assert.match(why.text,/срок подачи.+29 января 2027/u);
+  assert.match(why.queueText,/Официальный срок указан выше/u);
+  assert.doesNotMatch(why.queueText,/не срок вуза/u);
+  assert.equal(why.source.href,'https://example.edu/current-announcement');
+  assert.equal(explainCheckpointTask(other,tasks[0],props,week),null);
+});
+
+test('частное действие из ответа ведёт к сохранённой заявке только для реально отмеченной цели', () => {
+  const task = { taskId:'private-uid-do-not-share', dueOn:'2027-01-28', privateAction:true,
+    afterAction:'interview', programIds:['submitted'], title:'не показывать личный текст' };
+  const week = { tasks:[task] };
+  const props = { routeState:{ statuses:{ submitted:{status:'answered',since:'2027-01-25'} } } };
+  const trace = explainCheckpointTask({id:'submitted'},task,props,week);
+  assert.equal(trace.code,'interview-invite');
+  assert.equal(trace.source.href,'#route/applications');
+  assert.equal(trace.source.applicationId,'submitted');
+  assert.doesNotMatch(JSON.stringify(trace),/private-uid|личный текст|2027-01-28/u);
+  assert.equal(explainCheckpointTask({id:'other'},task,props,week),null);
+  assert.equal(explainWeekTask(task,{},week).source,null);
 });

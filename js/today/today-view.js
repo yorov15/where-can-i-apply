@@ -162,10 +162,10 @@ export function checkpointDateText(goal, task, today) {
   return `${label}: ${formatDue(point.date, official ? goal.deadline.clock : null)}`;
 }
 
-export function appendWeekWhy(node, task, props, week) {
-  const why = explainWeekTask(task, props, week);
+export function appendWeekWhy(node, task, props, week, explanation, label = 'Почему') {
+  const why = explanation ?? explainWeekTask(task, props, week);
   if (!why) return;
-  const line = el('p', 'route-detail', `Почему: ${why.text}${why.queueText ? ` ${why.queueText}` : ''}`);
+  const line = el('p', 'route-detail', `${label}: ${why.text}${why.queueText ? ` ${why.queueText}` : ''}`);
   line.dataset.weekWhy = why.code;
   line.dataset.queueRule = why.rule;
   for (const basis of [why.source, why.ruleLink]) {
