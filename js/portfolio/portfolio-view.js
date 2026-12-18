@@ -5,6 +5,7 @@ import { formatDate } from '../lib/format.js';
 import { renderWorkPicker, renderWorkPlan, clearWorkDrafts } from './portfolio-work-view.js';
 import { pendingPractice } from './portfolio-learning.js';
 import { spotlightLinks } from './spotlight-view.js';
+import { renderActivityPath } from './activity-path-view.js';
 
 import { drafts, el, button, status, rememberOpen, field, selectField, readFields, clearPortfolioForm } from './form-view.js';
 
@@ -113,6 +114,7 @@ export function renderPortfolio(props) {
     const back=button('← Все работы',()=>{selectedExperience=null;for(const card of box.querySelectorAll('[data-experience]')){openSections.delete(`entry:${card.dataset.experience}`);card.open=false;}box.classList.remove('portfolio-focused');box.querySelector('.journey-head h3')?.focus();});back.classList.add('portfolio-back');header.append(back);header.querySelector('h3').tabIndex=-1;
     if(!portfolio.experiences.length)box.append(el('p','journey-empty','Здесь будут твои проекты, исследования и другой опыт. Можно начать новую работу или добавить уже готовую.'));
     const saved=(id,text)=>{expanded=id;selectedExperience=id;openSections.add(`entry:${id}`);openSections.delete('add');openSections.delete(`editor:${id}`);draw(text);box.querySelector(`[data-experience="${CSS.escape(id)}"] > summary`)?.focus();};
+    box.append(renderActivityPath(props));
     const picker=renderWorkPicker(props,saved);if(location.hash==='#route/new')picker.open=true;box.append(picker);
     const collection=el('div','work-collection');box.append(collection);
     const selected=expanded??props.focusExperience??selectedExperience??portfolio.experiences.find(entry=>openSections.has(`entry:${entry.id}`)||drafts.has(`experience:${entry.id}`))?.id;
