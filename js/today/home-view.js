@@ -2,6 +2,7 @@
 // где я и что дальше. Что показать, решает home.js; здесь только разметка.
 import { formatDate, formatDue, dateTile, daysBetween, plural } from '../lib/format.js';
 import { shiftSchoolDay } from '../route/school-week.js';
+import { WEEK_HOURS } from '../route/route-state.js';
 import { planTaskLabel } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderOfferActions } from '../application/offer-actions-view.js';
@@ -322,6 +323,75 @@ function budgetPicker(routeState, handlers) {
   return box;
 }
 
+function weekTimePicker(routeState, week, handlers) {
+  if (!handlers.onWeekHours || !week?.capacity) return null;
+  const box = el('section', 'route-week');
+  box.dataset.weekHours = '';
+  box.append(el('h3', 'route-phase-title', 'Время на неделю'));
+  const form = el('form');
+  const select = el('select');
+  const current = routeState.hoursPerWeek;
+  for (const hours of [...new Set([...WEEK_HOURS, current])].sort((a, b) => a - b)) {
+    const option = el('option', null, WEEK_HOURS.includes(hours) ? `${hours} ч` : `${hours} ч (сохранённое время)`);
+    option.value = String(hours);
+    select.append(option);
+  }
+  select.value = String(current);
+  const label = el('label', null, 'Часов в неделю ');
+  label.append(select);
+  const submit = el('button', 'button button-quiet', 'Применить');
+  submit.type = 'submit';
+  form.append(label, submit);
+  form.addEventListener('submit', (event) => { event.preventDefault(); handlers.onWeekHours(Number(select.value)); });
+  box.append(form);
+
+  const { completedMinutes, spareMinutes, outside, outsideMinutes } = week.capacity;
+  const pending = week.tasks.filter(task => !task.done).reduce((sum, task) => sum + task.minutes, 0);
+  const info = [`На эту неделю: ${week.budget} мин`, `в очереди: ${pending} мин`,
+    ...(completedMinutes ? [`отмечено сделанным: ${completedMinutes} мин`] : []), `свободно: ${spareMinutes} мин`];
+  const totals = el('p', 'route-detail', `${info.join(' · ')}. Минуты дел — оценки.`);
+  totals.setAttribute('role', 'status');
+  box.append(totals);
+  if (completedMinutes > week.budget) box.append(el('p', 'route-detail',
+    'Отметки остались в журнале. По оценкам сделанные дела уже заняли больше текущего лимита.'));
+  if (!outside.length) return box;
+
+  const details = el('details', 'fold');
+  details.dataset.weekHoursOutside = '';
+  details.append(el('summary', null, `Не вошло в неделю: ${outside.length} · ещё ${outsideMinutes} мин по оценке`));
+  details.addEventListener('toggle', function showOverflow() {
+    if (!details.open) return;
+    details.removeEventListener('toggle', showOverflow);
+    const list = el('ul');
+    const appendTasks = rows => {
+      for (const task of rows) {
+        const row = el('li', null, `${task.title} · ${task.minutes} мин по оценке`);
+        if (task.partial) row.append(' · оставшееся время');
+        if (task.movedTo) row.append(` · место на неделе с ${formatDate(task.movedTo)}`);
+        if (task.officialDue && task.programName) row.append(` · срок подачи «${task.programName}»: ${formatDate(task.officialDue)}`);
+        if (task.source) row.append(' ', link(task.deadlineSource ? 'Источник срока' : 'Официальная страница программы', task.source));
+        list.append(row);
+      }
+    };
+    const shown = 6;
+    appendTasks(outside.slice(0, shown));
+    details.append(el('p', 'route-detail',
+      'Выбери, что важнее: сначала проверь ближайшую подачу и перенеси необязательную подготовку. Увеличь лимит, только если есть дополнительное время.'), list);
+    if (outside.length > shown) {
+      const more = button(`Показать ещё ${outside.length - shown}`, () => {
+        appendTasks(outside.slice(shown));
+        const firstNew = list.children[shown];
+        firstNew.tabIndex = -1;
+        firstNew.focus({ preventScroll: true });
+        more.remove();
+      }, 'link-button');
+      details.append(more);
+    }
+  });
+  box.append(details);
+  return box;
+}
+
 function schoolWeekPicker(routeState, week, handlers) {
   if (!handlers.onSchoolWeek || !week) return null;
   const details = el('details', 'fold');
@@ -337,7 +407,7 @@ function schoolWeekPicker(routeState, week, handlers) {
   const whenLabel = el('label', null, 'Когда школьные экзамены? ');
   whenLabel.append(when);
   const minutes = el('input');
-  minutes.type = 'number'; minutes.min = '0'; minutes.max = '600'; minutes.step = '1'; minutes.required = true;
+  minutes.type = 'number'; minutes.min = '0'; minutes.max = '900'; minutes.step = '1'; minutes.required = true;
   const minuteLabel = el('label', null, 'Сколько минут у тебя на подготовку за неделю? ');
   minuteLabel.append(minutes);
   const days = el('fieldset');
@@ -394,6 +464,8 @@ function renderPlan(root, props, model = todayModel(props)) {
     card.append(link(`Открыть программу ${view.finish.name}`, `#program/${encodeURIComponent(view.finish.id)}`, 'button'));
     main.append(card);
   }
+  const hours = weekTimePicker(routeState, model.week, handlers);
+  if (hours) main.append(hours);
   const changed = renderGoalChange(props.goalChange, props);
   if (changed) main.append(changed);
   const readiness = renderReadiness(personal?.readiness, props);

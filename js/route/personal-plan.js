@@ -16,7 +16,7 @@ import { applicationForm, filingExamRequirement, orderWeekTasks } from './week-p
 import { goalRoles } from './goal-roles.js';
 import { missedWeekHistory, recoverPlan } from './plan-recovery.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
-import { schoolWindow } from './school-week.js';
+import { schoolWindow, weekCapacity } from './school-week.js';
 import { readinessSchedule } from './filing-readiness.js';
 import { placeDocumentCourse } from './document-queue.js';
 import { examFallback, examRiskName, goalExamRisk, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
@@ -129,7 +129,7 @@ function storedTask(current, candidate) {
   };
 }
 
-function addTask(week, task, old, latest = week.end, earliest = week.start) {
+function reserveTask(week, task, old, latest = week.end, earliest = week.start, outside = null) {
   const candidate = storedTask(old, task);
   const availableFrom = pickLater(earliest, week.availableFrom ?? week.start);
   if (candidate.day && !candidate.done && candidate.day < week.availableFrom) {
@@ -148,13 +148,52 @@ function addTask(week, task, old, latest = week.end, earliest = week.start) {
   if (week.schoolWeek && candidate.done && week.minutes + candidate.minutes > week.budget) {
     // Старые отметки остаются в журнале; уже потраченное время не выдаём за свободное.
     week.historyOutsideBudget = (week.historyOutsideBudget ?? 0) + 1;
+    week.historyOutsideMinutes = (week.historyOutsideMinutes ?? 0) + candidate.minutes;
     return false;
   }
-  if (!candidate.done && (latest < availableFrom || week.historyOutsideBudget || week.schoolWeek && !week.availableDays.some(day => day >= availableFrom && day <= latest)
-    || week.minutes + candidate.minutes > week.budget || week.tasks.filter((item) => !item.done).length >= 8)) return false;
+  const cutoff = pickEarlier(latest, week.end);
+  if (!candidate.done && cutoff < availableFrom) return false;
+  if (!candidate.done && (week.historyOutsideBudget || week.minutes + candidate.minutes > week.budget
+    || week.schoolWeek && !week.availableDays.some(day => day >= availableFrom && day <= cutoff))) {
+    outside?.push(candidate);
+    return false;
+  }
   week.tasks.push(candidate);
   week.minutes += candidate.minutes;
   return true;
+}
+
+// У повторяющейся тренировки уже есть своё место на каждой неделе.
+const capacityTaskKey = task => ['practice', 'mock'].includes(task.kind) ? task.taskId
+  : task.routeId ?? task.taskId.replace(/^(plan|week):\d{4}-W\d{2}:/u, '$1:');
+
+function capacityForPlan(weeks, refused, byId, pages) {
+  const [week, ...later] = weeks;
+  if (!refused.length) return weekCapacity(week);
+  const scheduled = new Set(week.tasks.map(capacityTaskKey));
+  const excess = [...new Map(refused.map(task => [capacityTaskKey(task), task])).entries()].filter(([key]) => !scheduled.has(key));
+  const pending = new Set(excess.map(([key]) => key));
+  const deferred = new Map();
+  for (const next of later) {
+    if (!pending.size) break;
+    for (const task of next.tasks) {
+      const key = capacityTaskKey(task);
+      if (pending.delete(key)) deferred.set(key, next.start);
+    }
+  }
+  const outside = excess.map(([key, task]) => {
+      const goalId = (task.programIds ?? []).filter(id => byId.get(id)?.deadline.confidence === 'confirmed' && byId.get(id)?.deadline.closes)
+        .sort((a, b) => compareDate(byId.get(a).deadline.closes, byId.get(b).deadline.closes))[0];
+      // Дата программы берётся в её исходном часовом поясе, не из ориентиров очереди.
+      const goal = !task.privateAction && goalId ? byId.get(goalId) : null;
+      const officialDue = goal?.program?.deadline?.closes ?? goal?.deadline.sourceDay ?? goal?.deadline.closes ?? null;
+      const deadlineSource = officialDue && safeHttpUrl(pages[goalId]?.deadlineSources?.primary?.url);
+      return { taskId: task.taskId, title: task.title, minutes: task.minutes, movedTo: deferred.get(key) ?? null,
+        officialDue, programName: officialDue ? shortGoal(goal) : null,
+        source: deadlineSource || (officialDue ? safeHttpUrl(pages[goalId]?.source?.url) : null),
+        deadlineSource: Boolean(deadlineSource) };
+    });
+  return weekCapacity(week, outside);
 }
 
 function createCourse(courses, { id, kind, title, goalIds, library }) {
@@ -186,7 +225,9 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   const hasOpenPractice = [...interviews.values()].some(course => course && !course.checkTrack);
   const practiceUntil = hasOpenPractice ? shift(mondayOf(today), 21) : today;
   const weeks = makeWeeks(today, goals, minutes, routeState, practiceUntil);
-  const current = weeks[0];
+  const current = weeks[0], refused = [];
+  const addTask = (week, task, old, latest, earliest) =>
+    reserveTask(week, task, old, latest, earliest, week === current ? refused : null);
   const history = missedWeekHistory(routeState, today, current.key);
   const persisted = routeState.weekPlan[current.key] ?? [];
   const old = [...persisted, ...(weekly?.week.tasks ?? [])];
@@ -826,6 +867,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     today, budgetUsd, backup });
   if (moneyCourse) courses.set(moneyCourse.id, moneyCourse);
   const week = current;
+  week.capacity = capacityForPlan(weeks, refused, byId, pages);
   const readiness = readinessSchedule({ goals, today, routeState, conditions, pages });
   const recovery = recoverPlan({ history, goals, weeks, routeState, routeSteps: route.steps, warnings, backup, today });
   return { today, week, weeks, goals: plannedGoals, courses: [...courses.values()], warnings, backup, recovery, readiness, facts: plainFacts(goals) };

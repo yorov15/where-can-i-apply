@@ -32,7 +32,9 @@ const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const read = (storage, key) => { try { return JSON.parse(storage?.getItem(key) ?? 'null'); } catch { return null; } };
-const STUDY_HOURS = [2, 3, 4, 6, 10];
+export const WEEK_HOURS = Object.freeze([3, 6, 10, 15]);
+// Не меняем 2/4 часа в уже сохранённом плане.
+const STUDY_HOURS = [2, 4, ...WEEK_HOURS];
 const empty = () => ({ version: 2, goals: [], hoursPerWeek: 4, scores: {}, examDates: {}, examFormats: {}, retakeBuffers: {}, done: {}, weekPlan: {}, carryTasks: [], studyStarted: null, lastReview: null, statuses: {} });
 const weeklyTask = task => ({ taskId:task.taskId, ...(day(task.day)?{day:task.day}:{}), done:task.done===true,
   ...(task.done===true&&task.archived===true?{archived:true}:{}),

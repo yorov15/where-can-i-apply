@@ -1018,6 +1018,15 @@ function renderRouteView() {
           : {ok:false,message:'Не сохранилось. Обнови план и проверь поля.'};
       },
       onReview(taskIds) {routeState=reviewWeeks(routeState,today,taskIds);persistRoute();rebuildRoute();renderRouteView();},
+      onWeekHours(hours) {
+        const next = setStudyHours(routeState, hours);
+        if (next.hoursPerWeek !== routeState.hoursPerWeek) {
+          routeState = next;
+          form.elements.hoursPerWeek.value = routeState.hoursPerWeek;
+          persistRoute(); rebuildRoute(); renderRouteView();
+        }
+        activeBody().querySelector('[data-week-hours] select')?.focus();
+      },
       onSchoolWeek(value) {
         routeState=setSchoolWeek(routeState,value);persistRoute();rebuildRoute();renderRouteView();
         const box=activeBody().querySelector('[data-school-week]');

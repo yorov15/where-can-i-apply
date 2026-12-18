@@ -4,7 +4,7 @@ import { nextPortfolioTasks } from '../portfolio/portfolio.js';
 import { buildPersonalPlan } from '../route/personal-plan.js';
 import { rememberPlanDeadlines } from '../route/plan-recovery.js';
 import { isStepDoneForGoal } from '../lib/goal-status.js';
-import { schoolDayAllowed, schoolWindow } from '../route/school-week.js';
+import { schoolDayAllowed, schoolWindow, weekCapacity } from '../route/school-week.js';
 const clone=state=>importState(exportState(state));
 const shift=(day,n)=>new Date(Date.parse(`${day}T00:00:00Z`)+n*86400000).toISOString().slice(0,10);
 const keyOf=task=>task.kind==='portfolio'?task.taskId:task.routeId??`${task.code??''}:${task.title}`;
@@ -66,22 +66,24 @@ export function prepareCurrentWeek(state,route,study,today,options=null) {
     .map(task=>({...refreshTask(task),minutes:[...admin,...exercises,...projects].find(item=>keyOf(item)===keyOf(task))?.minutes??task.minutes}));
   const candidates=[...completed,...scheduled,...validCarry,...admin.slice(0,1),...projects.slice(0,1),...exercises,...projects.slice(1),...admin.slice(1)];
   const unique=firstUnique(candidates);
-  // Carried tasks keep priority. At most five sessions share the total budget.
+  // Перенесённые дела идут первыми. Не растягиваем занятое время до лимита.
   const weekLimits=schoolWindow(next,start,next.hoursPerWeek*60,today);
   const budget=weekLimits.budget,spent=completed.reduce((sum,task)=>sum+(task.minutes??0),0);
-  let shown=0;
+  let shown=0,hiddenMinutes=0;
   const done=unique.filter(task=>task.done).filter(task=>{
     if(!weekLimits.schoolWeek)return true;
-    if(shown+(task.minutes??0)>budget)return false;
-    shown+=task.minutes??0;
+    const duration=task.minutes??0;
+    if(shown+duration>budget){hiddenMinutes+=duration;return false;}
+    shown+=duration;
     return true;
-  }).slice(0,5);
+  });
   const available=Math.max(0,budget-spent);
   // Не создаём нулевые сессии, когда почти весь бюджет уже использован.
-  const slots=Math.max(0,Math.min(5-done.length,Math.floor(available/5)));
+  const sessions=Math.max(5,Math.floor(budget/45));
+  const slots=Math.max(0,Math.min(sessions-done.length,Math.floor(available/5)));
   const pending=unique.filter(task=>!task.done).slice(0,slots),selected=[...done,...pending];
   const allocated=pending.map(()=>5);let remaining=available-pending.length*5;
-  const cap=task=>task.kind==='portfolio'?task.workMinutes??60:Infinity;
+  const cap=task=>task.kind==='portfolio'?task.workMinutes??60:Math.max(5,task.minutes||30);
   while(remaining>=5){
     let chosen=-1;
     for(let i=0;i<pending.length;i++)if(allocated[i]+5<=cap(pending[i])
@@ -102,10 +104,19 @@ export function prepareCurrentWeek(state,route,study,today,options=null) {
   // Preserve completed history when a changed goal or budget removes a row.
   next.weekPlan[key]=[...tasks,...stored.filter(task=>task.done&&!tasks.some(item=>item.taskId===task.taskId))];
   next.carryTasks=validCarry;
-  const weekly = { state:next,week:{key,start,end,...weekLimits,tasks,minutes:tasks.reduce((sum,task)=>sum+task.minutes,0)},
+  const week = {key,start,end,...weekLimits,tasks,minutes:tasks.reduce((sum,task)=>sum+task.minutes,0)};
+  if(hiddenMinutes)week.historyOutsideMinutes=hiddenMinutes;
+  const weekly = { state:next,week,
     review:pendingReview(next,today),backlog:validCarry.filter(task=>!tasks.some(item=>item.taskId===task.taskId)).length,
     workBacklog:projects.filter(task=>!tasks.some(item=>item.taskId===task.taskId)).length };
-  if (!options || !route.goals?.length) return weekly;
+  if (!options || !route.goals?.length) {
+    const assigned = new Map(tasks.filter(task=>!task.done).map(task=>[keyOf(task),task.minutes]));
+    const outside = unique.filter(task=>!task.done&&task.title&&cap(task)>(assigned.get(keyOf(task))??0))
+      .map(task=>({taskId:task.taskId,title:task.title,minutes:cap(task)-(assigned.get(keyOf(task))??0),
+        partial:assigned.has(keyOf(task))}));
+    week.capacity = weekCapacity(week, outside);
+    return weekly;
+  }
   // Используем старые id и выбранные дни, но уже после сверки галочек маршрута.
   const deadlines = rememberPlanDeadlines(next.recoveryDeadlines, route.goals);
   if (Object.keys(deadlines).length) next.recoveryDeadlines = deadlines;
