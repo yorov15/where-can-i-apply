@@ -84,7 +84,13 @@ function countryRule(value, rule, field) {
   if (!rule) return r('unknown', `${field}.missing-rule`);
   if (noLimit(rule)) return r('pass');
   if (delegated(rule)) return r('unknown', `${field}.by-institution`);
-  if (notMeasured(rule)) return r('unknown', `${field}.not-measured`);
+  if (notMeasured(rule)) {
+    // Видна явная оговорка к региональному правилу, но полного списка нет.
+    if (field === 'citizenship' && Array.isArray(rule.deny) && rule.deny.includes(value)) {
+      return r('fail', 'citizenship.denied');
+    }
+    return r('unknown', `${field}.not-measured`);
+  }
   if (!value) return r('unknown', `${field}.no-value`);
   if (Array.isArray(rule.deny) && rule.deny.includes(value)) return r('fail', `${field}.denied`);
   if (rule.allow === '*') return r('pass');

@@ -1,0 +1,107 @@
+{
+  "id": "lazio-disco",
+  "status": "published",
+  "name": {
+    "ru": "Лацио: стипендия DiSCo для студентов региона",
+    "orig": "DiSCo Lazio"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Конкурс на денежную помощь и услуги. На общежитие есть отдельный отбор. Сроки заявки прошлого года и срок её дооформления не являются датами нового набора."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Gli studenti internazionali con residenza al di fuori dell'Italia"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В последнем наборе можно было податься до зачисления в вуз региона.",
+      "evidence": "is enrolled or intends to enroll"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сумма стипендии включает стоимость предоставленных услуг: это не вся сумма наличными.",
+      "evidence": "quota monetaria e dal valore attribuito ai servizi fruiti"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Проверь оформление ISEEUP при зарубежном доходе семьи у партнёра DiSCo.",
+      "evidence": "presso uno dei CAF convenzionati con DiSCo"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://laziodisco.it/on-line-il-bando-diritto-allo-studio-2026-2027/?lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Вузы, AFAM и другие участвующие учреждения в Лацио."
+    }
+  },
+  "source": {
+    "url": "https://laziodisco.it/on-line-il-bando-diritto-allo-studio-2026-2027/?lang=en",
+    "pages": [
+      {
+        "url": "https://laziodisco.it/on-line-il-bando-diritto-allo-studio-2026-2027/?lang=en",
+        "contentHash": "sha256:87f0b3c33cb3e1759048cfb48867bc9ac5af1fbddc63d1e4dbe46eb5c511eb3d"
+      },
+      {
+        "url": "https://laziodisco.it/wp-content/uploads/2026/06/BANDO-DIRITTO-ALLO-STUDIO-26-27-1.pdf",
+        "contentHash": "sha256:314d2c39b3d887797697b1a38bbb52a00d669c8bcba7e95f6afd1eef43b7a847"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a923114aea6d29da2323b466c66828de87f933124ff79b941a27bf4f88bd4beb",
+    "age": "sha256:a923114aea6d29da2323b466c66828de87f933124ff79b941a27bf4f88bd4beb",
+    "gpa": "sha256:a923114aea6d29da2323b466c66828de87f933124ff79b941a27bf4f88bd4beb",
+    "language": "sha256:a923114aea6d29da2323b466c66828de87f933124ff79b941a27bf4f88bd4beb"
+  }
+}

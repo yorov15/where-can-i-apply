@@ -1,0 +1,113 @@
+{
+  "id": "uzbekistan-full-education-grant",
+  "name": {
+    "ru": "Узбекистан: полный образовательный грант в государственном вузе",
+    "orig": "Государственный образовательный грант Узбекистана"
+  },
+  "hostCountry": "UZ",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Полный государственный грант покрывает учебный год и даёт стипендию. Это не оплата жилья и не гарантия на четыре года. На старших курсах гранты перераспределяют."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "Ўзбекистон Республикаси фуқароси бўлган",
+      "allow": [
+        "UZ"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "поступления в бакалавриат государственных высших образовательных учреждений",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "evidence": "на первом курсе, набравшим высокие баллы на вступительных экзаменах",
+      "ru": "Маршрут для граждан Узбекистана. На первом курсе конкурс идёт по результатам вступительных испытаний.",
+      "field": "exam"
+    },
+    {
+      "kind": "money",
+      "evidence": "ўқитиш харажати Давлат бюджетидан тўлиқ қоплаб бериладиган",
+      "ru": "Карточка только о полном гранте. Частичный покрывает половину контракта и не даёт обычной стипендии.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "evidence": "на втором и последующих курсах перераспределяется",
+      "ru": "Для следующего года снова учитывают учебные показатели и общественную активность; прежнее место не продлевается автоматически.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "evidence": "по каждому направлению образования бакалавриата",
+      "ru": "Проверь, есть ли места государственного заказа на твоём направлении и в выбранной форме обучения.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "evidence": "ежегодно с 5 июня по 25 июня (включительно)",
+      "ru": "По действующему указу регистрация на вступительные испытания ежегодно идёт с 5 по 25 июня включительно. Отдельное объявление 2027 с датами ещё не подтверждено.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://gov.uz/ru/uzbmb/news/view/189281",
+  "source": {
+    "url": "https://gov.uz/ru/uzbmb/news/view/189281",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://gov.uz/ru/uzbmb/news/view/189281",
+        "contentHash": "sha256:42cdb14118e14b28cd374a856f49ff0e4d7ab701d4c598e2b08ebbac2eee175e"
+      },
+      {
+        "url": "https://lex.uz/uz/acts/7429154",
+        "contentHash": "sha256:d593271e864265ad68341c9375c6dd27bd7902d7b787a369a71092f6fd579ff0"
+      },
+      {
+        "url": "https://www.lex.uz/en/docs/6937335",
+        "contentHash": "sha256:addfd75d55d437c11b19cc6a2a2b67c39ec65d59d8a4540413165b336d46a13c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Проверь список вузов и направлений в объявлении этого конкурса."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:e3a04468d5364998de4698a71fe8b93bdc207d229a1a08e6a59f8a337e6a8c42",
+    "schoolYears": "sha256:e3a04468d5364998de4698a71fe8b93bdc207d229a1a08e6a59f8a337e6a8c42",
+    "age": "sha256:e3a04468d5364998de4698a71fe8b93bdc207d229a1a08e6a59f8a337e6a8c42",
+    "gpa": "sha256:e3a04468d5364998de4698a71fe8b93bdc207d229a1a08e6a59f8a337e6a8c42",
+    "language": "sha256:e3a04468d5364998de4698a71fe8b93bdc207d229a1a08e6a59f8a337e6a8c42"
+  },
+  "status": "published"
+}

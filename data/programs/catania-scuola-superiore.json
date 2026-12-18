@@ -1,0 +1,107 @@
+{
+  "id": "catania-scuola-superiore",
+  "status": "published",
+  "name": {
+    "ru": "Высшая школа Катании: конкурс с жильём и питанием",
+    "orig": "Scuola Superiore di Catania"
+  },
+  "hostCountry": "IT",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Принятым предоставляют бесплатное питание и место в резиденции. Оплата учёбы и перелёт этим правилом не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Per i/le candidati/e stranieri/e"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Обучение в коллегии включает бесплатное жильё и питание.",
+      "evidence": "vitto e alloggio gratuito"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Предусмотрено проживание в коллегии: это не стипендия на произвольную аренду.",
+      "evidence": "risiedere nella residenza della Scuola Superiore"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "После победы на конкурсе отдельно заверши зачисление в университет.",
+      "evidence": "al momento del perfezionamento dell'immatricolazione"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ssc.unict.it/diventa-allievo/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Университет Катании, резиденция Villa San Saverio."
+    }
+  },
+  "source": {
+    "url": "https://ssc.unict.it/diventa-allievo/",
+    "pages": [
+      {
+        "url": "https://ssc.unict.it/diventa-allievo/",
+        "contentHash": "sha256:e265c1b47400ff82c9ae6d62319c78c7c2dfdbec2fe82f8f06638183d7463ccd"
+      },
+      {
+        "url": "https://ssc.unict.it/ammissione/bandi-di-ammissione-a-a-2026-27/",
+        "contentHash": "sha256:c1fc6f2f7ccae35c396339cd7ec3e41d7ca44b6d880129be4f54f39b61bb8402"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:862fc49aa831b512409fdcec16da305cddd3c8a2fd3895720c0727e0fd3cf53a",
+    "age": "sha256:862fc49aa831b512409fdcec16da305cddd3c8a2fd3895720c0727e0fd3cf53a",
+    "gpa": "sha256:862fc49aa831b512409fdcec16da305cddd3c8a2fd3895720c0727e0fd3cf53a",
+    "language": "sha256:862fc49aa831b512409fdcec16da305cddd3c8a2fd3895720c0727e0fd3cf53a"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "fujian-fjnu-government",
+  "name": {
+    "ru": "Китай: стипендия Фуцзяни в Фуцзяньском педагогическом университете",
+    "orig": "Fujian Government Scholarship at Fujian Normal University"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "humanities"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "В последнем конкурсе оплачивались учёба, жильё, страховка и выплаты на жизнь. Продление зависело от ежегодной оценки. Дат и сумм нового набора не объявляли."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "non-Chinese citizens with a valid regular foreign passport",
+      "allow": "*",
+      "deny": [
+        "CN"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "hold a high school diploma or higher",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "The Scholarship provides tuition fee, accommodation, living allowance and comprehensive medical insurance expenses.",
+      "ru": "Это условия педагогического университета, а не всех вузов Фуцзяни.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "Applied Chinese, Chinese Language and Culture) programs may enroll with zero proficiency",
+      "ru": "В прошлом наборе на прикладной китайский и китайский язык и культуру принимали с нуля; на программу преподавания китайского требовали результаты HSK и HSKK.",
+      "field": "language"
+    },
+    {
+      "kind": "must",
+      "evidence": "Applicants must take the China Scholastic Competency Assessment",
+      "ru": "В последнем конкурсе у бакалавров запрашивали CSCA; проверь требования нового набора.",
+      "field": "exam"
+    },
+    {
+      "kind": "note",
+      "evidence": "only those meeting the required standards will have their scholarship renewed for the subsequent year",
+      "ru": "Грант пересматривают раз в год. Не закладывай прежний размер ежемесячной выплаты на 2027 год.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://iccs.fjnu.edu.cn/a7/40/c6596a436032/page.htm",
+  "source": {
+    "url": "https://iccs.fjnu.edu.cn/a7/40/c6596a436032/page.htm",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://iccs.fjnu.edu.cn/a7/40/c6596a436032/page.htm",
+        "contentHash": "sha256:46ff3f01c9ce4b3483d62789c77ff5be129b9cb5ca22de7012d5f1931cfc2569"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Проверь список вузов и направлений в объявлении этого конкурса."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:fc25cba2df6f0761111dc4558b301c3afa6686d5b912bf91529bcb3ec3588327",
+    "schoolYears": "sha256:fc25cba2df6f0761111dc4558b301c3afa6686d5b912bf91529bcb3ec3588327",
+    "age": "sha256:fc25cba2df6f0761111dc4558b301c3afa6686d5b912bf91529bcb3ec3588327",
+    "gpa": "sha256:fc25cba2df6f0761111dc4558b301c3afa6686d5b912bf91529bcb3ec3588327",
+    "language": "sha256:fc25cba2df6f0761111dc4558b301c3afa6686d5b912bf91529bcb3ec3588327"
+  },
+  "status": "published"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "shandong-jinan-government",
+  "name": {
+    "ru": "Китай: полная стипендия Шаньдуна в Университете Цзинаня",
+    "orig": "Shandong Provincial Government Scholarship at University of Jinan"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Вуз указывает учёбу, жильё, страховку и выплату на жизнь. Цена дороги не названа. 10 июня указано без года, поэтому не считаем его подтверждённым сроком набора 2027."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "be a citizen of a country other than the People's Republic of China",
+      "allow": "*",
+      "deny": [
+        "CN"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "Senior high school graduation certificate(notarized)",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "evidence": "Students applying for English taught programs",
+      "notMeasured": true
+    },
+    "exam": {
+      "evidence": "CSCA test result",
+      "notMeasured": true
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "tuition fee - accommodation fee - medical insurance - living allowance",
+      "ru": "Грант включает учёбу и жильё. Инструкция также упоминает оплату при зачислении: уточни у вуза, понадобится ли платёж до оформления гранта.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "HSK Level 4 when applying for Chines taught programs",
+      "ru": "Для китайского маршрута указан HSK 4. Для английского действует отдельное правило.",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "evidence": "Senior high school academic transcript; - Language proficiency certificate； - CSCA test result.",
+      "ru": "Подготовь школьные оценки, языковой сертификат и результат CSCA.",
+      "field": "exam"
+    },
+    {
+      "kind": "steps",
+      "evidence": "Application Deadline: June 10",
+      "ru": "Сверь окно нового конкурса: на странице есть 10 июня, но нет года.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://isao.ujn.edu.cn/English/SCHOLARSHIP/Shandong_Provincial_Government_Scholarship.htm",
+  "source": {
+    "url": "https://isao.ujn.edu.cn/English/SCHOLARSHIP/Shandong_Provincial_Government_Scholarship.htm",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://isao.ujn.edu.cn/English/SCHOLARSHIP/Shandong_Provincial_Government_Scholarship.htm",
+        "contentHash": "sha256:00b48e548df91e8dc53f83b9ffe99282dcacae52e01de10ed78277312c5f648a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Проверь список вузов и направлений в объявлении этого конкурса."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ab2631c2b07cce987051a873aa57f4357d94e5f7f022559892f30d26a7d77cb2",
+    "schoolYears": "sha256:ab2631c2b07cce987051a873aa57f4357d94e5f7f022559892f30d26a7d77cb2",
+    "age": "sha256:ab2631c2b07cce987051a873aa57f4357d94e5f7f022559892f30d26a7d77cb2",
+    "gpa": "sha256:ab2631c2b07cce987051a873aa57f4357d94e5f7f022559892f30d26a7d77cb2"
+  },
+  "status": "published"
+}

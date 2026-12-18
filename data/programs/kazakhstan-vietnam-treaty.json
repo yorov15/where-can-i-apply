@@ -1,0 +1,103 @@
+{
+  "id": "kazakhstan-vietnam-treaty",
+  "name": {
+    "ru": "Вьетнам: межправительственный грант для граждан Казахстана",
+    "orig": "Соглашение Казахстана и Вьетнама в области образования"
+  },
+  "hostCountry": "VN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": false,
+    "note": {
+      "ru": "По соглашению учёба и учебные пособия бесплатны. Стипендия, расходы на общежитие и медицинская помощь зависят от вьетнамских правил. Виза и дорога в обе стороны за свой счёт. Новый набор не объявлен."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "для казахстанских граждан было выделено",
+      "allow": [
+        "KZ"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "3 гранта по программе бакалавриат",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "освобождает обучающихся от оплаты за обучение",
+      "ru": "Плата за обучение и пользование учебными пособиями снимается.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "национальным законодательством государства принимающей Стороны",
+      "ru": "Не рассчитывай на гарантированное бесплатное общежитие. Условия этих расходов определяет принимающая сторона.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "оплачиваются за счет собственных средств обучающихся",
+      "ru": "Казахстанские участники сами покрывают визу и транспорт туда и обратно.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "evidence": "Язык обучения - вьетнамский",
+      "ru": "Прошлый набор предусматривал обучение на вьетнамском. Сверь язык интересующей программы и число мест у оператора нового отбора.",
+      "field": "language"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oq.gov.kz/ru/b-grants",
+  "source": {
+    "url": "https://oq.gov.kz/ru/b-grants",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://oq.gov.kz/ru/b-grants",
+        "contentHash": "sha256:58fe35fc340b49dd11cd7a5b6032e9c78a8546ddd95ca3e13ad6e7ae06f2e016"
+      },
+      {
+        "url": "https://adilet.zan.kz/rus/docs/P1600000763",
+        "contentHash": "sha256:8079cb82b889b4de1b4d7ce50f515756fba16f76c8ba33267221fea290c04a3f"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Проверь список вузов и направлений в объявлении этого конкурса."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:fa9a6e0258d6053748d1de1bb8ed30b4916944f7163ccc2f7cdbb402703b3f24",
+    "schoolYears": "sha256:fa9a6e0258d6053748d1de1bb8ed30b4916944f7163ccc2f7cdbb402703b3f24",
+    "age": "sha256:fa9a6e0258d6053748d1de1bb8ed30b4916944f7163ccc2f7cdbb402703b3f24",
+    "gpa": "sha256:fa9a6e0258d6053748d1de1bb8ed30b4916944f7163ccc2f7cdbb402703b3f24",
+    "language": "sha256:fa9a6e0258d6053748d1de1bb8ed30b4916944f7163ccc2f7cdbb402703b3f24"
+  },
+  "status": "published"
+}

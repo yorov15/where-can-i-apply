@@ -1,0 +1,109 @@
+{
+  "id": "padova-regione-veneto",
+  "status": "published",
+  "name": {
+    "ru": "Венето: региональная стипендия в Падуе",
+    "orig": "Regione Veneto scholarship at the University of Padua"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В конкурсе 2026/27 предусматривались льгота по плате и стипендия деньгами и услугами. На 2027/28 условия не подтверждены; бесплатное жильё или все расходы не гарантированы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Equivalent ISEE for international students (EU and non-EU)"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Уточни эквивалент ISEE для доходов семьи за пределами Италии.",
+      "evidence": "international students residing abroad, with a household residing abroad"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В опубликованном конкурсе питание и жильё могли входить в сумму стипендии, а не выдаваться сверху.",
+      "evidence": "partly in cash and partly in services"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Льготу могут отозвать, если не набрать нужные кредиты. Срок и число проверяй в конкурсе своего года.",
+      "evidence": "Eligibility (which consists of exemption from tuition fees)"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    {
+      "field": null,
+      "kind": "money",
+      "ru": "Для заявки 2026/27 требовалось завершить зачисление и внести первый платёж. Уточни, что потребуется до назначения льготы в новом конкурсе.",
+      "evidence": "complete enrolment for the academic year 2026/27 by paying the first instalment of tuition fees"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.unipd.it/en/borse-studio-regionali",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Падуанский университет; это региональная помощь, а не Padua International Excellence."
+    }
+  },
+  "source": {
+    "url": "https://www.unipd.it/en/borse-studio-regionali",
+    "pages": [
+      {
+        "url": "https://www.unipd.it/en/borse-studio-regionali",
+        "contentHash": "sha256:4ecc74175bdf041657b5127e577ec7defd56a49c79070ccfad7341cf4f0bae95"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:da4057da39920e2f3a190ec98d8ee45ab20803ef054c7459182de2768a8b2a07",
+    "age": "sha256:da4057da39920e2f3a190ec98d8ee45ab20803ef054c7459182de2768a8b2a07",
+    "gpa": "sha256:da4057da39920e2f3a190ec98d8ee45ab20803ef054c7459182de2768a8b2a07",
+    "language": "sha256:da4057da39920e2f3a190ec98d8ee45ab20803ef054c7459182de2768a8b2a07"
+  }
+}

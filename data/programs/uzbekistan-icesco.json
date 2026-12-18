@@ -1,0 +1,162 @@
+{
+  "id": "uzbekistan-icesco",
+  "name": {
+    "ru": "Узбекистан: стипендия ICESCO на медицину и экологию",
+    "orig": "ICESCO–Uzbekistan Scholarship Programme"
+  },
+  "hostCountry": "UZ",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "medicine",
+    "natural",
+    "business",
+    "social"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "В первом наборе оплачивали учёбу и жильё, давали стипендию и доступ к государственной медицине. Условия следующего конкурса ещё не опубликованы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "53 member states",
+      "allow": [
+        "AE",
+        "AF",
+        "AZ",
+        "BD",
+        "BF",
+        "BH",
+        "BJ",
+        "BN",
+        "CI",
+        "CM",
+        "DJ",
+        "DZ",
+        "EG",
+        "GA",
+        "GM",
+        "GN",
+        "GW",
+        "GY",
+        "ID",
+        "IQ",
+        "IR",
+        "JO",
+        "KG",
+        "KM",
+        "KW",
+        "KZ",
+        "LB",
+        "LY",
+        "MA",
+        "ML",
+        "MR",
+        "MV",
+        "MY",
+        "NE",
+        "NG",
+        "OM",
+        "PK",
+        "PS",
+        "QA",
+        "SA",
+        "SD",
+        "SL",
+        "SN",
+        "SO",
+        "SR",
+        "SY",
+        "TD",
+        "TG",
+        "TJ",
+        "TN",
+        "UG",
+        "UZ",
+        "YE"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "bachelor's program in General Medicine",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "Each scholarship covers tuition fees, student housing, a monthly stipend",
+      "ru": "У победителей оплачивались обучение и студенческое жильё; была ежемесячная выплата.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "students from ICESCO Member States",
+      "ru": "В списке членов ICESCO есть Казахстан, Кыргызстан, Таджикистан и Узбекистан, но нет Туркменистана. Наблюдатели не входят в опубликованное условие конкурса.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "IELTS score of 5.5 or higher",
+      "ru": "На экологические направления в предыдущем конкурсе принимали IELTS 5.5, определённые результаты TOEFL или подтверждение учёбы на английском. Медицина имеет свои условия.",
+      "field": "language"
+    },
+    {
+      "kind": "steps",
+      "evidence": "Tashkent State Medical University will provide three scholarships",
+      "ru": "Сначала выбери вуз: общая медицина в Ташкентском медуниверситете или экологическое направление в Green University. Число прежних мест не переносится на новый набор.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://icesco.org/en/2026/03/27/icesco-and-uzbekistan-launch-scholarship-programme-for-outstanding-students-in-the-islamic-world/",
+  "source": {
+    "url": "https://icesco.org/en/2026/03/27/icesco-and-uzbekistan-launch-scholarship-programme-for-outstanding-students-in-the-islamic-world/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://icesco.org/en/2026/03/27/icesco-and-uzbekistan-launch-scholarship-programme-for-outstanding-students-in-the-islamic-world/",
+        "contentHash": "sha256:551c35de8a997643ccb1a64ca91642190a78bae0c2863f4bea5a3046ae2cabc6"
+      },
+      {
+        "url": "https://icesco.org/en/central-asian-university-for-environmental-and-climate-change-studies/",
+        "contentHash": "sha256:b38198c0c8b9c22010bac4908820b88d65b2e728e3484961ff7d9345c3ad8758"
+      },
+      {
+        "url": "https://icesco.org/en/who-we-are/member-states/",
+        "contentHash": "sha256:4fd9336136be2ebd472919c2012f623294789ee65ef4941dc8c5ae5587516892"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Один конкурс с двумя принимающими вузами, не два разных гранта."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:db440f018f478fc99068c0326a8e549467d8b76ae15915a7273305334277338c",
+    "schoolYears": "sha256:db440f018f478fc99068c0326a8e549467d8b76ae15915a7273305334277338c",
+    "age": "sha256:db440f018f478fc99068c0326a8e549467d8b76ae15915a7273305334277338c",
+    "gpa": "sha256:db440f018f478fc99068c0326a8e549467d8b76ae15915a7273305334277338c",
+    "language": "sha256:db440f018f478fc99068c0326a8e549467d8b76ae15915a7273305334277338c"
+  },
+  "status": "published"
+}

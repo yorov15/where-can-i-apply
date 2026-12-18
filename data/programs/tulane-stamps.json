@@ -1,0 +1,92 @@
+{
+  "id": "tulane-stamps",
+  "status": "published",
+  "name": {
+    "ru": "Tulane University: конкурс Stamps на полную стоимость",
+    "orig": "Tulane University — Stamps Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителю покрывают учёбу, обязательные сборы, жильё и питание. Не путай с обычной помощью иностранцам: Stamps получают по отдельному конкурсному отбору."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "international students may compete for all other available merit scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На Stamps покрывается стоимость учёбы, обязательные сборы, жильё и питание. Дополнительные деньги предназначены для проектов и учебных поездок.",
+      "evidence": "The Stamps Scholarship covers our total cost of attendance (including tuition, mandatory fees, housing, and meals) and provides an enrichment fund"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Дополнительные материалы до 5 января присылают только приглашённые полуфиналисты. Это не новый срок для начала подачи. Финалистов приглашают на собеседование весной. Год на странице конкурса не указан.",
+      "evidence": "Semifinalists will be invited to submit supplements by January 5th. Finalists will be invited to interview in the spring."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admission.tulane.edu/tuition-aid/merit-scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Tulane University — Stamps Scholarship"
+    }
+  },
+  "source": {
+    "url": "https://admission.tulane.edu/tuition-aid/merit-scholarships",
+    "pages": [
+      {
+        "url": "https://admission.tulane.edu/tuition-aid/merit-scholarships",
+        "contentHash": "sha256:66a4efc5a3890997fce38ecb11baa8b7a9541143cf628e348b2e4e532f4231d0"
+      },
+      {
+        "url": "https://admission.tulane.edu/international/aid",
+        "contentHash": "sha256:29bad5145b51305e6388489140e4cba4dcb6b6be5716b184b234fcf63fcb9fff"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e6ff7d6342d3d495aa8574328599950244803f754d0c270e3f69aa9f5c3167b6",
+    "schoolYears": "sha256:e6ff7d6342d3d495aa8574328599950244803f754d0c270e3f69aa9f5c3167b6",
+    "age": "sha256:e6ff7d6342d3d495aa8574328599950244803f754d0c270e3f69aa9f5c3167b6",
+    "gpa": "sha256:e6ff7d6342d3d495aa8574328599950244803f754d0c270e3f69aa9f5c3167b6",
+    "language": "sha256:e6ff7d6342d3d495aa8574328599950244803f754d0c270e3f69aa9f5c3167b6"
+  }
+}

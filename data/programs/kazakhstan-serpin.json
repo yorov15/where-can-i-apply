@@ -1,0 +1,107 @@
+{
+  "id": "kazakhstan-serpin",
+  "name": {
+    "ru": "Казахстан: «Серпін» для выпускников сельских школ",
+    "orig": "Серпін-2050"
+  },
+  "hostCountry": "KZ",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "cs",
+    "engineering",
+    "social"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": true,
+    "note": {
+      "ru": "Казахстанская программа переселения для выпускников сельских школ из определённых регионов. Предусмотрены обучение, общежитие, стипендия и помощь с проездом; сумм и списка мест нового набора ещё нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "студентам из южных регионов страны",
+      "notMeasured": true
+    },
+    "schoolCountry": {
+      "evidence": "только выпускники сельских школ",
+      "allow": [
+        "KZ"
+      ]
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "только выпускники сельских школ",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "evidence": "в программе принимают участие только выпускники сельских школ",
+      "ru": "Если ты оканчиваешь сельскую школу на юге Казахстана, проверь, входит ли твой регион и выбранная специальность в квоту. Это не общая стипендия для иностранцев.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "бесплатным обучением, общежитием, стипендией, оплатой проезда",
+      "ru": "В описании программы есть место в общежитии и оплата проезда. Оно не уточняет стоимость комнаты и оговорки по дороге.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "Срок отработки гранта «Серпін» был сокращен с 3 до 2 лет",
+      "ru": "Перед подачей проверь условие об отработке: принимающий вуз указывает два года в определённых регионах.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "evidence": "Минимальный балл ЕНТ",
+      "ru": "Посмотри минимальный результат ЕНТ для выбранного направления. У педагогических специальностей отдельный порог.",
+      "field": "exam"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://kafu.edu.kz/ru/admission/programma-serpin/",
+  "source": {
+    "url": "https://kafu.edu.kz/ru/admission/programma-serpin/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://kafu.edu.kz/ru/admission/programma-serpin/",
+        "contentHash": "sha256:ff6816c5102e2059a6e963e9d1fe8ad195696ac2e123b0adeb0f087a63b86b03"
+      },
+      {
+        "url": "https://www.gov.kz/memleket/entities/ontustik/press/news/details/977430?lang=ru",
+        "contentHash": "sha256:1d284a81783f608667537d3a97ab60957d147f46ffb084344af52a9f7f649172"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Педагогика и другие программы из квотного перечня принимающих вузов; индивидуальный перечень проверен в КАСУ."
+    }
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:2ec126809b6434a2b3a30ecad46d186d1d2e78c7bf1ddff802b89909cbfe8b87",
+    "age": "sha256:2ec126809b6434a2b3a30ecad46d186d1d2e78c7bf1ddff802b89909cbfe8b87",
+    "gpa": "sha256:2ec126809b6434a2b3a30ecad46d186d1d2e78c7bf1ddff802b89909cbfe8b87",
+    "language": "sha256:2ec126809b6434a2b3a30ecad46d186d1d2e78c7bf1ddff802b89909cbfe8b87"
+  },
+  "status": "published"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "maastricht-global-studies",
+  "status": "published",
+  "name": {
+    "ru": "Маастрихт: стипендия на бакалавриат Global Studies",
+    "orig": "UM NL Global Studies Scholarship"
+  },
+  "hostCountry": "NL",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": false,
+    "note": {
+      "ru": "Если до 10 декабря 2026 не подал полный комплект на бакалавриат, начать заявку на осень 2027 уже нельзя. Один грант покрывает обучение и содержание; авиабилеты оплачиваешь сам."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "nationality of a country that is eligible to receive Official Development Assistance"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "specific admission requirements of the UM bachelor programme to which you have applied"
+    },
+    "age": {
+      "max": 35,
+      "asOf": "2027-09-01",
+      "evidence": "not older than 35 years of age on 1 September 2027"
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "at least 75% of the maximum grade"
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "До 10 декабря 2026 надо было подать полный комплект на бакалавриат Global Studies. Поздний срок стипендии этот этап не заменяет.",
+      "evidence": "before 10 December 2026"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если вовремя подал на программу, отдельную заявку на стипендию можно отправить до 1 февраля 2027, 23:59 CET.",
+      "evidence": "until 1 February 2027 at 23:59 CET"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Требуется паспорт страны из списка ODA (кроме Суринама). Дополнительное гражданство ЕС/ЕЭЗ, Швейцарии или Суринама исключает участие.",
+      "evidence": "You do not have a dual nationality from an EU/EEA country, Switzerland or Surinam"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Если уже закончил программу, эквивалентную бакалавриату, этот конкурс не подходит.",
+      "evidence": "not eligible for a scholarship if you have completed a degree programme equivalent to a bachelor degree"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Приложи ведомость оценок с пояснением шкалы: требуется не менее 75% максимального балла.",
+      "evidence": "at least 75% of the maximum grade"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На первый год выделяют обязательную комнату. Во второй и третий годы жильё нужно искать самому; расходы на жильё входят в стипендию.",
+      "evidence": "find housing for the second and third year yourself"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Дорогу самолётом и первоначальный сбор за уборку, около 75 евро, платит студент.",
+      "evidence": "Cleaning fee (approx. €75) is not included"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-12-10",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/um-nl-global-studies",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Только Global Studies в Maastricht University."
+    }
+  },
+  "source": {
+    "url": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/um-nl-global-studies",
+    "pages": [
+      {
+        "url": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/um-nl-global-studies",
+        "contentHash": "sha256:1e48f9fb218ecc285bc703183a263d0ae8d60e7a850e53469c5b20939b7bec78"
+      },
+      {
+        "url": "https://www.maastrichtuniversity.nl/file/dac-list-oda-recipients-reporting-2025-flowsgspdf",
+        "contentHash": "sha256:7a8a2f24eeec0f1c9bc420ef8c21bcff15394ff5e6db447734bfdb3b2e2f1a6b"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5660e258bee2a6b1b9be2908df9c5023506af81953885a95debc9c05529ef081",
+    "schoolYears": "sha256:5660e258bee2a6b1b9be2908df9c5023506af81953885a95debc9c05529ef081",
+    "language": "sha256:5660e258bee2a6b1b9be2908df9c5023506af81953885a95debc9c05529ef081"
+  }
+}

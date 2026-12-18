@@ -1,0 +1,122 @@
+{
+  "id": "bangladesh-oic-iut",
+  "name": {
+    "ru": "Бангладеш: полный инженерный грант ОИС в IUT",
+    "orig": "Full OIC Scholarship for International Engineering Students, Islamic University of Technology"
+  },
+  "hostCountry": "BD",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "engineering",
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Межгосударственный конкурс только для кандидатов-мусульман из стран ОИС, официально выдвинутых своей страной. Полный инженерный вариант включает обучение, место в кампусе и питание. Частичные и платные места сюда не входят. Новых сроков нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "only Muslim applicants of OIC member countries can apply for admission in IUT",
+      "notMeasured": true
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "Higher/Upper Secondary or A level",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "evidence": "only Muslim applicants of OIC member countries can apply for admission in IUT",
+      "ru": "Подаваться могут только абитуриенты-мусульмане из государств ОИС. Право участия не равно номинации.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "evidence": "International applicants have to apply through their nominating authority of OIC member states",
+      "ru": "Обратись к национальному органу, который выдвигает кандидатов. Самостоятельная заявка через портал попадает в платную программу.",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "evidence": "Letter of Nomination (for candidates applying for full sponsored OIC and Partial Scholarship)",
+      "ru": "Нужно официальное письмо о номинации. Приложи школьные документы и выписки с оценками в заверенном виде.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "All full time resident students of IUT will be provided accommodation and food.",
+      "ru": "Речь только о полном очном гранте с проживанием. Расходы на дорогу до Бангладеш не включены в подтверждённое покрытие.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "excluding full OIC sponsored scholarship",
+      "ru": "Полный вариант исключён из требования внести первоначальный платёж для частичного или платного обучения.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "evidence": "Engineering programmes: Only for Nominated International Students.",
+      "ru": "Для школьных выпускников проверен инженерный маршрут: бакалавриат по техническому образованию предъявляет другие требования.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://internationaladmission.iutoic-dhaka.edu/",
+  "source": {
+    "url": "https://internationaladmission.iutoic-dhaka.edu/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://internationaladmission.iutoic-dhaka.edu/",
+        "contentHash": "sha256:6c6a400b70d94f6c98383cf1233a522b804d258e2fe649e52b5805bc39b66a2d"
+      },
+      {
+        "url": "https://admission.iutoic-dhaka.edu/admission/2026%20ADMISSION%20ANNOUCEMENT%20FINAL-20012026.pdf",
+        "contentHash": "sha256:4cfd93a198a9aa4ca9896a7e6501f756c1b42b58751bb850f11f4e26e69afabe"
+      },
+      {
+        "url": "https://admission.iutoic-dhaka.edu/admission/UNDERGRADUATE%20APPLICATION%20FORM%20AY%202025-2026-20012026.pdf",
+        "contentHash": "sha256:d3411953ed5fa2cbb33db31874d14307716296b8ae7e8f60a3298898a347264e"
+      },
+      {
+        "url": "https://admission.iutoic-dhaka.edu/international-students/howtoapply",
+        "contentHash": "sha256:1f9caf35a685ce43f9ca9b29148c033a1ca56144c9f774d1f4f6d21226e7cf14"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Одна стипендия в Islamic University of Technology, Газипур. Не учитываются частичный вариант и места для граждан Бангладеш."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:64be9d97e4fa0f96ad9bf8e2474ce380efbde04ce770d99c0d0c1b8348eb971d",
+    "schoolYears": "sha256:64be9d97e4fa0f96ad9bf8e2474ce380efbde04ce770d99c0d0c1b8348eb971d",
+    "age": "sha256:64be9d97e4fa0f96ad9bf8e2474ce380efbde04ce770d99c0d0c1b8348eb971d",
+    "gpa": "sha256:64be9d97e4fa0f96ad9bf8e2474ce380efbde04ce770d99c0d0c1b8348eb971d",
+    "language": "sha256:64be9d97e4fa0f96ad9bf8e2474ce380efbde04ce770d99c0d0c1b8348eb971d"
+  },
+  "status": "published"
+}

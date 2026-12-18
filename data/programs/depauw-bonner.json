@@ -1,0 +1,98 @@
+{
+  "id": "depauw-bonner",
+  "status": "published",
+  "name": {
+    "ru": "DePauw: конкурс Bonner с помощью по нуждаемости",
+    "orig": "DePauw University — Bonner Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Только после отбора в Bonner: пакет закрывает рассчитанную нужду и может включать займы. Это четырёхлетнее обязательство участвовать в программе, не общая гарантия DePauw."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students interested in applying for the Bonner program must have demonstrated financial need"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Принятым именно в Bonner покрывают рассчитанную нужду; в пакете могут быть займы.",
+      "evidence": "Accepted students receive a need-based financial aid award with limited loans that meets their demonstrated financial need."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для конкурса заполни DePauw Student Certification of Finances. Используй форму DePauw, не CSS Profile.",
+      "evidence": "No other forms (such as the International Student Financial Aid Application or CSS Profile) will be accepted."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Отбор учитывает высокую финансовую нужду и волонтёрство в старшей школе.",
+      "evidence": "based on their high financial need and their demonstrated commitment to serve during their high school careers."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.depauw.edu/admission-aid/apply/international-applicants/international-students/scholarships-and-financial-aid-for-international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "DePauw University — Bonner Scholars Program"
+    }
+  },
+  "source": {
+    "url": "https://www.depauw.edu/admission-aid/apply/international-applicants/international-students/scholarships-and-financial-aid-for-international-students/",
+    "pages": [
+      {
+        "url": "https://www.depauw.edu/admission-aid/apply/international-applicants/international-students/scholarships-and-financial-aid-for-international-students/",
+        "contentHash": "sha256:80f9c230a21ef8b544777b7f7f6149a5a81e8ef37aa5313d441182c049ab487b"
+      },
+      {
+        "url": "https://www.depauw.edu/admission-aid/apply/international-applicants/application-checklist/",
+        "contentHash": "sha256:7a927b3039d44ce90ccb111c6853bf728d3dd74f46ea6deeb55fbaa017aeedb9"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ec6a2e06eb0f24acfdc681db4cc92efb3e426d00d43e1e0a9a39cd9c0f4a7965",
+    "schoolYears": "sha256:ec6a2e06eb0f24acfdc681db4cc92efb3e426d00d43e1e0a9a39cd9c0f4a7965",
+    "age": "sha256:ec6a2e06eb0f24acfdc681db4cc92efb3e426d00d43e1e0a9a39cd9c0f4a7965",
+    "gpa": "sha256:ec6a2e06eb0f24acfdc681db4cc92efb3e426d00d43e1e0a9a39cd9c0f4a7965",
+    "language": "sha256:ec6a2e06eb0f24acfdc681db4cc92efb3e426d00d43e1e0a9a39cd9c0f4a7965"
+  }
+}

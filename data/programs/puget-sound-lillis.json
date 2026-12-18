@@ -1,0 +1,110 @@
+{
+  "id": "puget-sound-lillis",
+  "status": "published",
+  "name": {
+    "ru": "University of Puget Sound: конкурс Lillis на учёбу и проживание",
+    "orig": "University of Puget Sound — Lillis Foundation Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Заявка в вуз и форма Lillis до 1 декабря; будущий год на странице не подтверждён. У победителя Lillis покрываются обучение, стандартная двухместная комната и стандартный план питания. Это отдельная стипендия за заслуги, не финансовая помощь по нужде."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students can also apply for Puget Sound's full ride Lillis and Matelich Scholarships."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "standardized test scores are required for Lillis Scholarship consideration, even if you have applied as a Test-Optional Candidate"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает учёбу, двухместную комнату и стандартный средний план питания до четырёх лет при продлении.",
+      "evidence": "The Lillis Scholarship covers the cost of tuition, standard double room, and standard medium meal plan for up to four years of undergraduate education"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай две заявки к 1 декабря: на поступление и отдельно на Lillis. Год не назван; проверь новый цикл.",
+      "evidence": "December 1 Admission applications & Lillis Scholarship due to University of Puget Sound"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для Lillis пришли SAT или ACT, даже если поступаешь по пути без экзамена.",
+      "evidence": "standardized test scores are required for Lillis Scholarship consideration, even if you have applied as a Test-Optional Candidate"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.pugetsound.edu/admission/cost-aid/types-aid/scholarships-grants/lillis-foundation-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Puget Sound — Lillis Foundation Scholarship"
+    }
+  },
+  "source": {
+    "url": "https://www.pugetsound.edu/admission/cost-aid/types-aid/scholarships-grants/lillis-foundation-scholarship",
+    "pages": [
+      {
+        "url": "https://www.pugetsound.edu/admission/cost-aid/types-aid/scholarships-grants/lillis-foundation-scholarship",
+        "contentHash": "sha256:8e5cec843e0fd9003eb32e0517a06983df2b99ef2a2471f46dce086bf81dc736"
+      },
+      {
+        "url": "https://www.pugetsound.edu/cost-aid-faq",
+        "contentHash": "sha256:b3e4d5fb59ff131c887793199f799b45b4082a72eea79fc713f6a5497ba14805"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:803f4cd010c84f974d0fe600dd164754bbfae80503579bd7f30b9cb4330dc908",
+    "schoolYears": "sha256:803f4cd010c84f974d0fe600dd164754bbfae80503579bd7f30b9cb4330dc908",
+    "age": "sha256:803f4cd010c84f974d0fe600dd164754bbfae80503579bd7f30b9cb4330dc908",
+    "gpa": "sha256:803f4cd010c84f974d0fe600dd164754bbfae80503579bd7f30b9cb4330dc908",
+    "language": "sha256:803f4cd010c84f974d0fe600dd164754bbfae80503579bd7f30b9cb4330dc908"
+  }
+}

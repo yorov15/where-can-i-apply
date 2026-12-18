@@ -1,0 +1,204 @@
+{
+  "id": "aus-presidents-scholarship",
+  "name": {
+    "ru": "Президентская стипендия American University of Sharjah",
+    "orig": "President's Scholarship — American University of Sharjah"
+  },
+  "hostCountry": "AE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Только для получателей отдельной конкурсной стипендии: 100% платы за обучение и лаборатории, освобождение от сбора за подачу, жильё в кампусе, ежемесячная выплата, медстраховка и три билета туда-обратно за годы учёбы. Размер выплаты не назван. Не рассчитывай на нулевой бюджет до присуждения: вуз отдельно указывает сбор и депозит на обычном пути, а порядок их внесения до решения по этой стипендии не уточняет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "The President's Scholarship is open to applicants who have completed their secondary education outside the UAE"
+    },
+    "schoolCountry": {
+      "allow": "*",
+      "deny": [
+        "AE"
+      ],
+      "evidence": "The President's Scholarship is open to applicants who have completed their secondary education outside the UAE"
+    },
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants who earned their secondary education certificate from a school outside the UAE must present a Certificate of Equivalency for their secondary education certificate from the UAE Ministry of Education."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicants will be evaluated based on their grades in their final three years of schooling, including predicted grades for the final year (where applicable)"
+    },
+    "age": null,
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "Applicants will be evaluated based on their grades in their final three years of schooling"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 7
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 94
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 5
+        }
+      ],
+      "evidence": "All applicants are required to attain an IELTS 7.0 or TOEFL iBT 94 (or 5 in the new grading system)."
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "applicants must submit 3 APs at grade 5 or a SAT composite score of 1400."
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Подавайся на этот конкурс, если окончил школу за пределами ОАЭ. Ограничение по месту школы, не по паспорту.",
+      "evidence": "The President's Scholarship is open to applicants who have completed their secondary education outside the UAE",
+      "field": "schoolCountry",
+      "kind": "must"
+    },
+    {
+      "ru": "Отдельный конкурс для поступающих на первый курс осенью. Само зачисление не означает, что дадут стипендию.",
+      "evidence": "It is offered for qualifying first-time students who enroll at AUS in the fall semester.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Иностранный аттестат нужно подтвердить сертификатом эквивалентности Минобразования ОАЭ. Как университет засчитает 11-летнюю школу, зависит от признания аттестата.",
+      "evidence": "Applicants who earned their secondary education certificate from a school outside the UAE must present a Certificate of Equivalency for their secondary education certificate from the UAE Ministry of Education.",
+      "field": "schoolYears",
+      "kind": "documents"
+    },
+    {
+      "ru": "Подай заявку на поступление раньше срока стипендии: к моменту отдельной заявки у тебя уже должно быть предложение о зачислении.",
+      "evidence": "To be eligible to apply for the President's Scholarship, you must first receive an admission offer from AUS.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Отправь отдельную заявку на стипендию не позднее 1 апреля 2027 года. Для формы вуз указывает свой VPN; следуй ссылкам на официальной странице.",
+      "evidence": "Fall 2027 application deadline: April 01, 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "В заявке на поступление нужен IELTS 7.0 либо TOEFL iBT 94 по старой шкале или 5 по новой. Это порог конкурса, не обычного приёма.",
+      "evidence": "All applicants are required to attain an IELTS 7.0 or TOEFL iBT 94 (or 5 in the new grading system).",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Для национальных аттестатов, которые AUS относит к Other Education Systems: вуз проверяет эквивалент 98% в старших классах. Проценты сам не пересчитывай. Узнай, как зачтут программу твоей школы.",
+      "evidence": "Equivalent to a 98 percent cumulative grade point average (CGPA) in grades 10 and 11, in addition to 98 percent in the final grade 12.",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Для Other Education Systems приложи SAT от 1400 к заявке на поступление.",
+      "evidence": "Equivalent to a 98 percent cumulative grade point average (CGPA) in grades 10 and 11, in addition to 98 percent in the final grade 12. Additionally, applicants must submit an SAT composite score of 1400 with the admission application.",
+      "field": "exam",
+      "kind": "documents"
+    },
+    {
+      "ru": "Для американской программы, кроме высоких оценок: три AP с оценкой 5 или SAT от 1400.",
+      "evidence": "applicants must submit 3 APs at grade 5 or a SAT composite score of 1400.",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "Для британской программы: три A-level и пять GCSE, все с A.",
+      "evidence": "3 A-levels and 5 GCSEs (all A grades).",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Для IB: в гайде указаны 40 баллов в среднем за 10–11 классы и 40 за итоговый диплом. Приложи прогнозные оценки.",
+      "evidence": "A minimum average of 40 points in grades 10 and 11, in addition to 40 points in the final IB Diploma.",
+      "field": "gpa",
+      "kind": "must"
+    },
+    {
+      "ru": "Подготовь портфолио: эссе о своём опыте, подтверждения достижений, трёхминутное видео и два рекомендательных письма.",
+      "evidence": "a three minute video describing why they should be considered for the scholarship two letters of recommendation",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "При присуждении покрывают всю плату за обучение и лаборатории и освобождают от сбора за подачу.",
+      "evidence": "covers 100 percent of tuition and lab fees and an application fee waiver",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Победителям предоставляют жильё в кампусе, ежемесячную выплату, страховку и три билета туда-обратно за годы учёбы.",
+      "evidence": "It also provides a monthly stipend for the duration of the scholarship, on-campus housing, three round-trip tickets for awardees during their years of study, and student medical insurance.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "На каждый следующий год проверь условия продления: стипендия возобновляется при их выполнении.",
+      "evidence": "The scholarship is renewable for students who continue to maintain the scholarship requirements.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "По обычному тарифу 2026/27 сбор за заявку составлял 400 AED + 5% НДС, депозит за место — 5 000 AED с НДС. В правилах конкурса нет суммы депозита на 2027/28 и указания, что его не нужно вносить до решения.",
+      "evidence": "Seat Reservation Deposit AED 5,000 (inclusive of 5% VAT) Application Fee AED 400 + 5% VAT",
+      "field": null,
+      "kind": "money"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз — American University of Sharjah; отдельный конкурс, не обычный платный приём."
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+    "pages": [
+      {
+        "url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+        "contentHash": "sha256:eb84a0a441f965d5801e41ac024f4a1cc5a13903be2df14e8fa0e59d10a96937"
+      },
+      {
+        "url": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
+        "contentHash": "sha256:85a23af8cde4209227ef04a4dc7c7d460335fb43d27dbe645f4ec4944f156ae8"
+      },
+      {
+        "url": "https://www.aus.edu/admissions/bachelors-degrees/undergraduate-tuition-and-fees",
+        "contentHash": "sha256:41df327d41c811190e52f392b34894cc29b614101ee31952dc2237163b3e95b2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published",
+  "leftEmpty": {
+    "age": "sha256:73698368657d8bd9b272ffd5137aa29dad80c24499eeb5917c1362c75ca951bf"
+  }
+}

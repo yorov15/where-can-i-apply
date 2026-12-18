@@ -1,0 +1,103 @@
+{
+  "id": "ersupalermo",
+  "status": "published",
+  "name": {
+    "ru": "ERSU: стипендия в Палермо",
+    "orig": "ERSU Palermo"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В последнем описанном конкурсе были льгота по университетской плате, питание и помощь с жильём в учебный период. Конкретные условия нового набора пока не опубликованы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "offers to international students a variety of financial aid"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подготовь справки о составе семьи, доходе и имуществе: отбор учитывает и успеваемость.",
+      "evidence": "merit and family economic situation"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Описанное жильё не было круглогодичным. Сверь даты и получение места в новом конкурсе.",
+      "evidence": "accommodation from 1st October to end of July"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подача на стипендию не заменяет оформление визы; даже предварительное зачисление её не гарантирует.",
+      "evidence": "the prior acceptance of a candidate by the university does not confer any right to obtain a visa"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.unipa.it/mobilita/en/new-students/scholarship-for-international-students/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Палермский университет и конкурс ERSU Palermo."
+    }
+  },
+  "source": {
+    "url": "https://www.unipa.it/mobilita/en/new-students/scholarship-for-international-students/index.html",
+    "pages": [
+      {
+        "url": "https://www.unipa.it/mobilita/en/new-students/scholarship-for-international-students/index.html",
+        "contentHash": "sha256:866970d09ade9f813715fc9a92be5ec9739282d75bc6454ddb1bbb88a22ee3ae"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5f5da9eaaa8baab9caddb00b6266c20c1aee34561111084fcdb3118226fc5698",
+    "age": "sha256:5f5da9eaaa8baab9caddb00b6266c20c1aee34561111084fcdb3118226fc5698",
+    "gpa": "sha256:5f5da9eaaa8baab9caddb00b6266c20c1aee34561111084fcdb3118226fc5698",
+    "language": "sha256:5f5da9eaaa8baab9caddb00b6266c20c1aee34561111084fcdb3118226fc5698"
+  }
+}

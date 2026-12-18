@@ -1,0 +1,144 @@
+{
+  "id": "kuas-super",
+  "status": "published",
+  "name": {
+    "ru": "KUAS: конкурс Super KUAS-E на англоязычный бакалавриат",
+    "orig": "Kyoto University of Advanced Science — Super KUAS-E Scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Победителю Super KUAS-E отменяют учебные и вступительный сборы и платят 1,2 млн иен в год на личные расходы. Это не гарантия жилья. До начала учёбы понадобятся свои деньги."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "three English-taught undergraduate programs for international students"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "or 11 year program recognized by MEXT"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "by the time of enrollment at KUAS"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Applicants may be exempt from submitting English proficiency test scores if they meet one of the following conditions"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Не путай Super KUAS-E с обычным освобождением от платы: у Super есть выплата 1 200 000 иен в год в дополнение к освобождению.",
+      "evidence": "Stipend (for personal expenses) 1,200,000 JPY/year + School fees exemption 100% + Admission fee exemption 100%"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За подачу на каждый факультет нужно заплатить 5 000 иен.",
+      "evidence": "The application fee is 5,000 JPY per faculty.",
+      "fee": {
+        "amount": 5000,
+        "currency": "JPY",
+        "evidence": "The application fee is 5,000 JPY per faculty."
+      }
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Даже при Super нужен депозит 100 000 иен; зачисленному его возвращают после начала первого семестра.",
+      "evidence": "required to pay an enrollment deposit (100,000 JPY). The deposit will be refunded to enrolled students after the start of the first semester."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Поставь отметку о стипендии прямо в заявке на поступление.",
+      "evidence": "indicated their intent on the \"Scholarship\" section of their application"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Срок 26 февраля 2027, 12:00 по Японии. При заполненных местах приём может закрыться раньше.",
+      "evidence": "February 26, 2027, 12:00 p.m. (JST) . Please note that the application period may close earlier if capacity is reached."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Нужны 12 лет школы или признанный эквивалент. KUAS прямо перечисляет 11-летние программы Казахстана и Узбекистана; для другого аттестата проверь отдельный допуск.",
+      "evidence": "MEXT recognizes 11-year national education curricula in Belarus, Kazakhstan, Myanmar, Peru, Russia, Sudan, Ukraine, and Uzbekistan."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Английский: например IELTS Academic 6,0 или TOEFL iBT 80 (4 по новой шкале). PTE и DET тоже принимают; исключения описаны на странице вуза.",
+      "evidence": "Internet-based (iBT): 80 (4 on new scale) KUAS accepts MyBest™. International English Language Testing System (IELTS) Academic overall band score: 6.0"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Поддержку можно получить до четырёх лет, при соблюдении требований к результатам и кредитам.",
+      "evidence": "Super KUAS-E Scholarship: Up to 4 years"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-01",
+    "closes": "2027-02-26",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.kuas.ac.jp/en/admission/scholarship/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kyoto University of Advanced Science — Super KUAS-E Scholarship"
+    }
+  },
+  "source": {
+    "url": "https://www.kuas.ac.jp/en/admission/scholarship/",
+    "pages": [
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/scholarship/",
+        "contentHash": "sha256:84de69013dce5e6255b57f2ce8a82b65db578e4ec2187939acb9ae1b80f3aad4"
+      },
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/ug/",
+        "contentHash": "sha256:ed4890f8cd7776a3389ae61d4b683f0d3cd752d4a5bc091e7ed00af3567cd5ae"
+      },
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/",
+        "contentHash": "sha256:273197946c3746d4ecdf12add9a29a89a31f04e595c548f918d66a6f53113294"
+      },
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/ug-faq/",
+        "contentHash": "sha256:bab5ea48494e6f913a8bf322fae6257eeb0e1e52c2d92db981afb6a32c5b6773"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "natural",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:94db0c24e13fe054681de2c6ff5977540514d35e8be337bb45e6563ef75b4ff7",
+    "age": "sha256:94db0c24e13fe054681de2c6ff5977540514d35e8be337bb45e6563ef75b4ff7",
+    "gpa": "sha256:94db0c24e13fe054681de2c6ff5977540514d35e8be337bb45e6563ef75b4ff7"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "er-go-emilia-romagna",
+  "status": "published",
+  "name": {
+    "ru": "ER.GO: плата за учёбу и грант в Эмилии-Романье",
+    "orig": "ER.GO Emilia-Romagna"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "При подтверждённом праве на льготу плату за учёбу отменяют. Денежная выплата зависит от дохода и места проживания; это не обещание бесплатной комнаты."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "If your family unit has incomes and/or assets abroad"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При статусе idoneo полагается освобождение от платы за учёбу; денежный грант распределяют по конкурсу.",
+      "evidence": "total tuition fee exemption"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай на льготу до зачисления, если подходит срок. Затем вовремя оформи зачисление.",
+      "evidence": "even if you are not enrolled yet"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подготовь перевод и легализацию справок о зарубежных доходах и имуществе семьи.",
+      "evidence": "complete documentation, translated and legalized"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Талоны на питание можно получить из части гранта, а не сверх него.",
+      "evidence": "convert part of your scholarship into catering vouchers"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.er-go.it/international-students/benefits/focus-on-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Учебные заведения Эмилии-Романьи из ежегодного конкурса."
+    }
+  },
+  "source": {
+    "url": "https://www.er-go.it/international-students/benefits/focus-on-scholarship",
+    "pages": [
+      {
+        "url": "https://www.er-go.it/international-students/benefits/focus-on-scholarship",
+        "contentHash": "sha256:93d12e338d2f7ecc1802e23972a43655836fa8c9a782ec62058bd1174b79f444"
+      },
+      {
+        "url": "https://www.er-go.it/international-students/what-you-need",
+        "contentHash": "sha256:2d08f6b58fd6002afc9ed83d69645e32f568c54d380be0df52141084f4ea2126"
+      },
+      {
+        "url": "https://www.er-go.it/cosa-fare-per/studenti/studente-matricola",
+        "contentHash": "sha256:70fd2b491febef0fc1530f38ffe2ad194d11abc7b7674afdc72f978f100c4ba6"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:778c3ca9b05cc3f0fc0244e5542d2f4428b3da1fb7b366f9d69d27f85e2c1d35",
+    "age": "sha256:778c3ca9b05cc3f0fc0244e5542d2f4428b3da1fb7b366f9d69d27f85e2c1d35",
+    "gpa": "sha256:778c3ca9b05cc3f0fc0244e5542d2f4428b3da1fb7b366f9d69d27f85e2c1d35",
+    "language": "sha256:778c3ca9b05cc3f0fc0244e5542d2f4428b3da1fb7b366f9d69d27f85e2c1d35"
+  }
+}

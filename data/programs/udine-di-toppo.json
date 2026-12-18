@@ -1,0 +1,113 @@
+{
+  "id": "udine-di-toppo",
+  "status": "published",
+  "name": {
+    "ru": "Коллегия Di Toppo Wassermann в Удине",
+    "orig": "Scuola Superiore Universitaria di Toppo Wassermann"
+  },
+  "hostCountry": "IT",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Принятым отменяют плату за учёбу независимо от дохода и предоставляют жильё и питание в университетской столовой."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Gli studenti stranieri possono concorrere? Sì"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Освобождение от платы за учёбу не зависит от дохода семьи.",
+      "evidence": "esonero dalle tasse universitarie senza condizioni di reddito"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Жильё и питание входят в пакет коллегии.",
+      "evidence": "alloggio e wi-fi gratuiti vitto gratuito"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для иностранного аттестата нужно право на поступление в университет Италии.",
+      "evidence": "purché abbiano i titoli per potersi iscrivere"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Проверь отдельный конкурс на выбранную специальность: отбор в коллегию не всегда его заменяет.",
+      "evidence": "iscriversi anche ai concorsi relativi all'accesso al corso di laurea"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://superiore.uniud.it/it/scuola/cosa_offre",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Университет Удине."
+    }
+  },
+  "source": {
+    "url": "https://superiore.uniud.it/it/scuola/cosa_offre",
+    "pages": [
+      {
+        "url": "https://superiore.uniud.it/it/scuola/cosa_offre",
+        "contentHash": "sha256:d1a2d252fea71e64cd3128a3c4c847d97386b9335cdbefaf167a6b4d2a504537"
+      },
+      {
+        "url": "https://superiore.uniud.it/it/futuri-allievi/faq",
+        "contentHash": "sha256:ff76f8035c8bfa0c7f39808514a39f7c71ccea84ddc3991337c8cc54a5915a55"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f747517a589c3f88cfe814c1b8ae584e1c60ddbe12368140bc86686e20b4d393",
+    "age": "sha256:f747517a589c3f88cfe814c1b8ae584e1c60ddbe12368140bc86686e20b4d393",
+    "gpa": "sha256:f747517a589c3f88cfe814c1b8ae584e1c60ddbe12368140bc86686e20b4d393",
+    "language": "sha256:f747517a589c3f88cfe814c1b8ae584e1c60ddbe12368140bc86686e20b4d393"
+  }
+}

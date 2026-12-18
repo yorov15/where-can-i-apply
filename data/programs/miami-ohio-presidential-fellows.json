@@ -1,0 +1,104 @@
+{
+  "id": "miami-ohio-presidential-fellows",
+  "status": "published",
+  "name": {
+    "ru": "Miami University, Огайо: конкурс Presidential Fellows",
+    "orig": "Miami University (Ohio) — Presidential Fellows Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителю покрывают обучение, сборы, стандартное жильё и питание на четыре года при продлении. Отбор отдельно от поступления; это не University of Miami во Флориде."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Presidential Fellows Program"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает учёбу, сборы, жильё и питание. Среди исключений зимние и летние семестры и медстраховка.",
+      "evidence": "Your Presidential Fellows scholarship package will not cover winter/summer terms, study abroad program fees, university contract confirmation deposits, health insurance"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "На осень 2027 для конкурса требовали SAT или ACT, даже если сам вуз рассматривает другие пути поступления.",
+      "evidence": "New for fall 2027, applicants must provide self-reported ACT or SAT test scores"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В заявке отметь интерес к Honors College и Presidential Fellows. Финалисты проходят собеседование.",
+      "evidence": "making sure to indicate your interest for Miami's Honors College and the Presidential Fellows Program."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для продления поддерживай суммарный GPA не ниже 3,50.",
+      "evidence": "provided that you maintain a 3.50 cumulative grade point average each year"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-12-01",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://miamioh.edu/admission-aid/majors-minors-programs/honors-programs/presidential-fellows-program.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Miami University (Ohio) — Presidential Fellows Program"
+    }
+  },
+  "source": {
+    "url": "https://miamioh.edu/admission-aid/majors-minors-programs/honors-programs/presidential-fellows-program.html",
+    "pages": [
+      {
+        "url": "https://miamioh.edu/admission-aid/majors-minors-programs/honors-programs/presidential-fellows-program.html",
+        "contentHash": "sha256:f0437c30ba749c0379dfda4c4649598db7f59f56e9f6f2d5d0fe7a54ce20b888"
+      },
+      {
+        "url": "https://miamioh.edu/onestop/financial-aid/funding-opportunities/scholarships/international-scholarships.html",
+        "contentHash": "sha256:78599d5efa0cff40979c24439969cc3385a165ae28cafb23abc824ba21a954b3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a911a4df79ff9f59e7b50db0620f021c1762c77668e73466a6918c98229b7452",
+    "schoolYears": "sha256:a911a4df79ff9f59e7b50db0620f021c1762c77668e73466a6918c98229b7452",
+    "age": "sha256:a911a4df79ff9f59e7b50db0620f021c1762c77668e73466a6918c98229b7452",
+    "gpa": "sha256:a911a4df79ff9f59e7b50db0620f021c1762c77668e73466a6918c98229b7452",
+    "language": "sha256:a911a4df79ff9f59e7b50db0620f021c1762c77668e73466a6918c98229b7452"
+  }
+}

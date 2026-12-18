@@ -1,0 +1,121 @@
+{
+  "id": "ut-dallas-mcdermott",
+  "status": "published",
+  "name": {
+    "ru": "UT Dallas: конкурс McDermott, набор 2027 закрыт",
+    "orig": "The University of Texas at Dallas — Eugene McDermott Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителю оплачивают учёбу и обязательные сборы, выделяют жильё, питание и выплаты. Набор 2027 закрыт, окно следующего конкурса вуз ещё не назвал."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Domestic and international students, in any major, are welcomed."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "no transfers, no gap years, no deferrals."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": 1490,
+          "evidence": "minimum SAT: 1490"
+        },
+        {
+          "test": "ACT",
+          "min": 34,
+          "evidence": "minimum ACT: 34"
+        }
+      ],
+      "evidence": "Test Score - minimum SAT: 1490, minimum ACT: 34"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрываются обучение и обязательные сборы. В первых двух семестрах предоставляют место в общежитии Honors и план питания; дальше выплаты на жильё и жизнь.",
+      "evidence": "Coverage of UT Dallas tuition and mandatory fees. Stipends for housing: For the first two semesters, on-campus Honors Housing"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Первый курс сразу после школы. Перевод, год перерыва и перенос поступления не допускаются.",
+      "evidence": "no transfers, no gap years, no deferrals."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для конкурса нужен SAT от 1490 или ACT от 34 и взвешенный GPA от 3,6 по четырёхбалльной шкале. Если у тебя другая шкала, не пересчитывай балл сам: уточни у UT Dallas.",
+      "evidence": "GPA - minimum (weighted, four-point): 3.6 Test Score - minimum SAT: 1490, minimum ACT: 34"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заявки на конкурс 2027 закрылись 1 декабря 2026 года. Для следующего цикла проверь сначала сроки заявки в UT Dallas, затем отдельной формы McDermott.",
+      "evidence": "The application for the 2027 class of McDermott Scholars is now closed."
+    },
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "Форма McDermott была отдельной от заявки на поступление. Дату следующего цикла вуз пока не назвал.",
+      "evidence": "The deadline to submit the McDermott Application is Dec. 1"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-12-01",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://mcdermott.utdallas.edu/apply/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "The University of Texas at Dallas — Eugene McDermott Scholars Program"
+    }
+  },
+  "source": {
+    "url": "https://mcdermott.utdallas.edu/apply/",
+    "pages": [
+      {
+        "url": "https://mcdermott.utdallas.edu/apply/",
+        "contentHash": "sha256:65d349c8add5a58082be5093013e65dbd846747dc04d3cc1e1b710ce15924cbb"
+      },
+      {
+        "url": "https://mcdermott.utdallas.edu/experience/",
+        "contentHash": "sha256:300f7930a2abb3148187afc6b652e25f52c1f0b5db9800d02e159b72d1c8f0fe"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5028b97de951495d66578b30cf0448b31db0fd83168159fe9d5d322e1d8f26f0",
+    "schoolYears": "sha256:5028b97de951495d66578b30cf0448b31db0fd83168159fe9d5d322e1d8f26f0",
+    "age": "sha256:5028b97de951495d66578b30cf0448b31db0fd83168159fe9d5d322e1d8f26f0",
+    "gpa": "sha256:5028b97de951495d66578b30cf0448b31db0fd83168159fe9d5d322e1d8f26f0",
+    "language": "sha256:5028b97de951495d66578b30cf0448b31db0fd83168159fe9d5d322e1d8f26f0"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "pk-iqbal-central-asia",
+  "name": {
+    "ru": "Пакистан: стипендия Икбала для абитуриентов из Центральной Азии",
+    "orig": "Allama Muhammad Iqbal Scholarships for Central Asian and Friendly Countries"
+  },
+  "hostCountry": "PK",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "cs",
+    "engineering",
+    "natural",
+    "business",
+    "social",
+    "humanities",
+    "arts"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": true,
+    "note": {
+      "ru": "Оплачивают учёбу, дают ежемесячную стипендию и поддержку на жильё, переезд и дорогу. Размеры выплат и следующий срок не опубликованы; это полная степень, не семестровый обмен."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "Azerbaijan, Kazakhstan, Uzbekistan, Tajikistan, Kyrgyzstan, Turkmenistan",
+      "notMeasured": true
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "GCE A-Levels or equivalent",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "Accommodation Allowance",
+      "ru": "HEC называет выплату на жильё, а не обещание бесплатной комнаты. Перелёт оплачивают по правилам программы.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "GCE A-Levels or equivalent with a minimum of 60% marks (65% for Engineering).",
+      "ru": "В наборе 2026 требовался уровень A-level или эквивалент: от 60%, на инженерные направления от 65%. Пороги следующего набора ещё не указаны.",
+      "field": "gpa"
+    },
+    {
+      "kind": "documents",
+      "evidence": "Selected candidates must submit an Equivalence Certificate from IBCC Pakistan after being awarded the scholarship.",
+      "ru": "После присуждения гранта победители подтверждают эквивалентность школьного документа через IBCC Pakistan.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "evidence": "Apply/Details: https://www.hec.gov.pk/english/scholarshipsgrants/CAFC/Pages/default.aspx",
+      "ru": "Проверь новый конкурс на полную степень на портале HEC. Дата 10 августа относилась к набору 2026 года.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "Azerbaijan, Kazakhstan, Uzbekistan, Tajikistan, Kyrgyzstan, Turkmenistan",
+      "ru": "Все пять стран Центральной Азии перечислены HEC. Есть и другие страны; это не исчерпывающий список гражданств.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://pakembminsk.org/allama-muhammad-iqbal-scholarship-fully-funded-undergraduate-study-in-pakistan/",
+  "source": {
+    "url": "https://pakembminsk.org/allama-muhammad-iqbal-scholarship-fully-funded-undergraduate-study-in-pakistan/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://pakembminsk.org/allama-muhammad-iqbal-scholarship-fully-funded-undergraduate-study-in-pakistan/",
+        "contentHash": "sha256:5927467247077bfcb5d6490499965058bf18dbf32a0d716e4f208a8532cc1b12"
+      },
+      {
+        "url": "https://www.hec.gov.pk/english/scholarshipsgrants/CAFC/AMIC/Pages/default.aspx",
+        "contentHash": "sha256:92f78db469c0ad4ae8f6c3d9e41f88e8d363eab35abd8f15496c6281e47d2ee6"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Проверь список вузов и направлений в объявлении этого конкурса."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:488dbd506545dfa741da5a8814aeb43219443de235e47c076005a345eac78e56",
+    "schoolYears": "sha256:488dbd506545dfa741da5a8814aeb43219443de235e47c076005a345eac78e56",
+    "age": "sha256:488dbd506545dfa741da5a8814aeb43219443de235e47c076005a345eac78e56",
+    "gpa": "sha256:488dbd506545dfa741da5a8814aeb43219443de235e47c076005a345eac78e56",
+    "language": "sha256:488dbd506545dfa741da5a8814aeb43219443de235e47c076005a345eac78e56"
+  },
+  "status": "published"
+}

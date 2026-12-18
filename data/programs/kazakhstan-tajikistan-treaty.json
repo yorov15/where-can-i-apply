@@ -1,0 +1,102 @@
+{
+  "id": "kazakhstan-tajikistan-treaty",
+  "name": {
+    "ru": "Таджикистан: межправительственные места для граждан Казахстана",
+    "orig": "Соглашение Казахстана и Таджикистана об образовании"
+  },
+  "hostCountry": "TJ",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "engineering",
+    "medicine",
+    "humanities",
+    "business"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Министерство в наборе 2024 указывало: учёба, ежемесячная стипендия и медицинское обслуживание включены. Жильё и дорогу оплачивает сам студент. Количество мест и новый срок пока не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "Для казахстанских граждан выделено",
+      "allow": [
+        "KZ"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "по техническим специальностям - 50 мест (бакалавриат",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "бесплатное обучение; ежемесячная стипендия в соответствии с национальным законодательством государства",
+      "ru": "Учёба бесплатная. Для планирования бюджета уточни размер стипендии в объявлении нового конкурса.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "транспортные и проживание покрываются обладателем гранта самостоятельно",
+      "ru": "Оставь в бюджете жильё и поездки. Не рассчитывай на бесплатное общежитие.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "Язык обучения - таджикский/русский язык",
+      "ru": "В предыдущем объявлении названы таджикский и русский; проверь язык конкретной программы.",
+      "field": "language"
+    },
+    {
+      "kind": "steps",
+      "evidence": "сайте АО «Центр международных программ»",
+      "ru": "Следи за национальным отбором Центра международных программ, не используй дату прошлой кампании.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.gov.kz/org/sci/press/news/details/774728?lang=ru",
+  "source": {
+    "url": "https://www.gov.kz/org/sci/press/news/details/774728?lang=ru",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.gov.kz/org/sci/press/news/details/774728?lang=ru",
+        "contentHash": "sha256:daf07b61b2e4a0a5c2da246bead48795e97f409cc24355f9f63313f9d3a13947"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Проверь список вузов и направлений в объявлении этого конкурса."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:722ad0b8454a03354f238ed8043f3a84d9721d51d0162062f4de5a8e8aff0624",
+    "schoolYears": "sha256:722ad0b8454a03354f238ed8043f3a84d9721d51d0162062f4de5a8e8aff0624",
+    "age": "sha256:722ad0b8454a03354f238ed8043f3a84d9721d51d0162062f4de5a8e8aff0624",
+    "gpa": "sha256:722ad0b8454a03354f238ed8043f3a84d9721d51d0162062f4de5a8e8aff0624",
+    "language": "sha256:722ad0b8454a03354f238ed8043f3a84d9721d51d0162062f4de5a8e8aff0624"
+  },
+  "status": "published"
+}

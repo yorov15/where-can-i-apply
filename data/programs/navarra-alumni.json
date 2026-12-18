@@ -1,0 +1,121 @@
+{
+  "id": "navarra-alumni",
+  "status": "published",
+  "name": {
+    "ru": "Университет Наварры: помощь первокурсникам Beca Alumni",
+    "orig": "Programa Becas Alumni Universidad de Navarra"
+  },
+  "hostCountry": "ES",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Семья вносит часть стоимости. Если суммы хватает, грант может помочь с жильём, но полной оплаты учёбы и жизни не обещают. Обычный второй срок на 2027/28: 13 марта 2027."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "adaptando los conceptos de las rentas internacionales"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "último año de Bachillerato o equivalente en el momento de realizar la solicitud, o haber finalizado en el curso anterior"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "el año de nacimiento del solicitante no puede ser anterior a 2008"
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "una nota media mínima de 8,50 puntos sobre 10"
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Университет учитывает взнос семьи и другую помощь. Не считай эту стипендию полным покрытием.",
+      "evidence": "complementando siempre el esfuerzo económico que la familia realiza"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для входа нужен средний балл от 8,50 из 10 по аттестату или эквивалентным предметам.",
+      "evidence": "una nota media mínima de 8,50 puntos sobre 10"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Доход семьи за 2025 год не выше 20 000 евро на человека по расчёту университета; отдельно ограничен доход от капитала и прироста активов (ниже 3 000 евро).",
+      "evidence": "no sea superior 20.000 euros per cápita"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Обычно год рождения 2008 или позднее. Исключения рассматривает комиссия. Ученик должен быть в последнем классе или закончить школу в предшествующем учебном году.",
+      "evidence": "el año de nacimiento del solicitante no puede ser anterior a 2008"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Второй обычный приём заявок: 14 декабря 2026 – 13 марта 2027.",
+      "evidence": "Segundo plazo: del 14 de diciembre al 13 de marzo de 2027"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "До 31 мая 2027 возможен только дополнительный конкурс по направлениям, где остались места.",
+      "evidence": "para titulaciones con plazas disponibles"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-14",
+    "closes": "2027-03-13",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.unav.edu/documents/10162/36127911/Normativa-Beca-Alumni.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Университет Наварры. Размер помощи определяется индивидуально."
+    }
+  },
+  "source": {
+    "url": "https://www.unav.edu/admision-y-ayudas/becas-alumni",
+    "pages": [
+      {
+        "url": "https://www.unav.edu/admision-y-ayudas/becas-alumni",
+        "contentHash": "sha256:6f622379d14a88d6f484fc9c2cb51d3073be4adbf2320d11727f13024f23a5e3"
+      },
+      {
+        "url": "https://www.unav.edu/documents/10162/36127911/Normativa-Beca-Alumni.pdf",
+        "contentHash": "sha256:0c5ef3786ac7ae038491cd4e7029c589b6c9f09f5c9d7ea94e5aa56ce102bf1b"
+      },
+      {
+        "url": "https://www.unav.edu/noticias/-/contents/2026/09/29/becarios-alumni/content/lovPblW1fC70/200719916",
+        "contentHash": "sha256:21e9a52c3cf4c24ec4fbc2dcc546ac656ab9fd226feee006f692622ef455e4c4"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f99e88689c952528dec9ba44e71371dcf674d74781baaa85ed9ea4a9cca84405",
+    "schoolYears": "sha256:f99e88689c952528dec9ba44e71371dcf674d74781baaa85ed9ea4a9cca84405",
+    "language": "sha256:f99e88689c952528dec9ba44e71371dcf674d74781baaa85ed9ea4a9cca84405"
+  }
+}

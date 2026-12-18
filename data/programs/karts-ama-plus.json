@@ -1,0 +1,118 @@
+{
+  "id": "karts-ama-plus",
+  "status": "published",
+  "name": {
+    "ru": "K-Arts: конкурс AMA+ на бакалавриат искусств (набор 2027 закрыт)",
+    "orig": "Korea National University of Arts — AMA+"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": true,
+    "note": {
+      "ru": "Грант на обучение в обычные семестры, ежемесячное пособие, перелёты при поступлении и выпуске. В общежитие дают приоритет, а не бесплатную комнату. Приём на 2027 завершён."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "OECD DAC recipient countries both applicant and his/her parents"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Students from countries with fewer than 12 years of primary and secondary school education will be considered eligible if they have completed an educational program recognized by the Korean Ministry of Education",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicants who are expecting to graduate by 23rd Feb 2027 must submit a certificate of expectant graduation"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Applicants must meet the required Korean proficiency level by each department"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Приём заявок на набор 2027 завершился 15 мая 2026 по корейскому времени. Не путай срок подачи с датой начала учёбы.",
+      "evidence": "This link will be open during submission period only and will be closed at midnight May 15, 2026, KST."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Сверь гражданство абитуриента и обоих родителей со списком стран-получателей. При двойном гражданстве нужно проверить оба.",
+      "evidence": "In case of dual citizenship, both citizenships need to belong to OECD DAC Recipient countries for both the applicant and his/her parents."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Если учился меньше 12 лет, нужна признанная корейским министерством школьная квалификация. Количество лет само по себе не решает допуск.",
+      "evidence": "Students from countries with fewer than 12 years of primary and secondary school education will be considered eligible if they have completed an educational program recognized by the Korean Ministry of Education"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для набора 2027 опубликовано 800 000 KRW в месяц; это не обещание суммы для будущих наборов.",
+      "evidence": "800,000 KRW per month"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Оплата учёбы действует в обычные семестры. Для проживания есть приоритет бронирования общежития, не полная оплата жилья.",
+      "evidence": "Priority in dormitory reservations during K-Arts academic years."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Проверь уровень корейского для своего отделения. Помимо языка, отделение оценивает документы или портфолио; собеседование зависит от специальности.",
+      "evidence": "Department Review (portfolio/document review) Department Interview (depending on major/department)"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-05-05",
+    "closes": "2026-05-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.karts.ac.kr/en/news/notice_view.do?BB_SEQ=1600&RNUM=1",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Korea National University of Arts — AMA+"
+    }
+  },
+  "source": {
+    "url": "https://www.karts.ac.kr/upload_file/files/2027_AMA_plus_guide_ko_en.pdf",
+    "pages": [
+      {
+        "url": "https://www.karts.ac.kr/upload_file/files/2027_AMA_plus_guide_ko_en.pdf",
+        "contentHash": "sha256:a0214280a23fc9c41df46b03b43120a2a80a39b4c2ab92fff8c4c9a32fb8887d"
+      },
+      {
+        "url": "https://www.karts.ac.kr/en/news/notice_view.do?BB_SEQ=1600&RNUM=1",
+        "contentHash": "sha256:eab2a361c1d40d64932a0dcb3139e2d619638cf41c51206f26db4db1f2b99a24"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:45dcfe11eeeee72386240bc102d6dee9debae75efd7c81ec1bd8e7a258507449",
+    "age": "sha256:45dcfe11eeeee72386240bc102d6dee9debae75efd7c81ec1bd8e7a258507449",
+    "gpa": "sha256:45dcfe11eeeee72386240bc102d6dee9debae75efd7c81ec1bd8e7a258507449"
+  }
+}

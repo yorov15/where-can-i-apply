@@ -1,0 +1,112 @@
+{
+  "id": "hku-uwc-diversity",
+  "status": "published",
+  "name": {
+    "ru": "HKU: стипендия Diversity только для выпускников UWC",
+    "orig": "The University of Hong Kong — UWC Diversity Scholarship"
+  },
+  "hostCountry": "HK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Отдельный конкурс для выпускников UWC с финансовой нуждой на тарифе non-local. Покрывают учёбу и ограниченную сумму на жильё и жизнь. Это не полная оплата всех расходов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "students who are assessed as paying non-local tuition fees"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "graduates of UWCs, who are in financial need"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Страница конкурса требует выпуск из UWC и поступление на первый курс, но не указывает конкретный календарный год окончания школы."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужен выпуск из United World Colleges: один только диплом IB другой школы не даёт доступа к этому конкурсу.",
+      "evidence": "graduates of UWCs, who are in financial need to pursue full-time undergraduate studies at HKU"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывают эквивалент полной стоимости non-local обучения. Поддержка жилья и жизни ограничена; точный предел страница не указывает.",
+      "evidence": "The Scholarship covers the equivalent of the annual non-local full tuition fee, plus a capped amount for accommodation and living allowances per year."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "При отборе учитывают результаты учёбы и финансовую нужду, а также обстоятельства или личные качества.",
+      "evidence": "academic merit (e.g. results of prevailing public examinations for admission to the University); financial need; and disadvantage and/or personal qualities."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Продление зависит от результатов; сумма при продлении определяется шкалой в условиях присуждения.",
+      "evidence": "subject to the academic performance requirements and a renewal value scale specified in the Conditions of Award."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В общем международном приёме HKU указан срок 25 августа 2027, полдень по Гонконгу. Это не подтверждённый срок стипендии UWC.",
+      "evidence": "25 Aug 2027 Applications close at noon (HKT)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=866",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "The University of Hong Kong — UWC Diversity Scholarship"
+    }
+  },
+  "source": {
+    "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=866",
+    "pages": [
+      {
+        "url": "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=866",
+        "contentHash": "sha256:00b4c8ced2bf584b8ab71c903b6350121b1c229a5949a8b38b37ff797792547b"
+      },
+      {
+        "url": "https://admissions.hku.hk/apply/international-qualifications",
+        "contentHash": "sha256:ab5b369604e52262f629dd67902752830896fb14e31dd71ad630d55a8600dae0"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:27c97603d2d134468be4c0678e0ec4157e2d2c996e97fda05502ac1b31b5b6bc",
+    "age": "sha256:27c97603d2d134468be4c0678e0ec4157e2d2c996e97fda05502ac1b31b5b6bc",
+    "gpa": "sha256:27c97603d2d134468be4c0678e0ec4157e2d2c996e97fda05502ac1b31b5b6bc",
+    "language": "sha256:27c97603d2d134468be4c0678e0ec4157e2d2c996e97fda05502ac1b31b5b6bc"
+  }
+}

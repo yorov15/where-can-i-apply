@@ -1,0 +1,114 @@
+{
+  "id": "bologna-collegio-superiore",
+  "status": "published",
+  "name": {
+    "ru": "Collegio Superiore: отбор на первый курс в Болонье",
+    "orig": "Collegio Superiore, Università di Bologna"
+  },
+  "hostCountry": "IT",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В конкурсе 2026/27 победителям отменяли университетскую плату, давали жильё и частично оплачивали питание и учёбу. Региональный сбор, гербовый сбор и страховка оставались. Условия устанавливают ежегодно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "I candidati con cittadinanza non-UE"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "askBelow": 12,
+      "notMeasured": true,
+      "evidence": "less than 12 years"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В последнем конкурсе университетскую плату отменяли; это не означало освобождения от всех сборов.",
+      "evidence": "esonero totale dalle contribuzioni studentesche"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Жильё предоставляли в резиденции. Деньги на питание и другие учебные расходы покрывали только часть затрат.",
+      "evidence": "parziale copertura delle spese di vitto e di studio"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Кандидату с иностранным аттестатом надо выполнить отдельные правила допуска Болонского университета.",
+      "evidence": "devono osservare le specifiche regole"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    {
+      "kind": "workaround",
+      "field": "schoolYears",
+      "ru": "Если у тебя 11 лет школы, одного аттестата обычно недостаточно. В Болонье возможен зачтённый первый год вуза или подходящий подготовительный путь. Проверяй признание до подачи.",
+      "evidence": "for the first year of university studies, in the case of local school systems of eleven years"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://bandi.unibo.it/s/collegio-superiore/concorso-i-ciclo-aa-2026-27/bando/bando-ammissione-al-collegio-superiore-i-ciclo-aa-2026-2027.pdf/@@download/file/Bando%20Ammissione%20al%20Collegio%20Superiore%20I%20Ciclo%20-%20aa%202026-2027.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Болонский университет, Collegio Superiore."
+    }
+  },
+  "source": {
+    "url": "https://bandi.unibo.it/s/collegio-superiore/concorso-i-ciclo-aa-2026-27/bando/bando-ammissione-al-collegio-superiore-i-ciclo-aa-2026-2027.pdf/@@download/file/Bando%20Ammissione%20al%20Collegio%20Superiore%20I%20Ciclo%20-%20aa%202026-2027.pdf",
+    "pages": [
+      {
+        "url": "https://bandi.unibo.it/s/collegio-superiore/concorso-i-ciclo-aa-2026-27/bando/bando-ammissione-al-collegio-superiore-i-ciclo-aa-2026-2027.pdf/@@download/file/Bando%20Ammissione%20al%20Collegio%20Superiore%20I%20Ciclo%20-%20aa%202026-2027.pdf",
+        "contentHash": "sha256:a063135d18721f6602dd3e2346cb91360676279a5c74edb44680b87426a7d592"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      },
+      {
+        "url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/enrolling-in-first-or-single-cycle-degree-programme-foreign-qualification",
+        "contentHash": "sha256:b355a72c520114ac81a07978f14dd6738fce65682e516b7b6403880eeb6db1c2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:c2250772f51bc3cd2b0f695c306a281ccabb9ffdd3e168d0a1c09beda574ae73",
+    "age": "sha256:c2250772f51bc3cd2b0f695c306a281ccabb9ffdd3e168d0a1c09beda574ae73",
+    "gpa": "sha256:c2250772f51bc3cd2b0f695c306a281ccabb9ffdd3e168d0a1c09beda574ae73",
+    "language": "sha256:c2250772f51bc3cd2b0f695c306a281ccabb9ffdd3e168d0a1c09beda574ae73"
+  }
+}

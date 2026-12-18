@@ -1,0 +1,100 @@
+{
+  "id": "esade-changemaker",
+  "status": "published",
+  "name": {
+    "ru": "Esade: Changemaker для бакалавриата BITLASI",
+    "orig": "Esade Changemaker Scholarship"
+  },
+  "hostCountry": "ES",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Отобранному студенту BITLASI оплачивают обучение. При отдельном критерии нуждаемости возможна помощь с жильём; полной оплаты жизни не обещают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "student from any geographical background with significant financial need"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Candidates admitted to BITLASI"
+    },
+    "age": null,
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "8.5+ out of 10 or the equivalent in international education systems"
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия покрывает всю плату за обучение только победителю, поступившему на BITLASI.",
+      "evidence": "Covers 100% of tuition fees Candidates admitted to BITLASI"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Доход семьи должен быть не выше 90 000 евро.",
+      "evidence": "Family income of up to €90,000"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Требуется не менее 8,5 из 10 или эквивалент в твоей системе образования. Если шкала другая, эквивалент подтверждает вуз.",
+      "evidence": "8.5+ out of 10 or the equivalent in international education systems"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Если не живёшь в Барселоне и доход семьи ниже 60 000 евро в год, возможна помощь с жильём. Это не часть каждого гранта.",
+      "evidence": "may also cover accommodation (for households with an annual income below €60,000)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.esade.edu/bachelor/en/degrees/scholarships-grants/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Только Bachelor in Transformational Leadership and Social Impact (BITLASI)."
+    }
+  },
+  "source": {
+    "url": "https://www.esade.edu/bachelor/en/degrees/scholarships-grants/scholarships",
+    "pages": [
+      {
+        "url": "https://www.esade.edu/bachelor/en/degrees/scholarships-grants/scholarships",
+        "contentHash": "sha256:9c6f2c3ba8ee3b6a8e04cec93648d5c9317a1bc6e786a8c283832cc84b5771ee"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:982c85b9c98445ba5c5cf16006b8fbb3a12d6add879addab1b2291665ed73ef5",
+    "schoolYears": "sha256:982c85b9c98445ba5c5cf16006b8fbb3a12d6add879addab1b2291665ed73ef5",
+    "age": "sha256:982c85b9c98445ba5c5cf16006b8fbb3a12d6add879addab1b2291665ed73ef5",
+    "language": "sha256:982c85b9c98445ba5c5cf16006b8fbb3a12d6add879addab1b2291665ed73ef5"
+  }
+}

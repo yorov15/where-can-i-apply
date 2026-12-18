@@ -1,0 +1,117 @@
+{
+  "id": "kazakhstan-bolashak-olympiad",
+  "name": {
+    "ru": "Казахстан: бакалавриат «Болашак» для призёров международных олимпиад",
+    "orig": "Болашак: категория «Бакалавриат»"
+  },
+  "hostCountry": null,
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": true,
+    "note": {
+      "ru": "Госпрограмма оплачивает обучение и предусмотренный правилами проезд. На проживание и питание назначают нормированные суммы; это не гарантия бесплатного жилья. Не обычный конкурс для любого выпускника."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "могут граждане Республики Казахстан",
+      "allow": [
+        "KZ"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "Бакалавриат - для победителей и призёров",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "evidence": "наличие диплома победителя или призёра I-III степени",
+      "ru": "Нужен диплом I–III степени международной олимпиады или конкурса научных проектов из утверждённого перечня.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "соответствие выбранной специальности направлению олимпиады или конкурса",
+      "ru": "Выбери специальность по профилю награды и выполни отдельные требования к поступлению и к государственному языку.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "ежемесячных сумм расходов на проживание и питание в стране обучения",
+      "ru": "Поддержку на жильё и питание рассчитывают по нормам. Не принимай её за возмещение любых расходов.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "проезду от места проживания в Республике Казахстан до места академического обучения",
+      "ru": "Правила предусматривают оплату поездки к месту обучения в установленных случаях.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "evidence": "требования к трудовой деятельности",
+      "ru": "После присуждения заключается договор с обязательствами, включая трудовую деятельность.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.gov.kz/situations/8/40?lang=ru",
+  "source": {
+    "url": "https://www.gov.kz/situations/8/40?lang=ru",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.gov.kz/situations/8/40?lang=ru",
+        "contentHash": "sha256:e863d1893ae0662b691607534f4df1e43a64dd0f42d7d5846d47dffc79fcda11"
+      },
+      {
+        "url": "https://www.gov.kz/situations/8/39?lang=ru",
+        "contentHash": "sha256:5a931dfd1a24f7adfff5f2d7412781ab23f644e705ab1c449d706a0244853d3a"
+      },
+      {
+        "url": "https://www.gov.kz/api/v1/public/assets/2026/9/28/f161323b178c43ded3cadf816d82c008f742eb7b48f64ce02e77668adce4ca73_original.606815.pdf",
+        "contentHash": "sha256:e85dfd61c2bb4e2edfaaf753bb218445689829aff84fecef2753e8a7216b2d54"
+      },
+      {
+        "url": "https://www.gov.kz/situations/8/44?lang=ru",
+        "contentHash": "sha256:fa2990ee35d199e01a6b941c449f3dd7866756c75082b6a7b5e7a9ab5953f7f1"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Проверь список вузов и направлений в объявлении этого конкурса."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7d7a0d2c40bb1ce2df7130b64584e2dfa01d9b5b6c45ca15e449a9e5d441f528",
+    "schoolYears": "sha256:7d7a0d2c40bb1ce2df7130b64584e2dfa01d9b5b6c45ca15e449a9e5d441f528",
+    "age": "sha256:7d7a0d2c40bb1ce2df7130b64584e2dfa01d9b5b6c45ca15e449a9e5d441f528",
+    "gpa": "sha256:7d7a0d2c40bb1ce2df7130b64584e2dfa01d9b5b6c45ca15e449a9e5d441f528",
+    "language": "sha256:7d7a0d2c40bb1ce2df7130b64584e2dfa01d9b5b6c45ca15e449a9e5d441f528"
+  },
+  "status": "published"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "mercer-stamps",
+  "status": "published",
+  "name": {
+    "ru": "Mercer University: конкурс Stamps на учёбу и проживание",
+    "orig": "Mercer University — Stamps Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Первый срок в инструкции — 1 ноября, год не назван; открытый приём не подтверждён. У получателей Stamps покрыты учёба, обязательные сборы, жильё и питание. Лимит на проекты не означает оплату домашнего перелёта."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students are eligible for merit-based scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Пакет покрывает плату за учёбу, сборы, питание и жильё.",
+      "evidence": "Full Tuition and Fees Housing and Food"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Страница без года: заявка на поступление со всеми документами до 1 ноября, портфолио Stamps до 15 января. Более позднее портфолио не заменяет поступление. Уточни год, прежде чем подавать.",
+      "evidence": "Submission of application for admission and all supporting documents by November 1 Submission of Stamps portfolio by January 15"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Допущенных кандидатов приглашают на интервью в Mercer; дальше проходит часть участников.",
+      "evidence": "Eligible accepted students are invited to Mercer University's Presidential Scholars Weekend to interview"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://undergrad.mercer.edu/stamps/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Mercer University — Stamps Scholars Program"
+    }
+  },
+  "source": {
+    "url": "https://undergrad.mercer.edu/stamps/",
+    "pages": [
+      {
+        "url": "https://undergrad.mercer.edu/stamps/",
+        "contentHash": "sha256:746cd1c11b91c59f46a7943755fcc6e7bd1f7646ebfd0baeae127c6a5b9eb728"
+      },
+      {
+        "url": "https://undergrad.mercer.edu/international-admissions/",
+        "contentHash": "sha256:fb865b9d4230771a5f90bfe97b6c984d31c9f06f02e4106686d8e75a67461d76"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:2c9b985d2cf908802558e33fb41231d4da5048121c097e226e6589d8a13f41be",
+    "schoolYears": "sha256:2c9b985d2cf908802558e33fb41231d4da5048121c097e226e6589d8a13f41be",
+    "age": "sha256:2c9b985d2cf908802558e33fb41231d4da5048121c097e226e6589d8a13f41be",
+    "gpa": "sha256:2c9b985d2cf908802558e33fb41231d4da5048121c097e226e6589d8a13f41be",
+    "language": "sha256:2c9b985d2cf908802558e33fb41231d4da5048121c097e226e6589d8a13f41be"
+  }
+}

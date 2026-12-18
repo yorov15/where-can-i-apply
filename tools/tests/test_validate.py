@@ -599,6 +599,22 @@ class TestNotMeasured(unittest.TestCase):
         )
         self.assertEqual(problems, [])
 
+    def test_explicit_citizenship_exclusion_does_not_require_a_complete_list(self):
+        program = good_program()
+        quote = "Citizens from Asian countries or regions (except Singapore)."
+        program["eligibility"]["citizenship"] = {"notMeasured": True, "deny": ["SG"], "evidence": quote}
+        self.assertEqual(validate_program(program, SNAPSHOT + quote), [])
+        for invalid in ([], "SG", ["sg"], ["SG", None]):
+            with self.subTest(deny=invalid):
+                program["eligibility"]["citizenship"]["deny"] = invalid
+                self.assertTrue(any("deny при notMeasured" in p for p in validate_program(program, SNAPSHOT + quote)))
+
+    def test_not_measured_citizenship_cannot_assert_an_allow_list(self):
+        program = good_program()
+        quote = "Citizens from Asian countries or regions (except Singapore)."
+        program["eligibility"]["citizenship"] = {"notMeasured": True, "deny": ["SG"], "allow": "*", "evidence": quote}
+        self.assertTrue(any("не может стоять вместе" in p for p in validate_program(program, SNAPSHOT + quote)))
+
     def test_numbers_must_be_written_as_numbers(self):
         problems = validate_program(
             self.program(notMeasured=True, evidence="issued by the CLIQ",

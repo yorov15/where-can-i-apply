@@ -1,0 +1,125 @@
+{
+  "id": "edisu-pavia",
+  "status": "published",
+  "name": {
+    "ru": "Павия: стипендия EDiSU и конкурс в коллегию",
+    "orig": "EDiSU Pavia"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В 2026/27 победители имели право на освобождение от платы за учёбу; условия следующего года пока не опубликованы. Комната и выплата зависят от заявки и бюджета."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "is open to Italian students, EU students and foreign students"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отметь стипендию и нужные услуги в одной заявке. Если просишь комнату, действует самый ранний из выбранных сроков.",
+      "evidence": "ONE online APPLICATION"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В 2026/27 получатели региональной стипендии входили в список полного освобождения от университетской платы.",
+      "evidence": "Students beneficiaries of regional scholarships provided by EDISU - total"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При сравнении вариантов учти: в опубликованном наборе речь шла об одном питании в день, а не полном пансионе.",
+      "evidence": "One meal per day"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Статус idoneo без выплаты возможен, если денег на всех не хватило.",
+      "evidence": "due to the current lack of financial resources"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.edisu.pv.it/en/services/call-for-ordinary-scholarship/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Университет Павии и EDiSU Pavia; это не EDISU Piemonte."
+    }
+  },
+  "source": {
+    "url": "https://www.edisu.pv.it/en/services/call-for-ordinary-scholarship/",
+    "pages": [
+      {
+        "url": "https://www.edisu.pv.it/en/services/call-for-ordinary-scholarship/",
+        "contentHash": "sha256:020042907e6c6b64573769374e6c90331954fd0788e71c317b2023766f2654e0"
+      },
+      {
+        "url": "https://www.edisu.pv.it/en/download/4769/",
+        "contentHash": "sha256:d37933521453b644bdb5fd15c97b3c8dc188b9faa9dd0ac4586a72ceb80420f1"
+      },
+      {
+        "url": "https://en.unipv.it/it/node/1170",
+        "contentHash": "sha256:10cb7ecec3d5c2ebeca789878e6fa3e6ec3cca75a07dfaafac880ae48339e7dc"
+      },
+      {
+        "url": "https://en.unipv.it/en/education/bachelors-and-masters-degree-programs/fees-and-funding/fees/exemptions-and-incentives",
+        "contentHash": "sha256:0427742a7d483b42cbca4b4183d59e93bdedf25a6cab68658075bf255f387984"
+      },
+      {
+        "url": "https://www.edisu.pv.it/en/news/what-does-it-mean-to-be-eligible-but-not-a-scholarship-recipient/",
+        "contentHash": "sha256:4ab1916a66de3492d5dee3fdcf63e5d4e538963e248f36bb37b2cbb47a95499e"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:9f89246801df6e10e7e85b63deed50c916de923569f0e881a80a913104e0c66a",
+    "age": "sha256:9f89246801df6e10e7e85b63deed50c916de923569f0e881a80a913104e0c66a",
+    "gpa": "sha256:9f89246801df6e10e7e85b63deed50c916de923569f0e881a80a913104e0c66a",
+    "language": "sha256:9f89246801df6e10e7e85b63deed50c916de923569f0e881a80a913104e0c66a"
+  }
+}

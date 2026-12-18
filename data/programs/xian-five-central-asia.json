@@ -1,0 +1,101 @@
+{
+  "id": "xian-five-central-asia",
+  "name": {
+    "ru": "Китай: грант Сианя для пяти стран Центральной Азии",
+    "orig": "Xi’an Municipal Five Central Asian Countries Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Город оплачивает учёбу и жильё, даёт выплаты на жизнь, страховку и международную дорогу. Условия поступления зависят от принимающего вуза."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan",
+      "allow": [
+        "KZ",
+        "KG",
+        "TJ",
+        "TM",
+        "UZ"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "undergraduate, master’s or doctoral degree programs",
+      "notMeasured": true
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "The scholarship covers tuition fees, accommodation fees, living allowances, insurance fees and international travel expenses.",
+      "ru": "По городскому гранту покрыты учёба, жильё и международная дорога. Не путай его с разовым грантом «Пояс и путь».",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "Applicants are also required to meet the application eligibility requirements of Xi’an University of Technology.",
+      "ru": "В Сианьском технологическом университете отдельно проверь обычные условия приёма.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "evidence": "pursuing a \"1+4\" undergraduate degree program at Xi’an Jiaotong University",
+      "ru": "В Сианьском университете Цзяотун маршрут «1+4»: смотри условия подготовительной программы этого вуза. Дата единого городского конкурса не указана.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://en.xaut.edu.cn/admissions/International/Scholarships.htm",
+  "source": {
+    "url": "https://en.xaut.edu.cn/admissions/International/Scholarships.htm",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://en.xaut.edu.cn/admissions/International/Scholarships.htm",
+        "contentHash": "sha256:c6fa1505a8ee4ba3c15036070f033aa03c03e8a175c58d79d376a80e94b71759"
+      },
+      {
+        "url": "https://sie.xjtu.edu.cn/en/SCHOLARSHIPS1/Other_Scholarships.htm",
+        "contentHash": "sha256:26831f77f62973c83c426f6e671bdfda78bb8dd4de20eb6d25229b34ff4cc46d"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Условия проверены у Сианьского технологического университета и Сианьского университета Цзяотун. Это один городской конкурс."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:9c18f3cc818e1124acd13ece05baab4d1090f4c515a8bc8cd813fc1160cbb77c",
+    "schoolYears": "sha256:9c18f3cc818e1124acd13ece05baab4d1090f4c515a8bc8cd813fc1160cbb77c",
+    "age": "sha256:9c18f3cc818e1124acd13ece05baab4d1090f4c515a8bc8cd813fc1160cbb77c",
+    "gpa": "sha256:9c18f3cc818e1124acd13ece05baab4d1090f4c515a8bc8cd813fc1160cbb77c",
+    "language": "sha256:9c18f3cc818e1124acd13ece05baab4d1090f4c515a8bc8cd813fc1160cbb77c"
+  },
+  "status": "published"
+}

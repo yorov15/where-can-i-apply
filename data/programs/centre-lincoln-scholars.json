@@ -1,0 +1,110 @@
+{
+  "id": "centre-lincoln-scholars",
+  "status": "published",
+  "name": {
+    "ru": "Centre College: полная стипендия Lincoln, отдельный конкурс",
+    "orig": "Centre College — Lincoln Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Заявка в колледж и отдельная форма Lincoln до 1 декабря по опубликованному правилу. Год не указан; проверь цикл перед подачей. Конкурсная стипендия Lincoln покрывает учёбу, сборы, жильё и питание. Учти: обычная помощь Centre иностранцам не закрывает всю стоимость."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "The Program is open to international applicants and requires a separate online application."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "К 1 декабря подай все документы на поступление и отдельную онлайн-заявку Lincoln. Год на странице не назван, поэтому открытый приём не подтверждён.",
+      "evidence": "all application materials must be submitted by December 1 to be eligible"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "У Lincoln свой срок подачи: 1 декабря в 23:59 по времени, обозначенному колледжем как EST.",
+      "evidence": "The deadline to submit a Scholarship Application for the Lincoln Scholars Program is December 1st at 11:59 PM EST."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает обучение, сборы, жильё и питание; включает три оплаченных летних проекта.",
+      "evidence": "The full cost of attendance (tuition, fees, housing and food) Individual mentoring from the director of the Lincoln Scholars Program Three fully funded summer enrichment experiences"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку в колледж и отдельную онлайн-форму Lincoln. Это два шага.",
+      "evidence": "The Lincoln Scholars Program requires a separate online application."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Для конкурса Lincoln результаты вступительных тестов не обязательны.",
+      "evidence": "Test scores are not required to be considered for the Lincoln Scholars Program."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.centre.edu/admission-aid/scholarships-fellowships/lincoln-scholars-program",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Centre College — Lincoln Scholars Program"
+    }
+  },
+  "source": {
+    "url": "https://www.centre.edu/admission-aid/scholarships-fellowships/lincoln-scholars-program",
+    "pages": [
+      {
+        "url": "https://www.centre.edu/admission-aid/scholarships-fellowships/lincoln-scholars-program",
+        "contentHash": "sha256:8429d4cc2600ff39a410381b2a9ce6af0fa0942845a0a5defff481d92f573313"
+      },
+      {
+        "url": "https://www.centre.edu/admission-aid/international-applicants/international-student-financial-aid",
+        "contentHash": "sha256:f90bb49ba8eec0f01cd5ba9ddff9584322c14ce6d5ffcb4b0f5a7b375f6f07f3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ef8c0abfd250fb187a3e3d0dbf01bff52adac03112fc21c282b109558bf69751",
+    "schoolYears": "sha256:ef8c0abfd250fb187a3e3d0dbf01bff52adac03112fc21c282b109558bf69751",
+    "age": "sha256:ef8c0abfd250fb187a3e3d0dbf01bff52adac03112fc21c282b109558bf69751",
+    "gpa": "sha256:ef8c0abfd250fb187a3e3d0dbf01bff52adac03112fc21c282b109558bf69751",
+    "language": "sha256:ef8c0abfd250fb187a3e3d0dbf01bff52adac03112fc21c282b109558bf69751"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "barry-stamps",
+  "status": "published",
+  "name": {
+    "ru": "Barry University: конкурс Stamps на обучение и содержание",
+    "orig": "Barry University — Stamps Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Год окон не указан: в инструкции 15 сентября – 15 декабря; проверь цикл в кабинете. Стипендия победителям на четыре года при продлении: учёба, жильё, питание и другие названные расходы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "First year freshman (US citizen, resident, or international student)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Годовая возобновляемая стипендия на учёбу, книги, проживание, питание и транспорт. На странице не обещают оплату конкретного авиабилета.",
+      "evidence": "Annual renewable scholarship for tuition, books, room and board, and transportation"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для отбора важны лидерство и школьный GPA от 3,5. Если в школе другая шкала, уточни, как её сопоставляют.",
+      "evidence": "A high school GPA of 3.5 or higher Demonstrated and active leadership"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала дождись приёма в Barry, затем заполни заявку Stamps в MyBarry.",
+      "evidence": "If you are accepted to Barry University and meet the scholarship's minimum GPA requirement, you may apply to the Barry Stamps Scholars Program through your MyBarry account"
+    },
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "Сезон на странице начинается 15 сентября. Заявку принимают до 15 декабря, 23:59 EST. Год не указан. До отправки отдельной формы MyBarry получи решение о приёме в Barry.",
+      "evidence": "The Barry Stamps Scholarship application season begins September 15th for students planning to enroll beginning fall. Completed applications will be received until December 15, at 11:59 PM (EST)."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.barry.edu/en/stamps-scholars-program/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Barry University — Stamps Scholars Program"
+    }
+  },
+  "source": {
+    "url": "https://www.barry.edu/en/stamps-scholars-program/",
+    "pages": [
+      {
+        "url": "https://www.barry.edu/en/stamps-scholars-program/",
+        "contentHash": "sha256:550805df4adad4e7454cade4edf78aadf856ba2f84e1222c6833562012bcd8d2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
+    "schoolYears": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
+    "age": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
+    "gpa": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
+    "language": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4"
+  }
+}

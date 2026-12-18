@@ -1,0 +1,97 @@
+{
+  "id": "ucl-global-undergraduate",
+  "status": "published",
+  "name": {
+    "ru": "UCL Global: конкурс для бакалавров с небольшим доходом",
+    "orig": "UCL Global Undergraduate Scholarship"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На 2027/28 размер помощи ещё не объявлен. Открытие ожидается в январе 2027; точная дата не подтверждена. В предыдущем наборе часть наград оплачивала только учёбу, часть включала содержание."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "confirmed as Overseas by UCL Admissions"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "submitted an admission application to UCL"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "По правилам 2026/27 статус зарубежного плательщика должен был подтвердить UCL. Нужна была заявка на поступление, но оффер ещё не требовался.",
+      "evidence": "confirmed as Overseas by UCL Admissions"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В 2026/27 были и награды только на обучение. Не рассчитывай на содержание без отдельного решения.",
+      "evidence": "20 scholarships covering full tuition fees only"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В 2026/27 сначала требовалась заявка на очный бакалавриат UCL; на стипендию подавали отдельно.",
+      "evidence": "submitted an admission application for a full-time Undergraduate degree"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Открытие нового конкурса ожидается в январе 2027; точная дата закрытия и условия ещё не подтверждены.",
+      "evidence": "2027/28 applications are expected to open in January 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ucl.ac.uk/scholarships/UCL-global-undergraduate-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University College London."
+    }
+  },
+  "source": {
+    "url": "https://www.ucl.ac.uk/scholarships/UCL-global-undergraduate-scholarship",
+    "pages": [
+      {
+        "url": "https://www.ucl.ac.uk/scholarships/UCL-global-undergraduate-scholarship",
+        "contentHash": "sha256:84bcbc7163458cb2f8ebdcb0df2f96eead36f5e2db7cc1e62e81bc4dc5c5fee7"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:60efeab1e9155c85ca6db5461fee60dbbd2f86cc425c0d7cf04e2e8d1c8a8f10",
+    "schoolYears": "sha256:60efeab1e9155c85ca6db5461fee60dbbd2f86cc425c0d7cf04e2e8d1c8a8f10",
+    "age": "sha256:60efeab1e9155c85ca6db5461fee60dbbd2f86cc425c0d7cf04e2e8d1c8a8f10",
+    "gpa": "sha256:60efeab1e9155c85ca6db5461fee60dbbd2f86cc425c0d7cf04e2e8d1c8a8f10",
+    "language": "sha256:60efeab1e9155c85ca6db5461fee60dbbd2f86cc425c0d7cf04e2e8d1c8a8f10"
+  }
+}

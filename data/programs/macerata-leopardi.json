@@ -1,0 +1,119 @@
+{
+  "id": "macerata-leopardi",
+  "status": "published",
+  "name": {
+    "ru": "Мачерата: коллегия Giacomo Leopardi",
+    "orig": "Scuola di Studi Superiori Giacomo Leopardi"
+  },
+  "hostCountry": "IT",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Принятым предоставляют жильё, питание и освобождение от университетской платы независимо от дохода. Предстоит отдельный конкурс на итальянском; срок отбора на 2027/28 пока не объявлен."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "titolo di studio conseguito all'estero, riconosciuto idoneo"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "prove da svolgersi in lingua italiana"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Коллегия предоставляет жильё и питание независимо от дохода семьи.",
+      "evidence": "vitto e alloggio gratuiti indipendentemente dalle condizioni economiche proprie e familiari"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Предусмотрено освобождение от платы за учёбу.",
+      "evidence": "esonero da tasse e contributi di iscrizione ai Corsi di Laurea"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В конкурсе 2026/27 требовалось не менее 80/100 на выпускном экзамене. Эквивалент иностранного аттестата определяет вуз; не пересчитывай баллы сам.",
+      "evidence": "una votazione di almeno 80/100"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В последнем конкурсе письменные испытания и собеседование проходили на итальянском. Сверь новый конкурс перед подачей.",
+      "evidence": "prove da svolgersi in lingua italiana"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://scuolastudisuperiori.unimc.it/it/bando-di-concorso-per-lammissione-alla-scuola-a-a-2026-27/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Университет Мачераты, коллегия Giacomo Leopardi."
+    }
+  },
+  "source": {
+    "url": "https://scuolastudisuperiori.unimc.it/it/bando-di-concorso-per-lammissione-alla-scuola-a-a-2026-27/",
+    "pages": [
+      {
+        "url": "https://scuolastudisuperiori.unimc.it/it/bando-di-concorso-per-lammissione-alla-scuola-a-a-2026-27/",
+        "contentHash": "sha256:c9107ea9195fa6068fcd1bbac1b6b8a7a1ac4caf82ee93993f8f8bcca4251146"
+      },
+      {
+        "url": "https://scuolastudisuperiori.unimc.it/it/allievi-e-allieve/diritti-e-doveri/",
+        "contentHash": "sha256:443366eebd1dd0da2da2a3aac8e50d50cb38c3304e5a101686c72d6f30c787f7"
+      },
+      {
+        "url": "https://scuolastudisuperiori.unimc.it/wp-content/uploads/2026/06/Bando-Ammissione-1%C2%B0anno.pdf",
+        "contentHash": "sha256:21f4cb8db08625485435e4c679bd0448ed72db1bea0ecf77714280bdee4caaec"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5f84b122b03f3168860814a5d40fc8b0dcb04d79ecef1f8a0a23ef5cb83ab516",
+    "age": "sha256:5f84b122b03f3168860814a5d40fc8b0dcb04d79ecef1f8a0a23ef5cb83ab516",
+    "gpa": "sha256:5f84b122b03f3168860814a5d40fc8b0dcb04d79ecef1f8a0a23ef5cb83ab516"
+  }
+}

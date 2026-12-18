@@ -1,0 +1,225 @@
+{
+  "id": "ntu-science-technology-scholarship",
+  "name": {
+    "ru": "NTU Science & Technology: грант и 6 лет работы по договору",
+    "orig": "NTU Science and Technology Undergraduate Scholarship"
+  },
+  "hostCountry": "SG",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs",
+    "engineering",
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "При выигрыше: остаток платы за учёбу после MOE Tuition Grant, обязательные университетские сборы, S$6 000 в год на жизнь и пособие по тарифу самого дешёвого двухместного места в кампусе. Жильё и жизнь целиком не обещаны. До рассмотрения заявки на поступление иностранцы платят S$25. Это сбор за общую заявку NTU, не вторая пошлина за стипендию. После выпуска по этой стипендии нужно отработать 6 лет: у спонсора, у указанной им организации или в компании, зарегистрированной в Сингапуре."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "Citizens from Asian countries or regions (except Singapore).",
+      "notMeasured": true,
+      "deny": [
+        "SG"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "evidence": "Possess outstanding academic achievements in the Year 12 equivalent qualifications.",
+      "notMeasured": true
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Possess outstanding academic achievements in the Year 12 equivalent qualifications."
+    },
+    "age": null,
+    "gpa": {
+      "evidence": "Possess outstanding academic achievements in the Year 12 equivalent qualifications.",
+      "notMeasured": true
+    },
+    "language": {
+      "notMeasured": true,
+      "evidence": "Applicants must submit one of the following English language proficiency tests if English is not the medium of instruction in their high school studies, or if English is presented as a Second Language (ESL) or an Additional Language (EAL) on their academic transcript."
+    },
+    "exam": {
+      "evidence": "Possess outstanding academic achievements in the Year 12 equivalent qualifications.",
+      "notMeasured": true
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Конкурс открыт гражданам стран и регионов Азии, кроме Сингапура. Требования к школьному документу проверь отдельно: они зависят от вида аттестата, а не от гражданства.",
+      "evidence": "Citizens from Asian countries or regions (except Singapore).",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Поступай на первый бакалавриат по Computing, Engineering или Science. Medicine и Renaissance Engineering не участвуют.",
+      "evidence": "Successful awardees should read a full-time Computing or Engineering or Science undergraduate degree programme leading to a first degree, with the exception of Renaissance Engineering Programme and Medicine.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Обычные национальные High School Certificate Таджикистана, Узбекистана, Кыргызстана, Казахстана и Туркменистана: нужны оценки 4–5 во всех предметах и дополнительная квалификация. Одного такого аттестата недостаточно.",
+      "evidence": "High School Certificate (Kazakhstan) No, required additional qualification (see below) Scores of 4 and 5 in all subjects in Certificate of Secondary Education. Students with more 5s will have a more comparative advantage. AND Additional qualification listed below. High School Certificate (Kyrgyzstan) No, required additional qualification (see below) Scores of 4 and 5 in all subjects in Certificate of Secondary Education. Students with more 5s will have a more comparative advantage. AND Additional qualification listed below. High School Certificate (Tajikistan) No, required additional qualification (see below) Scores of 4 and 5 in all subjects in Certificate of Secondary Education. Students with more 5s will have a more comparative advantage. AND Additional qualification listed below. High School Certificate (Turkmenistan) No, required additional qualification (see below) Scores of 4 and 5 in all subjects in Certificate of Secondary Education. Students with more 5s will have a more comparative advantage. AND Additional qualification listed below. High School Certificate (Uzbekistan) No, required additional qualification (see below) Scores of 4 and 5 in all subjects in Certificate of Secondary Education. Students with more 5s will have a more comparative advantage. AND Additional qualification listed below.",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Казахстан NIS Grade 12 — отдельная строка: можно подать напрямую без дополнительных AP или A-level, если на экзамене NIS все предметы с оценкой A.",
+      "evidence": "Kazakhstan NIS Grade 12 Certificate Yes Score of A in all subjects taken at NIS Grade 12 Certificate exam.",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "Для этих пяти обычных аттестатов первый вариант дополнительной квалификации — не менее трёх AP с оценками 4–5. Для инженерии и большинства естественно-научных программ нужен AP Calculus BC. Если программа требует физику — AP Physics C.",
+      "evidence": "Applicants must attain a combination of grades 4 and 5 in at least 3 Advanced Placement (AP) Tests administered by the College Board .",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "Для этих пяти обычных аттестатов вместо AP годятся минимум три британских A-level с хорошими результатами: в пределах 12 месяцев и не более чем за две сессии. Для инженерии и большинства естественно-научных программ нужна математика.",
+      "evidence": "At least 3 GCE Advanced Level (UK) subjects with good passes obtained within 12 months and in not more than 2 sittings",
+      "field": "exam",
+      "kind": "workaround"
+    },
+    {
+      "ru": "Для Other International Qualifications, если школа не на английском или английский записан вторым/дополнительным языком, приложи языковой результат. Например, IELTS Academic от 6.5 в целом, письме и устной части; другие варианты и пороги — в таблице NTU.",
+      "evidence": "IELTS Academic; IELTS UKAI Academic Overall score - 6.5 Writing - 6.5, Speaking - 6.5",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Обычные национальные High School Certificate пяти стран и Казахстан NIS Grade 12 указаны в Other International Qualifications: в наборе 2027 это окно до 20 января 2027 года.",
+      "evidence": "All other international qualifications not listed below (including German Abitur, Turkish High School, New Zealand NCEA, Bangladesh HSC, Pakistan HSC, Iran High School Diploma etc.) Open 15 Oct 2026 - 20 Jan 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "После заявки на поступление подай отдельную заявку на стипендию до срока для своей квалификации.",
+      "evidence": "Applicants are required to submit their application for admission before submitting their application for scholarship.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Оплати S$25 за общую заявку на бакалавриат, если подаёшься как иностранный студент. Это тот же сбор, что в основной карточке NTU, не второй платёж. Отдельный взнос за заявку на стипендию в правилах не назван.",
+      "evidence": "The application fee is S$15 for Singapore citizens and Permanent Residents and S$25 for international students.",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "У победителей остаток платы после MOE Tuition Grant и обязательные университетские сборы покрыты.",
+      "evidence": "Full coverage of subsidised tuition fees (after Tuition Grant ) and all compulsory miscellaneous fees.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Закладывай S$6 000 в год на жизнь по гранту; жилищная выплата ограничена тарифом самого дешёвого двухместного места. Стипендия не обещает оплатить любое жильё.",
+      "evidence": "Living allowance of S$6,000 per academic year. Annual accommodation allowance pegged at the lowest double room rate for on-campus accommodation.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Проезд из дома к началу учёбы компенсируют по условиям программы. Для обратного проезда после выпуска требуется подтверждение трудоустройства.",
+      "evidence": "Travel allowance to defray transport cost for incoming passage from home country to Singapore at the start of course, and return passage between Singapore and home country after the completion of course (subject to proof of employment).",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Перед принятием стипендии прочитай договор: после выпуска предстоит отработать 6 лет у спонсора, у назначенной организации или в компании, зарегистрированной в Сингапуре. Это не обычное трёхлетнее обязательство MOE.",
+      "evidence": "Scholarship holder is required to serve a six-year bond with the Sponsor or organisation as directed by the Sponsor, or if not so required to serve, work in a Singapore-registered company.",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Для сохранения стипендии нужен средний балл CGPA не ниже 3.5 из 5; проверяют каждый семестр. ",
+      "evidence": "Scholarship holder is required to maintain a minimum Cumulative Grade Point Average (CGPA) of 3.5 out of 5.0.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Попроси учителя отправить рекомендацию через форму NTU после подачи на стипендию.",
+      "evidence": "Submit a teacher's appraisal online.",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "Не откладывай оплату: без неё NTU не обработает заявку, а при отказе деньги не возвращаются.",
+      "evidence": "The fee is non-refundable regardless of application outcome. Your application will not be processed if we do not receive payment by the stipulated deadline.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Проверь условия на случай досрочного отказа: университет указывает, что потребует возврат по договору.",
+      "evidence": "If the scholarship holder decides to terminate the scholarship prematurely, a repayment will be imposed.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Для IB в наборе 2027 отдельное окно до 19 марта 2027 года. Для других дипломов смотри свою строку.",
+      "evidence": "International Baccalaureate (IB) Diploma [2][3] Open 15 Oct 2026 - 19 Mar 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Если подаёшься с UK A-level как самостоятельным школьным документом, а не дополнением к местному аттестату, окно от 15 октября 2026 до 19 марта 2027 года.",
+      "evidence": "UK A-Level certificates/(CIE, Edexcel, OCR, AQA) & WJEC [2][4] Open 15 Oct 2026 - 19 Mar 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Для пятёрки обычных аттестатов по пути AP: результаты AP должны дойти до NTU не позднее 15 июля 2027 года. Это отдельный срок для результатов, не срок подачи заявки.",
+      "evidence": "The AP score must reach our office by 15 July 2027.",
+      "field": "exam",
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-science-and-technology-undergraduate-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Один вуз — NTU. Срок и документы зависят от вида аттестата, а допуск по гражданству — отдельное правило."
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-science-and-technology-undergraduate-scholarship",
+    "pages": [
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-science-and-technology-undergraduate-scholarship",
+        "contentHash": "sha256:6b8275e4bfd3d1f8a2b37428e70edf5271fc940c67fc5fedf6ac73ddc314c48c"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements",
+        "contentHash": "sha256:da0d543b75efbef3c4da0d4e4109335a39c97bab01f1a150024d0e5d9e6f8744"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+        "contentHash": "sha256:606186c456be43193b77444748f768e00b6ada00c10af039cb571be5ab6463ee"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions",
+        "contentHash": "sha256:d3a8e9db1299f9a1cf39329a4bb0258bda56f7856186c479ebb83154af2ba13a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published",
+  "leftEmpty": {
+    "schoolCountry": "sha256:6fb471608dc49d8fb759d4c1ecb0cc43ab18d1815e7e53a5a26006418351bd0c",
+    "age": "sha256:6fb471608dc49d8fb759d4c1ecb0cc43ab18d1815e7e53a5a26006418351bd0c"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "al-qasimia-international",
+  "status": "published",
+  "name": {
+    "ru": "Al Qasimia: стипендия для поступающих из-за рубежа",
+    "orig": "Al Qasimia University — international undergraduate scholarships"
+  },
+  "hostCountry": "AE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Для принятых из-за рубежа предусмотрены полная стипендия, ежемесячная выплата, страховка и жильё с условиями. Совмещать такую учёбу с работой нельзя."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The scholarship program is limited to international students."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "evidence": "must not be fewer than 12 academic years, including three years of secondary education.",
+      "notMeasured": true,
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "No more than two years may have passed since the student earned their high school certificate."
+    },
+    "age": {
+      "min": 16,
+      "max": 20,
+      "evidence": "The applicant must be at least 16 years old and no older than 20 at the time of application."
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Intensive Arabic Language Program"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полные стипендии предназначены для иностранных студентов. Фиксированную сумму ежемесячного пособия страница правил не называет.",
+      "evidence": "International students are admitted on full scholarships according to the rules and regulations in force at the University."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Этот путь для поступающих из-за пределов ОАЭ, а не просто для всех, у кого иностранный паспорт.",
+      "evidence": "The scholarship program is limited to students admitted to the university from outside the UAE only."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Жильё предоставляют приехавшим из-за рубежа, если студент не состоит в браке или не находится на иждивении в ОАЭ.",
+      "evidence": "if the beneficiary is coming to study from outside the country and is single or not dependent inside the country"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Со дня окончания школы должно пройти не более двух лет; подавайся в возрасте от 16 до 20 лет.",
+      "evidence": "No more than two years may have passed since the student earned their high school certificate. The applicant must be at least 16 years old and no older than 20 at the time of application."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "У стипендиата нет права работать во время учёбы.",
+      "evidence": "he is not entitled to work throughout his studies at the university"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Если арабский не родной, пройди вступительный тест по арабскому.",
+      "evidence": "International students (non-native speakers of Arabic) must take an Arabic language placement test."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Если нужного уровня нет, вуз направит на интенсивный курс арабского на один или два семестра.",
+      "evidence": "If the required level is not met, the student will be placed in the Intensive Arabic Program for one or two semesters at most"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для экономики нужен IELTS 5,0 или эквивалент, для коммуникаций 4,5. По другим специальностям проверь требования отдельно.",
+      "evidence": "For the College of Economics and Management: valid IELTS 5.0 or equivalent. For the College of Communication: valid IELTS 4.5 or equivalent."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Иностранные аттестаты легально переведи на арабский или английский и заверь по правилам вуза.",
+      "evidence": "Legal translation of foreign certificates into Arabic or English, attested by the above authorities."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.alqasimia.ac.ae/en/AdmissionRegistration/Bachelor/Pages/TuitionScholarships.aspx",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Al Qasimia University — international undergraduate scholarships"
+    }
+  },
+  "source": {
+    "url": "https://www.alqasimia.ac.ae/en/AdmissionRegistration/Bachelor/Pages/TuitionScholarships.aspx",
+    "pages": [
+      {
+        "url": "https://www.alqasimia.ac.ae/en/AdmissionRegistration/Bachelor/Pages/TuitionScholarships.aspx",
+        "contentHash": "sha256:abddb055e724b9b0f2b4accfbafea062efdfcec7eec08bc59fda5de11269238a"
+      },
+      {
+        "url": "https://www.alqasimia.ac.ae/en/AdmissionRegistration/Bachelor/Pages/AdmissionRequirements.aspx",
+        "contentHash": "sha256:4868a535bd68e170f401e77b63641df4b8f51bfe867ac31b7e223ad87a477334"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business",
+    "humanities",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:2e3a473f792b254c730b0934f5fbf3f755494e8aa098037c1c88741e65858268",
+    "gpa": "sha256:2e3a473f792b254c730b0934f5fbf3f755494e8aa098037c1c88741e65858268"
+  }
+}

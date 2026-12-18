@@ -1,0 +1,124 @@
+{
+  "id": "university-of-miami-stamps",
+  "status": "published",
+  "name": {
+    "ru": "University of Miami: конкурс Stamps на полную стоимость",
+    "orig": "University of Miami — Stamps Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Вход на осень 2027 через Early Action или Early Decision I закрыт. Победителю оплачивают учёбу, сборы, жильё, питание, страховку и учебники. Это конкурс, а не обещание нуждающемуся. Для Stamps нужен ранний путь поступления."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "All applicants are automatically considered for merit scholarships when they apply for admission to UM."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "На осень 2027 обе подходящие заявки, Early Action и Early Decision I, принимали до 1 ноября 2026. Обычный приём и Early Decision II не дают попасть на этот конкурс.",
+      "evidence": "Only applicants who apply by November 1 are considered for Premier Scholarships"
+    },
+    {
+      "field": null,
+      "kind": "note",
+      "ru": "Early Decision I обязывает поступить, если примут. Early Action такого обязательства не создаёт.",
+      "evidence": "EARLY ACTION Early Action (EA) is our early, non-binding application option."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает учёбу, сборы, жильё, питание, университетскую страховку, учебники и включает выплату на компьютер.",
+      "evidence": "The Stamps Scholarship includes tuition and fees, on-campus housing, a meal plan, University health insurance, textbooks, a laptop allowance"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подайся и поступи по Early Action или Early Decision I. Отдельная заявка сверх Common Application не нужна.",
+      "evidence": "either the Early Decision I or Early Action admission plans. There is no separate application outside of the Common Application to be considered."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Стипендия длится до восьми семестров или до получения первой степени. По условиям пятилетней программы максимум десять семестров.",
+      "evidence": "Stamps Scholars receive the full cost of attendance for eight semesters (10 semesters for students in five-year degree programs) or the completion of the first degree, whichever is sooner."
+    },
+    {
+      "field": null,
+      "kind": "note",
+      "ru": "Ищи новый цикл по таблице сроков: опубликованное окно относится к осени 2027.",
+      "evidence": "Fall 2027 First-Year: Admission Plans & Deadlines EARLY DECISION I* Application Deadline November 1"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-11-01",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admissions.miami.edu/undergraduate/financial-aid/scholarships/stamps/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Miami — Stamps Scholarship"
+    }
+  },
+  "source": {
+    "url": "https://admissions.miami.edu/undergraduate/financial-aid/scholarships/stamps/index.html",
+    "pages": [
+      {
+        "url": "https://admissions.miami.edu/undergraduate/financial-aid/scholarships/stamps/index.html",
+        "contentHash": "sha256:6a0e755dc8def832434540d494da62e8bbf59d61a3078f12d317c359b7950dcc"
+      },
+      {
+        "url": "https://admissions.miami.edu/undergraduate/financial-aid/scholarships/index.html",
+        "contentHash": "sha256:88528f27d67af52742a131a83fc42e834e46f60892f545fda6508cf28461906a"
+      },
+      {
+        "url": "https://admissions.miami.edu/undergraduate/about/FAQs/financial-aid/index.html",
+        "contentHash": "sha256:cfad042c8a1cccc20cd9e8c86158083efe16813a20d7059c174252b84584b80d"
+      },
+      {
+        "url": "https://admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html",
+        "contentHash": "sha256:8aae87131056ece02ad70cdfd8639d30cb91e48cdcd08fed0b735e014effda81"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5ed3b4c8fad7e4dc637580dd6a271c684c3ae0cff230e5ee88b2ca2f2cac2174",
+    "schoolYears": "sha256:5ed3b4c8fad7e4dc637580dd6a271c684c3ae0cff230e5ee88b2ca2f2cac2174",
+    "age": "sha256:5ed3b4c8fad7e4dc637580dd6a271c684c3ae0cff230e5ee88b2ca2f2cac2174",
+    "gpa": "sha256:5ed3b4c8fad7e4dc637580dd6a271c684c3ae0cff230e5ee88b2ca2f2cac2174",
+    "language": "sha256:5ed3b4c8fad7e4dc637580dd6a271c684c3ae0cff230e5ee88b2ca2f2cac2174"
+  }
+}

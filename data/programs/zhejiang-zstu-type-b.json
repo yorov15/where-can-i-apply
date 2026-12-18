@@ -1,0 +1,118 @@
+{
+  "id": "zhejiang-zstu-type-b",
+  "name": {
+    "ru": "Китай: грант Чжэцзяна категории B в Zhejiang Sci-Tech University",
+    "orig": "Zhejiang Provincial Government Scholarship B at Zhejiang Sci-Tech University"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "humanities"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Фиксированная помощь бакалавру, не бесплатное обучение с жильём. При опубликованном гуманитарном тарифе грант меньше цены учёбы и двухместной комнаты вместе; еда, страховка и электричество тоже оплачиваются отдельно. Ставки 2027 не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "Non-Chinese citizens",
+      "allow": "*",
+      "deny": [
+        "CN"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "At least hold a high school diploma",
+      "notMeasured": true
+    },
+    "age": {
+      "evidence": "Under the age of 30.",
+      "maxExclusive": 30
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "Scholarship B Bachelor's degree students RMB 20000yuan",
+      "ru": "На странице конкурса указан грант 20 000 юаней. Проверь сумму нового набора.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "Liberal Arts 15000/ academic year",
+      "ru": "В таблице ZSTU гуманитарная программа стоит 15 000 юаней за учебный год. Применять эту цену к инженерии или искусству нельзя.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "Twin-bedded room: 2700/semester·person or 5400/year·person",
+      "ru": "Двухместная комната стоит 5 400 юаней в год на человека. С учёбой это 20 400, минимум на 400 больше гранта, ещё до еды и страховки.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "NOT win any other scholarships in China",
+      "ru": "Совмещать с другой китайской стипендией нельзя. На китайскоязычных программах нужен действующий HSK от 4.",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "evidence": "Notarized copy of transcripts.",
+      "ru": "Подготовь заверенные выписки с оценками. Для документов не на китайском или английском нужен перевод.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "evidence": "RMB 20000yuan 5.1-5.31",
+      "ru": "Для категории B написано с 1 по 31 мая без года. Дата конкретной кампании 2027 не подтверждена.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admission.zstu.edu.cn/En/ApplicationInfo/261?classid=39",
+  "source": {
+    "url": "https://admission.zstu.edu.cn/En/ApplicationInfo/261?classid=39",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://admission.zstu.edu.cn/En/ApplicationInfo/261?classid=39",
+        "contentHash": "sha256:ee247ca8030dffdab89c21610488fb7fa25f3eeec9861869f96ae0d81e4e0f5e"
+      },
+      {
+        "url": "https://admission.zstu.edu.cn/en/ApplicationCon?classId=38",
+        "contentHash": "sha256:1423645ab9a76172e6001d8989c1440e5f4ff2fca37608621a7bf640ccc18d90"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Тариф проверен именно для Liberal Arts в Zhejiang Sci-Tech University; это не льгота каждого вуза Чжэцзяна."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:26df3cc5ebb0e4269f7a355f37cdb90c6b4666c05dd6e6393229a7af204629d5",
+    "schoolYears": "sha256:26df3cc5ebb0e4269f7a355f37cdb90c6b4666c05dd6e6393229a7af204629d5",
+    "gpa": "sha256:26df3cc5ebb0e4269f7a355f37cdb90c6b4666c05dd6e6393229a7af204629d5",
+    "language": "sha256:26df3cc5ebb0e4269f7a355f37cdb90c6b4666c05dd6e6393229a7af204629d5"
+  },
+  "status": "published"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "chongqing-mayor-cqnu",
+  "name": {
+    "ru": "Китай: стипендия мэра Чунцина в Чунцинском педагогическом университете",
+    "orig": "Chongqing Mayor Scholarship at Chongqing Normal University"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "humanities",
+    "social"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Фиксированная выплата, а не освобождение от платы. По последнему тарифу на гуманитарной программе её могло хватить на учёбу и место в двухместной комнате, но не обязательно на все остальные расходы. Тариф 2027 не подтверждён."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "non-Chinese citizens",
+      "allow": "*",
+      "deny": [
+        "CN"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "should have a high school degree",
+      "notMeasured": true
+    },
+    "age": {
+      "evidence": "be under the age of 25",
+      "maxExclusive": 25
+    },
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "evidence": "China Scholastic Competency Assessment (CSCA)",
+      "notMeasured": true
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "Bachelor's Program 25,000 RMB /Per Year",
+      "ru": "Опубликованный размер для бакалавра: 25 000 юаней за год. Проверяй новый размер, прежде чем считать бюджет.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "Liberal Arts, Education 14000 Double room 5400",
+      "ru": "В 2026 гуманитарная программа стоила 14 000 юаней в год, двухместная комната 5 400. Виза, страховка, регистрация и повседневные расходы отдельно.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "be under the age of 25",
+      "ru": "Для последнего конкурса нужен был школьный аттестат и возраст меньше 25.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "China Scholastic Competency Assessment (CSCA)",
+      "ru": "Для бакалавриата требуется CSCA; проверь предметы для своей специальности.",
+      "field": "exam"
+    },
+    {
+      "kind": "steps",
+      "evidence": "Study plan (written in Chinese or English",
+      "ru": "Подготовь учебный план на китайском или английском в соответствии с требованиями конкурса.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "Bank deposit certificate (no less than 25,000 RMB in principle ).",
+      "ru": "В конкурсе 2026 обычно просили выписку о наличии как минимум 25 000 юаней. Будущий порог не подтверждён.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "certificate of HSK 4 180 scores or above",
+      "ru": "В требованиях для бакалавра 2026 указан HSK 4 с результатом от 180. Перепроверь язык и порог нового приёма.",
+      "field": "language"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://international.cqnu.edu.cn/ywb/info/1356/1312.htm",
+  "source": {
+    "url": "https://international.cqnu.edu.cn/ywb/info/1356/1312.htm",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://international.cqnu.edu.cn/ywb/info/1356/1312.htm",
+        "contentHash": "sha256:8d17563dac051bba8a12d0c1eda1d68e515ff41592588f4c3ada1e40b4502e1e"
+      },
+      {
+        "url": "https://international.cqnu.edu.cn/ywb/info/1374/1304.htm",
+        "contentHash": "sha256:bb035807107ced9412990d62a5addf7d78ec9f70808c11412ec61c73398c5e73"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Расчёт только для проверенного тарифа Liberal Arts/Education в Chongqing Normal University."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b67b6733afff8ef794805ec8e90b91171d430304b729a1f64c4866b212b8cc40",
+    "schoolYears": "sha256:b67b6733afff8ef794805ec8e90b91171d430304b729a1f64c4866b212b8cc40",
+    "gpa": "sha256:b67b6733afff8ef794805ec8e90b91171d430304b729a1f64c4866b212b8cc40",
+    "language": "sha256:b67b6733afff8ef794805ec8e90b91171d430304b729a1f64c4866b212b8cc40"
+  },
+  "status": "published"
+}

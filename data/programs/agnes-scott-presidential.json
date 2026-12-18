@@ -1,0 +1,120 @@
+{
+  "id": "agnes-scott-presidential",
+  "status": "published",
+  "name": {
+    "ru": "Agnes Scott College: конкурс Marvin B. Perry Presidential",
+    "orig": "Agnes Scott College — Marvin B. Perry Presidential Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Для конкурса нужна ранняя заявка Early Action II и эссе к 8 февраля после приглашения. Точный единый срок не подтверждён. Конкурс для приглашённых кандидатов на первый курс. Стипендия покрывает учёбу, комнату и питание до четырёх лет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "First-year international students should submit the following items to apply."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "Страница стипендий называет для Early Action II 15 января, а таблица именно для иностранцев на осень 2027 — 16 января. Ориентируйся на более раннюю дату и уточни её у Agnes Scott; мартовский Regular Decision не подходит для этого конкурса.",
+      "evidence": "Early Action II Admission Application: January 16 Admission and scholarship notification: Rolling"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителю оплачивают обучение, жильё и питание до четырёх лет.",
+      "evidence": "awards full tuition, housing and dining for up to four years of study"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку по Early Action II. Если колледж пригласит на конкурс, эссе должно быть до 8 февраля; цикл эссе уточни по приглашению.",
+      "evidence": "Scott by the Early Action II Deadline and submit their Presidential Scholarship Essay by February 8"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "На конкурс по итогам рассмотрения заявки приглашают только отобранных абитуриентов первого курса.",
+      "evidence": "our top first-year applicants based on holistic application review are invited to compete for this prestigious scholarship"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Agnes Scott — женский колледж. Проверь правила приёма, если не уверен, подходит ли тебе этот путь.",
+      "evidence": "The Women's College Advantage"
+    },
+    {
+      "field": null,
+      "kind": "note",
+      "ru": "На странице стипендий опубликовано 15 января для Early Action II; проверь расхождение с международным календарём.",
+      "evidence": "by the Early Action II deadline of January 15"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.agnesscott.edu/admission/undergraduate-admission/scholarships-financial-aid/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Agnes Scott College — Marvin B. Perry Presidential Scholarship"
+    }
+  },
+  "source": {
+    "url": "https://www.agnesscott.edu/admission/undergraduate-admission/scholarships-financial-aid/index.html",
+    "pages": [
+      {
+        "url": "https://www.agnesscott.edu/admission/undergraduate-admission/scholarships-financial-aid/index.html",
+        "contentHash": "sha256:2f45417b1d2cfb56f74ed5f4166365861c7543878d0580d0999197e632423a9a"
+      },
+      {
+        "url": "https://www.agnesscott.edu/admission/undergraduate-admission/international-students/index.html",
+        "contentHash": "sha256:b22361789b62fcc6e0396f219c7c6b2e21b31681cf3c04233e31b7ff6d064166"
+      },
+      {
+        "url": "https://www.agnesscott.edu/about/index.html",
+        "contentHash": "sha256:977c631841565f52ec9c2220bac555d979c1b5c80b8b17c15f455122bf5aa336"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:0df52b5a54955c4c8782601986e44a4e711e8943d2fe58367c6f75a39669e603",
+    "schoolYears": "sha256:0df52b5a54955c4c8782601986e44a4e711e8943d2fe58367c6f75a39669e603",
+    "age": "sha256:0df52b5a54955c4c8782601986e44a4e711e8943d2fe58367c6f75a39669e603",
+    "gpa": "sha256:0df52b5a54955c4c8782601986e44a4e711e8943d2fe58367c6f75a39669e603",
+    "language": "sha256:0df52b5a54955c4c8782601986e44a4e711e8943d2fe58367c6f75a39669e603"
+  }
+}

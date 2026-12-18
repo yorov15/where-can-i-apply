@@ -1,0 +1,100 @@
+{
+  "id": "harvey-mudd-international-aid",
+  "status": "published",
+  "name": {
+    "ru": "Harvey Mudd College: полная помощь только отдельным иностранцам",
+    "orig": "Harvey Mudd College — limited full demonstrated need awards"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Покрыть 100% рассчитанной нужды могут только для нескольких иностранных студентов. Приём и помощь не гарантированы; положительный ответ на поступление не означает полного пакета."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Because funding for international students is limited, your level of financial need may affect your chances for admission if you apply for financial aid."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полный пакет получают лишь некоторые: не рассчитывай на него без индивидуального решения.",
+      "evidence": "We are able to meet 100% of a family's demonstrated need for only a handful of international students."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Федеральную помощь США иностранцам не предоставляют.",
+      "evidence": "International students are not eligible for federal financial support."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Потребность в помощи учитывают при приёме.",
+      "evidence": "your level of financial need may affect your chances for admission if you apply for financial aid"
+    },
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "Попроси помощь сразу. Если начнёшь учёбу без неё, обратиться за ней в следующие годы нельзя. При переводе иностранцам помощь не предоставляют.",
+      "evidence": "If you enter Harvey Mudd College as an international student who does not need financial aid, you won't be eligible to apply for aid in subsequent years. Harvey Mudd does not offer funding for international transfer students."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.hmc.edu/admission/apply/international-applicants/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Harvey Mudd College — limited full demonstrated need awards"
+    }
+  },
+  "source": {
+    "url": "https://www.hmc.edu/admission/apply/international-applicants/",
+    "pages": [
+      {
+        "url": "https://www.hmc.edu/admission/apply/international-applicants/",
+        "contentHash": "sha256:912c827962df52d3c6deb5ce835334ebc11d76fbb37b968ff20c468164e300fb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:612908b6aea29b2d8db104ab46240fc39188c54ee2f3a58f979e9134fe105120",
+    "schoolYears": "sha256:612908b6aea29b2d8db104ab46240fc39188c54ee2f3a58f979e9134fe105120",
+    "age": "sha256:612908b6aea29b2d8db104ab46240fc39188c54ee2f3a58f979e9134fe105120",
+    "gpa": "sha256:612908b6aea29b2d8db104ab46240fc39188c54ee2f3a58f979e9134fe105120",
+    "language": "sha256:612908b6aea29b2d8db104ab46240fc39188c54ee2f3a58f979e9134fe105120"
+  }
+}

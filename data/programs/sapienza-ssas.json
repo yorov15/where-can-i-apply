@@ -1,0 +1,117 @@
+{
+  "id": "sapienza-ssas",
+  "status": "published",
+  "name": {
+    "ru": "Рим: коллегия SSAS в Сапиенце",
+    "orig": "Scuola Superiore di Studi Avanzati Sapienza"
+  },
+  "hostCountry": "IT",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Отобранным студентам отменяют университетскую плату и предлагают бесплатное проживание в резиденции Luca Serianni. Питание, дорога и другие личные расходы не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "studenti italiani o stranieri (comunitari o extracomunitari)"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": {
+      "maxExclusive": 21,
+      "evidence": "alla data di chiusura di bando, 21 anni"
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "90/100 all'esame di stato o valutazione equipollente in caso di titolo straniero"
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "На дату закрытия конкурса ещё не должно исполниться 21.",
+      "evidence": "alla data di chiusura di bando, 21 anni"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужен аттестат с итоговой оценкой не ниже 90/100 или иностранный эквивалент. Не пересчитывай средний балл сам.",
+      "evidence": "90/100 all'esame di stato o valutazione equipollente in caso di titolo straniero"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Предусмотрены освобождение от платы за учёбу и бесплатное место в резиденции.",
+      "evidence": "esentati dal pagamento delle tasse universitarie"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Пройди отдельные вступительные испытания коллегии и зачислись на первый курс в Сапиенце.",
+      "evidence": "superato le prove di ammissioni"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ssas.web.uniroma1.it/it/node/5716",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Sapienza Università di Roma и её Scuola Superiore di Studi Avanzati."
+    }
+  },
+  "source": {
+    "url": "https://ssas.web.uniroma1.it/it/node/5716",
+    "pages": [
+      {
+        "url": "https://ssas.web.uniroma1.it/it/node/5716",
+        "contentHash": "sha256:777fe0542ad6d54fc4a667e7af50e6103b5482544825e36b0fa66cb82c147566"
+      },
+      {
+        "url": "https://ssas.web.uniroma1.it/it/vivere-alla-ssas",
+        "contentHash": "sha256:b1cd28f28e3f26f65e4170b5085dc154941e553acf251e6b9b951b572cdabbf5"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:72c13b6b6f98413da6e000b1386bd6a167d607ace84e8b582572a3995fa877f2",
+    "language": "sha256:72c13b6b6f98413da6e000b1386bd6a167d607ace84e8b582572a3995fa877f2"
+  }
+}

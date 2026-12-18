@@ -1,0 +1,114 @@
+{
+  "id": "anders-nawa",
+  "status": "published",
+  "name": {
+    "ru": "NAWA Anders: конкурс для абитуриентов польского происхождения",
+    "orig": "NAWA General Anders Programme"
+  },
+  "hostCountry": "PL",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Не подходит только по паспорту страны Центральной Азии. В последнем конкурсе обучение в госвузе было бесплатным для иностранных стипендиатов; правила частного вуза и стоимость жизни проверяются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "holders of the Pole's Card or young people with dual citizenship"
+    },
+    "schoolCountry": {
+      "allow": "*",
+      "deny": [
+        "PL"
+      ],
+      "evidence": "having completed secondary education outside Poland"
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "having completed secondary education outside Poland"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "w języku polskim, z wyłączeniem lingwistyki stosowanej"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужно закончить школу за пределами Польши. Проверь отдельные условия твоего года и категории.",
+      "evidence": "having completed secondary education outside Poland"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "В конкурсе 2026 для иностранца принимали Карту поляка, решение о ней либо официальное решение о польском происхождении в процедуре репатриации. Для польских бипатридов действовала отдельная категория.",
+      "evidence": "decyzję o stwierdzeniu polskiego pochodzenia wydaną w trakcie procedury repatriacyjnej"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Учёба на польском. Для некоторых языковых специальностей действуют исключения: проверь направление в объявлении.",
+      "evidence": "w języku polskim, z wyłączeniem lingwistyki stosowanej"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В конкурсе 2026 грант составлял 2 000 злотых в месяц максимум десять месяцев в году. Это не подтверждённая сумма нового набора.",
+      "evidence": "Stypendium wynosi 2000 zł miesięcznie i przysługuje przez maksymalnie 10 miesięcy"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Частный вуз сам решает, сколько стоит обучение. Стипендия не означает автоматическую отмену его платы.",
+      "evidence": "w uczelniach niepublicznych nadzorowanych przez Ministra Nauki i Szkolnictwa Wyższego określają Uczelnie"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.nawa.gov.pl/en/students/foreign-students/the-gen-anders-programme",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Польские вузы из программы NAWA. Польское происхождение нужно подтвердить документами."
+    }
+  },
+  "source": {
+    "url": "https://www.nawa.gov.pl/en/students/foreign-students/the-gen-anders-programme",
+    "pages": [
+      {
+        "url": "https://www.nawa.gov.pl/en/students/foreign-students/the-gen-anders-programme",
+        "contentHash": "sha256:15b3ac306d77152e5c5d914106414cdfd30155f2254db407eb5e9d5096680773"
+      },
+      {
+        "url": "https://www.nawa.gov.pl/images/Anders-I-stopien/Ogloszenie_13_2026_z_31.03.2026_Anders_NAWA_studia_I_stopnia_i_jednolite_magisterskie.pdf",
+        "contentHash": "sha256:77abb197fad8884e62a4fcd9f22707f16837a2240fb17028130e79251e1678f2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolYears": "sha256:59eff1499674d6ecb6ebc0c3a54115ced16c7c517f7d9ccfb57499adb4f71f87",
+    "age": "sha256:59eff1499674d6ecb6ebc0c3a54115ced16c7c517f7d9ccfb57499adb4f71f87",
+    "gpa": "sha256:59eff1499674d6ecb6ebc0c3a54115ced16c7c517f7d9ccfb57499adb4f71f87"
+  }
+}

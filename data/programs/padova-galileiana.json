@@ -1,0 +1,117 @@
+{
+  "id": "padova-galileiana",
+  "status": "published",
+  "name": {
+    "ru": "Падуя: пятилетняя программа Scuola Galileiana",
+    "orig": "Scuola Galileiana di Studi Superiori"
+  },
+  "hostCountry": "IT",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Предусмотрены жильё и питание в резиденциях и столовых в учебное время. На каникулы и август это правило не распространяется; общая отмена университетских сборов не подтверждена."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "ai cittadini italiani e stranieri"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Коллегия предоставляет жильё и питание в учебное время.",
+      "evidence": "dell'alloggio e del vitto gratuiti"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для каникул и августа нужен собственный план проживания.",
+      "evidence": "esclusi i periodi di vacanza, il mese di agosto"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В правилах последнего отбора фигурировали возраст не старше 22 лет и недавний выпуск; проверь требования нового объявления.",
+      "evidence": "se non si hanno più di 22 anni di età e se si è neodiplomati"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Пройдя отбор, подтверди зачисление на подходящую программу первого курса.",
+      "evidence": "l'iscrizione al primo anno di uno dei corsi di laurea triennale"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Поступление в вуз и конкурс на помощь не одно и то же. До подачи узнай, признает ли выбранный вуз твой аттестат и нужны ли дополнительные документы.",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://scuolagalileiana.unipd.it/ammissione/percorso-quinquennale/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Университет Падуи, Scuola Galileiana. Это отдельный экзаменационный конкурс."
+    }
+  },
+  "source": {
+    "url": "https://scuolagalileiana.unipd.it/ammissione/percorso-quinquennale/",
+    "pages": [
+      {
+        "url": "https://scuolagalileiana.unipd.it/ammissione/percorso-quinquennale/",
+        "contentHash": "sha256:54f2f04d952fec5bef5d917cfd81a3f02b389cb7d93489ef79fdba3e3ff41efa"
+      },
+      {
+        "url": "https://scuolagalileiana.unipd.it/la-scuola/normativa/regolamento-didattico/",
+        "contentHash": "sha256:4ef7fe168ffcedcd27183a81e80655541cb988e792708e1d24a9862d0b294a63"
+      },
+      {
+        "url": "https://scuolagalileiana.unipd.it/wp-content/uploads/2026/07/FAQ-2026-2027.pdf",
+        "contentHash": "sha256:399db73741eb4eaec6ba1e11e320e2974c6fe9b13022109131ed8bb4b0818a65"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:348d29742d2c429813696a99fda8b4e98840728816082d4583057288ffc4461e",
+    "age": "sha256:348d29742d2c429813696a99fda8b4e98840728816082d4583057288ffc4461e",
+    "gpa": "sha256:348d29742d2c429813696a99fda8b4e98840728816082d4583057288ffc4461e",
+    "language": "sha256:348d29742d2c429813696a99fda8b4e98840728816082d4583057288ffc4461e"
+  }
+}

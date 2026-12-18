@@ -1,0 +1,120 @@
+{
+  "id": "yunnan-kunming-government",
+  "name": {
+    "ru": "Китай: грант Юньнани в Куньминском медицинском университете",
+    "orig": "Yunnan Provincial Government Scholarship at Kunming Medical University"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "medicine"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "На нормативный срок бакалавриата оплачивают учёбу, жильё и страховку. В наборе 2027 бакалавру дают 1 400 юаней в месяц; продолжение зависит от ежегодной проверки."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "evidence": "Applicants must be foreign citizens",
+      "allow": "*",
+      "deny": [
+        "CN"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "evidence": "senior high school graduation or above, or equivalent academic qualifications",
+      "notMeasured": true
+    },
+    "age": {
+      "evidence": "aged 18-25",
+      "min": 18,
+      "max": 25
+    },
+    "gpa": null,
+    "language": {
+      "evidence": "Chinese-taught programs: applicants must be able to study their major in Chinese",
+      "notMeasured": true
+    },
+    "exam": {
+      "evidence": "Mathematics and Chemistry are compulsory subjects",
+      "notMeasured": true
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "evidence": "(1) Tuition fee waived. (2) Accommodation fee waived.",
+      "ru": "Учебная плата и плата за жильё покрыты.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "evidence": "RMB 1,400 per month for undergraduates",
+      "ru": "На жизнь на бакалавриате в наборе 2027 предусмотрено 1 400 юаней в месяц.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "evidence": "Mathematics and Chemistry are compulsory subjects",
+      "ru": "Сдай CSCA по математике и химии. Без результата CSCA на бакалаврский грант не зачислят.",
+      "field": "exam"
+    },
+    {
+      "kind": "must",
+      "evidence": "IELTS Academic scores (no less than 6.0 overall and no less than 5.0 in each band)",
+      "ru": "Для англоязычного маршрута один из вариантов — IELTS Academic от 6.0 и каждая часть от 5.0; возможны другой сертификат или освобождение при обучении на английском. Китайскоязычный маршрут требует HSK 4.",
+      "field": "language"
+    },
+    {
+      "kind": "steps",
+      "evidence": "1 December 2026 - 31 January 2027",
+      "ru": "Подай заявление через систему Куньминского медицинского университета с 1 декабря 2026 до 31 января 2027.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "evidence": "who fail the review, will have their scholarship suspended or withdrawn",
+      "ru": "Участвуй в ежегодной проверке: грант могут приостановить или отменить.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-01-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.kmmu.edu.cn/upload/20261202/2026120214214512.pdf",
+  "source": {
+    "url": "https://www.kmmu.edu.cn/upload/20261202/2026120214214512.pdf",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.kmmu.edu.cn/upload/20261202/2026120214214512.pdf",
+        "contentHash": "sha256:6b1fcccdfa687f43651bdf7b5c0543bb04097248bd5719d60f564691696ce3ef"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Условия касаются маршрута через Куньминский медицинский университет, а не всех вузов провинции."
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b1997102ea6c3a4ac651046e28e8e44a20a0615e014a2802ecec3bc1b0860ce1",
+    "schoolYears": "sha256:b1997102ea6c3a4ac651046e28e8e44a20a0615e014a2802ecec3bc1b0860ce1",
+    "gpa": "sha256:b1997102ea6c3a4ac651046e28e8e44a20a0615e014a2802ecec3bc1b0860ce1"
+  },
+  "status": "published"
+}

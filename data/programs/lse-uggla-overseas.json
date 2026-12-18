@@ -1,0 +1,97 @@
+{
+  "id": "lse-uggla-overseas",
+  "status": "published",
+  "name": {
+    "ru": "LSE: стипендия семьи Уггла для иностранных бакалавров",
+    "orig": "LSE Uggla Family Scholars Programme"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В опубликованном наборе 2026 сочетались стипендия на жизнь и два источника оплаты обучения. Это конкурс после оффера, а не гарантия всем поступившим; суммы следующего года не заявлены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "classified as Overseas fee status"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "accepted a conditional or unconditional offer of admission"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Сначала прими условное или безусловное предложение LSE на бакалавриат.",
+      "evidence": "accepted a conditional or unconditional offer of admission"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Условия этой записи относятся к зарубежному тарифу оплаты.",
+      "evidence": "classified as Overseas fee status"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В 2026/27 остаток платы за учёбу победителей по зарубежному тарифу доплачивала LSE.",
+      "evidence": "covered by LSE's Undergraduate Support Scheme"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Предусмотрена стипендия на повседневные расходы; это не автоматическая отдельная оплата комнаты.",
+      "evidence": "a full maintenance stipend"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.lse.ac.uk/study-at-lse/Undergraduate/fees-and-funding/uggla-family-scholarships/Uggla-Family-Scholarship-details",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "London School of Economics and Political Science."
+    }
+  },
+  "source": {
+    "url": "https://www.lse.ac.uk/study-at-lse/Undergraduate/fees-and-funding/uggla-family-scholarships/Uggla-Family-Scholarship-details",
+    "pages": [
+      {
+        "url": "https://www.lse.ac.uk/study-at-lse/Undergraduate/fees-and-funding/uggla-family-scholarships/Uggla-Family-Scholarship-details",
+        "contentHash": "sha256:38deb2bc968af902e136b549c241c36228c5f6740e9b396ef541ae353f9a62c2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:bcf70cf0733cda11e366575ece54e020730c31f357b198de468f78e47041dfff",
+    "schoolYears": "sha256:bcf70cf0733cda11e366575ece54e020730c31f357b198de468f78e47041dfff",
+    "age": "sha256:bcf70cf0733cda11e366575ece54e020730c31f357b198de468f78e47041dfff",
+    "gpa": "sha256:bcf70cf0733cda11e366575ece54e020730c31f357b198de468f78e47041dfff",
+    "language": "sha256:bcf70cf0733cda11e366575ece54e020730c31f357b198de468f78e47041dfff"
+  }
+}

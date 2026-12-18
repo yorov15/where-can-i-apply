@@ -381,8 +381,9 @@ def _check_not_measured(field: str, rule: dict) -> list[str]:
     проверки состояние превратилось бы в удобную отговорку — им можно
     было бы объявить требованием что угодно, не показав ни строчки.
 
-    Значений быть не может: если требование выражается числом, его надо
-    записать числом, а не прятать за пометкой.
+    Если требование выражается числом, его надо записать числом, а не
+    прятать за пометкой. Для гражданства можно отдельно сохранить
+    доказанное исключение, не объявляя полный список допущенных.
     """
     problems = []
 
@@ -392,6 +393,13 @@ def _check_not_measured(field: str, rule: dict) -> list[str]:
             f"а не {rule.get('notMeasured')!r}"
         )
     present = sorted(VALUE_KEYS & set(rule))
+    # Исключение, прямо названное источником, не превращает открытый
+    # региональный допуск в выдуманный исчерпывающий список гражданств.
+    if field == "citizenship" and "deny" in rule:
+        present.remove("deny")
+        deny = rule["deny"]
+        if not isinstance(deny, list) or not deny or any(not is_country_code(code) for code in deny):
+            problems.append("citizenship: deny при notMeasured — непустой список кодов стран")
     if present:
         problems.append(
             f"{field}: notMeasured не может стоять вместе со значениями "

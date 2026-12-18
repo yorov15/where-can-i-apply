@@ -1,0 +1,120 @@
+{
+  "id": "st-olaf-uwc-aid",
+  "status": "published",
+  "name": {
+    "ru": "St. Olaf College: отдельное полное покрытие для выпускников UWC",
+    "orig": "St. Olaf College — United World College aid path"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На осень 2027 опубликован срок обычной заявки и формы помощи: 15 января 2027. Полное покрытие учёбы, жилья и питания возможно по нуждаемости именно для выпускников United World Colleges, вместе с фондом Davis. Это не общая гарантия иностранцам."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "For international students that did attend a United World College"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "По Regular Decision на осень 2027 подай до 15 января и обычную заявку, и CSS Profile или ISFAA. Поздний срок не относится к Early Action.",
+      "evidence": "International Student Financial Aid Application (ISFAA) November 1 November 1 January 15 January 15"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Выпускникам UWC пакет колледжа и фонда Davis может покрыть учёбу, жильё и питание.",
+      "evidence": "These students can receive up to 100% of the comprehensive fee (tuition, housing and meal plan) between St. Olaf + funding from the Davis Foundation"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заполни CSS Profile или форму St. Olaf для иностранных абитуриентов на соответствующий учебный год.",
+      "evidence": "applicants must complete either the CSS Profile form or the 2027-28 International Student Application for Financial Assistance"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Сначала проверь, что твоя школа входит в UWC. Эта карточка не для выпускников других школ.",
+      "evidence": "For international students that did attend a United World College"
+    },
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "Обычная заявка на поступление Regular Decision тоже имеет срок 15 января.",
+      "evidence": "Regular Decision January 15 Late February Mid-March"
+    },
+    {
+      "field": null,
+      "kind": "must",
+      "ru": "Без обучения в UWC этот путь с покрытием жилья и питания не подходит. У St. Olaf отдельные правила для прочих иностранных абитуриентов.",
+      "evidence": "For international students that did attend a United World College"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://wp.stolaf.edu/financialaid/international-student-information/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "St. Olaf College — United World College aid path"
+    }
+  },
+  "source": {
+    "url": "https://wp.stolaf.edu/financialaid/international-student-information/",
+    "pages": [
+      {
+        "url": "https://wp.stolaf.edu/financialaid/international-student-information/",
+        "contentHash": "sha256:98106263e844825431405d68df5e075f827b6aaa9192808c9a44f783517d89ed"
+      },
+      {
+        "url": "https://wp.stolaf.edu/financialaid/how-to-apply-for-financial-aid-international/",
+        "contentHash": "sha256:f4e38fa8b5f22c0043f65ee12f4a67419d714406bfd339c4c4f1757cfd461795"
+      },
+      {
+        "url": "https://wp.stolaf.edu/admissions/apply/",
+        "contentHash": "sha256:798ec4d13c40776d13c5039bbe3213d2a784d50abb03f837b5ff4714c46005f3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:17f8df0d9ef0962645f09256c1647bc962edabdd0eb39b6ad191b2a99730168a",
+    "schoolYears": "sha256:17f8df0d9ef0962645f09256c1647bc962edabdd0eb39b6ad191b2a99730168a",
+    "age": "sha256:17f8df0d9ef0962645f09256c1647bc962edabdd0eb39b6ad191b2a99730168a",
+    "gpa": "sha256:17f8df0d9ef0962645f09256c1647bc962edabdd0eb39b6ad191b2a99730168a",
+    "language": "sha256:17f8df0d9ef0962645f09256c1647bc962edabdd0eb39b6ad191b2a99730168a"
+  }
+}
