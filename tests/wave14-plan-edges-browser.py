@@ -104,6 +104,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
                 expect(card.get_by_role('link', name='Источник условий')).to_have_attribute(
                     'href', 'https://www.hult.edu/undergraduate/admissions/hult-scholar-grant/')
                 assert 'подай заявку' not in card.locator('.today-now-title').inner_text()
+                card.get_by_role('button', name='Готово', exact=True).click()
+                state_after = page.evaluate("JSON.parse(localStorage.getItem('eligibility-route'))")
+                goal = 'hult-boston-scholar-grant'
+                assert state_after.get('statuses', {}).get(goal, {}).get('status') != 'submitted'
+                assert f'apply:{goal}' not in state_after.get('done', {})
+                assert any(task['done'] for week in state_after['weekPlan'].values() for task in week
+                           if task['taskId'].endswith(f':apply:{goal}'))
             else:
                 expect(panel).to_contain_text('IELTS от 6')
                 expect(panel).to_contain_text('не гарантия')
