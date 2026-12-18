@@ -25,3 +25,6 @@ export const MENTOR_STEP_ON = true;
 // заработает», быстрые кнопки работают. Включать после того, как серверная
 // ветка выложит режим chat и пройдёт свой экзамен.
 export const CHAT_ON = true;
+
+// Самопроверка курса остаётся в этом браузере и удаляется вместе с местными данными.
+export const DIAGNOSTIC_KEY = 'nerio:exam-diagnostic:v1';

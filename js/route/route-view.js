@@ -11,6 +11,7 @@ import { reasonText } from '../catalog/wording.js';
 import { formatDate, formatDue, plural, splitTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
+import { renderExamDiagnostic } from '../exams/exam-diagnostic-view.js';
 import { renderEssays } from '../application/essay-view.js';
 import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
@@ -648,7 +649,7 @@ function settingsBlock() {
 const openedGoals = new Set();
 export function routeSection(hash) {
   const section = hash.split('/')[1];
-  return ['nero', 'preparation', 'applications', 'interview', 'files', 'recommenders', 'essays'].includes(section) ? section : 'works';
+  return ['nero', 'preparation', 'applications', 'interview', 'files', 'recommenders', 'essays', 'exam-course'].includes(section) ? section : 'works';
 }
 
 function essayLane(route, props) {
@@ -667,12 +668,23 @@ export function renderRoute(root, props) {
   forgetBragSheetView(root);
   if (renderSpotlight(root, props)) return;
   forgetSpotlightView(root);
-  root.textContent = '';
   const section = routeSection(location.hash);
+  const selectedExam = section === 'exam-course' ? location.hash.split('/')[2] ?? '' : '';
+  const currentCourse = section === 'exam-course' && root.querySelector('[data-exam-diagnostic]');
+  // Догрузка данных не должна закрыть форму, пока человек решает пробные задания.
+  if (currentCourse?.dataset?.examDiagnostic === selectedExam
+      && (currentCourse.matches(':focus-within') || !props.study?.active.length || currentCourse.dataset.goalContext === 'ready')) return;
+  root.textContent = '';
   root.dataset.layer = section;
   // «Я» и Nero — отдельные разделы сайта, разделов плана над ними нет.
   if (!['files', 'nero'].includes(section)) root.append(pathNav(section));
   // Вкладка Nero: наставник недели, чат и куда ещё зовут Nero (js/nero/mentor-view.js).
+  if (section === 'exam-course') {
+    const panel = renderExamDiagnostic({ selected: selectedExam, study: props.study, routeState: props.routeState, today: props.today });
+    panel.dataset.goalContext = props.study?.active.length ? 'ready' : '';
+    root.append(panel);
+    return;
+  }
   if (section === 'nero') {
     renderNero(root, props);
     return;
@@ -681,6 +693,11 @@ export function renderRoute(root, props) {
   let materials=null;
   if(section==='preparation') {
     materials=el('section','route-phase');materials.append(el('h3',null,'Собери факты для заявки'));
+    const course = el('a', null, 'Пройти самопроверку к экзамену');
+    course.href = '#route/exam-course';
+    const courseRow = el('p', 'route-detail');
+    courseRow.append(course, ' · Короткая проба и курс под свои часы.');
+    materials.append(courseRow);
     for(const [id,title,description] of [['stories','Банк историй','Случаи для эссе, рекомендаций и интервью.'],['school','Сведения о школе','Шкала оценок, выпуск и другие факты для форм.'],['recommenders','Рекомендации','Кого попросить написать письмо.']]) {
       const line=el('p','route-detail'),link=el('a',null,title);link.href=`#route/${id}`;line.append(link,` · ${description}`);materials.append(line);
     }

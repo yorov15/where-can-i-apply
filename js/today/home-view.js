@@ -250,6 +250,7 @@ function courseList(plan, props) {
   const box = el('details', 'fold');
   box.dataset.planCourses = '';
   box.append(el('summary', null, 'Мои курсы'));
+  if (plan.courses.some(({ kind }) => kind === 'exam')) box.append(link('Подобрать темп к экзамену', '#route/exam-course'));
   for (const course of plan.courses) {
     const item = el('details', 'route-more');
     item.append(el('summary', null, course.title));

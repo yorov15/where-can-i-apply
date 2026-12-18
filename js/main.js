@@ -26,7 +26,7 @@ import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from '.
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
-import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON, COUNTERSCALE_URL, COUNTERSCALE_SITE } from './lib/config.js';
+import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON, COUNTERSCALE_URL, COUNTERSCALE_SITE, DIAGNOSTIC_KEY } from './lib/config.js';
 import { renderHome } from './today/home-view.js';
 import { HOME_KEY } from './today/home.js';
 import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
@@ -594,7 +594,7 @@ async function showAccountData({ reset }) {
     clearEssayDrafts();
     fullPlanView?.clearNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
-    if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY]) localStorage.removeItem(key);
+    if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY, DIAGNOSTIC_KEY]) localStorage.removeItem(key);
     if (reset !== 'first') {
       location.reload();
       return 'reload';
@@ -1415,6 +1415,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
     localStorage.removeItem(MENTOR_KEY);
     localStorage.removeItem(STEP_KEY);
     localStorage.removeItem(HOME_KEY);
+    localStorage.removeItem(DIAGNOSTIC_KEY);
   } catch { /* приватный режим: стирать нечего */ }
   routeState = loadRouteState(localStorage);
   weeklySnapshot=null;
