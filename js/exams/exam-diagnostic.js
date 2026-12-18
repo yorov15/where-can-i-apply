@@ -1,7 +1,7 @@
 import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
 import { examCourse } from './course-library.js';
 
-export const DIAGNOSTIC_TESTS = ['IELTS', 'TOEFL_IBT_2026', 'DUOLINGO', 'SAT', 'TOPIK', 'HSK', 'JLPT'];
+export const DIAGNOSTIC_TESTS = ['IELTS', 'TOEFL_IBT_2026', 'DUOLINGO', 'SAT', 'TOPIK', 'HSK', 'JLPT', 'TESTDAF', 'GOETHE', 'TRYOS'];
 export const READINESS = {
   new: 'Пока не пробовал или материал не открылся',
   hard: 'Почти всё было трудно',
@@ -11,6 +11,7 @@ export const READINESS = {
 export const DIAGNOSTIC_FORMATS = {
   TOPIK: { pbt: 'PBT (бумажный)', ibt: 'IBT (компьютерный)' },
   HSK: { '2.0': 'HSK 2.0', '3.0': 'HSK 3.0' },
+  TESTDAF: { digital: 'Цифровой', paper: 'Бумажный' },
 };
 
 const sample = (title, url, note, state = 'sample') => ({ title, url, note, state });
@@ -58,18 +59,45 @@ export function diagnosticSource(test, target, format) {
       alternate: sample('Japan Foundation: открытые упражнения Irodori', 'https://www.irodori.jpf.go.jp/en/starter/pdf.html',
         'Учебник и аудио для тренировки навыка; это не пробник JLPT и не оценка уровня.', 'skills'),
     };
+    case 'TESTDAF': return format === 'paper'
+      ? sample('TestDaF-Institut: бумажные Modelltests', 'https://www.testdaf.de/de/teilnehmende/der-papierbasierte-testdaf/vorbereitung-auf-den-papierbasierten-testdaf/modelltests/',
+        'Открытые варианты и аудио. Для сравнения указывай уровень в каждой части или минимум по всем частям, не средний балл.')
+      : sample('TestDaF-Institut: задания цифрового TestDaF', 'https://www.testdaf.de/de/teilnehmende/der-digitale-testdaf/vorbereitung-auf-den-digitalen-testdaf/beispielaufgaben-zum-digitalen-testdaf/',
+        'Официальные открытые задания. Не выдавай оценку за отдельное задание за итоговый TDN. Если сдаёшь на бумаге, выбери бумажные материалы.');
+    case 'GOETHE': return sample('Goethe-Institut: бесплатные пробники A1–C2', 'https://www.goethe.de/en/spr/prf/ueb.html',
+      'Выбери свой уровень и возрастной вариант, если есть несколько. Сверь четыре навыка. Пройденный пробник не выдаёт сертификат.', 'practice');
+    case 'TRYOS': return sample('ÖSYM: задания и ключ TR-YÖS', 'https://www.osym.gov.tr/2026-tr-yos2-temel-soru-kitapcigi-ile-cevap-anahtari-yayimlandi',
+      'Опубликовано 10% заданий на логику и математику. Это не полный пробник; из числа верных ответов нельзя получить конкурсный балл.');
     default: return null;
   }
 }
 
-const PARTS = { G: 'Грамматика', L: 'Аудирование', M: 'Математика', R: 'Чтение', RW: 'Чтение и письмо',
+const PARTS = { G: 'Грамматика', L: 'Аудирование', M: 'Математика', R: 'Чтение', RW: 'Чтение и письмо', Q: 'Логика',
   S: 'Устная речь', T: 'Перевод', V: 'Лексика и кандзи', W: 'Письмо' };
-const isLevel = test => ['TOPIK', 'HSK', 'JLPT'].includes(test);
-export const diagnosticScore = (test, value) => Number.isFinite(value) && Object.hasOwn(SCORE_LIMITS, test) && !scoreProblem(test, value);
-export const diagnosticLabel = (test, value) => value == null ? '' : test === 'JLPT' ? `N${6 - value}` : String(value).replace('.', ',');
+export const DIAGNOSTIC_LEVELS = ['TOPIK', 'HSK', 'JLPT', 'TESTDAF', 'GOETHE'];
+export const courseScale = test => test === 'TRYOS' ? { name: 'TR-YÖS', min: 100, max: 500, step: 'any' } : SCORE_LIMITS[test];
+const isLevel = test => DIAGNOSTIC_LEVELS.includes(test);
+export const diagnosticScore = (test, value) => Number.isFinite(value) && (test === 'TRYOS'
+  ? value >= 100 && value <= 500 : Object.hasOwn(SCORE_LIMITS, test) && !scoreProblem(test, value));
+export function diagnosticLabel(test, value) {
+  if (value == null) return '';
+  if (test === 'JLPT') return `N${6 - value}`;
+  if (test === 'GOETHE') return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][value - 1];
+  if (test === 'TESTDAF') return `TDN ${value} в каждой части`;
+  return String(value).replace('.', ',');
+}
+
+const tryosCourse = {
+  modules: [
+    { id: 'q', part: 'Q', title: 'Реши задания на логику TR-YÖS', minutes: 150 },
+    { id: 'm', part: 'M', title: 'Разбери основные задачи по математике TR-YÖS', minutes: 180 },
+  ],
+  checkpoint: { title: 'Сверь ответы на выборку TR-YÖS', minutes: 30 },
+};
+export const diagnosticCourse = (test, target) => test === 'TRYOS' ? tryosCourse : examCourse({ target: { test, min: target } });
 
 function courseModules(test, target) {
-  return examCourse({ target: { test, min: target } }).modules
+  return diagnosticCourse(test, target).modules
     .filter(({ only, part }) => only !== 'optional' || test === 'HSK' && part === 'W' && target >= 3);
 }
 
@@ -97,7 +125,7 @@ const STARTS = {
   mixed: 'Разбери навыки, где чаще ошибаешься',
   steady: 'Начни с тренировочной пробы',
 };
-const GAP = { IELTS: 0.5, TOEFL_IBT_2026: 0.5, DUOLINGO: 10, SAT: 100 };
+const GAP = { IELTS: 0.5, TOEFL_IBT_2026: 0.5, DUOLINGO: 10, SAT: 100, TRYOS: 40 };
 const round15 = minutes => Math.max(15, Math.round(minutes / 15) * 15);
 
 export function planExamCourse({ test, daysAvailable = null, ...input }) {
@@ -107,15 +135,15 @@ export function planExamCourse({ test, daysAvailable = null, ...input }) {
   const source = diagnosticSource(test, target, format);
   const modules = courseModules(test, target);
   const priority = modules.find(({ part }) => part === focus);
-  const checkpoint = examCourse({ target: { test, min: target } }).checkpoint;
+  const checkpoint = diagnosticCourse(test, target).checkpoint;
   const comparable = current != null && (!DIAGNOSTIC_FORMATS[test] || Boolean(format));
   const gap = comparable && target != null ? Math.max(0, target - current) : null;
   // Это объём упражнений из библиотеки Nerio, не скорость роста балла. При
   // неизвестном результате планируем первый цикл и повторную точку замера.
   const gapSize = gap / (GAP[test] ?? 1);
   const targetSize = comparable || target == null ? 1 : isLevel(test)
-    ? (target >= (test === 'HSK' ? 6 : test === 'TOPIK' ? 4 : 4) ? 1.2 : 1)
-    : target >= SCORE_LIMITS[test].min + (SCORE_LIMITS[test].max - SCORE_LIMITS[test].min) * 0.75 ? 1.2 : 1;
+    ? (target >= (test === 'HSK' ? 6 : 4) ? 1.2 : 1)
+    : target >= courseScale(test).min + (courseScale(test).max - courseScale(test).min) * 0.75 ? 1.2 : 1;
   const workload = FACTORS[confidence] * targetSize * (gap == null ? 1 : gap === 0 ? 0.65 : gapSize > 2 ? 1.65 : gapSize > 1 ? 1.3 : 1.05);
   const practiceMinutes = round15(modules.reduce((sum, module) => sum + module.minutes, 0) * workload);
   const verifyMinutes = round15(checkpoint.minutes);
@@ -136,7 +164,7 @@ export function planExamCourse({ test, daysAvailable = null, ...input }) {
     : upper != null ? `Предыдущий диапазон: ${current}–${upper}. Ориентир темпа берём по нижней границе; это не официальный балл.`
       : `Указанный результат: ${diagnosticLabel(test, current)}. Короткая проба его не подтверждает.`;
   const reviewDue = Math.min(verifyMinutes, Math.max(0, Math.floor(allocatedMinutes / 3 / 15) * 15));
-  const endMinutes = trimmed ? (source.state === 'unavailable' ? 0 : reviewDue) : verifyMinutes;
+  const endMinutes = trimmed && allocatedMinutes >= 30 ? Math.max(15, reviewDue) : trimmed ? 0 : verifyMinutes;
   const exerciseMinutes = allocatedMinutes - endMinutes;
   const stages = [
     { id: 'practice', title: priority?.title ?? 'Разбери ошибки по разделам', minutes: exerciseMinutes, firstWeek: 1,

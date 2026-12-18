@@ -1,7 +1,8 @@
-import { SCORE_LIMITS } from '../lib/limits.js';
+import { formatDate } from '../lib/format.js';
 import { DIAGNOSTIC_KEY } from '../lib/config.js';
 import { DIAGNOSTIC_TESTS, DIAGNOSTIC_FORMATS, READINESS, diagnosticLabel, diagnosticScore,
-  diagnosticFocuses, diagnosticSource, normalizeDiagnostic, planExamCourse } from './exam-diagnostic.js';
+  diagnosticFocuses, diagnosticSource, normalizeDiagnostic, planExamCourse, DIAGNOSTIC_LEVELS, courseScale } from './exam-diagnostic.js';
+import { weeklyExamCourse, comparisonOf, nextCourseStep } from './exam-course-v2.js';
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -14,18 +15,21 @@ const link = (text, href) => {
   a.href = href;
   return a;
 };
-const names = { ...Object.fromEntries(DIAGNOSTIC_TESTS.map(test => [test, SCORE_LIMITS[test].name])),
+const names = { ...Object.fromEntries(DIAGNOSTIC_TESTS.map(test => [test, courseScale(test).name])),
   IELTS: 'IELTS Academic', TOEFL_IBT_2026: 'TOEFL iBT (формат с 21.01.2026)', DUOLINGO: 'Duolingo English Test', SAT: 'SAT Bluebook' };
 const lower = input => input.value === '' ? null : Number(input.value);
 const duration = (day, today) => day == null ? null : Math.round((Date.parse(day) - Date.parse(today)) / 86400000);
 const ru = value => Number(value).toLocaleString('ru');
+const time = minutes => minutes <= 60 ? `${minutes} мин` : `${Math.floor(minutes / 60)} ч${minutes % 60 ? ` ${minutes % 60} мин` : ''}`;
 
 function readAnswers() {
   try {
     const raw = JSON.parse(localStorage.getItem(DIAGNOSTIC_KEY) ?? '{}');
     return Object.fromEntries(DIAGNOSTIC_TESTS.flatMap(test => {
-      const saved = normalizeDiagnostic(test, raw?.[test]);
-      return saved ? [[test, saved]] : [];
+      const entry = raw?.[test];
+      const saved = normalizeDiagnostic(test, entry);
+      return saved ? [[test, { ...saved, goalId: typeof entry?.goalId === 'string' ? entry.goalId : '',
+        checkpoint: entry?.checkpoint ?? null }]] : [];
     }));
   } catch { return {}; }
 }
@@ -49,47 +53,175 @@ function sourceLine(source) {
   return p;
 }
 
-function showPlan(output, plan, persisted, practiceLink) {
+function practice(material) {
+  const a = link(material.title, material.url);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+function showPlan(output, plan, { persisted, practiceLink, targetInfo, limit, savedCheckpoint, onSaveCheckpoint, withoutExam }) {
   output.replaceChildren();
   delete output.dataset.examCoursePlan;
   if (!plan) return;
   output.dataset.examCoursePlan = plan.test;
   output.dataset.weeks = plan.weeks;
   output.dataset.hours = plan.hours;
-  const heading = el('h4', 'route-phase-title', 'Твой курс');
+  const heading = el('h4', 'route-phase-title', 'Твой курс по неделям');
   heading.tabIndex = -1;
   output.append(heading, el('p', null, plan.aim), el('p', 'route-detail', plan.start));
   if (plan.weeks) {
-    output.append(el('p', 'route-detail', `План: ${ru(plan.weeks)} нед. по ${ru(plan.hours)} ч в неделю. Оценка работы: ${ru(plan.allocatedMinutes / 60)} ч.`));
+    output.append(el('p', 'route-detail', `План: ${ru(plan.weeks)} нед. по ${ru(plan.hours)} ч в неделю. Оценка работы: ${time(plan.allocatedMinutes)}.`));
   } else {
     output.append(el('p', 'route-detail', 'До расчётной даты занятия не помещаются.'));
   }
   if (plan.trimmed) output.append(el('p', 'route-warn', `Полный цикл: примерно ${plan.recommendedWeeks} нед. ${plan.accessNote} Балл не гарантируется.`));
   else output.append(el('p', 'route-detail', plan.accessNote));
-  const stages = el('ol', 'route-gaps');
-  for (const stage of plan.stages) {
-    const weeks = stage.firstWeek === stage.lastWeek ? `Неделя ${stage.firstWeek}` : `Недели ${stage.firstWeek}–${stage.lastWeek}`;
-    const row = el('li', null, `${weeks}: ${stage.title} · ${ru(stage.minutes / 60)} ч`);
-    row.append(el('p', 'route-detail', stage.detail));
-    if (stage.skills?.length) {
-      const work = el('details', 'route-more');
-      work.append(el('summary', null, 'Упражнения по порядку'));
-      const skills = el('ul', 'route-gaps');
-      for (const skill of stage.skills) skills.append(el('li', null, skill.title));
-      work.append(skills);
-      row.append(work);
+  if (targetInfo?.date) output.append(el('p', 'route-detail', targetInfo.dateKind === 'exam'
+    ? `Расчётная дата последней тренировки: ${formatDate(targetInfo.date)}. Подтверди дату экзамена и срок результата отдельно.`
+    : `Внешняя граница: подача ${formatDate(targetInfo.date)}. Результат может понадобиться раньше; последняя дата экзамена неизвестна.`));
+
+  const weeks = weeklyExamCourse(plan);
+  for (const week of weeks) {
+    const card = el('details', 'route-more');
+    card.dataset.examCourseWeek = week.index;
+    card.open = week.index === 1;
+    card.append(el('summary', null, `Неделя ${week.index} · ${time(week.minutes)}`));
+    const rows = el('ul', 'route-gaps');
+    for (const step of week.tasks) {
+      const row = el('li', null, `${step.continuing ? 'Продолжи: ' : ''}${step.title} · ${time(step.minutes)}`);
+      if (step.checkpoint) row.dataset.examCourseCheckpoint = '';
+      row.append(el('br'), practice(step.source));
+      if (step.source.access && step.id === week.tasks[0].id) row.append(el('small', 'route-detail', ` · ${step.source.access}`));
+      if (step.backup && step.id === week.tasks[0].id) {
+        row.append(el('br'), 'Если материал не открылся: ', practice(step.backup));
+      }
+      if (step.note) row.append(el('p', 'route-detail', step.note));
+      rows.append(row);
     }
-    stages.append(row);
+    card.append(rows);
+    output.append(card);
   }
-  if (stages.childElementCount) output.append(stages);
-  const practice = el('button', 'link-button', 'К материалам для пробы');
-  practice.type = 'button';
-  practice.addEventListener('click', () => practiceLink()?.focus());
-  output.append(practice);
-  output.append(el('p', 'route-detail', persisted ? 'Самопроверка сохранена в этом браузере.' : 'Браузер не сохранил ответы. Расчёт останется только на этой странице.'));
+  const resourceButton = el('button', 'link-button', 'К материалам для пробы');
+  resourceButton.type = 'button';
+  resourceButton.addEventListener('click', () => practiceLink()?.focus());
+  output.append(resourceButton, el('p', 'route-detail', persisted ? 'Самопроверка сохранена в этом браузере.'
+    : 'Браузер не сохранил ответы. Расчёт останется только на этой странице.'));
+  if (weeks.length || plan.target != null) output.append(checkpointForm(plan, targetInfo, limit, savedCheckpoint, onSaveCheckpoint, withoutExam));
 }
 
-export function renderExamDiagnostic({ selected = '', study, routeState, today }) {
+const selectOf = (name, entries, value) => {
+  const node = Object.assign(el('select'), { name });
+  node.append(...entries.map(([k, label]) => Object.assign(el('option', null, label), { value: k })));
+  node.value = value ?? '';
+  return node;
+};
+
+function scoreField(test, name, value, blank) {
+  const limit = courseScale(test);
+  if (DIAGNOSTIC_LEVELS.includes(test)) {
+    const levels = Array.from({ length: limit.max - limit.min + 1 }, (_, i) => limit.min + i);
+    return selectOf(name, [['', blank], ...levels.map(n => [n, diagnosticLabel(test, n)])], value);
+  }
+  return Object.assign(el('input'), { name, type: 'number', min: limit.min, max: limit.max, step: limit.step,
+    value: value ?? '', placeholder: blank });
+}
+
+function checkpointForm(plan, targetInfo, limit, saved, onSave, withoutExam) {
+  const section = el('section', 'route-phase');
+  section.append(el('h4', null, 'Записать результат контрольной'));
+  const form = el('form');
+  const choose = selectOf('checkpointState', [
+    ['', 'Выбери результат'], ['needs-work', 'Пока трудно'], ['done', 'Сделал, сравнимого балла нет'],
+    ['scored', 'Есть балл полного проверенного пробника'],
+  ], saved?.mark);
+  const mainLabel = el('label', 'route-detail', 'Чем закончилась контрольная? ');
+  mainLabel.append(choose);
+  const scoped = el('div');
+  const result = scoreField(plan.test, 'checkpointScore', saved?.score, 'Нет результата');
+  const resultLabel = el('label', 'route-detail', plan.test === 'DUOLINGO' ? 'Нижняя граница диапазона '
+    : plan.test === 'TESTDAF' ? 'Самый низкий TDN из четырёх частей ' : 'Проверенный результат ');
+  resultLabel.append(result);
+  scoped.append(resultLabel);
+  const upper = plan.test === 'DUOLINGO' ? scoreField(plan.test, 'checkpointUpper', saved?.upper, 'Нет результата') : null;
+  if (upper) {
+    const label = el('label', 'route-detail', 'Верхняя граница диапазона ');
+    label.append(upper);
+    scoped.append(label);
+  }
+  scoped.append(el('p', 'route-detail', 'Укажи только готовую оценку полного проверенного варианта того же формата. Не пересчитывай несколько заданий в балл.'));
+  const save = el('button', 'button button-quiet', 'Сохранить контрольную');
+  save.type = 'submit';
+  const note = el('p', 'route-status');
+  note.setAttribute('role', 'status');
+  const summary = el('div');
+  summary.dataset.examCourseNext = '';
+  form.append(mainLabel, scoped, save, note);
+  section.append(form, summary);
+  const refresh = () => {
+    scoped.hidden = choose.value !== 'scored';
+    result.disabled = scoped.hidden;
+    if (upper) upper.disabled = scoped.hidden;
+  };
+  choose.addEventListener('change', refresh);
+  refresh();
+  function renderSummary(compare) {
+    summary.replaceChildren();
+    if (!compare) return;
+    summary.append(el('p', 'route-detail', compare.message));
+    const decision = nextCourseStep(plan, compare, { daysAvailable: limit, dateKind: targetInfo?.dateKind });
+    if (!decision) return;
+    const routes = el('ul', 'route-gaps');
+    routes.append(el('li', null, decision.extension));
+    const alternatives = targetInfo?.alternatives ?? [];
+    if (alternatives.length) {
+      const row = el('li', null, 'Замена для этой цели: ');
+      alternatives.forEach((item, i) => {
+        if (i) row.append(', ');
+        row.append(practice({ title: item.name, url: item.url }));
+      });
+      row.append('. Проверь факультет, нужный балл, формат, цену и сроки результата до оплаты.');
+      routes.append(row);
+    } else {
+      routes.append(el('li', null, 'Пока нет подтверждённой замены для этой цели. Не считай другой тест равнозначным.'));
+    }
+    const other = el('li', null, 'Поищи программу без этого обязательного теста. Язык, деньги и сроки проверяй отдельно. ');
+    const more = el('button', 'link-button', 'Показать варианты из каталога');
+    more.type = 'button';
+    const list = el('ul', 'route-gaps');
+    more.addEventListener('click', () => {
+      list.replaceChildren();
+      const options = withoutExam();
+      for (const p of options) {
+        const row = el('li');
+        row.append(link(p.name, `#program/${p.id}`), ' · ', practice({ title: 'Условия вуза', url: p.official }));
+        list.append(row);
+      }
+      if (!options.length) list.append(el('li', null, 'Нет подтверждённых вариантов по сохранённым ответам. Заполни анкету или сверь больше программ.'));
+      list.tabIndex = -1;
+      list.focus();
+    });
+    other.append(more, list, link('В каталог', '#answer'));
+    routes.append(other);
+    summary.append(routes);
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const input = { mark: choose.value, score: lower(result), upper: upper && lower(upper) };
+    const compare = comparisonOf(plan, input);
+    if (!compare) {
+      note.textContent = 'Выбери результат. Для балла проверь шкалу, формат и обе границы диапазона, если они есть.';
+      return;
+    }
+    const savedOk = onSave(compare);
+    note.textContent = savedOk ? 'Контрольная сохранена в этом браузере.' : 'Контрольная показана, но браузер не сохранил результат.';
+    renderSummary(compare);
+  });
+  renderSummary(saved);
+  return section;
+}
+
+export function renderExamDiagnostic({ selected = '', study, routeState, today, goals = [], findWithoutExam = () => [] }) {
   const box = el('section', 'route-phase');
   box.dataset.examDiagnostic = selected;
   const intro = el('header', 'section-heading');
@@ -135,7 +267,7 @@ export function renderExamDiagnostic({ selected = '', study, routeState, today }
   form.append(setup, resources, questions, submit, status);
   box.append(form, output);
 
-  function updateFields() {
+  function updateFields(goalChoice = null) {
     status.textContent = '';
     output.hidden = true;
     setup.replaceChildren();
@@ -144,27 +276,37 @@ export function renderExamDiagnostic({ selected = '', study, routeState, today }
     const test = exam.value;
     const record = saved[test];
     const context = study?.active.find(({ plan }) => plan.test === test);
-    const limit = SCORE_LIMITS[test];
-    const numberProps = { min: limit.min, max: limit.max, step: limit.step };
-    const level = ['JLPT', 'HSK', 'TOPIK'].includes(test);
-    const field = (name, placeholder, value) => {
-      if (level) {
-        const levels = Array.from({ length: limit.max }, (_, i) => i + 1);
-        const node = select(name);
-        options(node, [['', placeholder], ...levels.map(n => [n, diagnosticLabel(test, n)])], value ?? '');
-        return node;
-      }
-      return number(name, { ...numberProps, value: value ?? '', placeholder });
-    };
-    const maybeTarget = diagnosticScore(test, context?.plan.target) ? context.plan.target : null;
-    const prefill = record ? record.target : maybeTarget;
+    const targetGoals = goals.filter(goal => goal.exams[test]);
+    const goalId = goalChoice ?? (targetGoals.some(goal => goal.id === record?.goalId) ? record.goalId
+      : targetGoals.length === 1 ? targetGoals[0].id : '');
+    const targetInfo = targetGoals.find(goal => goal.id === goalId)?.exams[test] ?? null;
+    if (targetGoals.length) {
+      const goal = selectOf('courseGoal', [['', 'Без привязки к программе'], ...targetGoals.map(item => [item.id, item.label])], goalId);
+      goal.addEventListener('change', () => {
+        updateFields(goal.value);
+        setup.querySelector('[name="courseGoal"]')?.focus();
+      });
+      setup.append(fieldRow('Для какой программы?', goal));
+    } else {
+      setup.append(el('p', 'route-detail', 'Для этого экзамена нет подтверждённой связи с выбранной целью. Можно потренироваться; требования программы проверь отдельно.'));
+    }
+    const level = DIAGNOSTIC_LEVELS.includes(test);
+    const field = (name, placeholder, value) => scoreField(test, name, value, placeholder);
+    const maybeTarget = targetInfo?.target ?? (!targetGoals.length && diagnosticScore(test, context?.plan.target) ? context.plan.target : null);
+    const prefill = record && goalChoice == null && (record.goalId || '') === goalId ? record.target : maybeTarget;
     const target = field('target', 'Не знаю', prefill);
     const format = select('format');
     const formats = DIAGNOSTIC_FORMATS[test];
     options(format, [['', 'Не знаю'], ...Object.entries(formats ?? {})], record?.format ?? '');
     setup.append(fieldRow(level ? 'Какой уровень нужен?' : 'Какой общий балл нужен?', target,
-      prefill != null && prefill === maybeTarget && !record
-        ? ' Взято из выбранной программы. Если целей несколько, сверь требования каждой.' : ' Если цель неизвестна, можно оставить пустым.'));
+      test === 'TESTDAF' ? 'Укажи минимальный TDN для каждой части, не среднее. Можно оставить пустым.'
+        : 'Если цель неизвестна, оставь пустым.'));
+    if (targetInfo) {
+      const proof = el('p', 'route-detail');
+      proof.append(targetInfo.text ?? (targetInfo.suggested ? `${targetInfo.advisory ? 'Ориентир, не обязательный порог' : 'Записанный порог'}: ${targetInfo.suggested}. ` : 'Сверь порог и обязательные части. '),
+        ' ', practice({ title: 'Правила программы', url: targetInfo.official }));
+      setup.append(proof);
+    }
     if (formats) setup.append(fieldRow('В каком формате сдаёшь?', format));
     const confidence = select('confidence');
     options(confidence, Object.entries(READINESS), record?.confidence ?? 'new');
@@ -180,8 +322,9 @@ export function renderExamDiagnostic({ selected = '', study, routeState, today }
     target.addEventListener('input', refreshSource);
     format.addEventListener('change', refreshSource);
     refreshSource();
-    const hours = number('hours', { min: 0.5, max: 15, step: 0.5, required: true,
-      value: record?.hours ?? Math.max(0.5, Math.min(15, Math.floor((routeState?.hoursPerWeek || 3) / (study?.active.length || 1) * 2) / 2)) });
+    const maxHours = goalId && routeState?.hoursPerWeek || 15;
+    const hours = number('hours', { min: 0.5, max: maxHours, step: 0.5, required: true,
+      value: Math.min(maxHours, record?.hours ?? Math.max(0.5, Math.min(15, Math.floor((routeState?.hoursPerWeek || 3) / (study?.active.length || 1) * 2) / 2))) });
     const knownCurrent = !formats && test !== 'DUOLINGO' && diagnosticScore(test, context?.plan.current) ? context.plan.current : null;
     const starting = field('starting', level ? 'Нет сравнимого уровня' : 'Нет результата', record ? record.current : knownCurrent);
     const previous = el('details', 'route-more');
@@ -196,27 +339,39 @@ export function renderExamDiagnostic({ selected = '', study, routeState, today }
     const inputOf = () => normalizeDiagnostic(test, { target: lower(target), current: lower(starting),
       upper: test === 'DUOLINGO' ? lower(form.elements.upper) : null, confidence: confidence.value, hours: Number(hours.value),
       focus: focus.value, format: format.value });
-    const available = duration(context?.end, today);
+    const dateInfo = targetInfo ?? (context?.end && !context.plan.expectedDeadline ? { date: context.end, dateKind: 'exam' } : null);
+    const available = duration(dateInfo?.date, today);
+    const show = (inputs, persisted) => {
+      const plan = planExamCourse({ test, ...inputs, daysAvailable: available });
+      const existing = comparisonOf(plan, inputs.checkpoint ?? {});
+      output.hidden = false;
+      showPlan(output, plan, { persisted, practiceLink: () => resources.querySelector('a'), targetInfo: dateInfo, limit: available,
+        savedCheckpoint: existing, onSaveCheckpoint(checkpoint) {
+          saved[test] = { ...inputs, checkpoint };
+          return saveAnswer(test, saved[test]);
+        }, withoutExam: () => findWithoutExam(test, goalId) });
+    };
     form.onsubmit = (event) => {
       event.preventDefault();
       const inputs = inputOf();
-      if (!inputs) {
+      if (!inputs || inputs.hours > maxHours) {
         status.textContent = test === 'DUOLINGO' ? 'Укажи обе границы диапазона от меньшей к большей или оставь обе пустыми.' : 'Проверь цель, результат и часы.';
         return;
       }
-      const persisted = saveAnswer(test, inputs);
-      saved[test] = inputs;
-      output.hidden = false;
-      showPlan(output, planExamCourse({ test, ...inputs, daysAvailable: available }), persisted, () => resources.querySelector('a'));
+      const old = saved[test];
+      const checkpoint = old?.goalId === goalId && old.format === inputs.format ? old.checkpoint : null;
+      saved[test] = { ...inputs, goalId, checkpoint };
+      const persisted = saveAnswer(test, saved[test]);
+      show(saved[test], persisted);
       status.textContent = 'Курс подобран.';
       output.querySelector('h4')?.focus();
     };
-    if (record) {
-      output.hidden = false;
-      showPlan(output, planExamCourse({ test, ...record, daysAvailable: available }), true, () => resources.querySelector('a'));
+    if (record && goalChoice == null && (record.goalId === goalId || !record.goalId && goalId)) {
+      show({ ...record, goalId, target: lower(target), hours: Math.min(record.hours, maxHours),
+        checkpoint: record.goalId === goalId ? record.checkpoint : null }, true);
     }
   }
-  exam.addEventListener('change', updateFields);
+  exam.addEventListener('change', () => updateFields());
   updateFields();
   return box;
 }

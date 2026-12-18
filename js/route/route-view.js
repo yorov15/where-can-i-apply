@@ -12,6 +12,7 @@ import { formatDate, formatDue, plural, splitTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
 import { renderExamDiagnostic } from '../exams/exam-diagnostic-view.js';
+import { examCourseTargets, optionsWithoutExam } from './exam-course-targets.js';
 import { essayCourseGuide, renderEssays } from '../application/essay-view.js';
 import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
@@ -672,16 +673,19 @@ export function renderRoute(root, props) {
   const selectedExam = section === 'exam-course' ? location.hash.split('/')[2] ?? '' : '';
   const currentCourse = section === 'exam-course' && root.querySelector('[data-exam-diagnostic]');
   // Догрузка данных не должна закрыть форму, пока человек решает пробные задания.
+  const examGoals = section === 'exam-course' ? examCourseTargets(props) : null;
+  const courseContext = JSON.stringify(examGoals);
   if (currentCourse?.dataset?.examDiagnostic === selectedExam
-      && (currentCourse.matches(':focus-within') || !props.study?.active.length || currentCourse.dataset.goalContext === 'ready')) return;
+      && (currentCourse.matches(':focus-within') || currentCourse.dataset.courseContext === courseContext)) return;
   root.textContent = '';
   root.dataset.layer = section;
   // «Я» и Nero — отдельные разделы сайта, разделов плана над ними нет.
   if (!['files', 'nero'].includes(section)) root.append(pathNav(section));
   // Вкладка Nero: наставник недели, чат и куда ещё зовут Nero (js/nero/mentor-view.js).
   if (section === 'exam-course') {
-    const panel = renderExamDiagnostic({ selected: selectedExam, study: props.study, routeState: props.routeState, today: props.today });
-    panel.dataset.goalContext = props.study?.active.length ? 'ready' : '';
+    const panel = renderExamDiagnostic({ selected: selectedExam, study: props.study, routeState: props.routeState,
+      today: props.today, goals: examGoals, findWithoutExam: (test, id) => optionsWithoutExam(test, props, id) });
+    panel.dataset.courseContext = courseContext;
     root.append(panel);
     return;
   }
