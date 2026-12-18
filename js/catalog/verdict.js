@@ -32,7 +32,7 @@ export const FIELDS = [
 // Относительная граница по году выпуска такой подмены не делает
 // намеренно: год подачи может отличаться от текущего, и ошибка там
 // отсеяла бы человека молча.
-export function evaluate(profile, program, today = null) {
+export function evaluate(profile, program, today = null, { includePassed = false } = {}) {
   const ctx = { deadline: program.deadline ?? null, today };
   const results = FIELDS.map(([field, fn]) => ({
     field,
@@ -57,5 +57,7 @@ export function evaluate(profile, program, today = null) {
   ).map(([field]) => field);
 
   const status = fails.length ? 'no' : unknowns.length ? 'check' : 'yes';
-  return { status, reasons: [...fails, ...unknowns], attested };
+  const verdict = { status, reasons: [...fails, ...unknowns], attested };
+  if (includePassed) verdict.passed = results.filter(result => result.status === 'pass').map(result => result.field);
+  return verdict;
 }

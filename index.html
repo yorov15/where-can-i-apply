@@ -117,6 +117,7 @@
 <link rel="modulepreload" href="js/portfolio/spotlight.js">
 <link rel="modulepreload" href="js/portfolio/spotlight-view.js">
 <link rel="modulepreload" href="js/catalog/program-view.js">
+<link rel="modulepreload" href="js/catalog/program-fit.js">
 <link rel="modulepreload" href="js/catalog/country-view.js">
 <link rel="modulepreload" href="js/guide/glossary.js">
 <link rel="modulepreload" href="js/guide/glossary-view.js">
@@ -426,8 +427,13 @@
   </details>
 
   <section id="answer" aria-label="Программы" hidden>
+    <header class="page-heading">
+      <p class="week-kicker">Программы</p>
+      <h2>Найди свою программу</h2>
+      <p>Сравни условия, проверь ответ по анкете и добавь подходящую программу в план.</p>
+    </header>
     <nav class="path-nav" aria-label="Разделы каталога"><a href="#programs" aria-current="page">Программы</a><a href="#countries">Страны</a><a href="opportunities.html">Конкурсы и олимпиады</a></nav>
-    <header class="page-heading"><h2>Найди свою программу</h2><p>Выбери страну, изучи условия и сохрани интересное в свой план.</p><a class="button button-quiet" href="#profile">Проверить по моей анкете</a></header>
+    <div class="today-actions"><a class="link-button" href="#profile">Проверить по моей анкете</a></div>
     <div id="summary" class="summary" aria-live="polite" aria-atomic="true"></div>
 
     <div id="catalog-tools" class="catalog-tools">
@@ -467,7 +473,7 @@
     </div>
 
     <div id="results"></div>
-    <p class="summary-note">Сайт проверяет условия подачи. Решение об отборе принимает вуз; шансы поступления здесь не оцениваются. Всё сверяй с сайтом программы. Закрытые программы тоже в списке, но в число «подходят» не входят.</p>
+    <p class="summary-note">Сайт проверяет условия подачи. Решение об отборе принимает вуз; шансы поступления здесь не оцениваются. Всё сверяй с сайтом программы. Совпадение с условиями не означает, что приём открыт.</p>
   </section>
 
   <section id="program" aria-label="Программа" hidden>
@@ -486,7 +492,7 @@
   </section>
 
   <section id="route" aria-label="Мой план" hidden>
-    <header class="page-heading"><h2>Мой план</h2><p>Развивай свои работы, готовься к требованиям и собирай заявку.</p></header>
+    <header class="page-heading"><p class="week-kicker">План</p><h2>Мои цели и подготовка</h2><p>Собери материалы, проверь сроки и следи за заявками.</p></header>
     <div id="route-body"></div>
     <details class="route-phase" hidden>
       <summary class="route-phase-title">План, сравнение и сроки</summary>

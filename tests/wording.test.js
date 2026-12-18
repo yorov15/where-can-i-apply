@@ -74,7 +74,7 @@ test('образцы из спецификации', () => {
 
   const cert = reasonText({ field: 'language', status: 'unknown', code: 'language.no-certificate', params: { options: opts, advisory: false } });
   assert.equal(cert.short, 'сдать английский (IELTS от 6.5)');
-  assert.equal(cert.detail, 'Нужен сертификат: IELTS от 6.5, TOEFL по старой шкале от 90 или Duolingo от 125. Сертификата пока нет — сдать ещё успеешь.');
+  assert.equal(cert.detail, 'Нужен сертификат: IELTS от 6.5, TOEFL по старой шкале от 90 или Duolingo от 125. В анкете сертификата нет.');
 
   const lang = reasonText({ field: 'language', status: 'fail', code: 'language.below', params: { options: opts } });
   assert.equal(lang.changeable, true);

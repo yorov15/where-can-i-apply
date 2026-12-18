@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { programModel, programRow, stepTag } from '../js/catalog/program-view.js';
+import { catalogOverview } from '../js/catalog/program-fit.js';
 import { activeTab } from '../js/shell/tabbar.js';
 
 const today = '2026-10-27';
@@ -103,4 +104,68 @@ test('метка шага: что закроет вуз, что человек',
 test('адрес программы подсвечивает вкладку «Программы»', () => {
   assert.equal(activeTab('#program/kaist'), 'programs');
   assert.equal(activeTab('#programs'), 'programs');
+});
+
+test('объяснение на карточке опирается на сверенные правила, не меняет вердикт', () => {
+  const language = { anyOf: [{ test: 'IELTS', min: 6.5 }] };
+  const record = { ...program, eligibility: { ...program.eligibility, schoolYears: { min: 11 }, language } };
+  const take = (score) => programModel(programRow(record, { ...me, languageTests: [{ test: 'IELTS', score }] }, today),
+    { programs: { demo: {} }, conditions: { demo: [] } }, today);
+  const yes = take(7);
+  assert.equal(yes.model.bucket, 'yes');
+  assert.ok(yes.matches.includes('Язык: IELTS 7, программа требует от 6.5.'));
+  assert.match(yes.matches.join(' '), /Школа: у тебя 11/);
+  assert.ok(!yes.matches.some(text => /Возраст|Средний балл/.test(text)), 'нет ограничения — не измеренное совпадение');
+  assert.equal(yes.next.kind, 'plan');
+  const no = take(6);
+  assert.equal(no.model.bucket, 'no');
+  assert.ok(!no.matches.some(text => /IELTS/.test(text)));
+  assert.equal(no.steps[0].reason.code, 'language.below');
+  assert.match(no.next.title, /Сверь срок/);
+});
+
+test('баллы по частям, совет и необязательный экзамен не показываются как условия, которые выполнены', () => {
+  const profile = { ...me, languageTests: [{ test: 'IELTS', score: 7 }], exams: [{ test: 'SAT', score: 1450 }] };
+  for (const language of [{ anyOf: [{ test: 'IELTS', min: 6.5, parts: { reading: 6 } }] },
+    { anyOf: [{ test: 'IELTS', min: 6.5 }], advisory: true }]) {
+    const row = programRow({ ...program, eligibility: {
+      ...program.eligibility, language, exam: { anyOf: [{ test: 'SAT', min: 1300 }], optional: true },
+    } }, profile, today);
+    assert.ok(!row.matches.some(text => /IELTS|SAT/.test(text)));
+  }
+});
+
+test('закрытый приём не предлагает успеть на прежний срок, неизвестное условие не выдаётся за отказ', () => {
+  const language = { anyOf: [{ test: 'IELTS', min: 6.5 }] };
+  const eligibility = { ...program.eligibility, language };
+  const closed = programModel(programRow({ ...program, eligibility, deadline: { closes: '2026-09-01' } }, me, today), {}, today);
+  assert.match(closed.next.title, /следующий набор/);
+  assert.doesNotMatch(closed.steps.map(({ reason }) => reason.detail).join(' '), /успеешь|сдать ещё можно/);
+  const unclear = programModel(programRow({ ...program, eligibility: { ...eligibility, language: null } }, me, today), {}, today);
+  assert.equal(unclear.model.bucket, 'likely');
+  assert.match(unclear.next.detail, /не означает отказ/);
+});
+
+test('обходной путь предлагается только если он записан, а незагруженный взнос остаётся неизвестным', () => {
+  const record = { ...program, eligibility: { ...program.eligibility, schoolYears: { min: 12 } } };
+  const row = programRow(record, me, today);
+  const failed = programModel(row, { programs: { demo: {} }, conditions: { demo: null } }, today);
+  assert.equal(failed.facts[2][1], 'Не загрузился');
+  assert.equal(failed.steps[0].reason.noWorkaround, false);
+  assert.equal(failed.next.kind, 'source');
+  const present = programModel(row, { programs: { demo: {} }, conditions: { demo: [
+    { kind: 'workaround', field: 'schoolYears', ru: 'Вуз проверяет другой аттестат отдельно.' },
+  ] } }, today);
+  assert.equal(present.next.kind, 'reasons');
+  assert.deepEqual(present.steps[0].reason.workarounds, ['Вуз проверяет другой аттестат отдельно.']);
+});
+
+test('в каталоге совпадение с анкетой не превращает предполагаемые сроки в открытый приём', () => {
+  const row = (deadline, confidence, status = 'yes') => ({
+    deadline, program: { deadline: { confidence } }, verdict: { status, reasons: [] },
+  });
+  assert.deepEqual(catalogOverview([
+    row('open', 'confirmed'), row('open', 'expected'), row('closed', 'confirmed'),
+    row('due', 'confirmed'), row('upcoming', 'confirmed'), row('unknown', null), row('open', 'confirmed', 'check'),
+  ]), { matches: 6, open: 1, closed: 1, review: 1 });
 });

@@ -15,3 +15,11 @@
 }
 @media(max-width:639px){.first-path li{padding:var(--s-2) var(--s-1);font-size:clamp(.66rem,2.9vw,.8rem)}.first-path li span{display:block}}
 #app body:has(>.week-shell) .topbar>.brand{margin-right:auto}
+
+#app .page-heading .week-kicker,#program-body>.week-kicker{margin:var(--s-3) 0 var(--s-2);color:var(--accent-text);font-weight:700}
+.program-fit{margin-bottom:var(--s-4)}
+.program-fit .program-section{margin-top:0}
+#route-body .section-heading .link-button{margin:var(--s-2) 0}
+.today-now.program-plan{margin:0 0 var(--s-5);padding:var(--s-5);background:var(--surface);border-radius:var(--r-container)}
+.today-now.program-plan>.today-tag{margin-top:-1.5rem}
+@media(max-width:639px){#answer>.path-nav,#route-body>.path-nav{flex-wrap:wrap}}

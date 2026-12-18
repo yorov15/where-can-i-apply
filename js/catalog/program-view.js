@@ -3,6 +3,7 @@
 // документы и источники. Данные берутся из тех же cardModel и extraFor, что и
 // у списка, поэтому слова и числа на двух экранах не разойдутся.
 import { evaluate } from './verdict.js';
+import { matchedRules, programNext } from './program-fit.js';
 import { deadlineState } from '../lib/deadline.js';
 import { cardModel, extraFor } from './card-model.js';
 import { PROGRAM_SIDE_STATES } from './wording.js';
@@ -28,11 +29,11 @@ import {
 // в свёрнутые «Источники и точные требования».
 const TODO_SECTIONS = new Set(['documents', 'steps']);
 
-export const programRow = (program, profile, today) => ({
-  program,
-  verdict: evaluate(profile, program, today),
-  deadline: deadlineState(program.deadline, today),
-});
+export function programRow(program, profile, today) {
+  const verdict = evaluate(profile, program, today, { includePassed: true });
+  return { program, verdict, matches: matchedRules(program, profile, verdict.passed),
+    deadline: deadlineState(program.deadline, today) };
+}
 
 // Метка у шага: чья это работа. Состояния из PROGRAM_SIDE_STATES человек не
 // закроет сам — их называет только вуз, поэтому «Уточнить у вуза».
@@ -47,7 +48,7 @@ export function programModel(row, details, today) {
   const extra = extraFor(details, row.program.id);
   const model = cardModel(row, extra, today);
   const { verdict, reason } = splitHeadline(model.headline);
-  const loading = !model.hasDetails || model.conditionsPending;
+  const loading = !model.hasDetails || model.conditionsPending || model.conditionsFailed;
   const applicationFee = loading ? null : feeOf(extra);
   const fee = loading ? null : feeCell(applicationFee);
   const lead = model.bucket === 'yes'
@@ -58,6 +59,8 @@ export function programModel(row, details, today) {
     verdict,
     lead,
     kind: kindLine(row.program),
+    matches: row.matches ?? [],
+    next: programNext(model),
     feeSource: applicationFee?.source ?? null,
     applicationFee,
     feeWaiver: extra?.feeWaiver ?? null,
@@ -67,7 +70,7 @@ export function programModel(row, details, today) {
     facts: [
       ['Срок подачи', model.deadlineLine],
       ['Что покрывает', model.coverageLine],
-      ['Взнос за заявку', fee ?? 'Загружается…'],
+      ['Взнос за заявку', model.conditionsFailed || (!model.hasDetails && details?.status === 'failed') ? 'Не загрузился' : fee ?? 'Загружается…'],
     ],
     steps: model.reasons.map((reason) => ({ reason, tag: stepTag(reason) })),
     todo: model.sections.filter((section) => TODO_SECTIONS.has(section.key)),
@@ -186,6 +189,75 @@ function shareButton(title, id) {
   return button;
 }
 
+function moveTo(node) {
+  node.tabIndex = -1;
+  node.scrollIntoView({ block: 'start' });
+  node.focus({ preventScroll: true });
+}
+
+function fitBlock(view) {
+  if (!view.steps.length && !view.matches.length) return null;
+  const box = el('section', 'program-fit');
+  const title = el('h3', 'program-section', 'Почему такой ответ');
+  title.dataset.fitTitle = '';
+  box.append(title);
+  if (view.steps.length) {
+    for (const { reason, tag } of view.steps) {
+      const item = reasonItem(reason);
+      item.prepend(el('span', 'tag', reason.status === 'fail' ? 'Условие не совпало' : tag));
+      box.append(item);
+    }
+  }
+  if (view.matches.length) {
+    box.append(el('h4', 'card-section-title', 'Что совпало по анкете'), bulletList(view.matches, 'card-list'));
+  }
+  return box;
+}
+
+function nextBlock(root, props, view, id) {
+  const { handlers, plan, route, routeState, guest } = props;
+  const { model } = view;
+  const planned = plan.ids.includes(id);
+  const next = guest
+    ? { kind: 'profile', title: 'Сверь программу со своей анкетой', detail: 'Без анкеты видны общие условия; личного ответа ещё нет.' }
+    : view.next;
+  const studying = planned && next.kind === 'plan';
+  const box = el('section', 'today-now program-plan');
+  box.append(el('p', 'today-tag', 'Что делать дальше'),
+    el('h3', 'today-now-title', studying ? 'Программа уже в твоём плане' : next.title),
+    el('p', 'route-detail', studying ? 'Открой неделю, чтобы посмотреть ближайшие дела.' : next.detail));
+  const actions = el('div', 'today-actions');
+  const makeButton = (label, onClick, primary = true) => {
+    const button = el('button', primary ? 'button button-small' : 'link-button', label);
+    button.type = 'button';
+    button.addEventListener('click', onClick);
+    return button;
+  };
+  if (next.kind === 'profile') actions.append(makeButton('Открыть анкету', handlers.onProfile));
+  if (next.kind === 'reasons') actions.append(makeButton('К причинам и условиям', () => {
+    const heading = root.querySelector('[data-fit-title]');
+    if (heading) moveTo(heading);
+  }));
+  if (next.kind === 'source') {
+    const source = link(model.applyUrl ?? model.sourceUrl, 'Открыть сайт программы', 'button button-small');
+    if (source) actions.append(source);
+  }
+  if (next.kind === 'catalog') {
+    const catalog = el('a', 'button button-small', 'К программам');
+    catalog.href = '#programs';
+    actions.append(catalog);
+  }
+  if (planned) actions.append(makeButton('К делам недели', handlers.onOpenToday, studying));
+  const toggle = planButton(id, plan);
+  if (next.kind === 'plan' && !planned) toggle.classList.remove('button-quiet');
+  actions.append(toggle);
+  if (planned && route?.goals.some(goal => goal.id === id)) {
+    box.append(el('p', 'route-goal-meta', progressLine(goalProgress(route, id), statusOf(routeState, id))));
+  }
+  box.append(actions);
+  return box;
+}
+
 // props: { row, loading, details, plan, route, routeState, today, countryTotal, handlers }.
 // row — null, пока программу ищем, или когда такой нет.
 export function renderProgram(root, props) {
@@ -195,7 +267,7 @@ export function renderProgram(root, props) {
   const back = el('button', 'link-button', '← Назад');
   back.type = 'button';
   back.addEventListener('click', handlers.onBack);
-  root.append(back);
+  root.append(back, el('p', 'week-kicker', 'Программы'));
 
   if (!row) {
     root.append(loading ? skeleton('Программа загружается…') : el('p', 'empty', 'Такой программы на сайте нет. Вернись к списку и выбери из него.'));
@@ -211,12 +283,7 @@ export function renderProgram(root, props) {
   if (view.kind) top.append(el('span', 'card-meta', view.kind));
   root.append(top, el('h2', 'program-title', model.title));
   if (!props.guest) root.append(el('p', 'program-lead', view.lead));
-  else {
-    const note = el('section', 'profile-invite');
-    note.append(el('p', null, 'Это общие условия программы. Чтобы проверить их для себя, добавь сведения о школе и гражданстве.'));
-    const check = el('button', 'button button-quiet', 'Проверить по моей анкете');
-    check.type = 'button'; check.addEventListener('click', handlers.onProfile); note.append(check); root.append(note);
-  }
+  root.append(nextBlock(root, props, view, id));
 
   const facts = el('dl', 'facts');
   for (const [name, value] of view.facts) {
@@ -260,14 +327,11 @@ export function renderProgram(root, props) {
     }
   }
 
-  // «В мой путь» — главное действие экрана, поэтому и наверху, а не только
-  // в конце длинной страницы: на телефоне до конца пять экранов прокрутки.
   const links = el('div', 'today-actions');
-  const addTop = planButton(id, plan);
-  if (!plan.ids.includes(id)) addTop.classList.remove('button-quiet');
-  links.append(addTop);
-  const site = link(model.applyUrl, 'Открыть сайт программы', 'button button-quiet');
-  if (site) links.append(site);
+  if (props.guest || view.next.kind !== 'source') {
+    const site = link(model.applyUrl ?? model.sourceUrl, 'Открыть сайт программы', 'link-button');
+    if (site) links.append(site);
+  }
   const code = row.program.hostCountry;
   if (code && props.countryTotal) {
     const country = el('a', 'link-button', `${countryName(code)}: все программы (${props.countryTotal})`);
@@ -276,6 +340,11 @@ export function renderProgram(root, props) {
   }
   links.append(shareButton(model.title, id));
   aside.append(links);
+
+  if (!props.guest) {
+    const why = fitBlock(view);
+    if (why) root.append(why);
+  }
   root.append(aside);
 
   if (model.conditionsFailed) {
@@ -294,16 +363,13 @@ export function renderProgram(root, props) {
     }
   }
 
-  if ((!props.guest && view.steps.length) || view.todo.length) {
-    root.append(el('h3', 'program-section', 'Что нужно сделать'));
-    for (const { reason, tag } of props.guest ? [] : view.steps) {
-      const step = reasonItem(reason);
-      step.prepend(el('span', 'tag', tag));
-      root.append(step);
-    }
+  if (view.todo.length) {
+    const todo = el('section');
+    todo.append(el('h3', 'program-section', model.closed ? 'Что требовалось для подачи' : 'Что подготовить для подачи'));
     for (const section of view.todo) {
-      root.append(el('h4', 'card-section-title', section.title), bulletList(section.items, 'card-list'));
+      todo.append(el('h4', 'card-section-title', section.title), bulletList(section.items, 'card-list'));
     }
+    root.append(todo);
   }
   if (EXPLAIN_URL && !props.guest) root.append(explainBlock(model));
 
@@ -311,23 +377,4 @@ export function renderProgram(root, props) {
   root.append(interviewEntry(id));
   root.append(exactBlock(view, model));
 
-  const next = el('section', 'program-plan');
-  next.append(el('h3', 'program-section', 'Добавь в свой план'));
-  next.append(el('p', 'route-detail', plan.ids.includes(id)
-    ? 'Программа в твоём плане. Сроки и дела — в «Моём плане».'
-    : 'Срок и дела по этой программе появятся в «Моём плане».'));
-  if (plan.ids.includes(id) && route?.goals.some(goal => goal.id === id)) {
-    next.append(el('p', 'route-goal-meta', progressLine(goalProgress(route, id), statusOf(routeState, id))));
-  }
-  const actions = el('div', 'today-actions');
-  const add = planButton(id, plan);
-  // Здесь это главное действие экрана, поэтому кнопка полная, а не тихая, как в списке.
-  if (!plan.ids.includes(id)) add.classList.remove('button-quiet');
-  actions.append(add);
-  const today2 = el('button', 'link-button', 'К сегодняшним делам →');
-  today2.type = 'button';
-  today2.addEventListener('click', handlers.onOpenToday);
-  actions.append(today2);
-  next.append(actions);
-  root.append(next);
 }

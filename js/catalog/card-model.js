@@ -99,8 +99,8 @@ export function cardModel({ program, verdict, deadline }, extra, today) {
       detail: text.detail,
       workarounds,
       says,
-      noWorkaround: hasDetails && !conditionsPending && reason.status === 'fail' && workarounds.length === 0,
-      seeBelow: hasDetails && !conditionsPending && SAYS_STATES.has(state) && says.length === 0 && workarounds.length === 0,
+      noWorkaround: hasDetails && !conditionsPending && !conditionsFailed && reason.status === 'fail' && workarounds.length === 0,
+      seeBelow: hasDetails && !conditionsPending && !conditionsFailed && SAYS_STATES.has(state) && says.length === 0 && workarounds.length === 0,
     };
   });
 

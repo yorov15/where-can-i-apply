@@ -235,7 +235,7 @@ const SPECIAL = {
   }),
   'exam.below': ({ options }) => ({
     short: 'результат SAT или ACT ниже порога',
-    detail: `Программе нужен ${examOptions(options)}, твой результат ниже. Экзамен можно пересдать.`,
+    detail: `Программе нужен ${examOptions(options)}, твой результат ниже. До записи на пересдачу сверь срок подачи.`,
   }),
   'exam.below-alt': ({ options }) => ({
     short: 'балл ниже порога, есть другой путь',
@@ -246,8 +246,8 @@ const SPECIAL = {
       ? `сдать ${joinOr([...options.map((o) => testName(o.test)), 'экзамен вуза'])}`
       : `сдать ${joinOr(options.map((o) => testName(o.test)))}`,
     detail: alternative
-      ? `Программа требует один результат экзамена на выбор: ${joinOr([...examItems(options), 'её собственный вступительный'])}. В анкете экзамена нет — сдать ещё можно.`
-      : `Программа требует результат экзамена: ${examOptions(options)}. Экзамена в анкете нет — сдать ещё можно.`,
+      ? `Программа требует один результат экзамена на выбор: ${joinOr([...examItems(options), 'её собственный вступительный'])}. В анкете результата нет.`
+      : `Программа требует результат экзамена: ${examOptions(options)}. В анкете результата нет.`,
   }),
   'language.below-advisory': ({ options }) => ({
     short: 'балл ниже рекомендованного',
@@ -255,7 +255,7 @@ const SPECIAL = {
   }),
   'language.below': ({ options }) => ({
     short: 'результат экзамена ниже порога',
-    detail: `Программе нужен ${examOptions(options)}, твой результат ниже. Экзамен можно пересдать.`,
+    detail: `Программе нужен ${examOptions(options)}, твой результат ниже. До записи на пересдачу сверь срок подачи.`,
   }),
   'language.other-test': ({ tests, options, advisory }) => ({
     short: 'уточнить, примут ли твой экзамен',
@@ -270,7 +270,7 @@ const SPECIAL = {
       }
       : {
         short: `сдать английский (${first})`,
-        detail: `Нужен сертификат: ${examOptions(options)}. Сертификата пока нет — сдать ещё успеешь.`,
+        detail: `Нужен сертификат: ${examOptions(options)}. В анкете сертификата нет.`,
       };
   },
 };

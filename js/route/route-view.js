@@ -538,13 +538,13 @@ function emptyNotice({ prepared, failed, onRetry }) {
   return box;
 }
 
-// Разделы вкладки «План». Главная, Nero и «Я» стоят отдельно.
+// Разделы вкладки «План». Неделя, Nero и «Я» стоят отдельно.
 const PATH_SECTIONS = [['preparation', 'Подготовка', '#route/preparation'],
   ['applications', 'Заявки', '#route/applications'], ['works', 'Портфолио', '#route'],
   ['interview', 'Собеседование', '#route/interview']];
 export function pathNav(current) {
   const navigation = el('nav', 'path-nav');
-  navigation.setAttribute('aria-label', 'Разделы моего пути');
+  navigation.setAttribute('aria-label', 'Разделы плана');
   for (const [id, title, href] of PATH_SECTIONS) {
     const link = el('a', null, title);
     link.href = href;
@@ -738,7 +738,12 @@ export function renderRoute(root, props) {
     return;
   }
   const intro = el('header', 'section-heading');
-  intro.append(el('h3', null, 'Что нужно для твоих целей'), el('p', null, 'Экзамены, документы и учебный план. Следующее дело и неделя — на Главной.'));
+  intro.append(el('h3', null, 'Что нужно для твоих целей'), el('p', null, 'Экзамены, документы и общий ход подготовки.'));
+  if (props.weekly) {
+    const week = el('a', 'link-button', 'К делам недели');
+    week.href = '#week';
+    intro.append(week);
+  }
   main.append(intro);
   // Сначала сами программы и их сроки: ради чего все дела ниже.
   if (route.goals.length) {
@@ -771,13 +776,8 @@ export function renderRoute(root, props) {
   if (gaps) main.append(gaps);
   }
 
-  if (props.weekly) {
-    // Дела недели живут на Главной; здесь только ссылка, чтобы не вести два списка.
-    const today = el('button', 'button button-quiet', 'Следующее дело и неделя');
-    today.type = 'button';
-    today.addEventListener('click', handlers.onOpenToday);
-    main.append(today);
-  } else main.append(weekBlock(route, handlers));
+  // При готовой очереди недели не ведём второй список на экране подготовки.
+  if (!props.weekly) main.append(weekBlock(route, handlers));
   const study = renderStudyPlan(props.study, props.routeState, props.today, handlers, Boolean(props.weekly));
   if (study) {
     const wrap = el('details', 'route-phase');

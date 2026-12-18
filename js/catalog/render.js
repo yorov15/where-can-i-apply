@@ -21,6 +21,7 @@ import { orderByPriority, hasPriorities } from '../lib/priority.js';
 import { planCost, costText } from './cost.js';
 import { askExplain, cachedAnswer, parseAnswer, ERROR_TEXT } from './explain.js';
 import { profileReady } from '../profile/profile.js';
+import { catalogOverview } from './program-fit.js';
 
 const ORDER = { yes: 0, likely: 1, check: 2, no: 3 };
 
@@ -430,23 +431,14 @@ function whyNotBlock(groups) {
   return box;
 }
 
-// Главный ответ одной строкой: сколько программ подходит по условиям и сколько
-// ещё нужно проверить или доделать. Считаются только открытые программы; число
-// «подходят» то же, что в readySummary и в первой строке «Подробнее».
+// Совпадение с анкетой не доказывает, что подача идёт сейчас.
 export function countLine(rows) {
-  const open = rows.filter((row) => row.deadline !== 'closed');
-  const yes = open.filter((row) => bucketOf(row.verdict) === 'yes').length;
-  const rest = open.filter((row) => ['likely', 'check'].includes(bucketOf(row.verdict))).length;
+  const { matches, open, closed, review } = catalogOverview(rows);
   const line = el('p', 'summary-count');
-  // Закрытые «подходят» тоже есть в фильтре «Подходишь»: называем их
-  // отдельно, иначе 22 здесь и 29 на кнопке фильтра выглядят как ошибка.
-  const closedYes = rows.filter((row) => row.deadline === 'closed' && bucketOf(row.verdict) === 'yes').length;
-  // Первым — то же число, что на фильтре «Подходишь» и в заголовке группы;
-  // сразу за ним — сколько из них открыто сейчас.
-  const all = yes + closedYes;
-  line.append(el('strong', null, String(all)), ` ${plural(all, 'подходит', 'подходят', 'подходят')} по условиям`);
-  line.append(closedYes ? `: у ${yes} приём открыт, у ${closedYes} сейчас закрыт` : ', приём открыт');
-  if (rest) line.append(' · ', el('strong', null, String(rest)), ' с открытым приёмом — проверить или доделать');
+  line.append(el('strong', null, String(matches)), ` ${plural(matches, 'подходит', 'подходят', 'подходят')} по условиям`);
+  if (open) line.append(`, у ${open} открытый приём подтверждён`);
+  if (closed) line.append(`, у ${closed} приём закрыт`);
+  if (review) line.append(' · ', el('strong', null, String(review)), ' проверить или доделать');
   return line;
 }
 
@@ -583,7 +575,7 @@ export function reasonItem(reason) {
     item.append(el('p', 'reason-label', 'Что пишет программа:'), list(reason.says, 'reason-list'));
   }
   if (reason.noWorkaround) {
-    item.append(el('p', 'reason-muted', 'Обходного пути программа не называет. Если сомневаешься — напиши в приёмную комиссию.'));
+    item.append(el('p', 'reason-muted', 'В сохранённых условиях обходного пути нет. Уточнить можно в приёмной комиссии.'));
   }
   if (reason.seeBelow) item.append(el('p', 'reason-muted', 'Подробности — в условиях программы ниже.'));
   return item;
