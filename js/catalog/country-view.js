@@ -134,10 +134,10 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
   root.textContent = '';
   const stats = countryStats(programs, code, today);
   if (!stats.total) {
-    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'Программ из этой страны на сайте пока нет.'), catalogNav('countries'));
+    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'В каталоге пока нет программ из этой страны.'), catalogNav('countries'));
     return;
   }
-  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)} на сайте. Условия и сроки — с официальных страниц.`), catalogNav('countries'));
+  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)} на сайте. Условия и сроки взяты с официальных страниц.`), catalogNav('countries'));
   const facts = el('dl', 'facts');
   const { day, clock } = deadlineSchedule(stats.nearest?.deadline);
   const nearest = stats.nearest
@@ -174,7 +174,7 @@ export function renderCountries(root, { programs, loading }) {
     root.append(heading('Страны', loading ? 'Загружаю программы…' : 'Программ пока нет.'), catalogNav('countries'));
     return;
   }
-  root.append(heading('Страны', `${countries.length} ${plural(countries.length, 'страна', 'страны', 'стран')}. В каждой — что покрывают стипендии, какие экзамены просят и все программы страны.`), catalogNav('countries'));
+  root.append(heading('Страны', `${countries.length} ${plural(countries.length, 'страна', 'страны', 'стран')}. Открой страну, чтобы увидеть все программы, стипендии и экзамены.`), catalogNav('countries'));
   const nav = el('nav', 'link-grid');
   nav.setAttribute('aria-label', 'Страны');
   for (const country of countries) {

@@ -163,7 +163,7 @@ function upcomingWeeks(plan, props) {
   const weeks = plan.weeks.filter((week) => week.key !== plan.week.key && week.tasks.length);
   if (!weeks.length) return null;
   const box = el('details', 'fold');
-  box.append(el('summary', null, 'Следующие недели'), el('p', 'route-detail', 'План уточняется раз в неделю. Это ориентиры, не новые даты от вуза.'));
+  box.append(el('summary', null, 'Следующие недели'), el('p', 'route-detail', 'План обновляется раз в неделю. Точные сроки проверь на сайте вуза.'));
   for (const week of weeks) {
     const item = el('details', 'route-more');
     item.append(el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.minutes} мин`));
@@ -224,7 +224,7 @@ function courseList(plan, props) {
     item.append(el('summary', null, course.title));
     const thisWeek = plan.week.tasks.filter((task) => task.courseId === course.id);
     for (const task of thisWeek) item.append(el('p', 'route-detail', `${weekTaskTitle(task, props)} · ${task.minutes} мин`));
-    item.append(el('p', 'route-detail', 'Время модуля — оценка Nerio, а не требование, срок выдачи или обещание балла.'));
+    item.append(el('p', 'route-detail', 'Время занятия примерное. Требования и сроки выдачи проверь у вуза. Оценка времени не обещает балл.'));
     if (course.note) item.append(el('p', 'route-detail', course.note));
     if (course.kind === 'essay') item.append(link('Открыть курс и требования', '#route/essays'));
     const accessLink = (source) => {
@@ -268,14 +268,14 @@ function budgetPicker(routeState, handlers) {
   box.dataset.planBudget = '';
   box.append(el('summary', null, 'Бюджет на подачу'));
   const form = el('form');
-  const label = el('label', null, 'Сколько можешь потратить на взнос, USD ');
+  const label = el('label', null, 'Какой взнос можешь заплатить, USD ');
   const input = el('input');
   input.type = 'number'; input.min = '0'; input.max = '1000000'; input.step = 'any';
   input.value = routeState?.planBudgetUsd ?? '';
   label.append(input);
   const submit = el('button', 'button button-quiet', 'Сохранить бюджет');
   submit.type = 'submit';
-  form.append(label, el('p', 'route-detail', 'Оставь пустым, если не знаешь. Ноль значит, что сейчас денег на взнос нет.'), submit);
+  form.append(label, el('p', 'route-detail', 'Оставь поле пустым, если не знаешь сумму. Введи 0, если сейчас не можешь платить.'), submit);
   form.addEventListener('submit', (event) => { event.preventDefault(); if (form.reportValidity()) handlers.onPlanBudget(input.value === '' ? null : input.valueAsNumber); });
   box.append(form);
   return box;
@@ -297,14 +297,14 @@ function schoolWeekPicker(routeState, week, handlers) {
   whenLabel.append(when);
   const minutes = el('input');
   minutes.type = 'number'; minutes.min = '0'; minutes.max = '600'; minutes.step = '1'; minutes.required = true;
-  const minuteLabel = el('label', null, 'Минуты на поступление за всю неделю ');
+  const minuteLabel = el('label', null, 'Сколько минут у тебя на подготовку за неделю? ');
   minuteLabel.append(minutes);
   const days = el('fieldset');
   const dayInputs = [];
   const drawDays = () => {
     const saved = routeState?.schoolWeek?.start === when.value ? routeState.schoolWeek : null;
     minutes.value = saved?.minutes ?? '';
-    days.replaceChildren(el('legend', null, 'Дни, когда не можешь заниматься'));
+    days.replaceChildren(el('legend', null, 'Отметь занятые дни'));
     dayInputs.splice(0);
     for (let i = 0; i < 7; i++) {
       const day = shiftSchoolDay(when.value, i);
@@ -318,11 +318,11 @@ function schoolWeekPicker(routeState, week, handlers) {
   if (starts.includes(routeState?.schoolWeek?.start)) when.value = routeState.schoolWeek.start;
   when.addEventListener('change', drawDays);
   drawDays();
-  const save = el('button', 'button button-quiet', 'Сохранить школьную неделю');
+  const save = el('button', 'button button-quiet', 'Сохранить лимит на неделю');
   save.type = 'submit';
-  form.append(whenLabel, el('p', 'route-detail', 'Лимит действует только на выбранную неделю. Укажи время, которое реально остаётся, в том числе 0.'),
+  form.append(whenLabel, el('p', 'route-detail', 'Укажи, сколько времени остаётся на выбранной неделе. Можно ввести 0.'),
     minuteLabel, days, save);
-  if (routeState?.schoolWeek) form.append(button('Убрать школьную неделю', () => handlers.onSchoolWeek(null), 'button button-quiet'));
+  if (routeState?.schoolWeek) form.append(button('Вернуть обычную нагрузку', () => handlers.onSchoolWeek(null), 'button button-quiet'));
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (form.reportValidity()) handlers.onSchoolWeek({ start: when.value, minutes: minutes.valueAsNumber,
@@ -344,7 +344,7 @@ function renderPlan(root, props) {
   if (schoolNote) {
     main.append(el('p', 'route-detail', schoolNote.text));
     if (personal.week.historyOutsideBudget) main.append(el('p', 'route-detail',
-      'Ранее отмеченная работа уже превышает новый лимит. Отметки сохранены в журнале; новых дел пока нет.'));
+      'Отмеченные дела уже заняли больше времени, чем новый лимит. Отметки остались в журнале. Новых дел пока нет.'));
   }
   if (model.next || props.todayFocus || personal) main.append(nowCard(model, props));
   else if (view.now) main.append(stepCard(view.now, handlers));

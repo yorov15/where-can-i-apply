@@ -11,8 +11,8 @@ function scoreMatch(rule, scores, label, withParts = false) {
     const got = scores?.find((entry) => entry.test === test);
     if (Number.isFinite(got?.score) && (!withParts || !parts) && (min == null || got.score >= min)) {
       return min == null
-        ? `${label}: в анкете есть принятый программой ${testName(test)}.`
-        : `${label}: ${testName(test)} ${got.score}, программа требует от ${min}.`;
+        ? `${label}: вуз принимает ${testName(test)}. Результат есть в твоей анкете.`
+        : `${label}: у тебя ${testName(test)} ${got.score}. Нужно от ${min}.`;
     }
   }
   return null;
@@ -24,17 +24,17 @@ export function matchedRules(program, profile, passed) {
     const rule = program.eligibility?.[field];
     if (!rule || rule.noLimit || rule.notMeasured || rule.definedBy) continue;
     const label = {
-      citizenship: () => profile.citizenship ? `Гражданство: ${countryName(profile.citizenship)} подходит по этому условию.` : null,
-      schoolCountry: () => profile.schoolCountry ? `Страна школы: ${countryName(profile.schoolCountry)} подходит по этому условию.` : null,
+      citizenship: () => profile.citizenship ? `Гражданство: ${countryName(profile.citizenship)} подходит.` : null,
+      schoolCountry: () => profile.schoolCountry ? `Страна школы: ${countryName(profile.schoolCountry)} подходит.` : null,
       schoolYears: () => Number.isFinite(rule.askBelow ?? rule.min)
-        ? `Школа: у тебя ${profile.schoolYears} лет обучения, в условии программы от ${rule.askBelow ?? rule.min}.`
+        ? `Школа: у тебя ${profile.schoolYears} лет обучения. В условии указано от ${rule.askBelow ?? rule.min}.`
         : null,
       graduationYear: () => (Number.isInteger(rule.min) || Number.isInteger(rule.max)
         || (rule.maxRelative === 'applicationYear' && program.deadline?.confidence === 'confirmed'))
         && (rule.maxRelative !== 'applicationYear' || program.deadline?.confidence === 'confirmed')
-        ? `Год выпуска ${profile.graduationYear} укладывается в условия программы.` : null,
+        ? `Год выпуска ${profile.graduationYear} подходит по условиям программы.` : null,
       gpa: () => !rule.advisory && Number.isFinite(rule.min) && rule.scale === profile.gpa?.scale
-        ? `Средний балл: у тебя ${profile.gpa.value}, программа требует от ${rule.min} по той же шкале.` : null,
+        ? `Средний балл: у тебя ${profile.gpa.value}. Нужно от ${rule.min} по той же шкале.` : null,
       language: () => scoreMatch(rule, profile.languageTests, 'Язык', true),
       exam: () => scoreMatch(rule, profile.exams, 'Экзамен'),
     }[field]?.();
@@ -48,35 +48,35 @@ const stateOf = ({ code }) => code.split('.')[1];
 export function programNext(model) {
   if (model.closed) {
     return { kind: 'source', title: 'Проверь, объявлен ли следующий набор',
-      detail: 'Записанный срок уже прошёл. Подтверди на сайте, открыт ли приём сейчас.' };
+      detail: 'Срок прошёл. Проверь на сайте программы, открыли ли новый приём.' };
   }
   const barriers = model.reasons.filter(reason => reason.status === 'fail');
   if (barriers.length) {
     if (barriers.some(reason => reason.workarounds.length)) {
-      return { kind: 'reasons', title: 'Проверь описанный обходной путь',
-        detail: 'Смотри, к какому условию он относится. Он не отменяет остальные требования.' };
+      return { kind: 'reasons', title: 'Проверь другой способ выполнить условие',
+        detail: 'Ниже указано, для какого условия подходит этот способ. Остальные требования действуют.' };
     }
     if (barriers.every(reason => ['language.below', 'exam.below'].includes(reason.code))) {
       return { kind: 'source', title: 'Сверь срок подачи и даты экзамена',
-        detail: 'Сейчас результат ниже порога. Не записывайся на пересдачу, пока не проверишь, когда нужен результат.' };
+        detail: 'Твой результат ниже порога. Перед пересдачей проверь, к какому дню вуз ждёт результат.' };
     }
     if (!model.hasDetails || model.conditionsPending || model.conditionsFailed) {
       return { kind: 'source', title: 'Сверь условие на сайте программы',
-        detail: 'В анкете есть несовпадение, а подробности ещё не загрузились.' };
+        detail: 'Как минимум одно условие не совпало с твоей анкетой. Подробности ещё не загрузились.' };
     }
     return { kind: 'catalog', title: 'Посмотри другие программы',
-      detail: 'По сохранённой анкете не совпало хотя бы одно обязательное условие.' };
+      detail: 'По твоей анкете хотя бы одно обязательное условие не выполнено.' };
   }
   if (model.reasons.some(reason => ['no-value', 'score-missing'].includes(stateOf(reason)))) {
-    return { kind: 'profile', title: 'Добавь недостающий ответ в анкету',
-      detail: 'Смотри ниже, какого ответа не хватило для проверки.' };
+    return { kind: 'profile', title: 'Дополни анкету',
+      detail: 'Ниже указано, какого ответа не хватает.' };
   }
   if (model.bucket === 'yes') {
     return { kind: 'plan', title: 'Добавь программу в план',
-      detail: 'Сверь остальные условия и срок на сайте программы. Добавление цели не отправляет заявку.' };
+      detail: 'Сверь остальные условия и срок на сайте программы. Заявку подашь отдельно.' };
   }
-  return { kind: 'source', title: 'Сверь условия, которые ещё не проверены',
-    detail: 'Ниже видно, что нужно уточнить. Неизвестное требование не означает отказ.' };
+  return { kind: 'source', title: 'Уточни условия на сайте программы',
+    detail: 'Ниже указано, что проверить. Пока условия неясны, вывод о допуске делать рано.' };
 }
 
 export function catalogOverview(rows) {

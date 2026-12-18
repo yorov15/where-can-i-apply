@@ -168,8 +168,8 @@ export function nowCard(model, props) {
   const card = el('section', 'today-now');
   if (!next) {
     if (week?.schoolWeek) {
-      card.append(el('p', 'route-detail', 'На неделе школьных экзаменов нет новых назначенных дел.'),
-        el('p', null, 'Если срок подачи близко, проверь условия в карточке программы. Можно изменить минуты и занятые дни ниже.'));
+      card.append(el('p', 'route-detail', 'На неделе школьных экзаменов нет новых дел.'),
+        el('p', null, 'Если срок подачи близко, проверь условия в карточке программы. Измени время и занятые дни ниже, если нужно.'));
       return card;
     }
     if(props.todayFocus){
@@ -191,9 +191,9 @@ export function nowCard(model, props) {
     card.append(el('p', 'route-detail', `Срок подачи: ${formatDue(next.actionDue, goal?.closes === next.actionDue ? goal.clock : null)}`));
   }
   if (next.examBeforeApplyFor?.length) {
-    card.append(el('p', 'route-detail', 'Сначала выбери экзамен: принимаемый результат входит в комплект заявки.'));
+    card.append(el('p', 'route-detail', 'Сначала выбери экзамен. Для заявки нужен результат, который принимает вуз.'));
     if (next.priorityDate && next.priorityKind !== 'application-target') {
-      const note = next.priorityKind === 'booking' ? 'Записанная дата экзамена' : 'Ориентир для сдачи экзамена';
+      const note = next.priorityKind === 'booking' ? 'Дата экзамена, которую ты указал' : 'Примерная дата экзамена';
       card.append(el('p', 'route-detail', `${note}: ${formatDate(next.priorityDate)}`));
     }
   }
@@ -274,7 +274,7 @@ export function weekList(model, props) {
     list.append(row);
   }
   box.append(list, el('p', 'route-detail', 'Минуты — время, отведённое в твоём плане недели.'));
-  if(week.minutes<week.budget)box.append(el('p','route-detail',`В плане ${week.minutes} из ${week.budget} доступных минут.`));
+  if(week.minutes<week.budget)box.append(el('p','route-detail',`На дела по плану: ${week.minutes} из ${week.budget} минут.`));
   if(week.minutes>week.budget)box.append(el('p','route-detail',`У отмеченных дел запланировано ${week.minutes} минут — больше нынешнего бюджета ${week.budget} минут. Новые сессии пока не добавлены.`));
   return box;
 }
@@ -295,7 +295,7 @@ export function levelBlock(model) {
     } else {
       row.append(el('strong', null, `${level.test}`), ' · нужный балл программа не называет');
     }
-    if (!level.scoped && level.current != null && level.target != null && level.recommended) row.append(` · ${level.target} — рекомендация вуза`);
+    if (!level.scoped && level.current != null && level.target != null && level.recommended) row.append(` · вуз рекомендует ${level.target}`);
     if (level.daysLeft != null) row.append(` · на сдачу ${level.daysLeft} ${plural(level.daysLeft, 'день', 'дня', 'дней')}`);
     box.append(row);
   }

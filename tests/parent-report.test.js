@@ -41,7 +41,7 @@ test('report uses current unfinished weekly tasks and nearest open application, 
   assert.match(parentReport(input),/Дальше: Написать учителю\./);
   assert.match(parentReport(input),/30\.10\.2026 \(ожидаемая дата\) · Expected/);
   input.route.goals=[goal('Unknown',null)];
-  assert.match(parentReport(input),/Нет известной даты предстоящей подачи/);
+  assert.match(parentReport(input),/Даты ближайшей подачи пока нет/);
 });
 
 test('fees retain currencies, waiver condition and unknown amounts; application date is not a payment date',()=>{

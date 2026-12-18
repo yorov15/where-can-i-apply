@@ -30,7 +30,7 @@ export function parentReport({route,state,weekly,cost,today}) {
     `План на неделю: ${state.hoursPerWeek} ч.`,
     done.length?`Отмечено за неделю: ${done.length}. ${titles(done)}.`:'За эту неделю нет дел с датой выполнения.',
     next.length?`Дальше: ${titles(next)}.`:'Дальше: сверить требования и сроки целей.',
-    nearest?`Ближайшая подача: ${date(nearest.deadline.closes)}${nearest.deadline.clock?` в ${nearest.deadline.clock} по твоему времени`:''}${nearest.deadline.confidence==='confirmed'?'':' (ожидаемая дата)'} · ${clip(nearest.name.split(' — ')[0],65)}.`:'Нет известной даты предстоящей подачи; сверь сайты целей.',
+    nearest?`Ближайшая подача: ${date(nearest.deadline.closes)}${nearest.deadline.clock?` в ${nearest.deadline.clock} по твоему времени`:''}${nearest.deadline.confidence==='confirmed'?'':' (ожидаемая дата)'} · ${clip(nearest.name.split(' — ')[0],65)}.`:'Даты ближайшей подачи пока нет. Проверь сайты программ.',
   ];
   if(cost.totals.length) lines.push(`Плата за подачу по целям: ${clip(cost.totals.map(item=>money(item.amount,item.currency)).join(' + '),150)}.`);
   if(cost.free.length) lines.push(`Без платы за подачу: ${cost.free.length}.`);

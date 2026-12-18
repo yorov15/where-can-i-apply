@@ -41,8 +41,8 @@ test('tips appear once and only where needed', () => {
 });
 
 test('the catalogue tip promises matches on top only after the questionnaire', () => {
-  assert.match(tipText('answer', { hasAnswers: true }), /Сверху те, куда ты подходишь/);
-  assert.doesNotMatch(tipText('answer', { hasAnswers: false }), /Сверху те/);
+  assert.match(tipText('answer', { hasAnswers: true }), /Сначала идут программы, которые подходят тебе по анкете/);
+  assert.doesNotMatch(tipText('answer', { hasAnswers: false }), /Сначала идут программы/);
 });
 
 test('seen tips survive broken storage', () => {

@@ -198,7 +198,7 @@ function moveTo(node) {
 function fitBlock(view) {
   if (!view.steps.length && !view.matches.length) return null;
   const box = el('section', 'program-fit');
-  const title = el('h3', 'program-section', 'Почему такой ответ');
+  const title = el('h3', 'program-section', 'Что показала анкета');
   title.dataset.fitTitle = '';
   box.append(title);
   if (view.steps.length) {
@@ -219,13 +219,13 @@ function nextBlock(root, props, view, id) {
   const { model } = view;
   const planned = plan.ids.includes(id);
   const next = guest
-    ? { kind: 'profile', title: 'Сверь программу со своей анкетой', detail: 'Без анкеты видны общие условия; личного ответа ещё нет.' }
+    ? { kind: 'profile', title: 'Сверь программу со своей анкетой', detail: 'Заполни анкету, чтобы сверить условия со своими ответами.' }
     : view.next;
   const studying = planned && next.kind === 'plan';
   const box = el('section', 'today-now program-plan');
   box.append(el('p', 'today-tag', 'Что делать дальше'),
     el('h3', 'today-now-title', studying ? 'Программа уже в твоём плане' : next.title),
-    el('p', 'route-detail', studying ? 'Открой неделю, чтобы посмотреть ближайшие дела.' : next.detail));
+    el('p', 'route-detail', studying ? 'Открой неделю и посмотри ближайшие дела.' : next.detail));
   const actions = el('div', 'today-actions');
   const makeButton = (label, onClick, primary = true) => {
     const button = el('button', primary ? 'button button-small' : 'link-button', label);
@@ -234,7 +234,7 @@ function nextBlock(root, props, view, id) {
     return button;
   };
   if (next.kind === 'profile') actions.append(makeButton('Открыть анкету', handlers.onProfile));
-  if (next.kind === 'reasons') actions.append(makeButton('К причинам и условиям', () => {
+  if (next.kind === 'reasons') actions.append(makeButton('Посмотреть условия', () => {
     const heading = root.querySelector('[data-fit-title]');
     if (heading) moveTo(heading);
   }));

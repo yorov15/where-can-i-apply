@@ -113,7 +113,7 @@ test('объяснение на карточке опирается на све�
     { programs: { demo: {} }, conditions: { demo: [] } }, today);
   const yes = take(7);
   assert.equal(yes.model.bucket, 'yes');
-  assert.ok(yes.matches.includes('Язык: IELTS 7, программа требует от 6.5.'));
+  assert.ok(yes.matches.includes('Язык: у тебя IELTS 7. Нужно от 6.5.'));
   assert.match(yes.matches.join(' '), /Школа: у тебя 11/);
   assert.ok(!yes.matches.some(text => /Возраст|Средний балл/.test(text)), 'нет ограничения — не измеренное совпадение');
   assert.equal(yes.next.kind, 'plan');
@@ -143,7 +143,7 @@ test('закрытый приём не предлагает успеть на п
   assert.doesNotMatch(closed.steps.map(({ reason }) => reason.detail).join(' '), /успеешь|сдать ещё можно/);
   const unclear = programModel(programRow({ ...program, eligibility: { ...eligibility, language: null } }, me, today), {}, today);
   assert.equal(unclear.model.bucket, 'likely');
-  assert.match(unclear.next.detail, /не означает отказ/);
+  assert.match(unclear.next.detail, /вывод о допуске делать рано/);
 });
 
 test('обходной путь предлагается только если он записан, а незагруженный взнос остаётся неизвестным', () => {
