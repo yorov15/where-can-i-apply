@@ -1,3 +1,5 @@
+import { examCourse } from './course-library.js';
+
 // Minutes allocate the user's own budget. They do not predict score growth.
 const stamp = day => Date.parse(`${day}T00:00:00Z`);
 const shift = (day, amount) => new Date(stamp(day) + amount*86400000).toISOString().slice(0,10);
@@ -17,7 +19,7 @@ export function buildStudyPlan({ steps, tracks, plans, state, today }) {
       const end=plan.booked && !plan.pastBooking && (!plan.lastDate || plan.booked<=plan.lastDate) ? plan.booked : plan.lastDate;
       const parts=Object.entries(plan.recent?.parts ?? {}).filter(([,score]) => Number.isFinite(score));
       const weak=parts.sort((a,b) => a[1]-b[1])[0]?.[0] ?? null;
-      return { step, plan, track, end, weak };
+      return { step, plan, track, end, weak, course: examCourse(step) };
     }).filter(item => !item.plan.expired && (!item.end || item.end>=today));
   if (!active.length) return { weeks:[], active:[], minutes:state.hoursPerWeek*60 };
   const end = active.map(item => item.end ?? shift(current,6)).sort().at(-1);
@@ -28,10 +30,18 @@ export function buildStudyPlan({ steps, tracks, plans, state, today }) {
     if (!exams.length) continue;
     const key=weekKey(day), candidates=[];
     for (const item of exams) {
-      const { step,plan,track,weak }=item;
+      const { plan,track,weak,course }=item;
       const mock=index%3===0 || (day===current && plan.current==null);
-      if (mock) candidates.push({ code:plan.code, test:plan.test, template:'mock', kind:'mock', title:`Поработать с пробником ${track.name}`, url:track.practice.url, weight:2 });
-      track.weekTemplates.forEach((template,rank) => candidates.push({ ...template, rank, code:plan.code, test:plan.test, template:template.id, kind:'practice', weight:template.part===weak ? 2:1 }));
+      const mockSource=course?.checkpoint;
+      if (mock) candidates.push({ code:plan.code, test:plan.test, template:'mock', kind:'mock',
+        title:mockSource?.title ?? `Поработать с пробником ${track.name}`, url:mockSource?.source.url ?? track.practice?.url,
+        ...(mockSource ? { moduleId: 'mock', estimateMinutes: mockSource.minutes } : {}), weight:2 });
+      track.weekTemplates.forEach((template,rank) => {
+        const module=course?.modules.find(item => item.part===template.part);
+        candidates.push({ ...template, rank, code:plan.code, test:plan.test, template:template.id, kind:'practice',
+          ...(module ? { title:module.title, url:module.source.url, moduleId:module.id, estimateMinutes:module.minutes } : {}),
+          weight:template.part===weak ? 2:1 });
+      });
     }
     // Rotate parts between weeks while preserving the scheduled mock sessions.
     const mocks=candidates.filter(item => item.kind==='mock').slice(0,4);

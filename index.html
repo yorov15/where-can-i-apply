@@ -75,6 +75,7 @@
 <link rel="modulepreload" href="js/route/route-combined.js">
 <link rel="modulepreload" href="js/exams/exam-plan.js">
 <link rel="modulepreload" href="js/exams/study-plan.js">
+<link rel="modulepreload" href="js/exams/course-library.js">
 <link rel="modulepreload" href="js/exams/study-view.js">
 <link rel="modulepreload" href="js/today/weekly.js">
 <link rel="modulepreload" href="js/today/weekly-view.js">
@@ -390,12 +391,13 @@
       <label>Сколько часов в неделю готов заниматься?
         <select name="hoursPerWeek" aria-label="Часы подготовки в неделю">
           <option value="2">2 часа</option>
+          <option value="3">3 часа</option>
           <option value="4" selected>4 часа</option>
           <option value="6">6 часов</option>
           <option value="10">10 часов</option>
         </select>
       </label>
-      <p class="hint">Это общее время на подготовку ко всем выбранным экзаменам. 4 часа — примерно по 40 минут шесть дней в неделю. Можно изменить позже.</p>
+      <p class="hint">Это общее время на подготовку: экзамены, документы и другие дела недели. 4 часа — примерно по 40 минут шесть дней в неделю. Можно изменить позже.</p>
       <p class="hint">Нажимай в порядке важности: номер на кнопке — место в очереди. <b>Пример.</b> Сначала Корея, потом Япония — у Кореи будет 1, у Японии 2. Эти программы встанут в начале списка. Шаг можно пропустить.</p>
 
       <div id="priority-countries">

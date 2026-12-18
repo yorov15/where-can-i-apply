@@ -210,11 +210,38 @@ function courseList(plan, props) {
     item.append(el('summary', null, course.title));
     const thisWeek = plan.week.tasks.filter((task) => task.courseId === course.id);
     for (const task of thisWeek) item.append(el('p', 'route-detail', `${weekTaskTitle(task, props)} · ${task.minutes} мин`));
+    item.append(el('p', 'route-detail', 'Время модуля — оценка Nerio, а не требование, срок выдачи или обещание балла.'));
+    if (course.note) item.append(el('p', 'route-detail', course.note));
+    const accessLink = (source) => {
+      const url = safeHttpUrl(source?.url);
+      if (!url) return null;
+      const line = el('p', 'route-detail');
+      const a = link(source.title, url);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      line.append(a, document.createTextNode(` · ${source.access}`));
+      return line;
+    };
+    const asHours = (minutes) => `${(minutes / 60).toLocaleString('ru', { maximumFractionDigits: 2 })} ч`;
     const modules = el('ol', 'route-gaps');
-    for (const module of course.modules ?? []) modules.append(el('li', null, typeof module === 'string' ? module : module.title));
+    const resources = new Map();
+    for (const module of course.modules ?? []) {
+      const row = el('li', null, `${module.title} · ${asHours(module.minutes)}`);
+      if (module.source) resources.set(module.source.url, module.source);
+      modules.append(row);
+    }
     if (modules.children.length) item.append(modules);
-    const source = safeHttpUrl(course.resourceUrl);
-    if (source) item.append(link('Открыть материал курса', source));
+    const point = course.checkpoint;
+    if (point) {
+      item.append(el('p', null, `Контрольная: ${point.title} · ${asHours(point.minutes)} (оценка)`),
+        el('p', 'route-detail', point.check), el('p', 'route-detail', `Если не получилось: ${point.retry}`));
+      resources.set(point.source.url, point.source);
+    }
+    if (course.alternate) resources.set(course.alternate.url, course.alternate);
+    for (const source of resources.values()) {
+      const a = accessLink(source);
+      if (a) item.append(a);
+    }
     box.append(item);
   }
   return box;

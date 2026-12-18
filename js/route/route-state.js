@@ -26,6 +26,7 @@ const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const read = (storage, key) => { try { return JSON.parse(storage?.getItem(key) ?? 'null'); } catch { return null; } };
+const STUDY_HOURS = [2, 3, 4, 6, 10];
 const empty = () => ({ version: 2, goals: [], hoursPerWeek: 4, scores: {}, examDates: {}, examFormats: {}, retakeBuffers: {}, done: {}, weekPlan: {}, carryTasks: [], studyStarted: null, lastReview: null, statuses: {} });
 const weeklyTask = task => ({ taskId:task.taskId, ...(day(task.day)?{day:task.day}:{}), done:task.done===true,
   ...(day(task.completedAt)?{completedAt:task.completedAt}:{}),
@@ -75,7 +76,7 @@ function normalize(value) {
   // «Проверка пути»: скрытые предупреждения. Пустой список не храним.
   const balanceHidden = list(value.balanceHidden).slice(-MAX_BALANCE_HIDDEN);
   if (balanceHidden.length) next.balanceHidden = balanceHidden;
-  if ([2, 4, 6, 10].includes(value.hoursPerWeek)) next.hoursPerWeek = value.hoursPerWeek;
+  if (STUDY_HOURS.includes(value.hoursPerWeek)) next.hoursPerWeek = value.hoursPerWeek;
   next.done = Object.fromEntries(Object.entries(value.done).filter(([id, date]) => safeKey(id) && (date === null || day(date))));
   next.examDates = Object.fromEntries(Object.entries(object(value.examDates) ? value.examDates : {})
     .filter(([code, date]) => safeKey(code) && day(date)));
@@ -258,7 +259,7 @@ export function setPlanBudget(state, budgetUsd) {
 
 export function setStudyHours(state, hours) {
   const next = copy(state);
-  if ([2,4,6,10].includes(hours)) next.hoursPerWeek = hours;
+  if (STUDY_HOURS.includes(hours)) next.hoursPerWeek = hours;
   return next;
 }
 

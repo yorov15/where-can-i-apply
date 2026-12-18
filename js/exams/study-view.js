@@ -43,8 +43,15 @@ export function renderStudyPlan(study,state,today,handlers,hasCurrentWeek=false)
   box.append(el('p','route-detail',`${state.hoursPerWeek} ч в неделю на все экзамены. Измени время в основной анкете. Минуты в плане — распределение твоего времени; рост балла не гарантируется.`));
   for(const item of study.active) {
     const advice=el('p','route-detail',`${item.track.name}: ${studyAdvice(item,state)}`);advice.dataset.advice=item.plan.code;box.append(advice);
-    const source=resource(`Материалы ${item.track.name} · проверено ${formatDate(item.track.practiceSource.lastVerified)}`,item.track.practiceSource.url);
-    if(source){const p=el('p','route-detail');p.append(source);box.append(p);}
+    const current = item.course?.checkpoint.source;
+    const source = current ? resource(current.title, current.url)
+      : item.track.practiceSource ? resource(`Материалы ${item.track.name} · проверено ${formatDate(item.track.practiceSource.lastVerified)}`, item.track.practiceSource.url) : null;
+    if (source) {
+      const p=el('p','route-detail');
+      p.append(source);
+      if (current?.access) p.append(document.createTextNode(` · ${current.access}`));
+      box.append(p);
+    }
     const form=scoreForm(item,today,handlers.onMock);if(form)box.append(form);
     if(!item.end)box.append(el('p','route-detail',`Для ${item.track.name} пока показана только текущая неделя: дата экзамена не определена.`));
   }
