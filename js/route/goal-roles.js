@@ -3,7 +3,7 @@ import { evaluate } from '../catalog/verdict.js';
 import { orderReasons, reasonText, testName } from '../catalog/wording.js';
 import { deadlineSchedule, deadlineState, compareDeadlines } from '../lib/deadline.js';
 import { formatDue, joinAnd } from '../lib/format.js';
-import { isSent, statusOf } from '../lib/goal-status.js';
+import { isSent, statusOf, savedStatusText } from '../lib/goal-status.js';
 import { coversAnyMajor, hasMajor, majorLabel } from '../lib/majors.js';
 import { priorityRank } from '../lib/priority.js';
 import { safeHttpUrl } from '../lib/url.js';
@@ -170,9 +170,11 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
   const ready = [];
   for (const goal of goals) {
     if (goal.sent) {
-      goal.decision = { rule: 'saved-status' };
-      goal.reason = goal.status === 'answered' ? 'Вуз уже ответил. Проверь сохранённое решение и следующие шаги.'
-        : 'Заявка уже отправлена. Проверь ответ в кабинете, не готовь её повторно.';
+      const saved = savedStatusText(statusOf(routeState, goal.id), today);
+      if (saved) {
+        goal.decision = { rule: 'saved-status', field: 'statuses' };
+        goal.reason = `${saved} ${goal.status === 'answered' ? 'Открой запись и проверь следующие шаги.' : 'Проверь ответ в кабинете. Не готовь заявку повторно.'}`;
+      }
       continue;
     }
     const reasons = orderReasons(goal.verdict?.reasons ?? []);

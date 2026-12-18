@@ -10,8 +10,8 @@ import { getInterviewTrack, interviewCourse } from '../application/interview-pla
 import { evaluate } from '../catalog/verdict.js';
 import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { formatDate } from '../lib/format.js';
-import { applicationForm, filingExamRequirement, orderWeekTasks } from './week-priority.js';
+import { formatDate, planStepTitle } from '../lib/format.js';
+import { applicationForm, filingExamRequirement, orderWeekTasks, examTargetSource } from './week-priority.js';
 import { goalRoles } from './goal-roles.js';
 import { missedWeekHistory } from './plan-history.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
@@ -195,6 +195,72 @@ function capacityForPlan(weeks, refused, byId, pages) {
   return weekCapacity(week, outside);
 }
 
+// Явные варианты доказательств в подписанных условиях, не вывод из
+// выбранного трека тренировки. Две группы GIST/Tohoku не заменяют друг друга.
+const proofChoices = {
+  'gist-korea': [
+    ['english', 'Сверь, какой сертификат английского у тебя подойдёт', 'Выбери один из списка GIST: действующий результат не старше двух лет к сроку подачи. Общего минимального балла нет. Если рассчитываешь на исключение, сначала уточни его у приёмной.'],
+    ['standard', 'Подготовь отдельное подтверждение по учебным предметам', 'Подойдёт один из вариантов GIST: стандартный тест, международная квалификация или олимпиада; для национального экзамена проверь инструкцию. Не считай подготовку к SAT обязательной.'],
+  ],
+  'tohoku-gateway-college': [
+    ['english', 'Проверь результат английского или справку из школы', 'Выбери подтверждение английского отдельно от профильных предметов. Если у тебя есть основание по языку обучения, проверь справку по форме Tohoku.'],
+    ['standard', 'Проверь подтверждение по профильным предметам', 'Нужен один принимаемый результат теста или квалификация по предметам.'],
+  ],
+  'nagoya-g30': [
+    ['english', 'Проверь, чем подтвердить английский без нового экзамена', 'Сначала проверь уже имеющийся результат или справку о трёх годах обучения подряд на английском по форме Nagoya. Уточни срок действия и отправку. Не оплачивай новый тест до этой проверки.'],
+  ],
+};
+
+function proofChoiceNote(goal, group, text) {
+  const rule = goal?.program?.eligibility?.exam;
+  const sat = rule?.anyOf?.find(option => option.test === 'SAT')?.min;
+  if (goal?.id === 'tohoku-gateway-college' && group === 'standard' && rule?.advisory && Number.isFinite(sat))
+    return `${text} SAT ${sat} — рекомендация Tohoku, не обязательный порог и не правило GIST.`;
+  return text;
+}
+
+function mandatoryOutsideWeek(active, steps, current, refused, conditions, pages, today) {
+  const pending = new Set(refused.filter(task => !task.privateAction).map(task => task.routeId ?? task.preparesRouteId).filter(Boolean));
+  const rows = [];
+  for (const goal of active) {
+    if (goal.deadline.confidence !== 'confirmed' || !goal.deadline.closes || goal.deadline.closes < today || goal.deadline.state === 'closed') continue;
+    const proof = pages[goal.id]?.source;
+    const url = proof?.approvedBy && proof.lastVerified && safeHttpUrl(proof.url);
+    if (!url) continue;
+    const material = conditions[goal.id] ?? [];
+    const scheduled = step => current.tasks.some(t => !t.archived && t.programIds?.includes(goal.id)
+      && (t.routeId === step.id || t.preparesRouteId === step.id && (t.checkpointKind === 'exam-choice' || t.checkpointKind === 'exam')));
+    const heading = shortGoal(goal);
+    const special = new Set();
+    for (const [group,title,hint] of proofChoices[goal.id] ?? []) {
+      const stated = material.find(item => item.kind === 'documents' && item.test?.group === group);
+      const nagoya = goal.id === 'nagoya-g30' && group === 'english'
+        && material.some(item => item.field === 'language' && item.kind === 'workaround' && /последние три года школы подряд/u.test(item.ru));
+      if (!stated && !nagoya) continue;
+      const matched = steps.find(step => step.kind === 'test' && (step.group ?? step.testGroup) === group
+        && (step.taskProgramIds ?? step.programIds)?.includes(goal.id));
+      if (matched) {
+        special.add(matched.id);
+        if (matched.done || matched.doneProgramIds?.includes(goal.id) || scheduled(matched)) continue;
+      }
+      rows.push({ goalId:goal.id, heading, title, hint:proofChoiceNote(goal,group,hint), url });
+    }
+    for (const step of steps) {
+      if (!pending.has(step.id) || special.has(step.id) || !needsTaskForGoal(step,goal.id) || scheduled(step)) continue;
+      if (step.kind === 'test' && filingExamRequirement(step,goal.id,goal.program,material) === 'required') {
+        rows.push({ goalId:goal.id,heading,title:'Проверь, какой результат принимает программа', hint:'Если результат уже есть, проверь формат, срок действия и отправку. Не записывайся на новый экзамен до проверки.',url });
+      } else if (step.kind === 'document') {
+        const named = step.members?.find(member => member.programId === goal.id)?.requirement ?? step.conditionText ?? step.sourceTitle;
+        const item = material.find(entry => entry.kind === 'documents' && entry.ru === named);
+        if (!item || /если|по желанию|по запросу|после (?:зачисления|подачи)|необязательн/iu.test(item.ru)) continue;
+        if (!applicationForm(step) && !/^Нуж(?:ен|на|но|ны)|^Обязател/iu.test(item.ru)) continue;
+        rows.push({ goalId:goal.id,heading,title:planStepTitle(step),hint:item.ru,url });
+      }
+    }
+  }
+  return [...new Map(rows.map(row => [`${row.goalId}:${row.title}`,row])).values()];
+}
+
 function createCourse(courses, { id, kind, title, goalIds, library }) {
   const course = courses.get(id) ?? { id, kind, title, goalIds: [], modules: library?.modules ?? [], checkpointId: null,
     ...(library ? { resourceUrl: library.checkpoint.source.url, checkpoint: library.checkpoint,
@@ -332,16 +398,22 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const closes = goalIds.map((id) => byId.get(id).deadline.closes).filter(Boolean).sort()[0];
     const priorityDate = [step.due, closes].filter(Boolean).sort()[0];
     const bound = priorityDate ? pickLater(today, priorityDate) : current.end;
-    const title = members.length === 1 ? members[0].examChoice : 'Выбери принимаемый экзамен для этих заявок';
+    const title = members.length === 1 ? members[0].examChoice : 'Выбери принимаемый результат для этих заявок';
+    const notes = members.map(({ programId }) => {
+      const group = step.group ?? step.testGroup;
+      if (!(conditions[programId] ?? []).some(item => item.kind==='documents' && item.test?.group===group)) return '';
+      const note = proofChoices[programId]?.find(candidate => candidate[0]===group)?.[2];
+      return note ? `${shortGoal(byId.get(programId))}: ${proofChoiceNote(byId.get(programId),group,note)}` : '';
+    }).filter(Boolean);
     for (const week of weeks) {
       if (week.start > bound) break;
       const taskId = `plan:${week.key}:choice:${step.id}`;
       const candidate = { taskId, title, kind: 'action', checkpointKind: 'exam-choice', minutes: 15, done: false,
-        programIds: goalIds, examBeforeApplyFor: goalIds, priorityDate,
+        programIds: goalIds, examBeforeApplyFor: goalIds, preparesRouteId: step.id, priorityDate,
         ...(step.dueKind === 'booked' && priorityDate === step.due ? { actionDue: step.due } : {}),
         priorityKind: step.due && priorityDate === step.due ? (step.dueKind === 'booked' ? 'booking' : 'exam-estimate') : 'application-target',
         plannedBy: pickEarlier(bound, week.end),
-        hint: 'Определи, какой из принимаемых результатов приложишь к заявке. Если результат уже есть, сверь его с требованиями.',
+        hint: notes.length ? notes.join(' ') : 'Определи, какой из принимаемых результатов приложишь к заявке. Если результат уже есть, сверь его с требованиями.',
       };
       if (addTask(week, candidate, week === current ? old : [], bound)) {
         choiceTasks.set(step.id, { taskId, week, goalIds });
@@ -491,7 +563,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       const courseId = createCourse(courses, { id: `course:${step.id}`, kind: 'exam', title: `Подготовься к ${track.name}`,
         goalIds: programIds, library });
       const scoped = scopedHskProgress(warnings, programIds, plan.test, plan.current);
-      const progress = scoped ?? (library && learningContext(library, plan));
+      const scope = examTargetSource(step, plan);
+      const progress = scoped ?? [library && learningContext(library, plan), scope && `Этот балл указан для: ${scope}.`].filter(Boolean).join(' ');
       const advice = scoped ? 'Разбери ошибки в одном разделе и повтори его в том же формате.'
         : library && mockAdvice(library, { ...plan, parts: plan.partsUnknown || step.target?.perPart, knownCertificate: !plan.recent });
       const choice = choiceTasks.get(step.id);
@@ -750,7 +823,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       .find(({ test }) => test === step.target?.test);
     const examInfo = exam ?? { test: step.target?.test, target: step.target?.min ?? step.target?.recommendedMin,
       current: certificate?.score, recommended: step.target?.min == null && step.target?.recommendedMin != null };
-    const progress = library && kind === 'exam' ? learningContext(library, examInfo) : '';
+    const scope = kind === 'exam' && examTargetSource(step, examInfo);
+    const progress = library && kind === 'exam' ? [learningContext(library, examInfo), scope && `Этот балл указан для: ${scope}.`].filter(Boolean).join(' ') : '';
     const late = goalIds.some(id => risks.get(id)?.some(risk => risk.step.id === step.id && urgentExamRisk(risk)));
     const noPay = budgetUsd === 0 ? ' Не записывайся и не оплачивай, пока не проверишь цену и освобождение.' : '';
     const hint = kind === 'exam' ? [exam?.certifiedTargetMet ? '' : progress, exam?.certifiedTargetMet
@@ -905,7 +979,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const moneyCourse = money({ goals: active, conditions, pages, exams: moneyExams, examTracks,
       today, budgetUsd, backup });
     const catchup = recovery({ history, goals, weeks, routeState, routeSteps: route.steps, warnings, backup, today });
-    return { courses: [...courses.values(), ...(moneyCourse ? [moneyCourse] : [])], recovery: catchup };
+    return { courses: [...courses.values(), ...(moneyCourse ? [moneyCourse] : [])], recovery: catchup,
+      essentialOutside: mandatoryOutsideWeek(active, route.steps, current, refused, conditions, pages, today) };
   }
   const week = current;
   week.capacity = capacityForPlan(weeks, refused, byId, pages);

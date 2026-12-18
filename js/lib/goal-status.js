@@ -80,6 +80,15 @@ export function goalProgress(route, goalId) {
 const SHOWN = 2;
 
 // Одна строка под названием цели.
+// Это запись ученика, а не подтверждение от вуза.
+export function savedStatusText(entry, today) {
+  if (!isSent(entry?.status)) return null;
+  const date = entry.since;
+  const since = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(date) && Number.isFinite(Date.parse(date))
+    && new Date(date).toISOString().slice(0,10) === date && (!today || date <= today) ? ` ${formatDate(date)}` : '';
+  return `Ты отметил ${entry.status === 'answered' ? 'получение ответа' : 'подачу'}${since}.`;
+}
+
 export function progressLine(progress, entry) {
   const { status, since } = entry;
   const when = since ? ` ${formatDate(since)}` : '';

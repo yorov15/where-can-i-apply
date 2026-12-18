@@ -70,7 +70,7 @@ test('1.12 B/G: exact deadline and already sent goal stay closed for selection',
   const snapshot = setGoalStatus(setGoals(loadRouteState(),['primary']),'primary','submitted',today);
   const result = setup({selected:[selected],catalog:[expired],snapshot});
   assert.equal(result.goals[0].role,null);
-  assert.match(result.goals[0].reason,/отправлена.*не готовь.*повторно/u);
+  assert.match(result.goals[0].reason,/Ты отметил подачу.*не готовь.*повторно/iu);
   assert.equal(result.backup.status,'unavailable');
 });
 

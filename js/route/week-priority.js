@@ -91,3 +91,13 @@ export function filingExamRequirement(step, goalId, program, conditions) {
   const selected = rule?.anyOf?.find(({ test }) => test === step.target?.test);
   return selected && (Number.isFinite(selected.min) || field === 'exam' && selected.min == null) ? 'required' : null;
 }
+
+// Общий курс может использовать наибольший балл: указываем ровно те
+// программы, в чьём правиле записан этот балл, а не соседние цели.
+export function examTargetSource(step, plan) {
+  if (!Number.isFinite(plan?.target) || !plan.test) return '';
+  return [...new Set((step?.members ?? []).filter(member => Boolean(member.advisory) === Boolean(plan.recommended)
+    && member.options?.some(option => option.test === plan.test
+      && (plan.recommended ? option.min ?? option.recommendedMin : option.min) === plan.target))
+    .map(member => member.name?.split(' — ')[0]).filter(Boolean))].join(', ');
+}

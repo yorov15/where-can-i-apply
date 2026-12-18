@@ -1,11 +1,11 @@
 // Объяснение читает только уже построенную неделю. Оно не пересчитывает
 // приоритеты, не сохраняется и никуда не отправляется. Код и поля основания
 // нужны для проверки текста на том же снимке плана, из которого он получен.
-import { formatDate, formatDue, filingLabel } from '../lib/format.js';
-import { isSent, isTaskForGoal, needsTaskForGoal, statusOf } from '../lib/goal-status.js';
+import { formatDate, formatDue, filingLabel, planStepTitle } from '../lib/format.js';
+import { isSent, isTaskForGoal, needsTaskForGoal, statusOf, savedStatusText } from '../lib/goal-status.js';
 import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
 import { testName } from '../catalog/wording.js';
-import { PLAN_RULE, queueRule } from '../route/week-priority.js';
+import { PLAN_RULE, queueRule, examTargetSource } from '../route/week-priority.js';
 import { safeHttpUrl } from '../lib/url.js';
 
 const validDay = day => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))
@@ -53,8 +53,10 @@ function examResult(task, current, profile, routeState, today) {
     return result('exam-booking', `Ты указал дату экзамена ${exam}: ${formatDate(plan.booked)}.`, { ...basis, day: plan.booked });
   }
   if (exact && score(plan.target, test) && plan.current < plan.target) {
+    const source = examTargetSource(current.step,plan);
+    const scoped = source ? ` для ${label(source)}` : '';
     const origin = saved ? (saved.mock === true ? 'Твой пробник' : 'Твой результат в журнале') : 'Твой балл из анкеты';
-    return result('exam-progress', `${origin}: ${exam} ${shortScore(plan.current)}; ориентир в плане — ${shortScore(plan.target)}.`,
+    return result('exam-progress', `${origin}: ${exam} ${shortScore(plan.current)}; ориентир в плане${scoped} — ${shortScore(plan.target)}.`,
       { ...basis, source: saved ? 'journal' : 'profile', current: plan.current, target: plan.target, ...(saved ? { date: saved.date } : {}) });
   }
   if (task.kind === 'mock' && plan.current == null && !reported && !saved) {
@@ -78,6 +80,7 @@ function routeActionReason(step) {
     return 'В данных программы нет ответа, подойдёт ли твой аттестат после 11 лет школы.';
   if (step.kind === 'fee') return 'До оплаты проверь сумму и право на освобождение от взноса.';
   if (step.kind === 'document') {
+    if (planStepTitle(step) === 'Открой форму заявки в Common App') return 'Для этой заявки программа принимает Common App.';
     if (source.startsWith('Запросить список документов на странице приёма')) return 'В Nerio нет полного списка документов. Проверь его на странице приёма.';
     const normal = source.replace(/\s+/gu, ' ').trim();
     if (normal && normal.length <= 145 && !/https?:|%|undefined|null|nan/iu.test(normal)
@@ -125,8 +128,7 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
   if (task.privateAction === true) return result('offer', 'В сохранённом ответе есть действие, которое стоит проверить в «Заявках».', { field: 'privateAction' });
   const sent = related.find(goal => statusOf(routeState, goal.id).status === 'submitted');
   if (kind === 'response' && sent) {
-    const name = label(sent.name);
-    return result('submitted', name ? `Ты отметил отправку в «${name}»; теперь проверь ответ.` : 'Ты отметил отправку; теперь проверь ответ.',
+    return result('submitted', `${savedStatusText(statusOf(routeState, sent.id), today)} Проверь ответ в кабинете программы.`,
       { goalId: sent.id, status: 'submitted' });
   }
   const verifies = task.kind === 'verify' && (!task.checkpointKind || kind === 'verify');
@@ -216,6 +218,8 @@ const queueNotes = {
 // Отдельно от факта для ученика: порядок ссылается на правила очереди,
 // а утверждение про вуз — на подписанный источник или карточку.
 export function decisionSource(decision, goalId, pages) {
+  if (goalId && decision?.rule === 'saved-status' && decision.field === 'statuses')
+    return { href: '#route/applications', label: 'Открыть сохранённую заявку', applicationId: goalId };
   if (!goalId || !decision?.field) return { href: PLAN_RULE, label: 'Правило плана' };
   const signed = pages?.[goalId]?.source;
   const official = signed?.approvedBy && signed.lastVerified ? safeHttpUrl(signed.url) : null;
@@ -229,7 +233,8 @@ export function explainWeekTask(task, props, week = props.weekly?.week) {
   const rule = queueRule(task, week.tasks);
   const id = why.basis.goalId ?? why.basis.goalIds?.[0];
   const basisLink = decisionSource(id && { field: why.basis.field ?? why.code }, id, props.details?.programs ?? props.pages);
-  const source = id && !['submitted', 'previous-done'].includes(why.code) ? basisLink : null;
+  const source = why.code === 'submitted' && id ? decisionSource({ rule:'saved-status', field:'statuses' },id)
+    : id && why.code !== 'previous-done' ? basisLink : null;
   return { ...why, rule: rule ?? 'week-order', queueText: rule ? queueNotes[rule] : '',
     ruleLink: { href: PLAN_RULE, label: 'Правило очереди' }, source };
 }

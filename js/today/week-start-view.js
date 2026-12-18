@@ -70,7 +70,7 @@ export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,t
   }
   if(task.minutes>0) card.append(el('p','route-detail',`${task.minutes} мин из плана недели`));
   if(task.examBeforeApplyFor?.length) {
-    card.append(el('p','route-detail','Сначала выбери экзамен. Для заявки нужен результат, который принимает вуз.'));
+    card.append(el('p','route-detail','Сначала проверь, какое подтверждение примет вуз. Если оно уже есть, новый экзамен не нужен.'));
     if(task.priorityDate && task.priorityKind!=='application-target'){
       const note=task.priorityKind==='booking'?'Дата экзамена, которую ты указал':'Примерная дата экзамена';
       card.append(el('p','route-detail',`${note}: ${formatDate(task.priorityDate)}`));

@@ -39,7 +39,11 @@ test('реальные планы объясняют роль, отказ и о�
     if (!built.plan) continue;
     for (const goal of built.plan.goals) {
       assert.ok(goal.reason && goal.decision.rule, goal.id);
-      assert.match(decisionSource(goal.decision, goal.id).href, /^(?:#program\/|faq\.html#)/);
+      const source=decisionSource(goal.decision,goal.id);
+      if (goal.decision.rule==='saved-status') {
+        assert.equal(source.href,'#route/applications');
+        assert.equal(source.applicationId,goal.id);
+      } else assert.match(source.href, /^(?:#program\/|faq\.html#)/);
       checked++;
     }
     if (built.plan.backup) assert.ok(built.plan.backup.decision.rule && built.plan.backup.reason);

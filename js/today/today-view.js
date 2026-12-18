@@ -13,6 +13,7 @@ import { countryName } from '../lib/countries.js';
 import { DAYS, weekDates } from '../nero/week-view.js';
 import { scopedHskProgress } from '../route/language-readiness.js';
 import { explainWeekTask } from './week-why.js';
+import { examTargetSource } from '../route/week-priority.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const shortName = (name) => String(name ?? '').split(' — ')[0];
@@ -46,6 +47,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
     current: plan.current,
     target: plan.target,
     recommended: plan.recommended,
+    targetSource: examTargetSource(step,plan),
     lastDate: plan.lastDate,
     daysLeft: plan.daysLeft,
     expectedDeadline: plan.expectedDeadline,
@@ -170,6 +172,9 @@ export function appendWeekWhy(node, task, props, week) {
     if (!basis) continue;
     const source = el('a', null, basis.label);
     source.href = basis.href;
+    if (basis.applicationId && props.handlers?.onOpenApplication) source.addEventListener('click', event => {
+      event.preventDefault(); props.handlers.onOpenApplication(basis.applicationId);
+    });
     line.append(' ', source);
   }
   node.append(line);
@@ -217,7 +222,7 @@ export function nowCard(model, props) {
     card.append(el('p', 'route-detail', `${filingLabel(next.applicationGoalId)}: ${formatDue(next.actionDue, goal?.closes === next.actionDue ? goal.clock : null)}`));
   }
   if (next.examBeforeApplyFor?.length) {
-    card.append(el('p', 'route-detail', 'Сначала выбери экзамен. Для заявки нужен результат, который принимает вуз.'));
+    card.append(el('p', 'route-detail', 'Сначала проверь, какое подтверждение примет вуз. Если оно уже есть, новый экзамен не нужен.'));
     if (next.priorityDate && next.priorityKind !== 'application-target') {
       const note = next.priorityKind === 'booking' ? 'Дата экзамена, которую ты указал' : 'Примерная дата экзамена';
       card.append(el('p', 'route-detail', `${note}: ${formatDate(next.priorityDate)}`));
@@ -327,7 +332,7 @@ export function levelBlock(model) {
     } else {
       row.append(el('strong', null, `${level.test}`), ' · нужный балл программа не называет');
     }
-    if (!level.scoped && level.current != null && level.target != null && level.recommended) row.append(` · вуз рекомендует ${level.target}`);
+    if (level.targetSource && !level.scoped) row.append(` · ${level.recommended ? 'совет' : 'условие'}: ${level.targetSource}`);
     if (level.daysLeft != null) row.append(` · на сдачу ${level.daysLeft} ${plural(level.daysLeft, 'день', 'дня', 'дней')}`);
     box.append(row);
   }

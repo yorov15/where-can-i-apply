@@ -209,9 +209,9 @@ function pastCard(goal, handlers) {
 }
 
 function goalRow(goal, today, handlers, past) {
-  if (past) return dateRow({ date: past.closes, title: goal.name, note: past.expected ? 'ожидаемая дата прошла' : 'срок прошёл', run: () => handlers.onOpenApplication(goal.id) });
+  if (past) return dateRow({ date: past.closes, title: goal.name, note: past.expected ? 'примерный срок прошёл, проверь новый у программы' : 'срок прошёл', run: () => handlers.onOpenApplication(goal.id) });
   const left = goal.sent ? goal.line : `осталось ${goal.left} ${plural(goal.left, 'дело', 'дела', 'дел')}`;
-  const when = goal.sent ? '' : goal.closes ? `${goal.days === 0 ? 'сегодня' : daysText(goal.days)}${goal.expected ? ' (ожидаемо)' : ''}${goal.clock ? ` · до ${goal.clock} по твоему времени` : ''} · ` : 'срок не назван · ';
+  const when = goal.sent ? '' : goal.closes ? `${goal.days === 0 ? 'сегодня' : daysText(goal.days)}${goal.expected ? ' (примерный срок)' : ''}${goal.clock ? ` · до ${goal.clock} по твоему времени` : ''} · ` : 'срок не назван · ';
   return dateRow({ date: goal.sent ? null : goal.closes, title: goal.name, note: when + left, run: () => handlers.onOpenApplication(goal.id) });
 }
 
@@ -268,10 +268,31 @@ function upcomingWeeks(plan, props, previous) {
 
 function appendDecision(node, { id, decision, reason }, props) {
   const why = el('p', 'route-detail', `Почему: ${reason}`);
-  why.dataset.planDecision = decision?.rule ?? 'plan-rule';
+  if (decision?.rule) why.dataset.planDecision = decision.rule;
   const source = decisionSource(decision, id, props.details?.programs);
-  why.append(' ', link(source.label, source.href, null));
+  const action = link(source.label, source.href, null);
+  if (source.applicationId && props.handlers.onOpenApplication) action.addEventListener('click', event => {
+    event.preventDefault(); props.handlers.onOpenApplication(source.applicationId);
+  });
+  why.append(' ', action);
   node.append(why);
+}
+
+function outsideWeek(rows) {
+  if (!rows?.length) return null;
+  const box = el('section','home-block');
+  box.dataset.weekEssentials = '';
+  box.append(el('h3', null, 'Обязательное вне недели'),
+    el('p', 'route-detail', 'Эти проверки не стоят в делах этой недели. Не добавляем часы или даты. Сначала используй то, что у тебя уже есть.'));
+  const list = el('ul','route-gaps');
+  for (const row of rows) {
+    const item = el('li');
+    item.append(el('strong',null,row.title),
+      el('p','route-detail',`${row.heading}: ${row.hint}`),link('Официальные условия',row.url,null));
+    list.append(item);
+  }
+  box.append(list);
+  return box;
 }
 
 function checkpoints(plan, props) {
@@ -693,7 +714,7 @@ function renderPlan(root, props, model = todayModel(props)) {
     }
     const courses = courseList(personal, props);
     courseFocus = keepCourseDetails(previousCourses, courses);
-    for (const part of [checkpoints(personal, props), courses, weeks?.box, renderFutureReadiness(personal.readiness, today), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
+    for (const part of [checkpoints(personal, props), outsideWeek(personal.essentialOutside), courses, weeks?.box, renderFutureReadiness(personal.readiness, today), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
       if (part) main.append(part);
     }
   }

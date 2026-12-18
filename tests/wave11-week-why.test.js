@@ -39,7 +39,7 @@ test('ответ по заявке опирается на отметку уче
   assert.equal(view(response).code, 'scheduled');
   const got = view(response, { routeState: { statuses: { [goalId]: { status: 'submitted' } } } });
   assert.deepEqual(got.basis, { goalId, status: 'submitted' });
-  assert.match(got.text, /Ты отметил отправку/);
+  assert.match(got.text, /Ты отметил подачу/);
   assert.doesNotMatch(got.text, /ответ пришёл/);
 });
 
