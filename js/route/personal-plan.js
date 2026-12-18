@@ -336,7 +336,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const courseId = library ? createCourse(courses, { id: `course:${step.id}`, kind,
       title: kind === 'exam' ? `Подготовься к ${library.name}` : library.name, goalIds, library }) : null;
     const title = kind === 'exam'
-      ? library ? `Сверь формат и дату: ${library.name}` : `Сверь принимаемый экзамен: ${step.title.replace(/^Сдать /u, '')}`
+      ? exam?.certifiedTargetMet && library ? `Сверь, как приложить результат ${library.name}`
+        : library ? `Сверь формат и дату: ${library.name}` : `Сверь принимаемый экзамен: ${step.title.replace(/^Сдать /u, '')}`
       : kind === 'fees' || kind === 'inquiry' ? asTitle(step, kind) : documentTitle(step, kind, 'full');
     const certificate = kind === 'exam' && [...(profile?.languageTests ?? []), ...(profile?.exams ?? [])]
       .find(({ test }) => test === step.target?.test);
@@ -344,7 +345,9 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       current: certificate?.score, recommended: step.target?.min == null && step.target?.recommendedMin != null };
     const progress = library && kind === 'exam' ? learningContext(library, examInfo) : '';
     const late = exam?.tooLate || exam?.lastDate && exam.lastDate < today;
-    const hint = kind === 'exam' ? [progress, late
+    const hint = kind === 'exam' ? [exam?.certifiedTargetMet ? '' : progress, exam?.certifiedTargetMet
+      ? 'Указанный сертификат достигает записанного порога. Повторять тест по этому порогу не нужно; проверь допустимую дату, способ отправки и полный список условий.'
+      : late
       ? 'По текущему расчёту результат может не успеть. Сверь разрешённую альтернативу или следующий набор до оплаты экзамена.'
       : 'Сверь принимаемый формат, уровень и дату; пробник не заменяет сертификат.'].filter(Boolean).join(' ')
       : TASK_NAMES[kind][1];
@@ -400,7 +403,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       courseId, programIds: goalIds, plannedBy: pickEarlier(lastAllowed, week.end), priorityDate,
       ...(dependsOn.length ? { dependsOn } : {}), hint, url: source,
     }, week === current ? old : [], lastAllowed));
-    if (placed && kind === 'exam' && library && !exam?.expired && !exam?.tooLate
+    if (placed && kind === 'exam' && library && !exam?.certifiedTargetMet && !exam?.expired && !exam?.tooLate
         && (!exam?.lastDate || exam.lastDate >= today)) {
       const advice = mockAdvice(library, { ...examInfo, parts: examInfo.partsUnknown || step.target?.perPart || step.target?.parts,
         knownCertificate: !examInfo.recent });

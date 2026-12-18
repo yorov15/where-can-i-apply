@@ -1,3 +1,5 @@
+import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
+
 // Dates are planning bounds, not promises of seats, score delivery or admission.
 const validDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().slice(0,10) === value;
@@ -9,10 +11,16 @@ export function examPlan({ step, track, state, profile, today, deadline }) {
   const target = step.target?.min ?? step.target?.recommendedMin ?? null;
   const recommended = step.target?.min == null && step.target?.recommendedMin != null;
   const test = step.target?.test;
-  const history = (state.scores?.[code] ?? []).filter(score => score.date <= today && (step.track !== 'toefl' || score.test === test));
+  const history = (state.scores?.[code] ?? []).filter(score => score.date <= today && (!score.test && step.track !== 'toefl' || score.test === test));
   const recent = [...history].sort((a,b) => b.date.localeCompare(a.date))[0];
   const certificate = [...(profile.languageTests ?? []), ...(profile.exams ?? [])].find(score => score.test === test);
   const current = recent?.overall ?? certificate?.score ?? null;
+  const sectionTargets = Object.entries(step.target?.perPart ?? {});
+  // Пробник, другая шкала и общий балл без требуемых секций не закрывают курс.
+  const certifiedTargetMet = Boolean(Number.isFinite(target) && Object.hasOwn(SCORE_LIMITS, test)
+    && !scoreProblem(test, target) && Number.isFinite(certificate?.score) && !scoreProblem(test, certificate.score)
+    && certificate.score >= target && (!step.target?.parts || sectionTargets.length)
+    && sectionTargets.every(([part, minimum]) => Number.isFinite(certificate.parts?.[part]) && certificate.parts[part] >= minimum));
   const format = state.examFormats?.[code] ?? (track.resultDays?.computer ? 'computer' : 'default');
   const historicalScale = test === 'TOEFL_IBT';
   const buffer = state.retakeBuffers?.[code] ?? 0;
@@ -37,7 +45,7 @@ export function examPlan({ step, track, state, profile, today, deadline }) {
   const retakeKnown = track.retakeRule?.minDays != null;
   const canReserveRetake = Boolean(last && latest && last >= today && buffer > 0 && retakeKnown && wait != null
     && (!booked || booked <= last) && buffer >= Math.max(wait,track.retakeRule.minDays));
-  return { code, test, target, recommended, current, gap: current == null || target == null ? null : Math.max(0,target-current),
+  return { code, test, target, recommended, current, certifiedTargetMet, gap: current == null || target == null ? null : Math.max(0,target-current),
     partsUnknown: Boolean(step.target?.parts), recent: recent ?? null, historicalScale, format, buffer, booked, resultDate,
     lastDate: expired ? null : last, latestDate: expired ? null : latest,
     waitDays: wait, expired, tooLate, pastBooking,

@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { documentTitle, schoolTranscriptRequest } from '../js/route/week-task-copy.js';
 import { buildPersonalPlan } from '../js/route/personal-plan.js';
+import { examPlan } from '../js/exams/exam-plan.js';
+import { buildStudyPlan } from '../js/exams/study-plan.js';
 import { examCourse, learningContext } from '../js/exams/course-library.js';
 import { loadRouteState, setStudyHours } from '../js/route/route-state.js';
 
@@ -61,4 +63,23 @@ test('указанный балл, проба, шкала и порог не с�
   const jlpt = examCourse({ target: { test: 'JLPT' } });
   assert.match(learningContext(jlpt, { test: 'JLPT', current:3, target:4 }), /N3 → порог программы N2/);
   assert.equal(learningContext(jlpt, { test: 'JLPT', current:3, target:4.5 }), '');
+});
+
+test('достаточный настоящий сертификат не запускает курс вместо загрузки; пробник и непроверенные части не закрывают его', () => {
+  const step = { id: 'test:ielts', kind: 'test', track: 'ielts', title: 'Подготовить сертификат IELTS',
+    target: { test: 'IELTS', min: 6.5 }, programIds: ['a'] };
+  const track = { name: 'IELTS Academic', parts: [{ code: 'W', name: 'Writing' }], weekTemplates: [{ id: 'w', part: 'W' }] };
+  const profile = { languageTests: [{ test: 'IELTS', score: 7 }] };
+  const state = { ...options.routeState, scores: { ielts: [{ date: today, overall: 7, test: 'IELTS' }] } };
+  const planned = (step, profile) => examPlan({ step, profile, state, today, track, deadline });
+  const great = planned(step, profile);
+  assert.equal(great.certifiedTargetMet, true);
+  assert.equal(planned(step, {}).certifiedTargetMet, false);
+  assert.equal(planned({ ...step, target: { ...step.target, parts: true } }, profile).certifiedTargetMet, false);
+  const study = buildStudyPlan({ steps: [step], plans: { [step.id]: great }, today, state, tracks: { ielts: track } });
+  assert.equal(study.active.length, 0);
+  const personal = buildPersonalPlan({ ...options, route: { goals: [goals[0]], steps: [step] }, study, examPlans: { [step.id]: great } });
+  const tasks = personal.weeks.flatMap(({ tasks }) => tasks);
+  assert.ok(tasks.some(({ title }) => title === 'Сверь, как приложить результат IELTS Academic'));
+  assert.ok(!tasks.some(({ kind }) => ['practice','mock'].includes(kind)));
 });
