@@ -10,7 +10,9 @@ import { testName } from '../catalog/wording.js';
 import { formatDate, daysBetween, nextIntakeLine, displayTitle } from '../lib/format.js';
 import { deadlineState } from '../lib/deadline.js';
 import { money } from '../catalog/cost.js';
+import { hasActionTitle, isTask, isTaskForGoal } from '../lib/goal-status.js';
 
+export { isTask } from '../lib/goal-status.js';
 export { ROUTE_STATE_KEY, ROUTE_VERSION, loadRouteState, saveRouteState, setGoal, setGoals,
   toggleStep, clearProgress, exportState, importState, isDone } from './route-state.js';
 import { isDone } from './route-state.js';
@@ -317,13 +319,13 @@ function moneySteps({ program, conditions, page }) {
     links: [...sourceLink('Где вуз пишет о взносе', condition.fee.source), ...pageLinks(page)] }));
   const info = all.filter((condition) => !paid.includes(condition));
   if (info.length === 1) steps.push({ ...makeStep(program, { phase: 'money', kind: 'fee', title: info[0].ru }),
-    title: MONEY_INFO_TITLE, detail: info[0].ru, links: pageLinks(page) });
+    title: MONEY_INFO_TITLE, detail: info[0].ru, referenceOnly: true, links: pageLinks(page) });
   if (info.length > 1) {
     const legacyIds = info.map((condition) => makeStep(program, { phase: 'money', kind: 'fee', title: condition.ru }).id);
     steps.push({ id: `${program.id}:fee:${hash('money-info')}`, phase: 'money', kind: 'fee',
       title: MONEY_INFO_TITLE, sourceTitle: MONEY_INFO_TITLE,
       detail: info.map((condition) => `• ${condition.ru}`).join('\n'),
-      due: null, track: null, legacyIds, mergedTexts: info.map((condition) => condition.ru), links: pageLinks(page) });
+      due: null, track: null, referenceOnly: true, legacyIds, mergedTexts: info.map((condition) => condition.ru), links: pageLinks(page) });
   }
   return steps;
 }
@@ -415,25 +417,15 @@ function deadlineOf(program, today) {
 // и на место дел программы, когда больше в ней делать нечего.
 // Берём явные действия. Описательные условия остаются в полном маршруте,
 // экзамен на месяцы нельзя выдавать за дело на ближайшую неделю.
-const WEEK_ACTION = /^(?:Уточнить|Запросить|Подготовить|Заказать|Получить|Попросить|Заполнить|Загрузить|Приложить|Оплатить|Проверить|Связаться|Отправить|Перевести|Собрать|Зарегистрироваться|Написать|Подписать|Описать|Скачать|Выбрать)(?:\s|$)/u;
 // Вузы часто называют документ без глагола («Личное эссе», «Две рекомендации»).
 // Если действий с документами у программы нет, берём такие: иначе программа с
 // ближайшим сроком молчала бы, а «Сейчас» показывало дело далёкой.
 // Кроме того, что делать рано, необязательно или не бумага.
 const NOT_NOW = /необязательн|нельзя|только для зачисленных|по запросу|только если|^Если\s|^Результат|^Сертификат/iu;
 
-const isAction = (step) => WEEK_ACTION.test(step.title)
-  && (!step.sourceTitle || step.sourceTitle === step.title || WEEK_ACTION.test(step.sourceTitle));
-// «Экзамен можно не сдавать», «школа может дослать» — это сведения, а не дела:
-// с кнопкой «Готово» на Главной они читаются как задание.
-const INFO = /необязательн|не обязательн|не нужн|не требу|по желанию|(?<![а-яё])(?:можно|может|могут)\s+(?:дополнительно\s+|вообще\s+)?(?:не\s|дослать|запросить|потребовать|попросить|понадобиться)/iu;
-const isNamedDocument = (step) => step.kind === 'document' && !NOT_NOW.test(step.title) && !NOT_NOW.test(step.sourceTitle ?? '')
-  && !INFO.test(displayTitle(step));
-
-// Что можно ставить на Главную как дело. Обходные пути (inquiry без глагола)
-// и сведения остаются в полном плане.
-export const isTask = (step) => step.phase !== 'after' && (WEEK_ACTION.test(step.title)
-  || (step.kind !== 'inquiry' && !(step.kind === 'document' && INFO.test(displayTitle(step)))));
+const isAction = (step) => hasActionTitle(step.title)
+  && (!step.sourceTitle || step.sourceTitle === step.title || hasActionTitle(step.sourceTitle));
+const isNamedDocument = (step) => step.kind === 'document' && !NOT_NOW.test(step.title) && !NOT_NOW.test(step.sourceTitle ?? '');
 
 // goals — только те, куда заявка ещё не подана.
 export function weekOf(steps, goals, today = null) {
@@ -441,11 +433,11 @@ export function weekOf(steps, goals, today = null) {
   const ordered = [...goals].sort((a, b) => closesOf(a).localeCompare(closesOf(b)));
   const byPhase = (a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase);
   const soon = (step) => step.due && today && daysBetween(today, step.due) >= 0 && daysBetween(today, step.due) <= SOON_DAYS;
-  const open = steps.filter((step) => !step.done);
+  const open = steps.filter((step) => !step.done && isTask(step));
   const week = new Set();
   ordered.forEach((goal, order) => {
     // У маршрута одной программы programIds нет: все шаги её.
-    const own = open.filter((step) => !step.programIds || step.programIds.includes(goal.id));
+    const own = open.filter((step) => !step.programIds || isTaskForGoal(step, goal.id));
     const paper = own.filter((step) => step.kind !== 'apply' && step.kind !== 'test' && step.phase !== 'after');
     const actions = paper.filter(isAction);
     const named = actions.some((step) => step.kind === 'document') ? [] : paper.filter(isNamedDocument);

@@ -4,7 +4,7 @@ import { buildRoute, weekOf } from './route.js';
 import { isDone } from './route-state.js';
 import { taskKey } from '../catalog/plan.js';
 import { testName } from '../catalog/wording.js';
-import { isSent, statusOf } from '../lib/goal-status.js';
+import { isSent, isTask, statusOf } from '../lib/goal-status.js';
 
 const TRACK = { IELTS: 'ielts', TOEFL_IBT: 'toefl', TOEFL_IBT_2026: 'toefl', SAT: 'sat', ACT: 'act', DUOLINGO: 'duolingo', HSK: 'hsk', TOPIK: 'topik' };
 const TEST = { ielts: 'IELTS', toefl: 'TOEFL_IBT_2026', sat: 'SAT', act: 'ACT', duolingo: 'DUOLINGO', hsk: 'HSK', topik: 'TOPIK' };
@@ -57,8 +57,15 @@ export function buildCombinedRoute({ contexts = [], profile, today, tracks = {},
       // и все такие документы делили одну галочку. Её отметка переносится.
       if (original.kind === 'document' && !doc && original.sourceTitle && original.sourceTitle !== original.title) legacyIds.push(`doc:text-${hash('Проверить требование к документу')}`);
       const same = shared.get(id);
-      if (same) { same.members.push(member); same.legacyIds.push(...legacyIds); same.links = [...(same.links ?? []), ...(original.links ?? [])]; }
-      else shared.set(id, { ...original, id, members: [member], legacyIds });
+      // Одинаковая бумага может быть нужна одной программе и лишь предложена другой.
+      // Галочка остаётся общей, но в счёт попадают только цели с делом.
+      const taskProgramIds = original.kind === 'document' ? (isTask(original) ? [program.id] : []) : null;
+      if (same) {
+        same.members.push(member);
+        same.legacyIds.push(...legacyIds);
+        same.links = [...(same.links ?? []), ...(original.links ?? [])];
+        if (taskProgramIds) same.taskProgramIds.push(...taskProgramIds);
+      } else shared.set(id, { ...original, id, members: [member], legacyIds, ...(taskProgramIds ? { taskProgramIds } : {}) });
     }
   }
   for (const entry of exams) {
@@ -93,6 +100,7 @@ export function buildCombinedRoute({ contexts = [], profile, today, tracks = {},
   }
   const steps = [...shared.values()].map(step => ({ ...step,
     programIds: uniq(step.members.map(member => member.programId)),
+    ...(step.taskProgramIds ? { taskProgramIds: uniq(step.taskProgramIds) } : {}),
     legacyIds: uniq(step.legacyIds),
     links: [...new Map((step.links ?? []).map(link => [link.url, link])).values()],
     done: isDone(state, step.id) || step.legacyIds.some(id => isDone(state, id)),

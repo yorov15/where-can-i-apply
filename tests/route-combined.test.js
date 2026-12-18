@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { buildCombinedRoute } from '../js/route/route-combined.js';
 import { loadRouteState, toggleStep, reconcileProgress } from '../js/route/route-state.js';
 import { taskKey } from '../js/catalog/plan.js';
+import { scheduleRoute } from '../js/catalog/agenda.js';
+import { goalProgress } from '../js/lib/goal-status.js';
 const today = '2026-10-27';
 const profile = { citizenship: 'TJ', schoolCountry: 'TJ', schoolYears: 11, graduationYear: 2027,
   birthDate: '2008-08-09', gpa: { value: 4.8, scale: 'TJ_5' }, languageTests: [{ test: 'IELTS', score: 6 }], exams: [] };
@@ -106,6 +108,34 @@ test('unverified preparation references remain separate from confirmed shared ex
   const route = build([a, b]);
   assert.deepEqual(route.steps.find(step => step.id === 'test:ielts').programIds, ['confirmed']);
   assert.ok(route.steps.some(step => step.referenceOnly && step.programIds.includes('reference')));
+});
+
+test('одинаковый заголовок не переносит обязательность документа между программами', () => {
+  const groups = [
+    ['harvard-college', 'duke-kunshan', 'Результаты SAT или ACT'],
+    ['tufts-university', 'uc-berkeley', 'Рекомендательные письма'],
+  ];
+  for (const [requiredId, optionalId, title] of groups) {
+    const contexts = [requiredId, optionalId].map((id, index) => {
+      const program = JSON.parse(readFileSync(new URL(`../data/programs/${id}.json`, import.meta.url), 'utf8'));
+      program.deadline = { closes: index === 0 ? '2027-02-10' : '2026-12-10', confidence: 'confirmed' };
+      return { program, conditions: program.textConditions };
+    });
+    const alone = build([contexts[0]]).steps.find(step => step.title === title);
+    assert.ok(alone, title);
+    for (const order of [contexts, [...contexts].reverse()]) {
+      const route = build(order);
+      const row = route.steps.find(step => step.title === title);
+      assert.equal(row.id, alone.id, 'Общая галочка не меняет id.');
+      assert.deepEqual([...row.programIds].sort(), [requiredId, optionalId].sort(), 'Справка остаётся доступна обеим целям.');
+      assert.equal(goalProgress(route, requiredId).missing.some(step => step.id === row.id), true, requiredId);
+      assert.equal(goalProgress(route, optionalId).missing.some(step => step.id === row.id), false, optionalId);
+      assert.equal(scheduleRoute(route, {}, {}, today).steps.find(step => step.id === row.id).due, '2027-02-10');
+      const marked = build(order, toggleStep(empty(), alone.id, today));
+      assert.equal(goalProgress(marked, requiredId).missing.some(step => step.id === row.id), false, requiredId);
+      assert.equal(goalProgress(marked, optionalId).done, goalProgress(route, optionalId).done, optionalId);
+    }
+  }
 });
 
 test('a recommended score never raises a hard minimum for another goal', () => {

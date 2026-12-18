@@ -48,7 +48,7 @@ const shift = (day,days) => new Date(Date.parse(`${day}T00:00:00Z`)+days*8640000
 // never be presented as separately announced document or payment deadlines.
 export function scheduleRoute(route, plans, documents, today) {
   const steps=route.steps.map(step => {
-    const goals=route.goals.filter(goal=>step.programIds.includes(goal.id) && validDay(goal.deadline.closes) && goal.deadline.closes>=today)
+    const goals=route.goals.filter(goal=>(step.taskProgramIds??step.programIds).includes(goal.id) && validDay(goal.deadline.closes) && goal.deadline.closes>=today)
       .sort((a,b)=>a.deadline.closes.localeCompare(b.deadline.closes));
     const goal=goals[0], closes=goal?.deadline.closes;
     const expected=goal?.deadline.confidence!=='confirmed';

@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { goalProgress } from '../js/lib/goal-status.js';
+import { emptyProfile } from '../js/profile/profile.js';
+import { buildCombinedRoute } from '../js/route/route-combined.js';
+import { homePlan } from '../js/today/home.js';
 import { todayModel } from '../js/today/today-view.js';
 
 const today = '2026-10-27';
@@ -81,4 +86,86 @@ test('empty week still shows the three nearest goal steps by due date', () => {
   assert.deepEqual(model.upcoming.map(step => step.id), ['ask', 'money', 'docs']);
   assert.equal(model.openSteps, 4);
   assert.deepEqual(todayModel({ route: null, today }).upcoming, []);
+});
+
+test('«осталось дел» считает действия, а не справку, даже если её уже отметили', () => {
+  const context = {
+    program: { id: 'a', deadline: { closes: '2027-01-14', confidence: 'confirmed' },
+      eligibility: { language: { anyOf: [{ test: 'IELTS', min: 6.5 }] } } },
+    prepared: { tests: ['sat'] },
+    conditions: [
+      { kind: 'workaround', ru: 'Вуз допускает эквивалентный диплом.' },
+      { kind: 'documents', ru: 'Копия паспорта' },
+      { kind: 'documents', ru: 'Дополнительные сертификаты по желанию.' },
+      { kind: 'documents', ru: 'Итоговый табель только для зачисленных.' },
+      { kind: 'money', ru: 'Обучение покрывает стипендия.' },
+      { kind: 'money', ru: 'Плата за подачу — 25 долларов.', fee: { amount: 25, currency: 'USD' } },
+    ],
+  };
+  const modelOf = (state) => {
+    const route = buildCombinedRoute({ contexts: [context], profile: emptyProfile(), today, state, tracks: { sat: { name: 'SAT' } } });
+    return { route, model: todayModel({ route, today }) };
+  };
+  const { route, model } = modelOf();
+  const reference = route.steps.find(step => step.title.startsWith('Разобраться с деньгами'));
+  const passport = route.steps.find(step => step.title === 'Копия паспорта');
+  assert.ok(reference && passport && route.steps.some(step => step.referenceOnly && step.track === 'sat'));
+  assert.equal(model.goals[0].left, 4); // IELTS, паспорт, взнос, подача.
+  assert.equal(model.openSteps, 3); // Без подачи; ей выделен отдельный срок.
+  const next = modelOf({ done: { [reference.id]: today, [passport.id]: today } });
+  const progress = goalProgress(next.route, 'a');
+  assert.deepEqual([progress.done, progress.total], [1, 4]);
+  assert.equal(next.model.goals[0].left, 3);
+});
+
+test('закрытая или неназванная подача не становится делом; справка не мешает закончить подготовку', () => {
+  const contexts = ['2027-01-14', '2026-09-01', null].map((closes, i) => ({
+    program: { id: `p${i}`, deadline: { closes, confidence: 'confirmed' } },
+    conditions: [
+      { kind: 'documents', ru: 'Итоговый табель только для зачисленных.' },
+      { kind: 'money', ru: 'Взноса за подачу нет.', fee: { amount: 0, currency: 'USD' } },
+    ],
+  }));
+  const route = buildCombinedRoute({ contexts, profile: emptyProfile(), today });
+  const model = todayModel({ route, today });
+  assert.deepEqual(model.goals.map(goal => [goal.id, goal.left]), [['p0', 1], ['p1', 0], ['p2', 0]]);
+  assert.equal(homePlan(model, { route, today }).finish?.id, 'p0');
+});
+
+test('«осталось дел» учитывает оговорку даже за коротким заголовком, но сохраняет обязательную часть', () => {
+  const cases = [
+    ['colgate-university', 'Собеседование через InitialView или Vericant', false],
+    ['duke-kunshan', 'Результаты SAT или ACT — необязательно', false],
+    ['duke-kunshan', 'Дополнительная рекомендация', false],
+    ['duke-kunshan', 'Видео-дополнение', false],
+    ['hufs', 'Справка о корейском языке', false],
+    ['hufs', 'Справка об английском языке', false],
+    ['anu', 'Официальное удостоверение личности', false],
+    ['utoronto-pearson', 'После подачи заявки загрузи полные транскрипты', false],
+    ['bryn-mawr-college', 'Форма Declaration of Finances', false],
+    ['uc-berkeley', 'Результаты внешних экзаменов и квалификаций', false],
+    ['uc-berkeley', 'Рекомендательные письма: отдельным абитуриентам', false],
+    ['toronto', 'Другие документы по запросу', false],
+    ['vilnius', 'Прочие документы (по запросу)', false],
+    ['lmu', 'При подаче в International Office экспертные заключения', false],
+    ['duke-kunshan', 'Эссе: одно общее эссе Common App и два эссе', true],
+    ['ewha', 'Отчёты или сертификаты о сдаче языкового теста', true],
+    ['nyu-shanghai', 'Одна рекомендация от учителя', true],
+    ['kyoto-iup', 'Решить, прикладывать ли подтверждения достижений', true],
+    ['tufts-university', 'Если просишь помощь по нужде — один из двух документов', true],
+    ['konkuk', 'Портфолио — только для поступающих', true],
+    ['yonsei', 'Аттестат о среднем образовании или справка об ожидаемом выпуске', true],
+    ['davidson-college', 'Financial Verification Form обязаны подать', true],
+  ];
+  const contexts = [...new Set(cases.map(([id]) => id))].map((id) => {
+    const program = JSON.parse(readFileSync(new URL(`../data/programs/${id}.json`, import.meta.url), 'utf8'));
+    return { program, conditions: program.textConditions };
+  });
+  const route = buildCombinedRoute({ contexts, profile: emptyProfile(), today });
+  const results = cases.map(([goal, title]) => {
+    const step = route.steps.find((step) => step.programIds.includes(goal) && step.sourceTitle?.startsWith(title));
+    assert.ok(step, title); // Условие осталось доступно в маршруте.
+    return [goal, title, goalProgress(route, goal).missing.some((item) => item.id === step.id)];
+  });
+  assert.deepEqual(results, cases);
 });

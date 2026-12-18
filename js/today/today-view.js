@@ -4,7 +4,7 @@
 // (exam-plan.js). Здесь только выбор того, что показать первым.
 import { formatDate, plural, daysBetween, displayTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { GOAL_STATUSES, statusOf, isSent, goalProgress, progressLine } from '../lib/goal-status.js';
+import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/portfolio-view.js';
 import { applicationActions } from '../application/application.js';
 import { pendingPractice } from '../portfolio/portfolio-learning.js';
@@ -59,7 +59,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
   // у цели есть дела со сроками (документы, деньги, вопросы вузу), просто
   // ни одно не попало в неделю. Показываем три ближайших по сроку.
   const byDue = (route?.steps ?? [])
-    .filter(step => !step.done && step.kind !== 'apply')
+    .filter(step => !step.done && step.kind !== 'apply' && isTask(step))
     .map((step, order) => ({ step, order }))
     .sort((a, b) => (a.step.due ?? '9999').localeCompare(b.step.due ?? '9999') || a.order - b.order)
     .map(item => item.step);
@@ -78,7 +78,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
 
   return {
     upcoming, queue, goals, steps: byDue,
-    openSteps: (route?.steps ?? []).filter(step => !step.done && step.kind !== 'apply').length,
+    openSteps: byDue.length,
     offerActions:applicationActions(routeState,today),
     nearest,
     daysToNearest: nearest ? daysBetween(today, nearest.deadline.closes) : null,
@@ -149,7 +149,7 @@ export function nowCard(model, props) {
   if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
   if(step?.kind==='apply'){
     // «Подать заявку» не должно читаться так, будто документы уже не нужны.
-    const left=props.route.steps.filter(item=>!item.done&&item.phase==='docs'&&item.programIds?.some(id=>step.programIds?.includes(id))).length;
+    const left=props.route.steps.filter(item=>!item.done&&item.phase==='docs'&&step.programIds?.some(id=>isTaskForGoal(item,id))).length;
     if(left)card.append(el('p','route-detail',`Сначала собери документы: не отмечено ${left}. Они в «Плане».`));
   }
   const how=step?howBlock(step):null;
