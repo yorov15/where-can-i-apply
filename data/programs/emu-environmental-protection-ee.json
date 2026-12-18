@@ -1,0 +1,121 @@
+{
+  "id": "emu-environmental-protection-ee",
+  "status": "published",
+  "name": {
+    "ru": "Эстонский университет естественных наук — охрана окружающей среды на эстонском",
+    "orig": "Estonian University of Life Sciences — Keskkonnakaitse"
+  },
+  "hostCountry": "EE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Бесплатное обучение на эстонском при полной нагрузке и сохранённом праве на бесплатное место. Жильё, поездка и подготовка не покрываются."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "eesti keele oskus vähemalt B2 tasemel"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Очные места на эстонских программах бесплатны, если не исчерпано право на бесплатное обучение.",
+      "evidence": "Õpingute alustamine ülikooli eesti õppekeelega õppekavadel täiskoormusega on üldjuhul tasuta",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Вуз объявил новый набор в июне 2027. Приложи заключение ENIC/NARIC к сроку подачи 1 июля, не откладывай признание аттестата.",
+      "evidence": "hinnang peab ülikoolini jõudma hiljemalt avalduste esitamise tähtajaks (1. juuli).",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Программа открывает набор на 2027 год.",
+      "evidence": "Uus vastuvõtt algab 2027. aasta juunis",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата запроси заключение ENIC/NARIC заранее: оно должно подтвердить доступ к следующей ступени образования в Эстонии.",
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis.",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди эстонский не ниже B2; сверяй срок действия и список принимаемых документов.",
+      "evidence": "eesti keele oskus vähemalt B2 tasemel",
+      "field": "language"
+    },
+    {
+      "kind": "note",
+      "ru": "Профиль объединяет экологию и природоохранные решения.",
+      "evidence": "Keskkonnakaitse",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-07-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.emu.ee/keskkonnakaitse",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Estonian University of Life Sciences"
+    }
+  },
+  "source": {
+    "url": "https://www.emu.ee/keskkonnakaitse",
+    "pages": [
+      {
+        "url": "https://www.emu.ee/keskkonnakaitse",
+        "contentHash": "sha256:b97bf0466fe8ef178590c88a7eee950421fc2dc106f917d16aed8e09980e0d44"
+      },
+      {
+        "url": "https://www.emu.ee/kandideerimine-bakalaureuse-ehitusinseneri-loomaarsti-ja-rakenduskorgharidusoppesse",
+        "contentHash": "sha256:f13475b2169fb70da723887e55972a47973f089854d106c9993ddcd72baf5e3c"
+      },
+      {
+        "url": "https://www.emu.ee/node/1444",
+        "contentHash": "sha256:819549669b87a52ffd1907bb3b5c4bbdfedbe0c716ba540451608965f9af32e7"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b9f78e3fd27e9b820d296fcdbcc56b597e12b6d7a33b9df4ce92f08bea97f9de",
+    "age": "sha256:b9f78e3fd27e9b820d296fcdbcc56b597e12b6d7a33b9df4ce92f08bea97f9de",
+    "gpa": "sha256:b9f78e3fd27e9b820d296fcdbcc56b597e12b6d7a33b9df4ce92f08bea97f9de"
+  }
+}

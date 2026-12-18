@@ -1,0 +1,129 @@
+{
+  "id": "helsinki-agricultural-economics-fi",
+  "status": "published",
+  "name": {
+    "ru": "Хельсинкский университет — экологическая и сельскохозяйственная экономика на финском",
+    "orig": "University of Helsinki — Environmental and Agricultural Economics"
+  },
+  "hostCountry": "FI",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business",
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Платы за обучение нет на выбранной программе. Сбор за подачу, проживание, проезд и языковую подготовку университет не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Jos olet suorittanut ulkomailla koulutuksen, joka kyseisessä maassa antaa kelpoisuuden kanditasoa vastaaviin korkeakouluopintoihin"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Jos olet suorittanut ulkomailla koulutuksen, joka kyseisessä maassa antaa kelpoisuuden kanditasoa vastaaviin korkeakouluopintoihin"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Language of instruction in the programme is Finnish."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Финно- и шведскоязычные программы не берут плату за обучение.",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в весенний общий набор до 23 марта 2027, 15:00 по Финляндии.",
+      "evidence": "Ends: 23 Mar 2027 at 15:00 (UTC+02:00)",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Смотри требование к финскому для самой программы, не только общий перечень языков карточки.",
+      "evidence": "Language of instruction in the programme is Finnish.",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи эквивалентный аттестат, который даёт право поступать на бакалавриат в стране выдачи.",
+      "evidence": "Jos olet suorittanut ulkomailla koulutuksen, joka kyseisessä maassa antaa kelpoisuuden kanditasoa vastaaviin korkeakouluopintoihin",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Это отдельный бакалавриат по экономике природопользования и сельского хозяйства.",
+      "evidence": "Environmental and Agricultural Economics | Bachelor's Programme",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для поступающих вне ЕС, ЕЭЗ и Швейцарии общий сбор за подачу — 100 евро, если нет основания для освобождения.",
+      "evidence": "Applicants from outside the EU/EEA or Switzerland also need to pay the €100 application fee",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-09",
+    "closes": "2027-03-23",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-03-23T15:00:00+02:00",
+    "closesEvidence": "Ends: 23 Mar 2027 at 15:00 (UTC+02:00)",
+    "closesSource": "https://www.helsinki.fi/en/degree-programmes/environmental-and-agricultural-economics-bachelors-programme"
+  },
+  "applyUrl": "https://www.helsinki.fi/en/degree-programmes/environmental-and-agricultural-economics-bachelors-programme",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Helsinki"
+    }
+  },
+  "source": {
+    "url": "https://www.helsinki.fi/en/degree-programmes/environmental-and-agricultural-economics-bachelors-programme",
+    "pages": [
+      {
+        "url": "https://www.helsinki.fi/en/degree-programmes/environmental-and-agricultural-economics-bachelors-programme",
+        "contentHash": "sha256:1a78b4a790f0b342d5f43479f7602b5dd17afe08be88f54021e1c98c784c64ed"
+      },
+      {
+        "url": "https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/yhteishaku/hae-yhteishaun-kandiohjelmiin/hakukelpoisuus-yhteishaun-kandiohjelmissa",
+        "contentHash": "sha256:5fbfda2d5d3f2078ffbde9c80481922ff5afffc64fcacfae6eec2a9b3191130a"
+      },
+      {
+        "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+        "contentHash": "sha256:5d7abf7183cfa02b15861c7a2ea50c84cf07fe27b1b40faea760563b4d2d3a76"
+      },
+      {
+        "url": "https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/yhteishaku/hae-yhteishaun-kandiohjelmiin",
+        "contentHash": "sha256:e0e95184228fba52231447f5fbdfd2f9798c44058038124de3da3effab83d57e"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:3fbc1378ca2b30e4d5bcc1bf1b588804b4d406f55637edc778ca59cfd0e199a5",
+    "age": "sha256:3fbc1378ca2b30e4d5bcc1bf1b588804b4d406f55637edc778ca59cfd0e199a5",
+    "gpa": "sha256:3fbc1378ca2b30e4d5bcc1bf1b588804b4d406f55637edc778ca59cfd0e199a5"
+  }
+}

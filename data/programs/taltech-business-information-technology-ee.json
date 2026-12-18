@@ -1,0 +1,137 @@
+{
+  "id": "taltech-business-information-technology-ee",
+  "status": "published",
+  "name": {
+    "ru": "TalTech — бизнес-информатика на эстонском",
+    "orig": "TalTech — Äriinfotehnoloogia"
+  },
+  "hostCountry": "EE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs",
+    "business"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Бесплатное очное обучение на эстонском с нормативной нагрузкой. Жильё, поездка и подготовка не покрываются."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "All persons with secondary education or an equivalent qualification have an equal right to apply for studies at the university."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "issued by the Estonian ENIC/NARIC Centre confirming that the qualification corresponds to secondary education acquired in Estonia or an equivalent qualification"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "issued by the Estonian ENIC/NARIC Centre confirming that the qualification corresponds to secondary education acquired in Estonia or an equivalent qualification"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "A foreign applicant who wishes to enrol in a study programme taught in Estonian shall provide a certificate attesting to his or her proficiency in Estonian at a level of at least B2."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Учёба бесплатна при зачислении на очную эстонскоязычную программу и выполнении нормативной нагрузки.",
+      "evidence": "who has been matriculated for full-time study in a study programme taught in Estonian and who cumulatively completes the required study volume for each semester",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявление через SAIS до 5 июля 2027, 12:00 по Эстонии. Не путай с отдельным календарём англоязычного приёма.",
+      "evidence": "1. märts - 5. juuli 2027 kell 12:00",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Приложи сертификат эстонского не ниже B2, если поступаешь как иностранный абитуриент.",
+      "evidence": "A foreign applicant who wishes to enrol in a study programme taught in Estonian shall provide a certificate attesting to his or her proficiency in Estonian at a level of at least B2.",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата приложи заключение эстонского ENIC/NARIC об эквивалентности среднего образования.",
+      "evidence": "issued by the Estonian ENIC/NARIC Centre confirming that the qualification corresponds to secondary education acquired in Estonia or an equivalent qualification",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Если нет нужных эстонских госэкзаменов, конкурс идёт по вступительным по математике и эстонскому. Проверь, на какие экзамены нужно записаться.",
+      "evidence": "Välisriigis keskhariduse omandanutel toimub konkurss matemaatika ja eesti keele sisseastumiskatse tulemuste alusel juhul, kui nad ei ole sooritanud vajalikke Eesti riigieksameid.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В программе соединены информатика и управление бизнесом.",
+      "evidence": "Äriinfotehnoloogia",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-01",
+    "closes": "2027-07-05",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-07-05T12:00:00+03:00",
+    "closesEvidence": "1. märts - 5. juuli 2027 kell 12:00",
+    "closesSource": "https://taltech.ee/sisseastuja/sisseastumine-ja-bakalaureuseoppe-vastuvott"
+  },
+  "applyUrl": "https://taltech.ee/sisseastuja/bakalaureuseoppe-erialad/ariinfotehnoloogia",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Tallinn University of Technology"
+    }
+  },
+  "source": {
+    "url": "https://taltech.ee/sisseastuja/bakalaureuseoppe-erialad/ariinfotehnoloogia",
+    "pages": [
+      {
+        "url": "https://taltech.ee/sisseastuja/bakalaureuseoppe-erialad/ariinfotehnoloogia",
+        "contentHash": "sha256:8809ea91fd7b9512bf0ddfdec421ba888ae69dfd027832ff5a6d2aa70fd7d03f"
+      },
+      {
+        "url": "https://oigusaktid.taltech.ee/en/requirements-for-the-admission-to-the-first-and-second-level-of-studies-at-tallinn-university-of-technology/",
+        "contentHash": "sha256:0dc9d1bfcf3008b7e26fda4601a9b852ee69fc2049586b7d43a7b040ae16a699"
+      },
+      {
+        "url": "https://oigusaktid.taltech.ee/i-ja-ii-astme-tasemeoppe-vastuvotukalender-ylejargmisel_oppeaastaks/",
+        "contentHash": "sha256:a4abb82efe300788161579a1b07a1b251317c6a36b7d4efce51c667f6e89a2b8"
+      },
+      {
+        "url": "https://taltech.ee/sisseastuja/sisseastumine-ja-bakalaureuseoppe-vastuvott",
+        "contentHash": "sha256:5015f8014c26ee769da8d95a4f1fc3765d67c9d0dcfc76a24f893682c3343b62"
+      },
+      {
+        "url": "https://oigusaktid.taltech.ee/en/academic-policies/",
+        "contentHash": "sha256:b3de1d52d5bcc21e29add30059926e3ac73fba38b9131be7d646587f35ee2cb8"
+      },
+      {
+        "url": "https://oigusaktid.taltech.ee/en/tuition-fees-for-first-and-second-cycle-students-and-external-students-in-degree-programmes-in-the-academic-year/",
+        "contentHash": "sha256:deface1ab339020dabbb30e9c344ade6e4cf5de533e7fc59b851e3620cefa246"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:59a9a27f3b5d741d50bd36e3e99820c5a0335c0f7e843b5ac4ce4c31ad0f44c2",
+    "age": "sha256:59a9a27f3b5d741d50bd36e3e99820c5a0335c0f7e843b5ac4ce4c31ad0f44c2",
+    "gpa": "sha256:59a9a27f3b5d741d50bd36e3e99820c5a0335c0f7e843b5ac4ce4c31ad0f44c2"
+  }
+}

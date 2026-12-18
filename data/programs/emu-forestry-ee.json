@@ -1,0 +1,121 @@
+{
+  "id": "emu-forestry-ee",
+  "status": "published",
+  "name": {
+    "ru": "Эстонский университет естественных наук — лесное хозяйство на эстонском",
+    "orig": "Estonian University of Life Sciences — Metsandus"
+  },
+  "hostCountry": "EE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Бесплатное обучение на эстонском при полной нагрузке и сохранённом праве на бесплатное место. Жильё, поездка и подготовка не покрываются."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "eesti keele oskus vähemalt B2 tasemel"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Очные места на эстонских программах бесплатны, если не исчерпано право на бесплатное обучение.",
+      "evidence": "Õpingute alustamine ülikooli eesti õppekeelega õppekavadel täiskoormusega on üldjuhul tasuta",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Вуз объявил новый набор в июне 2027. Приложи заключение ENIC/NARIC к сроку подачи 1 июля, не откладывай признание аттестата.",
+      "evidence": "hinnang peab ülikoolini jõudma hiljemalt avalduste esitamise tähtajaks (1. juuli).",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Программа открывает набор на 2027 год.",
+      "evidence": "Uus vastuvõtt algab 2027. aasta juunis",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата запроси заключение ENIC/NARIC заранее: оно должно подтвердить доступ к следующей ступени образования в Эстонии.",
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis.",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди эстонский не ниже B2; сверяй срок действия и список принимаемых документов.",
+      "evidence": "eesti keele oskus vähemalt B2 tasemel",
+      "field": "language"
+    },
+    {
+      "kind": "note",
+      "ru": "Профиль охватывает управление лесами, их охрану и использование ресурсов.",
+      "evidence": "Metsandus",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-07-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.emu.ee/metsandus",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Estonian University of Life Sciences"
+    }
+  },
+  "source": {
+    "url": "https://www.emu.ee/metsandus",
+    "pages": [
+      {
+        "url": "https://www.emu.ee/metsandus",
+        "contentHash": "sha256:3f8a5b2259e02986327eaf84914a0c957b614cc5c54703433defa1d7a050980c"
+      },
+      {
+        "url": "https://www.emu.ee/kandideerimine-bakalaureuse-ehitusinseneri-loomaarsti-ja-rakenduskorgharidusoppesse",
+        "contentHash": "sha256:f13475b2169fb70da723887e55972a47973f089854d106c9993ddcd72baf5e3c"
+      },
+      {
+        "url": "https://www.emu.ee/node/1444",
+        "contentHash": "sha256:819549669b87a52ffd1907bb3b5c4bbdfedbe0c716ba540451608965f9af32e7"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:609b25e99859fda04563c5ba4dd311d3bb5796f484516f72cdb22490f76ce9f0",
+    "age": "sha256:609b25e99859fda04563c5ba4dd311d3bb5796f484516f72cdb22490f76ce9f0",
+    "gpa": "sha256:609b25e99859fda04563c5ba4dd311d3bb5796f484516f72cdb22490f76ce9f0"
+  }
+}

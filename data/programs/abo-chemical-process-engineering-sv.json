@@ -1,0 +1,133 @@
+{
+  "id": "abo-chemical-process-engineering-sv",
+  "status": "published",
+  "name": {
+    "ru": "Академия Або — химическая и процессная инженерия на шведском",
+    "orig": "Åbo Akademi University — Kemi- och processteknik"
+  },
+  "hostCountry": "FI",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "engineering",
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Платы за обучение нет на выбранной программе. Сбор за подачу, проживание, проезд и языковую подготовку университет не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Du har examen från en utländsk utbildning, som i landet i fråga ger behörighet för motsvarande högskolestudier."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Du har examen från en utländsk utbildning, som i landet i fråga ger behörighet för motsvarande högskolestudier."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Undervisningsspråk Svenska"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Финно- и шведскоязычные программы не берут плату за обучение.",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в весенний общий набор до 23 марта 2027, 15:00 по Финляндии.",
+      "evidence": "23.3.2027 kl. 15:00",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди шведский; если нет другого принятого подтверждения, университет публикует свой языковой экзамен.",
+      "evidence": "Undervisningsspråk Svenska",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи аттестат, дающий доступ к соответствующим вузовским программам в стране выдачи.",
+      "evidence": "Du har examen från en utländsk utbildning, som i landet i fråga ger behörighet för motsvarande högskolestudier.",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Ищи инженерный конкурс через DIA, а не отдельную программу Kemi.",
+      "evidence": "Antagningen sker via diplomingenjörs- och arkitektutbildningens gemensamma antagning",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для поступающих вне ЕС, ЕЭЗ и Швейцарии общий сбор за подачу — 100 евро, если нет основания для освобождения.",
+      "evidence": "Applicants from outside the EU/EEA or Switzerland also need to pay the €100 application fee",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-09",
+    "closes": "2027-03-23",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-03-23T15:00:00+02:00",
+    "closesEvidence": "23.3.2027 kl. 15:00",
+    "closesSource": "https://www.abo.fi/utbildningsprogram/kemi-och-processteknik/"
+  },
+  "applyUrl": "https://www.abo.fi/utbildningsprogram/kemi-och-processteknik/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Åbo Akademi University"
+    }
+  },
+  "source": {
+    "url": "https://www.abo.fi/utbildningsprogram/kemi-och-processteknik/",
+    "pages": [
+      {
+        "url": "https://www.abo.fi/utbildningsprogram/kemi-och-processteknik/",
+        "contentHash": "sha256:452a66dcdd3135ed2274bb1cb9c1fde404007d91bc3ae35b2371d2479e1d2d82"
+      },
+      {
+        "url": "https://www.abo.fi/studera-hos-oss/antagning/sok-till-abo-akademi/",
+        "contentHash": "sha256:fc4b2d761f02d9a65c4d592d40d1abe00f3e0ec5ef00e2f806bb50c7ccedf063"
+      },
+      {
+        "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+        "contentHash": "sha256:5d7abf7183cfa02b15861c7a2ea50c84cf07fe27b1b40faea760563b4d2d3a76"
+      },
+      {
+        "url": "https://www.abo.fi/studera-hos-oss/antagning/sok-till-abo-akademi/antagningsgrunder-for-utbildningslinjen-for-kemi-och-processteknik/",
+        "contentHash": "sha256:a3e24fa342273d884ba436cdf91e32df57199caa90d0f8095aef6ffed9f3cbf6"
+      },
+      {
+        "url": "https://www.abo.fi/studera-hos-oss/antagning/sprakkrav-i-svenska/",
+        "contentHash": "sha256:9afb77b1d681800860eb6ba6072e0c2def36050655e9608f9caa6c8692d4b197"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:951f6790435797472ba76762b9c3641133334c9ce26b010ab060f4dd0bb75878",
+    "age": "sha256:951f6790435797472ba76762b9c3641133334c9ce26b010ab060f4dd0bb75878",
+    "gpa": "sha256:951f6790435797472ba76762b9c3641133334c9ce26b010ab060f4dd0bb75878"
+  }
+}

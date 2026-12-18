@@ -1,0 +1,121 @@
+{
+  "id": "jyu-information-systems-fi",
+  "status": "published",
+  "name": {
+    "ru": "Университет Ювяскюля — информационные системы на финском",
+    "orig": "University of Jyväskylä — Tietojärjestelmätiede"
+  },
+  "hostCountry": "FI",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs",
+    "business"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Платы за обучение нет на выбранной программе. Сбор за подачу, проживание, проезд и языковую подготовку университет не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "ulkomainen koulutus, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "ulkomainen koulutus, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Opetuksen kieli suomi"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Финно- и шведскоязычные программы не берут плату за обучение.",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в весенний общий набор до 23 марта 2027, 15:00 по Финляндии.",
+      "evidence": "23.3.2027 15:00",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди финский; программа очная.",
+      "evidence": "Opetuksen kieli suomi",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи аттестат, дающий доступ к соответствующим вузовским программам в стране выдачи.",
+      "evidence": "ulkomainen koulutus, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай на осенний набор по основному конкурсу, не по открытому маршруту для уже пройденных вузовских курсов.",
+      "evidence": "Hakutapa Yhteishaku",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для поступающих вне ЕС, ЕЭЗ и Швейцарии общий сбор за подачу — 100 евро, если нет основания для освобождения.",
+      "evidence": "Applicants from outside the EU/EEA or Switzerland also need to pay the €100 application fee",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-09",
+    "closes": "2027-03-23",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-03-23T15:00:00+02:00",
+    "closesEvidence": "23.3.2027 15:00",
+    "closesSource": "https://www.jyu.fi/fi/tule-opiskelemaan/tietojarjestelmatiede-kauppatieteiden-kandidaatti-ja-maisteri-3-v-2-v-syksy-2027"
+  },
+  "applyUrl": "https://www.jyu.fi/fi/tule-opiskelemaan/tietojarjestelmatiede-kauppatieteiden-kandidaatti-ja-maisteri-3-v-2-v-syksy-2027",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Jyväskylä"
+    }
+  },
+  "source": {
+    "url": "https://www.jyu.fi/fi/tule-opiskelemaan/tietojarjestelmatiede-kauppatieteiden-kandidaatti-ja-maisteri-3-v-2-v-syksy-2027",
+    "pages": [
+      {
+        "url": "https://www.jyu.fi/fi/tule-opiskelemaan/tietojarjestelmatiede-kauppatieteiden-kandidaatti-ja-maisteri-3-v-2-v-syksy-2027",
+        "contentHash": "sha256:f130897b3744c59d8b7dded8cea7c498e9189eda0169a9a6c827cd091b910622"
+      },
+      {
+        "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+        "contentHash": "sha256:5d7abf7183cfa02b15861c7a2ea50c84cf07fe27b1b40faea760563b4d2d3a76"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:4caf266e9c32586f624e93372316d493efff8dc4ac19fa3135d29e25991929b1",
+    "age": "sha256:4caf266e9c32586f624e93372316d493efff8dc4ac19fa3135d29e25991929b1",
+    "gpa": "sha256:4caf266e9c32586f624e93372316d493efff8dc4ac19fa3135d29e25991929b1"
+  }
+}

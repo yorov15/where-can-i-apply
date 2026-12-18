@@ -1,0 +1,128 @@
+{
+  "id": "helsinki-chemistry-fi",
+  "status": "published",
+  "name": {
+    "ru": "Хельсинкский университет — химия на финском или шведском",
+    "orig": "University of Helsinki — Kemian kandiohjelma"
+  },
+  "hostCountry": "FI",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Платы за обучение нет на выбранной программе. Сбор за подачу, проживание, проезд и языковую подготовку университет не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Jos olet suorittanut ulkomailla koulutuksen, joka kyseisessä maassa antaa kelpoisuuden kanditasoa vastaaviin korkeakouluopintoihin"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Jos olet suorittanut ulkomailla koulutuksen, joka kyseisessä maassa antaa kelpoisuuden kanditasoa vastaaviin korkeakouluopintoihin"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Language of instruction is Finnish and Swedish."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Финно- и шведскоязычные программы не берут плату за обучение.",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в весенний общий набор до 23 марта 2027, 15:00 по Финляндии.",
+      "evidence": "Ends: 23 Mar 2027 at 15:00 (UTC+02:00)",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди финский или шведский при подаче; способы зависят от выбранного варианта.",
+      "evidence": "Language of instruction is Finnish and Swedish.",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи эквивалентный аттестат, который даёт право поступать на бакалавриат в стране выдачи.",
+      "evidence": "Jos olet suorittanut ulkomailla koulutuksen, joka kyseisessä maassa antaa kelpoisuuden kanditasoa vastaaviin korkeakouluopintoihin",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери именно бакалавриат по химии, не англоязычный Science.",
+      "evidence": "Kemian kandiohjelma",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для поступающих вне ЕС, ЕЭЗ и Швейцарии общий сбор за подачу — 100 евро, если нет основания для освобождения.",
+      "evidence": "Applicants from outside the EU/EEA or Switzerland also need to pay the €100 application fee",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-09",
+    "closes": "2027-03-23",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-03-23T15:00:00+02:00",
+    "closesEvidence": "Ends: 23 Mar 2027 at 15:00 (UTC+02:00)",
+    "closesSource": "https://www.helsinki.fi/en/degree-programmes/kemian-kandiohjelma"
+  },
+  "applyUrl": "https://www.helsinki.fi/en/degree-programmes/kemian-kandiohjelma",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Helsinki"
+    }
+  },
+  "source": {
+    "url": "https://www.helsinki.fi/en/degree-programmes/kemian-kandiohjelma",
+    "pages": [
+      {
+        "url": "https://www.helsinki.fi/en/degree-programmes/kemian-kandiohjelma",
+        "contentHash": "sha256:310d3d27160d854d004eaf1204bcf9818c61cf6fbf6ce825fbe44ad12d632e6e"
+      },
+      {
+        "url": "https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/yhteishaku/hae-yhteishaun-kandiohjelmiin/hakukelpoisuus-yhteishaun-kandiohjelmissa",
+        "contentHash": "sha256:5fbfda2d5d3f2078ffbde9c80481922ff5afffc64fcacfae6eec2a9b3191130a"
+      },
+      {
+        "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+        "contentHash": "sha256:5d7abf7183cfa02b15861c7a2ea50c84cf07fe27b1b40faea760563b4d2d3a76"
+      },
+      {
+        "url": "https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/yhteishaku/hae-yhteishaun-kandiohjelmiin",
+        "contentHash": "sha256:e0e95184228fba52231447f5fbdfd2f9798c44058038124de3da3effab83d57e"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:5faecc13ad550cfe38b57ef463f2079ee8278449e236be9ea10d0100eb6384ae",
+    "age": "sha256:5faecc13ad550cfe38b57ef463f2079ee8278449e236be9ea10d0100eb6384ae",
+    "gpa": "sha256:5faecc13ad550cfe38b57ef463f2079ee8278449e236be9ea10d0100eb6384ae"
+  }
+}

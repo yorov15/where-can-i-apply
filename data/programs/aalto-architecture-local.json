@@ -1,0 +1,137 @@
+{
+  "id": "aalto-architecture-local",
+  "status": "published",
+  "name": {
+    "ru": "Университет Аалто — архитектура на финском или шведском",
+    "orig": "Aalto University — Arkkitehtuuri"
+  },
+  "hostCountry": "FI",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "engineering",
+    "arts"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Платы за обучение нет на выбранной программе. Сбор за подачу, проживание, проезд и языковую подготовку университет не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "ulkomaisen koulutuksen, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "ulkomaisen koulutuksen, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Opetuskieli: suomi ruotsi"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Финно- и шведскоязычные программы не берут плату за обучение.",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в весенний общий набор до 23 марта 2027, 15:00 по Финляндии.",
+      "evidence": "23.3.2027 klo 15.00",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Докажи финский или шведский одним из принятых способов: вуз публикует список образования и языковых экзаменов.",
+      "evidence": "Opetuskieli: suomi ruotsi",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи аттестат, дающий доступ к соответствующим вузовским программам в стране выдачи.",
+      "evidence": "ulkomaisen koulutuksen, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Выполни предварительные задания и подай их к общему сроку; после отбора готовься к экзамену по рисунку и проектированию.",
+      "evidence": "Ennakkotehtävät on liitettävä hakemukselle Opintopolkuun tähän mennessä.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для поступающих вне ЕС, ЕЭЗ и Швейцарии общий сбор за подачу — 100 евро, если нет основания для освобождения.",
+      "evidence": "Applicants from outside the EU/EEA or Switzerland also need to pay the €100 application fee",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-09",
+    "closes": "2027-03-23",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-03-23T15:00:00+02:00",
+    "closesEvidence": "23.3.2027 klo 15.00",
+    "closesSource": "https://dia.fi/hae-arkkitehdiksi"
+  },
+  "applyUrl": "https://www.aalto.fi/fi/koulutustarjonta/arkkitehtuuri-tekniikan-kandidaatti-ja-arkkitehti",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Aalto University"
+    }
+  },
+  "source": {
+    "url": "https://www.aalto.fi/fi/koulutustarjonta/arkkitehtuuri-tekniikan-kandidaatti-ja-arkkitehti",
+    "pages": [
+      {
+        "url": "https://www.aalto.fi/fi/koulutustarjonta/arkkitehtuuri-tekniikan-kandidaatti-ja-arkkitehti",
+        "contentHash": "sha256:1623c01935a7acb879a3b3aaa1f4dfa4e55ccaaca6e637168bae747266df909b"
+      },
+      {
+        "url": "https://dia.fi/hakuohjeet",
+        "contentHash": "sha256:a822c42a67cdb70d1bf9dd3284fd66c37983863fc8873c1a6ce41ce22b44b3b2"
+      },
+      {
+        "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+        "contentHash": "sha256:5d7abf7183cfa02b15861c7a2ea50c84cf07fe27b1b40faea760563b4d2d3a76"
+      },
+      {
+        "url": "https://dia.fi/hae-arkkitehdiksi",
+        "contentHash": "sha256:e3d51be69fa811824e4f3de20f8860d25cea66eb6f978d6f27405a3b146051d5"
+      },
+      {
+        "url": "https://www.aalto.fi/fi/hakijapalvelut/hae-suomen-ja-ruotsinkielisiin-kandidaattiohjelmiin",
+        "contentHash": "sha256:bee018c568fa41e3ffe0b13b7266265ac0600b04c63e79767038deace51b642e"
+      },
+      {
+        "url": "https://www.aalto.fi/fi/hakijapalvelut/suomen-tai-ruotsin-kielen-taidon-osoittaminen-kandidaattivalinnoissa",
+        "contentHash": "sha256:246c2a41511dda7c429cefa35eca58ab9828cc7806ccd715f0b4f7249876dc0e"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:50026ab42deb173f47891e79f65dc195386e62795d464faa4e3f4d48ba93a089",
+    "age": "sha256:50026ab42deb173f47891e79f65dc195386e62795d464faa4e3f4d48ba93a089",
+    "gpa": "sha256:50026ab42deb173f47891e79f65dc195386e62795d464faa4e3f4d48ba93a089"
+  }
+}

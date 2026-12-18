@@ -1,0 +1,122 @@
+{
+  "id": "emu-food-technology-ee",
+  "status": "published",
+  "name": {
+    "ru": "Эстонский университет естественных наук — пищевая технология на эстонском",
+    "orig": "Estonian University of Life Sciences — Toiduainete tehnoloogia"
+  },
+  "hostCountry": "EE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "natural",
+    "engineering"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Бесплатное обучение на эстонском при полной нагрузке и сохранённом праве на бесплатное место. Жильё, поездка и подготовка не покрываются."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "eesti keele oskus vähemalt B2 tasemel"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Очные места на эстонских программах бесплатны, если не исчерпано право на бесплатное обучение.",
+      "evidence": "Õpingute alustamine ülikooli eesti õppekeelega õppekavadel täiskoormusega on üldjuhul tasuta",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Вуз объявил новый набор в июне 2027. Приложи заключение ENIC/NARIC к сроку подачи 1 июля, не откладывай признание аттестата.",
+      "evidence": "hinnang peab ülikoolini jõudma hiljemalt avalduste esitamise tähtajaks (1. juuli).",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Программа открывает набор на 2027 год.",
+      "evidence": "Uus vastuvõtt algab 2027. aasta juunis",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата запроси заключение ENIC/NARIC заранее: оно должно подтвердить доступ к следующей ступени образования в Эстонии.",
+      "evidence": "ENIC/NARIC Keskuse poole, kus hinnatakse ligipääsu järgmisele haridustasemele Eestis.",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди эстонский не ниже B2; сверяй срок действия и список принимаемых документов.",
+      "evidence": "eesti keele oskus vähemalt B2 tasemel",
+      "field": "language"
+    },
+    {
+      "kind": "note",
+      "ru": "Профиль изучает свойства сырья и способы переработки продуктов.",
+      "evidence": "Toiduainete tehnoloogia",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-07-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.emu.ee/toiduainete-tehnoloogia",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Estonian University of Life Sciences"
+    }
+  },
+  "source": {
+    "url": "https://www.emu.ee/toiduainete-tehnoloogia",
+    "pages": [
+      {
+        "url": "https://www.emu.ee/toiduainete-tehnoloogia",
+        "contentHash": "sha256:1f1dc1525bb326f1882115af15b38949cd5fd959f39433f0e7d2c9f3cd37f133"
+      },
+      {
+        "url": "https://www.emu.ee/kandideerimine-bakalaureuse-ehitusinseneri-loomaarsti-ja-rakenduskorgharidusoppesse",
+        "contentHash": "sha256:f13475b2169fb70da723887e55972a47973f089854d106c9993ddcd72baf5e3c"
+      },
+      {
+        "url": "https://www.emu.ee/node/1444",
+        "contentHash": "sha256:819549669b87a52ffd1907bb3b5c4bbdfedbe0c716ba540451608965f9af32e7"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:42cdbfe4017267813a23b624d97b42c35c64b18e22de26a20ea35edb5e19a558",
+    "age": "sha256:42cdbfe4017267813a23b624d97b42c35c64b18e22de26a20ea35edb5e19a558",
+    "gpa": "sha256:42cdbfe4017267813a23b624d97b42c35c64b18e22de26a20ea35edb5e19a558"
+  }
+}

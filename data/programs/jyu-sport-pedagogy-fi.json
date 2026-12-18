@@ -1,0 +1,120 @@
+{
+  "id": "jyu-sport-pedagogy-fi",
+  "status": "published",
+  "name": {
+    "ru": "Университет Ювяскюля — спортивная педагогика на финском",
+    "orig": "University of Jyväskylä — Liikuntapedagogiikka"
+  },
+  "hostCountry": "FI",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "social"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Платы за обучение нет на выбранной программе. Сбор за подачу, проживание, проезд и языковую подготовку университет не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "ulkomainen koulutus, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "ulkomainen koulutus, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Opetuksen kieli suomi"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Финно- и шведскоязычные программы не берут плату за обучение.",
+      "evidence": "Degree programmes taught in Finnish or Swedish do not charge tuition fees.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в весенний общий набор до 23 марта 2027, 15:00 по Финляндии.",
+      "evidence": "23.3.2027 15:00",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди финский; это программа подготовки преподавателя физкультуры.",
+      "evidence": "Opetuksen kieli suomi",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи аттестат, дающий доступ к соответствующим вузовским программам в стране выдачи.",
+      "evidence": "ulkomainen koulutus, joka asianomaisessa maassa antaa kelpoisuuden vastaaviin korkeakouluopintoihin",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Для второго этапа после первого отбора готовься к проверке двигательных и педагогических навыков.",
+      "evidence": "soveltuvuuskokeeseen",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для поступающих вне ЕС, ЕЭЗ и Швейцарии общий сбор за подачу — 100 евро, если нет основания для освобождения.",
+      "evidence": "Applicants from outside the EU/EEA or Switzerland also need to pay the €100 application fee",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-09",
+    "closes": "2027-03-23",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-03-23T15:00:00+02:00",
+    "closesEvidence": "23.3.2027 15:00",
+    "closesSource": "https://www.jyu.fi/fi/tule-opiskelemaan/liikuntapedagogiikan-kandidaatti-ja-maisteriohjelma-liikuntatieteiden-kandidaatti-ja-maisteri-3-v-2-4"
+  },
+  "applyUrl": "https://www.jyu.fi/fi/tule-opiskelemaan/liikuntapedagogiikan-kandidaatti-ja-maisteriohjelma-liikuntatieteiden-kandidaatti-ja-maisteri-3-v-2-4",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Jyväskylä"
+    }
+  },
+  "source": {
+    "url": "https://www.jyu.fi/fi/tule-opiskelemaan/liikuntapedagogiikan-kandidaatti-ja-maisteriohjelma-liikuntatieteiden-kandidaatti-ja-maisteri-3-v-2-4",
+    "pages": [
+      {
+        "url": "https://www.jyu.fi/fi/tule-opiskelemaan/liikuntapedagogiikan-kandidaatti-ja-maisteriohjelma-liikuntatieteiden-kandidaatti-ja-maisteri-3-v-2-4",
+        "contentHash": "sha256:4aff4a01f122bbab3f1643bb00acb0d63edb8472b4a1d00d385c4cb16fadbbfa"
+      },
+      {
+        "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+        "contentHash": "sha256:5d7abf7183cfa02b15861c7a2ea50c84cf07fe27b1b40faea760563b4d2d3a76"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ae98438a56aeb6f5e32addd44cf0aa77835a85f3ca243b55a2711e91ac8ba669",
+    "age": "sha256:ae98438a56aeb6f5e32addd44cf0aa77835a85f3ca243b55a2711e91ac8ba669",
+    "gpa": "sha256:ae98438a56aeb6f5e32addd44cf0aa77835a85f3ca243b55a2711e91ac8ba669"
+  }
+}
