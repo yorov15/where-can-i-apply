@@ -120,8 +120,8 @@ function renderStart(root, props) {
   const missing = props.profile ? missingPlanAnswers(props.profile) : [];
   box.append(el('p', null, missing.length
     ? `Для подбора заполни: ${missing.join(', ')}. Пока можно открыть общий каталог.`
-    : 'Ответь на вопросы — сайт покажет, куда ты можешь подать документы.'),
-    button('Ответить на вопросы', props.handlers.onStartProfile),
+    : 'Начни с гражданства, страны школы и числа лет обучения. По ответам подберём программы для проверки.'),
+    button('Заполни короткую анкету', props.handlers.onStartProfile),
     el('p', 'home-note', '5 шагов, 2–3 минуты. Баллов не знаешь — пропусти.'),
     link('Сначала посмотреть программы', '#programs'));
   root.replaceChildren(head('С чего начать'), box, savedLine(props.account, { choosing: true }));
@@ -562,15 +562,20 @@ function nextCycleCard(cycle, props) {
     'Начни с бесплатной подготовки. Перед записью на экзамен проверь, какой сертификат принимают и до какого дня нужен результат.',
   ]) steps.append(el('li', null, text));
   box.append(steps);
+  const sources = cycle.goals.map(goal => ({
+    ...goal, official: safeHttpUrl(props.details?.programs?.[goal.id]?.source?.url),
+  }));
+  const first = sources.find(goal => goal.official) ?? sources[0];
+  if (first) box.append(link(first.official ? `Проверь следующий набор: ${first.name}` : `Сверь источники следующего набора: ${first.name}`,
+    first.official ?? `#program/${encodeURIComponent(first.id)}`, 'button'));
   const links = el('ul', 'route-gaps');
-  for (const goal of cycle.goals) {
-    const official = safeHttpUrl(props.details?.programs?.[goal.id]?.source?.url);
+  for (const goal of sources) {
     const row = el('li');
-    row.append(link(official ? `Официальные условия: ${goal.name}` : `Карточка и источники: ${goal.name}`,
-      official ?? `#program/${encodeURIComponent(goal.id)}`));
+    row.append(link(goal.official ? `Официальные условия: ${goal.name}` : `Карточка и источники: ${goal.name}`,
+      goal.official ?? `#program/${encodeURIComponent(goal.id)}`));
     links.append(row);
   }
-  box.append(links, link('Посмотреть другие программы', '#programs'));
+  box.append(links, link('Сравнить другие программы в каталоге', '#programs'));
   return box;
 }
 

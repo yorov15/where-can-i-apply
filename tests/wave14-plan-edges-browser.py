@@ -94,6 +94,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
                 expect(panel).to_contain_text('Сайт не подтверждает открытие')
                 expect(panel.locator('ol li')).to_have_count(3)
                 expect(page.locator('#today .today-now')).to_have_count(0)
+                next_cycle = panel.get_by_role('link', name=re.compile('^Проверь следующий набор:'))
+                expect(next_cycle).to_have_attribute('href',
+                    panel.get_by_role('link', name=re.compile('Официальные условия')).first.get_attribute('href'))
                 expect(panel.get_by_role('link', name=re.compile('Официальные условия')).first).to_have_attribute('href', re.compile(r'^https://'))
                 expect(page.locator('#today [data-week-first-paint]')).to_have_count(0)
             elif case == 'grant-supplements':
