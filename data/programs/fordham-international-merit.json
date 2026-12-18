@@ -1,0 +1,101 @@
+{
+  "id": "fordham-international-merit",
+  "status": "published",
+  "name": {
+    "ru": "Fordham: конкурсные стипендии на полную оплату учёбы",
+    "orig": "Fordham University — Fordham and Presidential Scholarships"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Fordham Scholarship покрывает только обучение; Presidential также покрывает сборы и жильё/питание в кампусе по нормам вуза. Какая награда достанется, заранее неизвестно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International Student Scholarships and Awards"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The full-tuition Fordham Scholarship is awarded to entering traditional first-year students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Fordham Scholarship оплачивает обучение без сборов до восьми семестров; учитываются другие выплаты на обучение.",
+      "evidence": "The full-tuition Fordham Scholarship is awarded to entering traditional first-year students for a maximum of eight fall and spring semesters (four years)."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "У Presidential для живущих в кампусе покрываются сборы, жильё и питание по нормам вуза.",
+      "evidence": "tuition, fees, average room charges, and average meal plan are fully covered."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Обычная заявка и международные материалы на финансовую помощь: до 3 января 2027. Вуз гарантирует рассмотрение на стипендии для полных заявок к сроку, но не выдачу стипендии.",
+      "evidence": "Regular Decision Jan. 3, 2027 Feb. 1, 2027 Jan. 3, 2027 (international students)"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Для продления нужно учиться очно, успевать, держать GPA 3,0 и соблюдать правила вуза.",
+      "evidence": "maintain full-time status, satisfactory academic progress, a 3.0 cumulative GPA, and compliance with the University's policies and Code of Conduct."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-03",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.fordham.edu/student-financial-services/types-of-financial-aid/international-student-scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Fordham University"
+    }
+  },
+  "source": {
+    "url": "https://www.fordham.edu/student-financial-services/types-of-financial-aid/international-student-scholarships/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.fordham.edu/student-financial-services/types-of-financial-aid/international-student-scholarships/",
+        "contentHash": "sha256:135adbcfda21a6737340c09b79f79c719674261f126ea1e865f7d2f47699171d"
+      },
+      {
+        "url": "https://www.fordham.edu/undergraduate-admission/apply/dates-and-deadlines/",
+        "contentHash": "sha256:cde7a9dd5af910ee6594787bd567b80f38b497c410838ab1d551c63ef2672fd5"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:51c65aa8d6e589830314610e0af70ee87ac67a9213110603e8eec73133c53e8a",
+    "schoolYears": "sha256:51c65aa8d6e589830314610e0af70ee87ac67a9213110603e8eec73133c53e8a",
+    "age": "sha256:51c65aa8d6e589830314610e0af70ee87ac67a9213110603e8eec73133c53e8a",
+    "gpa": "sha256:51c65aa8d6e589830314610e0af70ee87ac67a9213110603e8eec73133c53e8a",
+    "language": "sha256:51c65aa8d6e589830314610e0af70ee87ac67a9213110603e8eec73133c53e8a"
+  }
+}

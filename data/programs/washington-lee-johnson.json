@@ -51,15 +51,15 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Добавь конкурсное эссе к заявке. Университет указывает 1 декабря; проверь год набора.",
-      "evidence": "application essay, no later than December 1"
+      "ru": "На осень 2027 конкурс уже закрыт: эссе принимали до 1 декабря 2026, 23:59 по местному времени абитуриента. Обычный срок подачи на поступление — другой.",
+      "evidence": "due no later than 11:59 PM in your local time zone on Dec. 1, 2026."
     }
   ],
   "deadline": {
     "opens": null,
-    "closes": null,
+    "closes": "2026-12-01",
     "recurring": null,
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.wlu.edu/admissions/the-johnson-scholarship",
   "coversInstitutions": {
@@ -84,16 +84,20 @@
       {
         "url": "https://www.wlu.edu/admissions/the-johnson-scholarship/application-instructions",
         "contentHash": "sha256:7612127ed7631ffa1c9c2ea8d457bf85aac8f3233ab862757e35c6190435303c"
+      },
+      {
+        "url": "https://www.wlu.edu/admissions/apply",
+        "contentHash": "sha256:2c9fc88414c379dddd47323e0f945bc727a46e970e44ed7909fa4753d73194c4"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-19",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
-    "schoolYears": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
-    "age": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
-    "gpa": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
-    "language": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04"
+    "schoolCountry": "sha256:5c994d4fd24447d397cc22c866bef7a841c64c4c5e41a8c29b9e375b6ead4bec",
+    "schoolYears": "sha256:5c994d4fd24447d397cc22c866bef7a841c64c4c5e41a8c29b9e375b6ead4bec",
+    "age": "sha256:5c994d4fd24447d397cc22c866bef7a841c64c4c5e41a8c29b9e375b6ead4bec",
+    "gpa": "sha256:5c994d4fd24447d397cc22c866bef7a841c64c4c5e41a8c29b9e375b6ead4bec",
+    "language": "sha256:5c994d4fd24447d397cc22c866bef7a841c64c4c5e41a8c29b9e375b6ead4bec"
   }
 }

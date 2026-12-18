@@ -161,27 +161,22 @@
       "kind": "money"
     },
     {
-      "ru": "В прошлом цикле подача шла со 2 февраля по 12 июля 2026. Даты на 2027 год вуз ещё не вывесил, поэтому срок в карточке — по прошлому году и помечен неподтверждённым.",
-      "evidence": "Undergraduate applications for the 2026-2027 academic year fall semester will be open between 2 February - 12 July 2026",
+      "ru": "На 2027/28 учебный год университет объявил подачу с 1 февраля до 16 июля 2027 года.",
+      "evidence": "Undergraduate applications for the 2027 - 2028 academic year will be open between 1 February - 16 July 2027",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Взнос за заявку — 30 долларов, невозвратный; платить до заполнения онлайн-формы.",
-      "evidence": "Bilkent University charges 30 USD application fee for the undergraduate applications. The application fee is non-refundable.",
+      "kind": "note",
       "field": null,
-      "kind": "money",
-      "fee": {
-        "amount": 30,
-        "currency": "USD",
-        "evidence": "Bilkent University charges 30 USD application fee for the undergraduate applications. The application fee is non-refundable."
-      }
+      "ru": "До оплаты сверь текущий взнос и язык документов: обновлённый календарь 2027/28 эти условия не подтверждает.",
+      "evidence": "Undergraduate applications for the 2027 - 2028 academic year"
     },
     {
-      "ru": "Все документы для онлайн-заявки должны быть на английском или турецком.",
-      "evidence": "All documents to be uploaded to the online application form should be either in English or Turkish.",
+      "kind": "must",
       "field": null,
-      "kind": "documents"
+      "ru": "Прогнозные оценки и баллы не рассматривают.",
+      "evidence": "Please note that applications with predicted grades/results/scores will not be evaluated."
     },
     {
       "ru": "После зачисления просят привезти оригиналы всех документов, которые подавали с заявкой.",
@@ -191,10 +186,10 @@
     }
   ],
   "deadline": {
-    "opens": "2027-02-02",
-    "closes": "2027-07-12",
+    "opens": "2027-02-01",
+    "closes": "2027-07-16",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://w3.bilkent.edu.tr/international/how-to-apply/",
   "coversInstitutions": {
@@ -206,7 +201,7 @@
   },
   "source": {
     "url": "https://w3.bilkent.edu.tr/international/scholarships-for-international-students/",
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-19",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -216,7 +211,7 @@
       },
       {
         "url": "https://w3.bilkent.edu.tr/international/how-to-apply/",
-        "contentHash": "sha256:624904c5119d64cd4b1a4b208b4d8398ea43354baaf0ff534dab714c625ce144"
+        "contentHash": "sha256:9576e364de1e692760b409585485b8eddcc0759ace533bf3388ed36407bbdec7"
       },
       {
         "url": "https://w3.bilkent.edu.tr/international/english-language-proficiency/",
@@ -224,15 +219,11 @@
       },
       {
         "url": "https://w3.bilkent.edu.tr/bilkent/international-and-other-students-tuition-fees/",
-        "contentHash": "sha256:b76805a5fd7431cb1de73c7544d03b37ff9ee075aa831b1321fc9643ef442c89"
+        "contentHash": "sha256:16a32e29f391e00164ff9e3c3f5e95da9b3cf6a92eb711c94c6c3ffb06951686"
       },
       {
         "url": "https://w3.bilkent.edu.tr/form/Ulusal_ve_Uluslararasi_Sinavlarda_Aranan_Asgari_Puanlar.pdf",
-        "contentHash": "sha256:1b4e3a96e9deb2dd4db634ded72f4b51b34e79a70242a3151a78d3c090be3982"
-      },
-      {
-        "url": "https://stars.bilkent.edu.tr/intapp/register.php",
-        "contentHash": "sha256:233e8ba82592463dfdbbdc4e0a39753db1eb5623784875701273303757deaede"
+        "contentHash": "sha256:5623c5800cab916cdbd8ce993d92158d4e94aa5a8e955b5e970a57092c23f972"
       }
     ]
   }

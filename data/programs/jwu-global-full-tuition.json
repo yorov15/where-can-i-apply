@@ -1,0 +1,106 @@
+{
+  "id": "jwu-global-full-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Johnson & Wales: полная оплата бакалавриата для иностранцев",
+    "orig": "Johnson & Wales University — JWU Global Full Tuition Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия покрывает плату за учёбу в Провиденсе или Шарлотте. Жильё и перелёт не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "US"
+      ],
+      "evidence": "Awarded to incoming, non-U.S. citizen, undergraduate, full-time students."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Awarded to incoming, non-U.S. citizen, undergraduate, full-time students."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-03",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полная оплата обучения для победителей, не стоимости жизни и дороги.",
+      "evidence": "Minimum/Maximum Full tuition"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для новых иностранных студентов на F-1. Нужна очная степень в Провиденсе или Шарлотте и участие в конкурсе по приглашению.",
+      "evidence": "Eligible Campus Providence, Charlotte"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для рассмотрения полностью подай заявку в университет до 3 января 2027. Подходящих кандидатов приглашают податься отдельно в январе.",
+      "evidence": "Must have fully complete, Undergraduate application by Early Action 2 deadline (January 3, 2027)."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "По приглашению представь Global Impact Statement и две рекомендации до 5 февраля 2027.",
+      "evidence": "Must submit the Global Impact Statement and two letters of recommendation."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Срок 5 февраля относится к конкурсу по приглашению. Он не продлевает дедлайн первичной заявки.",
+      "evidence": "Deadline Date February 5, 2027"
+    }
+  ],
+  "applyUrl": "https://www.jwu.edu/admissions-aid/international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Johnson & Wales University (Providence и Charlotte)"
+    }
+  },
+  "source": {
+    "url": "https://www.jwu.edu/admissions-aid/international-students/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.jwu.edu/admissions-aid/international-students/",
+        "contentHash": "sha256:c583bc62351a64788964834dd6e62628d450b4ef8da472a1498c524fe06748e0"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b87710c4e93a79837a47b2912b6b9e14f7803e1417be4fc25ccff4ae5cfb529f",
+    "schoolYears": "sha256:b87710c4e93a79837a47b2912b6b9e14f7803e1417be4fc25ccff4ae5cfb529f",
+    "age": "sha256:b87710c4e93a79837a47b2912b6b9e14f7803e1417be4fc25ccff4ae5cfb529f",
+    "gpa": "sha256:b87710c4e93a79837a47b2912b6b9e14f7803e1417be4fc25ccff4ae5cfb529f",
+    "language": "sha256:b87710c4e93a79837a47b2912b6b9e14f7803e1417be4fc25ccff4ae5cfb529f"
+  }
+}

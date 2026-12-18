@@ -606,7 +606,6 @@ urls = [
   "https://w3.bilkent.edu.tr/international/english-language-proficiency/",
   "https://w3.bilkent.edu.tr/bilkent/international-and-other-students-tuition-fees/",
   "https://w3.bilkent.edu.tr/form/Ulusal_ve_Uluslararasi_Sinavlarda_Aranan_Asgari_Puanlar.pdf",
-  "https://stars.bilkent.edu.tr/intapp/register.php",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-11"
@@ -9446,7 +9445,7 @@ approvedAt = "2026-12-18"
 
 [washington-lee-johnson]
 name = "Washington and Lee University — Johnson Scholarship"
-urls = ["https://www.wlu.edu/admissions/the-johnson-scholarship", "https://www.wlu.edu/admissions/apply/for-international-applicants", "https://www.wlu.edu/admissions/the-johnson-scholarship/application-instructions"]
+urls = ["https://www.wlu.edu/admissions/the-johnson-scholarship", "https://www.wlu.edu/admissions/apply/for-international-applicants", "https://www.wlu.edu/admissions/the-johnson-scholarship/application-instructions", "https://www.wlu.edu/admissions/apply"]
 approvedBy = "assistant"
 approvedAt = "2026-12-18"
 
@@ -11197,3 +11196,45 @@ name = "University of Patras — Biology"
 urls = ["https://studies.minedu.gov.gr/program/2097/bachelor/x/", "https://helpdesk.studyingreece.edu.gr/kb/faq.php?id=4", "https://en.mitos.gov.gr/index.php/%CE%94%CE%94%3AComputerised_form_for_aliens_/_foreign_nationals_of_non-Greek_origin", "https://www.minedu.gov.gr/anotati-ekpaidefsi", "https://studyingreece.edu.gr/learn-greek/", "https://en.greekcourses.uoa.gr/faq/fees"]
 approvedBy = "human"
 approvedAt = "2026-12-18"
+
+[st-thomas-ghr]
+name = "University of St. Thomas — GHR Fellows Program"
+urls = ["https://business.stthomas.edu/undergraduate/scholarships/ghr-fellows-program/index.html"]
+approvedBy = "assistant"
+approvedAt = "2026-12-19"
+
+[hult-boston-scholar-grant]
+name = "Hult International Business School — Hult Scholar Grant (Boston)"
+urls = ["https://www.hult.edu/undergraduate/admissions/hult-scholar-grant/", "https://www.hult.edu/undergraduate/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-19"
+
+[siue-meridian]
+name = "Southern Illinois University Edwardsville — Meridian Scholarship"
+urls = ["https://www.siue.edu/financial-aid/scholarships/scholarships-awards-grants/list-feed/meridian-scholarship.shtml"]
+approvedBy = "assistant"
+approvedAt = "2026-12-19"
+
+[fordham-international-merit]
+name = "Fordham University — Fordham and Presidential Scholarships"
+urls = ["https://www.fordham.edu/student-financial-services/types-of-financial-aid/international-student-scholarships/", "https://www.fordham.edu/undergraduate-admission/apply/dates-and-deadlines/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-19"
+
+[sunway-art-design]
+name = "Sunway University — Art and Design Scholarship"
+urls = ["https://scholarship.sunway.edu.my/scholarships/talent-based-scholarships"]
+approvedBy = "assistant"
+approvedAt = "2026-12-19"
+
+[sunway-siti-hasmah-music]
+name = "Sunway University — Tun Dr Siti Hasmah Mohd Ali Scholarship"
+urls = ["https://scholarship.sunway.edu.my/scholarships/talent-based-scholarships"]
+approvedBy = "assistant"
+approvedAt = "2026-12-19"
+
+[jwu-global-full-tuition]
+name = "Johnson & Wales University — JWU Global Full Tuition Scholarship"
+files = [{ path = "raw/jwu-global-full-tuition/2026-12-19/official-excerpt.txt", url = "https://www.jwu.edu/admissions-aid/international-students/" }]
+approvedBy = "assistant"
+approvedAt = "2026-12-19"
