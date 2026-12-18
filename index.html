@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NVmaoqim+vu6+WtLH+2ovZop/38bOVebaDfjMon0DgI='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://where-can-i-apply.vercel.app https://nerio-app.vercel.app https://nerio.study; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fWNk7O49edd4VxSK3Ehk71L4/rC0BAVZ4yImMI9hjLI=' 'sha256-NVmaoqim+vu6+WtLH+2ovZop/38bOVebaDfjMon0DgI='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://where-can-i-apply.vercel.app https://nerio-app.vercel.app https://nerio.study; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#c93d1c">
@@ -15,6 +15,7 @@
 <title>Nerio — поступление за границу и стипендии</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
+<script>globalThis.__nerioBootIndex=fetch('data/index.json',{cache:'no-cache',priority:'high'}).catch(()=>null)</script>
 <link rel="preload" href="css/style.css" as="style" fetchpriority="high">
 <link rel="preload" href="css/landing.css" as="style" fetchpriority="high">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>

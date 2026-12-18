@@ -1,0 +1,108 @@
+{
+  "id": "okayama-science-global",
+  "name": {
+    "ru": "Okayama University of Science: Global Scholarship I",
+    "orig": "Okayama University of Science — Global Scholarship I"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Уровень I снимает на четыре года плату за обучение, оборудование и практику. Вступительный взнос остаётся. Ветеринарный факультет и подготовительная программа не участвуют."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "日本国籍を有しない者"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "外国の正規の学校教育における12年の課程"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027年３月31日までに修了見込み"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "ＣＥＦＲレベルC２またはC１相当"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для уровня I указано 5 мест и английский на уровне CEFR C1 или C2. Сборы за учёбу, оборудование и практику снимают на 4 года; вступительный взнос не снимают.",
+      "evidence": "ＣＥＦＲレベルC２またはC１相当 特典（４年間）： 学納金（授業料・施設設備費・実験実習費）全額免除。ただし、入学金は除く。"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "К заявке приложи подтверждение английского. Комиссия учитывает и интервью; EJU или IB могут повлиять на место в конкурсе. Отбор закрывается, если места закончились.",
+      "evidence": "なお、採用数が定員に達し次第、募集（選考）を終了します。"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для подачи на бакалавриат в ветке EJU лекции идут на японском; среди подтверждений языка принимают JLPT N2 и EJU по японскому от 200, но для самой ветки EJU также нужны результаты назначенных предметов.",
+      "evidence": "講義は日本語で行われます。"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На 2027 остался раунд III, 19 января–2 февраля: только для тех, у кого уже есть японский статус Student. Раунды I и II с зарубежными площадками закрылись.",
+      "evidence": "Ⅲ期は「留学」の在留資格を持っていることが条件となります。"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-19",
+    "closes": "2027-02-02",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ous.ac.jp/admission/international/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Okayama University of Science"
+    }
+  },
+  "majors": [
+    "natural",
+    "engineering",
+    "cs",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:18e171313c279f398cb800e2ab488416d41386bf398fbf4dbba37a939d3c1c25",
+    "age": "sha256:18e171313c279f398cb800e2ab488416d41386bf398fbf4dbba37a939d3c1c25",
+    "gpa": "sha256:18e171313c279f398cb800e2ab488416d41386bf398fbf4dbba37a939d3c1c25"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.ous.ac.jp/admission/international/",
+    "pages": [
+      {
+        "url": "https://www.ous.ac.jp/admission/international/",
+        "contentHash": "sha256:099758a5f87869f53c0a9e3a7a3b0270d6877dce7dfd382cc8f9985e4944eb56"
+      },
+      {
+        "url": "https://www.ous.ac.jp/common/files/2195/20260626091652097056.pdf",
+        "contentHash": "sha256:cf94c919b9c002f39bd58376be9f5e2ef7152486bbb2a073585c8030084b16bb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

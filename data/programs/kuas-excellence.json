@@ -1,0 +1,138 @@
+{
+  "id": "kuas-excellence",
+  "status": "published",
+  "name": {
+    "ru": "KUAS: стипендия Academic Excellence I на полную плату",
+    "orig": "Kyoto University of Advanced Science — Academic Excellence Scholarship (Type I)"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Уровень I снимает всю плату за учёбу и вступительный взнос. Стипендия действует первый год; затем вуз ежегодно проверяет успеваемость и кредиты. Выплаты на жизнь, как у Super KUAS-E, нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "three English-taught undergraduate programs for international students"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "or 11 year program recognized by MEXT"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "by the time of enrollment at KUAS"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Applicants may be exempt from submitting English proficiency test scores if they meet one of the following conditions"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Уровень I отменяет учебные и вступительный сборы. В отличие от Super KUAS-E, отдельной выплаты на личные расходы нет.",
+      "evidence": "School fees exemption 100% + Admission fee exemption 100%"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "После первого года вуз ежегодно пересматривает стипендию. Для полной оплаты на следующем курсе важны место в верхних 10% своего факультета и курса, а также минимум 36, 72 и 108 кредитов к началу 2-го, 3-го и 4-го года соответственно.",
+      "evidence": "Type I: Ranked in the top 10% among students in the same faculty and year"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За подачу на каждый факультет нужно заплатить 5 000 иен.",
+      "evidence": "The application fee is 5,000 JPY per faculty.",
+      "fee": {
+        "amount": 5000,
+        "currency": "JPY",
+        "evidence": "The application fee is 5,000 JPY per faculty."
+      }
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Даже при полном освобождении нужен депозит 100 000 иен. Вуз возвращает его зачисленным после начала первого семестра.",
+      "evidence": "required to pay an enrollment deposit (100,000 JPY). The deposit will be refunded to enrolled students after the start of the first semester."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Поставь отметку о стипендии прямо в заявке на поступление.",
+      "evidence": "indicated their intent on the \"Scholarship\" section of their application"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Срок 26 февраля 2027, 12:00 по Японии. При заполненных местах приём может закрыться раньше.",
+      "evidence": "February 26, 2027, 12:00 p.m. (JST) . Please note that the application period may close earlier if capacity is reached."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Английский: например IELTS Academic 6,0 или TOEFL iBT 80 (4 по новой шкале). PTE и DET тоже принимают; исключения описаны на странице вуза.",
+      "evidence": "Internet-based (iBT): 80 (4 on new scale) KUAS accepts MyBest™. International English Language Testing System (IELTS) Academic overall band score: 6.0"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-01",
+    "closes": "2027-02-26",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.kuas.ac.jp/en/admission/scholarship/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kyoto University of Advanced Science — Academic Excellence Scholarship (Type I)"
+    }
+  },
+  "majors": [
+    "engineering",
+    "natural",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:bb90eda2acb787571862e5a108ebcf777dbedf640d31dd2c0248f6c0c2b68f1e",
+    "age": "sha256:bb90eda2acb787571862e5a108ebcf777dbedf640d31dd2c0248f6c0c2b68f1e",
+    "gpa": "sha256:bb90eda2acb787571862e5a108ebcf777dbedf640d31dd2c0248f6c0c2b68f1e"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.kuas.ac.jp/en/admission/scholarship/",
+    "pages": [
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/scholarship/",
+        "contentHash": "sha256:84de69013dce5e6255b57f2ce8a82b65db578e4ec2187939acb9ae1b80f3aad4"
+      },
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/ug-timeline/",
+        "contentHash": "sha256:2b1b19ec585edeeaca085cff1e5196198971e4e880c5f2ca7e767cd5997dc629"
+      },
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/ug/",
+        "contentHash": "sha256:ed4890f8cd7776a3389ae61d4b683f0d3cd752d4a5bc091e7ed00af3567cd5ae"
+      },
+      {
+        "url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/",
+        "contentHash": "sha256:273197946c3746d4ecdf12add9a29a89a31f04e595c548f918d66a6f53113294"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  }
+}

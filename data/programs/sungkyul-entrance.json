@@ -1,0 +1,97 @@
+{
+  "id": "sungkyul-entrance",
+  "name": {
+    "ru": "Sungkyul University: льгота для поступающих на корейский трек",
+    "orig": "Sungkyul University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для корейского трека: TOPIK 6 даёт 100% вступительной льготы по плате за обучение, TOPIK 5 — 70%. С TOPIK 3–4 величина зависит от направления. Для английского и двуязычного треков действуют отдельные соглашения."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "부모 모두가 외국 국적을 가진 외국인에 한함",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "12년 미만의 학제를 가진 국가에서 초·중·고 교육과정을 이수한 경우"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "국내·외 정규 고등학교 졸업(예정)자"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для корейского трека: TOPIK 6 даёт 100% вступительной льготы по плате за обучение, TOPIK 5 — 70%. С TOPIK 3–4 величина зависит от направления. Для английского и двуязычного треков действуют отдельные соглашения.",
+      "evidence": "한국어 트랙으로 신·편입학한 자 TOPIK 6급 등록금의 100% TOPIK 5급 등록금의 70%"
+    },
+    {
+      "kind": "workaround",
+      "field": "schoolYears",
+      "ru": "Если твоя школа длится меньше 12 лет, вуз может принять заявку после рассмотрения комиссией.",
+      "evidence": "12년 미만의 학제를 가진 국가에서 초·중·고 교육과정을 이수한 경우, 본교 외국인입학전형 관리위원회의 심의를 통해 지원자격을 부여할 수 있음"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Второй тур на весну 2027 закончился 15 декабря 2026. В новом цикле снова сверь отдельно сроки анкеты и поступления пакета документов.",
+      "evidence": "2026. 11. 30.(월) ~ 12. 15.(화)"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-30",
+    "closes": "2026-12-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.sungkyul.ac.kr/sites/global/index.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Sungkyul University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c2bfc07ca92e2b4a28561391db2933137e82472c012d59ec09cbd8bbb3fa29d2",
+    "age": "sha256:c2bfc07ca92e2b4a28561391db2933137e82472c012d59ec09cbd8bbb3fa29d2",
+    "gpa": "sha256:c2bfc07ca92e2b4a28561391db2933137e82472c012d59ec09cbd8bbb3fa29d2",
+    "language": "sha256:c2bfc07ca92e2b4a28561391db2933137e82472c012d59ec09cbd8bbb3fa29d2"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.sungkyul.ac.kr/bbs/global/1782/27557/download.do",
+    "pages": [
+      {
+        "url": "https://www.sungkyul.ac.kr/bbs/global/1782/27557/download.do",
+        "contentHash": "sha256:979f252c5c6632b191a354eee3dd62aab3e2100531d109029d51ba7c1892769e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "doshisha-ila-category-s",
+  "name": {
+    "ru": "Doshisha ILA: стипендия Category S на Liberal Arts",
+    "orig": "Doshisha University ILA — Merit Scholarship, Category S"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия Category S покрывает плату за обучение. Вступительный взнос, плата за инфраструктуру и расходы на жизнь отдельно. Все заявки автоматически рассматривают на стипендию."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "students who have a non-Japanese nationality may receive a scholarship offer"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants should have completed twelve (12) years of school education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "by the time of enrollment at Doshisha University"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS (Academic Module) 6.5 or above."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Category S означает полное покрытие платы за обучение. Премию не обещают: вуз сообщает результат в письме о приёме.",
+      "evidence": "Category S:Equivalent to full amount of tuition for each year of enrollment,depending on the year of entry"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Не подавай отдельно на стипендию: вуз рассматривает всех соискателей. Обычно для неё нужен статус Student.",
+      "evidence": "All applicants are automatically considered for these scholarships."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сентябрьский набор: с 12 января по 9 февраля 2027. Подай через портал ILA, не через Common App. После полной заявки пришлют ссылку для записи видеоответов.",
+      "evidence": "Application period: January 12 - February 9, 2027"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для англоязычного бакалавриата подходят IELTS Academic от 6,5 или DET от 120; есть и другие способы. Если школа целиком на английском не менее 12 лет, можно обойтись без результата теста.",
+      "evidence": "IELTS (Academic Module) 6.5 or above."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "11-летние программы подходят, только если их признало MEXT или вуз подтвердил эквивалент.",
+      "evidence": "eleven (11) years is acceptable only in those countries designated"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Перед подачей заплати 15 000 JPY. Комиссия за перевод или оплату картой считается отдельно.",
+      "evidence": "Application Fee of 15,000 yen (JPY)",
+      "fee": {
+        "amount": 15000,
+        "currency": "JPY",
+        "evidence": "Application Fee of 15,000 yen (JPY)"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-12",
+    "closes": "2027-02-09",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://ila.doshisha.ac.jp/ila/en/admissions/application.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Doshisha University ILA"
+    }
+  },
+  "majors": [
+    "humanities",
+    "social",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:21eb1b8b16c04f9fce12ffbcd002111c13b9ea5815fe2f12a77376591d36c5a4",
+    "age": "sha256:21eb1b8b16c04f9fce12ffbcd002111c13b9ea5815fe2f12a77376591d36c5a4",
+    "gpa": "sha256:21eb1b8b16c04f9fce12ffbcd002111c13b9ea5815fe2f12a77376591d36c5a4"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://ila.doshisha.ac.jp/ila/en/admissions/application.html",
+    "pages": [
+      {
+        "url": "https://ila.doshisha.ac.jp/ila/en/admissions/application.html",
+        "contentHash": "sha256:991a2e0dfe98f1d99bea0ab32a2a5b51321abc84288d8970697e3ba832ebad4d"
+      },
+      {
+        "url": "https://ila.doshisha.ac.jp/ila/en/admissions/fees_scholarships.html",
+        "contentHash": "sha256:17ccc2bbaf00563efa8d41719ad62df49c0c62fea355e958fde663d9b4d7162b"
+      },
+      {
+        "url": "https://ila.doshisha.ac.jp/ila/en/admissions/requirements.html",
+        "contentHash": "sha256:64ce138791a3de859161dce5fb4db5babf075d948542046dc161a12915f3e8eb"
+      },
+      {
+        "url": "https://ila.doshisha.ac.jp/ila/en/news/detail/021-KzqzrR.html",
+        "contentHash": "sha256:924ac83895bcd0a62b0f893f72fc5c31e0f81849bf0b4a346c3ff61dab42e3f2"
+      },
+      {
+        "url": "https://www.doshisha.ac.jp/files/ila/page/application%20guide.pdf",
+        "contentHash": "sha256:8dbc1191adbf6dd03b2fc366433717a253444ac2acf695364a5908faee49a8f3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

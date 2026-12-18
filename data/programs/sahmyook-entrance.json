@@ -1,0 +1,98 @@
+{
+  "id": "sahmyook-entrance",
+  "name": {
+    "ru": "Sahmyook University: условная оплата обучения до четырёх лет с TOPIK 6",
+    "orig": "Sahmyook University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "При поступлении TOPIK 6 даёт полную оплату обучения до четырёх лет, TOPIK 5 — на год, TOPIK 4 — половину на год. После первого семестра нужно подтверждать успеваемость."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "본인 및 부모 모두 외국 국적 외국인",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "고등학교 교육에 상응하는 전(全) 교육과정을 전부 이수한 외국인",
+      "note": "По общей памятке Study in Korea стандартный путь — 12 лет. Если аттестат получен за 11 лет, до подачи уточни в вузе признание полного школьного курса. Это не отказ и не отдельный числовой порог стипендии."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "고등학교 교육에 상응하는 전(全) 교육과정을 전부 이수한 외국인"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При поступлении TOPIK 6 даёт полную оплату обучения до четырёх лет, TOPIK 5 — на год, TOPIK 4 — половину на год. После первого семестра нужно подтверждать успеваемость.",
+      "evidence": "입학 시 TOPIK 6급 취득자 4년 수업료 100% 입학 시 TOPIK 5급 취득자 1년 수업료 100% 입학 시 TOPIK 4급 취득자 1년 수업료 50%"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Вуз исключает из льготы по TOPIK китайскую диаспору и обладателей визы категории F.",
+      "evidence": "화교, F비자 소지자는 제외"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В третьем туре весны 2027 подай анкету до 29 декабря 2026. У доставки документов свой срок.",
+      "evidence": "2026. 12. 8. (화) ~ 2026. 12. 29. (화)"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-08",
+    "closes": "2026-12-29",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://iie.syu.ac.kr/admission/undergraduate/admissions-guide",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Sahmyook University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:cc326fa7e6834dbeef773ee85336bf34ef050e585a7c9cb0f9766a113f9420a6",
+    "age": "sha256:cc326fa7e6834dbeef773ee85336bf34ef050e585a7c9cb0f9766a113f9420a6",
+    "gpa": "sha256:cc326fa7e6834dbeef773ee85336bf34ef050e585a7c9cb0f9766a113f9420a6",
+    "language": "sha256:cc326fa7e6834dbeef773ee85336bf34ef050e585a7c9cb0f9766a113f9420a6"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://iie.syu.ac.kr/pdf/admission/%28Kor%292027%ED%95%99%EB%85%84%EB%8F%84%203%EC%9B%94%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EC%8B%A0%2C%ED%8E%B8%EC%9E%85%ED%95%99%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95261008.pdf",
+    "pages": [
+      {
+        "url": "https://iie.syu.ac.kr/pdf/admission/%28Kor%292027%ED%95%99%EB%85%84%EB%8F%84%203%EC%9B%94%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EC%8B%A0%2C%ED%8E%B8%EC%9E%85%ED%95%99%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95261008.pdf",
+        "contentHash": "sha256:924ecd872b17765212b443348379b1a439b1484661ef500acf92482902b96494"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

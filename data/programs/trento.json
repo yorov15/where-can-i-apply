@@ -16,7 +16,7 @@
     "living": false,
     "travel": false,
     "note": {
-      "ru": "Плата за обучение для не-ЕС зависит от балла за вступительный тест: при 90/100 и выше — полное освобождение, ниже — от €1 000 до максимум €6 000 в год. Дополнительно есть merit-стипендии UniTrento: €7 200 в год (€8 500 — девушкам на STEM), при стипендии плата за обучение снимается. Жильё вуз бронирует для всех принятых не-ЕС на первый год, но оно платное; дорогу вуз не оплачивает."
+      "ru": "Бакалавриат 2027/28: для граждан не-ЕС за пределами Италии плата €400–€5 500 за год по группе страны гражданства. При поступлении с баллом от 90/100 или со стипендией UniTrento плату снимают. Жильё платное; дорогу вуз не оплачивает."
     }
   },
   "eligibility": {
@@ -109,19 +109,19 @@
       "kind": "must"
     },
     {
-      "ru": "Плата за обучение для не-ЕС считается по баллу за тест: за первый год — 90 и выше: освобождение; 70–89: €1 000; 60–69: €2 000; 50–59: €4 500. Это данные за 2025/2026.",
-      "evidence": "90 or more: exemption from tuition fees; * 70-89: €1.000; * 60-69: €2.000; * 50-59: €4.500",
+      "ru": "Бакалавриат 2027/28 для граждан не-ЕС за пределами Италии: €400, €1 000, €2 500 или €5 500 в год. Сумму определяет группа дохода страны гражданства по классификации Всемирного банка на 1 июля 2027.",
+      "evidence": "Low income € 400 € 600 Lower-middle Income € 1000 € 1500 Upper-middle income € 2500 € 4000 High income € 5500 € 8000",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Максимальная плата за обучение для граждан не-ЕС, не живущих в Италии, — €6 000 в год.",
-      "evidence": "The maximum tuition fee for non-European Union students not residing in Italy is €6,000.00 per academic year",
+      "ru": "В 2027/28 получатели стипендии UniTrento и поступившие с баллом от 90/100 освобождены от платы. Для продления набери к 10 августа 10 кредитов за первый курс и 25 кредитов за каждый следующий.",
+      "evidence": "assegnatari di borsa UniTrento e/o con un punteggio pari o superiore a 90/100 sono esonerati dal pagamento delle tasse",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Merit-стипендия UniTrento для не-ЕС, живущих за границей: €7 200 в год (€8 500 — девушкам на STEM-программах); при стипендии плата за обучение снимается. Стипендия сохраняется максимум 3 года на бакалавриате при сдаче экзаменов.",
+      "ru": "В прежнем наборе стипендия UniTrento составляла €7 200 в год (€8 500 для студенток STEM). Не используй эти суммы для бюджета 2027/28 без проверки конкурса.",
       "evidence": "The yearly amount of the scholarship is 8500 Euros for female students enrolled in STEM programmes, and 7200 Euros for all others programme.",
       "field": null,
       "kind": "money"
@@ -253,14 +253,6 @@
         "contentHash": "sha256:24ccd91f3c2724dbbf361bdf617844fc3d11f5a76ad3abb63711293945f79fca"
       },
       {
-        "url": "https://www.unitn.it/en/study/fees-scholarships-accommodation/tuition-fees/non-eu-citizens",
-        "contentHash": "sha256:9d4b4251d47a220389da0e32fbc4962a85cf02611217dbd62dc3ee2088e40f41"
-      },
-      {
-        "url": "https://www.unitn.it/en/study/fees-scholarships-accommodation/tuition-fees/non-eu-citizens/degree-programmes-english",
-        "contentHash": "sha256:93e4bcf7f674a3ed43eed3e44787c8d9286a9fb8638a611180b2c46a1fe273df"
-      },
-      {
         "url": "https://www.unitn.it/en/study/fees-scholarships-accommodation/scholarships-and-awards/scholarships-international-students",
         "contentHash": "sha256:03ca85d8302a2a0c3d6ebbd20c89f4eb8acaf24191bab1e1ddab914ffdc40082"
       },
@@ -275,9 +267,22 @@
       {
         "url": "https://corsi.unitn.it/sites/cds/files/2025-12/call-admission-disi-26-27_eng.pdf",
         "contentHash": "sha256:1b3df42728b9e3a7f241abeaf61f826562d86d420356ddad08ee227aeb1f095e"
+      },
+      {
+        "url": "https://www.unitn.it/en/study/fees-scholarships-accommodation/tuition-fees/non-eu-citizens",
+        "contentHash": "sha256:870cc487f7f89cab6842a0c04d635d4fcbb896eff98f3be5dc92679db5b07bd8"
       }
     ],
     "lastVerified": "2026-10-02",
-    "humanChecked": false
+    "humanChecked": false,
+    "recheck": {
+      "status": "не подтверждено",
+      "on": "2026-12-18",
+      "reason": "Прежний адрес платы англоязычного бакалавриата относится к старому набору (подтверждённый 404/410 в GitHub #101, из этой среды защита). Старую ставку можно сверить в архивном официальном конкурсе DISI 2026/27. Для 2027/28 использована новая страница тарифов UniTrento; прямой GET закрыт защитой.",
+      "urls": [
+        "https://www.unitn.it/en/study/fees-scholarships-accommodation/tuition-fees/non-eu-citizens/degree-programmes-english"
+      ],
+      "hideArchivedLinks": true
+    }
   }
 }

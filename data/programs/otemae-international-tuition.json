@@ -1,0 +1,104 @@
+{
+  "id": "otemae-international-tuition",
+  "name": {
+    "ru": "Otemae: до 100% платы для иностранных первокурсников",
+    "orig": "Otemae University — International Student Scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Сильным кандидатам на специальном вступительном конкурсе для иностранцев дают 100%, 50% или 20% скидки на обучение на срок до четырёх лет. Со второго года размер пересматривают по успеваемости."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "（私費外国人留学生対象）"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027年度入学者用"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "日本語による小論文"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Не считай плату нулевой без решения вуза: полная скидка лишь одна из трёх ступеней, доступных на конкурсе для иностранцев.",
+      "evidence": "（私費外国人留学生対象） 最大4年間の授業料 100％［年間830,000円］"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На специальном вступительном конкурсе сдают сочинение по-японски и проходят интервью в кампусе Nishinomiya Shukugawa. Проверь список направлений и языковые документы в руководстве.",
+      "evidence": "日本語による小論文（600字程度・100点） 個人面接"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для подачи из-за рубежа ориентируйся на раунд B: до 12 января 2027, экзамен 27 января. Вуз пишет об особом сроке оплаты для заявителей из-за рубежа. На раунд C не рассчитывай без подтверждения вуза.",
+      "evidence": "※海外からの留学生は在留資格取得に日数を要するため、入学金および授業料などの納入期日が2月19日（金）となります。"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-14",
+    "closes": "2027-01-12",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.otemae.ac.jp/jukensei-navi/admission/exam/page-exam05.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Otemae University"
+    }
+  },
+  "majors": [
+    "humanities",
+    "arts",
+    "business",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:111032ea0fdeb0ee10e953e68d3e1601c1666d758a588c4b7d53d2b90ad84b50",
+    "schoolYears": "sha256:111032ea0fdeb0ee10e953e68d3e1601c1666d758a588c4b7d53d2b90ad84b50",
+    "age": "sha256:111032ea0fdeb0ee10e953e68d3e1601c1666d758a588c4b7d53d2b90ad84b50",
+    "gpa": "sha256:111032ea0fdeb0ee10e953e68d3e1601c1666d758a588c4b7d53d2b90ad84b50"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.otemae.ac.jp/jukensei-navi/admission/exam/page-exam05.html",
+    "pages": [
+      {
+        "url": "https://www.otemae.ac.jp/jukensei-navi/admission/exam/page-exam05.html",
+        "contentHash": "sha256:2771355b5671cdc1207dc9f6f467aad589139cb594c9e7ce7f0bbd25c3039320"
+      },
+      {
+        "url": "https://www.otemae.ac.jp/jukensei-navi/admission/scholarship/",
+        "contentHash": "sha256:a649aa591bdeeb9d0bcc89ba220d3f3e39906ce254ac093c4ace8a3c246b00fe"
+      },
+      {
+        "url": "https://www.otemae.ac.jp/jukensei-navi/admission/index.php?innerTab=inner-tab-3&outerTab=outer-tab-3",
+        "contentHash": "sha256:b5419c6d11901e59fbaddb4d7c7ab265c7645ed89054a9d726edcc8c131f4576"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

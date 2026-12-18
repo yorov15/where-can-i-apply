@@ -1,0 +1,88 @@
+{
+  "id": "otago-international-vice-chancellor",
+  "name": {
+    "ru": "Университет Отаго: Vice-Chancellor’s Scholarship для иностранцев",
+    "orig": "University of Otago — Vice-Chancellor’s Scholarship for International Students"
+  },
+  "hostCountry": "NZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "10 000 NZD на плату за обучение."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "For new international Bachelor degree students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "commencing full-time undergraduate study"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "10 000 NZD на плату за обучение.",
+      "evidence": "NZD$10,000 for tuition fees"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для новых иностранных студентов очного бакалавриата.",
+      "evidence": "For new international Bachelor degree students commencing full-time undergraduate study."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Вуз рассматривает при поступлении. Для старта во втором семестре 2027 общий срок подачи иностранцев 30 апреля.",
+      "evidence": "30 April 2027 Deadline for international applications commencing in semester 2, 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+  "source": {
+    "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+        "contentHash": "sha256:41223a7961a00935f8465e50d6b20f91d763a4dd371d435a5011144f6f678554"
+      },
+      {
+        "url": "https://www.otago.ac.nz/international/future-students/prepare-for-otago/key-dates-for-new-international-students",
+        "contentHash": "sha256:53032f778f7be1b94e0db97ec9f1373d757b7f0bcb5d77abba67266db6693012"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:6c1a675ebbf66991239ec596c74a804fdced57e9312616ad347980cdc450d155",
+    "schoolYears": "sha256:6c1a675ebbf66991239ec596c74a804fdced57e9312616ad347980cdc450d155",
+    "age": "sha256:6c1a675ebbf66991239ec596c74a804fdced57e9312616ad347980cdc450d155",
+    "gpa": "sha256:6c1a675ebbf66991239ec596c74a804fdced57e9312616ad347980cdc450d155",
+    "language": "sha256:6c1a675ebbf66991239ec596c74a804fdced57e9312616ad347980cdc450d155"
+  },
+  "status": "published"
+}

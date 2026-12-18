@@ -1,0 +1,123 @@
+{
+  "id": "tulsa-presidential",
+  "name": {
+    "ru": "Университет Талсы: полная оплата обучения по Presidential Scholarship",
+    "orig": "The University of Tulsa — Presidential Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает плату за обучение на восемь семестров. Жильё и питание не обещаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "The University of Tulsa offers one select full tuition scholarship program, the Presidential Scholarship"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Submit an application for admission to The University of Tulsa by February 1"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "anyOf": [
+        {
+          "test": "ACT",
+          "min": 28
+        },
+        {
+          "test": "SAT",
+          "min": 1300
+        }
+      ],
+      "evidence": "superscore of 28 or higher on the ACT* or 1300 or higher on the SAT"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает плату за обучение на восемь семестров. Жильё и питание не обещаны.",
+      "evidence": "awarded full tuition for 8 semesters"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "До 1 февраля подай заявку на поступление, отдельную заявку с резюме и короткими ответами, транскрипт и балл экзамена. На странице указан также очный визит в кампус: проверь до подачи.",
+      "evidence": "Visit UTulsa's campus via a Daily Visit"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны ACT от 28 или SAT от 1300 и хотя бы один критерий: взвешенный средний балл от 4,0 или высокий ранг в классе. Кандидатов без взвешенной шкалы рассматривают отдельно.",
+      "evidence": "superscore of 28 or higher on the ACT* or 1300 or higher on the SAT"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "По рангу подходят первые 5% класса или первые 10% у участников College Board Recognition Program.",
+      "evidence": "Rank in the top 5% of their graduating class"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Если не можешь приехать на очный визит, заранее уточни у вуза, предусмотрено ли исключение.",
+      "evidence": "Visit UTulsa's campus via a Daily Visit"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://utulsa.edu/admissions/apply/international-students/international-scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "The University of Tulsa — Presidential Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
+    "schoolYears": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
+    "age": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
+    "gpa": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
+    "language": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://utulsa.edu/admissions/apply/international-students/international-scholarships/",
+    "pages": [
+      {
+        "url": "https://utulsa.edu/admissions/apply/international-students/international-scholarships/",
+        "contentHash": "sha256:c5e677d7e8cab0550f691577c1195e6823c2e60330eaad62f449a453588a2c21"
+      },
+      {
+        "url": "https://utulsa.edu/tuition-aid/scholarships/presidential-scholarship/",
+        "contentHash": "sha256:8f0b003186ef35199c53d3d55a0b3a9f7bb78214fee191d18cd9ec3838d410d8"
+      },
+      {
+        "url": "https://utulsa.edu/admissions/apply/international-students/faq-international-admission/",
+        "contentHash": "sha256:d818ed5d13a3f6de6cf2b967bfa47bc51e472c41e4a21b91889e51feb7040682"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

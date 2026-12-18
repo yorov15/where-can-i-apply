@@ -1,0 +1,91 @@
+{
+  "id": "case-western-theater",
+  "name": {
+    "ru": "Case Western Reserve: полная оплата обучения по театральной стипендии",
+    "orig": "Case Western Reserve University — CWRU Theater Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "arts"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает обучение на четыре года. Жильё и питание не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students ARE eligible for the CWRU theater scholarship"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "prospective theater students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает обучение на четыре года. Жильё и питание не входят.",
+      "evidence": "full-tuition, four-year scholarship (room and board not included)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление и материалы в Arts Supplement до 1 февраля 2027 года. Для некоторых кандидатов будет собеседование.",
+      "evidence": "February 1, 2027: Deadline to submit CWRU Theater Scholarship application materials to the Arts Supplement"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Чтобы сохранить стипендию, объяви театр основной специальностью.",
+      "evidence": "the student must declare theater as a major"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://theater.case.edu/academic-programs/undergraduate-scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Case Western Reserve University — CWRU Theater Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:313a5b0f813820accb76cecd38a9e2ddbced747533fa4dd1723176cb2265a8d8",
+    "schoolYears": "sha256:313a5b0f813820accb76cecd38a9e2ddbced747533fa4dd1723176cb2265a8d8",
+    "age": "sha256:313a5b0f813820accb76cecd38a9e2ddbced747533fa4dd1723176cb2265a8d8",
+    "gpa": "sha256:313a5b0f813820accb76cecd38a9e2ddbced747533fa4dd1723176cb2265a8d8",
+    "language": "sha256:313a5b0f813820accb76cecd38a9e2ddbced747533fa4dd1723176cb2265a8d8"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://theater.case.edu/academic-programs/undergraduate-scholarships/",
+    "pages": [
+      {
+        "url": "https://theater.case.edu/academic-programs/undergraduate-scholarships/",
+        "contentHash": "sha256:8ac1a35f416021153ffaa4de37f93f1e3510f53aace62d6c94b97961608aae40"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

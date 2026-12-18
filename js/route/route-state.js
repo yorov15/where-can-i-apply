@@ -5,7 +5,8 @@ import { SCORE_LIMITS } from '../lib/limits.js';
 import { normalizeSchoolWeek } from './school-week.js';
 import { normalizeReadinessChecks } from './filing-readiness.js';
 import { emptyProfile } from '../profile/profile.js';
-import { isGoalStatus } from '../lib/goal-status.js';
+import { weekKey } from '../exams/study-plan.js';
+import { isGoalStatus, isSent, statusOf } from '../lib/goal-status.js';
 import { normalizePortfolio } from '../portfolio/portfolio.js';
 import { normalizeApplications } from '../application/application.js';
 import { normalizeInterview } from '../application/interview.js';
@@ -19,6 +20,8 @@ export const MAX_DISMISSED = 1000;
 // Скрытые предупреждения «Проверки пути». Ключ включает подпись набора целей,
 // поэтому старые ключи копятся; храним последние.
 export const MAX_BALANCE_HIDDEN = 50;
+// Без тела маршрута доверяем только тем же узким каноническим ключам.
+const PORTABLE_DOCS = new Set(['doc:passport', 'doc:passport:applicant-copy', 'doc:transcript', 'doc:diploma']);
 const PLAN_KEY = 'eligibility-plan';
 const DONE_KEY = 'eligibility-plan-done';
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -32,6 +35,7 @@ const read = (storage, key) => { try { return JSON.parse(storage?.getItem(key) ?
 const STUDY_HOURS = [2, 3, 4, 6, 10];
 const empty = () => ({ version: 2, goals: [], hoursPerWeek: 4, scores: {}, examDates: {}, examFormats: {}, retakeBuffers: {}, done: {}, weekPlan: {}, carryTasks: [], studyStarted: null, lastReview: null, statuses: {} });
 const weeklyTask = task => ({ taskId:task.taskId, ...(day(task.day)?{day:task.day}:{}), done:task.done===true,
+  ...(task.done===true&&task.archived===true?{archived:true}:{}),
   ...(day(task.completedAt)?{completedAt:task.completedAt}:{}),
   ...(day(task.missedDay)?{missedDay:task.missedDay}:{}),
   ...(!task.privateAction&&day(task.actionDue)?{actionDue:task.actionDue}:{}),
@@ -40,6 +44,21 @@ const weeklyTask = task => ({ taskId:task.taskId, ...(day(task.day)?{day:task.da
   ...(Number.isInteger(task.minutes)&&task.minutes>=0&&task.minutes<=600?{minutes:task.minutes}:{}),
   ...(Number.isInteger(task.workMinutes)&&task.workMinutes>=15&&task.workMinutes<=120?{workMinutes:task.workMinutes}:{}),
   ...Object.fromEntries(['kind','code','routeId','url','experienceId','workStepId','expected','checkpointKind'].filter(key=>typeof task[key]==='string'&&task[key].length<=2000).map(key=>[key,task[key]])) });
+
+// Храним только список затронутых целей и короткие названия дел, не тексты
+// материалов. Старый чек-лист и архив заявок остаются на своих местах.
+function normalizeGoalChange(value) {
+  if (!object(value)) return null;
+  const removed = list(value.removed).slice(0, MAX_GOALS);
+  const added = list(value.added).slice(0, MAX_GOALS);
+  if (!removed.length) return null;
+  const tasks = Array.isArray(value.tasks) ? value.tasks.filter(task => object(task) && safeKey(task.taskId)
+    && typeof task.title === 'string' && task.title.trim()).slice(0, 16).map(task => ({
+    taskId: task.taskId, title: task.title.slice(0, 200), ...(safeKey(task.routeId) ? { routeId: task.routeId } : {}),
+    ...(safeKey(task.code) ? { code: task.code } : {}),
+  })) : [];
+  return { removed, added, tasks };
+}
 
 function normalize(value) {
   if (!object(value)) return null;
@@ -50,6 +69,8 @@ function normalize(value) {
   }
   if (value.version !== 2 || !Array.isArray(value.goals) || !object(value.done)) return null;
   const next = empty();
+  const goalChange = normalizeGoalChange(value.goalChange);
+  if (goalChange) next.goalChange = goalChange;
   const readinessChecks = normalizeReadinessChecks(value.readinessChecks);
   if (readinessChecks.length) next.readinessChecks = readinessChecks;
   const schoolWeek = normalizeSchoolWeek(value.schoolWeek);
@@ -88,6 +109,11 @@ function normalize(value) {
   if (balanceHidden.length) next.balanceHidden = balanceHidden;
   if (STUDY_HOURS.includes(value.hoursPerWeek)) next.hoursPerWeek = value.hoursPerWeek;
   next.done = Object.fromEntries(Object.entries(value.done).filter(([id, date]) => safeKey(id) && (date === null || day(date))));
+  if (object(value.doneScope)) {
+    const entries = Object.entries(value.doneScope).filter(([id]) => Object.hasOwn(next.done, id))
+      .map(([id, goals]) => [id, list(goals).slice(0, 100)]).filter(([, goals]) => goals.length);
+    if (entries.length) next.doneScope = Object.fromEntries(entries);
+  }
   next.examDates = Object.fromEntries(Object.entries(object(value.examDates) ? value.examDates : {})
     .filter(([code, date]) => safeKey(code) && day(date)));
   next.examFormats = Object.fromEntries(Object.entries(object(value.examFormats) ? value.examFormats : {}).filter(([code, format]) => safeKey(code) && ['computer','paper','default'].includes(format)));
@@ -148,12 +174,77 @@ export function saveRouteState(state, storage) {
   } catch { return false; }
 }
 
-export function setGoals(state, ids) {
+export function setGoals(state, ids, { today, tasks = [], steps = [] } = {}) {
   const next = copy(state);
   const goals = list(ids);
   // Старый длинный план не обрезаем. Новые цели сверх лимита не добавляем.
   if (goals.length > MAX_GOALS && goals.some(id => !next.goals.includes(id))) return next;
+  if (day(today) && next.goals.length && (goals.length !== next.goals.length || goals.some(id => !next.goals.includes(id)))) {
+    // Старые общие галочки появились до привязки к целям. Без привязки
+    // отметка репетиции IELTS или старого перевода стала бы зачётом в новом вузе.
+    const related = new Map(steps.flatMap(step => [step.id, ...(step.legacyIds ?? [])].map(id => [id, step])));
+    for (const id of Object.keys(next.done)) {
+      const step = related.get(id);
+      if ((step ? !portableStep(step) : /^(?:test|doc):/.test(id) && !PORTABLE_DOCS.has(id))
+          && !next.doneScope?.[id]?.length) {
+        (next.doneScope ??= {})[id] = step?.taskProgramIds?.length ? step.taskProgramIds
+          : step?.programIds?.length ? step.programIds : next.goals;
+      }
+    }
+  }
+  if (day(today) && (next.goalChange || next.goals.some(id => !goals.includes(id)))) {
+    const added = goals.filter(id => !next.goals.includes(id));
+    const removed = next.goals.filter(id => !goals.includes(id) && !next.goalChange?.added.includes(id));
+    const currentWeek = weekKey(today);
+    const previous = [...(next.goalChange?.tasks ?? []), ...[
+      ...(next.weekPlan[currentWeek] ?? []), ...next.carryTasks, ...tasks,
+    ].filter(task => !task.done && task.programIds?.length
+      && task.programIds.some(id => removed.includes(id)) && task.programIds.every(id => !goals.includes(id)))];
+    const change = normalizeGoalChange({
+      removed: [...(next.goalChange?.removed ?? []), ...removed].filter(id => !goals.includes(id)),
+      added: [...(next.goalChange?.added ?? []), ...added].filter(id => goals.includes(id) && !next.goalChange?.removed.includes(id)),
+      tasks: [...new Map(previous.map(task => [task.routeId ?? task.taskId, task])).values()],
+    });
+    if (change) next.goalChange = change;
+    else delete next.goalChange;
+    const retired = next.goals.filter(id => !goals.includes(id));
+    const keep = task => task.done || !task.programIds?.some(id => retired.includes(id))
+      || task.programIds.some(id => goals.includes(id));
+    if (retired.length) {
+      next.carryTasks = next.carryTasks.filter(keep);
+      for (const week of Object.keys(next.weekPlan)) next.weekPlan[week] = next.weekPlan[week].filter(keep);
+    }
+  }
   return { ...next, goals };
+}
+
+export function replaceGoal(state, from, to, options) {
+  const next = copy(state);
+  if (!next.goals.includes(from) || !safeKey(to) || next.goals.includes(to) || isSent(statusOf(next, from).status)
+      || isSent(statusOf(next, to).status)) return next;
+  const changed = setGoals(next, next.goals.map(id => id === from ? to : id), options);
+  return changed.goals.includes(to) && changed.dismissed?.includes(to) ? toggleDismissed(changed, to) : changed;
+}
+
+export function acknowledgeGoalChange(state) {
+  const next = copy(state);
+  delete next.goalChange;
+  return next;
+}
+
+// Совпавшее дело не исчезло: общий документ остался или тот же экзамен
+// ещё нужен. Сами черновики и сданные результаты не копируем в новый вуз.
+export function goalChangeSummary(state, route, weekly) {
+  const change = state?.goalChange;
+  if (!change) return null;
+  const routeIds = new Set((route?.steps ?? []).flatMap(step => [step.id, ...(step.legacyIds ?? [])]));
+  const tasks = weekly?.personalPlan?.weeks.flatMap(week => week.tasks) ?? weekly?.week?.tasks ?? [];
+  const current = new Set(tasks.filter(task => !task.done).flatMap(task => [task.taskId, task.code].filter(Boolean)));
+  const commonDocuments = [...new Set((route?.steps ?? []).filter(step => step.done && portableStep(step)).map(step => step.title).filter(Boolean))];
+  const essayDrafts = state.applications?.materials.filter(material => change.removed.includes(material.goalId)
+    && material.versions.some(version => ['essay', 'short-answer'].includes(version.kind))).length ?? 0;
+  return { ...change, commonDocuments, essayDrafts, tasks: change.tasks.filter(task => !current.has(task.taskId)
+    && (!task.routeId || !routeIds.has(task.routeId)) && (!task.code || !current.has(task.code))) };
 }
 
 // Статус заявки по цели. «Рассматриваю» — состояние по умолчанию, его не храним.
@@ -193,19 +284,54 @@ export function setGoal(state, id) {
   return setGoals(state, id ? [id] : []);
 }
 
-export function toggleStep(state, stepId, today = localDay(), aliases = []) {
+// Базовый документ можно снова достать и использовать. Перевод, заверение,
+// эссе и тренировку не трактуем как зачёт по требованиям другого вуза.
+export const portableStep = step => step.kind === 'document'
+  && PORTABLE_DOCS.has(`doc:${step.documentCode}${step.documentVariant ? ':' + step.documentVariant : ''}`);
+
+const markIds = (state, step) => [step.id, ...(step.legacyIds ?? [])].filter(id => isDone(state, id));
+const taskGoals = step => step.taskProgramIds?.length ? step.taskProgramIds : step.programIds ?? [];
+const sharedMark = (state, step, marks) => portableStep(step) || marks.some(id => !state.doneScope?.[id]?.length);
+
+export function doneStepGoals(state, step) {
+  const marks = markIds(state, step);
+  if (!marks.length) return [];
+  const goals = taskGoals(step);
+  if (sharedMark(state, step, marks)) return goals;
+  const covered = new Set(marks.flatMap(id => state.doneScope[id]));
+  return goals.filter(id => covered.has(id));
+}
+
+export function isStepDone(state, step) {
+  const marks = markIds(state, step);
+  if (!marks.length) return false;
+  if (sharedMark(state, step, marks)) return true;
+  const goals = taskGoals(step);
+  return goals.length > 0 && goals.length === doneStepGoals(state, step).length;
+}
+
+export function toggleStep(state, stepId, today = localDay(), aliases = [], step = null) {
   const next = copy(state);
   if (!safeKey(stepId) || !day(today)) return next;
   const ids = [stepId, ...aliases.filter(safeKey)];
-  const checked = ids.some(id => Object.hasOwn(next.done, id));
-  for (const id of ids) delete next.done[id];
-  if (!checked) next.done[stepId] = today;
+  const checked = step ? isStepDone(next, step) : ids.some(id => Object.hasOwn(next.done, id));
+  const scoped = step && !portableStep(step) ? step.taskProgramIds?.length ? step.taskProgramIds : step.programIds : [];
+  const older = [...new Set(ids.flatMap(id => next.doneScope?.[id] ?? []))];
+  const olderDate = ids.filter(id => next.doneScope?.[id]?.length).map(id => next.done[id]).filter(day).sort()[0];
+  for (const id of ids) {
+    delete next.done[id];
+    if (next.doneScope) delete next.doneScope[id];
+  }
+  const goals = checked ? older.filter(id => !scoped?.includes(id)) : [...new Set([...older, ...(scoped ?? [])])];
+  if (!checked || goals.length) next.done[stepId] = older.length && olderDate ? olderDate : today;
+  if (goals.length) (next.doneScope ??= {})[stepId] = goals;
   return next;
 }
 
 export function clearProgress(state) {
   const next = copy(state);
   next.done = {};
+  delete next.doneScope;
   for(const entry of next.portfolio?.experiences??[])for(const step of entry.workPlan?.steps??[]){step.done=false;delete step.completedOn;}
   for (const tasks of Object.values(next.weekPlan)) for (const task of tasks) task.done = false;
   return next;
@@ -242,16 +368,22 @@ export function reconcileProgress(state, steps) {
   // Сначала читаем все старые id, затем удаляем: один старый документ
   // мог соответствовать нескольким общим шагам, порядок не должен решать.
   const known = new Set();
+  const canonical = new Set(steps.map(step => step.id));
+  const originalScope = { ...next.doneScope };
+  const originalDone = { ...next.done };
   for (const step of steps) {
     const aliases = (step.legacyIds ?? []).filter(safeKey);
-    const completed = [step.id, ...aliases].filter(id => Object.hasOwn(next.done, id));
+    const completed = [step.id, ...aliases].filter(id => Object.hasOwn(originalDone, id));
     if (completed.length) {
-      const dated = completed.map(id => next.done[id]).filter(day).sort();
+      const dated = completed.map(id => originalDone[id]).filter(day).sort();
       next.done[step.id] = dated[0] ?? null;
-      aliases.forEach(id => { if (id !== step.id) known.add(id); });
+      const scopes = completed.flatMap(id => originalScope[id] ?? []);
+      if (scopes.length && completed.every(id => originalScope[id]?.length)) (next.doneScope ??= {})[step.id] = list(scopes);
+      else if (next.doneScope) delete next.doneScope[step.id];
+      aliases.forEach(id => { if (!canonical.has(id)) known.add(id); });
     }
   }
-  known.forEach(id => delete next.done[id]);
+  known.forEach(id => { delete next.done[id]; if (next.doneScope) delete next.doneScope[id]; });
   return next;
 }
 

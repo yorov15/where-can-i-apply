@@ -4,7 +4,7 @@
 // (exam-plan.js). Здесь только выбор того, что показать первым.
 import { formatDate, formatDue, plural, daysBetween, displayTitle, planStepTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine, planTaskLabel } from '../lib/goal-status.js';
+import { GOAL_STATUSES, statusOf, isSent, isTask, needsTaskForGoal, goalProgress, progressLine, planTaskLabel } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/outcome-view.js';
 import { applicationActions } from '../application/application.js';
 import { pendingPractice } from '../portfolio/portfolio-learning.js';
@@ -63,7 +63,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
   const openGoals = (route?.goals ?? []).filter(({ id, deadline }) => deadline?.state !== 'closed' && !isSent(statusOf(routeState, id).status));
   const byDue = (route?.steps ?? [])
     .filter(step => !step.done && step.kind !== 'apply' && isTask(step)
-      && (!step.programIds || openGoals.some(({ id }) => isTaskForGoal(step, id))))
+      && (!step.programIds || openGoals.some(({ id }) => needsTaskForGoal(step, id))))
     .map((step, order) => ({ step, order }))
     .sort((a, b) => (a.step.due ?? '9999').localeCompare(b.step.due ?? '9999') || a.order - b.order)
     .map(item => item.step);
@@ -136,6 +136,7 @@ function taskLabel(task,state) {
 }
 
 export function weekTaskTitle(task, props) {
+  if (task.archived) return task.title;
   const step = task.routeId ? props.route?.steps.find((item) => item.id === task.routeId) : null;
   // Этап курса не заменяет общее требование; проверка подачи не означает отправку.
   if (task.checkpointKind) return planStepTitle({ kind: task.checkpointKind === 'exam' ? 'test' : null, title: task.title });
@@ -203,7 +204,7 @@ export function nowCard(model, props) {
   if(names?.length)card.append(el('p','route-detail',`Для: ${[...new Set(names)].join(', ')}`));
   if(step?.kind==='apply'){
     // «Подать заявку» не должно читаться так, будто документы уже не нужны.
-    const left=props.route.steps.filter(item=>!item.done&&item.phase==='docs'&&step.programIds?.some(id=>isTaskForGoal(item,id))).length;
+    const left=props.route.steps.filter(item=>!item.done&&item.phase==='docs'&&step.programIds?.some(id=>needsTaskForGoal(item,id))).length;
     if(left)card.append(el('p','route-detail',`Сначала собери документы: не отмечено ${left}. Они в «Плане».`));
   }
   const how=step?howBlock(step):null;
@@ -251,14 +252,15 @@ export function weekList(model, props) {
     const check = el('input', 'route-check');
     check.type = 'checkbox';
     check.checked = task.done;
+    check.disabled = task.archived === true;
     check.id = `today-${task.taskId}`;
     check.addEventListener('change', () => handlers.onWeeklyToggle(week.key, task.taskId));
     const body = el('div', 'route-step-body');
     const display=taskLabel(task,props.routeState);
-    const step=task.routeId?props.route?.steps.find(item=>item.id===task.routeId):null;
+    const step=!task.archived&&task.routeId?props.route?.steps.find(item=>item.id===task.routeId):null;
     const label = el('label', 'route-step-title', `${weekTaskTitle(task,props)} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
     label.htmlFor = check.id;
-    body.append(label, dayPicker(week, task, handlers));
+    body.append(label, task.archived ? el('p', 'route-detail', 'Сделано для прежнего набора целей.') : dayPicker(week, task, handlers));
     if (task.programIds?.length > 1) {
       const names = props.route?.goals.filter(goal => task.programIds.includes(goal.id)).map(goal => shortName(goal.name));
       if (names?.length > 1) body.append(el('p', 'route-detail', `Для: ${[...new Set(names)].join(', ')}`));
@@ -269,7 +271,7 @@ export function weekList(model, props) {
     if(task.hint)body.append(el('p','route-detail',task.hint));
     if(display.context)body.append(el('p','route-detail',`Работа: ${display.context}`));
     if(task.expected)body.append(el('p','route-detail',`Результат шага: ${task.expected}`));
-    if(task.taskId!==model.next?.taskId)body.append(renderTaskOutcome(week.key, task, props));
+    if(!task.archived&&task.taskId!==model.next?.taskId)body.append(renderTaskOutcome(week.key, task, props));
     layout.append(check, body);
     row.append(layout);
     list.append(row);

@@ -1,7 +1,7 @@
 // Общий маршрут: разделяем один экзамен только там, где есть общий
 // принимаемый вариант. TOEFL по разным шкалам не сравниваем как числа.
 import { buildRoute, weekOf } from './route.js';
-import { isDone } from './route-state.js';
+import { doneStepGoals, isStepDone } from './route-state.js';
 import { taskKey } from '../catalog/plan.js';
 import { testName } from '../catalog/wording.js';
 import { isSent, isTask, statusOf } from '../lib/goal-status.js';
@@ -99,18 +99,22 @@ export function buildCombinedRoute({ contexts = [], profile, today, timing, trac
         ...(Object.keys(perPart).length ? { perPart } : {}),
         ...(recommended != null ? { recommendedMin: recommended } : {}) } : null });
   }
-  const steps = [...shared.values()].map(step => ({ ...step,
-    programIds: uniq(step.members.map(member => member.programId)),
-    ...(step.taskProgramIds ? { taskProgramIds: uniq(step.taskProgramIds) } : {}),
-    legacyIds: uniq(step.legacyIds),
-    ...(step.docSource?.program && step.members.some(member => member.programId !== step.docSource.program)
-      ? { docSourceIsExample: true } : {}),
-    links: [...new Map((step.links ?? []).map(link => [link.url, link])).values()],
-    done: isDone(state, step.id) || step.legacyIds.some(id => isDone(state, id)),
-    detail: step.members.length > 1
-      ? [step.documentGuidance, ...step.members.map(member => `${member.name.split(' — ')[0]}: ${step.documentGuidance ? member.requirement : member.detail || step.title}`)].filter(Boolean).join('\n')
-      : step.detail,
-  })).sort((a, b) => phaseOrder.indexOf(a.phase) - phaseOrder.indexOf(b.phase));
+  const steps = [...shared.values()].map(step => {
+    const programIds = uniq(step.members.map(member => member.programId));
+    const done = isStepDone(state, { ...step, programIds });
+    const partial = done ? [] : doneStepGoals(state, { ...step, programIds });
+    return { ...step, programIds,
+      ...(step.taskProgramIds ? { taskProgramIds: uniq(step.taskProgramIds) } : {}),
+      legacyIds: uniq(step.legacyIds),
+      ...(step.docSource?.program && step.members.some(member => member.programId !== step.docSource.program)
+        ? { docSourceIsExample: true } : {}),
+      links: [...new Map((step.links ?? []).map(link => [link.url, link])).values()],
+      done, ...(partial.length ? { doneProgramIds: partial } : {}),
+      detail: step.members.length > 1
+        ? [step.documentGuidance, ...step.members.map(member => `${member.name.split(' — ')[0]}: ${step.documentGuidance ? member.requirement : member.detail || step.title}`)].filter(Boolean).join('\n')
+        : step.detail,
+    };
+  }).sort((a, b) => phaseOrder.indexOf(a.phase) - phaseOrder.indexOf(b.phase));
   const goals = routes.map(({ route, context }) => ({ ...route.goal, id: route.id, prepared: route.prepared,
     conditionsLoaded: route.conditionsLoaded, note: context.prepared?.note ?? null }));
   const nearest = goals.filter(goal => goal.deadline.state !== 'closed' && goal.deadline.closes)

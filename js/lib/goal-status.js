@@ -63,13 +63,15 @@ export function isTask(step) {
 }
 
 export const isTaskForGoal = (step, goalId) => (step.taskProgramIds ?? step.programIds)?.includes(goalId) === true && isTask(step);
+export const isStepDoneForGoal = (step, goalId) => step.done === true || step.doneProgramIds?.includes(goalId) === true;
+export const needsTaskForGoal = (step, goalId) => isTaskForGoal(step, goalId) && !isStepDoneForGoal(step, goalId);
 export const planTaskLabel = (step) => isTask(step) ? planStepTitle(step) : displayTitle(step);
 
 // Сколько дел по цели сделано и что не хватает. Общие дела (один IELTS на
 // шесть программ) считаются у каждой из программ, куда они входят.
 export function goalProgress(route, goalId) {
   const steps = (route?.steps ?? []).filter((step) => isTaskForGoal(step, goalId));
-  const missing = steps.filter((step) => !step.done)
+  const missing = steps.filter((step) => !isStepDoneForGoal(step, goalId))
     .map((step, order) => ({ id: step.id, title: splitTitle(planTaskLabel(step)).short, due: step.due ?? null, order }))
     .sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || a.order - b.order);
   return { total: steps.length, done: steps.length - missing.length, missing };

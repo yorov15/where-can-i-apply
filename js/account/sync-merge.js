@@ -20,7 +20,7 @@ export function same(a, b) {
 }
 export const sameData = (a, b) => same(a?.profile ?? null, b?.profile ?? null) && same(a?.route ?? null, b?.route ?? null);
 
-const CONTENT = ['portfolio', 'applications', 'applicationNotes', 'interview', 'recommenders', 'spotlight', 'dismissed', 'balanceHidden'];
+const CONTENT = ['portfolio', 'applications', 'applicationNotes', 'interview', 'recommenders', 'spotlight', 'dismissed', 'balanceHidden', 'goalChange'];
 
 export function isEmptyLocal({ profile, route }) {
   const answered = object(profile) && (!blank(profile.gpa?.value) || Object.entries(profile)

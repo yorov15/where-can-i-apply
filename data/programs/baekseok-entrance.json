@@ -1,0 +1,97 @@
+{
+  "id": "baekseok-entrance",
+  "name": {
+    "ru": "Baekseok University: вступительная скидка по языковому сертификату",
+    "orig": "Baekseok University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка иностранным первокурсникам по действующему языковому сертификату: TOPIK 3 — 30%, 4 — 40%, 5 — 45%, 6 — 50%. В той же таблице есть диапазоны IELTS и TOEFL."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "부모 모두 외국인인 외국인",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "초·중·고 전 교육에 상응하는 12년 정규과정을 졸업(예정)한 자"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "초·중·고 전 교육에 상응하는 12년 정규과정을 졸업(예정)한 자"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Скидка иностранным первокурсникам по действующему языковому сертификату: TOPIK 3 — 30%, 4 — 40%, 5 — 45%, 6 — 50%. В той же таблице есть диапазоны IELTS и TOEFL.",
+      "evidence": "토픽 3급, IELTS 5.5~6.5, TOEFL IBT 71~93 토픽 4급, IELTS 7.0~7.5, TOEFL IBT 94~109"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Проверь эквивалентность школьного аттестата: в памятке назван полный 12-летний цикл. После 11 лет уточни это в приёмной.",
+      "evidence": "초·중·고 전 교육에 상응하는 12년 정규과정을 졸업(예정)한 자"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На осень 2027 три тура. Последний принимает заявки с 1 по 18 июня; более ранние окна смотри в руководстве.",
+      "evidence": "2027.03.02.(화) ~ 03.18.(목) 2027.05.03.(월) ~ 05.14.(금) 2027.06.01.(화) ~ 06.18.(금)"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-06-01",
+    "closes": "2027-06-18",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://bhm.bu.ac.kr/bbs/global/714/59159/artclView.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Baekseok University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:1d150409921acdd88022b0ef940ca4ac994da95c0fe8b90ea9f3c47d912b34cc",
+    "age": "sha256:1d150409921acdd88022b0ef940ca4ac994da95c0fe8b90ea9f3c47d912b34cc",
+    "gpa": "sha256:1d150409921acdd88022b0ef940ca4ac994da95c0fe8b90ea9f3c47d912b34cc",
+    "language": "sha256:1d150409921acdd88022b0ef940ca4ac994da95c0fe8b90ea9f3c47d912b34cc"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.bu.ac.kr/bbs/global/714/57747/download.do",
+    "pages": [
+      {
+        "url": "https://www.bu.ac.kr/bbs/global/714/57747/download.do",
+        "contentHash": "sha256:527ead15d3ee35eeff6b1ee692814d02fd8996a9ab65ef41b7801a9b931b63dc"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

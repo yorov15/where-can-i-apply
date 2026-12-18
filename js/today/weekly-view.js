@@ -70,3 +70,34 @@ export function renderWeekRecovery(recovery, handlers) {
   box.append(button);
   return box;
 }
+
+export function renderGoalChange(change, props) {
+  if (!change) return null;
+  const box = el('section', 'route-week');
+  box.dataset.goalChange = '';
+  box.setAttribute('aria-labelledby', 'goal-change-heading');
+  const title = el('h3', 'route-phase-title', 'Цели изменились');
+  title.id = 'goal-change-heading';
+  const name = id => (props.programs.find(program => program.id === id)?.name?.ru ?? id).split(' — ')[0];
+  box.append(title, el('p', 'route-detail', `Из плана убрано: ${change.removed.map(name).join(', ')}.`));
+  if (change.added.length) box.append(el('p', 'route-detail', `Добавлено: ${change.added.map(name).join(', ')}.`));
+  box.append(el('p', 'route-detail', 'Записанные баллы и даты экзаменов не сброшены. Сверь, какие результаты и форматы принимает новая программа.'));
+  if (change.commonDocuments.length) box.append(el('p', 'route-detail', `Общие документы уже отмечены: ${change.commonDocuments.join('; ')}. Проверки перевода и заверения для нового вуза не зачтены автоматически.`));
+  const archive = el('a', 'link-button', 'Открыть материалы и ответы в «Заявках»');
+  archive.href = '#route/applications';
+  if (change.essayDrafts) box.append(el('p', 'route-detail', `Эссе и короткие ответы в архиве: ${change.essayDrafts}. Возьми подходящие примеры, но проверь новый вопрос.`));
+  box.append(el('p', 'route-detail', 'Старые сроки и отметки отправки не перенесены.'), archive);
+  if (change.tasks.length) {
+    const details = el('details', 'route-more');
+    details.open = true;
+    details.append(el('summary', null, 'Какие дела ушли из очереди'));
+    const list = el('ul', 'route-gaps');
+    for (const label of new Set(change.tasks.map(task => task.title))) list.append(el('li', null, label));
+    details.append(list); box.append(details);
+  } else box.append(el('p', 'route-detail', 'Отдельных дел прежней цели, которые нужно снять с очереди, не было.'));
+  const button = el('button', 'button button-quiet', 'Понятно');
+  button.type = 'button';
+  button.addEventListener('click', props.handlers.onAcknowledgeGoalChange);
+  box.append(button);
+  return box;
+}

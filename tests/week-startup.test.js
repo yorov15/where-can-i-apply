@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
@@ -51,4 +52,12 @@ test('стили первого экрана обнаруживаются ран
 test('гостевой снимок обнаруживается до скриптов, блокирующих разбор страницы', () => {
   const preload = html.indexOf('rel="preload" href="js/home-early.js" as="script" fetchpriority="high"');
   assert.ok(preload > 0 && preload < html.indexOf('src="js/early.js"'));
+});
+
+test('ранний индекс сохраняет no-cache и обычный CSP без unsafe-inline', () => {
+  const script = html.match(/<script>(globalThis\.__nerioBootIndex[^<]+)<\/script>/)?.[1];
+  assert.match(script, /fetch\('data\/index.json',\{cache:'no-cache'/);
+  assert.ok(html.indexOf(script) < html.indexOf('src="js/early.js"'));
+  assert.ok(html.includes(`'sha256-${createHash('sha256').update(script).digest('base64')}'`));
+  assert.doesNotMatch(html, /unsafe-inline/);
 });

@@ -1,0 +1,99 @@
+{
+  "id": "miami-singer",
+  "name": {
+    "ru": "University of Miami: полная оплата обучения по стипендии Singer",
+    "orig": "University of Miami — Isaac Bashevis Singer Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает только плату за обучение до получения первой степени. Жильё и питание в покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "the University of Miami offers international students both merit and need-based financial aid"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "admitted through either the Early Decision I or Early Action admission plans"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает только плату за обучение до получения первой степени. Жильё и питание в покрытие не входят.",
+      "evidence": "Singer Scholars receive the full cost of tuition"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай обычную заявку Early Action или Early Decision I к 1 ноября. Отдельно подаваться на Singer не нужно.",
+      "evidence": "There is no separate application outside of the Common Application"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Вуз оценивает всю заявку. Опубликованного проходного балла для Singer нет.",
+      "evidence": "Singer Scholars are selected through our holistic review process"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-11-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admissions.miami.edu/undergraduate/financial-aid/scholarships/isaac-bashevis-singer/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Miami — Isaac Bashevis Singer Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:540215c75290380f9671e1ed4e29c7a0de58e30c1fc29ab85667c056de7edd86",
+    "schoolYears": "sha256:540215c75290380f9671e1ed4e29c7a0de58e30c1fc29ab85667c056de7edd86",
+    "age": "sha256:540215c75290380f9671e1ed4e29c7a0de58e30c1fc29ab85667c056de7edd86",
+    "gpa": "sha256:540215c75290380f9671e1ed4e29c7a0de58e30c1fc29ab85667c056de7edd86",
+    "language": "sha256:540215c75290380f9671e1ed4e29c7a0de58e30c1fc29ab85667c056de7edd86"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admissions.miami.edu/undergraduate/financial-aid/scholarships/isaac-bashevis-singer/index.html",
+    "pages": [
+      {
+        "url": "https://admissions.miami.edu/undergraduate/financial-aid/scholarships/isaac-bashevis-singer/index.html",
+        "contentHash": "sha256:99a2cad7afe52011e7fef79861f1bd68de1786a5b7016cb6a352da8565465ca6"
+      },
+      {
+        "url": "https://admissions.miami.edu/undergraduate/about/FAQs/financial-aid/index.html",
+        "contentHash": "sha256:cfad042c8a1cccc20cd9e8c86158083efe16813a20d7059c174252b84584b80d"
+      },
+      {
+        "url": "https://admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html",
+        "contentHash": "sha256:8aae87131056ece02ad70cdfd8639d30cb91e48cdcd08fed0b735e014effda81"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "american-emerging-global-leader",
+  "name": {
+    "ru": "American University: обучение, жильё и питание для Emerging Global Leaders",
+    "orig": "American University — Emerging Global Leader Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Две полные награды покрывают обучение, проживание и питание. Страховка, учебники, билеты, налоги и личные расходы не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "US"
+      ],
+      "evidence": "You are a U.S. citizen, U.S. permanent resident, U.S. pending permanent resident, or dual citizen of the U.S."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "min": 2024,
+      "evidence": "You graduated secondary school earlier than 2024"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Две полные награды покрывают обучение, проживание и питание. Страховка, учебники, билеты, налоги и личные расходы не входят.",
+      "evidence": "mandatory health insurance, books, airline tickets, taxes, and miscellaneous expenses"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала подай Common Application и документы, потом отдельную заявку с эссе в личном кабинете до 15 января 2027 года.",
+      "evidence": "Submit the AU EGLS application and essays via your applicant portal by the required January 15, 2027 deadline"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Стипендия для абитуриентов, которым нужна неиммиграционная виза США; проверь ограничения по предыдущей учёбе.",
+      "evidence": "who will need a non-immigrant visa"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Не подходит тем, кто уже начал учёбу в вузе, включая вуз у себя в стране.",
+      "evidence": "You are enrolled in or have already begun any post-secondary studies"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Не подходит тем, кто окончил школу раньше 2024 года.",
+      "evidence": "You graduated secondary school earlier than 2024"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Сайт также описывает частичные награды, которые не покрывают все расходы.",
+      "evidence": "AU EGL Partial Scholarships valued at up to US $40,000/per year"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www-cdn.american.edu/admissions/international/au-egls-apply.cfm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "American University — Emerging Global Leader Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:cf20eadc2cdbcad0be8f49838d55c2a3f7bdc627c1cf69b8cdc29f8fc52aa636",
+    "schoolYears": "sha256:cf20eadc2cdbcad0be8f49838d55c2a3f7bdc627c1cf69b8cdc29f8fc52aa636",
+    "age": "sha256:cf20eadc2cdbcad0be8f49838d55c2a3f7bdc627c1cf69b8cdc29f8fc52aa636",
+    "gpa": "sha256:cf20eadc2cdbcad0be8f49838d55c2a3f7bdc627c1cf69b8cdc29f8fc52aa636",
+    "language": "sha256:cf20eadc2cdbcad0be8f49838d55c2a3f7bdc627c1cf69b8cdc29f8fc52aa636"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www-cdn.american.edu/admissions/international/au-egls-apply.cfm",
+    "pages": [
+      {
+        "url": "https://www-cdn.american.edu/admissions/international/au-egls-apply.cfm",
+        "contentHash": "sha256:87f17d49f168441be8f7ed316fc425d57ebc9dd9a5c5f1f69e0698904311cea1"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

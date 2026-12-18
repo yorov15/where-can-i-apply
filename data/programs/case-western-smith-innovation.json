@@ -1,0 +1,96 @@
+{
+  "id": "case-western-smith-innovation",
+  "name": {
+    "ru": "Case Western Reserve: полная оплата обучения по стипендии A.W. Smith",
+    "orig": "Case Western Reserve University — A.W. Smith Innovation Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "engineering",
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает плату за обучение. Жильё и питание не обещаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students can participate in scholarship competitions unless otherwise noted"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "first-year applicants in engineering, the physical sciences and mathematics"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает плату за обучение. Жильё и питание не обещаны.",
+      "evidence": "Two scholarships in the amount of tuition"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление в свой срок, а отдельную заявку на A.W. Smith до 15 февраля.",
+      "evidence": "a complete scholarship application must be received by Feb. 15"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Покажи успешный практический проект по инженерии или естественным наукам.",
+      "evidence": "hands-on engineering or science through a successful project"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://case.edu/admission/cost-and-aid/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Case Western Reserve University — A.W. Smith Innovation Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "schoolYears": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "age": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "gpa": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "language": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://case.edu/admission/cost-and-aid/scholarships",
+    "pages": [
+      {
+        "url": "https://case.edu/admission/cost-and-aid/scholarships",
+        "contentHash": "sha256:df2ee6cfa697aae4f58a41ef90942f81916626d42ee9168d29cbcb3304ae0b27"
+      },
+      {
+        "url": "https://theater.case.edu/academic-programs/undergraduate-scholarships/",
+        "contentHash": "sha256:8ac1a35f416021153ffaa4de37f93f1e3510f53aace62d6c94b97961608aae40"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

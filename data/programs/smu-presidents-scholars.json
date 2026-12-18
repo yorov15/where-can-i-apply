@@ -1,0 +1,95 @@
+{
+  "id": "smu-presidents-scholars",
+  "name": {
+    "ru": "SMU: полная оплата обучения по President’s Scholars",
+    "orig": "Southern Methodist University — President’s Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает плату за обучение и общие сборы до восьми семестров. Книги и страховка не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Early Decision (binding) and scholarship consideration"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "by November 16th of their senior year"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает плату за обучение и общие сборы до восьми семестров. Книги и страховка не входят.",
+      "evidence": "will cover tuition and fees for eight (8) consecutive fall and spring academic semesters"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление до 1 ноября, отдельное эссе до 16 ноября. Набор на осень 2027 закрыт.",
+      "evidence": "Applications for the Class of 2031 closed on November 16"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Вуз смотрит на сложность школьной программы, учёбу и участие в делах школы или сообщества.",
+      "evidence": "a record of exceptional school and/or community involvement"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-11-16",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.smu.edu/provost/saes/academic-enrichment/honors-and-scholars-programs/presidents-scholars/scholarship-information/application",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Southern Methodist University — President’s Scholars Program"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:a82b5b2afc9c6d39a3fc7de56c942a3a0ab3c3221800912fb75e554bb11a2ccf",
+    "schoolYears": "sha256:a82b5b2afc9c6d39a3fc7de56c942a3a0ab3c3221800912fb75e554bb11a2ccf",
+    "age": "sha256:a82b5b2afc9c6d39a3fc7de56c942a3a0ab3c3221800912fb75e554bb11a2ccf",
+    "gpa": "sha256:a82b5b2afc9c6d39a3fc7de56c942a3a0ab3c3221800912fb75e554bb11a2ccf",
+    "language": "sha256:a82b5b2afc9c6d39a3fc7de56c942a3a0ab3c3221800912fb75e554bb11a2ccf"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.smu.edu/provost/saes/academic-enrichment/honors-and-scholars-programs/presidents-scholars/scholarship-information/application",
+    "pages": [
+      {
+        "url": "https://www.smu.edu/provost/saes/academic-enrichment/honors-and-scholars-programs/presidents-scholars/scholarship-information/application",
+        "contentHash": "sha256:9313ab6a82222481d67e5631c0a3df9c7714ad21521cc424782bd1db892c5bd0"
+      },
+      {
+        "url": "https://www.smu.edu/admission/apply/international/application-checklist",
+        "contentHash": "sha256:c9d07fe189a5b07c88bd8947a88f5815976411683647263b08ef225156b06580"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "wake-carswell",
+  "name": {
+    "ru": "Wake Forest: расходы на обучение и жизнь по стипендии Carswell",
+    "orig": "Wake Forest University — Guy T. Carswell Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает обучение, жильё, питание и 3 400 долларов в год на личные расходы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "including a number of our full-cost awards (Carswell, Gordon, Reynolds, and Stamps Scholarships)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Merit Scholarships for first-year applicants"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает обучение, жильё, питание и 3 400 долларов в год на личные расходы.",
+      "evidence": "annual cost of tuition, room and board, plus $3,400 for personal expenses"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай обычную заявку на поступление к 15 ноября. Отдельной анкеты на стипендию нет.",
+      "evidence": "The regular application also serves as a scholarship application"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Покажи сильную учёбу, лидерство и занятия вне школы.",
+      "evidence": "outstanding qualities of academic promise, leadership, and talent"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-11-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://financialaid.wfu.edu/types-of-aid/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Wake Forest University — Guy T. Carswell Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:3a42ff463c1adc656d70b514cc0dabf6e69ca9003776e68d410865cf510f9198",
+    "schoolYears": "sha256:3a42ff463c1adc656d70b514cc0dabf6e69ca9003776e68d410865cf510f9198",
+    "age": "sha256:3a42ff463c1adc656d70b514cc0dabf6e69ca9003776e68d410865cf510f9198",
+    "gpa": "sha256:3a42ff463c1adc656d70b514cc0dabf6e69ca9003776e68d410865cf510f9198",
+    "language": "sha256:3a42ff463c1adc656d70b514cc0dabf6e69ca9003776e68d410865cf510f9198"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://financialaid.wfu.edu/types-of-aid/scholarships/",
+    "pages": [
+      {
+        "url": "https://financialaid.wfu.edu/types-of-aid/scholarships/",
+        "contentHash": "sha256:f93713ef89609fff3709df913b7c9b82b60b1e78ba749f4ea0fb9c9abdde4fd5"
+      },
+      {
+        "url": "https://admissions.wfu.edu/become-a-deacon/international/",
+        "contentHash": "sha256:77b7d5d3d4763ec3fb30535126048f2283862d5a6da638e3ab706a1ef13034d1"
+      },
+      {
+        "url": "https://admissions.wfu.edu/become-a-deacon/first-year/",
+        "contentHash": "sha256:2519d7b3e88573b54f11b0a2ba240ec6a8adba16ff971546a909cbc11bb20d86"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

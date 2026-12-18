@@ -1,0 +1,95 @@
+{
+  "id": "case-western-wolf",
+  "name": {
+    "ru": "Case Western Reserve: обучение и жизнь по стипендии Wolf",
+    "orig": "Case Western Reserve University — Milton A. and Roslyn Z. Wolf Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "На четыре года покрывает обучение, жильё, питание, сборы и учебники. Есть финансирование отдельных летних занятий."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students can participate in scholarship competitions unless otherwise noted"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "All first-year students can apply for this four-year scholarship"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На четыре года покрывает обучение, жильё, питание, сборы и учебники. Есть финансирование отдельных летних занятий.",
+      "evidence": "tuition, room, board, fees, books and elective summer experiences"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление в свой срок, а отдельную заявку на Wolf до 15 февраля.",
+      "evidence": "a complete scholarship application must be received by Feb. 15"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В первую очередь оценивают личные качества или лидерский потенциал, затем учёбу.",
+      "evidence": "first upon character or demonstrated potential to be a leader"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://case.edu/admission/cost-and-aid/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Case Western Reserve University — Milton A. and Roslyn Z. Wolf Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "schoolYears": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "age": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "gpa": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
+    "language": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://case.edu/admission/cost-and-aid/scholarships",
+    "pages": [
+      {
+        "url": "https://case.edu/admission/cost-and-aid/scholarships",
+        "contentHash": "sha256:df2ee6cfa697aae4f58a41ef90942f81916626d42ee9168d29cbcb3304ae0b27"
+      },
+      {
+        "url": "https://theater.case.edu/academic-programs/undergraduate-scholarships/",
+        "contentHash": "sha256:8ac1a35f416021153ffaa4de37f93f1e3510f53aace62d6c94b97961608aae40"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

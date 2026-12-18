@@ -1,0 +1,98 @@
+{
+  "id": "kwu-entrance",
+  "name": {
+    "ru": "Kwangju Women's University: льгота на первый семестр от 30% на корейском треке",
+    "orig": "Kwangju Women's University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На весну 2027 на корейском треке скидка на первый семестр 35% с TOPIK 3, 50% с TOPIK 4, 60% с TOPIK 5 и 70% с TOPIK 6. С национальным TOPIK 1–2 или результатом KWU-TOPIK — 30%. Для осени проверь новую таблицу."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "부모와 학생 모두가 외국인인 자",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "고등학교 졸업(예정)한 자",
+      "note": "По общей памятке Study in Korea стандартный путь — 12 лет. Если аттестат получен за 11 лет, до подачи уточни в вузе признание полного школьного курса. Это не отказ и не отдельный числовой порог стипендии."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "고등학교 졸업(예정)한 자"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На весну 2027 на корейском треке скидка на первый семестр 35% с TOPIK 3, 50% с TOPIK 4, 60% с TOPIK 5 и 70% с TOPIK 6. С национальным TOPIK 1–2 или результатом KWU-TOPIK — 30%. Для осени проверь новую таблицу.",
+      "evidence": "입학 첫 학기만 해당 TOPIK 3급 수업료의 35% TOPIK 4급 수업료의 50% TOPIK 5급 수업료의 60% TOPIK 6급 수업료의 70%"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "При подаче по иностранному конкурсу ты и оба родителя должны быть иностранцами.",
+      "evidence": "부모와 학생 모두가 외국인인 자"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Последнее окно на весну 2027 с 4 по 11 января. Осенний календарь в том же руководстве; льготы весны туда не переноси.",
+      "evidence": "2027. 1. 4.(월) ~ 1. 11.(월)"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-04",
+    "closes": "2027-01-11",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://globalgate.kwu.ac.kr/mod/page/view.do?MID=GLOBALGATE_C91030122",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kwangju Women's University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:adee996ff1cbe1f4bd1ebde773a86424c6d1b4ce05c89c31332fa0e741557b0f",
+    "age": "sha256:adee996ff1cbe1f4bd1ebde773a86424c6d1b4ce05c89c31332fa0e741557b0f",
+    "gpa": "sha256:adee996ff1cbe1f4bd1ebde773a86424c6d1b4ce05c89c31332fa0e741557b0f",
+    "language": "sha256:adee996ff1cbe1f4bd1ebde773a86424c6d1b4ce05c89c31332fa0e741557b0f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://globalgate.kwu.ac.kr/mod/page/downloadUploadFile.do?MID=GLOBALGATE_C91030122&cmd=download&fileKndCd=page&fileUid=179663017250703&mid=GLOBALGATE_C91030122&pageHistFileNo=179663017250703&pageHistNo=179663017238905",
+    "pages": [
+      {
+        "url": "https://globalgate.kwu.ac.kr/mod/page/downloadUploadFile.do?MID=GLOBALGATE_C91030122&cmd=download&fileKndCd=page&fileUid=179663017250703&mid=GLOBALGATE_C91030122&pageHistFileNo=179663017250703&pageHistNo=179663017238905",
+        "contentHash": "sha256:f0ad28f32bb84f6ce97d69794758ec5853a0b369a60314ee9acb06d9f85da2f0"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

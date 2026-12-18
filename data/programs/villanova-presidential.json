@@ -1,0 +1,99 @@
+{
+  "id": "villanova-presidential",
+  "name": {
+    "ru": "Villanova: обучение, жильё и питание по Presidential Scholarship",
+    "orig": "Villanova University — Presidential Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает обучение, жильё в кампусе, план питания, общий сбор и доступ к учебникам до восьми семестров."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Are international students eligible to apply for the Presidential Scholarship? Yes."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "first-year international students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает обучение, жильё в кампусе, план питания, общий сбор и доступ к учебникам до восьми семестров.",
+      "evidence": "on-campus housing, a meal plan that includes (up to 21 meals per week), the general fee"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление к 15 января: вуз рассмотрит её автоматически.",
+      "evidence": "All applicants to Villanova University who apply by January 15 are automatically considered"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Отбор за академические и лидерские достижения, а не по размеру дохода семьи.",
+      "evidence": "regardless of financial need"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Villanova University — Presidential Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
+    "schoolYears": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
+    "age": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
+    "gpa": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
+    "language": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars.html",
+    "pages": [
+      {
+        "url": "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars.html",
+        "contentHash": "sha256:e5709d8983bbb3d2d44b1eea72b20370da1c167065423a0b6a285490b7bb3f0a"
+      },
+      {
+        "url": "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars/faq.html",
+        "contentHash": "sha256:e3403b75c60f3bbf1227315624f029558b8f67159e128cc9374243a8862f91c2"
+      },
+      {
+        "url": "https://www.villanova.edu/university/undergraduate-admission/Financial-Assistance-and-scholarship/merit-based-scholarships.html",
+        "contentHash": "sha256:b2eedbe9816d65f2036d12e67a37a77519a0f36a6d9a471a3a9e417ca63307b5"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

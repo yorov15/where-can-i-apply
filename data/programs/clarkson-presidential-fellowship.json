@@ -1,0 +1,95 @@
+{
+  "id": "clarkson-presidential-fellowship",
+  "name": {
+    "ru": "Clarkson: полная оплата обучения по Presidential Fellowship",
+    "orig": "Clarkson University — Presidential Fellowship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Пять полных наград на оплату обучения, до восьми семестров. Жильё и питание не обещаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Undergraduate International Students All accepted international students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "for five first-time students entering Clarkson"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Пять полных наград на оплату обучения, до восьми семестров. Жильё и питание не обещаны.",
+      "evidence": "covering all tuition costs for five first-time students"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай на поступление по Early Decision или Regular Decision, затем отдельно на Fellowship до 1 февраля.",
+      "evidence": "apply to Clarkson University for Early Decision OR Regular Decision"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Конкурс за достижения для первого поступления на бакалавриат.",
+      "evidence": "The Presidential Fellowship is a merit-based scholarship"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.clarkson.edu/admissions-aid/international/tuition-costs/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Clarkson University — Presidential Fellowship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
+    "schoolYears": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
+    "age": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
+    "gpa": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
+    "language": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.clarkson.edu/admissions-aid/international/tuition-costs/scholarships",
+    "pages": [
+      {
+        "url": "https://www.clarkson.edu/admissions-aid/international/tuition-costs/scholarships",
+        "contentHash": "sha256:799567c1481669d6e4d47e4e4ab7fddbc048677195688a83c1819a174fbaa795"
+      },
+      {
+        "url": "https://undergrad.clarkson.edu/register/app",
+        "contentHash": "sha256:3b454065a179e7ca60ff99f154439a186700768b7532a8f43baf5d467ae2ab3e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

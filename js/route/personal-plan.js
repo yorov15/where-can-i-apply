@@ -2,7 +2,7 @@
 // а не дополнительные сроки вуза.
 import { mondayOf, weekKey, studyAdvice } from '../exams/study-plan.js';
 import { applicationCourse, examCourse, learningContext, mockAdvice } from '../exams/course-library.js';
-import { isSent, statusOf, isTask, isTaskForGoal, hasActionTitle } from '../lib/goal-status.js';
+import { isSent, statusOf, isTask, needsTaskForGoal, hasActionTitle } from '../lib/goal-status.js';
 import { applicationMoneyCourse } from '../application/application-money.js';
 import { applicationActions } from '../application/application.js';
 import { essayCourseStages, essayOutline, essayRequirement, essayScope } from '../application/essay.js';
@@ -229,12 +229,12 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       privateAction: true, text: 'Дело по офферу не помещается в очередь. Сверь дату и условие в «Заявках».' });
   }
   const exams = (study?.active ?? []).map((entry) => ({ ...entry, programIds: active
-    .filter(({ id }) => isTaskForGoal(entry.step, id)).map(({ id }) => id) })).filter((entry) => entry.programIds.length);
+    .filter(({ id }) => needsTaskForGoal(entry.step, id)).map(({ id }) => id) })).filter((entry) => entry.programIds.length);
   const risks = new Map();
   for (const step of route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step))) {
     const exam = examPlans[step.id];
     for (const goal of goals) {
-      if (goal.sent || goal.profileBlocked || !isTaskForGoal(step, goal.id)) continue;
+      if (goal.sent || goal.profileBlocked || !needsTaskForGoal(step, goal.id)) continue;
       const requirement = filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]);
       if (!requirement) continue;
       const conditionalCertificate = requirement === 'certificate-if-needed';
@@ -262,7 +262,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   // Галочка выбора не закрывает требование о результате самого экзамена.
   const unfinishedChoices = route.steps.filter((step) => !step.done && step.kind === 'test' && isTask(step))
     .map((step) => ({ step, members: (step.members ?? []).filter(({ programId, examChoice }) =>
-      examChoice && byId.has(programId) && !byId.get(programId).sent && !byId.get(programId).blocked && isTaskForGoal(step, programId)) }))
+      examChoice && byId.has(programId) && !byId.get(programId).sent && !byId.get(programId).blocked && needsTaskForGoal(step, programId)) }))
     .filter(({ members }) => members.length)
     .sort((a, b) => compareDate(a.step.due, b.step.due));
   for (const { step, members } of unfinishedChoices) {
@@ -299,7 +299,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const goal of filing) {
     if (goal.budget) {
       const zero = budgetUsd === 0 && !goal.sent && !goal.blocked;
-      const taskSteps = route.steps.filter(step => !step.done && step.kind === 'test' && isTaskForGoal(step, goal.id));
+      const taskSteps = route.steps.filter(step => !step.done && step.kind === 'test' && needsTaskForGoal(step, goal.id));
       const notice = zero ? zeroBudgetNotice(goal, pages[goal.id], taskSteps)
         : { code: `budget-${goal.budget}`, goalId: goal.id, text: BUDGET_TEXT[goal.budget] };
       warnings.push(notice);
@@ -531,7 +531,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
 
   const admin = route.steps.filter((step) => !step.done && isTask(step) && step.kind !== 'apply')
-    .map((step) => ({ step, goalIds: active.filter(({ id }) => isTaskForGoal(step, id)).map(({ id }) => id), kind: actionType(step) }))
+    .map((step) => ({ step, goalIds: active.filter(({ id }) => needsTaskForGoal(step, id)).map(({ id }) => id), kind: actionType(step) }))
     .filter(({ goalIds, step, kind }) => goalIds.length && (kind !== 'exam' || !exams.some(({ step: exam }) => exam.id === step.id)));
   for (const goal of active) {
     const summary = essayOutline(essaySpecs[goal.id], today);
@@ -812,7 +812,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
   const moneyExams = route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step)
     && !examPlans[step.id]?.certifiedTargetMet).flatMap(step => {
-    const needed = active.filter(goal => isTaskForGoal(step, goal.id)
+    const needed = active.filter(goal => needsTaskForGoal(step, goal.id)
       && filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]));
     if (!needed.length) return [];
     const choice = (step.candidates?.length ?? 0) > 1 && !examPlans[step.id]?.booked;

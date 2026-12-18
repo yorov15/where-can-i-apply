@@ -1,0 +1,95 @@
+{
+  "id": "tulane-global-full",
+  "name": {
+    "ru": "Tulane: полная ступень Global Scholarships для иностранцев",
+    "orig": "Tulane University — Global Scholarships (full award)"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Полная ступень может покрыть обучение и сборы или все расходы по смете. Награда такого размера не гарантирована."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Tulane offers variety of generous need- and merit-based scholarship opportunities for international students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "by completing the Common Application for admission"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полная ступень может покрыть обучение и сборы или все расходы по смете. Награда такого размера не гарантирована.",
+      "evidence": "may cover your full tuition and fees or may even cover your full cost of attendance"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай Common Application и проверь на странице, какую форму о финансах нужно приложить.",
+      "evidence": "international students should complete the following 3 steps"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Вуз указывает верхнюю пятую часть кандидатов по учебным результатам как ориентир отбора.",
+      "evidence": "Applicants in the top 20% academically"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admission.tulane.edu/international/aid",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Tulane University — Global Scholarships (full award)"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c7e4985e7a01454686a40a995bcee6a5e1f9f38e30c67f4bb63061d135804ae5",
+    "schoolYears": "sha256:c7e4985e7a01454686a40a995bcee6a5e1f9f38e30c67f4bb63061d135804ae5",
+    "age": "sha256:c7e4985e7a01454686a40a995bcee6a5e1f9f38e30c67f4bb63061d135804ae5",
+    "gpa": "sha256:c7e4985e7a01454686a40a995bcee6a5e1f9f38e30c67f4bb63061d135804ae5",
+    "language": "sha256:c7e4985e7a01454686a40a995bcee6a5e1f9f38e30c67f4bb63061d135804ae5"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admission.tulane.edu/international/aid",
+    "pages": [
+      {
+        "url": "https://admission.tulane.edu/international/aid",
+        "contentHash": "sha256:29bad5145b51305e6388489140e4cba4dcb6b6be5716b184b234fcf63fcb9fff"
+      },
+      {
+        "url": "https://admission.tulane.edu/tuition-aid/merit-scholarships",
+        "contentHash": "sha256:66a4efc5a3890997fce38ecb11baa8b7a9541143cf628e348b2e4e532f4231d0"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

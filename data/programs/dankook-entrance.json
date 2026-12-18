@@ -1,0 +1,98 @@
+{
+  "id": "dankook-entrance",
+  "name": {
+    "ru": "Dankook University: вступительная стипендия за английский",
+    "orig": "Dankook University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На английском треке с IELTS от 7,5 либо TOEFL iBT от 110 по старой шкале или от 5,5 по новой вуз покрывает обучение и плату за общежитие на первый семестр. У общежития отдельные условия."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "An applicant who is a non-Korean citizen and whose parents(both) also do not have Korean citizenship",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "complete regular primary and secondary education, equivalent to grades 1 to 12 in the Korean education system",
+      "note": "По общей памятке Study in Korea стандартный путь — 12 лет. Если аттестат получен за 11 лет, до подачи уточни в вузе признание полного школьного курса. Это не отказ и не отдельный числовой порог стипендии."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "complete regular primary and secondary education, equivalent to grades 1 to 12 in the Korean education system"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На английском треке с IELTS от 7,5 либо TOEFL iBT от 110 по старой шкале или от 5,5 по новой вуз покрывает обучение и плату за общежитие на первый семестр. У общежития отдельные условия.",
+      "evidence": "IEL TS 7.5(or higher) or TOEFL Score iBT 110(TOEFL iBT 5.5) 100% of tuition waiver and dormitory fee(1st semester)"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "У тебя и обоих родителей не должно быть корейского гражданства.",
+      "evidence": "An applicant who is a non-Korean citizen and whose parents(both) also do not have Korean citizenship"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Онлайн-заявка второго тура на весну 2027 закрывается 18 декабря 2026 в 17:00 по времени Кореи; пакет документов должен быть получен до 24 декабря.",
+      "evidence": "Wed, December 2 (10:00) ~ Fri, December 18 (17:00), 2026"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-02",
+    "closes": "2026-12-18",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.dankook.ac.kr/ko/-329",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Dankook University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:6ef0ac668a54be9a5332edc338c9349941168ae1f1c1e48dae8683e32e6fe637",
+    "age": "sha256:6ef0ac668a54be9a5332edc338c9349941168ae1f1c1e48dae8683e32e6fe637",
+    "gpa": "sha256:6ef0ac668a54be9a5332edc338c9349941168ae1f1c1e48dae8683e32e6fe637",
+    "language": "sha256:6ef0ac668a54be9a5332edc338c9349941168ae1f1c1e48dae8683e32e6fe637"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6879",
+    "pages": [
+      {
+        "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6879",
+        "contentHash": "sha256:196f6cb46e02e99746f7e98457404d535d7fb46f1bf0eaa874aa4e2eb08c7a28"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -3,10 +3,15 @@ import { importState,exportState } from '../route/route-state.js';
 import { nextPortfolioTasks } from '../portfolio/portfolio.js';
 import { buildPersonalPlan } from '../route/personal-plan.js';
 import { rememberPlanDeadlines } from '../route/plan-recovery.js';
+import { isStepDoneForGoal } from '../lib/goal-status.js';
 import { schoolDayAllowed, schoolWindow } from '../route/school-week.js';
 const clone=state=>importState(exportState(state));
 const shift=(day,n)=>new Date(Date.parse(`${day}T00:00:00Z`)+n*86400000).toISOString().slice(0,10);
 const keyOf=task=>task.kind==='portfolio'?task.taskId:task.routeId??`${task.code??''}:${task.title}`;
+// Слияние с аккаунтом может вернуть дело, у которого на другом
+// устройстве меняли день. Оно не должно вернуться в план старой цели.
+const activeScope = (task, state) => !task.programIds?.length
+  || (!state.goals.length && !state.goalChange) || task.programIds.some(id => state.goals.includes(id));
 const firstUnique=tasks=>{const map=new Map();for(const task of tasks)if(!map.has(keyOf(task)))map.set(keyOf(task),task);return [...map.values()];};
 
 export function pendingReview(state,today) {
@@ -14,7 +19,7 @@ export function pendingReview(state,today) {
   const weeks=Object.entries(state.weekPlan).filter(([key,tasks])=>key<current&&key>=reviewed&&tasks.some(task=>task.title));
   const tasks=weeks.flatMap(([,items])=>items.filter(task=>task.title));
   return { weeks:weeks.map(([key])=>key), done:tasks.filter(task=>task.done).length,
-    unfinished:[...new Map(tasks.filter(task=>!task.done).map(task=>[keyOf(task),task])).values()] };
+    unfinished:[...new Map(tasks.filter(task=>!task.done&&activeScope(task,state)).map(task=>[keyOf(task),task])).values()] };
 }
 
 export function reviewWeeks(state,today,taskIds) {
@@ -27,10 +32,20 @@ export function reviewWeeks(state,today,taskIds) {
 
 export function prepareCurrentWeek(state,route,study,today,options=null) {
   const next=clone(state),start=mondayOf(today),key=weekKey(today),end=shift(start,6);
+  const activeGoals = new Set([...next.goals, ...(route.goals ?? []).map(goal => goal.id)]);
+  const retired = task => task.programIds?.length > 0 && !task.programIds.some(id => activeGoals.has(id));
   for(const [week,tasks] of Object.entries(next.weekPlan))for(const task of tasks){
-    if(task.routeId&&route.steps.some(step=>step.id===task.routeId)){
-      task.done=route.steps.find(step=>step.id===task.routeId).done===true;
-      if(task.done&&next.done[task.routeId])task.completedAt=next.done[task.routeId];
+    const step = task.routeId && route.steps.find(step => step.id === task.routeId);
+    const expanded = step && !step.done && task.programIds?.length
+      && (step.taskProgramIds ?? step.programIds)?.some(id => !task.programIds.includes(id));
+    if (!task.archived && task.done && (retired(task) || expanded)) {
+      task.archived = true;
+      // Старое сделанное занятие остаётся историей даже когда его короткий
+      // id совпал с ещё не выполненным требованием другого вуза.
+      task.taskId = `history:${task.taskId}`;
+    } else if (!task.archived && step) {
+      task.done = task.programIds?.length ? task.programIds.every(id => isStepDoneForGoal(step, id)) : step.done === true;
+      if (task.done && next.done[task.routeId]) task.completedAt = next.done[task.routeId];
       else delete task.completedAt;
     }
     if(week===key&&task.kind==='portfolio'){
@@ -43,7 +58,7 @@ export function prepareCurrentWeek(state,route,study,today,options=null) {
   const admin=route.week.filter(step=>!step.done).slice(0,sourceTasks.length?1:5).map(step=>({taskId:`week:${key}:${step.id}`,routeId:step.id,title:step.title,kind:'action',minutes:30}));
   const exercises=sourceTasks.map(task=>({taskId:task.id,title:task.title,kind:task.kind,code:task.code,minutes:task.minutes,url:task.url}));
   const projects=nextPortfolioTasks(next),projectById=new Map(projects.map(task=>[task.taskId,task]));
-  const availableTask=task=>task.kind==='portfolio'?projectById.has(task.taskId):task.routeId?route.steps.some(step=>step.id===task.routeId&&!step.done):study?.active.some(item=>item.plan.code===task.code);
+  const availableTask=task=>!retired(task)&&(task.kind==='portfolio'?projectById.has(task.taskId):task.routeId?route.steps.some(step=>step.id===task.routeId&&!step.done):study?.active.some(item=>item.plan.code===task.code));
   const refreshTask=task=>task.kind==='portfolio'?{...task,...projectById.get(task.taskId)}:task;
   const validCarry=next.carryTasks.filter(availableTask).map(refreshTask);
   const completed=stored.filter(task=>task.done&&task.title);
@@ -121,6 +136,6 @@ export function setTaskDay(state,week,taskId,day,today) {
 }
 
 export function studyCalendarEvents(state,today) {
-  return Object.values(state.weekPlan).flatMap(tasks=>tasks.filter(task=>task.title&&task.day&&task.day>=today&&!task.done&&schoolDayAllowed(state,task.day))
+  return Object.values(state.weekPlan).flatMap(tasks=>tasks.filter(task=>task.title&&task.day&&task.day>=today&&!task.done&&activeScope(task,state)&&schoolDayAllowed(state,task.day))
     .map(task=>({id:`study-${task.taskId}`,date:task.day,title:task.title,description:`День выбран тобой. Запланированное время: ${task.minutes??0} мин; это не обещание, что всё дело займёт столько времени.`,url:task.url})));
 }

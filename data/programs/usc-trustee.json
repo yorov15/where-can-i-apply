@@ -1,0 +1,99 @@
+{
+  "id": "usc-trustee",
+  "name": {
+    "ru": "USC: полная оплата обучения по стипендии Trustee",
+    "orig": "University of Southern California — Trustee Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает обучение. Жильё, питание и остальные расходы не входят в эту награду."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "All international applicants who apply by the appropriate deadline are eligible for USC Merit Scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "first-year applicants to the 2027-28 academic year"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает обучение. Жильё, питание и остальные расходы не входят в эту награду.",
+      "evidence": "Trustee Scholarship (full tuition)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Большинству нужно подать раннюю заявку до 1 ноября; у специальностей с отдельным портфолио или прослушиванием проверь свой срок, обычно 1 декабря.",
+      "evidence": "Students applying to these majors by the December 1 Regular Decision deadline will be considered for USC Merit Scholarships"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Конкурс за достижения. Иностранным абитуриентам всё равно нужны финансовые документы при подаче.",
+      "evidence": "must provide financial documentation affirming their ability and intent to finance USC"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.admissionblog.usc.edu/p/should-i-apply-early-decision-to",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Southern California — Trustee Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:fc1ecfcda64bddcf0056140132d0bed251dcf895c943b343f0771b32d43572fc",
+    "schoolYears": "sha256:fc1ecfcda64bddcf0056140132d0bed251dcf895c943b343f0771b32d43572fc",
+    "age": "sha256:fc1ecfcda64bddcf0056140132d0bed251dcf895c943b343f0771b32d43572fc",
+    "gpa": "sha256:fc1ecfcda64bddcf0056140132d0bed251dcf895c943b343f0771b32d43572fc",
+    "language": "sha256:fc1ecfcda64bddcf0056140132d0bed251dcf895c943b343f0771b32d43572fc"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.admissionblog.usc.edu/p/should-i-apply-early-decision-to",
+    "pages": [
+      {
+        "url": "https://www.admissionblog.usc.edu/p/should-i-apply-early-decision-to",
+        "contentHash": "sha256:ae7a4b45dee5e2d2a9b2e9dee39181146447eb0c17df3c2aba4bd9cfff0695d7"
+      },
+      {
+        "url": "https://admission.usc.edu/prospective-students/how-to-apply/international-students/",
+        "contentHash": "sha256:933463e7145d4925a0b7724e736d997c7f0b4d0090c80cf56da4a192ab759998"
+      },
+      {
+        "url": "https://admission.usc.edu/prospective-students/how-to-apply/first-year-students/",
+        "contentHash": "sha256:2bae737d3b4766ef9ad8ac62e9a58342dd3a5d8cf73ad1315d8ee6c69331bb01"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

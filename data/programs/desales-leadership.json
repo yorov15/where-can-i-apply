@@ -1,0 +1,95 @@
+{
+  "id": "desales-leadership",
+  "name": {
+    "ru": "DeSales: полная оплата обучения по Leadership Scholarship",
+    "orig": "DeSales University — Leadership Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Шесть стипендий покрывают плату за обучение. Жильё и питание не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students can qualify for merit scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Fall 2027 or Spring 2028 as a first-year, full-time, traditional day student"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Шесть стипендий покрывают плату за обучение. Жильё и питание не входят.",
+      "evidence": "six DeSales University full-tuition scholarships"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление и отдельную заявку на стипендию с эссе и резюме до 1 декабря 2026 года.",
+      "evidence": "Your completed scholarship application, essay, and resume must be returned by December 1, 2026"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Покажи лидерство в школе и расскажи, как продолжишь эту работу в университете.",
+      "evidence": "outstanding leadership in their high school careers"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-12-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.desales.edu/cost-aid-scholarships/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "DeSales University — Leadership Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:bcfebacba0bbee76f4429f0f22b41d8b18c7050053b787eefa67be3a38e6eb71",
+    "schoolYears": "sha256:bcfebacba0bbee76f4429f0f22b41d8b18c7050053b787eefa67be3a38e6eb71",
+    "age": "sha256:bcfebacba0bbee76f4429f0f22b41d8b18c7050053b787eefa67be3a38e6eb71",
+    "gpa": "sha256:bcfebacba0bbee76f4429f0f22b41d8b18c7050053b787eefa67be3a38e6eb71",
+    "language": "sha256:bcfebacba0bbee76f4429f0f22b41d8b18c7050053b787eefa67be3a38e6eb71"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.desales.edu/cost-aid-scholarships/scholarships",
+    "pages": [
+      {
+        "url": "https://www.desales.edu/cost-aid-scholarships/scholarships",
+        "contentHash": "sha256:a7e29af450468f9b40d05848b88593f7c4adff9dacda1c3b2373d14f8c69fe85"
+      },
+      {
+        "url": "https://www.desales.edu/admissions/undergrad-admission",
+        "contentHash": "sha256:012a8ea11ae7f999c202b03cdc768cfcc27bc4d161f1b37933f897ce9efb3855"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -31,13 +31,24 @@ class Site(SimpleHTTPRequestHandler):
             super().do_GET()
 
 
-fixture = """if (!localStorage.getItem('perf-fixture')) {
+fixture = """const RealDate = Date, fixed = Date.parse('2026-12-18T06:00:00Z');
+globalThis.Date = class extends RealDate {
+  constructor(...args) { super(...(args.length ? args : [fixed])); }
+  static now() { return fixed; }
+};
+if (!localStorage.getItem('perf-fixture')) {
   localStorage.setItem('eligibility-route', JSON.stringify({version:2,
     goals:['tohoku-gateway-college','auca'], done:{}, hoursPerWeek:4}));
   localStorage.setItem('eligibility-profile', JSON.stringify({citizenship:'TJ',
     schoolCountry:'TJ', schoolYears:11, grade:11, graduationYear:2027}));
   localStorage.setItem('perf-fixture','1');
-}"""
+}
+const ready = new MutationObserver(() => {
+  if (!document.querySelector('#today [data-current-week]')) return;
+  performance.mark('nerio-browser-test-week');
+  ready.disconnect();
+});
+ready.observe(document, {childList: true, subtree: true});"""
 
 
 def has_program(page):
@@ -60,9 +71,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         errors, requests = [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('request', lambda req: requests.append(urlsplit(req.url).path))
-        page.clock.set_fixed_time('2026-12-18T06:00:00Z')
         page.goto(site + '/#week')
         expect(page.locator('#today [data-current-week]')).to_be_visible()
+        # Индекс из preload переиспользован fetch, а большой файл не забирает
+        # сеть у первого вычисления недели.
+        page.wait_for_function("() => performance.getEntriesByName(new URL('/data/details.json', location.href).href).length > 0")
+        assert requests.count('/data/index.json') == 1, requests
+        assert page.evaluate("() => performance.getEntriesByName(new URL('/data/details.json', location.href).href)[0].startTime >= performance.getEntriesByName('nerio-browser-test-week')[0].startTime")
         # Без визита в карточку или План их модули не нужны на Неделе.
         deferred = ('/js/route/route-view.js', '/js/catalog/program-view.js', '/js/guide/glossary-view.js')
         catalog_ui = ('/js/catalog/render.js', '/js/catalog/filter-view.js', '/js/catalog/country-view.js')

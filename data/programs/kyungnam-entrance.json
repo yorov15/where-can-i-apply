@@ -1,0 +1,98 @@
+{
+  "id": "kyungnam-entrance",
+  "name": {
+    "ru": "Kyungnam University: льгота на половину платы при успешной учёбе",
+    "orig": "Kyungnam University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Иностранным первокурсникам при зачислении дают скидку 50% на обучение. Её можно сохранить четыре года, если за предыдущий семестр набираешь не ниже B0."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "An international student whose parents are both foreign nationals",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "has graduated or is scheduled to graduate from a regular high school in Korea or abroad.",
+      "note": "По общей памятке Study in Korea стандартный путь — 12 лет. Если аттестат получен за 11 лет, до подачи уточни в вузе признание полного школьного курса. Это не отказ и не отдельный числовой порог стипендии."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "has graduated or is scheduled to graduate from a regular high school in Korea or abroad."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Иностранным первокурсникам при зачислении дают скидку 50% на обучение. Её можно сохранить четыре года, если за предыдущий семестр набираешь не ниже B0.",
+      "evidence": "Reduction of 50% of tuition fee for four years ㆍA minimum GPA of B0 or higher in the previous semester"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "У тебя и обоих родителей не должно быть корейского гражданства.",
+      "evidence": "An international student whose parents are both foreign nationals"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Приём на весну 2027 завершился 19 ноября 2026 в 18:00 по времени Кореи; заявку принимали лично или почтой. На странице вуза инструкция на английском находится внутри ZIP.",
+      "evidence": "Nov. 9 (Mon.) - Nov. 19 (Thu.), 2026, by 6:00 p.m."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-09",
+    "closes": "2026-11-19",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.kyungnam.ac.kr/bbs/international/1224/201101/artclView.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kyungnam University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:3939aa301c913a9382bbec3d75284b3f9d0542286376b0989bab92e54391d5c1",
+    "age": "sha256:3939aa301c913a9382bbec3d75284b3f9d0542286376b0989bab92e54391d5c1",
+    "gpa": "sha256:3939aa301c913a9382bbec3d75284b3f9d0542286376b0989bab92e54391d5c1",
+    "language": "sha256:3939aa301c913a9382bbec3d75284b3f9d0542286376b0989bab92e54391d5c1"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.kyungnam.ac.kr/bbs/international/1224/113664/download.do",
+    "pages": [
+      {
+        "url": "https://www.kyungnam.ac.kr/bbs/international/1224/113664/download.do",
+        "contentHash": "sha256:5194464b9cde132d0044adc689fa6814e78faeb30359f979f9151602024343e5"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

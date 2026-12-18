@@ -1,0 +1,98 @@
+{
+  "id": "suwon-entrance",
+  "name": {
+    "ru": "University of Suwon: льгота на первый семестр по языку",
+    "orig": "University of Suwon — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На первый семестр TOPIK 6 даёт 100% оплаты обучения, TOPIK 5 — 50%, TOPIK 4 — 40%, TOPIK 3 — 30%. Английская стипендия: максимум 80% с IELTS от 8,5."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Individuals who, or whose parent(s), hold Korean nationality (including dual-citizenship holders)",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "Applicants who have graduated (or is expected to graduate) from a regular high school",
+      "note": "По общей памятке Study in Korea стандартный путь — 12 лет. Если аттестат получен за 11 лет, до подачи уточни в вузе признание полного школьного курса. Это не отказ и не отдельный числовой порог стипендии."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicants who have graduated (or is expected to graduate) from a regular high school"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На первый семестр TOPIK 6 даёт 100% оплаты обучения, TOPIK 5 — 50%, TOPIK 4 — 40%, TOPIK 3 — 30%. Английская стипендия: максимум 80% с IELTS от 8,5.",
+      "evidence": "TOPIK Level 6 (100% of first semester tuition) TOPIK Level 5 (50% of first semester tuition) TOPIK Level 4 (40% of first semester tuition) TOPIK Level 3 (30% of first semester tuition)"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Абитуриенты с корейским гражданством либо с гражданством Кореи у родителя не допускаются к этому отбору.",
+      "evidence": "Individuals who, or whose parent(s), hold Korean nationality (including dual-citizenship holders)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай онлайн и отправь документы по почте; для весны 2027 второй тур закрывается 18 декабря 2026 в 17:00 по времени Кореи.",
+      "evidence": "November 9, 2026 (10:00) ~ December 18, 2026 (17:00) Online application and postal submission are required."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-09",
+    "closes": "2026-12-18",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admit-en.suwon.ac.kr/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Suwon"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:242b2b0bce7dcc7aaf6c80a5cb02781299fa44b2b3acb53fd488f78dd5c0e09e",
+    "age": "sha256:242b2b0bce7dcc7aaf6c80a5cb02781299fa44b2b3acb53fd488f78dd5c0e09e",
+    "gpa": "sha256:242b2b0bce7dcc7aaf6c80a5cb02781299fa44b2b3acb53fd488f78dd5c0e09e",
+    "language": "sha256:242b2b0bce7dcc7aaf6c80a5cb02781299fa44b2b3acb53fd488f78dd5c0e09e"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admit-en.suwon.ac.kr/usr/file/admit/Admission_Guidelines_English.pdf",
+    "pages": [
+      {
+        "url": "https://admit-en.suwon.ac.kr/usr/file/admit/Admission_Guidelines_English.pdf",
+        "contentHash": "sha256:706050cb0cada93a65b88f9e0e507872e5f3950ca231c4b11747ac4ddd5961d8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "syracuse-coronat",
+  "name": {
+    "ru": "Syracuse: полная оплата обучения по стипендии Coronat",
+    "orig": "Syracuse University — Coronat Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "humanities",
+    "natural",
+    "social",
+    "arts"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает только обучение на четыре года. Жильё и питание не обещаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "regardless of citizenship or country of birth"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Scholarship Awards for Fall 2027"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает только обучение на четыре года. Жильё и питание не обещаны.",
+      "evidence": "receive a full tuition award for four years"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление в срок выбранного тура: стипендии присуждают при поступлении.",
+      "evidence": "All awards are determined at the time of admission"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Ориентир конкурса: интерес к гуманитарным, естественным или социальным наукам и работа для других.",
+      "evidence": "applicants interested in majoring in the liberal arts"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://financialaid.syr.edu/scholarships/su/merit-and-talent-based-scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Syracuse University — Coronat Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:989a2946ed19db71ce3398ca5bf636de1fa24348f62417e1b0c511a9088d9661",
+    "schoolYears": "sha256:989a2946ed19db71ce3398ca5bf636de1fa24348f62417e1b0c511a9088d9661",
+    "age": "sha256:989a2946ed19db71ce3398ca5bf636de1fa24348f62417e1b0c511a9088d9661",
+    "gpa": "sha256:989a2946ed19db71ce3398ca5bf636de1fa24348f62417e1b0c511a9088d9661",
+    "language": "sha256:989a2946ed19db71ce3398ca5bf636de1fa24348f62417e1b0c511a9088d9661"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://financialaid.syr.edu/scholarships/su/merit-and-talent-based-scholarships/",
+    "pages": [
+      {
+        "url": "https://financialaid.syr.edu/scholarships/su/merit-and-talent-based-scholarships/",
+        "contentHash": "sha256:4256853b7437fb748d25658c12ebb4f87517b9429f8e83087f4b7ddf602e90bd"
+      },
+      {
+        "url": "https://www.syracuse.edu/admissions-aid/apply/international/undergraduate/requirements/",
+        "contentHash": "sha256:b055b0f95d310b25df2c1e4cf2b0f5b31c2ad2e1f0dbad0b9aa258702e4d3ff6"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "ktu-bachelor-partial-waiver",
+  "name": {
+    "ru": "Каунасский технологический университет: частичная скидка на бакалавриат",
+    "orig": "Kaunas University of Technology — Partial Tuition Fee Waiver"
+  },
+  "hostCountry": "LT",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Частичное освобождение от платы за учёбу; размер зависит от программы и в общем объявлении не назван."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "open to all international applicants"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The individuals who have secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Частичное освобождение от платы за учёбу; размер зависит от программы и в общем объявлении не назван.",
+      "evidence": "offers partial tuition fee waiver for candidates with outstanding results"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Участвуют иностранные абитуриенты; вуз оценивает успеваемость и мотивацию.",
+      "evidence": "These scholarships are open to all international applicants"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подайся на бакалавриат к 31 мая 2027. Вуз сам включает поступающих через свою систему в конкурс.",
+      "evidence": "apply by 31 May, and start your studies in September 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admissions.ktu.edu/bachelor/",
+  "source": {
+    "url": "https://admissions.ktu.edu/bachelor/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://admissions.ktu.edu/bachelor/",
+        "contentHash": "sha256:ba9d357b7361e20d3e47e2f9ebc5a58f0e3618e3339ba8baa1d52a70e586a773"
+      },
+      {
+        "url": "https://admissions.ktu.edu/news/ktu-opens-admissions-for-international-students-2027/",
+        "contentHash": "sha256:520e1621d51573361cb69783440c8d6483de6cae1058805dd2cae91fd97ad7cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:0629d2c3c7bd4e9957b7ae0d69d46242d6c8bb55a85353cc7dfb686c590e83cb",
+    "schoolYears": "sha256:0629d2c3c7bd4e9957b7ae0d69d46242d6c8bb55a85353cc7dfb686c590e83cb",
+    "age": "sha256:0629d2c3c7bd4e9957b7ae0d69d46242d6c8bb55a85353cc7dfb686c590e83cb",
+    "gpa": "sha256:0629d2c3c7bd4e9957b7ae0d69d46242d6c8bb55a85353cc7dfb686c590e83cb",
+    "language": "sha256:0629d2c3c7bd4e9957b7ae0d69d46242d6c8bb55a85353cc7dfb686c590e83cb"
+  },
+  "status": "published"
+}

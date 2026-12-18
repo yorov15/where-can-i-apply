@@ -11,7 +11,7 @@ import { formatDate, formatDue, daysBetween, nextIntakeLine, displayTitle } from
 import { deadlineSchedule, deadlineState, programDeadlineInstant } from '../lib/deadline.js';
 import { money } from '../catalog/cost.js';
 import { documentCourseStep, serviceTiming } from '../application/document-course.js';
-import { hasActionTitle, isTask, isTaskForGoal } from '../lib/goal-status.js';
+import { hasActionTitle, isTask, needsTaskForGoal } from '../lib/goal-status.js';
 
 export { isTask } from '../lib/goal-status.js';
 export { buildPersonalPlan } from './personal-plan.js';
@@ -462,7 +462,7 @@ export function weekOf(steps, goals, today = null) {
   const week = new Set();
   ordered.forEach((goal, order) => {
     // У маршрута одной программы programIds нет: все шаги её.
-    const own = open.filter((step) => !step.programIds || isTaskForGoal(step, goal.id));
+    const own = open.filter((step) => !step.programIds || needsTaskForGoal(step, goal.id));
     const paper = own.filter((step) => step.kind !== 'apply' && step.kind !== 'test' && step.phase !== 'after');
     const actions = paper.filter(isAction);
     const named = actions.some((step) => step.kind === 'document') ? [] : paper.filter(isNamedDocument);

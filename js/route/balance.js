@@ -8,11 +8,15 @@ import { countryName } from '../lib/countries.js';
 import { testName, joinOr } from '../catalog/wording.js';
 import { statusOf, isSent } from '../lib/goal-status.js';
 import { formatDate, plural } from '../lib/format.js';
+import { deadlineSchedule, deadlineState } from '../lib/deadline.js';
+import { coversAnyMajor } from '../lib/majors.js';
+import { priorityRank } from '../lib/priority.js';
+import { evaluate } from '../catalog/verdict.js';
 
 // При одной цели перекоса нет: блок не показываем вовсе.
 export const MIN_GOALS = 2;
-// Больше четырёх строк — уже не проверка, а стена текста.
-export const MAX_WARNINGS = 4;
+// Не повторяем два предупреждения о сроках в одной проверке.
+export const MAX_WARNINGS = 5;
 // «Почти все»: с четырёх целей правило про экзамен срабатывает,
 // если экзамен нужен всем, кроме одной. При 2–3 целях — только всем.
 export const ALMOST_ALL_FROM = 4;
@@ -35,6 +39,7 @@ const validDay = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.t
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`));
 const daysBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 const shortName = (program) => (program?.name?.ru ?? program?.id ?? '').split(' — ')[0];
+const institution = program => (program?.name?.orig ?? shortName(program)).split(/\s[—–]\s|:\s/u)[0].normalize('NFKC').toLocaleLowerCase('ru').trim();
 
 // Короткая подпись набора программ: скрытое предупреждение вернётся, если
 // набор целей, которых оно касается, изменится.
@@ -148,8 +153,8 @@ function noTuitionCover(goals) {
   });
 }
 
-function sameCountry(goals) {
-  if (goals.length < SAME_COUNTRY_FROM) return null;
+function sameCountry(goals, completePlan) {
+  if (goals.length < (completePlan ? MIN_GOALS : SAME_COUNTRY_FROM)) return null;
   const country = goals[0].hostCountry;
   if (!country || !goals.every((program) => program.hostCountry === country)) return null;
   return warning('country', country, goals, {
@@ -159,21 +164,105 @@ function sameCountry(goals) {
   });
 }
 
-// goals — программы из индекса в порядке целей; state — состояние v2
-// (статусы, даты экзаменов); profile — анкета; today — ISO-дата.
-// Поданные цели не учитываются в правилах про экзамен и сроки: по ним
-// ничего уже не готовят. В правилах про деньги и страну они остаются —
-// это всё ещё варианты, между которыми человек выбирает.
-export function balanceWarnings({ goals = [], profile = null, state = null, today = null } = {}) {
+const confirmedDate = (program, today) => program.deadline?.confidence === 'confirmed'
+  && deadlineState(program.deadline, today) !== 'closed' ? deadlineSchedule(program.deadline).day : null;
+
+function sameMonth(active, today) {
+  if (active.length < MIN_GOALS) return null;
+  const dates = active.map(program => confirmedDate(program, today));
+  const month = dates[0]?.slice(0, 7);
+  if (!month || !dates.every(day => validDay(day) && day.startsWith(month))) return null;
+  const label = new Intl.DateTimeFormat('ru', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${month}-01T00:00:00Z`));
+  return warning('deadlines', month, active, {
+    month, text: `Все подтверждённые сроки подачи в одном месяце: ${label}.`,
+    action: 'Можно оставить этот набор. Если трудно готовить заявки одновременно, посмотри вариант с другим сроком.',
+    basis: 'По подтверждённым срокам ещё не отправленных заявок.',
+  });
+}
+
+function sameRisk(active, roles) {
+  if (active.length < MIN_GOALS) return null;
+  const kind = roles?.get(active[0].id);
+  if (!kind || !active.every(program => roles.get(program.id) === kind)) return null;
+  const text = {
+    dream: 'По всем целям пока есть условие, которое нужно выполнить или уточнить.',
+    realistic: 'Все цели одного типа: условия анкеты сходятся, но отдельного запаса нет.',
+    backup: 'В плане только запасные варианты.',
+  }[kind];
+  return text ? warning('risk', kind, active, {
+    kind, text, action: 'Проверь, есть ли другой путь с уже выполненными условиями или независимым вузом. Решение за тобой.',
+    basis: 'По требованиям, срокам и анкете. Это не оценка шансов поступления.',
+  }) : null;
+}
+
+function catalogOptions({ warnings, programs, goals, profile, state, today, backup }) {
+  if (!profile || !warnings.length || !programs.length) return [];
+  const namedMajors = profile.priorityMajors ?? [];
+  const priorities = { countries: profile.priorityCountries, majors: namedMajors };
+  const selected = new Set([...goals.map(program => program.id), ...(state?.goals ?? []), ...(state?.dismissed ?? [])]);
+  const selectedNames = new Set(goals.map(institution));
+  const preferredCoverage = { tuition: goals.every(p => p.coverage?.tuition === true), living: goals.every(p => p.coverage?.living === true) };
+  const outcomes = [];
+  for (const program of programs) {
+    if (program.level !== 'bachelor' || !program.hostCountry || selected.has(program.id)
+      || selectedNames.has(institution(program)) || isSent(statusOf(state, program.id).status)) continue;
+    const closes = confirmedDate(program, today);
+    if (!validDay(closes) || !today || closes < today) continue;
+    if (state?.planBudgetUsd != null && program.feeFree !== true) continue;
+    if (preferredCoverage.tuition && program.coverage?.tuition !== true || preferredCoverage.living && program.coverage?.living !== true) continue;
+    const rank = priorityRank(program, priorities);
+    const broadMajor = coversAnyMajor(program.majors) && !namedMajors.some(major => program.majors.includes(major));
+    // Широкая карточка допускает общий выбор направлений, но не
+    // подтверждает специальный путь в медицину или иную регулируемую профессию.
+    if (namedMajors.length && (!Number.isFinite(rank.major) || broadMajor && namedMajors.every(major => major === 'medicine'))) continue;
+    const diversifies = warnings.flatMap(item => {
+      const against = goals.filter(p => item.programIds.includes(p.id));
+      if (item.rule === 'risk' && item.kind === 'dream') return ['risk'];
+      if (item.rule === 'risk' && backup?.status === 'suggested' && backup.id === program.id) return ['risk'];
+      if (item.rule === 'country' && against.every(p => p.hostCountry !== program.hostCountry)) return ['country'];
+      if (item.rule === 'deadlines' && against.every(p => confirmedDate(p, today) && (item.month
+        ? !closes.startsWith(item.month) : Math.abs(daysBetween(confirmedDate(p, today), closes)) >= CLUSTER_DAYS))) return ['deadlines'];
+      if (item.rule === 'coverage' && program.coverage?.tuition === true) return ['coverage'];
+      if (item.rule === 'exam' && !openRequirements(program, profile, state).length) return ['exam'];
+      return [];
+    });
+    if (!diversifies.length || evaluate(profile, program, today).status !== 'yes') continue;
+    outcomes.push({ id: program.id, name: shortName(program), institution: institution(program), country: program.hostCountry, closes, diversifies, rank, broadMajor });
+  }
+  outcomes.sort((a, b) => b.diversifies.length - a.diversifies.length || a.rank.country - b.rank.country
+    || a.rank.major - b.rank.major || a.closes.localeCompare(b.closes) || a.id.localeCompare(b.id));
+  // Не выдаём две карточки одного вуза за независимые замены.
+  const picks = [];
+  for (const row of outcomes) {
+    if (picks.some(item => item.institution === row.institution)) continue;
+    picks.push(row);
+    if (picks.length === 2) break;
+  }
+  return picks.map(({ rank, institution, ...option }) => option);
+}
+
+// Отправленные заявки не требуют новой подготовки; для риска и дат берём
+// только открытые цели. Страну и финансирование сравниваем по всему набору.
+export function balanceWarnings({ goals = [], profile = null, state = null, today = null, planGoals = null } = {}) {
   const all = goals.filter((program) => program && typeof program.id === 'string');
   if (all.length < MIN_GOALS) return [];
-  const active = all.filter((program) => !isSent(statusOf(state, program.id).status));
+  const active = all.filter(program => !isSent(statusOf(state, program.id).status));
+  const open = active.filter(program => !today || deadlineState(program.deadline, today) !== 'closed');
+  const roles = planGoals && new Map(planGoals.filter(goal => !goal.blocked).map(goal => [goal.id, goal.role]));
+  const riskGoals = roles ? open.filter(program => roles.has(program.id)) : [];
   return [
     sharedExam(active, profile, state),
-    deadlineCluster(active, today),
+    sameMonth(open, today) ?? deadlineCluster(active, today),
     noTuitionCover(all),
-    sameCountry(all),
+    sameCountry(all, Boolean(planGoals)),
+    sameRisk(riskGoals, roles),
   ].filter(Boolean).slice(0, MAX_WARNINGS);
+}
+
+export function balancePlan(input) {
+  const warnings = visibleBalance(balanceWarnings(input), input.state);
+  return { warnings, options: catalogOptions({ ...input, warnings }) };
 }
 
 // Что показать: без скрытых человеком («Понятно, скрыть»).

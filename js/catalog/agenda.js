@@ -10,6 +10,7 @@
 import { daysBetween } from '../lib/format.js';
 import { compareDeadlines, deadlineDay } from '../lib/deadline.js';
 import { bucketOf } from './wording.js';
+import { isStepDoneForGoal } from '../lib/goal-status.js';
 
 const HORIZONS = [
   { key: 'soon', title: 'Закрывается в ближайший месяц', within: 30 },
@@ -49,7 +50,7 @@ const shift = (day,days) => new Date(Date.parse(`${day}T00:00:00Z`)+days*8640000
 // never be presented as separately announced document or payment deadlines.
 export function scheduleRoute(route, plans, documents, today) {
   const steps=route.steps.map(step => {
-    const goals=route.goals.filter(goal=>(step.taskProgramIds??step.programIds).includes(goal.id) && goal.deadline.state !== 'closed' && validDay(goal.deadline.closes) && goal.deadline.closes>=today)
+    const goals=route.goals.filter(goal=>(step.taskProgramIds??step.programIds).includes(goal.id) && (step.done || !isStepDoneForGoal(step, goal.id)) && goal.deadline.state !== 'closed' && validDay(goal.deadline.closes) && goal.deadline.closes>=today)
       .sort((a,b)=>a.deadline.closes.localeCompare(b.deadline.closes));
     const goal=goals[0], closes=goal?.deadline.closes;
     const expected=goal?.deadline.confidence!=='confirmed';
@@ -71,12 +72,13 @@ export function scheduleRoute(route, plans, documents, today) {
 export function routeCalendarEvents(route, plans, tracks, urls, today) {
   const result=[];
   for (const step of route.steps.filter(step=>!step.done)) {
-    const names=step.members.map(member=>member.name).join('; ');
+    const open=step.members.filter(member=>!isStepDoneForGoal(step,member.programId));
+    const names=open.map(member=>member.name).join('; ');
     const note=step.dueKind==='application'?'Срок подачи программы.'
       :step.dueKind==='booked'?'Дата экзамена, которую ты указал.'
         :step.dueKind==='exam-plan'?'Расчётная дата сдачи. Учитывает опубликованное время результата и выбранный запас; места и доставку баллов проверь отдельно.'
           :'Твоя цель подготовки по ближайшему сроку подачи. Отдельный срок документа или платежа не подтверждён; уточни его у вуза.';
-    const url=step.kind==='test'?tracks[step.track]?.register:(step.docSourceIsExample?null:step.docSource?.url)??urls[step.programIds[0]];
+    const url=step.kind==='test'?tracks[step.track]?.register:(step.docSourceIsExample?null:step.docSource?.url)??urls[open[0]?.programId ?? step.programIds[0]];
     if(validDay(step.due)&&step.due>=today) result.push({id:`route-${step.id}`,date:step.due, ...(step.dueKind === 'application' && step.dueAt ? { dateTime: step.dueAt } : {}),
       title:`${step.dueKind==='planning'?'План: ':step.dueKind==='exam-plan'?'Ориентир: ':''}${step.title}`,
       description:[note,step.dueExpected?'Срок подачи ожидаемый — сверь на сайте.':'',`Цели: ${names}`,step.detail].filter(Boolean).join('\n'),url});

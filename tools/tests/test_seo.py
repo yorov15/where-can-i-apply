@@ -53,6 +53,27 @@ class SeoTest(unittest.TestCase):
         self.assertEqual(safe_url('https://example.com/apply?a=1&b=2'),'https://example.com/apply?a=1&b=2')
         with self.assertRaises(ValueError):program_path({'id':'../outside'})
 
+    def test_archived_source_is_not_published_as_an_official_link(self):
+        p = copy.deepcopy(PROGRAM)
+        old = 'https://example.org/previous-cycle'
+        current = 'https://example.org/current-cycle'
+        temporary = 'https://example.org/recheck-later'
+        p['source'] = {'url': old, 'pages': [{'url': current}, {'url': temporary}],
+                       'recheck': {'status': 'не подтверждено', 'urls': [old]}}
+        p['applyUrl'] = current
+        self.assertIn(old, program_html(p, {'TR': 'Турция'}))
+        p['source']['recheck']['hideArchivedLinks'] = True
+        result = program_html(p, {'TR': 'Турция'})
+        self.assertNotIn(old, result)
+        self.assertIn(f'href="{current}"', result)
+        self.assertIn(f'href="{temporary}"', result)
+        self.assertIn('Официальная страница подачи', result)
+        from tools.seo import program_modified
+        p['source']['recheck']['on'] = '2026-12-18'
+        self.assertEqual(program_modified(p), '2026-12-18')
+        p['source']['recheck']['urls'] = []
+        self.assertNotEqual(program_modified(p), '2026-12-18')
+
     def test_only_published_approved_records_get_urls_and_stale_pages_leave(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'js/lib').mkdir(parents=True);(root/'js/lib/countries.js').write_text("export const COUNTRY_RU = {TR: 'Турция'};",encoding='utf-8')

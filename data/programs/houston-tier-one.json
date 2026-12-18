@@ -1,0 +1,102 @@
+{
+  "id": "houston-tier-one",
+  "name": {
+    "ru": "University of Houston: полная оплата обучения и два года жилья по Tier One",
+    "orig": "University of Houston — Tier One Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает обучение и обязательные сборы до четырёх лет (пять лет для архитектуры). Жильё и питание только первые два года."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International undergraduate students can be considered for these awards"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "incoming fall 2027 freshman students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает обучение и обязательные сборы до четырёх лет (пять лет для архитектуры). Жильё и питание только первые два года.",
+      "evidence": "On-campus housing and meal plan for the first two years at UH"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявки на поступление и на Tier One до 2 ноября 2026 года, приложи рекомендацию.",
+      "evidence": "Additionally, a letter of recommendation is required"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Это конкурс; вуз приводит результаты прошлых победителей как ориентир, не как минимальный порог.",
+      "evidence": "the average awardee for fall 2024"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-11-02",
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2026-11-02T17:00:00-06:00",
+    "closesEvidence": "2027 Tier One Scholarship Application Deadline: Nov 2 at 5:00 p.m. (CT)",
+    "closesSource": "https://www.uh.edu/tieronescholars/index.php"
+  },
+  "applyUrl": "https://www.uh.edu/financial/undergraduate/types-aid/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Houston — Tier One Scholarship"
+    }
+  },
+  "source": {
+    "pages": [
+      {
+        "url": "https://www.uh.edu/financial/undergraduate/types-aid/scholarships/",
+        "contentHash": "sha256:89e2c43b3a5e673db267c28d3b2f2713ac61ff308cbaa84a4eed769426191013"
+      },
+      {
+        "url": "https://www.uh.edu/undergraduate-admissions/apply/international/_files/international-scholarships-flyer.pdf",
+        "contentHash": "sha256:79980e7a54d058ee459690d00092f13622b55b55bc4b3fee38f9286bccb4146f"
+      },
+      {
+        "url": "https://www.uh.edu/tieronescholars/index.php",
+        "contentHash": "sha256:a555db474cb6d1fd9a8e7116e6f97fe49c24e8217be35f2e5d7e93c1e87b408d"
+      }
+    ],
+    "approvedBy": "assistant",
+    "url": "https://www.uh.edu/financial/undergraduate/types-aid/scholarships/",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:10cc409e41cc7a600295deda74d77d9ec6aa089ea958eec59f0a0a1d3c461157",
+    "schoolYears": "sha256:10cc409e41cc7a600295deda74d77d9ec6aa089ea958eec59f0a0a1d3c461157",
+    "age": "sha256:10cc409e41cc7a600295deda74d77d9ec6aa089ea958eec59f0a0a1d3c461157",
+    "gpa": "sha256:10cc409e41cc7a600295deda74d77d9ec6aa089ea958eec59f0a0a1d3c461157",
+    "language": "sha256:10cc409e41cc7a600295deda74d77d9ec6aa089ea958eec59f0a0a1d3c461157"
+  },
+  "status": "published"
+}

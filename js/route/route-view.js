@@ -20,7 +20,8 @@ import { renderRecommenders } from '../application/recommenders-view.js';
 import { renderBragSheet, forgetBragSheetView } from '../application/brag-sheet-view.js';
 import { renderApplications } from '../application/application-view.js';
 import { renderInterview, interviewEntry } from '../application/interview-view.js';
-import { balanceWarnings, visibleBalance } from './balance.js';
+import { balancePlan } from './balance.js';
+import { countryName } from '../lib/countries.js';
 import { howBlock, stepHelp } from './step-help-view.js';
 import { renderApplicationNotes } from '../application/application-notes-view.js';
 import { renderNero } from '../nero/mentor-view.js';
@@ -127,7 +128,9 @@ function gapBlock(route) {
 // программе, поэтому блок стоит там, где цели добавляют и убирают.
 function balanceBlock(props, handlers) {
   const goals = (props.routeState?.goals ?? []).map(id => props.programs.find(program => program.id === id)).filter(Boolean);
-  const warnings = visibleBalance(balanceWarnings({ goals, profile: props.profile, state: props.routeState, today: props.today }), props.routeState);
+  const planned = props.weekly?.personalPlan;
+  const { warnings, options } = balancePlan({ goals, programs: props.programs, profile: props.profile,
+    state: props.routeState, today: props.today, planGoals: planned?.goals ?? null, backup: planned?.backup });
   if (!warnings.length) return null;
   const box = el('section', 'route-warn');
   box.setAttribute('aria-labelledby', 'balance-title');
@@ -156,6 +159,75 @@ function balanceBlock(props, handlers) {
     list.append(row);
   }
   box.append(title, list);
+  const reasons = { risk: 'совпали проверенные пункты анкеты', country: 'другая страна',
+    deadlines: 'другой месяц или неделя подачи', coverage: 'покрывает обучение', exam: 'нет общего неподтверждённого экзамена' };
+  if (options.length) {
+    box.append(el('p', 'route-detail', 'Варианты для замены. Проверь условия в карточке: план сам не меняется.'));
+    const alternatives = el('ul', 'route-gaps');
+    const verifiedBackup = planned?.backup?.status === 'suggested' && planned.backup.id;
+    for (const option of options) {
+      const row = el('li', null);
+      row.dataset.balanceOption = option.id;
+      const link = el('a', null, option.name);
+      link.href = `#program/${encodeURIComponent(option.id)}`;
+      row.append(link, el('p', 'route-detail', `${countryName(option.country)} · ${formatDate(option.closes)} · ${option.diversifies.map(rule => rule === 'risk' && option.id === verifiedBackup ? 'независимый запас' : reasons[rule]).join(', ')}.`));
+      if (option.broadMajor) row.append(el('p', 'route-detail', 'Карточка описывает вуз в целом. Сверь своё направление.'));
+      alternatives.append(row);
+    }
+    box.append(alternatives);
+  } else if (warnings.some(item => ['risk', 'country', 'deadlines'].includes(item.rule))) {
+    box.append(el('p', 'route-detail', 'В каталоге пока нет проверенной замены под эту анкету и сроки. Можно оставить цели как есть.'));
+  }
+  return box;
+}
+
+function replacementPicker(goal, props) {
+  const box = el('details', 'route-more');
+  box.dataset.replaceGoal = goal.id;
+  const summary = el('summary', 'link-button', 'Заменить цель');
+  box.append(summary);
+  const form = el('form');
+  const label = el('label', null, 'Название программы или страна');
+  const query = el('input');
+  query.type = 'search';
+  query.autocomplete = 'off';
+  label.append(query);
+  const selectLabel = el('label', null, 'Новая цель');
+  const select = el('select');
+  select.required = true;
+  selectLabel.append(select);
+  const submit = el('button', 'button button-quiet', 'Подтвердить замену');
+  submit.type = 'submit';
+  const status = el('p', 'route-detail');
+  status.setAttribute('role', 'status');
+  const draw = () => {
+    const find = query.value.trim().toLocaleLowerCase('ru');
+    const matches = find.length < 2 ? [] : props.programs.filter(program =>
+      !props.planIds.includes(program.id) && !isSent(statusOf(props.routeState, program.id).status)
+      && `${program.name?.ru ?? ''} ${program.name?.orig ?? ''} ${countryName(program.hostCountry) ?? ''}`.toLocaleLowerCase('ru').includes(find));
+    const empty = el('option', null, 'Выбрать программу');
+    empty.value = '';
+    select.replaceChildren(empty);
+    for (const program of matches.slice(0, 15)) {
+      const item = el('option', null, `${program.name?.ru ?? program.id} · ${countryName(program.hostCountry) ?? ''}`);
+      item.value = program.id;
+      select.append(item);
+    }
+    select.disabled = !matches.length;
+    submit.disabled = true;
+    status.textContent = find.length < 2 ? 'Введи хотя бы два символа.' : !matches.length ? 'Ничего не найдено.' :
+      matches.length > 15 ? 'Показаны первые 15. Уточни название, если нужной программы нет.' : '';
+  };
+  draw();
+  query.addEventListener('input', draw);
+  select.addEventListener('change', () => { submit.disabled = !select.value; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (select.value && !props.handlers.onReplaceGoal(goal.id, select.value)) status.textContent = 'Цель не заменена. Выбери другую программу.';
+  });
+  form.append(el('p', 'route-detail', 'Мы пересоберём очередь. Отметки и старые материалы останутся у тебя.'), label,
+    selectLabel, status, submit);
+  box.append(form);
   return box;
 }
 
@@ -693,7 +765,10 @@ export function renderRoute(root, props) {
     remove.addEventListener('click', () => handlers.onRemoveGoal(goal.id));
     const sent = isSent(statusOf(props.routeState, goal.id).status);
     item.append(open, remove);
-    if (!sent) item.append(el('p', 'route-goal-meta', deadlineLine(goal)));
+    if (!sent) {
+      item.append(el('p', 'route-goal-meta', deadlineLine(goal)));
+      if (section === 'applications') item.append(replacementPicker(goal, props));
+    }
     item.append(statusRow(goal, route, props.routeState, handlers));
     const application=el('button','button button-small button-quiet','Материалы и ответ');application.type='button';application.addEventListener('click',()=>handlers.onOpenApplication(goal.id));item.append(application);
     item.append(interviewEntry(goal.id, { compact: true }));

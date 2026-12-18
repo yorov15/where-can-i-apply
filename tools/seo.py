@@ -191,10 +191,18 @@ def program_summary(program, country, today):
     return f'<p class="intro">{esc(text)}</p>'
 
 
+def hidden_archived_urls(source):
+    recheck = source.get("recheck") or {}
+    # Решение по карточке отдельно от проверки хешей: прежний адрес
+    # остаётся в доказательствах, но больше не отправляем на него ученика.
+    return (recheck.get("urls") or []) if recheck.get("hideArchivedLinks") is True else []
+
+
 def source_urls(program):
     source = program.get("source") or {}
     addresses = [source.get("url")] + [p.get("url") for p in source.get("pages") or []]
-    return [address for address in dict.fromkeys(addresses) if safe_url(address)]
+    archived = hidden_archived_urls(source)
+    return [address for address in dict.fromkeys(addresses) if address not in archived and safe_url(address)]
 
 
 def program_facts_card(program, country, today):
@@ -317,7 +325,11 @@ def build_day():
 
 
 def program_modified(program):
-    return max(filter(None, [PROGRAM_PAGE_REVISED, iso_day((program.get("source") or {}).get("lastVerified"))]))
+    source = program.get("source") or {}
+    recheck = source.get("recheck") or {}
+    # Ссылка исчезла со страницы, даже когда статус проверки условий не менялся.
+    archived_on = iso_day(recheck.get("on")) if hidden_archived_urls(source) else None
+    return max(filter(None, [PROGRAM_PAGE_REVISED, iso_day(source.get("lastVerified")), archived_on]))
 
 
 COVERAGE_UNKNOWN = "Покрытие уточняется"

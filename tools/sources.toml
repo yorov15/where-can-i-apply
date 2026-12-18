@@ -122,24 +122,17 @@ approvedAt = "2026-09-03"
 # для иностранных граждан, отбор идёт через Россотрудничество в своей
 # стране.
 #
-# Домен education-in-russia.com утверждён человеком. Источник ручной:
-# портал рисуется JavaScript-ом и отдаёт программе ноль символов текста.
-#
-# Сохранять надо через «Веб-страница, полностью» (Ctrl+S), а не печатью в
-# PDF. Проверено 4 сентября 2026: страница построена на сворачивающихся
-# блоках, печать сняла одни заголовки — 519 символов вместо восьми тысяч.
-# Сохранение разметки берёт и свёрнутое тоже.
-#
-# Портал висит с пометкой «работает в режиме опытной эксплуатации».
-# Требований к возрасту и баллу на нём нет вовсе: их определяет отбор в
-# конкретной стране. Поэтому запись будет бедной на правила и богатой на
-# текстовые условия — они здесь и есть главная польза.
+# Домен education-in-russia.com утверждён человеком. С 01.12.2026
+# на главной только уведомление о переходе. Снимок уведомления ручной:
+# прямой GET отдаёт оболочку. Прежняя инструкция хранится для исторических
+# цитат; её недоступность отражена точной пометкой в source.recheck.urls.
 [russia-quota]
 name = "Квота Правительства Российской Федерации"
 urls = [
   "https://studyinrussia.ru/ru/education",
 ]
 files = [
+  { path = "raw/russia-quota/2026-12-18/transition.txt", url = "https://education-in-russia.com/" },
   { path = "manual/russia-quota/admission-process.html", url = "https://education-in-russia.com/how-to-proceed/admission-process" },
 ]
 approvedBy = "assistant"
@@ -3657,6 +3650,9 @@ urls = [
   "https://international.rudn.ru/undergraduate/byudzhetnye-mesta-otkrytaya-olimpiada-rudn-dlya-inostrannykh-grazhdan/",
   "https://www.rudn.ru/education/fee-paying-education",
 ]
+files = [
+  { path = "raw/russia-quota/2026-12-18/transition.txt", url = "https://education-in-russia.com/" },
+]
 approvedBy = "human"
 approvedAt = "2026-09-28"
 
@@ -5808,6 +5804,7 @@ approvedAt = "2026-10-01"
 [bauman]
 name = "Bauman Moscow State Technical University (Россия)"
 files = [
+  { path = "raw/russia-quota/2026-12-18/transition.txt", url = "https://education-in-russia.com/" },
   { path = "manual/bauman/00-foreigners-bachelor.txt", url = "https://bmstu.ru/foreigners-bachelor" },
   { path = "manual/bauman/01-guide.txt", url = "https://bmstu.ru/foreigners-bachelor/podrobnyy_gayd_po_postupleniyu_inostrantsev" },
   { path = "manual/bauman/02-preparatory.txt", url = "https://bmstu.ru/foreigners-bachelor/preparatory_department" },
@@ -6627,7 +6624,6 @@ files = [
   { path = "manual/trento/04.html", url = "https://www.unitn.it/en/node/1433" },
   { path = "manual/trento/05.html", url = "https://www.unitn.it/en/admission-courses-taught-italian" },
   { path = "manual/trento/06.html", url = "https://www.unitn.it/en/study/fees-scholarships-accommodation/tuition-fees/non-eu-citizens" },
-  { path = "manual/trento/07.html", url = "https://www.unitn.it/en/study/fees-scholarships-accommodation/tuition-fees/non-eu-citizens/degree-programmes-english" },
   { path = "manual/trento/08.html", url = "https://www.unitn.it/en/study/fees-scholarships-accommodation/scholarships-and-awards/scholarships-international-students" },
   { path = "manual/trento/09.html", url = "https://www.unitn.it/en/international/coming-unitrento/degree-seeking-student/rit-raise-your-international-talent-trento" },
   { path = "manual/trento/10.html", url = "https://www.unitn.it/sites/default/files/2025-11/Entry_requirements.pdf" },
@@ -6771,6 +6767,9 @@ urls = [
   "https://misis.ru/applicants/admission/baccalaureate-and-specialty/foreign/budget/",
   "https://misis.ru/applicants/admission/baccalaureate-and-specialty/foreign/memo/",
   "https://misis.ru/applicants/admission/baccalaureate-and-specialty/foreign/nostrification/",
+]
+files = [
+  { path = "raw/russia-quota/2026-12-18/transition.txt", url = "https://education-in-russia.com/" },
 ]
 approvedBy = "human"
 approvedAt = "2026-11-28"
@@ -7035,6 +7034,9 @@ approvedAt = "2026-11-30"
 name = "МИРЭА — Российский технологический университет (Россия): бакалавриат для иностранцев"
 urls = [
   "https://english.mirea.ru/admission/",
+]
+files = [
+  { path = "raw/russia-quota/2026-12-18/transition.txt", url = "https://education-in-russia.com/" },
 ]
 approvedBy = "human"
 approvedAt = "2026-11-30"
@@ -10336,4 +10338,382 @@ urls = [
   "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/turing-ai-scholars-programme-scholarship",
 ]
 approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[york-president-international]
+name = "York University — President’s International Scholarship of Excellence"
+urls = ["https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides", "https://futurestudents.yorku.ca/financing-your-degree/international-scholarships"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[trent-international-prestigious]
+name = "Trent University — International Prestigious Scholarships"
+urls = ["https://www.trentu.ca/international/discover-trent/tuition-scholarships/scholarships"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[waterloo-international-entrance]
+name = "University of Waterloo — International Student Entrance Scholarship"
+urls = ["https://uwaterloo.ca/future-students/financing/international-scholarships"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[mcmaster-engineering-excellence]
+name = "McMaster University — Award of Excellence, Faculty of Engineering"
+urls = ["https://www.eng.mcmaster.ca/future-students/future-undergraduate-students/undergraduate-entrance-scholarships/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[massey-international-study-grant]
+name = "Massey University — Undergraduate International Study Grants"
+urls = ["https://www.massey.ac.nz/study/scholarships-and-awards/undergraduate-international-study-grants/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[aut-culture-society-international]
+name = "Auckland University of Technology — Faculty of Culture and Society International Scholarships"
+urls = ["https://www.aut.ac.nz/__data/assets/pdf_file/0009/1190889/AUT_International_Scholarships_CSOC_Regulations_S1_2027.pdf", "https://www.aut.ac.nz/study/fees-and-scholarships/scholarships-and-awards-at-aut/international-scholarships"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[otago-international-vice-chancellor]
+name = "University of Otago — Vice-Chancellor’s Scholarship for International Students"
+urls = ["https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships", "https://www.otago.ac.nz/international/future-students/prepare-for-otago/key-dates-for-new-international-students"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[otago-international-academic-excellence]
+name = "University of Otago — International Academic Excellence Scholarship"
+urls = ["https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships", "https://www.otago.ac.nz/international/future-students/prepare-for-otago/key-dates-for-new-international-students"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[georgetown-qatar-need-grant]
+name = "Georgetown University in Qatar — GU-Q Grant"
+urls = ["https://www.qatar.georgetown.edu/admissions/financial-aid/grants-scholarships/", "https://www.qatar.georgetown.edu/admissions/how-to-apply/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[ktu-bachelor-partial-waiver]
+name = "Kaunas University of Technology — Partial Tuition Fee Waiver"
+urls = ["https://admissions.ktu.edu/bachelor/", "https://admissions.ktu.edu/news/ktu-opens-admissions-for-international-students-2027/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[keiwa-international-merit]
+name = "Keiwa College — International Student Special Selection"
+urls = [
+  "https://www.keiwa-c.ac.jp/admission/foreign/",
+  "https://www.keiwa-c.ac.jp/wp2021/wp-content/uploads/2026/05/gairyuu.pdf",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[obirin-international-scholarship]
+name = "J. F. Oberlin University — International Student Scholarship"
+urls = [
+  "https://admissions.obirin.ac.jp/admissions/%E5%9B%BD%E9%9A%9B%E5%AD%A6%E7%94%9F%E9%81%B8%E6%8A%9C%EF%BC%88%E5%A5%A8%E5%AD%A6%E7%94%9F%E3%83%BB%E7%B7%A8%E5%85%A5%E5%AD%A6%E5%90%AB%E3%82%80%EF%BC%89-2/",
+  "https://admissions.obirin.ac.jp/wp-2022/wp-content/uploads/2026/04/JFOU_Guide_for_International_Students_2027_English.pdf",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[otemae-international-tuition]
+name = "Otemae University — International Student Scholarship"
+urls = [
+  "https://www.otemae.ac.jp/jukensei-navi/admission/exam/page-exam05.html",
+  "https://www.otemae.ac.jp/jukensei-navi/admission/scholarship/",
+  "https://www.otemae.ac.jp/jukensei-navi/admission/index.php?innerTab=inner-tab-3&outerTab=outer-tab-3",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[okayama-science-global]
+name = "Okayama University of Science — Global Scholarship I"
+urls = [
+  "https://www.ous.ac.jp/admission/international/",
+  "https://www.ous.ac.jp/common/files/2195/20260626091652097056.pdf",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[doshisha-ila-category-s]
+name = "Doshisha University ILA — Merit Scholarship, Category S"
+urls = [
+  "https://ila.doshisha.ac.jp/ila/en/admissions/application.html",
+  "https://ila.doshisha.ac.jp/ila/en/admissions/fees_scholarships.html",
+  "https://ila.doshisha.ac.jp/ila/en/admissions/requirements.html",
+  "https://ila.doshisha.ac.jp/ila/en/news/detail/021-KzqzrR.html",
+  "https://www.doshisha.ac.jp/files/ila/page/application%20guide.pdf",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[musashino-global-leader]
+name = "Musashino University — Global Leader Scholarship"
+urls = [
+  "https://www.musashino-u.ac.jp/admission/download/international_students.html",
+  "https://www.musashino-u.ac.jp/admission/pdf/2027%20Admission%20to%20Department%20of%20Global%20Business%20%28International%20Applicants%29.pdf",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[kuas-excellence]
+name = "Kyoto University of Advanced Science — Academic Excellence Scholarship (Type I)"
+urls = [
+  "https://www.kuas.ac.jp/en/admission/scholarship/",
+  "https://www.kuas.ac.jp/en/admission/ug-timeline/",
+  "https://www.kuas.ac.jp/en/admission/ug/",
+  "https://www.kuas.ac.jp/en/admission/ug-eligibility/",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[keio-giga-full-tuition]
+name = "Keio University — GIGA Winter AO, Mentor Mitakai and Yoshiaki Ishii Scholarships"
+urls = [
+  "https://www.keio.ac.jp/en/admissions/faculty/examinations/ao-giga-sfc-pem/",
+  "https://www.keio.ac.jp/en/sfc-pem/admission/financial-aid/undergrad/",
+  "https://www.keio.ac.jp/files/31a8871c19a7ab6b3e2cd1a273809b240e2d7915fddf2672a6ae6b6c7a43fb7e",
+  "https://www.keio.ac.jp/files/c1c1ddc4d4405144b5fd0fd9c02e59fd41ff33ae55f7cf337a1a9e01fe191012",
+  "https://www.keio.ac.jp/files/906b64ca55781bb4d29169e362c14d8f627142f8a258150b4f9cace395a58022",
+]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[american-emerging-global-leader]
+name = "American University — Emerging Global Leader Scholarship"
+urls = ["https://www-cdn.american.edu/admissions/international/au-egls-apply.cfm"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[case-western-smith-innovation]
+name = "Case Western Reserve University — A.W. Smith Innovation Scholarship"
+urls = ["https://case.edu/admission/cost-and-aid/scholarships", "https://theater.case.edu/academic-programs/undergraduate-scholarships/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[case-western-squire]
+name = "Case Western Reserve University — Andrew and Eleanor Squire Scholarship"
+urls = ["https://case.edu/admission/cost-and-aid/scholarships", "https://theater.case.edu/academic-programs/undergraduate-scholarships/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[case-western-theater]
+name = "Case Western Reserve University — CWRU Theater Scholarship"
+urls = ["https://theater.case.edu/academic-programs/undergraduate-scholarships/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[case-western-wolf]
+name = "Case Western Reserve University — Milton A. and Roslyn Z. Wolf Scholarship"
+urls = ["https://case.edu/admission/cost-and-aid/scholarships", "https://theater.case.edu/academic-programs/undergraduate-scholarships/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[clarkson-presidential-fellowship]
+name = "Clarkson University — Presidential Fellowship"
+urls = ["https://www.clarkson.edu/admissions-aid/international/tuition-costs/scholarships", "https://undergrad.clarkson.edu/register/app"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[cmc-seaver-leadership]
+name = "Claremont McKenna College — Frank Seaver Leadership Scholarship"
+urls = ["https://www.cmc.edu/admission/scholarships/seaver", "https://www.cmc.edu/admission/scholarships/seaver/seaver-leadership-award-faqs", "https://www.cmc.edu/admission/first-year-application-instructions"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[desales-leadership]
+name = "DeSales University — Leadership Scholarship"
+urls = ["https://www.desales.edu/cost-aid-scholarships/scholarships", "https://www.desales.edu/admissions/undergrad-admission"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[duke-karsh-international]
+name = "Duke University — Karsh International Scholarship"
+urls = ["https://ousf.duke.edu/merit-scholarships/karsh-international-scholars-program/", "https://ousf.duke.edu/merit-scholarships/", "https://ousf.duke.edu/merit-scholarships/merit-scholarships-incoming-first-year-students/", "https://admissions.duke.edu/first-year-applicants/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[houston-tier-one]
+name = "University of Houston — Tier One Scholarship"
+urls = ["https://www.uh.edu/financial/undergraduate/types-aid/scholarships/", "https://www.uh.edu/undergraduate-admissions/apply/international/_files/international-scholarships-flyer.pdf", "https://www.uh.edu/tieronescholars/index.php"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[miami-singer]
+name = "University of Miami — Isaac Bashevis Singer Scholarship"
+urls = ["https://admissions.miami.edu/undergraduate/financial-aid/scholarships/isaac-bashevis-singer/index.html", "https://admissions.miami.edu/undergraduate/about/FAQs/financial-aid/index.html", "https://admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[puget-sound-matelich]
+name = "University of Puget Sound — Matelich Scholarship"
+urls = ["https://www.pugetsound.edu/admission/cost-aid/types-aid/scholarships-grants/matelich-scholarship-puget-sound", "https://www.pugetsound.edu/admission/international-students/first-year-international-students", "https://www.pugetsound.edu/admission/admission-policies", "https://admission.pugetsound.edu/portal/audition"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[smu-presidents-scholars]
+name = "Southern Methodist University — President’s Scholars Program"
+urls = ["https://www.smu.edu/provost/saes/academic-enrichment/honors-and-scholars-programs/presidents-scholars/scholarship-information/application", "https://www.smu.edu/admission/apply/international/application-checklist"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[syracuse-coronat]
+name = "Syracuse University — Coronat Scholarship"
+urls = ["https://financialaid.syr.edu/scholarships/su/merit-and-talent-based-scholarships/", "https://www.syracuse.edu/admissions-aid/apply/international/undergraduate/requirements/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[tulane-global-full]
+name = "Tulane University — Global Scholarships (full award)"
+urls = ["https://admission.tulane.edu/international/aid", "https://admission.tulane.edu/tuition-aid/merit-scholarships"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[tulane-grossman-cohen]
+name = "Tulane University — Grossman & Cohen Scholarship"
+urls = ["https://admission.tulane.edu/tuition-aid/merit-scholarships", "https://admission.tulane.edu/international/aid"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[tulsa-presidential]
+name = "The University of Tulsa — Presidential Scholarship"
+urls = ["https://utulsa.edu/admissions/apply/international-students/international-scholarships/", "https://utulsa.edu/tuition-aid/scholarships/presidential-scholarship/", "https://utulsa.edu/admissions/apply/international-students/faq-international-admission/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+volatile = ['Recorded Session - Password: \S+']
+
+
+[usc-trustee]
+name = "University of Southern California — Trustee Scholarship"
+urls = ["https://www.admissionblog.usc.edu/p/should-i-apply-early-decision-to", "https://admission.usc.edu/prospective-students/how-to-apply/international-students/", "https://admission.usc.edu/prospective-students/how-to-apply/first-year-students/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[villanova-presidential]
+name = "Villanova University — Presidential Scholarship"
+urls = ["https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars.html", "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars/faq.html", "https://www.villanova.edu/university/undergraduate-admission/Financial-Assistance-and-scholarship/merit-based-scholarships.html"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+[wake-carswell]
+name = "Wake Forest University — Guy T. Carswell Scholarship"
+urls = ["https://financialaid.wfu.edu/types-of-aid/scholarships/", "https://admissions.wfu.edu/become-a-deacon/international/", "https://admissions.wfu.edu/become-a-deacon/first-year/"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+
+# Волна 10, К12: официальные источники южнокорейских вузов.
+
+[baekseok-entrance]
+name = "Baekseok University — International Undergraduate Scholarship"
+urls = ["https://www.bu.ac.kr/bbs/global/714/57747/download.do"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[chonnam-entrance]
+name = "Chonnam National University — International Undergraduate Scholarship"
+urls = ["https://china.jnu.ac.kr/bbs/china/1570/853412/download.do"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[cuk-entrance]
+name = "Catholic University of Korea — International Undergraduate Scholarship"
+urls = ["https://www.catholic.ac.kr/oia/admission/notice.do?articleNo=276052&attachNo=226553&mode=download"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[cup-startup]
+name = "Catholic University of Pusan — International Undergraduate Scholarship"
+urls = ["https://www.cup.ac.kr/pdf/ipsi/2027%ED%95%99%EB%85%84%EB%8F%84%EC%A0%84%EA%B8%B0%ED%95%99%EB%B6%80%EC%8B%A0%ED%8E%B8%EC%9E%85%ED%95%99%EC%99%B8%EA%B5%AD%EC%9D%B8%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[dankook-entrance]
+name = "Dankook University — International Undergraduate Scholarship"
+urls = ["https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6879"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[hanbat-entrance]
+name = "Hanbat National University — International Undergraduate Scholarship"
+urls = ["https://www.hanbat.ac.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000199569Pi9&fileSn=1"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[jeonju-entrance]
+name = "Jeonju University — International Undergraduate Scholarship"
+urls = ["https://www.jj.ac.kr/app/board/attach/file/264090.do"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[kwu-entrance]
+name = "Kwangju Women's University — International Undergraduate Scholarship"
+urls = ["https://globalgate.kwu.ac.kr/mod/page/downloadUploadFile.do?MID=GLOBALGATE_C91030122&cmd=download&fileKndCd=page&fileUid=179663017250703&mid=GLOBALGATE_C91030122&pageHistFileNo=179663017250703&pageHistNo=179663017238905"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[kyungnam-entrance]
+name = "Kyungnam University — International Undergraduate Scholarship"
+files = [{ path = "raw/kyungnam-entrance/2026-12-18/00.txt", url = "https://www.kyungnam.ac.kr/bbs/international/1224/113664/download.do" }]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[ptu-entrance]
+name = "Pyeongtaek University — International Undergraduate Scholarship"
+files = [{ path = "raw/ptu-entrance/2026-12-18/00.txt", url = "https://global.ptu.ac.kr/viewer/global/18/fileDown1/fileDownload.do" }]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[sahmyook-entrance]
+name = "Sahmyook University — International Undergraduate Scholarship"
+urls = ["https://iie.syu.ac.kr/pdf/admission/%28Kor%292027%ED%95%99%EB%85%84%EB%8F%84%203%EC%9B%94%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EC%8B%A0%2C%ED%8E%B8%EC%9E%85%ED%95%99%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95261008.pdf"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[sehan-entrance]
+name = "Sehan University — International Undergraduate Scholarship"
+urls = ["https://www.sehan.ac.kr/sites/global/admission2027f_ug_ko.pdf"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[sungkyul-entrance]
+name = "Sungkyul University — International Undergraduate Scholarship"
+urls = ["https://www.sungkyul.ac.kr/bbs/global/1782/27557/download.do"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[suwon-entrance]
+name = "University of Suwon — International Undergraduate Scholarship"
+urls = ["https://admit-en.suwon.ac.kr/usr/file/admit/Admission_Guidelines_English.pdf"]
+approvedBy = "human"
+approvedAt = "2026-12-18"
+
+[yewon-entrance]
+name = "Yewon Arts University — International Undergraduate Scholarship"
+urls = ["https://international.yewon.ac.kr/data/upload/admission_guide.pdf?v=1796006055"]
+approvedBy = "human"
 approvedAt = "2026-12-18"

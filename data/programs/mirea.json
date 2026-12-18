@@ -76,10 +76,16 @@
       "kind": "money"
     },
     {
-      "ru": "Второй бесплатный путь — квота Правительства РФ; заявку на отбор подают на education-in-russia.com.",
-      "evidence": "If included in the quota for the education of foreign citizens and stateless persons in the Russian Federation, established by the Government of the Russian Federation (via the Ministry of Science and Higher Education of Russia). The official website for foreign citizens to apply for selection under the quota is https://education-in-russia.com",
+      "ru": "Второй бесплатный путь — квота Правительства РФ.",
+      "evidence": "If included in the quota for the education of foreign citizens and stateless persons in the Russian Federation, established by the Government of the Russian Federation (via the Ministry of Science and Higher Education of Russia)",
       "field": "citizenship",
       "kind": "money"
+    },
+    {
+      "ru": "Подача по квоте 2027/28: прежняя система закрыта с 01.12.2026. Сроки и новая форма пока не подтверждены. За новостями следи в @Educationin_Russia; приложение и контакты Россотрудничества указаны на главной education-in-russia.com.",
+      "evidence": "С 01.12.2026 Информационная система education-in-russia.com прекратила работу в связи с переходом на новую платформу.",
+      "field": null,
+      "kind": "steps"
     },
     {
       "ru": "Платное обучение — по договору, стоимость страница не называет.",
@@ -138,6 +144,10 @@
       {
         "url": "https://english.mirea.ru/admission/",
         "contentHash": "sha256:303362ef7f70a359d28c93ea3603c6153339521f36869597798d38125dbcda22"
+      },
+      {
+        "url": "https://education-in-russia.com/",
+        "contentHash": "sha256:1ce1f2ad850a9c5dfb615de35d3cdd494bb0ef8e7b556b1967a6744368a880b8"
       }
     ],
     "lastVerified": "2026-12-02",

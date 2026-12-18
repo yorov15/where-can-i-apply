@@ -1,0 +1,98 @@
+{
+  "id": "hanbat-entrance",
+  "name": {
+    "ru": "Hanbat National University: льгота на первый семестр по TOPIK",
+    "orig": "Hanbat National University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Вне School of International Studies: TOPIK от 5 покрывает 100% платы за первый семестр, от 4 — 50%, от 3 — 30%. Для School of International Studies ищи отдельную таблицу."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Foreigners with foreign parents",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "High School Graduation (or Expected Graduation) Certificate",
+      "note": "По общей памятке Study in Korea стандартный путь — 12 лет. Если аттестат получен за 11 лет, до подачи уточни в вузе признание полного школьного курса. Это не отказ и не отдельный числовой порог стипендии."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "High School Graduation (or Expected Graduation) Certificate"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вне School of International Studies: TOPIK от 5 покрывает 100% платы за первый семестр, от 4 — 50%, от 3 — 30%. Для School of International Studies ищи отдельную таблицу.",
+      "evidence": "TOPIK Level 5+ 100% tuition waiver (1st semester) Grade B TOPIK Level 4+ 50% tuition waiver (1st semester) Grade C TOPIK Level 3+ 30% tuition waiver (1st semester)"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Программа предназначена для иностранцев с иностранными родителями.",
+      "evidence": "Foreigners with foreign parents"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Весенний приём 2027 завершился 16 декабря 2026 в 18:00 по времени Кореи.",
+      "evidence": "From October 14, 2026 (Wed) 10:00 to December 16, 2026 (Wed) 18:00 (KST; Applications not accepted after the deadline)"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-14",
+    "closes": "2026-12-16",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.hanbat.ac.kr/prog/bbsArticle/BBSMSTR_000000000138/view.do?nttId=B000000169554Fo0uH8s",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Hanbat National University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:4f8cb51f8cf5a4b111309fe65d75739ca02c7be7c9ee41fbd5efd987407ca0f0",
+    "age": "sha256:4f8cb51f8cf5a4b111309fe65d75739ca02c7be7c9ee41fbd5efd987407ca0f0",
+    "gpa": "sha256:4f8cb51f8cf5a4b111309fe65d75739ca02c7be7c9ee41fbd5efd987407ca0f0",
+    "language": "sha256:4f8cb51f8cf5a4b111309fe65d75739ca02c7be7c9ee41fbd5efd987407ca0f0"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.hanbat.ac.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000199569Pi9&fileSn=1",
+    "pages": [
+      {
+        "url": "https://www.hanbat.ac.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000199569Pi9&fileSn=1",
+        "contentHash": "sha256:de7442ccf9d4fd0d34a5f5fd9d03bf5240d6da7ddb63a9384291e259eaeb3e08"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

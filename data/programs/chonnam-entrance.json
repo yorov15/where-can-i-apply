@@ -1,0 +1,98 @@
+{
+  "id": "chonnam-entrance",
+  "name": {
+    "ru": "Chonnam National University: льгота на первый семестр с TOPIK 5",
+    "orig": "Chonnam National University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "TOPIK от 5 даёт полную оплату обучения на первом семестре. TOPIK 4 снимает только часть платы, «Tuition 2». Вуз не складывает стипендии."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicant with non-Korean nationality whose parents also having non-Korean nationality as of the date of application.",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "Completed (or expected to complete) high school education at equivalent level in Korea",
+      "note": "По общей памятке Study in Korea стандартный путь — 12 лет. Если аттестат получен за 11 лет, до подачи уточни в вузе признание полного школьного курса. Это не отказ и не отдельный числовой порог стипендии."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Completed (or expected to complete) high school education at equivalent level in Korea"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "TOPIK от 5 даёт полную оплату обучения на первом семестре. TOPIK 4 снимает только часть платы, «Tuition 2». Вуз не складывает стипендии.",
+      "evidence": "Applicants who obtained level 5 or higher in TOPIK Full tuition for the first semester"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "У тебя и родителей не должно быть корейского гражданства на дату подачи.",
+      "evidence": "Applicant with non-Korean nationality whose parents also having non-Korean nationality as of the date of application."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для осени 2027 последний тур с 26 апреля до 14 мая, 18:00 по времени Кореи. Документы должны прийти к сроку.",
+      "evidence": "Round2 2027. Apr. 26.(Mon) ~ May. 14.(Fri) 18:00"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-04-26",
+    "closes": "2027-05-14",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://china.jnu.ac.kr/bbs/china/1570/1055462/artclView.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Chonnam National University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:f58687a66df856929807bb9ec1b89c8c93f55bbb171e19b83406c3f156cb43b6",
+    "age": "sha256:f58687a66df856929807bb9ec1b89c8c93f55bbb171e19b83406c3f156cb43b6",
+    "gpa": "sha256:f58687a66df856929807bb9ec1b89c8c93f55bbb171e19b83406c3f156cb43b6",
+    "language": "sha256:f58687a66df856929807bb9ec1b89c8c93f55bbb171e19b83406c3f156cb43b6"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://china.jnu.ac.kr/bbs/china/1570/853412/download.do",
+    "pages": [
+      {
+        "url": "https://china.jnu.ac.kr/bbs/china/1570/853412/download.do",
+        "contentHash": "sha256:ca7c0cc3d0ab551d9bcebd0b947ea53e6b2c0961d511ac4a32cc9084d1873943"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

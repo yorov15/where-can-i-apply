@@ -19,7 +19,7 @@ import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, save
 import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
 import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
 import { scheduleRoute, routeCalendarEvents } from './catalog/agenda.js';
-import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget, setSchoolWeek } from './route/route-state.js';
+import { loadRouteState, saveRouteState, setGoals, replaceGoal, acknowledgeGoalChange, goalChangeSummary, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget, setSchoolWeek } from './route/route-state.js';
 import { examPlan } from './exams/exam-plan.js';
 import { buildStudyPlan } from './exams/study-plan.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
@@ -39,7 +39,7 @@ import { saveReadinessCheck } from './route/filing-readiness.js';
 import { clearPortfolioForm } from './portfolio/form-view.js';
 import { clearEssayDrafts } from './application/essay.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
-import { hasPreparationGoals } from './lib/goal-status.js';
+import { hasPreparationGoals, isStepDoneForGoal } from './lib/goal-status.js';
 import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
 import { firstPathStep, routeHeading, toInternal } from './shell/routes.js';
 
@@ -191,6 +191,7 @@ function showScreen(name) {
   tabbar.sync();
   paintFirstPath(name, previous !== name);
   if (name !== 'today') globalThis.__nerioWeekPreview?.discard();
+  if (name !== 'today' && previous === 'today' && !indexLoading && !indexFailed) startInitialDetails();
   if (name === 'today' && previous !== name) requestAnimationFrame(() => { if (!todayScreen.hidden) window.scrollTo({ top: 0, behavior: 'instant' }); });
 }
 
@@ -398,6 +399,10 @@ let mentorAsk={busy:false,error:''};
 // Наставник у шага маршрута: какой шаг сейчас спрашивают и ошибка по шагу.
 let stepAsk={busyId:null,errors:{}};
 let routeEssays={};
+function goalChangeSource() {
+  const fresh = route?.id === routeState.goals.join(',');
+  return { today: localDay(), ...(fresh ? { steps: route.steps, tasks: weeklySnapshot?.week.tasks } : {}) };
+}
 const plan = {
   ids: [...routeState.goals],
   limit: MAX_GOALS,
@@ -406,7 +411,7 @@ const plan = {
     const firstGoal = adding && plan.ids.length === 0 && session.get(FIRST_PATH_KEY) === '1'
       && (location.hash === '#programs' || location.hash.startsWith(PROGRAM_PREFIX));
     routeState = setGoals(routeState, plan.ids.includes(id)
-      ? plan.ids.filter(goal => goal !== id) : [...plan.ids, id]);
+      ? plan.ids.filter(goal => goal !== id) : [...plan.ids, id], goalChangeSource());
     // Выбранная цель не может оставаться в «Отложено».
     if (adding && routeState.goals.includes(id) && routeState.dismissed?.includes(id)) routeState = toggleDismissed(routeState, id);
     if (adding) countStep('plan-added');
@@ -506,6 +511,7 @@ let indexFailed = false;
 // programs — лёгкие детали по всем программам; conditions — условия тех,
 // которые уже раскрывали. Значение null значит «файл не приехал»: это не то
 // же самое, что «условий нет», и карточка их различает (js/catalog/card-model.js).
+let detailsStarted = false;
 const details = {
   status: 'loading',
   programs: {},
@@ -747,7 +753,9 @@ const showRouteStatus = (message) => {
 };
 
 function examForStep(step) {
-  const goals = route.goals.filter(goal => step.programIds.includes(goal.id) && goal.deadline.closes);
+  const related = route.goals.filter(goal => step.programIds.includes(goal.id) && goal.deadline.closes);
+  const pending = related.filter(goal => !isStepDoneForGoal(step, goal.id));
+  const goals = pending.length ? pending : related;
   const open = goals.filter(goal => goal.deadline.state !== 'closed');
   const deadline = (open.length ? open : goals).sort((a,b) => a.deadline.closes.localeCompare(b.deadline.closes))[0]?.deadline;
   return examPlan({ step, track: routeTracks[step.track], state: routeState, profile: readForm(form), today, deadline });
@@ -829,6 +837,8 @@ function renderRouteView() {
     study: route ? currentStudy : null,
     routeState, today,
     weekly:weeklySnapshot,
+    goalChange: !routeLoading && (!routeState.goals.length || route?.id === routeState.goals.join(','))
+      ? goalChangeSummary(routeState, route, weeklySnapshot) : null,
     mentor:MENTOR_ON&&EXPLAIN_URL&&weeklySnapshot?{...mentorAsk,plan:savedMentorPlan(localStorage,weeklySnapshot.week),left:MENTOR_PER_DAY-mentorUsage(localStorage,today)}:null,
     essays:routeEssays,
     programs,
@@ -942,7 +952,7 @@ function renderRouteView() {
       },
       onWeeklyToggle(week,taskId) {
         const task=routeState.weekPlan[week]?.find(item=>item.taskId===taskId);
-        if(!task)return;
+        if(!task||task.archived)return;
         if(task.kind==='portfolio'){
           const next=togglePortfolioWorkStep(routeState,task.experienceId,task.workStepId,today);
           if(!next){
@@ -963,7 +973,13 @@ function renderRouteView() {
         routeState=toggleStudyTask(routeState,week,taskId,localDay());
         const wanted=routeState.weekPlan[week].find(item=>item.taskId===taskId).done;
         if(wanted)routeState.carryTasks=routeState.carryTasks.filter(item=>item.taskId!==taskId);
-        if(task?.routeId){const step=route.steps.find(item=>item.id===task.routeId);if(step&&step.done!==wanted)routeState=toggleStep(routeState,step.id,localDay(),step.legacyIds);}
+        if (task.routeId) {
+          const step = route?.steps.find(item => item.id === task.routeId);
+          const scoped = task.programIds?.length ? task.programIds : null;
+          const done = scoped ? scoped.every(id => step && isStepDoneForGoal(step, id)) : step?.done;
+          if (step && done !== wanted) routeState = toggleStep(routeState, step.id, localDay(), step.legacyIds,
+            scoped ? { ...step, taskProgramIds: scoped } : step);
+        }
         persistRoute();rebuildRoute();renderRouteView();
         activeBody().querySelector(`[data-week-task="${CSS.escape(taskId)}"] input`)?.focus();
       },
@@ -1028,6 +1044,22 @@ function renderRouteView() {
       },
       onChooseGoals() { openAnswer(); },
       onRemoveGoal(id) { plan.toggle(id); },
+      onReplaceGoal(from, to) {
+        if (!programById(to)) return false;
+        const next = replaceGoal(routeState, from, to, goalChangeSource());
+        if (!next.goals.includes(to) || routeState.goals.includes(to)) return false;
+        routeState = next;
+        persistRoute();
+        location.hash = 'today';
+        return true;
+      },
+      onAcknowledgeGoalChange() {
+        routeState = acknowledgeGoalChange(routeState);
+        persistRoute();
+        renderRouteView();
+        const title = activeBody().querySelector('h2');
+        if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+      },
       onGoalStatus(id, status) {
         routeState = setGoalStatus(routeState, id, status, today);
         persistRoute();
@@ -1036,8 +1068,8 @@ function renderRouteView() {
         activeBody().querySelector(`[data-goal="${CSS.escape(id)}"] select`)?.focus();
       },
       onToggle(stepId) {
-        const aliases = route?.steps.find(step => step.id === stepId)?.legacyIds ?? [];
-        routeState = toggleStep(routeState, stepId, localDay(), aliases);
+        const step = route?.steps.find(step => step.id === stepId);
+        routeState = toggleStep(routeState, stepId, localDay(), step?.legacyIds, step);
         persistRoute();
         rebuildRoute();
         renderRouteView();
@@ -1280,9 +1312,17 @@ function refresh(profile = readForm(form)) {
   }
 }
 
+function startInitialDetails() {
+  if (detailsStarted) return;
+  detailsStarted = true;
+  fetchDetails();
+}
+
 function fetchDetails() {
+  const retrying = details.status === 'failed';
   details.status = 'loading';
-  if (!indexLoading && (todayScreen.hidden || route)) refresh();
+  // Первый запрос не меняет состояние: повторно рисуем экран только при retry.
+  if (retrying) refresh();
   return loadDetails()
     .then((data) => {
       details.programs = data.programs ?? {};
@@ -1496,14 +1536,29 @@ loadIndex()
     updatePreview();
     if (!landingScreen.hidden) renderLanding();
     if (document.body.dataset.screen === 'profile') showPriorityCounts();
-    fetchDetails();
+    // Большой общий файл деталей не должен занимать сеть и CPU до того,
+    // как ученик увидит первое дело. Другие экраны по-прежнему берут его сразу.
+    const firstWeek = !todayScreen.hidden;
+    if (!firstWeek || document.hidden) startInitialDetails();
+    // Не ждём бесконечно, если связь оборвалась после индекса.
+    const detailsFallback = firstWeek && !detailsStarted ? setTimeout(startInitialDetails, 1600) : null;
     // Маршрут — отдельный маленький файл: если человек пришёл сразу на
     // #route, к моменту нажатия он уже приехал.
     loadRouteData().then(() => {
       // И для разделов пути (#route/preparation и т. п.): прямая ссылка туда
       // могла открыться раньше списка программ и показать «не загрузился».
       // Смотрим на экран, а не на адрес: у Главной адрес бывает пустым.
-      if (onPlanScreen()) openRoute();
+      if (firstWeek) {
+        const startDetails = () => {
+          if (document.hidden) return;
+          requestAnimationFrame(() => {
+            if (detailsFallback !== null) clearTimeout(detailsFallback);
+            setTimeout(startInitialDetails, 0);
+          });
+        };
+        if (onPlanScreen()) openRoute().finally(startDetails);
+        else startDetails();
+      } else if (onPlanScreen()) openRoute();
     });
   })
   .catch(() => {

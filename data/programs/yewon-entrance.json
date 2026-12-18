@@ -1,0 +1,97 @@
+{
+  "id": "yewon-entrance",
+  "name": {
+    "ru": "Yewon Arts University: вступительная льгота на отдельных треках",
+    "orig": "Yewon Arts University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В первом семестре льгота зависит от трека: в Jeonbuk Hope 1,1 млн KRW на корейском треке и 800 тыс. KRW на английском. Льгота относится к программам, выделенным для иностранцев."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The applicant and both parents must be foreign nationals.",
+      "deny": [
+        "KR"
+      ]
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "The applicant must have completed at least 12 years of primary and secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The applicant must have completed at least 12 years of primary and secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В первом семестре льгота зависит от трека: в Jeonbuk Hope 1,1 млн KRW на корейском треке и 800 тыс. KRW на английском. Льгота относится к программам, выделенным для иностранцев.",
+      "evidence": "Jeonbuk Hope - Korean KRW 2,600,000 KRW 1,100,000 KRW 1,500,000 Jeonbuk Hope - English KRW 2,600,000 KRW 800,000 KRW 1,800,000"
+    },
+    {
+      "kind": "workaround",
+      "field": "schoolYears",
+      "ru": "Если в твоей стране школа короче 12 лет, вуз может признать полный местный цикл.",
+      "evidence": "Completion of the full curriculum in a country operating a school system of fewer than 12 years may also be recognized."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подавай из-за рубежа до 15 января 2027. Для кандидатов внутри Кореи другие сроки.",
+      "evidence": "By Jan 15, 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://international.yewon.ac.kr/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Yewon Arts University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:0b7392832d59590b51f75a238b191e0a11cfcd37fcf0a334a2d7c5c166f326da",
+    "age": "sha256:0b7392832d59590b51f75a238b191e0a11cfcd37fcf0a334a2d7c5c166f326da",
+    "gpa": "sha256:0b7392832d59590b51f75a238b191e0a11cfcd37fcf0a334a2d7c5c166f326da",
+    "language": "sha256:0b7392832d59590b51f75a238b191e0a11cfcd37fcf0a334a2d7c5c166f326da"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://international.yewon.ac.kr/data/upload/admission_guide.pdf?v=1796006055",
+    "pages": [
+      {
+        "url": "https://international.yewon.ac.kr/data/upload/admission_guide.pdf?v=1796006055",
+        "contentHash": "sha256:cc91924a94230693ebba20464a26f49bd6a23432bb9314b94be85db22116a7f2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

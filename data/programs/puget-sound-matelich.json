@@ -1,0 +1,103 @@
+{
+  "id": "puget-sound-matelich",
+  "name": {
+    "ru": "University of Puget Sound: обучение, жильё и питание по стипендии Matelich",
+    "orig": "University of Puget Sound — Matelich Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает обучение, стандартную комнату на двоих, план питания и студенческий сбор до четырёх лет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Lillis & Matelich Scholarship - (merit- and community-based full-ride scholarships)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicants for first-year admission"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрывает обучение, стандартную комнату на двоих, план питания и студенческий сбор до четырёх лет.",
+      "evidence": "covers 100 percent of Puget Sound's tuition and fees (standard double room, standard medium meal plan, and student government fee)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай и заявку на поступление, и отдельную заявку Matelich к 1 декабря. Год отдельного конкурса на странице не указан.",
+      "evidence": "December 1 Admission application and Matelich Scholarship application due"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для стипендии нужны результаты SAT или ACT, даже если не подаёшь их для самого поступления.",
+      "evidence": "required to submit standardized test scores for the purposes of scholarship selection"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.pugetsound.edu/admission/cost-aid/types-aid/scholarships-grants/matelich-scholarship-puget-sound",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Puget Sound — Matelich Scholarship"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ae13e33800da46b71a3d2a0c39211c90dff51fad8d83d6f54c39d678901862ad",
+    "schoolYears": "sha256:ae13e33800da46b71a3d2a0c39211c90dff51fad8d83d6f54c39d678901862ad",
+    "age": "sha256:ae13e33800da46b71a3d2a0c39211c90dff51fad8d83d6f54c39d678901862ad",
+    "gpa": "sha256:ae13e33800da46b71a3d2a0c39211c90dff51fad8d83d6f54c39d678901862ad",
+    "language": "sha256:ae13e33800da46b71a3d2a0c39211c90dff51fad8d83d6f54c39d678901862ad"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.pugetsound.edu/admission/cost-aid/types-aid/scholarships-grants/matelich-scholarship-puget-sound",
+    "pages": [
+      {
+        "url": "https://www.pugetsound.edu/admission/cost-aid/types-aid/scholarships-grants/matelich-scholarship-puget-sound",
+        "contentHash": "sha256:128d3851e154cb14d232e8f8157682352aef4d6cf6385323bfdc8674ee8274aa"
+      },
+      {
+        "url": "https://www.pugetsound.edu/admission/international-students/first-year-international-students",
+        "contentHash": "sha256:8a4f64fcf4a12120e4091fc51ecbe19b5641dae7b510860c345d8f39aded1617"
+      },
+      {
+        "url": "https://www.pugetsound.edu/admission/admission-policies",
+        "contentHash": "sha256:de33e3a4a6b296c3baff10d0b13d057c41eb09902bce80fa827e16a6fc4aac0a"
+      },
+      {
+        "url": "https://admission.pugetsound.edu/portal/audition",
+        "contentHash": "sha256:a366ffb5602c8edf7b32157edf9070fb129a4ddf7b27e73ebc0c68066b99a7b2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

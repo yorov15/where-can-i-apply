@@ -19,7 +19,13 @@
     if (typeof code === 'string' && /^[a-z0-9-]+$/.test(code)) ask('data/prep/' + folder + code + '.json');
   }
   function read(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
-  ask('data/index.json');
+  // Запрос из HTML сохраняет no-cache; preload с обычным HTTP-кэшем
+  // мог бы отдать индекс от прошлого выпуска под новую оболочку.
+  if (globalThis.__nerioBootIndex) {
+    early['data/index.json'] = globalThis.__nerioBootIndex;
+    requested.add('data/index.json');
+    delete globalThis.__nerioBootIndex;
+  } else ask('data/index.json');
 
   // На прямой ссылке качаем именно нужный экран до разбора всего приложения.
   function hint(path) {

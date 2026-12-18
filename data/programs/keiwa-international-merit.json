@@ -1,0 +1,116 @@
+{
+  "id": "keiwa-international-merit",
+  "name": {
+    "ru": "Keiwa College: освобождение от платы на Liberal Arts",
+    "orig": "Keiwa College — International Student Special Selection"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Победителям конкурса снимают всю плату за обучение или её часть. Полное освобождение можно сохранить до четырёх лет при нужной успеваемости. Не считай вступительные и прочие расходы покрытыми."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "外国の国籍を有し、次のいずれかに該当する者。"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "外国において学校教育における12年の課程を修了した者及び2027年3月31日までに修了見込の者"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027年3月31日までに修了見込の者"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "日本語能力試験でN1、または日本留学試験の「日本語」（読解、聴解および聴読解の合計）200点以上"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Верхняя ступень снимает всю плату за обучение. После первого курса продолжение зависит от оценок.",
+      "evidence": "授業料が最長4年間免除となります。（2年次以降は大学の定める一定の成績基準を満たすことが条件となります。）"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для конкурса нужен JLPT N1 или 200 баллов EJU по японскому за чтение и аудирование. Нужен статус Student.",
+      "evidence": "日本語能力試験でN1、または日本留学試験の「日本語」（読解、聴解および聴読解の合計）200点以上"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Выбери конкурсную отметку в бланке заявки. Экзамены: сочинение и интервью на японском в кампусе Keiwa College.",
+      "evidence": "選考方法 小論文、面接（日本語） 試験会場 敬和学園大学"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Два окна: 4–21 января и 25 января–1 марта 2027. Очный экзамен 31 января или 8 марта.",
+      "evidence": "出願期間 2027年1月25日 月曜日 から 2027年3月1日 月曜日 試験日 2027年3月8日 月曜日"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вступительный экзамен стоит 30 000 JPY. Если не прошёл первый раунд, за повторную подачу не берут плату по руководству вуза.",
+      "evidence": "検定料 30,000円",
+      "fee": {
+        "amount": 30000,
+        "currency": "JPY",
+        "evidence": "検定料 30,000円"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-25",
+    "closes": "2027-03-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.keiwa-c.ac.jp/admission/foreign/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Keiwa College"
+    }
+  },
+  "majors": [
+    "humanities"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ea8ba1f5c802ec6c1ca0c8767e06c80a716a2de139c04521b69d4a7ab040323d",
+    "age": "sha256:ea8ba1f5c802ec6c1ca0c8767e06c80a716a2de139c04521b69d4a7ab040323d",
+    "gpa": "sha256:ea8ba1f5c802ec6c1ca0c8767e06c80a716a2de139c04521b69d4a7ab040323d"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.keiwa-c.ac.jp/admission/foreign/",
+    "pages": [
+      {
+        "url": "https://www.keiwa-c.ac.jp/admission/foreign/",
+        "contentHash": "sha256:713c12edc1e744e3c813b69ef259a27a6848a1c121528f251ce90955eb205749"
+      },
+      {
+        "url": "https://www.keiwa-c.ac.jp/wp2021/wp-content/uploads/2026/05/gairyuu.pdf",
+        "contentHash": "sha256:ca0ffdfe3438d605f922d3b426f4ecb0e2c1d8d1ed6259de0e86f477b351d12e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

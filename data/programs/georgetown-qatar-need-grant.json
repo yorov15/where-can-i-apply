@@ -1,0 +1,90 @@
+{
+  "id": "georgetown-qatar-need-grant",
+  "name": {
+    "ru": "Джорджтаунский университет в Катаре: грант по финансовой нужде",
+    "orig": "Georgetown University in Qatar — GU-Q Grant"
+  },
+  "hostCountry": "QA",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "social",
+    "business",
+    "humanities"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Размер гранта зависит от финансовой нужды. Полное покрытие на странице не обещают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "we may use the passport copy to issue visas to enrolling students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "transcripts for your last three years of high school"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Размер гранта зависит от финансовой нужды. Полное покрытие на странице не обещают.",
+      "evidence": "need-based grants each year"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Заполни CSS Profile (код 4563) и приложи документы, которые запросит вуз.",
+      "evidence": "submit supplementary documentation"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай одну заявку на бакалавриат через форму GU-Q или Common App. Срок обычного тура осени 2027: 15 января.",
+      "evidence": "January 15, 2027 Application Deadline"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-08-01",
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.qatar.georgetown.edu/admissions/how-to-apply/",
+  "source": {
+    "url": "https://www.qatar.georgetown.edu/admissions/financial-aid/grants-scholarships/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.qatar.georgetown.edu/admissions/financial-aid/grants-scholarships/",
+        "contentHash": "sha256:dffab60c3121e4bd26277c1f87cf73ccea9caadf0b261cea74265a9679105007"
+      },
+      {
+        "url": "https://www.qatar.georgetown.edu/admissions/how-to-apply/",
+        "contentHash": "sha256:9d9459b77585bb1dff0451ca7a5c1d10bbc400dce4be0b4dcf704d16cda56013"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:55a87b4344d36e8038dc79ba121cc83564c68f0a58e74adf7ca6a740b52fccbf",
+    "schoolYears": "sha256:55a87b4344d36e8038dc79ba121cc83564c68f0a58e74adf7ca6a740b52fccbf",
+    "age": "sha256:55a87b4344d36e8038dc79ba121cc83564c68f0a58e74adf7ca6a740b52fccbf",
+    "gpa": "sha256:55a87b4344d36e8038dc79ba121cc83564c68f0a58e74adf7ca6a740b52fccbf",
+    "language": "sha256:55a87b4344d36e8038dc79ba121cc83564c68f0a58e74adf7ca6a740b52fccbf"
+  },
+  "status": "published"
+}

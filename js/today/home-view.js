@@ -12,7 +12,7 @@ import { howBlock } from '../route/step-help-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine } from '../account/login-entry.js';
 import { savedWhen } from '../account/account-view.js';
 import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText } from './today-view.js';
-import { renderWeekRecovery, renderWeekReview } from './weekly-view.js';
+import { renderWeekRecovery, renderWeekReview, renderGoalChange } from './weekly-view.js';
 import { renderApplicationMoney } from './application-money-view.js';
 import { renderReadiness, renderFutureReadiness } from './filing-readiness-view.js';
 import { homeStage, homePlan, homeChoose, stepFor, daysText } from './home.js';
@@ -119,6 +119,8 @@ function renderChoose(root, props) {
   if (view.likely) box.append(el('p', 'home-note', `Ещё ${view.likely} ${plural(view.likely, 'программа', 'программы', 'программ')}: похоже, подходишь, но точных чисел ${plural(view.likely, 'она не называет', 'они не называют', 'они не называют')}.`));
   box.append(button(view.yes ? 'Выбрать программу' : 'Посмотреть программы', handlers.onChooseGoals));
   const parts = [head(title), box];
+  const goalChange = renderGoalChange(props.goalChange, props);
+  if (goalChange) parts.push(goalChange);
   if (view.rows.length) parts.push(rows('Ближайшие сроки', view.rows.map((row) => dateRow({
     date: row.closes, title: row.name, href: `#program/${encodeURIComponent(row.id)}`,
     note: `${daysText(daysBetween(today, row.closes))} до срока${row.clock ? ` · до ${row.clock} по твоему времени` : ''}`,
@@ -270,7 +272,7 @@ function courseList(plan, props) {
     const resources = new Map();
     for (const module of course.modules ?? []) {
       const row = el('li', null, `${module.title} · ${asHours(module.minutes)}`);
-      if (module.id?.startsWith('after:') && module.hint) row.append(el('p', 'route-detail', module.hint));
+      if ((module.id?.startsWith('after:') || module.id?.endsWith('-preview')) && module.hint) row.append(el('p', 'route-detail', module.hint));
       if (module.source) resources.set(module.source.url, module.source);
       modules.append(row);
     }
@@ -382,6 +384,8 @@ function renderPlan(root, props, model = todayModel(props)) {
     card.append(link(`Открыть программу ${view.finish.name}`, `#program/${encodeURIComponent(view.finish.id)}`, 'button'));
     main.append(card);
   }
+  const changed = renderGoalChange(props.goalChange, props);
+  if (changed) main.append(changed);
   const readiness = renderReadiness(personal?.readiness, props);
   if (readiness) main.append(readiness);
   const weeks = personal && upcomingWeeks(personal, props, root.querySelector('#upcoming-weeks'));
