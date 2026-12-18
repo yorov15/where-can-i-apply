@@ -8,7 +8,7 @@
 import { evaluate } from '../catalog/verdict.js';
 import { testName } from '../catalog/wording.js';
 import { formatDate, daysBetween, nextIntakeLine, displayTitle } from '../lib/format.js';
-import { deadlineState } from '../lib/deadline.js';
+import { deadlineSchedule, deadlineState } from '../lib/deadline.js';
 import { money } from '../catalog/cost.js';
 import { hasActionTitle, isTask, isTaskForGoal } from '../lib/goal-status.js';
 
@@ -363,28 +363,30 @@ function applyStep(context) {
   return { ...applyStepBase(context), links: applyLinks(context.page) };
 }
 
-function applyStepBase({ program, today }) {
+function applyStepBase({ program, today, timing }) {
   const deadline = program.deadline ?? null;
-  const state = today ? deadlineState(deadline, today) : null;
-  if (deadline?.closes && state !== 'closed') {
+  const { day, clock } = deadlineSchedule(deadline, timing);
+  const displayed = day ? `${formatDate(day)}${clock ? ` в ${clock} по твоему времени` : ''}` : '';
+  const state = today ? deadlineState(deadline, today, timing) : null;
+  if (day && state !== 'closed') {
     const expected = deadline.confidence !== 'confirmed';
     return makeStep(program, {
       phase: 'apply',
       kind: 'apply',
-      title: `Подать заявку до ${formatDate(deadline.closes)}`,
+      title: `Подать заявку до ${displayed}`,
       detail: today == null
         ? 'дату сверь на сайте программы'
         : expected
           ? 'дата ожидаемая: вуз ещё не объявил её на этот цикл'
           : 'дата подтверждена',
-      due: deadline.closes,
+      due: day,
     });
   }
-  if (deadline?.closes) {
+  if (day) {
     return makeStep(program, {
       phase: 'apply',
       kind: 'apply',
-      title: `Приём закрыт ${formatDate(deadline.closes)}`,
+      title: `Приём закрыт ${displayed}`,
       detail: nextIntakeLine(deadline, today) ?? '',
     });
   }
@@ -409,10 +411,10 @@ function buildSteps(context) {
 
 // ——— маршрут ———
 
-function deadlineOf(program, today) {
+function deadlineOf(program, today, timing) {
   const deadline = program.deadline ?? null;
-  const closes = deadline?.closes ?? null;
-  const state = deadlineState(deadline, today);
+  const { day: closes, clock } = deadlineSchedule(deadline, timing);
+  const state = deadlineState(deadline, today, timing);
   // Просроченный срок — не «минус семь дней»: дней до него больше нет.
   const daysLeft = closes && today && state !== 'closed'
     ? daysBetween(today, closes)
@@ -420,7 +422,7 @@ function deadlineOf(program, today) {
   // Оценка следующего набора — готовой строкой, чтобы «Мой путь» и текст
   // для родителя говорили её теми же словами, что и каталог.
   const next = state === 'closed' && today ? nextIntakeLine(deadline, today) : null;
-  return { closes, confidence: deadline?.confidence ?? null, state, daysLeft, next };
+  return { closes, confidence: deadline?.confidence ?? null, state, daysLeft, next, ...(clock ? { clock, sourceDay: deadline.closes } : {}) };
 }
 
 // Неделя — не второй маршрут, а его первые пять дел: сначала дела программы с
@@ -475,6 +477,7 @@ export function buildRoute({
   conditions = null,
   profile = null,
   today = null,
+  timing,
   prepared = null,
   tracks = null,
   documents: documentLibrary = null,
@@ -486,7 +489,7 @@ export function buildRoute({
     name: program.name?.ru ?? program.id,
     country: program.hostCountry ?? null,
     kind: program.kind ?? null,
-    deadline: deadlineOf(program, today),
+    deadline: deadlineOf(program, today, timing),
     coverage: program.coverage ?? null,
   };
   const context = {
@@ -494,6 +497,7 @@ export function buildRoute({
     conditions,
     profile,
     today,
+    timing,
     prepared,
     tracks,
     documents: documentLibrary,

@@ -12,7 +12,9 @@
   var plan = read('eligibility-route') || {};
   if (!shot || shot.v !== 1 || JSON.stringify(shot.goals) !== JSON.stringify(plan.goals)) return;
   var parts = String(shot.closes).split('-').map(Number);
-  var days = Math.round((Date.UTC(parts[0], parts[1] - 1, parts[2]) - Date.parse(new Date().toISOString().slice(0, 10))) / 86400000);
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((Date.UTC(parts[0], parts[1] - 1, parts[2]) - today) / 86400000);
   // Срок прошёл или снимок испорчен: остаётся заготовка.
   if (!(days > 0)) return;
   var one = days % 10, tens = days % 100;

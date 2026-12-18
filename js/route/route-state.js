@@ -1,3 +1,4 @@
+import { localDay } from '../lib/dates.js';
 // Единое состояние маршрута и выбранных программ. Старые ключи читаются
 // только при миграции; неизвестные отметки остаются в экспорте для переноса.
 import { SCORE_LIMITS } from '../lib/limits.js';
@@ -144,7 +145,7 @@ export function setGoals(state, ids) {
 
 // Статус заявки по цели. «Рассматриваю» — состояние по умолчанию, его не храним.
 // Дата ставится, когда статус меняется, и не сдвигается, если выбрали тот же.
-export function setGoalStatus(state, id, status, today = new Date().toISOString().slice(0, 10)) {
+export function setGoalStatus(state, id, status, today = localDay()) {
   const next = copy(state);
   if (!safeKey(id) || !day(today)) return next;
   if (status === 'thinking') delete next.statuses[id];
@@ -179,7 +180,7 @@ export function setGoal(state, id) {
   return setGoals(state, id ? [id] : []);
 }
 
-export function toggleStep(state, stepId, today = new Date().toISOString().slice(0, 10), aliases = []) {
+export function toggleStep(state, stepId, today = localDay(), aliases = []) {
   const next = copy(state);
   if (!safeKey(stepId) || !day(today)) return next;
   const ids = [stepId, ...aliases.filter(safeKey)];

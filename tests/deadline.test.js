@@ -81,3 +81,35 @@ test('следующий набор: срок не прошёл или даты 
   assert.equal(nextIntake(null, TODAY), null);
   assert.equal(nextIntake({ opens: '2026-01-01', closes: '2026-03-01', recurring: null }, TODAY), null);
 });
+
+test('официальный момент пересекает день ученика, но не закрывается раньше точной границы', async () => {
+  const { deadlineLocalTime, deadlineSchedule, officialInstant } = await import('../js/lib/deadline.js');
+  const value = { ...d(null, '2027-01-10'), closesAt: '2027-01-10T23:59:59Z' };
+  const timeZone = 'Asia/Dushanbe', now = Date.parse(value.closesAt);
+  assert.deepEqual(deadlineLocalTime(value.closesAt, timeZone), { day: '2027-01-11', clock: '04:59' });
+  assert.equal(deadlineState(value, '2027-01-11', { now: now - 1, timeZone }), 'due');
+  assert.equal(deadlineState(value, '2027-01-11', { now, timeZone }), 'due');
+  assert.equal(deadlineState(value, '2027-01-11', { now: now + 1, timeZone }), 'closed');
+  assert.equal(value.closes, '2027-01-10');
+  for (const closesAt of [undefined, '2027-01-10T23:59', '2027-02-31T23:59:00Z', '2027-01-10T24:00:00Z']) {
+    assert.equal(officialInstant(closesAt), null);
+    const ambiguous = { ...value, closesAt, closesZone: 'Asia/Dushanbe' };
+    assert.deepEqual(deadlineSchedule(ambiguous, { now, timeZone }), { day: '2027-01-10', clock: null, expired: false });
+    assert.equal(deadlineState(ambiguous, '2027-01-10', { now, timeZone }), 'due');
+  }
+});
+
+test('итог маршрута и шаг подачи используют местный день только для полного официального момента', async () => {
+  const { buildRoute } = await import('../js/route/route.js');
+  const value = { ...d(null, '2027-01-10'), closesAt: '2027-01-10T23:59:59+00:00' };
+  const program = { id: 'date-fixture', name: { ru: 'Учебный пример' }, eligibility: {}, deadline: value };
+  const result = offset => buildRoute({ program, profile: {}, today: '2027-01-11', timing: {
+    now: Date.parse(value.closesAt) + offset, timeZone: 'Asia/Bishkek',
+  } });
+  assert.equal(result(-1).goal.deadline.closes, '2027-01-11');
+  assert.equal(result(-1).goal.deadline.sourceDay, '2027-01-10');
+  assert.equal(result(-1).steps.find(step => step.kind === 'apply').due, '2027-01-11');
+  assert.match(result(-1).steps.find(step => step.kind === 'apply').title, /05:59 по твоему времени/);
+  assert.equal(result(1).goal.deadline.state, 'closed');
+  assert.ok(!result(1).steps.some(step => step.kind === 'apply' && step.due));
+});

@@ -1,4 +1,5 @@
 import { selectOpportunities, opportunityStatus, opportunityCostText, freeRegistrationClosed } from './guide/opportunities.js';
+import { deadlineLocalTime } from './lib/deadline.js';
 import { cacheReferencePage } from './guide/offline-page.js';
 
 const list = document.getElementById('opportunity-list');
@@ -17,6 +18,10 @@ function card(item) {
     el('p', `Кому: ${item.eligibility}`), el('p', opportunityCostText(item, today())));
   if (item.freeUntil) article.append(el('p', `Бесплатная регистрация до ${date(item.freeUntil)}. После этого условия меняются — проверь сайт организатора.`));
   if (item.deadline) article.append(el('p', `Подать работу до ${date(item.deadline)}${item.timezone ? ` (${item.timezone})` : ''}.`));
+  for (const [stamp, label] of [[item.deadlineAt, 'Подача'], [item.freeUntilAt, 'Бесплатная регистрация']]) {
+    const local = deadlineLocalTime(stamp);
+    if (local) article.append(el('p', `${label} по твоему времени: до ${date(local.day)} в ${local.clock}.`));
+  }
   if (item.note) article.append(el('p', item.note, 'fineprint'));
   const link = el('a', 'Условия на сайте организатора', 'button button-quiet');
   link.href = item.source.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
@@ -45,7 +50,7 @@ async function load() {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error('Неверный формат');
     items = data; render();
-    cacheReferencePage(['/js/opportunities-page.js', '/js/guide/opportunities.js', '/data/opportunities.json']);
+    cacheReferencePage(['/js/opportunities-page.js', '/js/guide/opportunities.js', '/js/lib/deadline.js', '/js/lib/dates.js', '/data/opportunities.json']);
   } catch {
     status.textContent = 'Не удалось загрузить каталог. Проверь соединение и попробуй ещё раз.';
     const retry = el('button', 'Попробовать ещё раз', 'button button-quiet');

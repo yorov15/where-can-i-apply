@@ -1,22 +1,22 @@
+import { localDay } from '../lib/dates.js';
+import { officialInstant } from '../lib/deadline.js';
+
 // Стоимость, доступность и сроки — отдельные факты. Неизвестный срок
 // не превращается в открытый набор, бесплатная регистрация не бессрочна.
-function dayAt(when, zone) {
-  if (typeof when === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(when)) return when;
-  const date = new Date(when);
-  const parts = new Intl.DateTimeFormat('en', { ...(zone && zone !== 'local' ? { timeZone: zone } : {}), year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
-  const part = kind => parts.find(p => p.type === kind).value;
-  return `${part('year')}-${part('month')}-${part('day')}`;
+const isDay = when => typeof when === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(when);
+const dayAt = when => isDay(when) ? when : localDay(when);
+
+function expired(day, instant, when) {
+  const close = officialInstant(instant);
+  if (close !== null && !isDay(when)) return new Date(when).getTime() > close;
+  return Boolean(day && day < dayAt(when));
 }
-function expired(day, instant, zone, when) {
-  if (instant && !(typeof when === 'string' && when.length === 10)) return new Date(when).getTime() > Date.parse(instant);
-  return Boolean(day && day < dayAt(when, zone));
-}
-export const freeRegistrationClosed = (item, when) => expired(item.freeUntil, item.freeUntilAt, item.deadlineZone, when);
+export const freeRegistrationClosed = (item, when) => expired(item.freeUntil, item.freeUntilAt, when);
 
 export function opportunityStatus(item, today) {
-  if (item.state === 'closed' || expired(item.deadline, item.deadlineAt, item.deadlineZone, today)) return 'closed';
+  if (item.state === 'closed' || expired(item.deadline, item.deadlineAt, today)) return 'closed';
   if (!item.deadline || item.state !== 'confirmed') return 'unknown';
-  if (item.opens && item.opens > dayAt(today, item.deadlineZone)) return 'upcoming';
+  if (item.opens && item.opens > dayAt(today)) return 'upcoming';
   return 'open';
 }
 

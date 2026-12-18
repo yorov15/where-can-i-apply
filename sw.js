@@ -1,18 +1,27 @@
 // Оболочку не берём из кэша отдельных URL: новая версия скриптов
 // несовместима со старой страницей, особенно с адресом /?login=ok.
 const CACHE = 'nerio-static-v3';
+const WEEK_CACHE = 'nerio-week-v1';
+const WEEK_PAGE = '/offline-week.html';
+const WEEK_ASSETS = ['/css/offline-week.css?v=1', '/js/today/offline-week-view.js?offline=1'];
 const SLOW_MS = 4000;
 const APP_PAGES = new Set(['/', '/index.html']);
 const REFERENCE_PAGES = new Set(['/glossary.html', '/opportunities.html']);
 const REFERENCE_ASSETS = new Set([
   '/css/style.css', '/js/theme.js', '/js/guide/offline-page.js',
   '/js/glossary-page.js', '/js/guide/glossary.js',
-  '/js/opportunities-page.js', '/js/guide/opportunities.js',
+  '/js/opportunities-page.js', '/js/guide/opportunities.js', '/js/lib/dates.js', '/js/lib/deadline.js',
   '/manifest.webmanifest', '/icons/icon-192.png',
   '/fonts/onest-cyrillic.woff2', '/fonts/onest-latin.woff2',
 ]);
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', event => {
+  // Оболочка приложения не кешируется. Этот отдельный мини-экран и его
+  // точные ресурсы устанавливаются вместе и никогда не берутся по одному из сети.
+  event.waitUntil(caches.open(WEEK_CACHE).then(cache => cache.addAll([WEEK_PAGE, ...WEEK_ASSETS].map(
+    path => new Request(new URL(path, self.location.origin), { cache: 'reload', credentials: 'omit', redirect: 'error' }),
+  ))).then(() => self.skipWaiting()));
+});
 
 self.addEventListener('activate', (event) => {
   // Эти кэши принадлежат Nerio; в самом старом могли лежать ответы аккаунта.
@@ -32,6 +41,16 @@ function offlinePage() {
 <p><a href="/">Попробовать снова</a></p></main></html>`, {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
   });
+}
+
+async function offlineWeek() {
+  try {
+    const cache = await caches.open(WEEK_CACHE);
+    const [page, ...assets] = await Promise.all([WEEK_PAGE, ...WEEK_ASSETS]
+      .map(path => cache.match(new URL(path, self.location.origin))));
+    if (page && assets.every(Boolean)) return page;
+  } catch { /* браузер убрал копию или запретил кэш */ }
+  return offlinePage();
 }
 
 function fresh(request) {
@@ -83,7 +102,16 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || pathname === '/api' || pathname.startsWith('/api/')) return;
 
   if (request.mode === 'navigate' && APP_PAGES.has(pathname)) {
-    event.respondWith(fresh(request).catch(offlinePage));
+    // Отдельный публичный GET не наследует режим повторной навигации
+    // браузера, который при обрыве сети может отдать старый HTTP-кэш.
+    const live = search ? fresh(request) : fetch(url.href, {
+      cache: 'no-store', credentials: 'same-origin', redirect: 'manual',
+    });
+    event.respondWith(live.catch(() => search ? offlinePage() : offlineWeek()));
+  } else if (WEEK_ASSETS.includes(pathname + search)) {
+    event.respondWith(caches.open(WEEK_CACHE).then(cache => cache.match(request)).then(
+      copy => copy ?? Response.error(), () => Response.error(),
+    ));
   } else if (!search && (REFERENCE_PAGES.has(pathname) || (pathname.startsWith('/data/') && pathname.endsWith('.json')))) {
     event.respondWith(publicCopy(event));
   } else if (!search && REFERENCE_ASSETS.has(pathname)) {

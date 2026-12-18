@@ -1,12 +1,46 @@
+import { localDay } from './dates.js';
+
+// Только полный официальный момент с явным смещением. Часы без зоны и
+// календарная дата сами по себе не становятся полуночью ученика.
+export function officialInstant(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(value)) return null;
+  const day = Date.parse(`${value.slice(0, 10)}T00:00:00Z`);
+  if (!Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== value.slice(0, 10)) return null;
+  const stamp = Date.parse(value);
+  return Number.isFinite(stamp) ? stamp : null;
+}
+
+export function deadlineLocalTime(value, timeZone) {
+  const instant = officialInstant(value);
+  if (instant === null) return null;
+  const day = localDay(instant, timeZone);
+  if (!day) return null;
+  const clock = new Intl.DateTimeFormat('ru', {
+    ...(timeZone ? { timeZone } : {}), hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(instant);
+  return { day, clock };
+}
+
+export function deadlineSchedule(deadline, { now, timeZone } = {}) {
+  const instant = deadline?.confidence === 'confirmed' ? officialInstant(deadline.closesAt) : null;
+  const local = instant === null || now == null ? null : deadlineLocalTime(deadline.closesAt, timeZone);
+  return {
+    day: local?.day ?? deadline?.closes ?? null,
+    clock: local?.clock ?? null,
+    expired: local !== null && new Date(now).getTime() > instant,
+  };
+}
+
 // Состояние приёма — отдельный признак карточки, а не часть вердикта.
 // Не пройти по возрасту и опоздать на две недели — разные вещи с разными
 // действиями, и красить их одним цветом значит врать.
 //
 // Даты в формате YYYY-MM-DD сравниваются как строки: лексикографический
 // порядок совпадает с хронологическим, парсить не нужно.
-export function deadlineState(deadline, today) {
-  if (!deadline || !deadline.closes) return 'unknown';
-  if (today > deadline.closes) return 'closed';
+export function deadlineState(deadline, today, timing) {
+  const schedule = deadlineSchedule(deadline, timing);
+  if (!schedule.day) return 'unknown';
+  if (schedule.expired || today > schedule.day) return 'closed';
   // Без даты открытия известен только срок. Раньше это считалось «приём
   // идёт», и карточка HKUST писала так в сентябре, когда система подачи
   // открывалась лишь в октябре. «Приём идёт» — утверждение, и делать его

@@ -22,3 +22,16 @@ export function daysSince(iso, today) {
 export const STALE_DAYS = 60;
 
 export const isStale = (iso, today) => Boolean(iso) && daysSince(iso, today) > STALE_DAYS;
+
+// День ученика, а не день UTC. IANA-зона нужна для явного расчёта и проверок;
+// в браузере без аргумента используется настройка устройства.
+export function localDay(when = new Date(), timeZone) {
+  const date = new Date(when);
+  if (!Number.isFinite(date.getTime())) return null;
+  if (!timeZone) return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((part, index) => String(part).padStart(index ? 2 : 4, '0')).join('-');
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+    return ['year', 'month', 'day'].map(key => parts.find(part => part.type === key).value).join('-');
+  } catch { return null; }
+}

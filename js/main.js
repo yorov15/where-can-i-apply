@@ -1,3 +1,7 @@
+import { localDay } from './lib/dates.js';
+import { officialInstant } from './lib/deadline.js';
+import { saveOfflineWeek, clearOfflineWeek } from './today/offline-week-view.js';
+import { weekTaskTitle } from './today/today-view.js';
 import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile/profile.js';
 import { readForm, writeForm, onProfileChange, setupProfileBox } from './profile/form.js';
 import { SITE_ORIGIN, SITE_HOST, showMoveNotice, loginHref } from './lib/site.js';
@@ -78,7 +82,8 @@ if (new URLSearchParams(location.search).has('login')) {
   if (isAuth(from) && justLogged) loginFrom = from;
 }
 const form = document.getElementById('profile');
-const today = new Date().toISOString().slice(0, 10);
+let calendarInstant = Date.now();
+let today = localDay(calendarInstant);
 
 // Два экрана в одном файле: сайт статичный, второй HTML тянул бы за собой
 // вторую шапку и второй разбор анкеты. Адрес всё равно настоящий — назад
@@ -506,6 +511,7 @@ function persistRoute() {
 // План заменён целиком — проще и надёжнее открыть страницу заново.
 async function showAccountData({ reset }) {
   if (reset) {
+    clearOfflineWeek(localStorage);
     clearPortfolioDrafts();
     clearApplicationDrafts();
     clearApplicationNotesDrafts();
@@ -640,6 +646,7 @@ function rebuildRoute() {
     contexts: routeCtx,
     profile: readForm(form),
     today,
+    timing: { now: calendarInstant },
     tracks: routeTracks,
     documents: routeDocuments,
     state: routeState,
@@ -810,7 +817,7 @@ function renderRouteView() {
         },
       }:null,
       onStudyToggle(week, taskId) {
-        routeState=toggleStudyTask(routeState,week,taskId,today);persistRoute();rebuildRoute();renderRouteView();
+        routeState=toggleStudyTask(routeState,week,taskId,localDay());persistRoute();rebuildRoute();renderRouteView();
         const section=activeBody().querySelector(`[data-study-week="${CSS.escape(week)}"]`);
         if (section) section.open=true;
         activeBody().querySelector(`[data-study-task="${CSS.escape(taskId)}"] input`)?.focus();
@@ -835,10 +842,10 @@ function renderRouteView() {
             return;
           }
         }
-        routeState=toggleStudyTask(routeState,week,taskId,today);
+        routeState=toggleStudyTask(routeState,week,taskId,localDay());
         const wanted=routeState.weekPlan[week].find(item=>item.taskId===taskId).done;
         if(wanted)routeState.carryTasks=routeState.carryTasks.filter(item=>item.taskId!==taskId);
-        if(task?.routeId){const step=route.steps.find(item=>item.id===task.routeId);if(step&&step.done!==wanted)routeState=toggleStep(routeState,step.id,today,step.legacyIds);}
+        if(task?.routeId){const step=route.steps.find(item=>item.id===task.routeId);if(step&&step.done!==wanted)routeState=toggleStep(routeState,step.id,localDay(),step.legacyIds);}
         persistRoute();rebuildRoute();renderRouteView();
         activeBody().querySelector(`[data-week-task="${CSS.escape(taskId)}"] input`)?.focus();
       },
@@ -904,7 +911,7 @@ function renderRouteView() {
       },
       onToggle(stepId) {
         const aliases = route?.steps.find(step => step.id === stepId)?.legacyIds ?? [];
-        routeState = toggleStep(routeState, stepId, today, aliases);
+        routeState = toggleStep(routeState, stepId, localDay(), aliases);
         persistRoute();
         rebuildRoute();
         renderRouteView();
@@ -1012,7 +1019,21 @@ function renderRouteView() {
       onStatus: showRouteStatus,
     },
   });
-  if (!todayScreen.hidden) rememberHome(homeView);
+  if (!todayScreen.hidden) {
+    rememberHome(homeView);
+    if (justLogged || account.state().user || signedBefore()) {
+      clearOfflineWeek(localStorage);
+      if (homeView) {
+        const note = document.createElement('p');
+        note.className = 'route-detail';
+        note.textContent = 'Неделя из аккаунта доступна только с интернетом.';
+        todayBody.append(note);
+      }
+    }
+    else if (homeView) saveOfflineWeek(localStorage, weeklySnapshot?.week,
+      task => weekTaskTitle(task, { route, routeState }));
+    else if (['start', 'choose'].includes(todayBody.dataset.stage)) clearOfflineWeek(localStorage);
+  }
   if(typing){const input=routeBody.querySelector('[data-nero-chat] textarea');if(input){input.focus({preventScroll:true});input.setSelectionRange(...typing);}}
   // В «Моём пути» — только строки из данных маршрута, не тексты самого ученика.
   placeTip();
@@ -1162,6 +1183,7 @@ document.getElementById('wizard-preview-open').addEventListener('click', () => f
 // иначе пустая анкета осталась бы лежать под тем же ключом.
 document.getElementById('clear-profile').addEventListener('click', () => {
   // Стираем этот браузер, а не аккаунт: сначала выходим, чтобы пустая анкета не ушла в копию.
+  clearOfflineWeek(localStorage);
   account.logout({ forget: true });
   session.set(FIRST_PATH_KEY, null);
   clearPortfolioDrafts();
@@ -1251,6 +1273,7 @@ if (showMoveNotice({ host: location.host, empty: isEmptyLocal({ profile: loadPro
 for (const link of document.querySelectorAll('a[data-google]')) link.setAttribute('href', loginHref(location.host));
 function onAccount() {
   const state = account.state();
+  if (justLogged || state.user || signedBefore()) clearOfflineWeek(localStorage);
   tabbar.setUser(state.user);
   paintLogin(document, state, { known: accountKnown, hint: justLogged || signedBefore() });
   if (!authScreen.hidden) renderAuth();
@@ -1324,6 +1347,29 @@ loadIndex()
     showLoadError();
     if (onPlanScreen()) renderRouteView();
   });
+
+// Открытая вкладка пересчитывает неделю и статус срока после смены дня,
+// возвращения с фона или наступления точного объявленного момента.
+function refreshCalendar() {
+  const now = Date.now(), next = localDay(now);
+  const crossed = programs.some(program => {
+    const stamp = program.deadline?.confidence === 'confirmed' ? officialInstant(program.deadline.closesAt) : null;
+    return stamp !== null && (calendarInstant > stamp) !== (now > stamp);
+  });
+  calendarInstant = now;
+  if (next === today && !crossed) return;
+  today = next;
+  rebuildRoute();
+  cardsStale = true;
+  if (!todayScreen.hidden || !routeScreen.hidden) renderRouteView();
+  else if (!answerScreen.hidden) buildCards();
+  else if (!programScreen.hidden) renderProgramView();
+  else if (!landingScreen.hidden) renderLanding();
+  updatePreview();
+}
+for (const name of ['focus', 'pageshow']) window.addEventListener(name, refreshCalendar);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCalendar(); });
+setInterval(refreshCalendar, 15000);
 
 // Счёт «вернулся через неделю»: скрипт статистики Vercel грузится после этого
 // модуля, поэтому ждём загрузки страницы.

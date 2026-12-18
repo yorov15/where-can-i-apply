@@ -30,3 +30,16 @@ test('давними считаются данные старше 60 дней, �
   assert.equal(isStale('2026-09-24', '2026-11-24'), true);
   assert.equal(isStale(undefined, '2026-11-24'), false);
 });
+
+test('граница местной даты в пяти поясах Центральной Азии не равна полуночи UTC', async () => {
+  const { localDay } = await import('../js/lib/dates.js');
+  const { weekKey } = await import('../js/exams/study-plan.js');
+  for (const zone of ['Asia/Dushanbe', 'Asia/Tashkent', 'Asia/Ashgabat', 'Asia/Almaty', 'Asia/Bishkek']) {
+    const boundary = zone === 'Asia/Bishkek' ? '18' : '19';
+    const midnight = Date.parse(`2027-01-03T${boundary}:00:00Z`);
+    assert.equal(localDay(midnight - 1, zone), '2027-01-03', zone);
+    assert.equal(localDay(midnight, zone), '2027-01-04', zone);
+    assert.equal(weekKey(localDay(midnight - 1, zone)), '2026-W53', zone);
+    assert.equal(weekKey(localDay(midnight, zone)), '2027-W01', zone);
+  }
+});

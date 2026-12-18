@@ -22,7 +22,7 @@ function load({ cached = null, match = async () => cached, fetchImpl, clients = 
       delete: async (key) => { stored.set(`deleted:${key}`, true); return true; },
     },
     fetch(request, options) {
-      requests.push({ url: request.url, cache: options?.cache });
+      requests.push({ url: request.url ?? request, cache: options?.cache });
       return fetchImpl(request, options);
     },
     URL,
@@ -133,4 +133,23 @@ test('при активации удаляются только старые к�
   handlers.activate({ waitUntil: (p) => { done = p; } });
   await done;
   assert.deepEqual([...stored.keys()].sort(), ['deleted:kuda-podat-v1', 'deleted:nerio-v2']);
+});
+
+test('холодная Неделя использует отдельный полный выпуск, но URL входа его не получает', async () => {
+  const { handlers, requests } = load({
+    match: async key => ({ body: `локальный выпуск ${key.url ?? key}` }),
+    fetchImpl: offline,
+  });
+  assert.match((await ask(handlers, page('/'))).body, /локальный выпуск .*offline-week\.html/);
+  assert.match((await ask(handlers, request('/js/today/offline-week-view.js?offline=1'))).body, /offline=1/);
+  assert.match(await (await ask(handlers, page('/?login=ok'))).text(), /Нет проверенной офлайн-копии/);
+  assert.equal(requests.length, 2);
+});
+
+test('если утрачен хотя бы один файл офлайн-выпуска, отображается независимая заглушка', async () => {
+  const { handlers } = load({
+    match: async key => String(key).endsWith('offline-week.html') ? response('неполный выпуск') : null,
+    fetchImpl: offline,
+  });
+  assert.match(await (await ask(handlers, page('/'))).text(), /Нет проверенной офлайн-копии/);
 });

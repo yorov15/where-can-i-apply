@@ -13,8 +13,8 @@ const hash = text => taskKey('', text).slice(1);
 const uniq = values => [...new Set(values)];
 const phaseOrder = ['tests', 'inquiry', 'docs', 'money', 'apply', 'after'];
 
-export function buildCombinedRoute({ contexts = [], profile, today, tracks = {}, documents = {}, state }) {
-  const routes = contexts.map(context => ({ context, route: buildRoute({ ...context, profile, today, tracks, documents, state }) }));
+export function buildCombinedRoute({ contexts = [], profile, today, timing, tracks = {}, documents = {}, state }) {
+  const routes = contexts.map(context => ({ context, route: buildRoute({ ...context, profile, today, timing, tracks, documents, state }) }));
   const shared = new Map();
   const exams = [];
   for (const { context, route } of routes) {
