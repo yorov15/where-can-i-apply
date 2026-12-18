@@ -69,14 +69,12 @@ export function documentTitle(step, kind, stage) {
 // Другой уровень образования, язык, заверение и формат не взаимозаменяемы.
 export function schoolTranscriptRequest(step) {
   if (step.phase !== 'docs' || (step.documentCode && step.documentCode !== 'transcript')) return false;
-  const text = docText(step).trim();
-  if (/заверен|перевод|на (?:английском|китайском|немецком|французском)|апостил|легализ|по форм[еа]|только.*портал|из колледжа|из университет[ао]|после зачисления/iu.test(text)) return false;
-  // Некодированные записи принимаем только при явном школьном первоисточнике;
-  // особые варианты, совмещённые справки и просто «оценки» не объединяем.
-  if (!step.documentCode) {
-    return /^(?:официальный )?(?:школьный (?:табель(?: успеваемости| оценок)?|транскрипт)|(?:табель|выписка) успеваемости из школы)(?:\s*\((?:Academic Transcript|School Transcript|Official Transcript)\))?[.!]?$/iu.test(text);
-  }
-  return Boolean(step.conditionText && /официальн\p{L}*.*(?:выписк|табел|транскрипт)/iu.test(text));
+  const text = docText(step).trim().replace(/\s+/gu, ' ');
+  if (/заверен|перевод|на (?:английском|китайском|немецком|французском)|апостил|легализ|по форм[еа]|только.*портал|из колледжа|из университет[ао]|после зачисления|\b(?:certified|notari[sz]ed|translation|apostille)\b/iu.test(text)) return false;
+  // Краткая однозначная запись называет тот же школьный первоисточник с
+  // кодом документа или без него. Не приравниваем к нему любой транскрипт.
+  if (/^(?:официальный )?(?:школьный (?:табель(?: успеваемости| оценок)?|транскрипт)|(?:табель|выписка) успеваемости из школы)(?:\s*\(\s*(?:Academic Transcript|School Transcript|Official Transcript)\s*\))?\s*[.!]?$/iu.test(text)) return true;
+  return Boolean(step.documentCode === 'transcript' && step.conditionText && /официальн\p{L}*.*(?:выписк|табел|транскрипт)/iu.test(text));
 }
 
 export const shortGoal = (goal) => goal?.label ?? goal?.name?.split(/\s[—–]\s|\s\(|:/u)[0] ?? '';

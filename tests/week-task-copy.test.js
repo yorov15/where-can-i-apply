@@ -135,3 +135,45 @@ test('при занятой срочными делами неделе перв�
   assert.match(preparation[0].title, /проб.*IELTS/u);
   assert.ok(plan.weeks.every(({ minutes }) => minutes <= 120));
 });
+
+test('явный школьный табель с кодом и без него узнаётся по одному правилу', () => {
+  const texts = [
+    'Школьный табель успеваемости (Academic Transcript)',
+    '  Школьный табель успеваемости  ( Academic Transcript ).  ',
+    'Табель успеваемости из школы (School Transcript).',
+  ];
+  for (const conditionText of texts) {
+    for (const documentCode of [undefined, 'transcript']) {
+      assert.equal(schoolTranscriptRequest({ phase:'docs', documentCode, conditionText }), true, conditionText);
+    }
+  }
+  for (const conditionText of ['Транскрипт', 'Табель успеваемости', 'Документы об оценках',
+    'Школьный табель успеваемости (Academic Transcript) и аттестат',
+    'Школьный табель успеваемости (Academic Transcript) с нотариальным заверением',
+    'Школьный табель успеваемости (Academic Transcript) — certified translation']) {
+    assert.equal(schoolTranscriptRequest({ phase:'docs', documentCode:'transcript', conditionText }), false, conditionText);
+  }
+});
+
+test('запрос кодированного школьного табеля общий, проверки двух заявок и заверение отдельны', () => {
+  const close = { ...deadline, closes:'2026-12-19' };
+  const active = [{ ...goals[0], deadline:close }, goals[1]];
+  const a = step('a', 'plain-a', ' Школьный  табель успеваемости   (Academic Transcript). ');
+  const b = step('b', 'plain-b', 'Официальный табель успеваемости (Official Transcript).');
+  const cert = step('a', 'certified-a', 'Заверенный перевод школьного табеля успеваемости.', 'Подготовить заверенный перевод школьного табеля');
+  const plan = buildPersonalPlan({ ...options, route:{ goals:active, steps:[a,b,cert] } });
+  const all = plan.weeks.flatMap(({ tasks }) => tasks);
+  const request = plan.week.tasks.find(({ title }) => title.startsWith('Попроси в школе общую'));
+  assert.ok(request);
+  assert.equal(request.plannedBy, '2026-12-19');
+  assert.deepEqual(request.programIds, ['a','b']);
+  assert.equal(request.routeId, undefined);
+  const checks = all.filter(({ routeId }) => routeId === a.id || routeId === b.id);
+  assert.equal(checks.length, 2);
+  assert.ok(checks.every(({ dependsOn, programIds }) => dependsOn.includes(request.taskId) && programIds.length === 1));
+  const certified = all.find(({ routeId }) => routeId === cert.id);
+  assert.ok(certified);
+  assert.match(certified.title, /заверенный перевод/u);
+  assert.ok(!certified.dependsOn?.includes(request.taskId));
+  assert.ok(plan.weeks.every(({ minutes }) => minutes <= 120));
+});
