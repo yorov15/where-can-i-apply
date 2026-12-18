@@ -8,6 +8,7 @@ import { evaluate } from '../catalog/verdict.js';
 import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { applicationForm, filingExamRequirement, orderWeekTasks } from './week-priority.js';
+import { goalRoles } from './goal-roles.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
 import { schoolWindow } from './school-week.js';
 import { examFallback, examRiskName, goalExamRisk, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
@@ -59,10 +60,9 @@ const BUDGET_TEXT = {
 
 function identifyGoals({ route, programs, profile, today, routeState, budgetUsd, conditions, pages }) {
   const programById = new Map(programs.map((p) => [p.id, p]));
-  const prior = profile?.priorityCountries ?? [];
   const goals = route.goals.map((goal, index) => {
     const program = programById.get(goal.id);
-    const verdict = program && profile ? evaluate(profile, program, today) : null;
+    const verdict = program && profile ? evaluate(profile, program, today, { includePassed:true }) : null;
     const { status } = statusOf(routeState, goal.id);
     const sent = isSent(status);
     const block = verdict?.reasons.some(({ field, status }) => status === 'fail' && BLOCKS.has(field));
@@ -71,29 +71,6 @@ function identifyGoals({ route, programs, profile, today, routeState, budgetUsd,
     return { ...goal, program, index, status, sent, blocked, verdict, fee,
       profileBlocked: Boolean(block), budget: budgetUsd != null && !fee && program?.feeFree === true ? 'free' : feeStatus(fee, budgetUsd), role: null,
       reason: sent ? 'Заявка уже отправлена.' : blocked ? 'На этот цикл не планируем подачу. Сверь причину в карточке программы.' : '' };
-  });
-  const active = goals.filter((goal) => !goal.sent && !goal.blocked);
-  const cost = ({ verdict, budget, deadline }) => (verdict?.reasons.length ?? 0)
-    + (budget === 'over' ? 5 : 0) + (!deadline.closes ? 2 : 0);
-  const preference = (goal) => {
-    const index = prior.indexOf(goal.country ?? goal.program?.hostCountry);
-    return index < 0 ? Infinity : index;
-  };
-  const ready = (goal) => goal.verdict?.status === 'yes' && goal.deadline.confidence === 'confirmed'
-    && !['over', 'unknown', 'conditional'].includes(goal.budget);
-  const primary = [...active].sort((a, b) => cost(a) - cost(b) || preference(a) - preference(b) || a.index - b.index)[0];
-  active.forEach((goal) => {
-    const independent = primary && goal !== primary && (goal.country !== primary.country || goal.deadline.closes !== primary.deadline.closes);
-    if (independent && ready(goal)) {
-      goal.role = 'backup';
-      goal.reason = 'Разложи подачу на две цели: здесь другой набор или другая страна, и известные условия пройдены.';
-    } else if ((goal.verdict?.status === 'no' && cost(goal) > 0) || goal.budget === 'over' || (!ready(goal) && goal !== primary)) {
-      goal.role = 'dream';
-      goal.reason = goal.budget === 'over' ? 'Сначала реши вопрос со взносом.' : 'Начни с условия, которое ещё нужно выполнить или подтвердить.';
-    } else {
-      goal.role = 'realistic';
-      goal.reason = ready(goal) ? 'Начни собирать заявку: известные условия пройдены.' : 'Начни с ближайшего дела и сверь оставшиеся условия до подачи.';
-    }
   });
   return goals;
 }
@@ -293,6 +270,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
   const choicesFor = (ids) => [...choiceTasks.values()].filter(({ goalIds }) => ids.some((id) => goalIds.includes(id)));
 
+  const backup = goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices:warnings, routeState });
   const filing = [...goals].sort((a, b) => compareDate(a.deadline.confidence === 'confirmed' && !a.blocked && !a.sent ? a.deadline.closes : null,
     b.deadline.confidence === 'confirmed' && !b.blocked && !b.sent ? b.deadline.closes : null));
   const nextActions = [];
@@ -584,5 +562,5 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     course.checkpointId = next?.taskId ?? null;
   }
   const week = current;
-  return { today, week, weeks, goals: plannedGoals, courses: [...courses.values()], warnings, facts: plainFacts(goals) };
+  return { today, week, weeks, goals: plannedGoals, courses: [...courses.values()], warnings, backup, facts: plainFacts(goals) };
 }

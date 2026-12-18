@@ -200,6 +200,17 @@ function checkpoints(plan, props) {
     rows.append(row);
   }
   box.append(rows);
+  if (plan.backup) {
+    const reserve = el('section', 'route-week');
+    reserve.dataset.planBackup = plan.backup.status;
+    reserve.append(el('h4', 'route-phase-title', 'Запас'));
+    if (plan.backup.status === 'suggested') {
+      reserve.append(link(plan.backup.name, `#program/${encodeURIComponent(plan.backup.id)}`),
+        el('p', 'route-detail', 'Предложение, не сохранённая цель.'));
+    }
+    reserve.append(el('p', 'route-detail', plan.backup.reason));
+    box.append(reserve);
+  }
   return box;
 }
 

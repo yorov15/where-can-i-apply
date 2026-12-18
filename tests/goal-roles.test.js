@@ -1,0 +1,75 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildPersonalPlan } from '../js/route/personal-plan.js';
+import { loadRouteState, setGoalStatus, setGoals } from '../js/route/route-state.js';
+import { withDeadlineTiming } from '../js/lib/deadline.js';
+
+const today = '2026-12-18';
+const noLimit = { noLimit:true, checkedBy:'assistant' };
+const standardRule = Object.fromEntries(['citizenship','schoolCountry','schoolYears','graduationYear','age','gpa','language','exam'].map(field=>[field,noLimit]));
+const profile = { citizenship:'TJ', schoolCountry:'TJ', schoolYears:11, graduationYear:2027,
+  birthDate:'2009-06-25', gpa:{ value:4.6, scale:'TJ_5' }, languageTests:[], exams:[], priorityMajors:['cs'] };
+const program = (id, changes={}) => ({ id, name:{ ru:id,orig:id }, hostCountry:'US', kind:'need-aid', level:'bachelor', majors:['cs'],
+  eligibility:standardRule, deadline:{ closes:'2027-01-31',confidence:'confirmed' }, coverage:{ tuition:true,living:true }, ...changes });
+const page = id => ({applyUrl:`https://${id}.example/apply`,
+  source:{ url:`https://${id}.example/rules`, approvedBy:'assistant', lastVerified:'2026-12-01' } });
+const setup = ({ selected, catalog = [], steps = [], school = profile, budgetUsd=null, pages, date=today,
+  snapshot=setGoals(loadRouteState(),selected.map(p=>p.id)), conditions={} }) => buildPersonalPlan({
+  profile:school, routeState:snapshot, today:date, budgetUsd, conditions,
+  route:{goals:selected.map(p=>({id:p.id,name:p.name.ru,deadline:{state:'due',...p.deadline}})),steps},
+  programs:[...selected,...catalog],
+  pages:pages ?? Object.fromEntries([...selected,...catalog].map(p=>[p.id,page(p.id)])),
+});
+
+test('1.12 R/G: 11-year uncertainty, a hard score gap and an unconfirmed cycle never become realistic by position', () => {
+  const school = program('school', {eligibility:{...standardRule,schoolYears:{askBelow:12,notMeasured:true}}});
+  const exam = program('exam', {eligibility:{...standardRule,language:{anyOf:[{test:'IELTS',min:6.5}]}}});
+  const expected = program('expected', {deadline:{closes:null,confidence:'expected'}});
+  const result = setup({selected:[school,exam,expected],school:{...profile,languageTests:[{test:'IELTS',score:5.5}]}});
+  assert.deepEqual(result.goals.map(g=>g.role),['dream','dream','dream']);
+  assert.match(result.goals[0].reason,/12 лет.*у тебя 11.*не отказ/u);
+  assert.match(result.goals[1].reason,/IELTS от 6.5.*ниже/u);
+  assert.match(result.goals[2].reason,/объявлен ли срок/u);
+});
+
+test('1.12 R/G: sourced reasons distinguish eligibility from limited selection, a confirmed deadline and closure', () => {
+  const admissible = program('ready', { eligibility:{...standardRule,schoolYears:{min:11}} });
+  const limited = program('limited');
+  const closed = program('closed',{deadline:{state:'closed',closes:'2026-12-17',confidence:'confirmed'}});
+  const result = setup({selected:[admissible,limited,closed],conditions:{ limited:[{kind:'must',ru:'Число мест ограничено.'}] }});
+  assert.equal(result.goals[0].role,'realistic');
+  assert.match(result.goals[0].reason,/срок школы.*Подтверждённый срок.*не обещание/u);
+  assert.equal(result.goals[1].role,'dream');
+  assert.match(result.goals[1].reason,/опубликованным условиям/u);
+  assert.equal(result.goals[2].role,null);
+  assert.match(result.goals[2].reason,/закрыт.*следующий/u);
+});
+
+test('1.12 B: zero-budget backup needs signed source, independent suitable course, known coverage/fee and a real window', () => {
+  const primary = program('primary',{eligibility:{...standardRule,language:{anyOf:[{test:'IELTS',min:8}]}}});
+  const same = program('second-primary',{name:{ru:'Другой комплект',orig:'primary — Another admissions path'},feeFree:true});
+  const unknown = program('unknown');
+  const partial = program('partial',{feeFree:true,coverage:{tuition:true,living:null}});
+  const otherMajor = program('other-major',{feeFree:true,majors:['arts']});
+  const valid = program('verified',{feeFree:true,deadline:{opens:'2027-01-05',closes:'2027-02-05',confidence:'confirmed'}});
+  const snapshot = setGoals(loadRouteState(),['primary']);
+  const result = setup({selected:[primary],catalog:[same,unknown,partial,otherMajor,valid],snapshot,budgetUsd:0});
+  assert.deepEqual(snapshot.goals,['primary']);
+  assert.equal(result.backup.id,'verified');
+  assert.match(result.backup.reason,/Сейчас можно готовить документы.*Взноса за подачу нет.*не обещание/u);
+  assert.ok(!result.weeks.some(w=>w.tasks.some(t=>t.programIds.includes('verified'))));
+  const no = setup({selected:[primary],catalog:[same,unknown,partial,otherMajor],snapshot,budgetUsd:0});
+  assert.equal(no.backup.status,'unavailable');
+  assert.match(no.backup.reason,/не найден.*страны и направления/u);
+});
+
+test('1.12 B/G: exact deadline and already sent goal stay closed for selection', () => {
+  const selected = program('primary');
+  const exact = program('time',{feeFree:true,deadline:{closes:'2026-12-18',closesAt:'2026-12-18T20:00:00+09:00',confidence:'confirmed'}});
+  const [expired] = withDeadlineTiming([exact],{now:'2026-12-18T11:00:00Z',timeZone:'Asia/Dushanbe'});
+  const snapshot = setGoalStatus(setGoals(loadRouteState(),['primary']),'primary','submitted',today);
+  const result = setup({selected:[selected],catalog:[expired],snapshot});
+  assert.equal(result.goals[0].role,null);
+  assert.match(result.goals[0].reason,/отправлена.*не готовь.*повторно/u);
+  assert.equal(result.backup.status,'unavailable');
+});
