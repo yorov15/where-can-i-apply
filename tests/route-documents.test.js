@@ -20,7 +20,7 @@ test('Nazarbayev retains the sourced IELTS section minima and a shared recommend
 });
 
 test('all prepared document conditions have short actions and supported codes; none is silently left as a paragraph', () => {
-  const ids = readdirSync(new URL('prep/', root)).filter(file => file.endsWith('.json')).map(file => file.slice(0, -5));
+  const ids = read('route.json').prepared.map(entry => entry.id);
   for (const id of ids) {
     const ctx = context(id);
     for (const condition of ctx.conditions.filter(c => c.kind === 'documents' && !c.test)) {

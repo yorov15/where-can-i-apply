@@ -45,6 +45,7 @@ import { clearPortfolioDrafts } from './portfolio/portfolio-view.js';
 import { forgetLearningDrafts } from './portfolio/portfolio-learning-view.js';
 import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf } from './application/application.js';
 import { clearApplicationDrafts } from './application/application-view.js';
+import { clearEssayDrafts } from './application/essay-view.js';
 import { clearApplicationNotesDrafts } from './application/application-notes-view.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
 import { hasPreparationGoals } from './lib/goal-status.js';
@@ -517,6 +518,7 @@ async function showAccountData({ reset }) {
     clearOfflineWeek(localStorage);
     clearPortfolioDrafts();
     clearApplicationDrafts();
+    clearEssayDrafts();
     clearApplicationNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
     if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY]) localStorage.removeItem(key);
@@ -617,7 +619,7 @@ async function refreshRoute() {
     .flatMap(condition => [condition.doc, ...(condition.docExtras ?? []).map(extra => extra.code)]).filter(Boolean)))];
   const documents = await Promise.all(docCodes.map(loadDocument));
   docCodes.forEach((code, index) => { if (documents[index]) routeDocuments[code] = documents[index]; });
-  const essayIds=selected.filter(program=>preparedEntry(program.id)?.hasEssays).map(program=>program.id);
+  const essayIds=selected.filter(program=>preparedEntry(program.id)?.hasEssays || routeData?.essayPrograms?.includes(program.id)).map(program=>program.id);
   const essaySpecs=await Promise.all(essayIds.map(loadEssaySpec));
   if (ticket !== routeRequest || ids.join(',') !== routeState.goals.join(',')) return;
   routeEssays=Object.fromEntries(essayIds.map((id,index)=>[id,essaySpecs[index]]));
@@ -658,7 +660,7 @@ function rebuildRoute() {
   route.tracksLoaded=routeCtx.every(context=>(context.prepared?.tests??[]).every(code=>Boolean(routeTracks[code])));
   const preparing=hasPreparationGoals(route,routeState),routine=preparing?route:{...route,steps:[],week:[]};
   const study=buildStudyPlan({steps:routine.steps,tracks:routeTracks,plans,state:routeState,today});
-  weeklySnapshot=prepareCurrentWeek(routeState,routine,study,today,{profile:readForm(form),programs,documents:routeDocuments,pages:details.programs,conditions:details.conditions,examPlans:plans});
+  weeklySnapshot=prepareCurrentWeek(routeState,routine,study,today,{profile:readForm(form),programs,documents:routeDocuments,pages:details.programs,conditions:details.conditions,examPlans:plans,essaySpecs:routeEssays});
   if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
   route.parentReport=parentReport({route,state:routeState,weekly:weeklySnapshot,cost:planCost(routeCtx.map(context=>context.program),details),today});
 }
@@ -967,6 +969,7 @@ function renderRouteView() {
           if (!saveRouteState(imported, store)) return 'Браузер не сохранил файл. Текущий маршрут не заменён.';
           clearPortfolioDrafts();
           clearApplicationDrafts();
+    clearEssayDrafts();
           clearApplicationNotesDrafts();delete routeBody.dataset.notesView;
           applicationFocus=null;
           portfolioFocus=null;
@@ -1190,6 +1193,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   session.set(FIRST_PATH_KEY, null);
   clearPortfolioDrafts();
   clearApplicationDrafts();
+  clearEssayDrafts();
   clearApplicationNotesDrafts();delete routeBody.dataset.notesView;
   applicationFocus=null;
   portfolioFocus=null;
@@ -1273,8 +1277,12 @@ if (showMoveNotice({ host: location.host, empty: isEmptyLocal({ profile: loadPro
 }
 // На старом адресе кнопка Google ведёт на новый: иначе вход не завершится.
 for (const link of document.querySelectorAll('a[data-google]')) link.setAttribute('href', loginHref(location.host));
+let essayAccount = null;
 function onAccount() {
   const state = account.state();
+  const nextEssayAccount = state.user?.id ?? null;
+  if (essayAccount !== nextEssayAccount) clearEssayDrafts();
+  essayAccount = nextEssayAccount;
   if (justLogged || state.user || signedBefore()) clearOfflineWeek(localStorage);
   tabbar.setUser(state.user);
   paintLogin(document, state, { known: accountKnown, hint: justLogged || signedBefore() });

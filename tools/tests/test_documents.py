@@ -54,5 +54,6 @@ class DocumentValidation(unittest.TestCase):
         documents, problems = load_documents(programs, root/'data/prep/docs')
         self.assertEqual(problems, [])
         self.assertGreaterEqual(len(documents), 10)
-        prepared = {p.stem for p in (root/'data/prep').glob('*.json')}
+        prepared = {p.stem for p in (root/'data/prep').glob('*.json')
+                    if not json.loads(p.read_text(encoding='utf-8')).get('essayOnly')}
         self.assertEqual(check_document_refs(programs, prepared, documents), [])

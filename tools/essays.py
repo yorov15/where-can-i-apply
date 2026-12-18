@@ -32,12 +32,30 @@ def source_problems(source, program, root: Path):
 
 
 def validate_essays(prep, program, root):
-    if 'essays' not in prep and 'essayPolicy' not in prep:
-        return []
+    cycle = prep.get('essayCycle')
     essays, policy = prep.get('essays'), prep.get('essayPolicy')
-    if not isinstance(essays, list) or not 1 <= len(essays) <= 12:
-        return ['essays must be a nonempty list of at most 12 fields']
+    if not isinstance(essays, list) or len(essays) > 12:
+        return ['essays must be a list of at most 12 fields']
     errors, ids = [], set()
+    if not essays and not (isinstance(policy, dict) and policy.get('review') == 'blocked'):
+        errors.append('an empty essay list is allowed only to display a signed AI restriction')
+    if 'essayOnly' in prep and (prep.get('essayOnly') is not True or prep.get('tests') or prep.get('perPart')):
+        errors.append('essayOnly must be true and may not advertise a prepared route or tests')
+    if 'essayCycle' in prep:
+        if (not isinstance(cycle, dict) or not {'year', 'label', 'source'} <= set(cycle)
+            or set(cycle) - {'year', 'label', 'source', 'count', 'writing'}
+            or type(cycle['year']) is not int or not 2025 <= cycle['year'] <= 2100
+            or not isinstance(cycle['label'], str) or str(cycle['year']) not in cycle['label']):
+            errors.append('essayCycle requires a labelled published intake year and source')
+        else:
+            errors += source_problems(cycle['source'], program, root)
+            quoted = cycle['source'].get('quotes', []) if isinstance(cycle['source'], dict) else []
+            if not any(str(cycle['year']) in str(quote) for quote in quoted):
+                errors.append('essayCycle intake year absent from source')
+            if 'count' in cycle and (type(cycle['count']) is not int or not 1 <= cycle['count'] <= len(essays)):
+                errors.append('essayCycle invalid required text count')
+            if 'writing' in cycle and type(cycle['writing']) is not bool:
+                errors.append('essayCycle.writing must be boolean')
     if not isinstance(policy, dict) or policy.get('review') not in ('unknown', 'blocked'):
         errors.append('essay policy required; silence does not mean AI permission')
     elif policy['review'] == 'blocked':
@@ -55,6 +73,7 @@ def validate_essays(prep, program, root):
         if not isinstance(item.get('title'), str) or not 1 <= len(item['title']) <= 80:
             errors.append('essay title required, at most 80 characters')
         prompt = item.get('prompt')
+        excerpt = item.get('excerpt')
         source = item.get('source')
         errors += source_problems(source, program, root)
         quotes = source.get('quotes', []) if isinstance(source, dict) else []
@@ -62,6 +81,15 @@ def validate_essays(prep, program, root):
         if prompt is not None and (not isinstance(prompt, str) or not 1 <= len(prompt) <= 4000
                 or normalize(prompt) not in normalize(text)):
             errors.append('essay prompt must be quoted from the source, or null')
+        if excerpt is not None and (prompt is not None or not isinstance(excerpt, str)
+                or not 1 <= len(excerpt) <= 240 or normalize(excerpt) not in normalize(text)):
+            errors.append('essay excerpt must be short, quoted from source and separate from a full prompt')
+        for field in ('language', 'scope'):
+            if field in item and (not isinstance(item[field], str) or not 1 <= len(item[field]) <= 140 or not cycle):
+                errors.append(f'essay {field} requires a current-cycle source')
+        for flag in ('worksheet', 'guidanceOnly'):
+            if flag in item and type(item[flag]) is not bool:
+                errors.append(f'essay {flag} must be boolean')
         requirements = item.get('requirements')
         if not isinstance(requirements, list) or not requirements or any(not isinstance(r, str) or not 1 <= len(r) <= 1500 for r in requirements):
             errors.append('essay requirements required')

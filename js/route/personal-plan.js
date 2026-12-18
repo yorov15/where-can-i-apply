@@ -4,6 +4,7 @@ import { mondayOf, weekKey, studyAdvice } from '../exams/study-plan.js';
 import { applicationCourse, examCourse, learningContext, mockAdvice } from '../exams/course-library.js';
 import { isSent, statusOf, isTask, isTaskForGoal, hasActionTitle } from '../lib/goal-status.js';
 import { applicationActions } from '../application/application.js';
+import { essayCourseStages, essayOutline, essayRequirement, essayScope } from '../application/essay.js';
 import { evaluate } from '../catalog/verdict.js';
 import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
@@ -35,7 +36,7 @@ function actionType(step) {
   if (step.kind === 'fee') return 'fees';
   if (step.kind === 'inquiry') return 'inquiry';
   if (/рекомендац|recommendation|recommender/iu.test(`${step.documentCode ?? ''} ${step.title}`)) return 'recommendation';
-  if (/эссе|essay|мотивационно[её] письм|personal statement/iu.test(`${step.documentCode ?? ''} ${step.title}`)) return 'essay';
+  if (essayRequirement(`${step.documentCode ?? ''} ${step.title} ${step.conditionText ?? ''}`)) return 'essay';
   return 'documents';
 }
 
@@ -162,7 +163,7 @@ function checkpoint(goal, tasks, today) {
 }
 
 export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, routeState, weekly, study, programs = [],
-  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {}, requireLivingCoverage = false }) {
+  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {}, essaySpecs = {}, requireLivingCoverage = false }) {
   const goals = identifyGoals({ route, programs, profile, today, routeState, budgetUsd, conditions, pages });
   const active = goals.filter(({ sent, blocked }) => !sent && !blocked);
   const byId = new Map(goals.map((goal) => [goal.id, goal]));
@@ -425,11 +426,86 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   const admin = route.steps.filter((step) => !step.done && isTask(step) && step.kind !== 'apply')
     .map((step) => ({ step, goalIds: active.filter(({ id }) => isTaskForGoal(step, id)).map(({ id }) => id), kind: actionType(step) }))
     .filter(({ goalIds, step, kind }) => goalIds.length && (kind !== 'exam' || !exams.some(({ step: exam }) => exam.id === step.id)));
+  for (const goal of active) {
+    const summary = essayOutline(essaySpecs[goal.id], today);
+    if (!summary.count || admin.some(({ step, kind, goalIds }) => kind === 'essay' && goalIds.includes(goal.id)
+      && !['conditional', 'optional-or-none', 'historical'].includes(essayScope(step.conditionText ?? step.sourceTitle ?? step.title)))) continue;
+    // У опубликованного курса может быть подтверждённый текст, но ещё нет
+    // отдельной строки в каталожном маршруте. Курс не добавляет новый вердикт.
+    admin.push({ step: { id: `essay:${goal.id}`, title: 'Эссе по форме', links: [] },
+      goalIds: [goal.id], kind: 'essay', courseOnly: true });
+  }
   const extraPractice = [];
   const schoolRequests = admin.filter(({ step }) => schoolTranscriptRequest(step));
   let sharedSchoolRequest;
   admin.sort((a,b) => compareDate(a.step.startBy ?? a.step.due, b.step.startBy ?? b.step.due));
-  for (const { step, goalIds, kind } of admin) {
+  for (const { step, goalIds, kind, courseOnly } of admin) {
+    if (kind === 'essay') {
+      const id = goalIds[0], spec = goalIds.length === 1 ? essaySpecs[id] : null;
+      const scope = essayScope(step.conditionText ?? step.sourceTitle ?? step.title);
+      if (scope === 'conditional') {
+        const source = spec?.essayCycle?.source ?? pages[id]?.source;
+        addTask(current, { taskId: `plan:${current.key}:essay-scope:${step.id}`,
+          title: `Сверь, нужно ли эссе: ${shortGoal(byId.get(id))}`, kind: 'verify',
+          minutes: 10, done: false, programIds: goalIds,
+          hint: 'Текст нужен не всем. Открой форму для своей программы или стипендии и сверь условия.',
+          url: safeHttpUrl(source?.url ?? step.links?.[0]?.url) }, old);
+        continue;
+      }
+      if (scope === 'historical' || scope === 'optional-or-none') continue;
+      const outline = essayOutline(spec, today);
+      const stages = essayCourseStages(spec, today);
+      const source = spec?.essayCycle?.source ?? outline.items[0]?.source ?? pages[id]?.source;
+      const url = safeHttpUrl(source?.url ?? step.links?.[0]?.url);
+      const resource = url ? { title: 'Официальное задание и требования', url, access: 'Проверь свой набор и направление' } : null;
+      const separate = admin.some(row => row.kind === 'essay' && row.step.id !== step.id && row.goalIds.some(goal => goalIds.includes(goal)));
+      const courseId = createCourse(courses, { id: `course:${step.id}`, kind,
+        title: `Эссе: ${goalIds.map(goal => shortGoal(byId.get(goal))).filter(Boolean).join(', ')}${separate ? ` · ${step.title}` : ''}`, goalIds });
+      const course = courses.get(courseId);
+      course.modules = stages.map(stage => ({ ...stage, source: resource }));
+      course.note = outline.verified
+        ? `${outline.cycle.label}. ${outline.count ? `Текстов по источнику: ${outline.count}. ` : ''}Открой требования своего направления.`
+        : 'Задание для этого набора не подтверждено. Открой актуальную форму и не подставляй тему прошлого года.';
+      const closes = goalIds.map(goal => byId.get(goal).deadline.closes).filter(Boolean).sort()[0];
+      const limit = closes ?? current.end;
+      const history = Object.values(routeState.weekPlan).flat();
+      let from = 0, previous = null, complete = true;
+      for (const stage of stages) {
+        const final = stage.id === 'final';
+        const suffix = `:${stage.id === 'choose' ? 'start' : `essay-${stage.id}`}:${step.id}`;
+        if ((!final || courseOnly) && history.some(task => task.done && task.taskId.endsWith(suffix))) continue;
+        const saved = old.find(task => !task.done && task.day && (final && !courseOnly ? task.routeId === step.id : task.taskId.endsWith(suffix)));
+        let placed = false;
+        for (let i = from; i < weeks.length && weeks[i].start <= limit; i++) {
+          const week = weeks[i];
+          if (saved && week !== current) break;
+          const taskId = final && !courseOnly ? `week:${week.key}:${step.id}` : `plan:${week.key}${suffix}`;
+          if (!addTask(week, { taskId, title: stage.title, kind: 'action', checkpointKind: 'essay',
+            minutes: stage.minutes, done: false, courseId, moduleId: stage.id, programIds: goalIds,
+            plannedBy: pickEarlier(limit, week.end), priorityDate: closes, hint: stage.hint, url,
+            ...(!courseOnly ? final ? { routeId: step.id } : { preparesRouteId: step.id } : {}),
+            ...(previous ? { dependsOn: [previous] } : {}),
+          }, week === current ? old : [], limit)) continue;
+          from = i;
+          previous = taskId;
+          placed = true;
+          break;
+        }
+        if (!placed) { complete = false; break; }
+      }
+      if (!complete) {
+        for (const goal of goalIds) applyWarnings.add(goal);
+        warnings.push({ code: 'essay-capacity', goalId: id,
+          text: 'Все этапы эссе не помещаются в часы до подачи. Сверь реальный срок и выдели время; готовность не отмечена.' });
+      } else if (previous) {
+        for (const task of weeks.flatMap(week => week.tasks)) {
+          if (!task.done && task.checkpointKind === 'apply' && task.programIds.some(goal => goalIds.includes(goal))) {
+            task.dependsOn = unique([...(task.dependsOn ?? []), previous]);
+          }
+        }
+      }
+      continue;
+    }
     const library = kind === 'exam' ? examCourse(step) : applicationCourse(kind);
     const exam = examPlans[step.id];
     const source = budgetUsd === 0 && (kind === 'fees' || kind === 'exam') ? safeHttpUrl(library?.checkpoint?.source?.url ?? pages[goalIds[0]]?.source?.url) : safeHttpUrl(step.links?.[0]?.url);

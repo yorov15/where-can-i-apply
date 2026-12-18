@@ -7,25 +7,60 @@
   ],
   "essays": [
     {
+      "id": "autobiography",
+      "title": "Автобиографический текст",
+      "prompt": null,
+      "requirements": [
+        "Сверь таблицу именно своего отделения: оно определяет язык и дополнительные требования. Не вставляй идентифицирующие сведения в учебный черновик."
+      ],
+      "source": {
+        "url": "https://oia.ncku.edu.tw/var/file/32/1032/img/5242/NCKUAdmissionProspectusforInternationalStudents2027Fall2028Spring.pdf",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:78781f69327e9e73119c5e9d09a459f9397ee46a83169e783fae3731a1a309cb",
+        "contentHash": "sha256:accbae523e87bc78ebc74a8cf5c2da1c0d89df8f437201667b6707a65f580627",
+        "snapshot": "raw/essays/2026-12-18/ncku-w6-autobiography.txt",
+        "quotes": [
+          "Applicants should follow the departmental requirements of each department to provide a Chinese or English autobiography."
+        ]
+      },
+      "language": "китайский или английский, по требованиям отделения"
+    },
+    {
       "id": "essay-1",
-      "title": "Учебный план (Study Plan) с описанием образования, научных интересов и мотивации",
+      "title": "План обучения",
       "prompt": "Applicant is required to submit a study plan which contains details regarding their educational background, research interest, motivations for further study, etc.",
       "requirements": [
-        "Учебный план (Study Plan) с описанием образования, научных интересов и мотивации к дальнейшей учёбе."
+        "Объясни учебную подготовку, интересы и причину продолжать учёбу. Язык и полный список проверь у отделения."
       ],
       "source": {
         "url": "https://oia.ncku.edu.tw/var/file/32/1032/img/5242/NCKUAdmissionProspectusforInternationalStudents2027Fall2028Spring.pdf",
         "lastVerified": "2026-12-18",
         "pageHash": "sha256:78781f69327e9e73119c5e9d09a459f9397ee46a83169e783fae3731a1a309cb",
         "contentHash": "sha256:e2ad1f3764eefc6696386e354fae383665dde7ba48a8946845ccfb11d74d88d6",
-        "snapshot": "raw/essays/2026-10-27/ncku-essay-1.txt",
+        "snapshot": "raw/essays/2026-12-18/ncku-w6-essay-1.txt",
         "quotes": [
           "Applicant is required to submit a study plan which contains details regarding their educational background, research interest, motivations for further study, etc."
         ]
-      }
+      },
+      "guidanceOnly": true
     }
   ],
   "essayPolicy": {
     "review": "unknown"
+  },
+  "essayCycle": {
+    "year": 2027,
+    "label": "NCKU · осень 2027 / весна 2028",
+    "source": {
+      "url": "https://oia.ncku.edu.tw/var/file/32/1032/img/5242/NCKUAdmissionProspectusforInternationalStudents2027Fall2028Spring.pdf",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:78781f69327e9e73119c5e9d09a459f9397ee46a83169e783fae3731a1a309cb",
+      "contentHash": "sha256:05fddc69913eb6a0bcc82ad8578266c4071dc575c793e89a0e7c33715e358907",
+      "snapshot": "raw/essays/2026-12-18/ncku-w6-cycle.txt",
+      "quotes": [
+        "Fall 2027 / Spring 2028"
+      ]
+    },
+    "count": 2
   }
 }

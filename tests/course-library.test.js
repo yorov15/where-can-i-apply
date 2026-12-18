@@ -19,7 +19,7 @@ const plan = (steps, options = {}) => buildPersonalPlan({
 });
 
 const tests = ['IELTS', 'TOEFL_IBT_2026', 'DUOLINGO', 'SAT', 'ACT', 'TOPIK', 'JLPT', 'HSK', 'GOETHE', 'TESTDAF'];
-const app = ['essay', 'documents', 'recommendation'];
+const app = ['documents', 'recommendation'];
 const expectMaterial = (source) => {
   assert.ok(source?.title && source.access);
   const url = new URL(source.url);
@@ -27,7 +27,7 @@ const expectMaterial = (source) => {
   assert.equal(url.username + url.password, '');
 };
 
-test('десять экзаменов и три прикладных курса: отдельные модули, оценка, материал, контроль и повтор', () => {
+test('десять экзаменов и два универсальных прикладных курса: отдельные модули, оценка, материал, контроль и повтор', () => {
   const ids = new Set();
   for (const course of [...tests.map((id) => examCourse(step(id))), ...app.map(applicationCourse)]) {
     assert.ok(course?.name);

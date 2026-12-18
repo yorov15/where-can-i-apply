@@ -158,3 +158,27 @@ test('the same 30 profile rubric improves each dimension without claiming extra 
     assert.ok(right.passed > left.passed && right.passed * 5 >= 4 * right.measured, dimension);
   }
 });
+
+test('essay module marks stay separate, and the official application follows the essay final', () => {
+  const step = makeStep('doc:essay', { title: 'Личное эссе', documentCode: 'essay' });
+  const plan = makePlan({ goals: [makeGoal('one')], steps: [step] });
+  const tasks = plan.weeks.flatMap(week => week.tasks);
+  const essay = tasks.filter(task => task.checkpointKind === 'essay');
+  assert.deepEqual(essay.map(task => task.moduleId), ['choose', 'draft', 'revise', 'final']);
+  assert.ok(essay.slice(0, 3).every(task => !task.routeId));
+  assert.equal(essay[3].routeId, step.id);
+  for (let i = 1; i < essay.length; i++) assert.deepEqual(essay[i].dependsOn, [essay[i-1].taskId]);
+  assert.ok(tasks.find(task => task.checkpointKind === 'apply').dependsOn.includes(essay[3].taskId));
+});
+
+test('signed count can supply a course without pretending that a catalogue task exists', () => {
+  const goal = makeGoal('one');
+  const program = { id: 'one', name: { ru: 'Пример' } };
+  const plan = buildPersonalPlan({ today: '2026-12-18', route: { goals: [goal], steps: [] },
+    routeState: setStudyHours(loadRouteState(), 2), programs: [program],
+    essaySpecs: { one: { essayCycle: { year: 2027, count: 1, label: 'Набор 2027' }, essays: [] } } });
+  const work = plan.weeks.flatMap(week => week.tasks).filter(task => task.checkpointKind === 'essay');
+  assert.deepEqual(work.map(task => task.moduleId), ['choose', 'draft', 'revise', 'final']);
+  assert.ok(work.every(task => !task.routeId));
+  assert.deepEqual(plan.facts.filter(item => item.field === 'essay'), []);
+});

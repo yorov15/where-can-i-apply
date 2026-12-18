@@ -171,3 +171,15 @@ test('«I am sure that AUCA» и название вуза из вопроса �
   const out=inspectEssayFeedback(JSON.stringify(fb),{draft,prompt:'Why AUCA?',requirements:[]}).feedback;
   assert.match(out.response[0],/AUCA/);
 });
+
+test('курс не переносит тему старого цикла, не угадывает число и язык', async () => {
+  const { essayOutline, essayCourseStages } = await import('../js/application/essay.js');
+  const old = { essays: [{ title: 'Старое эссе', prompt: 'Old prompt', words: { max: 300 } }] };
+  assert.equal(essayOutline(old, '2027-01-05').items.length, 0);
+  const verified = { ...old, essayCycle: { year: 2027, label: 'Набор 2027', count: 1 } };
+  assert.equal(essayOutline(verified, '2027-01-05').count, 1);
+  assert.equal(essayOutline(verified, '2027-01-05').items[0].language, undefined);
+  assert.equal(essayOutline(verified, '2028-01-05').items.length, 0);
+  assert.deepEqual(essayCourseStages(verified, '2027-01-05').map(s => s.id), ['choose', 'draft', 'revise', 'final']);
+  assert.match(essayCourseStages(old, '2027-01-05')[0].hint, /сверь.*форм/i);
+});

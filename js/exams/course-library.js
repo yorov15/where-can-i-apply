@@ -28,7 +28,6 @@ const goetheB2 = material('Goethe-Institut: пример B2 для подрос�
 const goethe = material('Goethe-Institut: образцы по уровням A1–C2', 'https://www.goethe.de/en/spr/prf/ueb.html', 'Бесплатные PDF и материалы для тренировки');
 const dafDigital = material('TestDaF: задания цифрового формата', 'https://www.testdaf.de/de/teilnehmende/der-digitale-testdaf/vorbereitung-auf-den-digitalen-testdaf/beispielaufgaben-zum-digitalen-testdaf/');
 const dafPaper = material('TestDaF: варианты бумажного формата', 'https://www.testdaf.de/de/teilnehmende/der-papierbasierte-testdaf/vorbereitung-auf-den-papierbasierten-testdaf/modelltests/');
-const essay = material('Common App: как начать эссе', 'https://www.commonapp.org/static/ff69a4ea4ce044fe419826e26803aa65/Resource_FY_Essays_ENG_2025.06.25_0.pdf', 'Открытые советы; вопрос и объём бери у своей программы');
 const documents = material('uni-assist: пример требований к документам и переводам', 'https://www.uni-assist.de/en/how-to-apply/plan-your-application/educational-certificates-translations/', 'Открытый пример для подачи через uni-assist, не общее правило');
 const recommend = material('Common App: как приглашают рекомендателей', 'https://www.commonapp.org/apply/first-year-students/', 'Открытая инструкция для Common App; у вуза может быть свой порядок');
 
@@ -125,13 +124,6 @@ const skillCourse = (id, name, source, modules, [title, minutes, check, retry]) 
   ({ id, name, kind: id, modules: modules.map(([moduleId, label, time]) => moduleOf([moduleId, null, label, time, source])),
     checkpoint: { title, minutes, source, check, retry } });
 const applicationCourses = {
-  essay: skillCourse('essay', 'Эссе', essay, [
-    ['choose', 'Выбери историю для эссе', 30],
-    ['draft', 'Набросай текст по вопросу программы', 90],
-    ['revise', 'Сверь каждую часть эссе с вопросом', 45],
-  ], ['Проверь черновик эссе', 35,
-    'Прочитай текст вслух. В нём есть ответ на настоящий вопрос, один конкретный пример и твой вывод?',
-    'Если ответ размытый, перепиши один абзац с конкретной деталью. Снова сверь вопрос и объём.']),
   documents: skillCourse('documents', 'Документы и переводы', documents, [
     ['format', 'Сверь формат и нужен ли перевод', 30],
     ['request', 'Запроси документ', 30],

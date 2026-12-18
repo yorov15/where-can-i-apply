@@ -201,8 +201,9 @@ class RealData(unittest.TestCase):
         if not path.exists():
             self.skipTest("data/route.json ещё не собран")
         route = json.loads(path.read_text(encoding="utf-8"))
-        prep = sorted(item.stem for item in (root / "data" / "prep").glob("*.json"))
-        self.assertEqual([entry["id"] for entry in route["prepared"]], prep)
+        records = [json.loads(item.read_text(encoding='utf-8')) for item in (root / "data" / "prep").glob("*.json")]
+        self.assertEqual([entry["id"] for entry in route["prepared"]], sorted(p['id'] for p in records if not p.get('essayOnly')))
+        self.assertEqual(route.get('essayPrograms', []), sorted(p['id'] for p in records if p.get('essayOnly')))
         self.assertEqual(route["version"], 1)
 
 

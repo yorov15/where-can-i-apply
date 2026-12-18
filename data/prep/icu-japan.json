@@ -10,19 +10,19 @@
   "essays": [
     {
       "id": "essay-1",
-      "title": "Личное заявление (Personal Statement) на 500–600 слов о мотивации учиться в ICU",
-      "prompt": "C) Personal Statement Applicants are required to write a 500-600 word personal statement on their motivation and purpose for studying at ICU. State your motivation and purpose for studying at ICU in 500 to 600 words. Include the following points: (1) Study and career plans (2) Your motivation to study Japanese in the Japanese Language Program and conduct specialized studies in both English and Japanese (3) Contributions you can make to realize ICU's ideals",
+      "title": "Личное заявление",
+      "prompt": "State your motivation and purpose for studying at ICU in 500 to 600 words.",
       "requirements": [
-        "Личное заявление (Personal Statement) на 500–600 слов о мотивации учиться в ICU"
+        "Назови учебные и карьерные планы. Объясни, зачем тебе японский и как ты можешь внести вклад в жизнь ICU."
       ],
       "source": {
         "url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
         "lastVerified": "2026-12-18",
         "pageHash": "sha256:65d505ec073d310f4e0270101dd2ba5373e110dee4bfb36c07884c190d4b4ba9",
-        "contentHash": "sha256:e060c7411aef168db7c6fa4285de6b32234a4da666c7ebf122fbf633d887cd57",
-        "snapshot": "raw/essays/2026-10-27/icu-japan-essay-1.txt",
+        "contentHash": "sha256:e297cb74a75d6b8749366c4e4992ea83585c2539d58dc108a2cf9b64c640391f",
+        "snapshot": "raw/essays/2026-12-18/icu-japan-w6-essay-1.txt",
         "quotes": [
-          "C) Personal Statement Applicants are required to write a 500-600 word personal statement on their motivation and purpose for studying at ICU. State your motivation and purpose for studying at ICU in 500 to 600 words. Include the following points: (1) Study and career plans (2) Your motivation to study Japanese in the Japanese Language Program and conduct specialized studies in both English and Japanese (3) Contributions you can make to realize ICU's ideals"
+          "State your motivation and purpose for studying at ICU in 500 to 600 words."
         ]
       },
       "words": {
@@ -32,19 +32,20 @@
     },
     {
       "id": "essay-2",
-      "title": "Короткое эссе (Short Essay) на 400–500 слов на одну из заданных тем",
-      "prompt": "D) Short Essay Applicants are required to write an essay on one of the topics listed below. The essay must have a title and be 400 to 500 words in length, and should include the applicant's personal point of view on the issue and/or how the issue has affected or impacted the applicant: A) Discuss a current issue of personal, local, national, or international concern and its importance to you. B) Describe a work of art (painting, literature, music, etc.), a historical episode, or a scientific achievement that has impressed you and explain how it has affected your outlook on life. C) Evaluate a significant experience, achievement, challenge, or ethical dilemma you have accomplished/faced and its impact on you.",
+      "title": "Короткое эссе",
+      "prompt": null,
       "requirements": [
-        "Короткое эссе (Short Essay) на 400–500 слов на одну из заданных тем"
+        "Выбери одну из официальных тем в разделе D руководства. Дай тексту заголовок."
       ],
       "source": {
         "url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
         "lastVerified": "2026-12-18",
         "pageHash": "sha256:65d505ec073d310f4e0270101dd2ba5373e110dee4bfb36c07884c190d4b4ba9",
-        "contentHash": "sha256:c04ad9164525ea015c8513464048640fe62c5a2858214d5a1cbb3bf59e6509b1",
-        "snapshot": "raw/essays/2026-10-27/icu-japan-essay-2.txt",
+        "contentHash": "sha256:b9593dcd121512d28b020e72010baad3d91d74d9c02ed4b74942ce4b8164ff3a",
+        "snapshot": "raw/essays/2026-12-18/icu-japan-w6-essay-2.txt",
         "quotes": [
-          "D) Short Essay Applicants are required to write an essay on one of the topics listed below. The essay must have a title and be 400 to 500 words in length, and should include the applicant's personal point of view on the issue and/or how the issue has affected or impacted the applicant: A) Discuss a current issue of personal, local, national, or international concern and its importance to you. B) Describe a work of art (painting, literature, music, etc.), a historical episode, or a scientific achievement that has impressed you and explain how it has affected your outlook on life. C) Evaluate a significant experience, achievement, challenge, or ethical dilemma you have accomplished/faced and its impact on you."
+          "Applicants are required to write an essay on one of the topics listed below.",
+          "400 to 500 words in length"
         ]
       },
       "words": {
@@ -66,5 +67,20 @@
         "The use of generative AI in preparing any application documents is strictly prohibited."
       ]
     }
+  },
+  "essayCycle": {
+    "year": 2027,
+    "label": "ICU ELBA · набор 2027, первый курс",
+    "source": {
+      "url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:65d505ec073d310f4e0270101dd2ba5373e110dee4bfb36c07884c190d4b4ba9",
+      "contentHash": "sha256:27af205dd1deadadd6eb3ee2708c639d192f838c3d032448ee987e5abe7436c5",
+      "snapshot": "raw/essays/2026-12-18/icu-japan-w6-cycle.txt",
+      "quotes": [
+        "Application Schedule for 2027 Entries"
+      ]
+    },
+    "count": 2
   }
 }

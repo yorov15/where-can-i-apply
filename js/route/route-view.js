@@ -12,8 +12,9 @@ import { formatDate, formatDue, plural, splitTitle, displayTitle } from '../lib/
 import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
 import { renderEssays } from '../application/essay-view.js';
+import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
-import { GOAL_STATUSES, statusOf, isSent, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
+import { GOAL_STATUSES, statusOf, isSent, isTaskForGoal, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
 import { renderPortfolioSteps } from '../materials/portfolio-steps-view.js';
 import { renderRecommenders } from '../application/recommenders-view.js';
 import { renderBragSheet, forgetBragSheetView } from '../application/brag-sheet-view.js';
@@ -599,7 +600,16 @@ function settingsBlock() {
 const openedGoals = new Set();
 export function routeSection(hash) {
   const section = hash.split('/')[1];
-  return ['nero', 'preparation', 'applications', 'interview', 'files', 'recommenders'].includes(section) ? section : 'works';
+  return ['nero', 'preparation', 'applications', 'interview', 'files', 'recommenders', 'essays'].includes(section) ? section : 'works';
+}
+
+function essayLane(route, props) {
+  const { handlers } = props;
+  const fallback = Object.fromEntries(route.goals.flatMap(goal => route.steps.some(step =>
+    isTaskForGoal(step, goal.id) && essayRequirement(`${step.title} ${step.conditionText ?? ''}`))
+    ? [[goal.id, props.details?.programs?.[goal.id]?.source ?? {}]] : []));
+  return renderEssays(route.goals,props.essays??{},handlers.onRetry,{ today: props.today, fallback,
+    onSaveVersion: handlers.onSaveEssayVersion, onVersionSaved: handlers.onEssayVersionSaved });
 }
 
 export function renderRoute(root, props) {
@@ -677,6 +687,13 @@ export function renderRoute(root, props) {
       root.append(remove);
     }
     root.append(choose);
+    return;
+  }
+
+  if (section === 'essays') {
+    const back = el('a', 'link-button', 'К подготовке');
+    back.href = '#route/preparation';
+    root.append(back, essayLane(route, props) ?? el('p', 'route-detail', 'Для твоих целей мы пока не нашли подтверждённого задания на эссе.'));
     return;
   }
 
@@ -791,8 +808,8 @@ export function renderRoute(root, props) {
   if(!preparing){const archive=el('details','route-phase');archive.append(el('summary',null,'Подготовка до подачи · справка'),phaseBlock(route,{...handlers,tracks,zeroBudget:props.routeState?.planBudgetUsd===0}));side.append(archive);}
   const applyNotes = applyNotesBlock(route);
   if (applyNotes) side.append(applyNotes);
-  const essays=renderEssays(route.goals,props.essays??{},handlers.onRetry,handlers.onSaveEssayVersion,handlers.onEssayVersionSaved,handlers);
-  if(essays)side.append(essays);
+  const essays = essayLane(route, props);
+  if (essays) side.append(essays);
   const recommenders=renderRecommenders(props);if(recommenders)side.append(recommenders);
   if (materials) side.append(materials);
   root.append(side);

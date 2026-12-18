@@ -226,6 +226,7 @@ function courseList(plan, props) {
     for (const task of thisWeek) item.append(el('p', 'route-detail', `${weekTaskTitle(task, props)} · ${task.minutes} мин`));
     item.append(el('p', 'route-detail', 'Время модуля — оценка Nerio, а не требование, срок выдачи или обещание балла.'));
     if (course.note) item.append(el('p', 'route-detail', course.note));
+    if (course.kind === 'essay') item.append(link('Открыть курс и требования', '#route/essays'));
     const accessLink = (source) => {
       const url = safeHttpUrl(source?.url);
       if (!url) return null;
