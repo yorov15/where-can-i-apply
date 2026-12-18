@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 VERSION = 1
-MAX_PACKET_WIRE_BYTES = 20_000
+MAX_GOAL_WIRE_BYTES = 20_000
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 # Эти поля читает подробный экран экзамена, а не первую Неделю.
 # Календарь, заявленные сроки, пробники и их источники остаются.
@@ -80,16 +80,33 @@ def packet_data(index, details, conditions, route, prep_dir):
     return result
 
 
+def goal_packet_files(results, ids):
+    """Имена всех файлов первого прохода для этого порядка целей."""
+    selected = [f"{id}.json" for id in dict.fromkeys(ids)]
+    required = list(selected)
+    for kind, field, default in (("exam", "examCodes", COMMON_EXAMS), ("doc", "documentCodes", COMMON_DOCS)):
+        codes = {code for name in selected for code in results[name][field]}
+        if set(default) <= codes:
+            codes.difference_update(default)
+            codes.add("common")
+        required.extend(f"shared/{kind}/{code}.json" for code in sorted(codes))
+    return required
+
+
 def write_week_packets(root, index, details, conditions, route):
     result = packet_data(index, details, conditions, route, root / "data" / "prep")
     target = root / "data" / "week" / f"v{VERSION}"
-    maximum = (0, "")
     payloads = {name: _bytes(value) + b"\n" for name, value in result.items()}
-    for name, body in payloads.items():
-        size = len(gzip.compress(body, compresslevel=6, mtime=0))
-        maximum = max(maximum, (size, name))
-        if size > MAX_PACKET_WIRE_BYTES:
-            raise ValueError(f"{name}: {size} Б gzip, предел одного пакета {MAX_PACKET_WIRE_BYTES}")
+    wire = {name: len(gzip.compress(body, compresslevel=6, mtime=0)) for name, body in payloads.items()}
+    maximum = (0, "")
+    for program in index["programs"]:
+        id = program["id"]
+        # Учитываем общие инструкции вместе с записью цели, не только один
+        # JSON. Суммарный набор нескольких целей может быть больше.
+        size = sum(wire[name] for name in goal_packet_files(result, [id]))
+        maximum = max(maximum, (size, id))
+        if size > MAX_GOAL_WIRE_BYTES:
+            raise ValueError(f"{id}: {size} Б gzip с подготовкой, предел одной цели {MAX_GOAL_WIRE_BYTES}")
     for name, body in payloads.items():
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -97,4 +114,4 @@ def write_week_packets(root, index, details, conditions, route):
     for path in target.rglob("*.json"):
         if path.relative_to(target).as_posix() not in result:
             path.unlink()
-    print(f"Неделя: {len(index['programs'])} пакетов целей, наибольший: {maximum[0]} Б gzip ({maximum[1]})")
+    print(f"Неделя: {len(index['programs'])} пакетов целей, наибольший с подготовкой: {maximum[0]} Б gzip ({maximum[1]})")

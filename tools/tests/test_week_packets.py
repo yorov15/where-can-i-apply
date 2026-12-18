@@ -2,6 +2,7 @@ import gzip
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from tools.week_packets import packet_data, write_week_packets
@@ -58,6 +59,11 @@ class WeekPacketTests(unittest.TestCase):
         self.doc["source"]["url"] += "-updated"
         self.write(self.prep / "docs" / "passport.json", self.doc)
         self.assertNotEqual(before["demo.json"]["generation"], self.packets()["demo.json"]["generation"])
+
+    def test_rejects_budget_overrun_before_writing_packets(self):
+        with patch("tools.week_packets.MAX_GOAL_WIRE_BYTES", 350), self.assertRaisesRegex(ValueError, "с подготовкой"):
+            write_week_packets(self.root, self.index, self.details, self.conditions, self.route)
+        self.assertFalse((self.root / "data" / "week").exists())
 
     def test_output_deterministic_and_unpublished_packet_removed(self):
         target = self.root / "data" / "week" / "v1"
