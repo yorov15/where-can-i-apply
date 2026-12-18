@@ -1,0 +1,127 @@
+{
+  "id": "nenu-presidential-journalism",
+  "status": "published",
+  "name": {
+    "ru": "Северо-Восточный педагогический университет: журналистика",
+    "orig": "Northeast Normal University — Journalism (Presidential Scholarship for Outstanding International Students)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Сначала вуз принимает студента на платное место. Затем отбирает на президентскую стипендию по успеваемости, языку и общей подготовке. В гиде три уровня, а суммы и состав пакетов не указаны. Не закладывай помощь в бюджет до решения."
+    }
+  },
+  "majors": [
+    "humanities"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Non-Chinese citizens."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "hold a high school diploma or an equivalent academic qualification"
+    },
+    "age": {
+      "min": 18,
+      "max": 25,
+      "evidence": "between 18 and 25 years old"
+    },
+    "gpa": null,
+    "language": {
+      "anyOf": [
+        {
+          "test": "HSK",
+          "min": 5
+        }
+      ],
+      "evidence": "HSK Level 5"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Выбери направление «журналистика» в официальном каталоге NENU.",
+      "evidence": "Journalism Chinese School of Media Science"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Занятия на китайском: нужен HSK 5. CSCA: профильный китайский для гуманитариев и математика.",
+      "evidence": "HSK Level 5"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сначала вуз принимает студента на платное место. Затем отбирает на президентскую стипендию по успеваемости, языку и общей подготовке. В гиде три уровня, а суммы и состав пакетов не указаны. Не закладывай помощь в бюджет до решения.",
+      "evidence": "comprehensive evaluation will be conducted among newly admitted self-funded students"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сбор за рассмотрение заявки 400 CNY, он не возвращается.",
+      "evidence": "Application fee: RMB 400",
+      "fee": {
+        "amount": 400,
+        "currency": "CNY",
+        "evidence": "Application fee: RMB 400"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай документы в систему NENU до 25 июня 2027 по времени Пекина. Вуз назначает онлайн-интервью.",
+      "evidence": "June 25, 2027 (Beijing Time)"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Подготовь аттестат или справку о выпуске, табель, результат CSCA и план учёбы на китайском или английском от 600 слов.",
+      "evidence": "Study plan (at least 600 words)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-06-25",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://iso.nenu.edu.cn/Admission/Bachelor_Program.htm",
+  "leftEmpty": {
+    "schoolCountry": "sha256:6e5ad0de23d952f15a3f9fa7de4caa2c5f3b8a6d778f841a6e2959cec68797c5",
+    "schoolYears": "sha256:6e5ad0de23d952f15a3f9fa7de4caa2c5f3b8a6d778f841a6e2959cec68797c5",
+    "gpa": "sha256:6e5ad0de23d952f15a3f9fa7de4caa2c5f3b8a6d778f841a6e2959cec68797c5"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://iso.nenu.edu.cn/info/1031/3146.htm",
+    "pages": [
+      {
+        "url": "https://iso.nenu.edu.cn/info/1031/3146.htm",
+        "contentHash": "sha256:bb4a29923518bd971b6d55da2c6e057b9323f71d7f6012dda211cf0e0f86ac3b"
+      },
+      {
+        "url": "https://iso.nenu.edu.cn/2027_NENU_Undergraduate_EN_PUBLIC.pdf",
+        "contentHash": "sha256:9da1b7a469b11987bdc137ac0d96077251764a8f83c482446cc33593a33898ce"
+      },
+      {
+        "url": "https://iso.nenu.edu.cn/Scholarship1/Presidential_Scholarship_for_Outstanding_Internati.htm",
+        "contentHash": "sha256:2b17fff006aba6de55fcfb6e0c2d8dadf0eaecf45ef8d65ebfef8abac6004ce4"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

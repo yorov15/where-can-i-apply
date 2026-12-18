@@ -1,0 +1,95 @@
+{
+  "id": "usf-international-merit",
+  "status": "published",
+  "name": {
+    "ru": "University of South Florida: стипендии иностранным первокурсникам",
+    "orig": "University of South Florida — International Freshman Merit Scholarships"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Чтобы попасть на рассмотрение, до 15 января нужно закончить заявку и прислать документы. Стипендии за достижения сокращают расходы, но полной оплаты не обещают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Each year, the USF Office of Admissions awards merit-based scholarships to international students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "freshman application for Summer or Fall 2027"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Стипендии лета и осени 2027: закончи заявку до 15 января. Последующая дата общего приёма не продлевает конкурс.",
+      "evidence": "complete the freshman application for Summer or Fall 2027 by January 15, 2027"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "К этому дню отправь заявку, результат подходящего вступительного экзамена и документы из школы.",
+      "evidence": "Students must submit and complete their application (application, test score submission, transcript submission, application fee)"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Green and Gold Presidential уменьшает плату за обучение максимум на $11 000 в год; это не деньги на жильё.",
+      "evidence": "Green and Gold Presidential Waiver Award: ~$44,000 (up to $11,000 per year)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.usf.edu/admissions/international/admission-information/undergraduate/freshmen-dates-deadlines.aspx",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of South Florida — International Freshman Merit Scholarships"
+    }
+  },
+  "source": {
+    "url": "https://www.usf.edu/admissions/international/admission-information/cost-of-attendance/scholarships.aspx",
+    "pages": [
+      {
+        "url": "https://www.usf.edu/admissions/international/admission-information/cost-of-attendance/scholarships.aspx",
+        "contentHash": "sha256:73b98ab505ea9e15bd26d468a881f66f16fcfb8729fdab9a68c21cb64d5e4e80"
+      },
+      {
+        "url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/freshmen-dates-deadlines.aspx",
+        "contentHash": "sha256:ec475e4acbf901b2cfcbaa26a401bd05252ab3df0205afec5094c708ec090d9d"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
+    "schoolYears": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
+    "age": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
+    "gpa": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
+    "language": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2"
+  }
+}

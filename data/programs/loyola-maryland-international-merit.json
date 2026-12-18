@@ -1,0 +1,111 @@
+{
+  "id": "loyola-maryland-international-merit",
+  "status": "published",
+  "name": {
+    "ru": "Loyola University Maryland: стипендии и помощь иностранным первокурсникам",
+    "orig": "Loyola University Maryland — International Merit Scholarships"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Presidential в 2027/28: $41 000–45 000. Отдельные нуждающиеся студенты получают помощь до полной платы за учёбу, но для иностранцев это редкость."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "offer both need-based financial aid and merit-based scholarships to international students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "International First-Year Deadlines & Requirements"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В 2027/28 стипендия Presidential составляет $41 000–45 000; прочие стипендии могут быть меньше.",
+      "evidence": "Presidential Scholarship Scholarship award range for the 2027-28 academic year: $41,000 - $45,000"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Regular Decision на осень 2027: до 15 января.",
+      "evidence": "Regular Decision January 15 by late March May 1"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Для сестринского дела (BSN) нужен ранний раунд до 1 декабря, а не Regular Decision.",
+      "evidence": "Students applying to the Nursing (BSN) program should apply by December 1"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Помощь по нуждаемости до полной платы за обучение возможна, но вуз называет такие случаи крайне редкими.",
+      "evidence": "Our need-based awards can cover up to the cost of full tuition, though these cases are extremely rare"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для нуждаемости сначала прочитай обновление для Fall 2027: вуз предупредил о сбое CSS Profile.",
+      "evidence": "Notice for Fall 2027 Applicants We are aware that the College Board's CSS Profile is experiencing a service disruption"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.loyola.edu/admission/undergraduate/application-process/international/first-year/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Loyola University Maryland — International Merit Scholarships"
+    }
+  },
+  "source": {
+    "url": "https://www.loyola.edu/admission/undergraduate/application-process/international/first-year/",
+    "pages": [
+      {
+        "url": "https://www.loyola.edu/admission/undergraduate/application-process/international/first-year/",
+        "contentHash": "sha256:cf1b95da1ef566ecc64fbecf10abc08e24c0d1217819a57791c75123e11aa50c"
+      },
+      {
+        "url": "https://www.loyola.edu/department/financial-aid/undergraduate/process/international.html",
+        "contentHash": "sha256:ea3351c5f85bd03a2f9a51faf3ea3215edb77d0d35675d1f9b0154d43445867e"
+      },
+      {
+        "url": "https://www.loyola.edu/department/financial-aid/undergraduate/programs/scholarships.html",
+        "contentHash": "sha256:afed69c1a6fd2216057734b6ba6e9b011cd69b3ecfe62c7a88e1139951fd4f14"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b9b3e5d5800b57ddecfb277050c1f873cfac72ee33e27288e791915ab77343db",
+    "schoolYears": "sha256:b9b3e5d5800b57ddecfb277050c1f873cfac72ee33e27288e791915ab77343db",
+    "age": "sha256:b9b3e5d5800b57ddecfb277050c1f873cfac72ee33e27288e791915ab77343db",
+    "gpa": "sha256:b9b3e5d5800b57ddecfb277050c1f873cfac72ee33e27288e791915ab77343db",
+    "language": "sha256:b9b3e5d5800b57ddecfb277050c1f873cfac72ee33e27288e791915ab77343db"
+  }
+}

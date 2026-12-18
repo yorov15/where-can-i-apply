@@ -1,0 +1,114 @@
+{
+  "id": "agh-informatics-polish-2027",
+  "name": {
+    "ru": "Краковская горно-металлургическая академия AGH: информатика на польском",
+    "orig": "AGH Kraków — Informatyka"
+  },
+  "hostCountry": "PL",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Очная программа на польском: безусловного бесплатного места нет. Освобождение возможно только при официальном основании. B2 для допуска не заменяет основания для освобождения."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Cudzoziemcy przyjmowani na studia pierwszego i drugiego stopnia"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Twoje świadectwo dojrzałości (lub jego zagraniczny odpowiednik), które daje Ci prawo do studiowania"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери это направление первого уровня в опубликованных правилах 2027/28.",
+      "evidence": "12. Informatyka matematyka albo fizyka albo informatyka",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Точные даты подачи летнего приёма на 2027/28 пока не опубликованы. Следи за календарём AGH.",
+      "evidence": "Szczegółowy kalendarz zostanie przygotowany na podstawie Zarządzenia Rektora AGH",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи аттестат с действующей легализацией или апостилем, перевод, и при необходимости подтверждение NAWA.",
+      "evidence": "Twoje świadectwo dojrzałości (lub jego zagraniczny odpowiednik), które daje Ci prawo do studiowania",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Для иностранных кандидатов по умолчанию обучение платное; проверь освобождение по ст. 324.",
+      "evidence": "Cudzoziemcy podejmują studia wyższe na warunkach odpłatności, z wyjątkiem przypadków, o których mowa w art. 324",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://rekrutacja.agh.edu.pl/kalendarz/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:a09b36391d1e488819572d13656272bd4d5df7df71002801342e60f026a5a331",
+    "age": "sha256:a09b36391d1e488819572d13656272bd4d5df7df71002801342e60f026a5a331",
+    "gpa": "sha256:a09b36391d1e488819572d13656272bd4d5df7df71002801342e60f026a5a331",
+    "language": "sha256:a09b36391d1e488819572d13656272bd4d5df7df71002801342e60f026a5a331"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://rekrutacja.agh.edu.pl/wp-content/uploads/2026/12/uchwala_27_28.pdf",
+    "pages": [
+      {
+        "url": "https://rekrutacja.agh.edu.pl/wp-content/uploads/2026/12/uchwala_27_28.pdf",
+        "contentHash": "sha256:9c2867f019ed7ce533dfab8ff9f489a9dc3f7de7e4c5c7a64ab2f38b6a4314a9"
+      },
+      {
+        "url": "https://rekrutacja.agh.edu.pl/zagraniczne-wyksztalcenie/",
+        "contentHash": "sha256:a9bdf5a33d0ef23e8b0ae9b51ca1bec50b4a8ae80a8426b42d49f587881b78ce"
+      },
+      {
+        "url": "https://rekrutacja.agh.edu.pl/wp-content/uploads/2025/12/Zarzadzenie-65_2025.pdf",
+        "contentHash": "sha256:a1490216e9e6ab39473ef6c0a5dff4be845f233af4baf42cd8439c5ad4bd7ce5"
+      },
+      {
+        "url": "https://rekrutacja.agh.edu.pl/kalendarz/",
+        "contentHash": "sha256:442b1a9c22a9293d3acd12cf3c443a167899f598cc945c2e0b2500daff39b9fc"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

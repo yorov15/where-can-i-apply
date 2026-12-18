@@ -1,0 +1,118 @@
+{
+  "id": "minzu-chinese-teachers-ba",
+  "status": "published",
+  "name": {
+    "ru": "Центральный университет национальностей Китая: преподавание китайского как иностранного",
+    "orig": "Minzu University of China — International Chinese Language Education (International Chinese Language Teachers Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Вуз подтвердил конкурс International Chinese Language Teachers Scholarship для этой специальности в 2027 году. В гиде MUC не указаны размер выплат и условия продления: не закладывай покрытие учёбы или жилья без письма о назначении."
+    }
+  },
+  "majors": [
+    "humanities"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Be a non-Chinese citizen"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Be a high school graduate"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "generally at least 18 years old"
+    },
+    "gpa": null,
+    "language": {
+      "anyOf": [
+        {
+          "test": "HSK",
+          "min": 4
+        }
+      ],
+      "evidence": "HSK 4 (≥180 score) is accepted for International Chinese Language Education Program"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Это конкурс для будущих преподавателей китайского языка. На другие специальности эту стипендию в MUC не распространяют.",
+      "evidence": "Only open to the students majoring in International Chinese Language Education"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз подтвердил конкурс International Chinese Language Teachers Scholarship для этой специальности в 2027 году. В гиде MUC не указаны размер выплат и условия продления: не закладывай покрытие учёбы или жилья без письма о назначении.",
+      "evidence": "International Chinese Language Teachers Scholarship : Only open to the students"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Уровень HSK 4 от 180 — минимум для поступления на эту программу. Отдельные языковые условия именно стипендии, включая устный экзамен, проверь до подачи: одного допуска в университет недостаточно.",
+      "evidence": "HSK 4 (≥180 score) is accepted for International Chinese Language Education Program"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Подготовь учебный план на китайском от 500 слов и два письма от школьных учителей на китайском или английском.",
+      "evidence": "Two letters of recommendation"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заявка на эту стипендию завершается 15 мая 2027. Дата 31 мая относится к платному обучению. Интервью проходит до конца мая, результат ожидается до конца июля.",
+      "evidence": "International Chinese Language Teachers Scholarship May 15, 2027"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Невозвратный сбор за подачу составляет 600 CNY. Расценки без гранта: обучение 20 000 CNY в год, жильё 16 000–21 000 CNY в год.",
+      "evidence": "Application CNY 600/person",
+      "fee": {
+        "amount": 600,
+        "currency": "CNY",
+        "evidence": "Application CNY 600/person"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://cie.muc.edu.cn/info/1111/13779.htm",
+  "leftEmpty": {
+    "schoolCountry": "sha256:651156b529855f92dd20fcc81c6fe3071462883a1c03f44ac93f0ad485bbd192",
+    "schoolYears": "sha256:651156b529855f92dd20fcc81c6fe3071462883a1c03f44ac93f0ad485bbd192",
+    "gpa": "sha256:651156b529855f92dd20fcc81c6fe3071462883a1c03f44ac93f0ad485bbd192"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://cie.muc.edu.cn/info/1111/13779.htm",
+    "pages": [
+      {
+        "url": "https://cie.muc.edu.cn/info/1111/13779.htm",
+        "contentHash": "sha256:9327023e7234d6d20c562519c990625b5b02a16c680e13ff22b7aa2f8629e4c0"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

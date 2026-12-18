@@ -1,0 +1,122 @@
+{
+  "id": "frankfurt-uas-informatics",
+  "name": {
+    "ru": "Франкфуртский вуз прикладных наук: информатика",
+    "orig": "Frankfurt UAS — Informatik B.Sc."
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Без платы за само основное обучение; семестровый взнос и проживание оплачиваешь самостоятельно. Если нужен подготовительный курс, его условия и расходы проверяй отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Bewerbende aus Nicht-EU-Ländern"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "eine indirekte Hochschulzugangsberechtigung haben, müssen Sie vor Aufnahme des Studiums das Studienkolleg besuchen"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "zum Zeitpunkt der Bewerbung Kenntnisse auf dem Niveau C1 nachweisen"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Подай до 15 июля на зимний семестр 2027/28. Приём ожидается с июня, точного дня нет.",
+      "evidence": "Die Bewerbungsfrist endet am 15. Juli",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "С иностранным аттестатом подай через uni-assist, если не подпадаешь под исключение вуза.",
+      "evidence": "internationaler Hochschulzugangsberechtigung: Bewerbung über die Plattform uni-assist",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Если признанный аттестат даёт непрямой доступ, пройди Studienkolleg до бакалавриата.",
+      "evidence": "eine indirekte Hochschulzugangsberechtigung haben, müssen Sie vor Aufnahme des Studiums das Studienkolleg besuchen",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Для немецкоязычной программы приложи подтверждение немецкого к заявке; у вуза отдельный список допустимых документов к подаче и зачислению.",
+      "evidence": "zum Zeitpunkt der Bewerbung Kenntnisse auf dem Niveau C1 nachweisen",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Само обучение без платы, оплати семестровый взнос и расходы на жизнь самостоятельно.",
+      "evidence": "keine Studiengebühren, Sie zahlen nur die Verwaltungskosten (Semesterbeitrag)",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-07-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.frankfurt-university.de/informatik-bsc",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7c360a53bfa1a9fc6a47e78f677fe5f9196c962ae77b2be0ddbf2bf4584e9933",
+    "age": "sha256:7c360a53bfa1a9fc6a47e78f677fe5f9196c962ae77b2be0ddbf2bf4584e9933",
+    "gpa": "sha256:7c360a53bfa1a9fc6a47e78f677fe5f9196c962ae77b2be0ddbf2bf4584e9933"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.frankfurt-university.de/informatik-bsc",
+    "pages": [
+      {
+        "url": "https://www.frankfurt-university.de/informatik-bsc",
+        "contentHash": "sha256:66a06167b84c9a43b6d61b5cd0d5bc1ab93d430081525fa54d8bd3742e03ce70"
+      },
+      {
+        "url": "https://www.frankfurt-university.de/internationale-zulassung/bewerbung-fuer-ein-bachelor-studium-mit-internationalen-zeugnissen",
+        "contentHash": "sha256:04d64f1ad334875f9cda240dd15bf64559dc28c0bff2ee9d5e164208dec73b9a"
+      },
+      {
+        "url": "https://www.frankfurt-university.de/internationale-zulassung/erforderliche-sprachkenntnisse",
+        "contentHash": "sha256:34ce59726d267e7cb6f5bfc7e06536c1bf4a7ebc31b82383cbcc6d2f066befb5"
+      },
+      {
+        "url": "https://www.frankfurt-university.de/internationales/informationen-fuer-englischsprechende-studierende/studienfinanzierung",
+        "contentHash": "sha256:3553ef458a4bd23d8dd596ad157eab1d83d5e2f1655d83bbf8ad9994c81d3706"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

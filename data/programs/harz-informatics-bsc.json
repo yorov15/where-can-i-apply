@@ -1,0 +1,118 @@
+{
+  "id": "harz-informatics-bsc",
+  "name": {
+    "ru": "Университет прикладных наук Гарц: информатика",
+    "orig": "Hochschule Harz — Informatik B.Sc."
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Без платы за само основное обучение; семестровый взнос и проживание оплачиваешь самостоятельно. Если нужен подготовительный курс, его условия и расходы проверяй отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "unabhängig von der Staatsbürgerschaft"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Feststellungsprüfung (FSP) eines Studienkollegs in Deutschland"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Nachweis ausreichender Kenntnisse der deutschen Sprache"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "На зимний семестр 2027/28 подача начнётся в мае; точный день не указан.",
+      "evidence": "Bewerbungs-phase für das Wintersemester 2027/28 startet im Mai 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для иностранного аттестата и программы без NC срок 31 июля, а не общий августовский срок.",
+      "evidence": "31. Juli (zulassungsfreie Studiengänge)",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Если потребуется Studienkolleg, выбери его отдельно: у Гарца своего нет. С иностранным аттестатом или FSP подай через uni-assist.",
+      "evidence": "Feststellungsprüfung (FSP) eines Studienkollegs in Deutschland",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Докажи владение немецким одним из принятых вузом сертификатов.",
+      "evidence": "Nachweis ausreichender Kenntnisse der deutschen Sprache",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Платы за обучение нет; отдельный семестровый взнос и расходы на жизнь остаются.",
+      "evidence": "Es fallen keine Studiengebühren an",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-07-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.hs-harz.de/informatik",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:386b758af8d1f2cef0e2925bec570a1988dc51484bee3c1dbbc532e067a3b6c1",
+    "age": "sha256:386b758af8d1f2cef0e2925bec570a1988dc51484bee3c1dbbc532e067a3b6c1",
+    "gpa": "sha256:386b758af8d1f2cef0e2925bec570a1988dc51484bee3c1dbbc532e067a3b6c1"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.hs-harz.de/informatik",
+    "pages": [
+      {
+        "url": "https://www.hs-harz.de/informatik",
+        "contentHash": "sha256:01a17d15573c3dedba4ea830e265c3f2741c791a2f5cff29178682183ea3242a"
+      },
+      {
+        "url": "https://www.hs-harz.de/studium/internationales/internationale-studierende/internationale-studienbewerber/bachelor",
+        "contentHash": "sha256:b295251cf3d4cadc2582548b0ea31d9dd762391b6f2b992e39ba71d98f356346"
+      },
+      {
+        "url": "https://www.hs-harz.de/studium/internationales/internationale-studierende/faq",
+        "contentHash": "sha256:0f96c913f3a8479689ccb2c1cc943283f84c5dd15cdeffb5fb3817ba5adba071"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

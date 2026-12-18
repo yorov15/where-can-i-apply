@@ -1,0 +1,122 @@
+{
+  "id": "muenster-informatics-bsc",
+  "name": {
+    "ru": "Мюнстерский университет: информатика",
+    "orig": "University of Münster — Informatik B.Sc."
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Без платы за само основное обучение; семестровый взнос и проживание оплачиваешь самостоятельно. Если нужен подготовительный курс, его условия и расходы проверяй отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "die nicht aus den EU-/EWR-Ländern stammen"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "ohne deutsche Hochschulzugangsberechtigung"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "must possess the necessary German language proficiency level"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Бакалавриат информатики с конкурсным приёмом, только с зимнего семестра.",
+      "evidence": "Das Fach ist zulassungsbeschränkt",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Если ты не из ЕС/ЕЭЗ и не имеешь немецкого допуска к вузу, подай до 31 мая 2027; опубликовано открытие в начале мая, без точного дня.",
+      "evidence": "Bewerbungsschluss zum Wintersemester 2027/28 wird am 31. Mai 2027 sein",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Проверь признание своего аттестата в International Office.",
+      "evidence": "ohne deutsche Hochschulzugangsberechtigung",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди необходимый немецкий; точный уровень проверяй по официальным требованиям к программе.",
+      "evidence": "must possess the necessary German language proficiency level",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "За регулярный бакалавриат платы нет; семестровый взнос и проживание отдельно.",
+      "evidence": "Für die regulären Studiengänge müssen Sie keine Studiengebühren an der Universität Münster bezahlen",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.uni-muenster.de/ZSB/studienfuehrer/555",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:06390efb25c9fa7d8077c5dd4bbf0ed3f97cbd9b26bacce2446a430dbb739e3d",
+    "age": "sha256:06390efb25c9fa7d8077c5dd4bbf0ed3f97cbd9b26bacce2446a430dbb739e3d",
+    "gpa": "sha256:06390efb25c9fa7d8077c5dd4bbf0ed3f97cbd9b26bacce2446a430dbb739e3d"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.uni-muenster.de/ZSB/studienfuehrer/555",
+    "pages": [
+      {
+        "url": "https://www.uni-muenster.de/ZSB/studienfuehrer/555",
+        "contentHash": "sha256:d2af5a7c19f203a0e68a0572eadac4e88e1ca8bcfb5d52b84c0aac054021c00a"
+      },
+      {
+        "url": "https://www.uni-muenster.de/studieninteressierte/fristenundtermine/",
+        "contentHash": "sha256:044f9bdced86babc533f42a2e17a085108c429b04d64497921f1c3433dc36d00"
+      },
+      {
+        "url": "https://www.uni-muenster.de/international/studierende/general-information/cost-and-funding.html",
+        "contentHash": "sha256:ba70e7373d02d431cdde198c9759ad96f0c256f134d12a8376269a525923cc47"
+      },
+      {
+        "url": "https://www.uni-muenster.de/ZSB/international_students.html",
+        "contentHash": "sha256:0408fe5807edb98aa9083bc7843c432d71a58f13363324155821651008468ab9"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

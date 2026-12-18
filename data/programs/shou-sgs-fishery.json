@@ -1,0 +1,136 @@
+{
+  "id": "shou-sgs-fishery",
+  "status": "published",
+  "name": {
+    "ru": "Шанхайский океанический университет: наука и технологии морского рыболовства, стипендия SGS",
+    "orig": "Shanghai Ocean University — Marine Fishery Science and Technology (Shanghai Government Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Шанхайская стипендия SGS A или B покрывает обучение и страховку. Только A включает двухместное общежитие и 2 500 CNY в месяц. Какой тип присудят, заранее неизвестно."
+    }
+  },
+  "majors": [
+    "natural"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Non-Chinese citizen in good health"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "should obtain a high school degree or above"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "Applicants shall be under 25 years of age"
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "GPA above 3.0"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "HSK",
+          "min": 4
+        }
+      ],
+      "evidence": "HSK Level 4 with a score of 180 or above"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Четыре года бакалавриата. В городском конкурсе SGS для бакалавров указаны только аквакультура и технологии морского рыболовства.",
+      "evidence": "Program Duration: 4 Years College Major College of Fisheries and Life Science Aquaculture"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Шанхайская стипендия SGS A или B покрывает обучение и страховку. Только A включает двухместное общежитие и 2 500 CNY в месяц. Какой тип присудят, заранее неизвестно.",
+      "evidence": "SGS A Full tuition waiver Free International Student Apartment Double room accommodation covered Monthly living allowance (Bachelor 2500RMB)"
+    },
+    {
+      "kind": "must",
+      "field": "gpa",
+      "ru": "Для гранта нужен GPA выше 3,0; для обычного приёма достаточно 3,0. Шкалу грантовый гид не уточняет.",
+      "evidence": "GPA above 3.0"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "Обычный гид бакалавриата требует возраст младше 25; в гиде стипендии указано не старше 25. Если тебе ровно 25, получи подтверждение вуза до оплаты.",
+      "evidence": "Applicants shall be under 25 years of age"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для прямого поступления нужен HSK 4 от 180 баллов. Учёба на китайском.",
+      "evidence": "HSK Level 4 with a score of 180 or above"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "CSCA: сдай китайский для естественных наук, математику и физику. Выгрузи результаты к окончанию приёма.",
+      "evidence": "Robotics Engineering STEM Chinese M athematics Physics"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Невозвратный сбор за подачу: 400 CNY.",
+      "evidence": "Pay application fee of RMB 400",
+      "fee": {
+        "amount": 400,
+        "currency": "CNY",
+        "evidence": "Pay application fee of RMB 400"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Выбери в системе SHOU бакалавриат и городскую стипендию, подготовься к онлайн-интервью. Для прямого поступления срок 30 мая, не 30 апреля.",
+      "evidence": "May 30th , 2027"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-01",
+    "closes": "2027-05-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://ieo.shou.edu.cn/2026/0922/c18719a355611/page.htm",
+  "leftEmpty": {
+    "schoolCountry": "sha256:267ab22e139f8c71ee00f912aa20f3ab4eb1cfd1fd05e6b59e465b71f5ec77b8",
+    "schoolYears": "sha256:267ab22e139f8c71ee00f912aa20f3ab4eb1cfd1fd05e6b59e465b71f5ec77b8"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://ieo.shou.edu.cn/2026/0922/c18719a355611/page.htm",
+    "pages": [
+      {
+        "url": "https://ieo.shou.edu.cn/2026/0922/c18719a355611/page.htm",
+        "contentHash": "sha256:2d83ca106794a3465241f9dcb2f3ab60e53a802dbdd6152fe64298d4f5982ab9"
+      },
+      {
+        "url": "https://ieo.shou.edu.cn/2026/1105/c18223a357154/page.htm",
+        "contentHash": "sha256:3577c109d0484c837b646eb480f286e88aae9cca9ceb30028c9465e372359934"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "saic-international-merit",
+  "status": "published",
+  "name": {
+    "ru": "SAIC: конкурсные стипендии бакалавриата по искусству",
+    "orig": "School of the Art Institute of Chicago — International Merit Scholarships"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "arts"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Иностранные студенты могут получить стипендию за достижения при поступлении. Сумма индивидуальна; не считай жильё и учёбу оплаченными заранее."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "As an international student-whether undergraduate or graduate-you may be eligible for merit-based scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Complete your undergraduate application by January 15 for fall 2027 merit scholarship consideration"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Иностранцев рассматривают на стипендию за достижения в процессе поступления. Сумма не гарантирована.",
+      "evidence": "you may be eligible for merit-based scholarships awarded during the admission process"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для участия в конкурсе осени 2027 закончи заявку до 15 января.",
+      "evidence": "Complete your undergraduate application by January 15 for fall 2027 merit scholarship consideration"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.saic.edu/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "School of the Art Institute of Chicago — International Merit Scholarships"
+    }
+  },
+  "source": {
+    "url": "https://www.saic.edu/",
+    "pages": [
+      {
+        "url": "https://www.saic.edu/",
+        "contentHash": "sha256:53f3b2d091d21eeaf75ad9b164ff43dafb658ccaf772aa1808b5b88f33cfc51f"
+      },
+      {
+        "url": "https://www.saic.edu/cost-financial-aid/international/financial-aid-scholarships",
+        "contentHash": "sha256:82cfb63152b3b5e2ccd9bbedfac12396f0138c7c0fd5a442ce2fed575ced1339"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
+    "schoolYears": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
+    "age": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
+    "gpa": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
+    "language": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4"
+  }
+}

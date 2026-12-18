@@ -1,0 +1,124 @@
+{
+  "id": "kunming-yunnan-dentistry",
+  "status": "published",
+  "name": {
+    "ru": "Куньминский медуниверситет: стоматология, грант Юньнани",
+    "orig": "Kunming Medical University — Stomatology (Yunnan Provincial Government Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Один провинциальный конкурс на разные специальности: учёба, жильё, страховка и 1 400 CNY в месяц. Финансирование на нормативный срок с ежегодной проверкой. Перелёт не указан."
+    }
+  },
+  "majors": [
+    "medicine"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "The Scholarship is open to foreign citizens from all countries (regions)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "senior high school graduation or above, or equivalent academic qualifications"
+    },
+    "age": {
+      "min": 18,
+      "max": 25,
+      "evidence": "aged 18-25"
+    },
+    "gpa": null,
+    "language": {
+      "anyOf": [
+        {
+          "test": "HSK",
+          "min": 4
+        }
+      ],
+      "evidence": "(HSK Level 4)"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Стоматология: 5 лет на китайском.",
+      "evidence": "Stomatology | 汉语 Chinese | 5.0"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителю снимают плату за учёбу и жильё. Есть страховка и 1 400 CNY в месяц. Не считай перелёт оплаченным.",
+      "evidence": "RMB 1,400 per month for undergraduates"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для учёбы на китайском нужен HSK 4 или выше.",
+      "evidence": "(HSK Level 4)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Сдай математику и химию CSCA: без результата не примут на этот грант.",
+      "evidence": "Mathematics and Chemistry are compulsory subjects"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку с 1 декабря 2026 до 31 января 2027 включительно.",
+      "evidence": "1 December 2026 - 31 January 2027"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Загрузи аттестат или справку школы, оценки, паспорт, медосмотр, резюме и план учёбы от 1 000 слов.",
+      "evidence": "study plan (no less than 1,000 words"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Грант проверяют каждый год. Не смешивай его с другой государственной или университетской стипендией Китая.",
+      "evidence": "must participate in the annual review"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-01-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://study.kmmc.cn/",
+  "leftEmpty": {
+    "schoolCountry": "sha256:a9c469ffd1ec88f10636d0cfc6548d17d817cb07dab3b448a5d04a0205dc6fb9",
+    "schoolYears": "sha256:a9c469ffd1ec88f10636d0cfc6548d17d817cb07dab3b448a5d04a0205dc6fb9",
+    "gpa": "sha256:a9c469ffd1ec88f10636d0cfc6548d17d817cb07dab3b448a5d04a0205dc6fb9"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.kmmc.cn/upload/20261202/2026120214214512.pdf",
+    "pages": [
+      {
+        "url": "https://www.kmmc.cn/upload/20261202/2026120214214512.pdf",
+        "contentHash": "sha256:6b1fcccdfa687f43651bdf7b5c0543bb04097248bd5719d60f564691696ce3ef"
+      },
+      {
+        "url": "https://www.kmmc.cn/upload/20261109/2026110909350064.pdf",
+        "contentHash": "sha256:6aa655669c2077ccf94ecbbd198eb2832de02f49f1bd2345031ac401b28ebc7c"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

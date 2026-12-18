@@ -1,0 +1,129 @@
+{
+  "id": "nagoya-arts-merit-fine-arts",
+  "status": "published",
+  "name": {
+    "ru": "Университет искусств Нагои: изобразительное искусство",
+    "orig": "Nagoya University of the Arts — Fine Arts (Newly Admitted Scholarship Students)"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Высшая конкурсная стипендия снимает плату за учёбу, учебные и инфраструктурные сборы максимум на четыре года. Нужны высокие результаты практического отбора, рекомендация декана и решение президента вуза. Жильё и отдельный вступительный взнос не входят."
+    }
+  },
+  "majors": [
+    "arts"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "JP"
+      ],
+      "evidence": "日本国籍を有しない者"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "通算12年の課程を修了",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027年3月末日までに修了"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "2027年4月1日までに、満18歳に達する者"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "日本語能力試験（JLPT） 「N1」または「N2」"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Это направление факультета искусств: изобразительное искусство.",
+      "evidence": "美術領域 ①「志望理由書」"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Высшая конкурсная стипендия снимает плату за учёбу, учебные и инфраструктурные сборы максимум на четыре года. Нужны высокие результаты практического отбора, рекомендация декана и решение президента вуза. Жильё и отдельный вступительный взнос не входят.",
+      "evidence": "Tuition, educational enhancement fees, and facilities and equipment fees will be fully exempted for up to four years."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Взнос при зачислении для этого направления 200 000 JPY. Не путай его с конкурсной скидкой на обучение.",
+      "evidence": "¥200,000"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Второй раунд: онлайн-регистрация с 6 по 14 января 2027 до 17:00, на конверте с документами штемпель до 15 января. Экзамен 3 февраля. Не рассчитывай на дистанционную сдачу без подтверждения вуза.",
+      "evidence": "2027/1/14（木）17:00 2027/1/15（金）［消印有効］ 2027/2/3（水）"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "К 1 апреля 2027 должно исполниться 18 лет. Требуются возможность получить студенческий статус и признанное школьное образование. Если у тебя 11 классов, заранее уточни индивидуальное признание аттестата.",
+      "evidence": "2027年4月1日までに、満18歳に達する者"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Подтверди японский одним из вариантов: JLPT N2 или N1; EJU по японскому от 200 за указанные части; BJT от 400; JPT от 525.",
+      "evidence": "日本語能力試験（JLPT） 「N1」または「N2」"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "До экзамена отправь форму с объяснением, почему выбрал программу. Принеси собственные работы. В отборе предусмотрены презентация примерно на 10 минут и индивидуальное интервью примерно на 10 минут.",
+      "evidence": "自己作品持参によるプレゼンテーション"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-06",
+    "closes": "2027-01-14",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.nua.ac.jp/examinee/entrance/special/",
+  "leftEmpty": {
+    "schoolCountry": "sha256:ebcfdaec873498cd4b39dff2518f9db2fa506451444e37cf7ec84a4ea602fb18",
+    "gpa": "sha256:ebcfdaec873498cd4b39dff2518f9db2fa506451444e37cf7ec84a4ea602fb18"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.nua.ac.jp/examinee/entrance/special/",
+    "pages": [
+      {
+        "url": "https://www.nua.ac.jp/examinee/entrance/special/",
+        "contentHash": "sha256:a606fbdb7d3f0f9fac9d5bfbb48ce7c89d8f04e4db3159ea983d874d493dc2f8"
+      },
+      {
+        "url": "https://www.nua.ac.jp/en/students/financialaid/",
+        "contentHash": "sha256:88d735fcff00556a1a7fd0b3376b3ad861e2672ed85cfbaca64768c70238a111"
+      },
+      {
+        "url": "https://www.nua.ac.jp/examinee/tuition/",
+        "contentHash": "sha256:f7fb10ebe3928586aadda8c29fb637de93c0b5995e4da0e35701c42bcef6bb67"
+      },
+      {
+        "url": "https://www.nua.ac.jp/examinee/files/pdf/%E5%85%A5%E5%AD%A6%E8%A9%A6%E9%A8%93%E6%A6%82%E8%A6%81_03%20%E5%A4%96%E5%9B%BD%E4%BA%BA%E7%95%99%E5%AD%A6%E7%94%9F%E3%81%AE%E6%96%B9%E3%81%B8.pdf",
+        "contentHash": "sha256:cda033ab48d956baf902431114601b2f62b67c27ebc35a7c0dd5d6c03c3fec35"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

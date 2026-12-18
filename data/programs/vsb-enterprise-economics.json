@@ -1,0 +1,124 @@
+{
+  "id": "vsb-enterprise-economics",
+  "name": {
+    "ru": "Технический университет Остравы: экономика предприятия",
+    "orig": "VŠB-TUO — Ekonomika a management / Podniková ekonomika"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Не стипендия: обучение на чешском бесплатно, но подача и проживание оплачиваются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Termín dodání originálů dokumentů pro posouzení zahraničního vzdělání 7.5.2027"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "znalost českého jazyka na úrovni B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Для бесплатной очной учёбы выбери чешскоязычную экономику предприятия.",
+      "evidence": "Podniková ekonomika",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай с 1 декабря 2026 по 31 марта 2027 и подготовься к NSZ OSP/VŠP.",
+      "evidence": "Termín podání přihlášek 1. 12. 2026 - 31. 3. 2027",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Подай оригиналы для признания иностранного образования к 7 мая 2027, если оно требуется.",
+      "evidence": "Termín dodání originálů dokumentů pro posouzení zahraničního vzdělání 7.5.2027",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Докажи чешский B2, если исключение не применяется.",
+      "evidence": "znalost českého jazyka na úrovni B2",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Проверка иностранного образования факультетом стоит 800 CZK; это не стоимость обучения.",
+      "evidence": "účtován poplatek ve výši 800,- Kč",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Плата за обучение на чешском не взимается; подача, проживание и языковая подготовка отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ekf.vsb.cz/cs/uchazec/prijimaci-rizeni/terminy/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:1e73e2a97dd78419bc16a0dc7f1d51e73659d8826728624ac3d43eb120e5069a",
+    "age": "sha256:1e73e2a97dd78419bc16a0dc7f1d51e73659d8826728624ac3d43eb120e5069a",
+    "gpa": "sha256:1e73e2a97dd78419bc16a0dc7f1d51e73659d8826728624ac3d43eb120e5069a"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.ekf.vsb.cz/cs/uchazec/prijimaci-rizeni/terminy/",
+    "pages": [
+      {
+        "url": "https://www.ekf.vsb.cz/cs/uchazec/prijimaci-rizeni/terminy/",
+        "contentHash": "sha256:3209ebf372346b0d1b4c16496d0f585a634572b70a5c870e011df54bda8e0381"
+      },
+      {
+        "url": "https://prihlaska.vsb.cz/cz.vsb.edison.edu.admission.web/rest/admission/procedures/5455/conditions",
+        "contentHash": "sha256:60ae53f10afc2c01df1eb0148e03d1ca11d8a1931c72ab3680cf6efed81b151e"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:bafdcdd08d06ac7b61771da218aa28a2858466f1e4fa9651a653bfdda64f1600"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

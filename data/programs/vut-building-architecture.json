@@ -1,0 +1,125 @@
+{
+  "id": "vut-building-architecture",
+  "name": {
+    "ru": "Технический университет Брно: архитектура зданий",
+    "orig": "Brno University of Technology — Architektura pozemních staveb"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "arts",
+    "engineering"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Не стипендия: обучение на чешском бесплатно, но подача и проживание оплачиваются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "nostrifikační doložka, osvědčení o rovnocennosti vzdělávání"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "zkoušky z českého jazyka alespoň na úrovni B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "На архитектуру зданий строительного факультета подай с 1 сентября 2026 к 4 января 2027; не используй срок факультета архитектуры.",
+      "evidence": "pro BSP Architektura pozemních staveb od 1. 9. 2026 do 4. 1. 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подготовься к творческому испытанию, тесту Scio и профильному собеседованию.",
+      "evidence": "talentovou zkoušku, b) Národní srovnávací zkoušku (Scio), c) odbornou rozpravu",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Докажи чешский не ниже B2, если на тебя не распространяется исключение.",
+      "evidence": "zkoušky z českého jazyka alespoň na úrovni B2",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Сбор VUT: 700 CZK или 28 EUR при платеже из-за рубежа.",
+      "evidence": "poplatek za přijímací řízení ve výši 700 Kč (při platbě ze zahraničí 28 EUR)",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи документ о признании иностранного аттестата и заверенную копию, если нет исключения.",
+      "evidence": "nostrifikační doložka, osvědčení o rovnocennosti vzdělávání",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Плата за обучение на чешском не взимается; подача, проживание и языковая подготовка отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-09-01",
+    "closes": "2027-01-04",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.vut.cz/uredni-deska/vnitrni-legislativa-fast/-d340509/sd-13-2026-p394299",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:259f7abd0c4e3c2ff5b5d8edefa3f8f40365a4975f4004a41c8cb3c1ae53e446",
+    "age": "sha256:259f7abd0c4e3c2ff5b5d8edefa3f8f40365a4975f4004a41c8cb3c1ae53e446",
+    "gpa": "sha256:259f7abd0c4e3c2ff5b5d8edefa3f8f40365a4975f4004a41c8cb3c1ae53e446"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.vut.cz/uredni-deska/vnitrni-legislativa-fast/-d340509/sd-13-2026-p394299",
+    "pages": [
+      {
+        "url": "https://www.vut.cz/uredni-deska/vnitrni-legislativa-fast/-d340509/sd-13-2026-p394299",
+        "contentHash": "sha256:8ff043da17bc093d0f7888a08449ee04c63d0b94ef439fca8cce7969444723a7"
+      },
+      {
+        "url": "https://www.vut.cz/studuj/proc-na-vut/prijimaci-rizeni",
+        "contentHash": "sha256:ba4a7e10cf550dd6e0b9d8d7e25e1ace5e3d7031a171e1e6563561f1a66186ae"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:bafdcdd08d06ac7b61771da218aa28a2858466f1e4fa9651a653bfdda64f1600"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

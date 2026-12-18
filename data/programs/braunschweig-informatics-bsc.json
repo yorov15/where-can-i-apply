@@ -1,0 +1,114 @@
+{
+  "id": "braunschweig-informatics-bsc",
+  "name": {
+    "ru": "Брауншвейгский технический университет: информатика",
+    "orig": "TU Braunschweig — Informatik B.Sc."
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Без платы за само основное обучение; семестровый взнос и проживание оплачиваешь самостоятельно. Если нужен подготовительный курс, его условия и расходы проверяй отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Bewerber*innen aus Nicht-EU Staaten"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "in Deutschland vorher das Studienkolleg besuchen"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "telc Deutsch C1 Hochschule"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Шестисеместровый бакалавриат на немецком без конкурсного отбора NC.",
+      "evidence": "Unterrichtssprache: Deutsch Zulassung: zulassungsfrei",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай с 1 июня по 15 июля 2027, если подаёшься как кандидат из страны вне ЕС.",
+      "evidence": "01. Juni 2027 - 15. Juli 2027 Bewerber*innen aus Nicht-EU Staaten",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Уточни право прямого поступления: вуз предупреждает, что некоторым кандидатам нужен Studienkolleg либо предыдущее обучение в вузе.",
+      "evidence": "in Deutschland vorher das Studienkolleg besuchen",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди немецкий одним из принятых вузом способов, например telc Deutsch C1 Hochschule.",
+      "evidence": "telc Deutsch C1 Hochschule",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Плати семестровый взнос, а не плату за обучение; жильё не покрывается.",
+      "evidence": "you do not pay tuition fees, but only a semester fee",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-06-01",
+    "closes": "2027-07-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.tu-braunschweig.de/url-der-fakultaet/studiengangsname-2-1/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7dd13b847f470c00790d2f3fa3a59bb846addc93724bae474fd93ea673246daa",
+    "age": "sha256:7dd13b847f470c00790d2f3fa3a59bb846addc93724bae474fd93ea673246daa",
+    "gpa": "sha256:7dd13b847f470c00790d2f3fa3a59bb846addc93724bae474fd93ea673246daa"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.tu-braunschweig.de/url-der-fakultaet/studiengangsname-2-1/",
+    "pages": [
+      {
+        "url": "https://www.tu-braunschweig.de/url-der-fakultaet/studiengangsname-2-1/",
+        "contentHash": "sha256:c43448ab642cea42f279ff76d26c16d7dca1372fa9809fd8aa6fa6a8cb69c123"
+      },
+      {
+        "url": "https://www.tu-braunschweig.de/en/international-students/courses/",
+        "contentHash": "sha256:0bf4029f306e85f84dcb7f0ce94fec6ccc5ec0bdf4b248d95b6bbaaf5217b853"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

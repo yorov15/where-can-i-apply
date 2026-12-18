@@ -1,0 +1,105 @@
+{
+  "id": "st-lawrence-international-aid",
+  "status": "published",
+  "name": {
+    "ru": "St. Lawrence University: помощь иностранным студентам",
+    "orig": "St. Lawrence University — International Financial Aid"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендии иностранным студентам — от $5 000 до полной оплаты обучения. Есть отдельная помощь по нуждаемости; ни суммы, ни оплаты жилья заранее не обещают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Scholarships and Financial Aid for International Students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "First-Year/Transfer Students - Fall 2027"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендии иностранным студентам — от $5 000 до полной оплаты обучения. Это конкурс, не обещание оплаты.",
+      "evidence": "For international students, these merit awards are called International Scholarships. The scholarships range from $5,000 to full tuition"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для открытого осеннего набора 2027 обычный Regular Decision до 1 марта. Для отдельных стипендий может действовать более ранний срок.",
+      "evidence": "Regular Decision Mar. 1"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "К заявке нужны школьные оценки, рекомендации учителя и школьного консультанта, а также финансовая справка International Student Certificate of Finance.",
+      "evidence": "Counselor recommendation letter Teacher recommendation letter International Student Certificate of Finance"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Отдел помощи опубликовал правила для первокурсников осени 2027. Для международной заявки вуз не требует CSS Profile и ISFAA.",
+      "evidence": "Please note that we do not require the CSS profile or the ISFAA form"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.stlawu.edu/applying-st-lawrence/international-students",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "St. Lawrence University — International Financial Aid"
+    }
+  },
+  "source": {
+    "url": "https://www.stlawu.edu/applying-st-lawrence/international-students",
+    "pages": [
+      {
+        "url": "https://www.stlawu.edu/applying-st-lawrence/international-students",
+        "contentHash": "sha256:e2a4d04811dad5f673a8f173ae33751cac084b11f411b66410bcda0da7941d29"
+      },
+      {
+        "url": "https://www.stlawu.edu/offices/financial-aid-office",
+        "contentHash": "sha256:9918e2cb9ef5a563129291b2b9ad7194822c720a89007f4878ae5d55a557334c"
+      },
+      {
+        "url": "https://www.stlawu.edu/admissions/financial-aid-scholarships/financial-aid/financial-aid-international-students",
+        "contentHash": "sha256:3bfe021dedac8f6ba8dc0e875381ddb56bee7e371918ceb8c0e0fb56752dbff1"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:38c523379d6485554552be130990539e2fe8ec5add2fcc5b119da97154258528",
+    "schoolYears": "sha256:38c523379d6485554552be130990539e2fe8ec5add2fcc5b119da97154258528",
+    "age": "sha256:38c523379d6485554552be130990539e2fe8ec5add2fcc5b119da97154258528",
+    "gpa": "sha256:38c523379d6485554552be130990539e2fe8ec5add2fcc5b119da97154258528",
+    "language": "sha256:38c523379d6485554552be130990539e2fe8ec5add2fcc5b119da97154258528"
+  }
+}

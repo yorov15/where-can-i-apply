@@ -1,0 +1,122 @@
+{
+  "id": "pardubice-digital-business",
+  "name": {
+    "ru": "Пардубицкий университет: цифровое предпринимательство",
+    "orig": "University of Pardubice — Digitální podnikání"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Не стипендия: обучение на чешском бесплатно, но подача и проживание оплачиваются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Formulář k uznávání zahraničního vzdělávání"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери очный бакалавриат цифрового предпринимательства.",
+      "evidence": "Bakalářské programy Ekonomika a management, Digitální podnikání",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай электронную заявку с 1 ноября 2026 по 31 марта 2027.",
+      "evidence": "pro bakalářské studium od 1. 11. 2026 do 31. 3. 2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Оплати невозвратный взнос за подачу 650 CZK.",
+      "evidence": "Administrativní poplatek ve výši 650,- Kč se hradí za každou podanou přihlášku",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Сдай тест на критическое и творческое мышление согласно правилам факультета.",
+      "evidence": "Testu předpokladů pro kritické a kreativní myšlení",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Проверь форму признания иностранного образования и сроки подачи прилагаемых документов.",
+      "evidence": "Formulář k uznávání zahraničního vzdělávání",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Плата за обучение на чешском не взимается; подача, проживание и языковая подготовка отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-01",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://fes.upce.cz/fes/pro-uchazece/info-prij-riz.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:226718a5bcbe991bd749abe55717412a07dacb0048fb1fcaaec08f0af401654e",
+    "age": "sha256:226718a5bcbe991bd749abe55717412a07dacb0048fb1fcaaec08f0af401654e",
+    "gpa": "sha256:226718a5bcbe991bd749abe55717412a07dacb0048fb1fcaaec08f0af401654e",
+    "language": "sha256:226718a5bcbe991bd749abe55717412a07dacb0048fb1fcaaec08f0af401654e"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://fes.upce.cz/fes/pro-uchazece/info-prij-riz.html",
+    "pages": [
+      {
+        "url": "https://fes.upce.cz/fes/pro-uchazece/info-prij-riz.html",
+        "contentHash": "sha256:2b08c634d28ac5aee7be163dd91fd16ff28acfad04f2ed2849d4ec5a8579361e"
+      },
+      {
+        "url": "https://fes.upce.cz/sites/default/files/global/2026-11/2065/FES_LEG_2026-002-A%20Podminky%20pro%20prijeti%20do%20SP%20v%20CJ%202027-2028_143892.pdf",
+        "contentHash": "sha256:2d9a6517a0cb0b76dd34d82ce05a976b92087976dda148af5c7dba6c61d7de48"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:bafdcdd08d06ac7b61771da218aa28a2858466f1e4fa9651a653bfdda64f1600"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

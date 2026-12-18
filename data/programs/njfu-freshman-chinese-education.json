@@ -1,0 +1,124 @@
+{
+  "id": "njfu-freshman-chinese-education",
+  "status": "published",
+  "name": {
+    "ru": "Нанкинский лесотехнический университет: международное преподавание китайского",
+    "orig": "Nanjing Forestry University — Chinese International Education (Scholarship for Incoming Freshmen)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Конкурс покрывает плату за первый учебный год и страховку 600 CNY. Жильё и пособие для бакалавров в пакет не входят. На следующий год можно просить другой грант по успеваемости."
+    }
+  },
+  "majors": [
+    "humanities"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Applicants should be non-Chinese citizens"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "must have senior high school diploma"
+    },
+    "age": {
+      "min": 18,
+      "max": 28,
+      "evidence": "between the ages of 18 and 28"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "HSK 4 certificate with 180 points or above"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Учиться предстоит на китайском.",
+      "evidence": "Chines e International Education"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Конкурс покрывает плату за первый учебный год и страховку 600 CNY. Жильё и пособие для бакалавров в пакет не входят. На следующий год можно просить другой грант по успеваемости.",
+      "evidence": "Undergraduate students Tuition waiver; Medical insurance: CNY 600 per year"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "HSK 4 от 180 и минимум 60 за каждую часть.",
+      "evidence": "HSK 4 certificate with 180 points or above"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для CSCA нужны китайский для гуманитариев и математика на китайском; при HSK 4 от 180 и 60 за каждую часть возможен зачёт китайского.",
+      "evidence": "Chinese Humanities Chinese, M athematics"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сбор за подачу 400 CNY.",
+      "evidence": "Application fee: 400 Yuan",
+      "fee": {
+        "amount": 400,
+        "currency": "CNY",
+        "evidence": "Application fee: 400 Yuan"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Срок гранта в объявлении: до 31 мая 2027. Помимо онлайн-заявки, в правилах гранта указаны почтовая отправка и электронные копии.",
+      "evidence": "Before May 31st, 2027"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Приложи рекомендации, аттестат, табель, справку о финансах и учебный план. Гид гранта требует минимум 1 000 слов; гид приёма просит больше 1 000.",
+      "evidence": "minimum of 1000 words for undergraduate students"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://ieceng.njfu.edu.cn/Notice/20261211/i369099.html",
+  "leftEmpty": {
+    "schoolCountry": "sha256:49d2c8f92d3e69727cf325656fd650502410e4b453f5f8e0f656051e08099574",
+    "schoolYears": "sha256:49d2c8f92d3e69727cf325656fd650502410e4b453f5f8e0f656051e08099574",
+    "gpa": "sha256:49d2c8f92d3e69727cf325656fd650502410e4b453f5f8e0f656051e08099574"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://ieceng.njfu.edu.cn/SCHOLARSHIP/20260917/i364304.html",
+    "pages": [
+      {
+        "url": "https://ieceng.njfu.edu.cn/SCHOLARSHIP/20260917/i364304.html",
+        "contentHash": "sha256:c730d192bc7080e0ee0c0fbc998dca6bdc441729812c7fbd0035c2671f6db746"
+      },
+      {
+        "url": "https://ieceng.njfu.edu.cn/Notice/20261211/i369099.html",
+        "contentHash": "sha256:ef9f507853d1085247e53b00787864d29870ffabed0067d943950a05dec28d90"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

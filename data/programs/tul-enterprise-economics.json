@@ -1,0 +1,124 @@
+{
+  "id": "tul-enterprise-economics",
+  "name": {
+    "ru": "Технический университет Либереца: экономика предприятия",
+    "orig": "Technical University of Liberec — Podniková ekonomika"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Не стипендия: обучение на чешском бесплатно, но подача и проживание оплачиваются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "předchozí zahraniční vzdělání posoudit Zahraniční oddělení TUL"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "znalost češtiny alespoň na úrovni B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери очную экономику предприятия; конкретный профиль укажи при подаче.",
+      "evidence": "specializace studijního programu PODNIKOVÁ EKONOMIKA",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в первом туре с 1 декабря 2026 по 30 апреля 2027.",
+      "evidence": "1. kolo: 1. prosince 2026 - 30. dubna 2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Оплати 800 CZK за заявку.",
+      "evidence": "Administrativní poplatek: 800 Kč za přihlášku",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для обучения на чешском нужен чешский не ниже B2.",
+      "evidence": "znalost češtiny alespoň na úrovni B2",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Уточни признание иностранного аттестата в международном отделе TUL.",
+      "evidence": "předchozí zahraniční vzdělání posoudit Zahraniční oddělení TUL",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Плата за обучение на чешском не взимается; подача, проживание и языковая подготовка отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ef.tul.cz/bakalarske-studium",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:e16780de1866a2f06599490c90fdd22b39355cad44f5893432e87bc194a6e38c",
+    "age": "sha256:e16780de1866a2f06599490c90fdd22b39355cad44f5893432e87bc194a6e38c",
+    "gpa": "sha256:e16780de1866a2f06599490c90fdd22b39355cad44f5893432e87bc194a6e38c"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.ef.tul.cz/bakalarske-studium",
+    "pages": [
+      {
+        "url": "https://www.ef.tul.cz/bakalarske-studium",
+        "contentHash": "sha256:ece1e8307c670bce8cbc169c4d315ebb2a3dd72d4a1799ae72f1d9410acb6d69"
+      },
+      {
+        "url": "https://www.ef.tul.cz/prijimaci-rizeni-a-prihlaska",
+        "contentHash": "sha256:e214e7ac2035384cb38bdc2c53e97f2b189fa57def9876d6afcb62cc3277e6e7"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:bafdcdd08d06ac7b61771da218aa28a2858466f1e4fa9651a653bfdda64f1600"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

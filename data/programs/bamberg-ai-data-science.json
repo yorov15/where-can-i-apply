@@ -1,0 +1,118 @@
+{
+  "id": "bamberg-ai-data-science",
+  "name": {
+    "ru": "Бамбергский университет: ИИ и науки о данных",
+    "orig": "University of Bamberg — KI und Data Science B.Sc."
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Без платы за само основное обучение; семестровый взнос и проживание оплачиваешь самостоятельно. Если нужен подготовительный курс, его условия и расходы проверяй отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "EU/EEA citizens can apply until the end of the enrolment period"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "the route is the Studienkolleg in Munich"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "prove German at level B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери это самостоятельное направление бакалавриата на немецком.",
+      "evidence": "B.Sc. KI und Data Science",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "При иностранном школьном аттестате и гражданстве вне ЕС/ЕЭЗ ближайший опубликованный срок на летний семестр — 15 января 2027.",
+      "evidence": "The next deadline is 15 January 2027",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Если аттестат не даёт прямого доступа, проверь подготовительный маршрут Studienkolleg в Мюнхене через выбранный вуз.",
+      "evidence": "the route is the Studienkolleg in Munich",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди немецкий B2, если право поступления получено не на немецком.",
+      "evidence": "prove German at level B2",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "За бакалавриат не взимается плата за обучение; семестровый взнос и подготовка отдельно.",
+      "evidence": "an der Universität Bamberg gibt es keine Studiengebühren",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://studium.wiai.uni-bamberg.de/bachelor/ki-data-science.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ca3302d43b1c17c53778049aa78a25864259d9b5ef7cbdd993428beda08c9418",
+    "age": "sha256:ca3302d43b1c17c53778049aa78a25864259d9b5ef7cbdd993428beda08c9418",
+    "gpa": "sha256:ca3302d43b1c17c53778049aa78a25864259d9b5ef7cbdd993428beda08c9418"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://studium.wiai.uni-bamberg.de/bachelor/ki-data-science.html",
+    "pages": [
+      {
+        "url": "https://studium.wiai.uni-bamberg.de/bachelor/ki-data-science.html",
+        "contentHash": "sha256:7cd88ba2c88fb46b401249037c7ed25311102a748c5f4e41a5ba7ca9a03b4ef8"
+      },
+      {
+        "url": "https://studium.wiai.uni-bamberg.de/en/",
+        "contentHash": "sha256:c7c183d3d3728ec9e2b9c7eed3926a17a20062d83fe710b8e7b5cf6eb5f62c5b"
+      },
+      {
+        "url": "https://www.uni-bamberg.de/studium/interesse-internationale/ohne-austauschprogramm-bachelor/wie-bewerbe-ich-mich/haeufig-gestellte-fragen/",
+        "contentHash": "sha256:6f1742ba63608cf0641556df4b66fa14cf48f306fed46aba6c5be3c74e26a1b1"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,116 @@
+{
+  "id": "vse-economics-nf",
+  "name": {
+    "ru": "Пражский экономический университет: экономика (NF)",
+    "orig": "Prague University of Economics and Business — Ekonomie (NF)"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Не стипендия: обучение на чешском бесплатно, но подача и проживание оплачиваются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Maturitní vysvědčení / nostrifikace: do data zápisu"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не указан предельный год выпуска школы. Признание аттестата, язык и вступительные правила проверяются отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери бакалавриат «Экономика» на народнохозяйственном факультете, не программу FIS.",
+      "evidence": "Bakalářské programy otevírané v akademickém roce 2027/2028",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай с 1 декабря 2026 по 31 мая 2027. Зарегистрируйся на Scio OSP/VŠP по правилам факультета, если не получил освобождение.",
+      "evidence": "Podání přihlášky: 1. prosince 2026 - 31. května 2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Оплати 1 050 CZK за заявку.",
+      "evidence": "Výše poplatku: 1 050 Kč",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "К зачислению подготовь аттестат и его признание, если требуется.",
+      "evidence": "Maturitní vysvědčení / nostrifikace: do data zápisu",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Плата за обучение на чешском не взимается; подача, проживание и языковая подготовка отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-05-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/bakalarske-programy/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:5fad8f59c1209cdc69662385da756dc2ae63a3e7eaf7785e1c5b47b1ffda55ae",
+    "age": "sha256:5fad8f59c1209cdc69662385da756dc2ae63a3e7eaf7785e1c5b47b1ffda55ae",
+    "gpa": "sha256:5fad8f59c1209cdc69662385da756dc2ae63a3e7eaf7785e1c5b47b1ffda55ae",
+    "language": "sha256:5fad8f59c1209cdc69662385da756dc2ae63a3e7eaf7785e1c5b47b1ffda55ae"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/bakalarske-programy/",
+    "pages": [
+      {
+        "url": "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/bakalarske-programy/",
+        "contentHash": "sha256:a02cecb6c04526d2e0b1d38bbed1bafbbd51f8db9a93b6f8b12e98fa42ccdbf5"
+      },
+      {
+        "url": "https://nf.vse.cz/homepage/zajemci-o-studium/bakalarske-studium/prijimaci-rizeni-podrobne-informace-pro-uchazece/",
+        "contentHash": "sha256:e5d322b2801e84bad5cc67529e32e535a5d421ede64e8f0699fa28f032ee8d97"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:bafdcdd08d06ac7b61771da218aa28a2858466f1e4fa9651a653bfdda64f1600"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

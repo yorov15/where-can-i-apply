@@ -1,0 +1,126 @@
+{
+  "id": "chapman-international-merit",
+  "status": "published",
+  "name": {
+    "ru": "Chapman University: стипендии первокурсникам, в том числе на творческих направлениях",
+    "orig": "Chapman University — International Merit Scholarships"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "arts",
+    "business",
+    "humanities",
+    "social"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Иностранцам доступны стипендии за достижения и помощь по нуждаемости. Последняя ограничена — до $15 000 в год. Итоговое покрытие и плата остаются индивидуальными."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students are eligible for merit and need-based scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Follow the steps below to apply as a first-year student to Chapman University"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "optional": true,
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "Chapman University has a test-optional admission process"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Иностранным первокурсникам доступны конкурсные стипендии и помощь. Стипендии за достижения достигают $42 000 в год; помощь по нуждаемости — $15 000.",
+      "evidence": "First-year applicants are eligible for merit-based scholarships of up to $42,000 per year. Transfer applicants are eligible for merit-based scholarships of up to $16,000 per year. Chapman offers limited need-based aid of up to $15,000 per year"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Regular Decision на осень 2027 открыт до 15 января; для творческих программ приложи отдельный Creative Supplement.",
+      "evidence": "January 15, 2027 is the deadline for: Early Decision II (binding) Regular Decision deadline (all programs)"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Взнос за заявку $70; если подойдёшь под условия освобождения Common App, отметь это в заявке.",
+      "evidence": "$70 non-refundable application fee via the Common App, or select the fee waiver option",
+      "fee": {
+        "amount": 70,
+        "currency": "USD",
+        "evidence": "$70 non-refundable application fee via the Common App, or select the fee waiver option"
+      }
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для кино, исполнительских искусств и многих направлений изобразительного искусства нужен Creative Supplement.",
+      "evidence": "College of Performing Arts Dodge College of Film and Media Arts Department of Art (excluding Art History)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/index.aspx",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Chapman University — International Merit Scholarships"
+    }
+  },
+  "source": {
+    "url": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/index.aspx",
+    "pages": [
+      {
+        "url": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/index.aspx",
+        "contentHash": "sha256:264fedd82a66d223ba72a00860845883adccad3bf5fa7abd8e3d46c04bd7c782"
+      },
+      {
+        "url": "https://www.chapman.edu/admission/undergraduate/how-to-apply/international-students/index.aspx",
+        "contentHash": "sha256:eea3ad2c8c07a821eb9a6189bec71e7ca9d20ee9c08a82345e5b3ae299446349"
+      },
+      {
+        "url": "https://www.chapman.edu/admission/undergraduate/how-to-apply/international-students/faqs.aspx",
+        "contentHash": "sha256:79506b68b871acfb9e6397ae1d33469194234de822d4115cabc875d2db40ccee"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:76e6bec85582731dcd838ba64a3fdf3917054b24ddb983e88aa49cafeb83fc41",
+    "schoolYears": "sha256:76e6bec85582731dcd838ba64a3fdf3917054b24ddb983e88aa49cafeb83fc41",
+    "age": "sha256:76e6bec85582731dcd838ba64a3fdf3917054b24ddb983e88aa49cafeb83fc41",
+    "gpa": "sha256:76e6bec85582731dcd838ba64a3fdf3917054b24ddb983e88aa49cafeb83fc41",
+    "language": "sha256:76e6bec85582731dcd838ba64a3fdf3917054b24ddb983e88aa49cafeb83fc41"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "sjtu-medicine-sgs-mbbs",
+  "status": "published",
+  "name": {
+    "ru": "Медшкола Shanghai Jiao Tong: лечебное дело на английском с SGS",
+    "orig": "Shanghai Jiao Tong University School of Medicine — MBBS with Shanghai Government Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "SGS присуждается по конкурсу. Ступень A оплачивает учёбу, жильё, страховку и 2 500 CNY в месяц. Ступень B покрывает только учёбу и страховку. Медшкола отдельно требует предоплату у предварительно зачисленных."
+    }
+  },
+  "majors": [
+    "medicine"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Applicant must be a non-Chinese citizen"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "high school diploma and above"
+    },
+    "age": {
+      "max": 25,
+      "evidence": "be no more than 25 years old"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS ≥ 6.0 (no band below 5.0)"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Шесть лет клинической медицины на английском, диплом MBBS.",
+      "evidence": "Duration: 6 years"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "SGS A включает учёбу, жильё, страховку и 2 500 CNY в месяц; SGS B оставляет расходы на жильё и жизнь тебе.",
+      "evidence": "RMB 2,500 for undergraduates"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сбор за заявку 800 CNY.",
+      "evidence": "Application Fee: RMB 800",
+      "fee": {
+        "amount": 800,
+        "currency": "CNY",
+        "evidence": "Application Fee: RMB 800"
+      }
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "После предварительного зачисления надо внести предоплату за две недели. Не рассчитывай на освобождение без подтверждения по своему гранту.",
+      "evidence": "prepay tuition within two weeks of notification"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай с 25 декабря 2026 по 31 марта 2027. В заявке отдельно отметь Shanghai Government Scholarship.",
+      "evidence": "confirm their application for the Shanghai Government Scholarship"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "CSCA: математика, физика и химия. Нужен результат к дате закрытия.",
+      "evidence": "The required test subjects are Mathematics, Physics, and Chemistry."
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Принимают IELTS от 6,0 и не меньше 5,0 за часть, TOEFL от 90 и не меньше 15 за часть по прежней шкале, CAE от 170 или Duolingo от 110. После школы с обучением на английском можно запросить исключение.",
+      "evidence": "IELTS ≥ 6.0 (no band below 5.0); TOEFL ≥ 90 (no section below 15)"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Напиши личное заявление на английском и приложи две рекомендации. Хотя бы одну должен подписать школьный учитель.",
+      "evidence": "Personal Statement in English (signed by the applicant)."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-25",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.shsmu.edu.cn/iso/info/1034/1666.htm",
+  "leftEmpty": {
+    "schoolCountry": "sha256:b0d858aa5b2e6c312196cc54af4dbd5de5121454ad4b99c346d78eb7e3609797",
+    "schoolYears": "sha256:b0d858aa5b2e6c312196cc54af4dbd5de5121454ad4b99c346d78eb7e3609797",
+    "gpa": "sha256:b0d858aa5b2e6c312196cc54af4dbd5de5121454ad4b99c346d78eb7e3609797"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.shsmu.edu.cn/iso/info/1034/1666.htm",
+    "pages": [
+      {
+        "url": "https://www.shsmu.edu.cn/iso/info/1034/1666.htm",
+        "contentHash": "sha256:a4696ff5ce76339e6325fd63ef78e9e4f17e6a58b70a07925af6e220eb12c73f"
+      },
+      {
+        "url": "https://www.shsmu.edu.cn/iso/ENGLISH/Admission/Scholarship.htm",
+        "contentHash": "sha256:2aba2f4db69fa428b1788921b2fd5f4363480e4dd3c507e6c38ececb418168ac"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

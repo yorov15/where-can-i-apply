@@ -1,0 +1,143 @@
+{
+  "id": "okayama-discovery-global",
+  "status": "published",
+  "name": {
+    "ru": "Университет Окаямы: междисциплинарный бакалавриат Discovery",
+    "orig": "Okayama University — Discovery Program for Global Learners (International Tuition Reduction)"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Иностранным студентам Discovery со статусом Student снижают годовую плату с 1 339 500 до 642 960 JPY. Это не бесплатное обучение: отдельный вступительный взнос 282 000 JPY, жильё и поездка остаются на студенте. Полная скидка не гарантирована."
+    }
+  },
+  "majors": [
+    "natural",
+    "humanities",
+    "social"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "For all international students in the Discovery Program for Global Learners"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "12 years of formal school education in a foreign country",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "expected to complete it by March 31 <September 30>, 2027"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "will have reached 18 years of age"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "five years or more of their secondary education in English"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "С 2027 действует единая междисциплинарная программа. В ней можно сочетать естественные и гуманитарные науки. Бывшие Discovery Track и Matching Track не являются двумя отдельными направлениями приёма.",
+      "evidence": "This track system will end, and the curriculum will be integrated"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Среди научных тем указаны экологическая и физическая химия и физика твёрдого тела. Это не отдельный диплом химика.",
+      "evidence": "Environmental Chemistry/Physical Chemistry/Solid State Physics"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Иностранным студентам Discovery со статусом Student снижают годовую плату с 1 339 500 до 642 960 JPY. Это не бесплатное обучение: отдельный вступительный взнос 282 000 JPY, жильё и поездка остаются на студенте. Полная скидка не гарантирована.",
+      "evidence": "Annual Tuition Fee: 642,960 yen"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "У отдельной номинации MEXT другие условия: в первую очередь страны ASEAN и Африки. Не закладывай эту стипендию в бюджет по паспорту Центральной Азии.",
+      "evidence": "ASEAN and African countries"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Обычный сбор за подачу 17 000 JPY. Освобождение бывает по отдельным основаниям, не автоматически для всей ЦА.",
+      "evidence": "application fee of ¥17,000",
+      "fee": {
+        "amount": 17000,
+        "currency": "JPY",
+        "evidence": "application fee of ¥17,000"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Второй приём на октябрь 2027: с 21 декабря по 8 января, 17:00 по Японии. К этому сроку должны поступить и онлайн-заявка, и документы по почте.",
+      "evidence": "January 8, 2027 (17:00 JST)"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Для зарубежной школы обычно нужны 12 лет или признанный эквивалент. Есть индивидуальное рассмотрение к 18 годам; не отправляй документы по 11-летней школе без проверки.",
+      "evidence": "12 years of formal school education in a foreign country"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Если в средней школе на английском учились менее пяти лет, приложи официальный тест. Фиксированного минимума нет, B2 рекомендован.",
+      "evidence": "five years or more of their secondary education in English"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-21",
+    "closes": "2027-01-08",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://discovery.okayama-u.ac.jp/en/prospective_students/admission/international-application/",
+  "leftEmpty": {
+    "schoolCountry": "sha256:5eb3b69d6957c798e1401ddf05d64813d1e3c9613ebec2003305c7c1c927bedf",
+    "gpa": "sha256:5eb3b69d6957c798e1401ddf05d64813d1e3c9613ebec2003305c7c1c927bedf"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://discovery.okayama-u.ac.jp/en/prospective_students/admission/international-application/",
+    "pages": [
+      {
+        "url": "https://discovery.okayama-u.ac.jp/en/prospective_students/admission/international-application/",
+        "contentHash": "sha256:9c8315326eea31167c9f3a253caef3c3fa4633cdc0fdf5b381c4a02842225719"
+      },
+      {
+        "url": "https://discovery.okayama-u.ac.jp/en/prospective_students/tuition_and_fees/",
+        "contentHash": "sha256:5f20f8f66242a3f500d54a813dd8d03d1ff016dc683bcf01b274da105859e256"
+      },
+      {
+        "url": "https://discovery.okayama-u.ac.jp/master/wp-content/uploads/2026/03/%EF%BC%88English%EF%BC%89Global-Discovery-Program_Educational-Structure-from-2027_20260331.pdf",
+        "contentHash": "sha256:b909963daf3c2a31e2a15ab518ae167f49c02308a336fec4879945a4038e5130"
+      },
+      {
+        "url": "https://discovery.okayama-u.ac.jp/en/about_discovery/%E3%80%80program-overview/program_overview/",
+        "contentHash": "sha256:8796699428c53d78deab02154c6529cd9002ebde09e294954d64f16e47b48b6c"
+      },
+      {
+        "url": "https://discovery.okayama-u.ac.jp/en/prospective_students/s/",
+        "contentHash": "sha256:8ce62ded09becad42d41b896587dbf98b06da16c71df47614eb4b6661fa527d3"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}
