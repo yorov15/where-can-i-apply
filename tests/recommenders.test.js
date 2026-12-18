@@ -85,6 +85,17 @@ test('куда отправлять — только из текста: Hokkaido
   assert.deepEqual(detectRecommendations(program('harvard-college')).channels, []);
 });
 
+test('К15: новые рекомендации по источнику; CSCA не считается письмом', () => {
+  for (const id of ['hult-boston-scholar-grant', 'jwu-global-full-tuition', 'osaka-iups-science', 'sufe-chinese-teacher']) {
+    const result = detectRecommendations(program(id));
+    assert.equal(result?.need, 'required', id);
+    assert.ok(result.items.every(({ evidence }) => /recommendation/i.test(evidence)), id);
+  }
+  for (const id of ['ustb-dingxin-environment', 'ustb-dingxin-materials']) {
+    assert.equal(detectRecommendations(program(id)), null, id);
+  }
+});
+
 test('по всему каталогу находится больше сотни программ, и у каждого пункта есть цитата', () => {
   let found = 0;
   for (const file of readdirSync(join(root, 'data/programs'))) {
@@ -94,7 +105,8 @@ test('по всему каталогу находится больше сотн�
     found += 1;
     for (const item of result.items) assert.ok(item.evidence, `${data.id}: пункт без цитаты`);
   }
-  assert.ok(found >= 110 && found <= 160, `нашлось ${found}`);
+  // К15 добавил четыре проверенных случая, перечисленных выше.
+  assert.ok(found >= 110 && found <= 164, `нашлось ${found}`);
 });
 
 // ——— число из цитаты ———
