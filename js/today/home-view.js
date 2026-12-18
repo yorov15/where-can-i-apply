@@ -4,17 +4,17 @@ import { formatDate, formatDue, dateTile, daysBetween, plural } from '../lib/for
 import { shiftSchoolDay } from '../route/school-week.js';
 import { planTaskLabel } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { renderOfferActions } from '../application/application-view.js';
+import { renderOfferActions } from '../application/offer-actions-view.js';
 import { renderRecommenderToday } from '../application/recommenders-view.js';
-import { neroLink } from '../nero/mentor-view.js';
+import { neroLink } from '../nero/week-view.js';
 import { planCopyHints } from '../nero/personal-copy.js';
-import { askWeekExplanation, readWeekExplanation } from '../nero/week-explanation.js';
-import { WEEK_EXPLANATION_ON, WEEK_EXPLANATION_PROVIDER } from '../lib/config.js';
 import { howBlock } from '../route/step-help-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine } from '../account/login-entry.js';
 import { savedWhen } from '../account/account-view.js';
 import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText } from './today-view.js';
 import { renderWeekRecovery, renderWeekReview } from './weekly-view.js';
+import { renderApplicationMoney } from './application-money-view.js';
+import { renderReadiness, renderFutureReadiness } from './filing-readiness-view.js';
 import { homeStage, homePlan, homeChoose, stepFor, daysText } from './home.js';
 
 const el = (tag, className, text) => {
@@ -240,6 +240,11 @@ function courseList(plan, props) {
   for (const course of plan.courses) {
     const item = el('details', 'route-more');
     item.append(el('summary', null, course.title));
+    if (course.kind === 'application-money') {
+      item.append(renderApplicationMoney(course, { el, link }));
+      box.append(item);
+      continue;
+    }
     const thisWeek = plan.week.tasks.filter((task) => task.courseId === course.id);
     for (const task of thisWeek) item.append(el('p', 'route-detail', `${weekTaskTitle(task, props)} · ${task.minutes} мин`));
     item.append(el('p', 'route-detail', 'Время занятия примерное. Требования и сроки выдачи проверь у вуза. Оценка времени не обещает балл.'));
@@ -265,6 +270,7 @@ function courseList(plan, props) {
     const resources = new Map();
     for (const module of course.modules ?? []) {
       const row = el('li', null, `${module.title} · ${asHours(module.minutes)}`);
+      if (module.id?.startsWith('after:') && module.hint) row.append(el('p', 'route-detail', module.hint));
       if (module.source) resources.set(module.source.url, module.source);
       modules.append(row);
     }
@@ -355,11 +361,10 @@ function schoolWeekPicker(routeState, week, handlers) {
   return details;
 }
 
-function renderPlan(root, props) {
+function renderPlan(root, props, model = todayModel(props)) {
   const { handlers, route, routeState, today } = props;
   const personal = props.weekly?.personalPlan;
   if (personal) props = { ...props, copyHints: planCopyHints(personal, props.personalCopy, { offline: globalThis.navigator?.onLine === false }).hints };
-  const model = todayModel(props);
   const view = homePlan(model, { route, routeState, today });
   const main = el('div', 'home-main');
   for (const goal of view.past) main.append(pastCard(goal, handlers));
@@ -377,6 +382,8 @@ function renderPlan(root, props) {
     card.append(link(`Открыть программу ${view.finish.name}`, `#program/${encodeURIComponent(view.finish.id)}`, 'button'));
     main.append(card);
   }
+  const readiness = renderReadiness(personal?.readiness, props);
+  if (readiness) main.append(readiness);
   const weeks = personal && upcomingWeeks(personal, props, root.querySelector('#upcoming-weeks'));
   if (weeks) {
     const preview = button('Посмотреть следующую неделю', () => {
@@ -390,30 +397,6 @@ function renderPlan(root, props) {
     preview.setAttribute('aria-controls', weeks.box.id);
     preview.dataset.nextWeekLink = '';
     main.append(preview);
-  }
-  if (personal && WEEK_EXPLANATION_ON && typeof WEEK_EXPLANATION_PROVIDER === 'function') {
-    const fallback = readWeekExplanation(personal, null).text;
-    if (fallback) {
-      const explain = el('section', 'route-week');
-      const heading = el('h3', 'route-phase-title', 'Почему эти дела сейчас');
-      const copy = el('p', 'route-detail', fallback);
-      copy.setAttribute('role', 'status');
-      const button = el('button', 'button button-quiet', 'Спросить Nero про эту неделю');
-      button.type = 'button';
-      button.addEventListener('click', async () => {
-        button.disabled = true;
-        copy.textContent = 'Nero готовит объяснение…';
-        const result = await askWeekExplanation(personal, { enabled: WEEK_EXPLANATION_ON, generate: WEEK_EXPLANATION_PROVIDER });
-        if (!explain.isConnected) return;
-        copy.textContent = result.text;
-        if (result.accepted) {
-          button.hidden = true;
-          copy.tabIndex = -1; copy.focus();
-        } else button.disabled = false;
-      });
-      explain.append(heading, copy, button);
-      main.append(explain);
-    }
   }
   for (const part of [renderOfferActions(model.offerActions, props), renderRecommenderToday(props),
     personal ? renderWeekRecovery(personal.recovery, handlers) : props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
@@ -498,7 +481,7 @@ function renderPlan(root, props) {
       if (free) row.append(' ', link(warning.freeLabel, free));
       main.append(row);
     }
-    for (const part of [checkpoints(personal, props), courseList(personal, props), weeks?.box, schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
+    for (const part of [checkpoints(personal, props), courseList(personal, props), weeks?.box, renderFutureReadiness(personal.readiness, today), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
       if (part) main.append(part);
     }
   }
@@ -532,7 +515,8 @@ function renderPlan(root, props) {
 
 // Вернёт вид плана — по нему main.js запоминает последний вид Главной.
 export function renderHome(root, props) {
-  const hasTasks = Boolean(props.weekly?.week.tasks.length) || todayModel(props).offerActions.length > 0;
+  const model = !props.weekly?.week.tasks.length && !props.waiting && !props.loading && !props.failed ? todayModel(props) : undefined;
+  const hasTasks = Boolean(props.weekly?.week.tasks.length || model?.offerActions.length);
   const stage = homeStage({ waiting: props.waiting, loading: props.loading, failed: props.failed, hasAnswers: props.profileDone,
     hasGoals: props.hasGoals, hasTasks });
   root.dataset.stage = stage;
@@ -543,6 +527,6 @@ export function renderHome(root, props) {
     root.replaceChildren(head('Главная', 'Не получилось загрузить данные. Проверь интернет.'), button('Попробовать ещё раз', props.handlers.onRetryHome));
   } else if (stage === 'start') renderStart(root, props);
   else if (stage === 'choose') renderChoose(root, props);
-  else return renderPlan(root, props);
+  else return renderPlan(root, props, model);
   return null;
 }

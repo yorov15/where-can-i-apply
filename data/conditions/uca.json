@@ -1,10 +1,10 @@
 {"textConditions":[
-{"ru":"Вступительный тест UCA стоит 15 долларов США. Сама заявка бесплатна.","field":null,"kind":"money"},
-{"ru":"Уточни, зачтут ли SAT вместо вступительного теста UCA.","field":"exam","kind":"workaround"},
+{"ru":"Вступительный тест UCA стоит 15 долларов США. Сама заявка бесплатна.","field":null,"kind":"money","examExpense":{"kind":"test","amount":15,"currency":"USD","source":{"url":"https://ucentralasia.org/undergraduate-admissions","lastVerified":"2026-12-18"}}},
+{"ru":"Уточни, зачтут ли SAT вместо вступительного теста UCA.","field":"exam","kind":"workaround","examAlternative":{"url":"https://ucentralasia.org/undergraduate-admissions","lastVerified":"2026-12-18"}},
 {"ru":"Вуз сообщает место тестирования в приглашении; не выбирай его по прошлогоднему списку.","field":null,"kind":"steps"},
-{"ru":"Проверь, зачтут ли сертификат вместо теста по английскому.","field":"language","kind":"workaround"},
+{"ru":"Проверь, зачтут ли сертификат вместо теста по английскому.","field":"language","kind":"workaround","examAlternative":{"url":"https://ucentralasia.org/undergraduate-admissions","lastVerified":"2026-12-18"}},
 {"ru":"Если UCA зачтёт IELTS, TOEFL или Cambridge English, ты пропускаешь только английскую часть. Тест по математике и взнос 15 долларов США остаются.","field":null,"kind":"note"},
-{"ru":"Если сдаёшь вступительный тест онлайн, дополнительно заплатишь 38 долларов США за прокторинг внешнему сервису, а не UCA. Это не плата за подачу заявки.","field":null,"kind":"money"},
+{"ru":"Если сдаёшь вступительный тест онлайн, дополнительно заплатишь 38 долларов США за прокторинг внешнему сервису, а не UCA. Это не плата за подачу заявки.","field":null,"kind":"money","examExpense":{"kind":"proctoring","amount":38,"currency":"USD","source":{"url":"https://ucentralasia.org/undergraduate-admissions","lastVerified":"2026-12-18"}}},
 {"ru":"Программа длится пять лет, первый год — подготовительный. С исключительным результатом теста могут условно зачислить сразу на второй курс.","field":null,"kind":"note"},
 {"ru":"Заявка на 2027/28: до 18:00 15 февраля 2027 по GMT+6. В Таджикистане это 17:00 по местному времени.","field":null,"kind":"note"},
 {"ru":"На первом этапе нужны паспорт и фото; выписку оценок за три последних года требуют только от иностранных абитуриентов. Аттестат и рекомендации приносят при зачислении — поэтому подать можно и из выпускного класса.","field":null,"kind":"steps"},
@@ -18,7 +18,7 @@
 {"ru":"Заполни все обязательные поля онлайн-заявки.","field":null,"kind":"documents","doc":"application","docVariant":"uca-17","docTitle":"Заполнить форму заявки"},
 {"ru":"Чёткая копия паспорта или национального удостоверения личности.","field":null,"kind":"documents","doc":"passport","docVariant":"applicant-copy","docTitle":"Подготовить подтверждение личности и гражданства"},
 {"ru":"Одна фотография на белом фоне, сделанная за последние три месяца.","field":null,"kind":"documents","doc":"photo","docVariant":"uca-19","docTitle":"Подготовить фотографию по требованиям программы"},
-{"ru":"Взноса за подачу нет — вуз прямо пишет, что заявка бесплатная.","field":null,"kind":"money","fee":{"amount":0,"currency":null,"source":{"url":"https://ucentralasia.org/undergraduate-admissions","lastVerified":"2026-12-18"}}},
+{"ru":"Взноса за подачу нет — вуз прямо пишет, что заявка бесплатная.","field":null,"kind":"money","fee":{"amount":0,"currency":null,"unconditional":true,"source":{"url":"https://ucentralasia.org/undergraduate-admissions","lastVerified":"2026-12-18"}}},
 {"ru":"Приём на 2027/28: заявки открылись 15 октября 2026, дедлайн 15 февраля 2027; вступительный тест 6–7 марта 2027, собеседования и заявка на помощь — апрель–май 2027.","field":null,"kind":"steps","interviewEvidence":"Important Dates 15 October 2026 Applications open 15 February 2027 Application deadline 6-7 March 2027 Admissions test April-May 2027 Interviews and financial aid application form"}
 ],
 "ruleNotes":{

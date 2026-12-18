@@ -1,0 +1,95 @@
+{
+  "id": "haui-international-tuition",
+  "name": {
+    "ru": "Ханойский университет промышленности: стипендия иностранных бакалавров",
+    "orig": "Hanoi University of Industry — International Student Scholarship"
+  },
+  "hostCountry": "VN",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Каждый из трёх пакетов освобождает от платы за обучение; общежитие и пособие входят не во все пакеты."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "For international students in a full-time bachelor's program"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "You have graduated from high school abroad"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На уровне 1 оплачивается учёба, на уровне 2 добавляют место в общей комнате, на уровне 3 ещё и пособие.",
+      "evidence": "Level 1: 100% tuition waiver. Level 2: 100% tuition waiver and a free shared dormitory room."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужен иностранный аттестат, который вуз признает эквивалентным вьетнамскому.",
+      "evidence": "You have graduated from high school abroad, with a qualification equivalent to Vietnam's."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Льготы распределяют в пределах квоты. Подай документы заранее, если найдёшь открытый набор.",
+      "evidence": "awarded on a first-come, first-served basis"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://en.haui.edu.vn/scholarships-costs",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Hanoi University of Industry"
+    }
+  },
+  "source": {
+    "url": "https://en.haui.edu.vn/scholarships-costs",
+    "pages": [
+      {
+        "url": "https://en.haui.edu.vn/scholarships-costs",
+        "contentHash": "sha256:531bad98e660713136cf6667412e9646aa1ef0965f7a2ad408f4ee93cadfbf09"
+      },
+      {
+        "url": "https://en.haui.edu.vn/admissions/bachelor",
+        "contentHash": "sha256:47e55a013b3081539f125c493d7661fcdc3f330490a2b27123ff93fa2df154a5"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ee76ed3ff2823e558271699a48f352af4ad7c9f838d4c9654940f29ca3e8d60b",
+    "schoolYears": "sha256:ee76ed3ff2823e558271699a48f352af4ad7c9f838d4c9654940f29ca3e8d60b",
+    "age": "sha256:ee76ed3ff2823e558271699a48f352af4ad7c9f838d4c9654940f29ca3e8d60b",
+    "gpa": "sha256:ee76ed3ff2823e558271699a48f352af4ad7c9f838d4c9654940f29ca3e8d60b",
+    "language": "sha256:ee76ed3ff2823e558271699a48f352af4ad7c9f838d4c9654940f29ca3e8d60b"
+  },
+  "status": "published"
+}

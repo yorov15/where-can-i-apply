@@ -47,3 +47,8 @@ test('стили первого экрана обнаруживаются ран
     assert.ok(hint > 0 && hint < firstModule, path);
   }
 });
+
+test('гостевой снимок обнаруживается до скриптов, блокирующих разбор страницы', () => {
+  const preload = html.indexOf('rel="preload" href="js/home-early.js" as="script" fetchpriority="high"');
+  assert.ok(preload > 0 && preload < html.indexOf('src="js/early.js"'));
+});

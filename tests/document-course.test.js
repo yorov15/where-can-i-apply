@@ -51,6 +51,8 @@ test('паспорт зависит от гражданства, апостил�
   const { route } = scenario('TJ', 'KZ');
   assert.match(route.steps.find(step => step.documentCode === 'passport').docSource.url, /consular[.]tj/);
   assert.match(route.steps.find(step => step.documentCode === 'legalization').docSource.url, /egov[.]kz/);
+  assert.match(route.steps.find(step => step.documentCode === 'legalization').documentGuidance, /страна выдачи.*Казахстан.*не гражданство/iu);
+  assert.match(route.steps.find(step => step.documentCode === 'passport').documentGuidance, /гражданств.*Таджикистан/iu);
   const unknown = scenario('TJ', null).route.steps.find(step => step.documentCode === 'legalization');
   assert.equal(unknown.documentCourse.local, null);
 });
@@ -147,7 +149,9 @@ test('POSTECH: заверенные оригиналы — после предв
   const tasks = plan.weeks.flatMap(week => week.tasks);
   assert.ok(tasks.some(task => task.applicationGoalId === 'postech'));
   assert.ok(!tasks.some(task => /doc:legalization/.test(task.taskId)));
-  assert.ok(!plan.courses.flatMap(course => course.modules).some(module => /doc:legalization/.test(module.id)));
+  const advisory = plan.courses.find(course => course.id === 'course:after-documents:postech');
+  assert.match(advisory.note, /не требуется.*до подачи/iu);
+  assert.ok(advisory.modules.some(module => /заверен|легализац/iu.test(module.title)));
 });
 
 test('Korea University: отдельно проверить заверение табеля и перевод для своего набора', () => {
@@ -169,4 +173,21 @@ test('Korea University: отдельно проверить заверение �
   const modules = plan.courses.find(course => course.id === 'course:filing-documents').modules;
   assert.ok(modules.some(module => module.id === 'doc:diploma:ku-diploma' && module.source.url === source.source.url));
   assert.ok(!plan.weeks.flatMap(week => week.tasks).some(task => task.officialDue));
+});
+
+test('Brunei: оригинал перед заверенным переводом; справка о здоровье только после отбора', () => {
+  const data = json('../data/programs/brunei-bdgs.json');
+  const program = { ...application, id: data.id };
+  const pages = { [data.id]: { source: data.source } };
+  const profile = { citizenship: 'TJ', schoolCountry: 'TJ' };
+  const route = buildCombinedRoute({ contexts: [{program, conditions: data.textConditions, page: pages[data.id]}],
+    profile, today, state, documents: docs });
+  const plan = buildPersonalPlan({ route, routeState: state, profile, programs: [program], today, pages });
+  const planned = plan.weeks.flatMap(week => week.tasks);
+  const original = planned.find(task => /:diploma:brunei-academic$/u.test(task.routeId ?? ''));
+  const copy = planned.find(task => /:translation:brunei-academic$/u.test(task.routeId ?? ''));
+  assert.ok(copy?.dependsOn.includes(original.taskId));
+  assert.ok(route.steps.find(step => step.id === 'doc:translation:brunei-academic').documentCourse.optional);
+  assert.equal(route.steps.find(step => step.documentCode === 'medical').phase, 'after');
+  assert.ok(!planned.some(task => /medical/.test(task.routeId ?? '')));
 });

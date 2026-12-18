@@ -3,7 +3,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { parseCompletion } from '../api/_explain-core.js';
-import { WEEK_EXPLANATION_SYSTEM, readWeekExplanation, weekExplanationInput } from '../js/nero/week-explanation.js';
+import { WEEK_EXPLANATION_SYSTEM, readWeekExplanation, weekExplanationInput } from './week-explanation.js';
 import { buildCase } from '../tests/paired-learner-eval.mjs';
 
 export const DEFAULT_PROFILES = new URL('./fixtures/nero-week-live-profiles.json', import.meta.url);

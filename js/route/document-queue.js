@@ -102,7 +102,7 @@ export function placeDocumentCourse({ admin, weeks, current, old, today, byId, c
     const near = confirmed && startFor(shift(confirmed, -BEFORE_FILING_DAYS), wait) < today;
     const afterParent = parent ? later(today, parent.available) : today;
     const notarial = guide.notarial ? 'Программа прямо требует нотариальное заверение.' : '';
-    const proof = [requirementFor(step, goalIds), guide.local?.note, serviceTiming(wait), notarial].filter(Boolean).join(' ');
+    const proof = [requirementFor(step, goalIds), guide.issuer, guide.local?.note, serviceTiming(wait), notarial].filter(Boolean).join(' ');
     const resource = source ? { source } : {};
     course.modules.push({ id: step.id, title, minutes: 15, ...resource });
     if (missingParent || application && afterParent > application) {

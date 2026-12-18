@@ -873,3 +873,25 @@ def test_confirmed_exact_deadline_keeps_signed_source_and_offset():
     assert any("closesSource" in item for item in validate_program(
         {**program, "deadline": {**deadline, "closesSource": "https://example.gov/unsigned"}},
         SNAPSHOT + " " + quote, check_required=False))
+
+
+def test_supporting_recommendation_deadline_has_own_confirmed_cutoff_and_source():
+    from tools.build import details_entry, index_entry
+
+    program = good_program()
+    url = "https://example.gov/rules"
+    quote = "Recommendation Letter Submission: 27 February 2027, 18:00 CET."
+    program["source"]["pages"] = [{"url": url, "contentHash": "sha256:" + "a" * 64}]
+    program["deadline"]["confidence"] = "confirmed"
+    supporting = dict(confidence="confirmed", closes="2027-02-27", closesAt="2027-02-27T18:00:00+01:00",
+                      closesEvidence=quote, closesSource=url)
+    program["deadline"]["supporting"] = supporting
+    assert validate_program(program, SNAPSHOT + " " + quote, check_required=False) == []
+    wire = index_entry(program)["deadline"]["supporting"]
+    assert wire == dict(confidence="confirmed", closes="2027-02-27", closesAt="2027-02-27T18:00:00+01:00")
+    assert details_entry(program)["deadlineSources"] == {"supporting": {"url": url}}
+    for change in [dict(confidence="expected"), dict(closesAt=None), dict(closesSource="https://example.gov/unsigned"),
+                   dict(closesEvidence="another"), dict(closes="2027-02-19"), dict(supporting={})]:
+        program["deadline"]["supporting"] = supporting | change
+        assert any("deadline.supporting" in item for item in validate_program(
+            program, SNAPSHOT + " " + quote, check_required=False))

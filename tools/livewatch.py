@@ -53,44 +53,43 @@ def save_state(path, state: dict) -> None:
     path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def _hash(fetcher, url: str, volatile: list) -> str:
-    return sha256_of_text(strip_volatile(checked_text(fetcher(url)), volatile))
+def _page(fetcher, url: str, volatile: list):
+    text = checked_text(fetcher(url))
+    return sha256_of_text(strip_volatile(text, volatile)), text
 
 
 def _fresh(fetcher, url: str, volatile: list, known):
-    """(хеш, второй хеш для первой загрузки) или None, если страница недоступна."""
     try:
-        first = _hash(fetcher, url, volatile)
-    except (OSError, HTTPException, ValueError):
-        return None
-    if known == first:
-        return first, first
-    try:
-        return first, _hash(fetcher, url, volatile)
-    except (OSError, HTTPException, ValueError):
-        return first, None
+        first, text = _page(fetcher, url, volatile)
+        if known == first:
+            return first, first, text, None
+        again, text = _page(fetcher, url, volatile)
+        return first, again, text, None
+    except (OSError, HTTPException, ValueError) as error:
+        return None, None, None, error
 
 
-def watch_pages(urls: list, volatile: list, previous: dict, fetcher):
+def watch_pages(urls: list, volatile: list, previous: dict, fetcher, *, failures=None, observations=None):
     """Сверяет страницы ручной программы с прошлой загрузкой.
 
     Возвращает (новые хеши, изменившиеся адреса, недоступные адреса).
-    Недоступная страница оставляет прежний хеш: сайт мог лежать час.
-    Страницы качаются параллельно: их сотни, и по одной прогон шёл бы часами.
+    Не читается страница — старый хеш сохраняется. Причина сбоя и текст
+    устойчивого ответа нужны только проверяющему, в watch/ не попадают.
     """
     hashes = dict(previous)
     changed, unreachable = [], []
     with ThreadPoolExecutor(6) as pool:
         results = list(pool.map(lambda u: _fresh(fetcher, u, volatile, previous.get(u)), urls))
     for url, result in zip(urls, results):
-        if result is None:
+        fresh, again, text, error = result
+        if error:
             unreachable.append(url)
+            if failures is not None:
+                failures[url] = error
             continue
-        fresh, again = result
         known = hashes.get(url)
-        if again is None:
-            unreachable.append(url)
-            continue
+        if observations is not None and fresh == again:
+            observations[url] = text
         if known in (None, UNSTABLE):
             hashes[url] = fresh if again == fresh else UNSTABLE
         elif known != fresh and again == fresh:

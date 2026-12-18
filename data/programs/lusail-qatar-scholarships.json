@@ -1,0 +1,108 @@
+{
+  "id": "lusail-qatar-scholarships",
+  "name": {
+    "ru": "Лусаильский университет: Qatar Scholarships",
+    "orig": "Lusail University — Qatar Scholarships"
+  },
+  "hostCountry": "QA",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": true,
+    "note": {
+      "ru": "Один конкурс на 12 бакалаврских программ: плата за обучение, общежитие, стипендия, медицинская страховка и билет туда и обратно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "international student from a developing country"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Have a high school diploma with an overal grade of 90% or higher"
+    },
+    "age": {
+      "min": 18,
+      "max": 22,
+      "evidence": "Be between 18 and 22 years of age"
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В финансирование входят учеба, билет, жильё и ежемесячное пособие.",
+      "evidence": "Full tuition waiver A round-trip flight ticket from their home-country to Doha, Qatar Furnished on campus accommodation Monthly stipend"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужен средний балл аттестата от 90% и возраст 18–22 года. Резидентов Катара, как и уже получивших документ о высшем образовании, не принимают.",
+      "evidence": "Be between 18 and 22 years of age Pass a personal interview Pass the Lusail University language test"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Понадобится заверенный школьный диплом и подтверждение его эквивалентности.",
+      "evidence": "High School diploma certificate authenticated by the Ministry of Education"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Выбери гражданство в официальной форме предварительной проверки. В списке формы есть пять стран ЦА, но выбор страны не означает прохождение отбора.",
+      "evidence": "we encourage you to complete the short questionnaire below to determine if you are eligible"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.qatarscholarships.qa/en-US/partner-institutions/?tab-id=tab3",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Lusail University"
+    }
+  },
+  "source": {
+    "url": "https://www.qatarscholarships.qa/en-US/partner-institutions/?tab-id=tab3",
+    "pages": [
+      {
+        "url": "https://www.qatarscholarships.qa/en-US/partner-institutions/?tab-id=tab3",
+        "contentHash": "sha256:340d54a5e6555dca7d5596e5c1608822b44d26d635342cb32d943ceca1e67121"
+      },
+      {
+        "url": "https://www.qatarscholarships.qa/en-US/programs/?side-id=side2",
+        "contentHash": "sha256:bbfa7b86329688ec1853c2791a9c871cf1dd6abd4756d363f9ee2c8d2fa05ee7"
+      },
+      {
+        "url": "https://www.qatarscholarships.qa/en-US/who-can-apply/",
+        "contentHash": "sha256:f0b91c9a1422c6841e8236481a5971ef18bfdc5d7fb8809be413ff9cdf3e7607"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:2bd4482ceef43a05fcd33f4ca722a8abc3498fa153ee3ba695525be290cb9e50",
+    "schoolYears": "sha256:2bd4482ceef43a05fcd33f4ca722a8abc3498fa153ee3ba695525be290cb9e50",
+    "gpa": "sha256:2bd4482ceef43a05fcd33f4ca722a8abc3498fa153ee3ba695525be290cb9e50",
+    "language": "sha256:2bd4482ceef43a05fcd33f4ca722a8abc3498fa153ee3ba695525be290cb9e50"
+  },
+  "status": "published"
+}

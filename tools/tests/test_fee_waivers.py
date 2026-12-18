@@ -52,10 +52,11 @@ class FeeWaiverTests(unittest.TestCase):
         records = load_fee_waivers(ROOT)
         details = {'programs': {entry['programId']: {'source': {'lastVerified': '2026-09-01'}} for entry in records}}
         attach_fee_waivers(details, records)
-        for item in details['programs'].values():
+        for entry in records:
+            item = details['programs'][entry['programId']]
             self.assertNotIn('evidence', item['feeWaiver'])
             self.assertNotIn('snapshot', item['feeWaiver']['source'])
             self.assertEqual(item['source']['lastVerified'], '2026-09-01')
-            self.assertEqual(item['feeWaiver']['source']['lastVerified'], '2026-11-05')
+            self.assertEqual(item['feeWaiver']['source']['lastVerified'], entry['source']['lastVerified'])
         with self.assertRaises(ValueError):
             attach_fee_waivers({'programs': {}}, records)

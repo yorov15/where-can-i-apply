@@ -1,5 +1,7 @@
 // Каталог задаёт состав документов. Страна выдачи меняет только справку
 // о местной процедуре, а не требования программы или допустимый вид заверения.
+import { countryName } from '../lib/countries.js';
+
 const CODES = new Set(['passport', 'diploma', 'transcript', 'translation', 'legalization', 'medical']);
 const CONDITIONAL = /^(?:Проверить, нужно ли|Решить,)|необязательн|по запросу|только для|для тех, кто|после зачисления/iu;
 const EDUCATION = new Set(['diploma', 'transcript']);
@@ -28,11 +30,17 @@ export function documentCourseStep({ reference, primary, condition, instruction,
   } : null;
   const prerequisite = primary.code && primary.code !== code && CODES.has(primary.code)
     ? `doc:${primary.code}${primary.variant ? `:${primary.variant}` : ''}` : null;
-  const optional = CONDITIONAL.test(`${title} ${condition}`) || code === 'translation' && /на [а-я]+ языке или с .*переводом/iu.test(condition);
+  const optional = CONDITIONAL.test(`${title} ${condition}`) || code === 'translation' && /на [а-я]+ языке или с .*переводом|для документов не на [а-яё]+/iu.test(condition);
   const notarial = !optional && (code === 'translation' || EDUCATION.has(code) && !/перевод/iu.test(condition))
     && /(?:нотариус|нотариальн\p{L}*)/iu.test(condition)
     && !/нотариальн\p{L}* или|или нотариальн\p{L}*/iu.test(condition);
-  return { prerequisite, local: local ?? null, optional, notarial };
+  const issuer = code === 'passport' && own
+    ? origin ? `Паспорт: ориентир по гражданству из анкеты: ${countryName(origin)}.` : ''
+    : (code === 'legalization' && isSchoolPaper)
+      ? origin ? `Для школьной бумаги важна страна выдачи: ${countryName(origin)} по анкете. Сверь выдающее ведомство, не гражданство.`
+        : 'Для школьной бумаги укажи страну выдачи документа; не подставляй гражданство.'
+      : '';
+  return { prerequisite, local: local ?? null, optional, notarial, issuer };
 }
 
 export function serviceTiming(wait) {

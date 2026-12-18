@@ -3,6 +3,7 @@ import { localDay } from '../lib/dates.js';
 // только при миграции; неизвестные отметки остаются в экспорте для переноса.
 import { SCORE_LIMITS } from '../lib/limits.js';
 import { normalizeSchoolWeek } from './school-week.js';
+import { normalizeReadinessChecks } from './filing-readiness.js';
 import { emptyProfile } from '../profile/profile.js';
 import { isGoalStatus } from '../lib/goal-status.js';
 import { normalizePortfolio } from '../portfolio/portfolio.js';
@@ -49,6 +50,8 @@ function normalize(value) {
   }
   if (value.version !== 2 || !Array.isArray(value.goals) || !object(value.done)) return null;
   const next = empty();
+  const readinessChecks = normalizeReadinessChecks(value.readinessChecks);
+  if (readinessChecks.length) next.readinessChecks = readinessChecks;
   const schoolWeek = normalizeSchoolWeek(value.schoolWeek);
   if (schoolWeek) next.schoolWeek = schoolWeek;
   if (validPlanBudget(value.planBudgetUsd)) next.planBudgetUsd = value.planBudgetUsd;

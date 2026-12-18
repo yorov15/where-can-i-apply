@@ -1,0 +1,89 @@
+{
+  "id": "ie-uwc-scholarship",
+  "name": {
+    "ru": "IE University: стипендия для выпускников United World Colleges",
+    "orig": "IE Foundation — United World Colleges Scholarship"
+  },
+  "hostCountry": "ES",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Две ежегодные награды UWC оплачивают всю стоимость учёбы. Для абитуриента из Центральной Азии подходит место для иностранца, которого выбрал его национальный комитет UWC."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "non-Spanish student coming from any other UWC national committee"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Graduation from a UWC school or college and completion of the IB Diploma Programme."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Это отдельная заявка для выпускника школы UWC с завершённым IB. Обычный IB без UWC не подходит.",
+      "evidence": "Graduation from a UWC school or college and completion of the IB Diploma Programme."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Обе награды покрывают 100% платы и продлеваются до конца программы при соблюдении академических требований.",
+      "evidence": "each covering 100% of tuition fees, to two undergraduate students."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://uwc.org/partner/ie-university/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "IE University"
+    }
+  },
+  "source": {
+    "url": "https://uwc.org/partner/ie-university/",
+    "pages": [
+      {
+        "url": "https://uwc.org/partner/ie-university/",
+        "contentHash": "sha256:1844963d80ee88405905eb390625ea3ac999fd7d5c13ce50f96b9fcbe84a50c6"
+      },
+      {
+        "url": "https://www.ie.edu/financial-aid/undergraduate/awardsandscholarships/",
+        "contentHash": "sha256:eeb655fab4be4840056e5c9c7fb750d9022cf5d87bebfd878ff6be5b9bf28443"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:4f84cae54e721796f30b293ed0a2f839f25eb615045b6d590851f9aa7fb9c4ea",
+    "schoolYears": "sha256:4f84cae54e721796f30b293ed0a2f839f25eb615045b6d590851f9aa7fb9c4ea",
+    "age": "sha256:4f84cae54e721796f30b293ed0a2f839f25eb615045b6d590851f9aa7fb9c4ea",
+    "gpa": "sha256:4f84cae54e721796f30b293ed0a2f839f25eb615045b6d590851f9aa7fb9c4ea",
+    "language": "sha256:4f84cae54e721796f30b293ed0a2f839f25eb615045b6d590851f9aa7fb9c4ea"
+  },
+  "status": "published"
+}

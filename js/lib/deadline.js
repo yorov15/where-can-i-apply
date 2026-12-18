@@ -1,5 +1,3 @@
-import { localDay } from './dates.js';
-
 // Только полный официальный момент с явным смещением. Часы без зоны и
 // календарная дата сами по себе не становятся полуночью ученика.
 export function officialInstant(value) {
@@ -12,15 +10,26 @@ export function officialInstant(value) {
   return Number.isFinite(stamp) ? stamp : null;
 }
 
+// Форматтер зоны дороже самого форматирования; каталог обходит сотни
+// дат. Кэшируем только явную зону, чтобы системная могла меняться на ходу.
+let lastZone;
+let zoneFormat;
 export function deadlineLocalTime(value, timeZone) {
   const instant = officialInstant(value);
   if (instant === null) return null;
-  const day = localDay(instant, timeZone);
-  if (!day) return null;
-  const clock = new Intl.DateTimeFormat('ru', {
-    ...(timeZone ? { timeZone } : {}), hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).format(instant);
-  return { day, clock };
+  try {
+    let formatter = timeZone && timeZone === lastZone ? zoneFormat : null;
+    if (!formatter) {
+      formatter = new Intl.DateTimeFormat('en-CA', {
+        ...(timeZone ? { timeZone } : {}),
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+      });
+      if (timeZone) { lastZone = timeZone; zoneFormat = formatter; }
+    }
+    const parts = Object.fromEntries(formatter.formatToParts(instant).map(({ type, value }) => [type, value]));
+    return { day: `${parts.year}-${parts.month}-${parts.day}`, clock: `${parts.hour}:${parts.minute}` };
+  } catch { return null; }
 }
 
 export function programDeadlineInstant(deadline) {
@@ -34,8 +43,12 @@ const TIMING = Symbol('local deadline view');
 // Browser entry point supplies the clock explicitly. Source calendar dates
 // stay unchanged for admission/age rules and for deterministic offline tools.
 export function withDeadlineTiming(programs, timing) {
-  return programs.map(program => programDeadlineInstant(program.deadline) === null ? program
-    : { ...program, deadline: { ...program.deadline, [TIMING]: timing } });
+  return programs.map(program => {
+    const deadline = program.deadline;
+    const supporting = programDeadlineInstant(deadline?.supporting) === null ? null : { ...deadline.supporting, [TIMING]: timing };
+    return !supporting && programDeadlineInstant(deadline) === null ? program : { ...program,
+      deadline: { ...deadline, ...(supporting ? { supporting } : {}), [TIMING]: timing } };
+  });
 }
 
 export function deadlineSchedule(deadline, timing = deadline?.[TIMING]) {

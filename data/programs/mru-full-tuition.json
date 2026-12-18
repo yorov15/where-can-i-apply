@@ -1,0 +1,95 @@
+{
+  "id": "mru-full-tuition",
+  "name": {
+    "ru": "Университет Миколаса Ромериса: полная стипендия на бакалавриат",
+    "orig": "Mykolas Romeris University — Bachelor Tuition Fee Waiver"
+  },
+  "hostCountry": "LT",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает всю плату за бакалавриат 2027/28 при отсутствии академических задолженностей. Одна общая квота для Узбекистана и Таджикистана, отдельный общий конкурс для прочих стран вне ЕС."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Uzbekistan / Tajikistan (1 grant) / any other non-EU country (2 grants)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "applicants for Bachelor degree studies"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрытие действует на весь срок, если нет академических задолженностей.",
+      "evidence": "scholarship covers the full tuition fee for the whole period of Bachelor degree studies for students accepted in the academic year 2027-2028, if they have no academic debts."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Отбор учитывает средний балл от 8,5 и английский от B2; шкалу своего аттестата уточни у вуза.",
+      "evidence": "The GPA must be at least 8.5, and the English proficiency level must be at least B2."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельной формы нет: вовремя подай заявку на бакалавриат. Последний день для конкурса 1 июля 2027 года.",
+      "evidence": "Applicants who fail to submit their applications by 1 July 2027 will not be eligible to participate in the competition."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-07-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.mruni.eu/en/funding-and-scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Mykolas Romeris University"
+    }
+  },
+  "source": {
+    "url": "https://www.mruni.eu/en/funding-and-scholarships/",
+    "pages": [
+      {
+        "url": "https://www.mruni.eu/en/funding-and-scholarships/",
+        "contentHash": "sha256:ddcf76e8b288aa4567c5847c17e57e1c003ccda101e3380c06cca229de9036a5"
+      },
+      {
+        "url": "https://studyin.lt/scholarship/mru-tuition-fee-waiver-for-bachelor-degree-studies/",
+        "contentHash": "sha256:6d1ad8109bc26e7109499016631e424afc575b1f837f6abc6170702d76797f58"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:2c24e51647f8f6432a103fc8c3ab50ed811e0605c82b72f1cd728d0008350930",
+    "schoolYears": "sha256:2c24e51647f8f6432a103fc8c3ab50ed811e0605c82b72f1cd728d0008350930",
+    "age": "sha256:2c24e51647f8f6432a103fc8c3ab50ed811e0605c82b72f1cd728d0008350930",
+    "gpa": "sha256:2c24e51647f8f6432a103fc8c3ab50ed811e0605c82b72f1cd728d0008350930",
+    "language": "sha256:2c24e51647f8f6432a103fc8c3ab50ed811e0605c82b72f1cd728d0008350930"
+  },
+  "status": "published"
+}

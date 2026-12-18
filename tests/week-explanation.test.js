@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WEEK_EXPLANATION_ON, WEEK_EXPLANATION_PROVIDER } from '../js/lib/config.js';
-import { WEEK_EXPLANATION_SYSTEM, askWeekExplanation, readWeekExplanation, weekExplanationInput } from '../js/nero/week-explanation.js';
+import { WEEK_EXPLANATION_SYSTEM, askWeekExplanation, readWeekExplanation, weekExplanationInput } from '../tools/week-explanation.js';
 
 const first = { taskId: 'plan:2027-W17:choice:test:sat', title: 'Выбери вступительный экзамен AUCA, SAT или ACT',
   checkpointKind: 'exam-choice', examBeforeApplyFor: ['auca'], minutes: 15, priorityDate: '2027-05-01', priorityKind: 'exam-estimate' };
@@ -37,9 +36,7 @@ test('выбор модели рендерит только проверенны
   assert.doesNotMatch(answer.text, /подтверждено|дедлайн подачи|IELTS|2028|Личное/iu);
 });
 
-test('по умолчанию выключено, при включении адаптер получает только промпт и белый список; при отказе локальный текст', async () => {
-  assert.equal(WEEK_EXPLANATION_ON, false);
-  assert.equal(WEEK_EXPLANATION_PROVIDER, null);
+test('экзамен: только явно переданный адаптер получает только промпт и белый список; при отказе локальный текст', async () => {
   const before = structuredClone(plan);
   let requests = 0;
   const generate = async ({ system, input, signal }) => {

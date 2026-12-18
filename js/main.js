@@ -7,13 +7,11 @@ import { readForm, writeForm, onProfileChange, setupProfileBox } from './profile
 import { SITE_ORIGIN, SITE_HOST, showMoveNotice, loginHref } from './lib/site.js';
 import { isEmptyLocal } from './account/sync-merge.js';
 import { setupWizard } from './profile/steps.js';
-import { setupCatalogFilter } from './catalog/filter-view.js';
 import { setupTabbar } from './shell/tabbar.js';
 import { programOf } from './lib/nero-chat.js';
-import { NERO_HASH } from './nero/mentor-view.js';
+import { NERO_HASH } from './nero/week-view.js';
 import { setupPriority } from './catalog/priority.js';
 import { takeEarly, loadIndex, loadDetails, loadConditions, loadRuleNotes, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
-import { renderResults } from './catalog/render.js';
 import { countStep, countReturn, addCounter, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
 import { createBeacon } from './lib/beacon.js';
 import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
@@ -31,21 +29,18 @@ import { buildCombinedRoute } from './route/route-combined.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
-import { paintLanding } from './start/landing-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON, COUNTERSCALE_URL, COUNTERSCALE_SITE } from './lib/config.js';
 import { renderHome } from './today/home-view.js';
 import { HOME_KEY } from './today/home.js';
 import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
   togglePortfolioWorkStep, savePortfolioBrief, savePortfolioReview, updatePortfolioLearning } from './portfolio/portfolio.js';
-import { clearPortfolioDrafts } from './portfolio/portfolio-view.js';
-import { forgetLearningDrafts } from './portfolio/portfolio-learning-view.js';
 import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf } from './application/application.js';
-import { clearApplicationDrafts } from './application/application-view.js';
+import { saveReadinessCheck } from './route/filing-readiness.js';
+import { clearPortfolioForm } from './portfolio/form-view.js';
 import { clearEssayDrafts } from './application/essay.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
 import { hasPreparationGoals } from './lib/goal-status.js';
 import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
-import { renderCountry, renderCountries } from './catalog/country-view.js';
 import { firstPathStep, routeHeading, toInternal } from './shell/routes.js';
 
 // Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
@@ -167,11 +162,13 @@ function showScreen(name) {
   document.getElementById('profile-box').hidden = name !== 'profile';
   document.getElementById('profile-intro').hidden = name !== 'profile';
   if (name === 'profile') {
+    showPriorityCounts();
     const fromMe = location.hash === '#me/profile';
     document.getElementById('profile-kicker').textContent = fromMe ? 'Я' : 'Программы';
     document.getElementById('profile-back').hidden = !fromMe;
     document.getElementById('profile-box').open = true;
-    if (!wizard.active) { wizard.start(); requestAnimationFrame(updatePreview); }
+    if (!wizard.active) wizard.start();
+    requestAnimationFrame(updatePreview);
   }
   if (name === 'answer') buildCards();
   if (name === 'program') {
@@ -186,7 +183,10 @@ function showScreen(name) {
     document.getElementById('route-title').textContent = title;
     document.getElementById('route-intro').textContent = intro;
   }
-  if (name === 'route' || name === 'today') openRoute();
+  if (name === 'route' || name === 'today') {
+    if (indexLoading || indexFailed) renderRouteView();
+    else openRoute();
+  }
   tabbar.show(name !== 'landing' && name !== 'auth');
   tabbar.sync();
   paintFirstPath(name, previous !== name);
@@ -199,8 +199,13 @@ const PROGRAM_PREFIX = '#program/';
 
 // Экран по прямому адресу нужен сразу; остальные модули грузим по переходу.
 // Вложенная страница не задерживает каталог и Неделю.
-let fullPlanView, detailView;
-let planViewRequest, detailViewRequest;
+let fullPlanView, detailView, countryView, catalogView, landingView;
+let planViewRequest, detailViewRequest, countryViewRequest, catalogViewRequest, landingViewRequest;
+function clearDrafts() {
+  if (fullPlanView) fullPlanView.clearPortfolioDrafts();
+  else clearPortfolioForm();
+  fullPlanView?.clearApplicationDrafts();
+}
 function screenStatus(root, text) {
   const note = document.createElement('p');
   note.setAttribute('role', 'status');
@@ -236,8 +241,15 @@ function owned() {
   return { hasGoals: routeState.goals.length > 0, hasWorks: Boolean(routeState.portfolio?.experiences?.length), hasAnswers: profileReady(readForm(form)) };
 }
 function renderLanding() {
+  if (!landingView) {
+    landingViewRequest ??= import('./start/landing-view.js').then(view => {
+      landingView = view;
+      if (!landingScreen.hidden) renderLanding();
+    }, () => { landingViewRequest = null; });
+    return;
+  }
   const { hasAnswers, hasGoals, hasWorks } = owned();
-  paintLanding(landingScreen, { programs, today, done: hasAnswers, planned: hasGoals || hasWorks });
+  landingView.paintLanding(landingScreen, { programs, today, done: hasAnswers, planned: hasGoals || hasWorks });
 }
 function renderAuth(opened = false) {
   const state = account.state();
@@ -285,8 +297,21 @@ addEventListener('hashchange', () => { leftFirstPage = true; });
 // план или приезжают подробности.
 function renderProgramView() {
   const loading = details.status === 'loading' && !programs.length;
+  const country = location.hash === '#countries' || location.hash.startsWith('#country/');
+  if (country && !countryView) {
+    const loadingLabel = 'Загружаю страны.';
+    if (programBody.textContent !== loadingLabel) screenStatus(programBody, loadingLabel);
+    countryViewRequest ??= import('./catalog/country-view.js').then(view => {
+      countryView = view;
+      if (!programScreen.hidden && !location.hash.startsWith(PROGRAM_PREFIX)) renderProgramView();
+    }, () => {
+      countryViewRequest = null;
+      if (!programScreen.hidden && !location.hash.startsWith(PROGRAM_PREFIX)) screenStatus(programBody, 'Экран не загрузился. Обнови страницу.');
+    });
+    return;
+  }
   if (location.hash === '#countries') {
-    renderCountries(programBody, { programs, loading });
+    countryView.renderCountries(programBody, { programs, loading });
     document.title = 'Страны — Nerio';
     return;
   }
@@ -294,7 +319,7 @@ function renderProgramView() {
     let code = '';
     try { code = decodeURIComponent(location.hash.slice('#country/'.length)); } catch { /* битая ссылка — пустая страна */ }
     const profile = readForm(form);
-    renderCountry(programBody, { code, programs, profile, guest: !profileReady(profile), today, loading });
+    countryView.renderCountry(programBody, { code, programs, profile, guest: !profileReady(profile), today, loading });
     const label = programBody.querySelector('h2')?.textContent;
     if (label) document.title = `${label} — Nerio`;
     return;
@@ -341,10 +366,7 @@ function renderProgramView() {
   }
 }
 
-const catalogFilter = setupCatalogFilter({
-  root: document.getElementById('catalog-tools'),
-  resultsNode: document.getElementById('results'),
-});
+let catalogFilter;
 
 // «Неделя» остаётся на прежнем #today, а #week работает как короткий адрес.
 const tabbar = setupTabbar({
@@ -370,6 +392,7 @@ addEventListener('hashchange', (event) => { neroProgram = location.hash === NERO
 // План живёт отдельно от анкеты: анкету можно поправить, не потеряв отмеченное.
 let routeState = loadRouteState(localStorage);
 let weeklySnapshot=null;
+let currentStudy = null;
 // Наставник: идёт ли вопрос и чем кончился последний. Сам ответ лежит в localStorage.
 let mentorAsk={busy:false,error:''};
 // Наставник у шага маршрута: какой шаг сейчас спрашивают и ошибка по шагу.
@@ -420,11 +443,15 @@ const nodes = {
 };
 
 // Карточки списка отстали от анкеты, пока его не было на экране.
-let cardsStale = false;
-let agendaStale = false;
+let cardsStale = true;
+let agendaStale = true;
 let forceCards = false;
 function buildCards() {
   if (!cardsStale) return;
+  if (!catalogView) {
+    const label = 'Загружаю программы.';
+    if (nodes.resultsNode.textContent !== label) screenStatus(nodes.resultsNode, label);
+  }
   forceCards = true;
   try { refresh(); } finally { forceCards = false; }
 }
@@ -473,6 +500,7 @@ document.getElementById('show-results').addEventListener('click', () => {
 let programs = [];
 let sourcePrograms = [];
 let indexLoading = true;
+let priorityCountsReady = false;
 let indexFailed = false;
 
 // programs — лёгкие детали по всем программам; conditions — условия тех,
@@ -557,8 +585,7 @@ function persistRoute() {
 async function showAccountData({ reset }) {
   if (reset) {
     clearOfflineWeek(localStorage);
-    clearPortfolioDrafts();
-    clearApplicationDrafts();
+    clearDrafts();
     clearEssayDrafts();
     fullPlanView?.clearNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
@@ -686,6 +713,7 @@ async function refreshRoute() {
 function rebuildRoute() {
   if (!routeCtx) {
     route = null;
+    currentStudy = null;
     weeklySnapshot=prepareCurrentWeek(routeState,{steps:[],week:[]},null,today);
     // Цели есть, а маршрут ещё грузится: пустая неделя — только на экран. Запись
     // стёрла бы задачи и назначенные им дни.
@@ -693,10 +721,11 @@ function rebuildRoute() {
     return;
   }
   if (!routeState.studyStarted) { routeState = { ...routeState, studyStarted: today }; persistRoute(); }
+  const profile = readForm(form);
   route = buildCombinedRoute({
     // Подробности могут приехать после первых условий и треков.
     contexts: routeCtx.map(context => ({ ...context, page: details.programs?.[context.program.id] ?? null })),
-    profile: readForm(form),
+    profile,
     today,
     tracks: routeTracks,
     documents: routeDocuments,
@@ -706,8 +735,8 @@ function rebuildRoute() {
   route=scheduleRoute(route,plans,routeDocuments,today);
   route.tracksLoaded=routeCtx.every(context=>(context.prepared?.tests??[]).every(code=>Boolean(routeTracks[code])));
   const preparing=hasPreparationGoals(route,routeState),routine=preparing?route:{...route,steps:[],week:[]};
-  const study=buildStudyPlan({steps:routine.steps,tracks:routeTracks,plans,state:routeState,today});
-  weeklySnapshot=prepareCurrentWeek(routeState,routine,study,today,{profile:readForm(form),programs,documents:routeDocuments,pages:details.programs,conditions:details.conditions,examPlans:plans,essaySpecs:routeEssays});
+  currentStudy=buildStudyPlan({steps:routine.steps,tracks:routeTracks,plans,state:routeState,today});
+  weeklySnapshot=prepareCurrentWeek(routeState,routine,currentStudy,today,{profile,programs,documents:routeDocuments,pages:details.programs,conditions:details.conditions,examPlans:plans,examTracks:routeTracks,essaySpecs:routeEssays});
   if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
   route.parentReport=parentReport({route,state:routeState,weekly:weeklySnapshot,cost:planCost(routeCtx.map(context=>context.program),details),today});
 }
@@ -755,12 +784,18 @@ function renderRouteView() {
         import('./guide/glossary-view.js'),
         import('./application/interview-view.js'),
         import('./application/application-notes-view.js'),
-      ]).then(([planModule, glossary, interview, notes]) => {
+        import('./portfolio/portfolio-view.js'),
+        import('./portfolio/portfolio-learning-view.js'),
+        import('./application/application-view.js'),
+      ]).then(([planModule, glossary, interview, notes, portfolio, learning, application]) => {
         fullPlanView = {
           render: planModule.renderRoute,
           annotateTerms: glossary.annotateTerms,
           interviewLive: interview.interviewLive,
           clearNotesDrafts: notes.clearApplicationNotesDrafts,
+          clearPortfolioDrafts: portfolio.clearPortfolioDrafts,
+          forgetLearningDrafts: learning.forgetLearningDrafts,
+          clearApplicationDrafts: application.clearApplicationDrafts,
         };
         if (!routeScreen.hidden) renderRouteView();
       }, () => {
@@ -778,20 +813,20 @@ function renderRouteView() {
   if (!routeScreen.hidden && location.hash.startsWith('#route/interview') && fullPlanView.interviewLive()) return;
   let todayFocus=null;
   if(location.hash.startsWith('#today/work/')){try{todayFocus=decodeURIComponent(location.hash.slice('#today/work/'.length))||null;}catch{ /* повреждённая ссылка возвращает общий план */ }}
-  const plans = Object.fromEntries((route?.steps ?? []).filter(step => routeTracks[step.track]).map(step => [step.id, examForStep(step)]));
   // Вопрос к Nero на вкладке Nero: фоновая перерисовка не должна выбивать курсор из поля.
   const typing=document.activeElement?.matches?.('#route-body [data-nero-chat] textarea')?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
   parkTip();
+  const profile = readForm(form);
   const homeView = (todayScreen.hidden ? fullPlanView.render : renderHome)(todayScreen.hidden ? routeBody : todayBody, {
     // Первая работа — короткая форма с примером, дальше полная.
-    guidedStart: !owned().hasWorks,
+    guidedStart: !routeState.portfolio?.experiences?.length,
     focusExperience: portfolioFocus,
     todayFocus,
     neroProgram: programs.find((item) => item.id === neroProgram) ? { id: neroProgram, name: programs.find((item) => item.id === neroProgram).name?.ru ?? neroProgram } : null,
     account: account.state(),
-    profileDone: profileReady(readForm(form)),
-    profile: readForm(form),
-    study: route ? buildStudyPlan({ steps:hasPreparationGoals(route,routeState)?route.steps:[], tracks:routeTracks, plans, state:routeState, today }) : null,
+    profileDone: profileReady(profile),
+    profile,
+    study: route ? currentStudy : null,
     routeState, today,
     weekly:weeklySnapshot,
     mentor:MENTOR_ON&&EXPLAIN_URL&&weeklySnapshot?{...mentorAsk,plan:savedMentorPlan(localStorage,weeklySnapshot.week),left:MENTOR_PER_DAY-mentorUsage(localStorage,today)}:null,
@@ -850,7 +885,7 @@ function renderRouteView() {
       onSaveSpotlight(goalId, input) { return persistPortfolio(saveSpotlight(routeState, goalId, input, today), 'Подборка сохранена.'); },
       onSavePortfolio(next,message) { return persistPortfolio(next,message); },
       onSaveExperience(input) { return persistPortfolio(saveExperience(routeState,input,today),'Опыт сохранён.'); },
-      onRemoveExperience(id) { const entry=routeState.portfolio?.experiences.find(item=>item.id===id),response=persistPortfolio(removeExperience(routeState,id),'Опыт удалён. Результаты заданий сохранены.');if(response.ok&&entry)forgetLearningDrafts(entry);return response; },
+      onRemoveExperience(id) { const entry=routeState.portfolio?.experiences.find(item=>item.id===id),response=persistPortfolio(removeExperience(routeState,id),'Опыт удалён. Результаты заданий сохранены.');if(response.ok&&entry)fullPlanView?.forgetLearningDrafts(entry);return response; },
       onSaveTaskOutcome(input) { return persistPortfolio(saveTaskOutcome(routeState,input,today),'Результат сохранён в «Моём плане».'); },
       onRemoveTaskOutcome(week,taskId) { return persistPortfolio(removeTaskOutcome(routeState,week,taskId),'Результат удалён. Галочка задания не изменилась.'); },
       onStartPortfolioWork(input) {
@@ -958,6 +993,14 @@ function renderRouteView() {
         routeState=setTaskDay(routeState,week,taskId,day,today);persistRoute();rebuildRoute();renderRouteView();
         activeBody().querySelector(`[data-week-task="${CSS.escape(taskId)}"] select`)?.focus();
       },
+      onSaveReadiness(audit,input) {
+        const day = localDay();
+        const active = weeklySnapshot?.personalPlan?.readiness?.find(item => item.goalId === audit.goalId
+          && item.stage === audit.stage && item.sourceDay === audit.sourceDay && item.on === day);
+        const next = saveReadinessCheck(routeState,active,input,day);
+        return next ? persistPortfolio(next,'Отметки сохранены.')
+          : {ok:false,message:'Не сохранилось. Обнови план и проверь поля.'};
+      },
       onReview(taskIds) {routeState=reviewWeeks(routeState,today,taskIds);persistRoute();rebuildRoute();renderRouteView();},
       onSchoolWeek(value) {
         routeState=setSchoolWeek(routeState,value);persistRoute();rebuildRoute();renderRouteView();
@@ -1046,9 +1089,8 @@ function renderRouteView() {
           const withAnswers = answers !== null && !isEmptyLocal({ profile: answers, route: null });
           if (!window.confirm(`Заменить текущие данные файлом? Цели, подготовка, портфолио, истории, сведения о школе, материалы заявки и ответы${withAnswers ? ', включая анкету,' : ''} будут заменены. Для резервной копии сначала скачай маршрут.`)) return 'Загрузка отменена. Текущие записи сохранены.';
           if (!saveRouteState(imported, store)) return 'Браузер не сохранил файл. Текущий маршрут не заменён.';
-          clearPortfolioDrafts();
-          clearApplicationDrafts();
-    clearEssayDrafts();
+          clearDrafts();
+          clearEssayDrafts();
           fullPlanView?.clearNotesDrafts();delete routeBody.dataset.notesView;
           applicationFocus=null;
           portfolioFocus=null;
@@ -1205,7 +1247,19 @@ finishButton.addEventListener('click', (event) => {
 }, true);
 
 function refreshCatalog(profile) {
-  cardsStale = Boolean(renderResults(nodes, profile, programs, today, details)?.skippedCards);
+  if (!catalogView) {
+    catalogViewRequest ??= Promise.all([import('./catalog/render.js'), import('./catalog/filter-view.js')]).then(([view, filter]) => {
+      catalogFilter = filter.setupCatalogFilter({ root: document.getElementById('catalog-tools'), resultsNode: nodes.resultsNode });
+      catalogView = view;
+      if (!answerScreen.hidden || !routeScreen.hidden) refreshCatalog(readForm(form));
+    }, () => {
+      catalogViewRequest = null;
+      if (!answerScreen.hidden) screenStatus(nodes.resultsNode, 'Экран не загрузился. Обнови страницу.');
+    });
+    return;
+  }
+  if (indexLoading) return;
+  cardsStale = Boolean(catalogView.renderResults(nodes, profile, programs, today, details)?.skippedCards);
   agendaStale = false;
 }
 
@@ -1216,7 +1270,7 @@ function refresh(profile = readForm(form)) {
   profileBox.update(profile);
   // Краткая сводка каталога тоже проверяет все программы. На Неделе она
   // невидима; пересчитаем, когда откроют каталог или встроенные сроки Плана.
-  if (todayScreen.hidden) refreshCatalog(profile);
+  if (!answerScreen.hidden || !routeScreen.hidden) refreshCatalog(profile);
   else cardsStale = agendaStale = true;
   if (!programScreen.hidden) renderProgramView();
   // Маршрут строится из анкеты: поправил балл — маршрут и неделя другие.
@@ -1228,8 +1282,8 @@ function refresh(profile = readForm(form)) {
 
 function fetchDetails() {
   details.status = 'loading';
-  refresh();
-  loadDetails()
+  if (!indexLoading && (todayScreen.hidden || route)) refresh();
+  return loadDetails()
     .then((data) => {
       details.programs = data.programs ?? {};
       details.status = 'ready';
@@ -1257,7 +1311,7 @@ onProfileChange(form, (profile) => refresh(profile));
 function updatePreview() {
   const preview = document.getElementById('wizard-preview');
   const profile = readForm(form);
-  const show = wizard.active && programs.length > 0 && hasAnswers(profile);
+  const show = document.body.dataset.screen === 'profile' && wizard.active && programs.length > 0 && hasAnswers(profile);
   preview.hidden = !show;
   if (!show) return;
   document.getElementById('wizard-preview-text').textContent = previewLine(previewCount(profile, programs, today), programs.length);
@@ -1278,8 +1332,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   clearOfflineWeek(localStorage);
   account.logout({ forget: true });
   session.set(FIRST_PATH_KEY, null);
-  clearPortfolioDrafts();
-  clearApplicationDrafts();
+  clearDrafts();
   clearEssayDrafts();
   fullPlanView?.clearNotesDrafts();delete routeBody.dataset.notesView;
   applicationFocus=null;
@@ -1287,7 +1340,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   const empty = emptyProfile();
   writeForm(form, empty);
   plan.ids = [];
-  catalogFilter.reset();
+  catalogFilter?.reset();
   refresh(empty);
   try {
     localStorage.removeItem(STORAGE_KEY);
@@ -1307,6 +1360,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
   route = null;
   routeCtx = null;
+  currentStudy = null;
   routeTracks = {};
   routeDocuments = {};
   routeStatus = '';
@@ -1414,6 +1468,24 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
 
+function showPriorityCounts() {
+  if (indexLoading || indexFailed || priorityCountsReady) return;
+  priorityCountsReady = true;
+  priority.setCountries(
+    [...new Set(programs.map((program) => program.hostCountry).filter(Boolean))].sort(),
+    programs,
+  );
+  priority.setMajorCounts(programs);
+  // Выбранная раньше страна могла пропасть из данных — например, программу
+  // сняли. Об этом надо сказать: молча потерять выбор человека нельзя.
+  const lost = priority.lost();
+  const lostNote = document.getElementById('priority-lost');
+  if (lost.length) {
+    lostNote.textContent = `Из выбранного больше нет в данных: ${lost.join(', ')}. Убери его из приоритетов или выбери заново.`;
+    lostNote.hidden = false;
+  }
+}
+
 const onPlanScreen = () => !routeScreen.hidden || !todayScreen.hidden;
 loadIndex()
   .then((index) => {
@@ -1423,19 +1495,7 @@ loadIndex()
     refreshCalendar();
     updatePreview();
     if (!landingScreen.hidden) renderLanding();
-    priority.setCountries(
-      [...new Set(programs.map((program) => program.hostCountry).filter(Boolean))].sort(),
-      programs,
-    );
-    priority.setMajorCounts(programs);
-    // Выбранная раньше страна могла пропасть из данных — например, программу
-    // сняли. Об этом надо сказать: молча потерять выбор человека нельзя.
-    const lost = priority.lost();
-    const lostNote = document.getElementById('priority-lost');
-    if (lost.length) {
-      lostNote.textContent = `Из выбранного больше нет в данных: ${lost.join(', ')}. Убери его из приоритетов или выбери заново.`;
-      lostNote.hidden = false;
-    }
+    if (document.body.dataset.screen === 'profile') showPriorityCounts();
     fetchDetails();
     // Маршрут — отдельный маленький файл: если человек пришёл сразу на
     // #route, к моменту нажатия он уже приехал.

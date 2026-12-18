@@ -88,18 +88,21 @@ def live_text(url, fetcher, expected=None):
         return "unverified", str(error)
 
 
-def archived_pages(root, program):
+def archived_pages(root, program, volatile=()):
     """Только страницы, хеш которых относится к подписанной записи."""
     snapshot = latest_snapshot(root, program["id"])
     if snapshot is None:
         return {}
     meta = json.loads((snapshot / "meta.json").read_text(encoding="utf-8"))
     signed = {(page["url"], page["contentHash"]) for page in program["source"]["pages"]}
-    return {
-        page["url"]: ((snapshot / page["file"]).read_text(encoding="utf-8"), page.get("kind"))
-        for page in meta["pages"]
-        if (page["url"], page["contentHash"]) in signed
-    }
+    verified = {}
+    for page in meta["pages"]:
+        if (page["url"], page["contentHash"]) not in signed:
+            continue
+        text = (snapshot / page["file"]).read_text(encoding="utf-8")
+        if sha256_of_text(strip_volatile(text, volatile)) == page["contentHash"]:
+            verified[page["url"]] = text, page.get("kind")
+    return verified
 
 
 def citations(value):
@@ -115,7 +118,7 @@ def citations(value):
             yield from citations(item)
 
 
-def verified_pages(program, archived, volatile, fetcher):
+def verified_pages(program, archived, volatile, fetcher, *, observed_claims=None):
     """Различает потерянное доказательство и просто новый хеш/ошибку сети."""
     source = program["source"]
     results = {}
@@ -134,8 +137,11 @@ def verified_pages(program, archived, volatile, fetcher):
 
     quotes = set(citations(program))
     missing = missing_quotes()
-    candidates = {url: sorted(q for q in missing if q in archived.get(url, ("", None))[0])
-                  for url in changed}
+    candidates = {
+        url: sorted(q for q in missing if q in archived.get(url, ("", None))[0]
+                    and (observed_claims is None or sha256_of_text(q) in observed_claims.get(url, ())))
+        for url in changed
+    }
     for url, original in sorted(candidates.items()):
         if original:
             state, text = live_text(url, fetcher, archived[url][1])
@@ -145,6 +151,14 @@ def verified_pages(program, archived, volatile, fetcher):
     lost = {url: [quote for quote in original if quote in confirmed]
             for url, original in candidates.items() if results[url][0] == "ok"}
     return results, changed, {url: entries for url, entries in lost.items() if entries}
+
+
+def print_lost_quotes(key, lost):
+    print(f"ПРОБЛЕМА: {key}: цитаты больше не найдены в официальном источнике")
+    for url, quotes in lost.items():
+        print(f"   {url} ({len(quotes)} цитат)")
+        for quote in quotes:
+            print(f"   {quote}")
 
 
 def recheck_urls(source):
@@ -172,8 +186,9 @@ def exit_code(stale, missing, manual) -> int:
     Роняя на нём прогон, робот краснел бы каждый день, и на его тревоги
     перестали бы смотреть — вместе с настоящими.
 
-    Настоящие две: страница изменилась (требования могли поехать) и
-    страница исчезла (адрес умер, а он у PDF умирает каждый цикл).
+    Красный прогон означает подтверждённо потерянную цитату или
+    недоступный действующий адрес (дважды 404/410). Изменение хеша
+    само по себе не означает, что требования исчезли.
     """
     return 1 if stale or missing else 0
 
@@ -209,28 +224,52 @@ def main(argv=None, *, root=None, today=None, fetcher=None) -> int:
                 continue
             checked += 1
             urls = page_urls(entry, limit=None)
-            failures = {}
-
-            def watch_fetch(url):
-                try:
-                    return fetch_for_check(url, fetcher)
-                except ACCESS_ERRORS as error:
-                    failures[url] = error
-                    raise
-
+            failures, observations = {}, {}
+            previous = record.get("pages", {})
             pages, manual_changes, unreachable = watch_pages(
-                urls, volatile, record.get("pages", {}), watch_fetch,
+                urls, volatile, previous, lambda url: fetch_for_check(url, fetcher),
+                failures=failures, observations=observations,
             )
-            watch_state[key] = {"attempted": today, "pages": pages}
-            if not unreachable:
+            claims = {url: ids for url, ids in (record.get("claims") or {}).items() if url in urls}
+            archive = archived_pages(root, program, volatile) if source.get("pages") and observations else {}
+            signed_hashes = {page["url"]: page["contentHash"] for page in source.get("pages", [])}
+            quotes = {(sha256_of_text(quote), quote) for quote in citations(program)}
+            lost = {}
+            if manual_changes:
+                # Обычный GET иногда не содержит фрагмента, который видит
+                # человек. Утрата подтверждается лишь для цитаты, которая
+                # уже была видна роботу на этом адресе.
+                prior_claims = {
+                    url: {key for key, quote in quotes
+                          if quote in archive.get(url, ("", None))[0]
+                          and (key in claims.get(url, ()) or previous.get(url) == signed_hashes.get(url))
+                          and quote not in observations[url]}
+                    for url in manual_changes
+                }
+                if any(prior_claims.values()):
+                    _, _, lost = verified_pages(program, archive, volatile, fetcher, observed_claims=prior_claims)
+                for url in manual_changes:
+                    if url not in lost:
+                        print(f"{key}: ХЕШ ИЗМЕНИЛСЯ (ручной источник) — {url}; проверь разницу, дата не обновлена")
+                if lost:
+                    stale.append(key)
+                    print_lost_quotes(key, lost)
+            for url, text in observations.items():
+                if url in lost:
+                    # Подтверждённое исчезновение не должно замолчать
+                    # на следующем прогоне из-за принятого нового хеша.
+                    pages[url] = previous[url]
+                    continue
+                ids = sorted(digest for digest, quote in quotes if quote in text and quote in archive.get(url, ("", None))[0])
+                if ids:
+                    claims[url] = ids
+                else:
+                    claims.pop(url, None)
+            watch_state[key] = {"attempted": today, "pages": pages, **({"claims": claims} if claims else {})}
+            if not unreachable and not lost:
                 watch_state[key]["checked"] = today
             elif record.get("checked"):
                 watch_state[key]["checked"] = record["checked"]
-            if manual_changes:
-                stale.append(key)
-                print(f"ПРОБЛЕМА: {key}: подтверждено изменение отслеживаемого текста ручного источника")
-                for url in manual_changes:
-                    print(f"   {url}")
             permanent = []
             for url in unreachable:
                 error = failures.get(url)
@@ -257,7 +296,7 @@ def main(argv=None, *, root=None, today=None, fetcher=None) -> int:
             missing.append(key)
             print(f"ПРОБЛЕМА: {key}: в записи нет страниц источника")
             continue
-        results, changed, lost = verified_pages(program, archived_pages(root, program), volatile, fetcher)
+        results, changed, lost = verified_pages(program, archived_pages(root, program, volatile), volatile, fetcher)
         permanent = []
         for url, (state, detail) in results.items():
             if state == "gone" and url not in archived_urls:
@@ -272,11 +311,7 @@ def main(argv=None, *, root=None, today=None, fetcher=None) -> int:
             print(f"ПРОБЛЕМА: {key}: подтверждён HTTP 404/410 ({len(permanent)} адресов)")
         if lost:
             stale.append(key)
-            print(f"ПРОБЛЕМА: {key}: цитаты больше не найдены в официальном источнике")
-            for url, quotes in lost.items():
-                print(f"   {url} ({len(quotes)} цитат)")
-                for quote in quotes:
-                    print(f"   {quote}")
+            print_lost_quotes(key, lost)
 
         for url in sorted(changed - lost.keys()):
             if results[url][0] == "ok":

@@ -1,0 +1,91 @@
+{
+  "id": "ntu-talent-scholarship",
+  "name": {
+    "ru": "NTU: стипендия за выдающиеся достижения",
+    "orig": "Nanyang Technological University — NTU Talent Scholarship"
+  },
+  "hostCountry": "SG",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Конкурс для кандидатов с выдающимися достижениями. Оплачивает субсидированную учёбу и предусматривает ежегодное пособие. Для кандидатов на медицину нет вступительной награды по этой схеме."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Open to all nationalities."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Successful awardees should read a full-time undergraduate degree programme."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны выраженные достижения в одной из перечисленных областей и готовность участвовать в жизни кампуса.",
+      "evidence": "Excellent talent achievements and passion to contribute to NTU's campus life and/or strategic sectors."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Субсидированная плата покрывается полностью, дополнительно 6 500 сингапурских долларов в год на жизнь.",
+      "evidence": "Full coverage of subsidised tuition fees (after Tuition Grant). Living allowance of S$6,500 per academic year."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Медицинским студентам стипендия доступна только после начала программы. У иностранца сохраняется обязательство по Tuition Grant.",
+      "evidence": "For students who are keen to study Medicine, do note that the NTU Talent Scholarship is only available as a mid-term scholarship."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-talent-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Nanyang Technological University"
+    }
+  },
+  "source": {
+    "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-talent-scholarship",
+    "pages": [
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-talent-scholarship",
+        "contentHash": "sha256:a3a1b7bfb0278a90d8114a7e6dfa9fec79cb026be298a3e42b1435661482a582"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ef1b6c5fd940da3e0fceb5e2b9b8bfe25cb3a04d868b82085d6140bb9850a30f",
+    "schoolYears": "sha256:ef1b6c5fd940da3e0fceb5e2b9b8bfe25cb3a04d868b82085d6140bb9850a30f",
+    "age": "sha256:ef1b6c5fd940da3e0fceb5e2b9b8bfe25cb3a04d868b82085d6140bb9850a30f",
+    "gpa": "sha256:ef1b6c5fd940da3e0fceb5e2b9b8bfe25cb3a04d868b82085d6140bb9850a30f",
+    "language": "sha256:ef1b6c5fd940da3e0fceb5e2b9b8bfe25cb3a04d868b82085d6140bb9850a30f"
+  },
+  "status": "published"
+}

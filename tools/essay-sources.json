@@ -35,6 +35,24 @@
       "pageHash": "sha256:85d183f9f275dbbac697bb5c85d5794771836465a0406a9f904d440ab8ace61e"
     }
   },
+  "columbia-university": {
+    "https://undergrad.admissions.columbia.edu/apply/process/columbia-questions": {
+      "approvedBy": "assistant",
+      "capture": "rendered-body-innerText-lf",
+      "checked": "2026-12-18",
+      "excerpts": {
+        "raw/essays/2026-12-18/columbia-university-w9-academic-interest.txt": "sha256:ce165b0f430ad8588a8e31933478087a2fde17929823cfe9bbd130e07af2892a",
+        "raw/essays/2026-12-18/columbia-university-w9-adversity.txt": "sha256:f357557e71093c5566adfe41a83ee06e000b68b78d0b893ee938fbd0b779f35b",
+        "raw/essays/2026-12-18/columbia-university-w9-confirm-fields.txt": "sha256:be7e00800260ded992eb2eef21094044d735c59bfbd377b011042cab0e26e36f",
+        "raw/essays/2026-12-18/columbia-university-w9-cycle.txt": "sha256:f62a791362dbded5f56b71d20960ba6e4e9de67628b2e7379d19adc054417824",
+        "raw/essays/2026-12-18/columbia-university-w9-disagreement.txt": "sha256:445d8a6f2cfab0cbeb53e788001178e434258410fde862f69d47fc7ecaf8d694",
+        "raw/essays/2026-12-18/columbia-university-w9-lived-experience.txt": "sha256:445d8a6f2cfab0cbeb53e788001178e434258410fde862f69d47fc7ecaf8d694",
+        "raw/essays/2026-12-18/columbia-university-w9-resources-list.txt": "sha256:7129d7119bb79855c8feba6196c8ce7fb7655a8f675f6b9d12995cd06338147b",
+        "raw/essays/2026-12-18/columbia-university-w9-why-columbia.txt": "sha256:445d8a6f2cfab0cbeb53e788001178e434258410fde862f69d47fc7ecaf8d694"
+      },
+      "pageHash": "sha256:9a8d4bef22d3494389ff82e23ed1f0894ea304c41a99b85a793c8e1f0f630a9c"
+    }
+  },
   "cornell": {
     "https://faq.enrollment.cornell.edu/admissions/application-process-requirements/what-are-essay-questions-for-fall-2027-application": {
       "approvedBy": "assistant",
@@ -153,7 +171,8 @@
       "approvedBy": "assistant",
       "checked": "2026-12-18",
       "excerpts": {
-        "raw/essays/2026-12-18/hkust-w8-personal-statement.txt": "sha256:6745f867985143b69833422489ab7b7b825dde30373efd8345defcfcfea19d2b"
+        "raw/essays/2026-12-18/hkust-w8-personal-statement.txt": "sha256:6745f867985143b69833422489ab7b7b825dde30373efd8345defcfcfea19d2b",
+        "raw/essays/2026-12-18/hkust-w9-personal-statement.txt": "sha256:e3d2fb97f95630e453eca9ab3355db530fa6561a6eb93f0afbf1eb26414c1964"
       },
       "pageHash": "sha256:b6316df3e307faff8d34ad7eed6ef45aa9d332a6d43383c3242712f01c9def83"
     }
@@ -283,6 +302,19 @@
         "raw/essays/2026-12-18/soka-w8-sua-essay.txt": "sha256:394bf3018816175ebb4b2223510da8ef8823fe44857a7486264e2ed5b1d90abf"
       },
       "pageHash": "sha256:168d818d301d70011911b91c19051cbba5fc18c57b4bfd785d96127009cb5280"
+    }
+  },
+  "uchicago": {
+    "https://collegeadmissions.uchicago.edu/apply/essay/": {
+      "approvedBy": "assistant",
+      "capture": "rendered-body-innerText-lf",
+      "checked": "2026-12-18",
+      "excerpts": {
+        "raw/essays/2026-12-18/uchicago-w9-cycle.txt": "sha256:f9c15ac8dd2b815e363378850559ddd7397d45a61beb42a96dbf33c02939432f",
+        "raw/essays/2026-12-18/uchicago-w9-extended-essay.txt": "sha256:9cea32317b2d5ce3f597842904e51a2ab18e6b52c50f10d08d5559f84a0ec5bc",
+        "raw/essays/2026-12-18/uchicago-w9-why-uchicago.txt": "sha256:b5a6e74a9796f405d817ccf595d63fe4ba901cae8d06274398dfc18e856567d0"
+      },
+      "pageHash": "sha256:42e9f57221cb6e084f94ac555bf62d9dd809a1a0d3692a08b009edfedf2de5cb"
     }
   },
   "ucl": {

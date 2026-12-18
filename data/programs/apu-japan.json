@@ -253,6 +253,23 @@
         "url": "https://admissions.apu.ac.jp/costs_scholarships/after_enrollment/",
         "contentHash": "sha256:044da6023c9da12a5ccd526800d4aceda517044819bf25c7eaef7f6d97f8347b"
       }
-    ]
+    ],
+    "recheck": {
+      "status": "не подтверждено",
+      "on": "2026-12-18",
+      "reason": "Все шесть старых страниц перенаправляют на общий новый сайт APU, а не на эквивалентные страницы. Руководство 2027 опубликовано отдельно; старые ссылки, хеши и сроки не считаются перепроверенными.",
+      "pendingUrls": [
+        "https://admissions.apu.ac.jp/admissions/application_eligibility/",
+        "https://admissions.apu.ac.jp/admissions/application_schedule/",
+        "https://admissions.apu.ac.jp/admissions/how_to_apply/",
+        "https://admissions.apu.ac.jp/costs_scholarships/after_enrollment/",
+        "https://admissions.apu.ac.jp/costs_scholarships/before_enrollment/",
+        "https://admissions.apu.ac.jp/costs_scholarships/tuition_fees/"
+      ],
+      "candidateUrls": [
+        "https://apu-admissions.jp/en/",
+        "https://s3-ap-northeast-1.amazonaws.com/apumate-doc/international/ApplicationHandbook_UG_ENG_27_5_revised_linked%20%281%29.pdf"
+      ]
+    }
   }
 }

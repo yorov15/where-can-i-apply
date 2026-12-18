@@ -1,0 +1,122 @@
+{
+  "id": "iubat-international-full",
+  "name": {
+    "ru": "IUBAT: полная стипендия для иностранных студентов",
+    "orig": "International University of Business Agriculture and Technology — Scholarships for International Students"
+  },
+  "hostCountry": "BD",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business",
+    "engineering",
+    "cs",
+    "social",
+    "natural",
+    "medicine"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Плата за учёбу, зачисление, регистрация и страховка покрываются. Жильё, питание, виза и дорога за свой счёт; опубликованного дедлайна нового набора нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "AF",
+        "BT",
+        "IN",
+        "MV",
+        "NP",
+        "PK",
+        "LK",
+        "MM",
+        "TJ",
+        "MY",
+        "PH",
+        "TW",
+        "MN",
+        "VN",
+        "SG",
+        "ID",
+        "ET",
+        "GH",
+        "KE",
+        "SL",
+        "SO"
+      ],
+      "evidence": "The candidates are from the following listed Low and lower middle-income countries: Afghanistan, Bhutan,India, Maldives, Nepal, Pakistan, Srilanka,Myanmar, Tajikistan, Malaysia, Philippines, Taiwan, Mongolia, Vietnam, Singapore, Indonesia, Ethiopia, Ghana, Kenya, Sierra Leone and Somalia"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The candidates are applying for admission in full-time bachelor's or master's program of IUBAT"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Университет зачисляет оплату обучения на счёт студента. Прочие расходы отдельно.",
+      "evidence": "The Scholarships for International Students cover full tuition fees"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Из стран Центральной Азии в списке указан Таджикистан. Для бакалавриата просят 12 лет формального обучения и более 80% за выпускные экзамены.",
+      "evidence": "12 years of formal education for admissions in Bachelor's programs. Candidates must have over 80% marks in terminal examinations"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Подготовь результаты SAT или ACT и TOEFL или IELTS.",
+      "evidence": "The candidates are to submit SAT/ACT and TOEFL/IELTS scores."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://iubat.edu/sis/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "International University of Business Agriculture and Technology"
+    }
+  },
+  "source": {
+    "url": "https://iubat.edu/sis/",
+    "pages": [
+      {
+        "url": "https://iubat.edu/sis/",
+        "contentHash": "sha256:4dff878d3b34a3ff2014c792202e5eeaa4c9b73e433e4a218b6961f30b8bb982"
+      },
+      {
+        "url": "https://iubat.edu/international-program-office/",
+        "contentHash": "sha256:c549832c14d9096a4128c0c906436972ca5ea3d3761c5c9374cd74d20ff0e36f"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7521b950f830a16bf6d150eb214e5e9bf335f22ac15b172b1ceb4d13d9738b84",
+    "schoolYears": "sha256:7521b950f830a16bf6d150eb214e5e9bf335f22ac15b172b1ceb4d13d9738b84",
+    "age": "sha256:7521b950f830a16bf6d150eb214e5e9bf335f22ac15b172b1ceb4d13d9738b84",
+    "gpa": "sha256:7521b950f830a16bf6d150eb214e5e9bf335f22ac15b172b1ceb4d13d9738b84",
+    "language": "sha256:7521b950f830a16bf6d150eb214e5e9bf335f22ac15b172b1ceb4d13d9738b84"
+  },
+  "status": "published"
+}

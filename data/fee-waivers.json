@@ -149,6 +149,41 @@
         "contentHash": "sha256:3ce9723ea436377f5f2a183b1061ebee88dd30a55a618c4762cd1082112f2546",
         "responseHash": "sha256:b58798ca147550aab12b5f3bc560def7892ae0a7cfd86b801440bdd2156a5d77"
       }
+    },
+    {
+      "programId": "mit",
+      "mode": "request",
+      "scope": "international",
+      "evidence": [
+        "Fee waivers are available for both domestic and international applicants, and you can request one in the Fee Waiver Request section of the application."
+      ],
+      "ru": "MIT разрешает иностранным абитуриентам просить снятие взноса.",
+      "action": "Открой Fee Waiver Request в заявке MIT. Подай запрос до оплаты.",
+      "source": {
+        "url": "https://mitadmissions.org/help/faq/how-much-is-the-application-fee/",
+        "lastVerified": "2026-12-18",
+        "verifiedBy": "assistant",
+        "snapshot": "raw/fee-waivers/mit.txt",
+        "contentHash": "sha256:0311789d0a61aa730d65f66a1b6af8f35e95688ebc3a5b21ae8191d75ea02a17"
+      }
+    },
+    {
+      "programId": "harvard-college",
+      "mode": "request",
+      "scope": "international",
+      "evidence": [
+        "You can request a fee waiver directly through the Common Application, if you meet their respective indicators of economic need."
+      ],
+      "ru": "Иностранный абитуриент может запросить снятие взноса при финансовых затруднениях.",
+      "action": "Сверь признаки финансовой нужды в Common Application. Если эти условия тебе не подходят, открой инструкцию по ссылке Harvard.",
+      "source": {
+        "url": "https://college.harvard.edu/resources/faq/does-harvard-offer-admission-application-fee-waivers-international-students",
+        "lastVerified": "2026-12-18",
+        "verifiedBy": "assistant",
+        "snapshot": "raw/fee-waivers/harvard-college.txt",
+        "contentHash": "sha256:7ac40c6ce21c864f5763e1dd7b76bc37dcf7a2f93626725d5d49b28fc04001db",
+        "responseHash": "sha256:dfd8193ae1f054521e3ff7307d6350a592592279ccd0cbb980b80ebb21922536"
+      }
     }
   ]
 }

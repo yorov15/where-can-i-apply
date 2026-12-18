@@ -107,6 +107,7 @@ test('P8.3 Brunei email and Birmingham school-linked reference stay narrow', () 
   assert.deepEqual(rows(contact, 'recommendation').map(task => task.title),
     ['Согласуй email рекомендателя', 'Сверь email рекомендателя в заявке']);
   assert.match(contact.courses[0].note, /не нужно/u);
+  assert.match(rows(contact, 'recommendation')[1].hint, /укажет срок ответа.*отдельный срок ответа не подтверждён/iu);
   assert.equal(recommendationCourse([{ ...brunei[0], recommendationEvidence: "Add your referee's name." }], {}, id), null);
 
   const birmingham = [{ kind: 'documents', ru: 'Если школа сопровождает заявку UCAS, она добавит рекомендацию.',
@@ -117,4 +118,19 @@ test('P8.3 Brunei email and Birmingham school-linked reference stay narrow', () 
   assert.equal(rows(school, 'recommendation')[0].officialDue, undefined);
   const partial = recommendationCourse([{ ...birmingham[0], recommendationEvidence: 'adding your reference' }], {}, id);
   assert.notEqual(partial?.mode, 'school-reference');
+});
+
+test('P9.1: interview with no published date can span weeks without a filing dependency', () => {
+  const result = plan([interview], { deadline: null });
+  const tasks = rows(result, 'interview');
+  assert.deepEqual(tasks.map(task => task.moduleId), ['check', 'practice', 'rehearse']);
+  assert.ok(new Set(tasks.map(task => task.week)).size > 1);
+  assert.ok(tasks.every(task => !task.officialDue));
+});
+
+test('P9.1: contact-only and school-linked references explain optional brief and school confirmation', () => {
+  const email = { recommendationEvidence: "Applicants are only required to provide their referee's email address in the online application form. There is no need to upload or submit the recommendation letter themselves at the application stage." };
+  const ucas = { recommendationEvidence: 'link your application to your school/college so that they can provide support, including adding your reference' };
+  assert.match(recommendationCourse([email], {}, id).modules[1].hint, /только по запросу.*два примера/iu);
+  assert.match(recommendationCourse([ucas], {}, id).modules[0].hint, /два примера.*подтверд/iu);
 });

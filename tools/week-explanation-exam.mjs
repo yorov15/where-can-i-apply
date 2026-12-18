@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { buildCase, cases } from '../tests/paired-learner-eval.mjs';
-import { WEEK_EXPLANATION_SYSTEM, readWeekExplanation, weekExplanationInput } from '../js/nero/week-explanation.js';
+import { WEEK_EXPLANATION_SYSTEM, readWeekExplanation, weekExplanationInput } from './week-explanation.js';
 
 const sha = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const plans = cases.map((item) => ({ id: item.id, plan: buildCase(item).plan }));

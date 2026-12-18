@@ -1,0 +1,95 @@
+{
+  "id": "la-trobe-vice-chancellor",
+  "name": {
+    "ru": "La Trobe: стипендия Vice Chancellor",
+    "orig": "La Trobe University — Vice Chancellor Scholarship"
+  },
+  "hostCountry": "AU",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В конкурсе доступны полное или половинное освобождение от платы. Получатели участвуют в программе студенческих послов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "AU",
+        "NZ"
+      ],
+      "evidence": "Be a citizen of a country other than Australia or New Zealand."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Future undergraduates"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В оффере проверь, полная ли оплата: стипендия имеет варианты 50% и 100%.",
+      "evidence": "offers either 50% or 100% tuition fee reduction."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Граждане Австралии и Новой Зеландии исключены. Проверь условия по визе и программе.",
+      "evidence": "Be a citizen of a country other than Australia or New Zealand."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На странице указан срок 1 июля 2027 года.",
+      "evidence": "Closing date 01/07/2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-07-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.latrobe.edu.au/study/scholarships/other/la-trobe-vice-chancellor-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "La Trobe University"
+    }
+  },
+  "source": {
+    "url": "https://www.latrobe.edu.au/study/scholarships/other/la-trobe-vice-chancellor-scholarship",
+    "pages": [
+      {
+        "url": "https://www.latrobe.edu.au/study/scholarships/other/la-trobe-vice-chancellor-scholarship",
+        "contentHash": "sha256:26694a774a197870ea735c1fac8ebaed072743fba914e3b9e4c50cb069246710"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:d9218536cda2476c1c5a83e366260b46d06e61ccfb4758fd1bf8b4805e269cd5",
+    "schoolYears": "sha256:d9218536cda2476c1c5a83e366260b46d06e61ccfb4758fd1bf8b4805e269cd5",
+    "age": "sha256:d9218536cda2476c1c5a83e366260b46d06e61ccfb4758fd1bf8b4805e269cd5",
+    "gpa": "sha256:d9218536cda2476c1c5a83e366260b46d06e61ccfb4758fd1bf8b4805e269cd5",
+    "language": "sha256:d9218536cda2476c1c5a83e366260b46d06e61ccfb4758fd1bf8b4805e269cd5"
+  },
+  "status": "published"
+}

@@ -303,6 +303,7 @@ function documentSteps({ program, conditions, documents: library, page, profile,
             wait == null ? 'Срок изготовления: уточни у того, кто выдаёт документ.'
               : `Срок изготовления: около ${wait} дней (оценка).`] : ['Инструкция не загрузилась. Требования программы приведены ниже; попробуй загрузить маршрут ещё раз.'];
           const guide = documentCourseStep({ reference, primary, condition: condition.ru, instruction, profile, today });
+          if (guide?.issuer) guidance.push(guide.issuer);
           if (guide?.local) guidance.push(guide.local.note, serviceTiming(guide.local.wait));
           return { ...makeStep(program, { phase, kind: 'document', title,
             detail: [...guidance, `Требование программы: ${condition.ru}`].join('\n') }),

@@ -34,8 +34,10 @@ test('one queue reserves the same minutes for application, preparation and a pri
   assert.ok(all.some((task) => task.routeId === 'doc:essay'));
   assert.ok(all.some((task) => task.routeId === 'apply:one' && task.officialDue && task.plannedBy === goal.deadline.closes));
   assert.ok(all.every((task) => !task.taskId.includes('optional')));
-  assert.deepEqual(plan.courses.map((course) => course.kind).sort(), ['documents', 'essay', 'recommendation']);
-  assert.ok(plan.courses.every(({ modules, checkpointId }) => modules.length >= 3 && all.some((task) => task.taskId === checkpointId)));
+  const practiceCourses = plan.courses.filter(course => course.kind !== 'application-money');
+  assert.deepEqual(practiceCourses.map(course => course.kind).sort(), ['documents', 'essay', 'recommendation']);
+  assert.ok(practiceCourses.every(({ modules, checkpointId }) => modules.length >= 3 && all.some(task => task.taskId === checkpointId)));
+  assert.ok(plan.courses.some(course => course.kind === 'application-money'));
   assert.match(plan.goals[0].checkpoint.title, /^Выбери|^Проверь|^Запроси|^Подготовь/u);
 });
 

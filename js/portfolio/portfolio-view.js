@@ -6,44 +6,14 @@ import { renderWorkPicker, renderWorkPlan, clearWorkDrafts } from './portfolio-w
 import { pendingPractice } from './portfolio-learning.js';
 import { spotlightLinks } from './spotlight-view.js';
 
-// Несохранённый ввод переживает служебную перерисовку, но не перезагрузку.
-const drafts = new Map();
-const openSections = new Set();
+import { drafts, el, button, status, rememberOpen, field, selectField, readFields, clearPortfolioForm } from './form-view.js';
+
 let selectedExperience = null;
-export function clearPortfolioDrafts() { drafts.clear(); openSections.clear(); selectedExperience=null;clearWorkDrafts(); }
-const el = (tag,cls,text) => { const node=document.createElement(tag); if(cls)node.className=cls; if(text!=null)node.textContent=text; return node; };
-const button = (text,run) => { const node=el('button','button button-quiet',text); node.type='button'; node.addEventListener('click',run); return node; };
-const status = () => { const node=el('p','route-status'); node.setAttribute('role','status'); return node; };
+export function clearPortfolioDrafts() { clearPortfolioForm(); selectedExperience=null;clearWorkDrafts(); }
 const nameOf = (programs,id) => {
   const name=programs.find(item=>item.id===id)?.name;
   return typeof name==='string'?name:name?.ru??id;
 };
-
-function rememberOpen(node,key,opened=false) {
-  node.open=openSections.has(key)||opened;
-  node.addEventListener('toggle',()=>{
-    if(!node.isConnected)return;
-    if(node.open)openSections.add(key);else openSections.delete(key);
-  });
-}
-
-function field(form,title,name,value,{max=2000,rows=3,type='textarea',required=false}={}) {
-  const label=el('label',null,title), input=el(type==='textarea'?'textarea':'input');
-  input.name=name; input.value=value??''; input.maxLength=max; input.required=required;
-  if(type==='textarea')input.rows=rows; else input.type=type;
-  label.append(input); form.append(label); return input;
-}
-
-function selectField(form,title,name,options,value) {
-  const label=el('label',null,title), select=el('select'); select.name=name;
-  for(const [id,text] of options){const option=el('option',null,text);option.value=id;select.append(option);}
-  select.value=value??''; label.append(select);form.append(label);return select;
-}
-
-function readFields(form) {
-  const data=new FormData(form);
-  return Object.fromEntries([...data].filter(([name])=>!name.startsWith('goal:')&&!name.startsWith('why:')&&name!=='skill'&&name!=='grade'));
-}
 
 const LANGUAGES=[['','Не указан'],['ru','русский'],['en','английский'],['tg','таджикский'],['uz','узбекский'],['kk','казахский'],['ky','киргизский'],
   ['tr','турецкий'],['ko','корейский'],['ja','японский'],['zh','китайский'],['de','немецкий'],['fr','французский']];
@@ -207,38 +177,4 @@ export function renderPortfolio(props) {
     box.classList.toggle('portfolio-focused',Boolean(collection.querySelector('[data-experience][open]')));
   }
   draw();return box;
-}
-
-// finish — текущий шаг работы: одна кнопка сохраняет результат и закрывает шаг,
-// как в самой работе (onFinishPortfolioWorkStep пишет в ту же неделю и то же дело).
-export function renderTaskOutcome(week,task,props,onSaved=null,finish=false) {
-  const draftKey=JSON.stringify(['outcome',week,task.taskId]);
-  const portfolio=portfolioOf(props.handlers.getRouteState());
-  const practice=pendingPractice(portfolio.experiences.find(item=>item.id===task.experienceId)?.workPlan);
-  if(practice){const box=el('section','journey-reference');box.dataset.learningTask=task.taskId;box.append(el('p','journey-meta',`Учебная проба: ${practice.lesson.title}`),el('p','route-detail','Открой пробу в своей работе. После неё вернись к результату текущего шага.'),button('Открыть учебную пробу',()=>props.handlers.onOpenPortfolio(task.experienceId)));return box;}
-  const saved=portfolio.outcomes.find(item=>item.week===week&&item.taskId===task.taskId);
-  const value=drafts.get(draftKey)??saved??{};
-  const box=el('details','journey-edit');box.dataset.taskOutcome=task.taskId;
-  rememberOpen(box,draftKey,drafts.has(draftKey));
-  const summary=el('summary',null,saved?'Результат сохранён · изменить':'Записать результат');box.append(summary);
-  box.append(el('p','route-detail',finish?'Запиши, что сделал и что понял. Нажми, когда сам считаешь шаг законченным.':'Запиши, что сделал и что понял. Галочка задания меняется отдельно.'));
-  const form=el('form','journey-form');
-  field(form,'Что получилось?','text',value.text,{required:true});
-  const optional=el('details','journey-edit');optional.append(el('summary',null,'Ссылка и вывод · необязательно'));
-  field(optional,'Ссылка на результат','url',value.url,{type:'url'});
-  field(optional,'Что понял или доработаешь?','reflection',value.reflection,{rows:2});form.append(optional);
-  if(task.kind==='portfolio'){
-    form.append(el('p','route-detail',`Связанная работа: ${portfolio.experiences.find(item=>item.id===task.experienceId)?.title??'запись не найдена'}`));
-    const binding=el('input');binding.type='hidden';binding.name='experienceId';binding.value=task.experienceId;form.append(binding);
-  }else selectField(form,'Связать с моим опытом · необязательно','experienceId',[['','Без связи'],...portfolio.experiences.map(item=>[item.id,item.title])],value.experienceId);
-  const say=status(),save=el('button',task.kind==='portfolio'?'button':'button button-quiet',finish?'Сохранить результат и закончить шаг':'Сохранить результат');save.type='submit';form.append(save,say);
-  form.addEventListener('input',()=>drafts.set(draftKey,readFields(form)));
-  form.addEventListener('change',()=>drafts.set(draftKey,readFields(form)));
-  form.addEventListener('submit',event=>{
-    event.preventDefault();const data=readFields(form);
-    const response=finish?props.handlers.onFinishPortfolioWorkStep(task.experienceId,task.workStepId,data)
-      :props.handlers.onSaveTaskOutcome({...data,experienceId:data.experienceId||null,week,taskId:task.taskId});
-    say.textContent=response.message;
-    if(response.ok){drafts.delete(draftKey);summary.textContent='Результат сохранён · изменить';onSaved?.();}
-  });box.append(form);return box;
 }

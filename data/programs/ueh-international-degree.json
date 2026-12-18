@@ -1,0 +1,95 @@
+{
+  "id": "ueh-international-degree",
+  "name": {
+    "ru": "Экономический университет Хошимина: стипендия иностранных студентов",
+    "orig": "University of Economics Ho Chi Minh City — International Student Scholarship"
+  },
+  "hostCountry": "VN",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Весь стандартный срок обучения без платы, место в общежитии, пособие. Условия и размер денежной выплаты различаются по трекам."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International students who have been admitted and officially enrolled"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "admitted and officially enrolled in undergraduate"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Плата за основную программу полностью покрыта на официальный срок.",
+      "evidence": "100% tuition fee coverage for the academic program (Maintained throughout the official study period)"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Университет выделяет место в общежитии на основной срок и, при необходимости, языковой курс.",
+      "evidence": "Free dormitory accommodation during the Vietnamese preparatory course (if any) and the official study period"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Льгота для принятых на очную программу иностранцев, а не для участников обмена по этому правилу.",
+      "evidence": "International students who have been admitted and officially enrolled in undergraduate"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://dsa.ueh.edu.vn/en/scholarships/scholarship-policy-for-international-students-enrolled-full-time-at-ueh/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Economics Ho Chi Minh City"
+    }
+  },
+  "source": {
+    "url": "https://dsa.ueh.edu.vn/en/scholarships/scholarship-policy-for-international-students-enrolled-full-time-at-ueh/",
+    "pages": [
+      {
+        "url": "https://dsa.ueh.edu.vn/en/scholarships/scholarship-policy-for-international-students-enrolled-full-time-at-ueh/",
+        "contentHash": "sha256:e800ab411a64b517b6f16f547f8b9d8bec3388e9360a36cac9619bd147914dee"
+      },
+      {
+        "url": "https://ueh.edu.vn/en/outreach/students/scholarship/inbound/",
+        "contentHash": "sha256:d43888baa8dd1c2bb51de4fa8d4a07e69438e41125ccb3de25dc9554571ae025"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7b53235435cc24e5e1c60fce28d66c6446fe87f799673478e314583da8d019bd",
+    "schoolYears": "sha256:7b53235435cc24e5e1c60fce28d66c6446fe87f799673478e314583da8d019bd",
+    "age": "sha256:7b53235435cc24e5e1c60fce28d66c6446fe87f799673478e314583da8d019bd",
+    "gpa": "sha256:7b53235435cc24e5e1c60fce28d66c6446fe87f799673478e314583da8d019bd",
+    "language": "sha256:7b53235435cc24e5e1c60fce28d66c6446fe87f799673478e314583da8d019bd"
+  },
+  "status": "published"
+}

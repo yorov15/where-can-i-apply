@@ -144,3 +144,30 @@ def test_manual_404_needs_a_real_exact_archive_exception(tmp_path):
     path.write_text(json.dumps(value))
     rc, output = run(tmp_path, http(404), "2026-12-19")
     assert rc == 0 and "АРХИВНЫЙ АДРЕС" in output
+
+
+
+def test_manual_hash_only_change_is_alert_no_red_and_keeps_signed_date(tmp_path):
+    path = fixture(tmp_path, manual=True)
+    assert run(tmp_path, lambda url: PREVIOUS.encode())[0] == 0
+    contents = f"Updated menu. {PREVIOUS}".encode()
+    rc, output = run(tmp_path, lambda url: contents, "2026-12-19")
+    assert rc == 0 and "ХЕШ ИЗМЕНИЛСЯ (ручной источник)" in output and "ПРОБЛЕМА:" not in output
+    assert json.loads(path.read_text())["source"]["lastVerified"] == "2026-12-01"
+    assert "ХЕШ ИЗМЕНИЛСЯ" not in run(tmp_path, lambda url: contents, "2026-12-20")[1]
+
+
+def test_manual_loss_remains_red_until_signed_quote_returns(tmp_path):
+    fixture(tmp_path, manual=True)
+    assert run(tmp_path, lambda url: PREVIOUS.encode())[0] == 0
+    contents = PREVIOUS.replace("15", "19").encode()
+    for day in ["2026-12-19", "2026-12-20"]:
+        rc, output = run(tmp_path, lambda url: contents, day)
+        assert rc == 1 and "цитаты больше не найдены" in output and QUOTE in output
+
+
+def test_manual_change_without_having_seen_the_quote_does_not_confirm_loss(tmp_path):
+    fixture(tmp_path, manual=True)
+    assert run(tmp_path, lambda url: b"Menu. Open requirements in the browser.")[0] == 0
+    rc, output = run(tmp_path, lambda url: b"Menu updated. Open requirements in the browser.", "2026-12-19")
+    assert rc == 0 and "ХЕШ ИЗМЕНИЛСЯ" in output and "ПРОБЛЕМА:" not in output

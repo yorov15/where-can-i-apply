@@ -1,0 +1,98 @@
+{
+  "id": "nus-college-international-scholarship",
+  "name": {
+    "ru": "NUS College: международная стипендия",
+    "orig": "National University of Singapore College — International Scholarship"
+  },
+  "hostCountry": "SG",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия покрывает плату за бакалавриат после государственного Tuition Grant и добавляет пособия. За Tuition Grant от иностранцев требуется три года работы на организацию из Сингапура."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "SG"
+      ],
+      "evidence": "NUS College International Scholarship Citizens of all countries, except Singapore"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "tenable for a full-time undergraduate programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для одинарной степени оплачивается субсидированная стоимость. У совместных и двойных дипломов действует отдельный предел.",
+      "evidence": "For Single Degree Programmes, coverage of undergraduate tuition fees is capped at the subsidised rate"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В условиях на год указаны 5 800 сингапурских долларов на жизнь и 3 000 на жильё; отдельно 1 750 на компьютер при зачислении.",
+      "evidence": "Living allowance of S$5,800 per academic year"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Отдельно учти условия Tuition Grant: работа в сингапурской организации три года после выпуска.",
+      "evidence": "required to work for a Singapore entity for three years upon graduation."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://nus.edu.sg/oam/docs/default-source/terms-conditions/terms_-_conditions_nuscintsch.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National University of Singapore College"
+    }
+  },
+  "source": {
+    "url": "https://nus.edu.sg/oam/docs/default-source/terms-conditions/terms_-_conditions_nuscintsch.pdf",
+    "pages": [
+      {
+        "url": "https://nus.edu.sg/oam/docs/default-source/terms-conditions/terms_-_conditions_nuscintsch.pdf",
+        "contentHash": "sha256:e0aa041eaf1c79053674755aa3b143272f53aefa68e9b8a0d29a986bd1260266"
+      },
+      {
+        "url": "https://www.nus.edu.sg/oam/docs/default-source/nus-publications/intlprospectus.pdf",
+        "contentHash": "sha256:5173fa0ef0b75da87dfe32d59bbfc462c97e913c278d1ce529dcd2eecbe5eeb4"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:1cee48b9b6d123b2e63d9d1235fc903c01c983b4e3033a954e3aa3fb2ba5995d",
+    "schoolYears": "sha256:1cee48b9b6d123b2e63d9d1235fc903c01c983b4e3033a954e3aa3fb2ba5995d",
+    "age": "sha256:1cee48b9b6d123b2e63d9d1235fc903c01c983b4e3033a954e3aa3fb2ba5995d",
+    "gpa": "sha256:1cee48b9b6d123b2e63d9d1235fc903c01c983b4e3033a954e3aa3fb2ba5995d",
+    "language": "sha256:1cee48b9b6d123b2e63d9d1235fc903c01c983b4e3033a954e3aa3fb2ba5995d"
+  },
+  "status": "published"
+}

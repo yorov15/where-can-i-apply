@@ -60,6 +60,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(course).to_contain_text('Паспорт и бумаги из школы можно проверять параллельно')
         expect(course).not_to_contain_text('апостиль')
         expect(course.locator(f'a[href^="https://{host}/"]').first).to_be_visible()
+        after = courses.locator('details').filter(has_text='Документы после решения: POSTECH')
+        after.locator('summary').click()
+        expect(after).to_contain_text('Не требуется для этой проверки до подачи')
+        expect(after).to_contain_text('если тебя предварительно приняли')
         assert not errors, errors
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         print(f'PASS {country}, {width}px, {theme}: курс и официальный источник {host}', flush=True)

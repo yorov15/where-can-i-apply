@@ -3,6 +3,7 @@
 import { mondayOf, weekKey, studyAdvice } from '../exams/study-plan.js';
 import { applicationCourse, examCourse, learningContext, mockAdvice } from '../exams/course-library.js';
 import { isSent, statusOf, isTask, isTaskForGoal, hasActionTitle } from '../lib/goal-status.js';
+import { applicationMoneyCourse } from '../application/application-money.js';
 import { applicationActions } from '../application/application.js';
 import { essayCourseStages, essayOutline, essayRequirement, essayScope } from '../application/essay.js';
 import { askByDate, leadWeeksOf, recommendationCourse } from '../application/recommenders.js';
@@ -16,6 +17,7 @@ import { goalRoles } from './goal-roles.js';
 import { missedWeekHistory, recoverPlan } from './plan-recovery.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
 import { schoolWindow } from './school-week.js';
+import { readinessSchedule } from './filing-readiness.js';
 import { placeDocumentCourse } from './document-queue.js';
 import { examFallback, examRiskName, goalExamRisk, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
 import { distinguishWeekTitles, documentTitle, schoolTranscriptRequest, shortGoal } from './week-task-copy.js';
@@ -103,11 +105,11 @@ const asTitle = (step, kind) => {
   return TASK_NAMES[kind][0];
 };
 
-function makeWeeks(today, goals, budget, routeState) {
+function makeWeeks(today, goals, budget, routeState, practiceUntil = today) {
   const last = goals.filter((goal) => !goal.sent && !goal.blocked && goal.deadline.closes)
     .map((goal) => goal.deadline.closes).sort().at(-1) ?? today;
   const weeks = [];
-  for (let start = mondayOf(today); start <= pickLater(today, last) && weeks.length < MAX_WEEKS; start = shift(start, 7)) {
+  for (let start = mondayOf(today); start <= pickLater(practiceUntil, last) && weeks.length < MAX_WEEKS; start = shift(start, 7)) {
     weeks.push({ key: weekKey(start), start, end: shift(start, 6), availableFrom: pickLater(today, start), ...schoolWindow(routeState, start, budget, today), minutes: 0, tasks: [] });
   }
   return weeks;
@@ -174,12 +176,16 @@ function checkpoint(goal, tasks, today) {
 }
 
 export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, routeState, weekly, study, programs = [],
-  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {}, essaySpecs = {}, requireLivingCoverage = false }) {
+  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {}, examTracks = {}, essaySpecs = {}, requireLivingCoverage = false }) {
   const goals = identifyGoals({ route, programs, profile, today, routeState, budgetUsd, conditions, pages });
   const active = goals.filter(({ sent, blocked }) => !sent && !blocked);
   const byId = new Map(goals.map((goal) => [goal.id, goal]));
   const minutes = (routeState.hoursPerWeek ?? 4) * 60;
-  const weeks = makeWeeks(today, goals, minutes, routeState);
+  const interviews = new Map(goals.filter(goal => goal.status !== 'answered' && (!goal.blocked || goal.sent))
+    .map(goal => [goal.id, interviewCourse(conditions[goal.id], getInterviewTrack(routeState, goal.id), goal.id)]));
+  const hasOpenPractice = [...interviews.values()].some(course => course && !course.checkTrack);
+  const practiceUntil = hasOpenPractice ? shift(mondayOf(today), 21) : today;
+  const weeks = makeWeeks(today, goals, minutes, routeState, practiceUntil);
   const current = weeks[0];
   const history = missedWeekHistory(routeState, today, current.key);
   const persisted = routeState.weekPlan[current.key] ?? [];
@@ -466,8 +472,10 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     course.note = note;
     if (mode) course.mode = mode;
     if (routeStep?.done && routeStage === 'status') return { complete: true };
-    const closes = goal.deadline.confidence === 'confirmed' && !waiting ? goal.deadline.closes : null;
-    const limit = closes ?? current.end;
+    const closes = goal.deadline.confidence === 'confirmed' && !waiting && kind !== 'interview' ? goal.deadline.closes : null;
+    // Для добровольной репетиции не нужен выдуманный срок собеседования.
+    // Четыре учебные недели — горизонт планирования, не обещание приглашения.
+    const limit = closes ?? (kind === 'interview' ? (weeks.find(week => week.start === practiceUntil)?.end ?? current.end) : current.end);
     const available = weeks.filter(week => week.start <= limit);
     let previous = null, previousWeek = -1;
     for (const module of modules) {
@@ -502,6 +510,24 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       if (!placed) return { complete: false, lastTaskId: previous };
     }
     return { complete: true, lastTaskId: previous };
+  }
+
+  for (const goal of goals) {
+    if (goal.status === 'answered' || goal.profileBlocked) continue;
+    // Открытый справочный курс: документы после предварительного решения
+    // не превращаются в задачи подачи и не расходуют её недельный бюджет.
+    const deferred = route.steps.filter(step => step.phase === 'after' && step.programIds?.includes(goal.id)
+      && ['medical', 'legalization'].includes(step.documentCode));
+    if (!deferred.length) continue;
+    const url = safeHttpUrl(pages[goal.id]?.source?.url ?? deferred.flatMap(step => step.links ?? [])[0]?.url);
+    const source = url ? { title: 'Официальный источник программы', url, access: 'Сверь свой набор и инструкции из решения' } : null;
+    const id = createCourse(courses, { id: `course:after-documents:${goal.id}`, kind: 'documents',
+      title: `Документы после решения: ${shortGoal(goal)}`, goalIds: [goal.id] });
+    const course = courses.get(id);
+    course.note = 'Не требуется для этой проверки до подачи. Сверь заранее, что попросят после отбора, где получить документ и сколько займёт доставка.';
+    course.modules = deferred.map((step) => ({ id: `after:${step.id}`, title: step.title, minutes: 10,
+      hint: (step.members ?? []).find(member => member.programId === goal.id)?.requirement ?? step.conditionText,
+      ...(source ? { source } : {}) }));
   }
 
   const admin = route.steps.filter((step) => !step.done && isTask(step) && step.kind !== 'apply')
@@ -757,7 +783,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const entry of admissionCourses.filter(({ need }) => need !== 'required')) scheduleRecommendation(entry);
   for (const goal of goals) {
     if (goal.status === 'answered' || goal.blocked && !goal.sent) continue;
-    const course = interviewCourse(conditions[goal.id], getInterviewTrack(routeState, goal.id), goal.id);
+    const course = interviews.get(goal.id);
     if (course) addAdmissionCourse({ goal, kind: course.checkTrack ? 'interview-track' : 'interview',
       ...(course.checkTrack ? { label: 'Проверь тип подачи' } : {}), ...course, waiting: goal.sent });
   }
@@ -784,7 +810,23 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const next = allTasks.find((task) => !task.done && task.courseId === course.id);
     course.checkpointId = next?.taskId ?? null;
   }
+  const moneyExams = route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step)
+    && !examPlans[step.id]?.certifiedTargetMet).flatMap(step => {
+    const needed = active.filter(goal => isTaskForGoal(step, goal.id)
+      && filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]));
+    if (!needed.length) return [];
+    const choice = (step.candidates?.length ?? 0) > 1 && !examPlans[step.id]?.booked;
+    const labels = choice ? step.candidates.map(code => code === 'TOEFL_IBT_2026' || code === 'TOEFL_IBT' ? 'TOEFL iBT' : code)
+      : [examTracks[step.track]?.name ?? step.target?.test ?? step.title];
+    return [{ id: step.id, goalIds: needed.map(goal => goal.id),
+      labels: [...new Set(labels)], track: step.track, choice, booked: examPlans[step.id]?.booked,
+      conditional: needed.every(goal => filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]) === 'certificate-if-needed') }];
+  });
+  const moneyCourse = applicationMoneyCourse({ goals: active, conditions, pages, exams: moneyExams, examTracks,
+    today, budgetUsd, backup });
+  if (moneyCourse) courses.set(moneyCourse.id, moneyCourse);
   const week = current;
+  const readiness = readinessSchedule({ goals, today, routeState, conditions, pages });
   const recovery = recoverPlan({ history, goals, weeks, routeState, routeSteps: route.steps, warnings, backup, today });
-  return { today, week, weeks, goals: plannedGoals, courses: [...courses.values()], warnings, backup, recovery, facts: plainFacts(goals) };
+  return { today, week, weeks, goals: plannedGoals, courses: [...courses.values()], warnings, backup, recovery, readiness, facts: plainFacts(goals) };
 }

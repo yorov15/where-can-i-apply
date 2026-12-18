@@ -121,5 +121,22 @@
     "snapshot": "raw/exams/2026-10-27/sat-practice.txt",
     "contentHash": "sha256:3ee2b91c51cd106360dfdcdca4804ba87d1fd0214a3ce98f466cfe1a4394a73c"
   },
-  "scheduleNote": "Минуты — распределение выбранного тобой времени, а не оценка срока достижения балла. На Writing и Speaking используй критерии организатора или помощь преподавателя."
+  "scheduleNote": "Минуты — распределение выбранного тобой времени, а не оценка срока достижения балла. На Writing и Speaking используй критерии организатора или помощь преподавателя.",
+  "internationalPrice": {
+    "amount": 111,
+    "currency": "USD",
+    "checkBy": "2027-06-30",
+    "note": "Тариф College Board для теста за пределами США: базовый взнос и международный сбор. Доплаты за отдельные центры и услуги не входят.",
+    "source": {
+      "url": "https://satsuite.collegeboard.org/sat/registration/international-testing/fees",
+      "lastVerified": "2026-12-18",
+      "approvedBy": "assistant",
+      "quotes": [
+        "The SAT registration fee is $68, plus a $43 international fee."
+      ],
+      "snapshot": "raw/exams/2026-12-18/sat-international-price.txt",
+      "contentHash": "sha256:7469f1ce79517d168a57e339d038431d630235226b6dcc091eb309d7a01e0f0e",
+      "pageHash": "sha256:beddc14359934d00ec2b03eae3c3073a85812d14787f8f293fe4c87cddbb3931"
+    }
+  }
 }

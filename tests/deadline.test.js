@@ -113,3 +113,13 @@ test('итог маршрута и шаг подачи используют ме
   assert.equal(result(1).goal.deadline.state, 'closed');
   assert.ok(!result(1).steps.some(step => step.kind === 'apply' && step.due));
 });
+
+test('кэш форматирования не переносит часы между зонами и учитывает сезонное время', async () => {
+  const { deadlineLocalTime } = await import('../js/lib/deadline.js');
+  const winter = '2027-01-10T23:30:00Z', summer = '2027-07-10T23:30:00Z';
+  assert.deepEqual(deadlineLocalTime(winter, 'Europe/Paris'), { day: '2027-01-11', clock: '00:30' });
+  assert.deepEqual(deadlineLocalTime(summer, 'Europe/Paris'), { day: '2027-07-11', clock: '01:30' });
+  assert.deepEqual(deadlineLocalTime(winter, 'America/New_York'), { day: '2027-01-10', clock: '18:30' });
+  assert.equal(deadlineLocalTime(winter, 'not-a-time-zone'), null);
+  assert.deepEqual(deadlineLocalTime(winter, 'Europe/Paris'), { day: '2027-01-11', clock: '00:30' });
+});

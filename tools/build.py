@@ -17,11 +17,13 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from tools.application_money import fee_scope, published_exam_term, signed_fee_sources
 from tools.changelog import feed_xml
 from tools.fee_waivers import load_fee_waivers, attach_fee_waivers
 from tools.interview import interview_track, is_interview_condition
 from tools.route import write_route
 from tools.schema import FIELDS, KINDS, MAJORS, SIGNERS, approved_by
+from tools.snapshot import normalize
 
 # Предел ставится на то, за что человек платит, — на сжатый размер.
 #
@@ -131,7 +133,7 @@ LETTER_PROOF = re.compile(
 )
 
 
-def _condition_for_site(condition: dict) -> dict:
+def _condition_for_site(condition: dict, fee_sources: dict | None = None) -> dict:
     entry = {"ru": condition.get("ru") or ""}
     for key in ("field", "kind", "test", "doc", "docVariant", "docTitle", "docExtras"):
         if key in condition:
@@ -149,9 +151,13 @@ def _condition_for_site(condition: dict) -> dict:
     fee = condition.get("fee")
     if fee:
         # Цитата — для проверяющего, сайту хватает суммы и признака.
-        entry["fee"] = {key: fee[key] for key in ("amount", "currency", "waivedForAid") if key in fee}
-        if fee.get("source"):
-            entry["fee"]["source"] = {key: fee["source"][key] for key in ("url", "lastVerified")}
+        entry["fee"] = {key: fee[key] for key in ("amount", "currency", "waivedForAid", "unconditional") if key in fee}
+        proof = fee.get("source") or (fee_sources or {}).get(normalize(fee.get("evidence", "")))
+        if proof:
+            entry["fee"]["source"] = {key: proof[key] for key in ("url", "lastVerified")}
+        if scope := fee_scope(fee, entry["ru"]):
+            entry["fee"]["budgetKind"] = scope
+    entry.update(published_exam_term(condition, fee_sources or {}))
     return entry
 
 
@@ -160,7 +166,10 @@ def index_entry(program: dict) -> dict:
     deadline = program.get("deadline")
     if deadline is not None:
         deadline = {key: value for key, value in deadline.items()
-                    if key not in {"closesEvidence", "closesSource"}}
+                    if key not in {"closesEvidence", "closesSource", "supporting"}}
+        supporting = (program.get("deadline") or {}).get("supporting")
+        if supporting:
+            deadline["supporting"] = {key: supporting[key] for key in ("confidence", "closes", "closesAt")}
     fee = next((c["fee"] for c in program.get("textConditions") or [] if c.get("fee")), None)
     free = bool(fee and type(fee.get("amount")) in (int, float) and fee["amount"] == 0
                 and fee.get("evidence") and fee.get("unconditional") is True and not fee.get("waivedForAid"))
@@ -200,7 +209,14 @@ def index_entry(program: dict) -> dict:
 def details_entry(program: dict) -> dict:
     coverage = program.get("coverage") or {}
     source = program.get("source") or {}
+    deadline = program.get("deadline") or {}
+    deadline_sources = {
+        key: {"url": stage["closesSource"]}
+        for key, stage in (("primary", deadline), ("supporting", deadline.get("supporting") or {}))
+        if stage.get("closesSource")
+    }
     return {
+        **({"deadlineSources": deadline_sources} if deadline_sources else {}),
         "coverageNote": (coverage.get("note") or {}).get("ru") or None,
         "applyUrl": program.get("applyUrl"),
         **({"applyChannel": {"routes": [
@@ -222,11 +238,12 @@ def rule_notes(program: dict) -> dict:
     return {field: rules[field]["note"] for field in FIELDS if (rules.get(field) or {}).get("note")}
 
 
-def conditions_entry(program: dict) -> dict:
+def conditions_entry(program: dict, root: Path | None = None) -> dict:
     notes = rule_notes(program)
+    fee_sources = signed_fee_sources(root, program) if root else {}
     return {
         "textConditions": [
-            _condition_for_site(condition)
+            _condition_for_site(condition, fee_sources)
             for condition in program.get("textConditions") or []
         ],
         **({"ruleNotes": notes} if notes else {}),
@@ -430,7 +447,7 @@ def main() -> int:
     conditions_dir.mkdir(exist_ok=True)
     written = set()
     for program in publishable(programs):
-        entry = conditions_entry(program)
+        entry = conditions_entry(program, root)
         chunk = conditions_text(entry)
         size = wire_size(chunk)
         if size > MAX_CONDITIONS_WIRE_BYTES:

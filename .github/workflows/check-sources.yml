@@ -31,7 +31,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -r requirements.txt
+      - name: Поставить зависимости и проверить чтение PDF с AES
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest tools.tests.test_pdf.TestPdfToText.test_opens_aes_with_empty_password
 
       - name: Сверить страницы с записанными хешами
         id: check
@@ -40,9 +43,10 @@ jobs:
           log=$(mktemp)
           trap 'rm -f "$log"' EXIT
           rc=0
-          python -m tools.check | tee "$log" || rc=$?
+          python -m tools.check 2>&1 | tee "$log" || rc=$?
           # Сетевые ограничения и изменения хеша без утраты цитат видны в логе,
           # но аннотациями не подменяют подтверждённые проблемы.
+          awk '/: ХЕШ ИЗМЕНИЛСЯ / && n++ < 10 {gsub(/%/, "%25"); print "::warning::" $0}' "$log"
           awk '/^ПРОБЛЕМА: / && n++ < 10 {sub(/^ПРОБЛЕМА: /, ""); gsub(/%/, "%25"); print "::error::" $0}' "$log"
           if grep -q "^ПРОБЛЕМА: " "$log"; then
             {

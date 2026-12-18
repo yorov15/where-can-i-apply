@@ -25,8 +25,3 @@ export const MENTOR_STEP_ON = true;
 // заработает», быстрые кнопки работают. Включать после того, как серверная
 // ветка выложит режим chat и пройдёт свой экзамен.
 export const CHAT_ON = true;
-
-// Короткое объяснение недели не использует существующие режимы чата.
-// При включении сюда нужен явный адаптер async ({ system, input, signal }) => строка JSON.
-export const WEEK_EXPLANATION_ON = false;
-export const WEEK_EXPLANATION_PROVIDER = null;

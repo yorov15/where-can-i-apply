@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { askMentor, savedMentorPlan, MENTOR_KEY } from '../js/nero/mentor.js';
 import { askChat } from '../js/nero/nero-chat.js';
-import { mentorBlock, neroLink } from '../js/nero/mentor-view.js';
+import { mentorBlock } from '../js/nero/mentor-view.js';
+import { neroLink } from '../js/nero/week-view.js';
 import { planCopyInput } from '../js/nero/personal-copy.js';
 
 const today = '2026-11-25';

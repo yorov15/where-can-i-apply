@@ -5,12 +5,12 @@
 import { formatDate, formatDue, plural, daysBetween, displayTitle, planStepTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine, planTaskLabel } from '../lib/goal-status.js';
-import { renderTaskOutcome } from '../portfolio/portfolio-view.js';
+import { renderTaskOutcome } from '../portfolio/outcome-view.js';
 import { applicationActions } from '../application/application.js';
 import { pendingPractice } from '../portfolio/portfolio-learning.js';
 import { howBlock } from '../route/step-help-view.js';
 import { countryName } from '../lib/countries.js';
-import { DAYS, weekDates } from '../nero/mentor-view.js';
+import { DAYS, weekDates } from '../nero/week-view.js';
 import { scopedHskProgress } from '../route/language-readiness.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);

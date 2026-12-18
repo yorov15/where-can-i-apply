@@ -130,10 +130,27 @@
     },
     {
       "kind": "documents",
-      "ru": "Для документов не на английском приложи заверенный перевод на английский.",
+      "ru": "Подготовь заверенные копии школьного аттестата и подтверждения оценок. Для документов не на английском приложи заверенный перевод.",
       "evidence": "Certified English translations of academic qualifications and supporting documents must be submitted for documents that are not in English.",
-      "doc": "translation",
-      "docTitle": "Подготовить заверенные переводы на английский",
+      "doc": "diploma",
+      "docTitle": "Подготовить аттестат и школьные документы",
+      "field": null,
+      "docVariant": "brunei-academic",
+      "docExtras": [
+        {
+          "code": "translation",
+          "variant": "brunei-academic",
+          "title": "Подготовить заверенные переводы на английский"
+        }
+      ]
+    },
+    {
+      "kind": "documents",
+      "ru": "После зачисления для принятия стипендии получи справку о пригодности к учёбе в Брунее. Не прикладывай её к первичной заявке без указаний организатора.",
+      "evidence": "The scholarship is offered subject to the scholarship recipient's attainment of a certificate stating that the he/ she is medically fit",
+      "doc": "medical",
+      "docVariant": "brunei-award",
+      "docTitle": "Проверить медицинскую справку после отбора",
       "field": null
     }
   ],

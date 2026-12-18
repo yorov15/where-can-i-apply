@@ -545,6 +545,19 @@ def _check_deadline(deadline: dict, haystack: str, pages: list) -> list[str]:
         problems.append("deadline: дата закрытия раньше даты открытия")
     if deadline.get("confidence") not in ("confirmed", "expected"):
         problems.append("deadline.confidence: должно быть confirmed или expected")
+    supporting = deadline.get("supporting")
+    if supporting is not None:
+        if (not isinstance(supporting, dict) or "supporting" in supporting
+                or supporting.get("confidence") != "confirmed" or not supporting.get("closesAt")
+                or not _is_iso_date(closes) or not _is_iso_date(supporting.get("closes"))
+                or deadline.get("confidence") != "confirmed" or supporting["closes"] < closes):
+            problems.append("deadline.supporting: нужен отдельно подтверждённый срок рекомендаций не раньше подтверждённого срока подачи")
+        else:
+            evidence = supporting.get("closesEvidence")
+            if not isinstance(evidence, str) or not re.search(r"recommendation letter|letter of recommendation", evidence, re.I):
+                problems.append("deadline.supporting: цитата должна прямо называть рекомендательное письмо")
+            problems.extend(item.replace("deadline.", "deadline.supporting.", 1)
+                            for item in _check_deadline(supporting, haystack, pages))
     if deadline.get("closesAt") is None:
         return problems
 

@@ -1,5 +1,6 @@
 """Локально: NERIO_CHROMIUM=/path/to/chromium python tests/week-offline-browser.py."""
 from functools import partial
+from http.client import HTTPConnection, RemoteDisconnected
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -89,6 +90,18 @@ with TemporaryDirectory(prefix='nerio-week-') as data, \
         ctx.close()
 
         offline = True
+        # Chromium может сообщать onLine=true при холодном открытии через
+        # Service Worker. Проверяем, что реальный origin не отдаёт страницу.
+        direct = HTTPConnection('127.0.0.1', server.server_address[1], timeout=3)
+        direct.request('GET', '/')
+        try:
+            direct.getresponse()
+        except RemoteDisconnected:
+            pass
+        else:
+            raise AssertionError('Тестовый origin не отключён')
+        finally:
+            direct.close()
         ctx = launch(p, directory, width, theme, zone)
         ctx.set_offline(True)
         page = ctx.pages[0]
@@ -96,7 +109,7 @@ with TemporaryDirectory(prefix='nerio-week-') as data, \
         page.on('request', lambda req: requests.append(req.url))
         page.on('pageerror', lambda problem: errors.append(str(problem)))
         response = page.goto(site + '/#week')
-        assert response.from_service_worker and page.evaluate("!navigator.onLine")
+        assert response.from_service_worker
         expect(page.get_by_role('heading', name='Неделя без сети')).to_be_visible()
         expect(page.locator('#saved-week h2')).to_have_text('Неделя 04.01.2027 – 10.01.2027')
         assert [text.strip() for text in page.locator('#saved-week label').all_text_contents()] == live

@@ -65,12 +65,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(page.locator('#today [data-current-week]')).to_be_visible()
         # Без визита в карточку или План их модули не нужны на Неделе.
         deferred = ('/js/route/route-view.js', '/js/catalog/program-view.js', '/js/guide/glossary-view.js')
-        assert not set(deferred).intersection(requests), requests
+        catalog_ui = ('/js/catalog/render.js', '/js/catalog/filter-view.js', '/js/catalog/country-view.js')
+        assert not set(deferred + catalog_ui).intersection(requests), requests
         expect(page.locator('#app-boot')).to_be_hidden()
         expect(page.locator('footer')).to_be_attached()
 
         page.locator('#tabbar [data-tab=programs]').click()
         expect(page.locator('#answer .card').first).to_be_visible()
+        assert all(path in requests for path in catalog_ui[:2]), requests
+        assert catalog_ui[2] not in requests, requests
         assert not set(deferred).intersection(requests), requests
         # Страна берёт общий каталог, без содержимого отдельной карточки.
         page.evaluate("location.hash='#country/JP'")
