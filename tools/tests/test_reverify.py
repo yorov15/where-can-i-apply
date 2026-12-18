@@ -1,6 +1,10 @@
+import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 from tools.reverify import (
@@ -11,6 +15,8 @@ from tools.reverify import (
     report_for,
 )
 from tools.snapshot import sha256_of_text
+from tools.review import main as review_main
+from tools.validate import side_snapshot_proof, validate_program
 
 URL = "https://a.gov/apply"
 
@@ -202,6 +208,112 @@ class TestSideSnapshots(unittest.TestCase):
             self.write_side(root, self.PAGE.encode())
             result = report_for(root, self.program(root, sha256_of_text("другая страница")))
             self.assertTrue(any("applyChannel" in p for p in result["problems"]))
+
+
+    def test_side_channel_does_not_prove_stale_academic_requirement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            side = self.PAGE + "Old diploma policy.\n"
+            self.write_side(root, side.encode())
+            program = self.program(root, sha256_of_text(side))
+            program["eligibility"]["citizenship"]["evidence"] = "Old diploma policy."
+            queue = root / "isolated"
+            queue.mkdir()
+            (queue / "primer.json").write_text(json.dumps(program))
+            output = StringIO()
+            with patch("tools.review.__file__", str(root / "tools" / "review.py")), redirect_stdout(output):
+                review_main(["--by-assistant", f"--proposed-dir={queue}"])
+            self.assertIn("citizenship:", output.getvalue())
+            self.assertNotIn("applyChannel", output.getvalue())
+            self.assertFalse((root / "data/programs/primer.json").exists())
+
+    def test_review_accepts_matching_side_channel_without_primary_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_side(root, self.PAGE.encode())
+            proposed = self.program(root, sha256_of_text(self.PAGE))
+            proposed["name"] = {"ru": "Пример"}
+            proposed["coverage"] = {}
+            queue = root / "isolated"
+            queue.mkdir()
+            (queue / "primer.json").write_text(json.dumps(proposed))
+            with patch("tools.review.__file__", str(root / "tools" / "review.py")), redirect_stdout(StringIO()):
+                review_main(["--by-assistant", f"--proposed-dir={queue}"])
+            self.assertTrue((root / "data/programs/primer.json").is_file())
+
+    def test_review_reports_bad_side_shapes_without_traceback(self):
+        for case, expected in (
+            ("channel-object", "applyChannel: нужен объект"),
+            ("routes-list", "applyChannel.routes: нужен список"),
+            ("channel-hash", "applyChannel.routes[1].source.contentHash: нужен SHA-256"),
+            ("fee-hash", "условие 1: fee.source.contentHash: нужен SHA-256"),
+        ):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                program = self.program(root, sha256_of_text(self.PAGE))
+                if case == "channel-object":
+                    program["applyChannel"] = [{}]
+                elif case == "routes-list":
+                    program["applyChannel"]["routes"] = 7
+                elif case == "channel-hash":
+                    program["applyChannel"]["routes"][0]["source"]["contentHash"] = []
+                else:
+                    del program["applyChannel"]
+                    program["textConditions"] = [{
+                        "ru": "Взнос 20 долларов", "field": None, "kind": "money",
+                        "evidence": "Application fee: $20.",
+                        "fee": {
+                            "amount": 20, "currency": "USD", "evidence": "Application fee: $20.",
+                            "source": {"url": URL, "lastVerified": "2026-09-19", "contentHash": []},
+                        },
+                    }]
+                queue = root / "isolated"
+                queue.mkdir()
+                (queue / "primer.json").write_text(json.dumps(program), encoding="utf-8")
+                output = StringIO()
+                with patch("tools.review.__file__", str(root / "tools" / "review.py")), redirect_stdout(output):
+                    review_main(["--by-assistant", f"--proposed-dir={queue}"])
+                self.assertIn(expected, output.getvalue())
+                self.assertFalse((root / "data/programs/primer.json").exists())
+
+    def test_side_proof_requires_readable_utf8_even_with_exact_hash(self):
+        for unreadable in (False, True):
+            with self.subTest(unreadable=unreadable), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                body = self.PAGE.encode() if unreadable else self.PAGE.encode() + b"\xff"
+                self.write_side(root, body)
+                digest = "sha256:" + hashlib.sha256(body).hexdigest()
+                program = self.program(root, digest)
+                if unreadable:
+                    with patch.object(Path, "read_bytes", side_effect=PermissionError("unreadable")):
+                        self.assertEqual(side_snapshot_proof(root, program), {})
+                else:
+                    self.assertEqual(side_snapshot_proof(root, program), {})
+                quote = program["eligibility"]["citizenship"]["evidence"]
+                problems = validate_program(program, quote, side_proof={})
+                self.assertTrue(any("applyChannel.routes[1].evidence" in p for p in problems))
+
+    def test_fee_side_proves_fee_only_and_does_not_supply_other_notes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = self.PAGE.encode()
+            self.write_side(root, original)
+            program = self.program(root, sha256_of_text(self.PAGE))
+            raw = "Application fee: £34.50. Old deadline January 4."
+            folder = root / "raw/application-fees/2026-11-25"
+            folder.mkdir(parents=True)
+            (folder / "primer.txt").write_text(raw, encoding="utf-8")
+            fee = {"amount": 34.5, "currency": "GBP", "evidence": "Application fee: £34.50.",
+                   "source": {"url": "https://example.edu/fees", "lastVerified": "2026-11-25",
+                              "contentHash": sha256_of_text(raw)}}
+            program["textConditions"] = [
+                {"ru": "Взнос 34,50 фунта", "evidence": fee["evidence"], "field": None, "kind": "money", "fee": fee},
+                {"ru": "Срок 4 января", "evidence": "Old deadline January 4.", "field": None, "kind": "note"},
+            ]
+            quote = program["eligibility"]["citizenship"]["evidence"]
+            problems = validate_program(program, quote, side_proof=side_snapshot_proof(root, program))
+            self.assertTrue(any(p.startswith("условие 2:") for p in problems))
+            self.assertFalse(any(p.startswith("условие 1:") for p in problems))
 
 
 if __name__ == "__main__":

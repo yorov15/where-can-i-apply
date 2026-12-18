@@ -15,7 +15,7 @@ from tools.fetch import latest_snapshot
 from tools.changelog import record, summarize
 from tools.schema import FIELDS, SIGNERS, absence_rule
 from tools.snapshot import source_fingerprint
-from tools.validate import validate_program
+from tools.validate import side_snapshot_proof, validate_program
 
 
 def field_changes(current, proposed) -> list[dict]:
@@ -524,7 +524,9 @@ def main(argv=None) -> int:
         # Обязательные поля здесь не требуем: их ещё можно заполнить
         # подписью ниже, а отвергнуть запись до этого — значит не дать
         # её заполнить вообще.
-        problems = validate_program(proposed, text, check_required=False)
+        problems = validate_program(
+            proposed, text, check_required=False, side_proof=side_snapshot_proof(root, proposed)
+        )
         if problems:
             print(f"\n{program_id}: запись не прошла проверку, утверждать нечего:")
             for problem in problems:
@@ -639,7 +641,7 @@ def main(argv=None) -> int:
         # Проверяем то, что действительно запишется: после слияния с
         # утверждённой записью и после подписей. Перенесённое правило могло
         # опираться на цитату, которой в новом снимке уже нет.
-        problems = validate_program(proposed, text)
+        problems = validate_program(proposed, text, side_proof=side_snapshot_proof(root, proposed))
         if problems:
             print(f"\n{program_id}: итоговая запись не проходит проверку:")
             for problem in problems:

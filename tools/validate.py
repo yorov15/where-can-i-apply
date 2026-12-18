@@ -5,6 +5,7 @@
 требование, не может придумать к нему цитату, которая там найдётся.
 """
 
+import hashlib
 import re
 from datetime import date
 from urllib.parse import urlparse
@@ -31,10 +32,55 @@ MIN_AGE = 15
 MAX_AGE = 60
 
 MONTH_DAY = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
+SHA256 = re.compile(r"sha256:[0-9a-f]{64}")
+
+
+def _side_digest(source):
+    digest = source.get("contentHash") if isinstance(source, dict) else None
+    return digest if isinstance(digest, str) and SHA256.fullmatch(digest) else None
+
+
+def side_snapshot_proof(root, program: dict) -> dict:
+    """Побочные снимки каналов подачи и взносов, разделённые по виду и SHA-256."""
+    channel = program.get("applyChannel")
+    routes = channel.get("routes") if isinstance(channel, dict) else None
+    conditions = program.get("textConditions")
+    fees = [c.get("fee") for c in conditions if isinstance(c, dict)] if isinstance(conditions, list) else []
+    found = {}
+    for folder, records in (("apply-channels", routes), ("application-fees", fees)):
+        # Невалидное предложение не даёт доказательств. Ошибки схемы
+        # покажет validate_program, а не вспомогательный поиск снимка.
+        if not isinstance(records, list):
+            continue
+        wanted = {
+            digest for rec in records if isinstance(rec, dict)
+            if (digest := _side_digest(rec.get("source"))) is not None
+        }
+        if not wanted:
+            continue
+        for path in sorted((root / "raw" / folder).glob("*/*.txt")):
+            try:
+                body = path.read_bytes()
+                hashes = {"sha256:" + hashlib.sha256(raw).hexdigest()
+                          for raw in (body, body.replace(b"\r\n", b"\n"))}
+                matches = hashes & wanted
+                if matches:
+                    text = normalize(body.decode("utf-8"))
+                    for digest in matches:
+                        found[folder, digest] = text
+            except (OSError, UnicodeDecodeError):
+                # Не читается — не может подтвердить цитату.
+                continue
+    return found
+
+
+def _side_text(proof, folder, source):
+    digest = _side_digest(source)
+    return proof.get((folder, digest), "") if digest is not None else ""
 
 
 def validate_program(
-    program: dict, snapshot_text: str, check_required: bool = True, require_tags=None
+    program: dict, snapshot_text: str, check_required: bool = True, require_tags=None, *, side_proof=None
 ) -> list[str]:
     """Проверяет запись. С check_required=False не требует обязательных полей.
 
@@ -47,6 +93,7 @@ def validate_program(
         require_tags = TAGS_REQUIRED
     problems = []
     haystack = normalize(snapshot_text)
+    proof = side_proof or {}
     eligibility = program.get("eligibility") or {}
 
     for extra in sorted(set(eligibility) - set(FIELDS)):
@@ -116,14 +163,19 @@ def validate_program(
     # которой на странице нет.
     for number, condition in enumerate(program.get("textConditions") or [], 1):
         quote = condition.get("evidence")
+        fee = condition.get("fee") or {}
+        fee_text = _side_text(proof, "application-fees", fee.get("source"))
         if not quote:
             problems.append(f"условие {number}: нет цитаты из источника")
-        elif normalize(quote) not in haystack:
+        elif normalize(quote) not in haystack and not (
+            condition.get("kind") == "money" and fee.get("evidence")
+            and normalize(quote) == normalize(fee["evidence"]) and normalize(quote) in fee_text
+        ):
             problems.append(
                 f"условие {number}: цитата не найдена в тексте источника — {quote!r}"
             )
         problems.extend(_check_condition_tags(number, condition, require_tags))
-        problems.extend(_check_fee(number, condition, haystack))
+        problems.extend(_check_fee(number, condition, haystack, fee_text))
 
     # Флаг «есть другой путь» без слов, какой именно, — пустая отговорка:
     # карточка написала бы «или экзамен вуза» и не сказала бы, что за экзамен.
@@ -135,7 +187,7 @@ def validate_program(
         problems.append("exam: alternative без условия kind=workaround по полю exam — не сказано, какой это путь")
 
     problems.extend(_check_deadline(program.get("deadline") or {}))
-    problems.extend(_check_apply_channel(program.get("applyChannel"), haystack))
+    problems.extend(_check_apply_channel(program.get("applyChannel"), haystack, proof))
     return problems
 
 
@@ -150,7 +202,7 @@ def _https_url(value, allow_http=False):
         return False
 
 
-def _check_apply_channel(channel, haystack):
+def _check_apply_channel(channel, haystack, proof):
     if channel is None:
         return []
     if not isinstance(channel, dict) or set(channel) != {'routes'}:
@@ -172,16 +224,17 @@ def _check_apply_channel(channel, haystack):
             value = route.get(key)
             if not isinstance(value, str) or len(value) > limit or (required and not value.strip()) or '\ufffd' in value:
                 problems.append(f'{where}.{key}: нужен текст до {limit} знаков без U+FFFD')
+        route_text = _side_text(proof, 'apply-channels', route.get('source'))
         url = route.get('url')
         if url is not None:
             if not _https_url(url, allow_http=True):
                 problems.append(f'{where}.url: нужен HTTP(S)-адрес или null с пояснением адресата')
-            elif normalize(url) not in haystack:
+            elif normalize(url) not in haystack and normalize(url) not in route_text:
                 problems.append(f'{where}.url: ссылка не найдена в снимке источника')
         quote = route.get('evidence')
         if not isinstance(quote, str) or not quote.strip() or '\ufffd' in quote:
             problems.append(f'{where}.evidence: нужна цитата без U+FFFD')
-        elif normalize(quote) not in haystack:
+        elif normalize(quote) not in haystack and normalize(quote) not in route_text:
             problems.append(f'{where}.evidence: цитата не найдена в снимке источника')
         source = route.get('source')
         if not isinstance(source, dict) or set(source) != {'url', 'lastVerified', 'contentHash'}:
@@ -494,7 +547,7 @@ def _is_iso_date(value) -> bool:
     return len(parts) == 3 and all(part.isdigit() for part in parts)
 
 
-def _check_fee(number: int, condition: dict, haystack: str) -> list[str]:
+def _check_fee(number: int, condition: dict, haystack: str, fee_text: str = "") -> list[str]:
     """Разметка платы за подачу: число обязано стоять в собственной цитате.
 
     Без этого сумма в плане выглядела бы проверенной, а держалась бы на
@@ -536,7 +589,7 @@ def _check_fee(number: int, condition: dict, haystack: str) -> list[str]:
         return problems + [f"{where}: нет собственной цитаты"]
     if '\ufffd' in quote:
         problems.append(f"{where}: повреждённая UTF-8 цитата содержит U+FFFD")
-    if normalize(quote) not in haystack:
+    if normalize(quote) not in haystack and normalize(quote) not in fee_text:
         problems.append(f"{where}: цитата не найдена в тексте источника — {quote!r}")
     elif amount == 0:
         if not re.search(r"\b(no|not|without|free)\b", quote, re.IGNORECASE):
