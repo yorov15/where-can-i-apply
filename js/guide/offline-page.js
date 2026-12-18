@@ -10,7 +10,7 @@ export async function cacheReferencePage(modules = []) {
       '/js/guide/offline-page.js', '/manifest.webmanifest', '/icons/icon-192.png',
       ...['onest-cyrillic', 'onest-latin'].map(name => `/fonts/${name}.woff2`),
       ...modules];
-    const cache = await caches.open('nerio-v2'); // то же имя, что CACHE в sw.js: другие кэши воркер удаляет
+    const cache = await caches.open('nerio-static-v3'); // то же имя, что CACHE в sw.js: только статическая справка и публичные данные
     await cache.addAll([...new Set(assets)]);
     document.documentElement.dataset.referenceCached = 'true';
     return true;

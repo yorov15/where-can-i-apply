@@ -1,38 +1,58 @@
-// Сначала сеть, кэш только когда сети нет или она слишком медленная.
-// Кэш здесь — запасной выход для плохого интернета, а не источник данных:
-// главное обещание сайта — свежие сроки, поэтому при живой сети всегда
-// отвечает сервер. Если что-то сломалось: выложить вместо этого файла
-// воркер из одной строки `self.registration.unregister()` — удаление файла
-// не поможет, браузер оставит старый воркер работать.
-const CACHE = 'nerio-v2';
+// Оболочку не берём из кэша отдельных URL: новая версия скриптов
+// несовместима со старой страницей, особенно с адресом /?login=ok.
+const CACHE = 'nerio-static-v3';
 const SLOW_MS = 4000;
+const APP_PAGES = new Set(['/', '/index.html']);
+const REFERENCE_PAGES = new Set(['/glossary.html', '/opportunities.html']);
+const REFERENCE_ASSETS = new Set([
+  '/css/style.css', '/js/theme.js', '/js/guide/offline-page.js',
+  '/js/glossary-page.js', '/js/guide/glossary.js',
+  '/js/opportunities-page.js', '/js/guide/opportunities.js',
+  '/manifest.webmanifest', '/icons/icon-192.png',
+  '/fonts/onest-cyrillic.woff2', '/fonts/onest-latin.woff2',
+]);
 
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  );
+  // Эти кэши принадлежат Nerio; в самом старом могли лежать ответы аккаунта.
+  event.waitUntil(Promise.all(['nerio-v2', 'kuda-podat-v1'].map(key => caches.delete(key)))
+    .then(() => self.clients.claim()));
 });
 
-// Кладём копию ответа в кэш. Ошибка кэша не должна ломать сам ответ.
-function store(request, response) {
-  const copy = response.clone();
-  caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
-  return response;
+function offlinePage() {
+  return new Response(`<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nerio недоступен</title>
+<main><h1>Не удалось открыть Nerio</h1>
+<p>Нет проверенной офлайн-копии. Подключись к интернету, чтобы открыть план.</p>
+<p>Сохранённые на этом устройстве ответы и дела не удалены.</p>
+<p><a href="/">Попробовать снова</a></p></main></html>`, {
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
 }
 
-// Сеть стартует сразу, кэш читаем, только если она подвела: на загруженном
-// компьютере он отвечает секундами и держал бы каждый файл.
-function respond(request) {
-  const cached = () => caches.match(request).catch(() => undefined);
+function fresh(request) {
+  return fetch(request, { cache: 'no-store' });
+}
+
+// Эти ответы самостоятельны: данные для открытого приложения и справочник.
+// Ни один адрес оболочки, результат входа или ответ /api не попадает сюда.
+function publicCopy(event) {
+  const { request } = event;
+  const open = () => caches.open(CACHE);
+  const cached = () => open().then(cache => cache.match(request)).catch(() => undefined);
   const network = fetch(request).then(
-    // Сервер ответил ошибкой, а прежняя копия есть — лучше она. Перенаправление
-    // не ошибка: подменив его копией, мы не пустили бы человека на новый адрес.
     async (response) => {
-      if (response.ok) return store(request, response);
+      if (response.ok) {
+        if (!response.redirected) {
+          const copy = response.clone();
+          event.waitUntil(open().then(cache => cache.put(request, copy)).catch(() => {}));
+        }
+        return response;
+      }
       if (response.type === 'opaqueredirect') return response;
       return (await cached()) ?? response;
     },
@@ -48,11 +68,28 @@ function respond(request) {
   return Promise.race([network, slow]);
 }
 
+async function referenceAsset(event) {
+  // Общий файл (например, style.css) может просить и приложение.
+  // Копия разрешена только для вкладки справочника; без клиента берём сеть.
+  const client = event.clientId && await self.clients.get(event.clientId).catch(() => null);
+  if (client && REFERENCE_PAGES.has(new URL(client.url).pathname)) return publicCopy(event);
+  return fresh(event.request);
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  // Только свои GET и не /api/: старый ответ «кто вошёл» выкинул бы человека
-  // из аккаунта, а план в общем кэше остался бы и после выхода.
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
-  event.respondWith(respond(request));
+  const { pathname, search } = url;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || pathname === '/api' || pathname.startsWith('/api/')) return;
+
+  if (request.mode === 'navigate' && APP_PAGES.has(pathname)) {
+    event.respondWith(fresh(request).catch(offlinePage));
+  } else if (!search && (REFERENCE_PAGES.has(pathname) || (pathname.startsWith('/data/') && pathname.endsWith('.json')))) {
+    event.respondWith(publicCopy(event));
+  } else if (!search && REFERENCE_ASSETS.has(pathname)) {
+    event.respondWith(referenceAsset(event));
+  } else if (pathname.startsWith('/js/') || pathname.startsWith('/css/')) {
+    // HTTP-кэш тоже не должен подставлять прежний модуль под свежий HTML.
+    event.respondWith(fresh(request));
+  }
 });
