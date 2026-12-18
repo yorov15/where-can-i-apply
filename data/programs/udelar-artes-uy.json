@@ -1,0 +1,99 @@
+{
+  "id": "udelar-artes-uy",
+  "status": "published",
+  "name": {
+    "ru": "Udelar: изобразительное искусство",
+    "orig": "Universidad de la República — Licenciatura en Artes (Instituto de Bellas Artes)"
+  },
+  "hostCountry": "UY",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Бесплатна учёба у вуза, это не стипендия на жильё и перелёт. Для зачисления иностранца требуется проживание в Уругвае и очная подача."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Para solicitar el ingreso debes estar residiendo en Uruguay y realizar la inscripción de manera presencial"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Para solicitar el ingreso debes estar residiendo en Uruguay y realizar la inscripción de manera presencial"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз не берёт плату за обучение по этому пути. Это не грант на проживание.",
+      "evidence": "Todas las carreras de grado son gratuitas"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На странице отдельно опубликованы сроки музыкальных программ: не путай их со сроками Bellas Artes (3–24 февраля).",
+      "evidence": "Entre el 3 al 24 de febrero de 2027 la Facultad de Artes"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Иностранному абитуриенту нужно жить в Уругвае и подать оригиналы лично в Bedelía факультета.",
+      "evidence": "Para solicitar el ingreso debes estar residiendo en Uruguay y realizar la inscripción de manera presencial"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-02-03",
+    "closes": "2027-02-24",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.artes.udelar.edu.uy/nuevos-estudiantes/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.artes.udelar.edu.uy/nuevos-estudiantes/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.artes.udelar.edu.uy/nuevos-estudiantes/",
+        "contentHash": "sha256:2d97a30f962e74625e1a2e6c547b408f33035360fd1f5bb801aea0c5bf486d65"
+      },
+      {
+        "url": "https://udelar.edu.uy/ingresos",
+        "contentHash": "sha256:7393d98b21f5265439a85b0bd7f081da68ccbb928add654e52825ad62f7dbc26"
+      },
+      {
+        "url": "https://udelar.edu.uy/internacionales/estudiantes-extranjeros-y-migrantes-en-la-udelar-2022/",
+        "contentHash": "sha256:6000564161c189a51b4bb55bf7718a8e64b816d7cc49ad21d76a996eee137b47"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "majors": [
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:42509c4394ced67cedf047b1504cd8cead3e572d55c03db22d57157f76f76249",
+    "schoolYears": "sha256:42509c4394ced67cedf047b1504cd8cead3e572d55c03db22d57157f76f76249",
+    "age": "sha256:42509c4394ced67cedf047b1504cd8cead3e572d55c03db22d57157f76f76249",
+    "gpa": "sha256:42509c4394ced67cedf047b1504cd8cead3e572d55c03db22d57157f76f76249",
+    "language": "sha256:42509c4394ced67cedf047b1504cd8cead3e572d55c03db22d57157f76f76249"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "unam-agronomica-ar",
+  "status": "published",
+  "name": {
+    "ru": "UNaM: агрономическая инженерия в Эльдорадо",
+    "orig": "Universidad Nacional de Misiones — Ingeniería Agronómica"
+  },
+  "hostCountry": "AR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Бесплатна учёба у вуза, это не стипендия на жильё и перелёт. Сверь документы иностранного выпускника и условия местного зачисления."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Fotocopia de DNI (primera y segunda hoja). Número de CUIL."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Fotocopia de DNI (primera y segunda hoja). Número de CUIL."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз не берёт плату за обучение по этому пути. Это не грант на проживание.",
+      "evidence": "la universidad pública es gratuita"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Выбери очную программу Ingeniería Agronómica в Эльдорадо.",
+      "evidence": "Ingeniería Agronómica"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай предварительную заявку до 15 февраля 2027. Оригиналы начинают принимать очно с 7 февраля; проверь свой срок.",
+      "evidence": "A partir del 7 de febrero de 2027"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для местной записи указаны DNI и CUIL. До подачи уточни в вузе, какие иностранные документы принимают при оформлении этих номеров.",
+      "evidence": "Fotocopia de DNI (primera y segunda hoja). Número de CUIL."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-05",
+    "closes": "2027-02-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.fcf.unam.edu.ar/preinscripcionesciclo2027/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.fcf.unam.edu.ar/preinscripcionesciclo2027/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.fcf.unam.edu.ar/preinscripcionesciclo2027/",
+        "contentHash": "sha256:c1428c00bfdb7ef46b7cb347cfe0bc68e1104dcef7e8c0e17fd2c16d130a3699"
+      },
+      {
+        "url": "https://www.unam.edu.ar/index.php/noticias?catid=66&id=1420%3Acon-m%C3%A1s-de-65-carreras%2C-la-unam-abre-las-inscripciones-para-el-ciclo-2027&view=article",
+        "contentHash": "sha256:aab25a0cd56dbaca46ed87bb9b7bc3d4c2d8c6cbe5fe4275d8f3603e047c1397"
+      },
+      {
+        "url": "https://www.fcf.unam.edu.ar/la-facultad/secretarias/academica/ingresantes/",
+        "contentHash": "sha256:9fbc7e183245bea66bee31a582f016d0e33533ea4543c4f792f2b48d2205fc81"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "majors": [
+    "engineering",
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e3a02f54aced0bb46ca9c321ba7724c910b0239a6f7e2027cf76eb74b129d85e",
+    "schoolYears": "sha256:e3a02f54aced0bb46ca9c321ba7724c910b0239a6f7e2027cf76eb74b129d85e",
+    "age": "sha256:e3a02f54aced0bb46ca9c321ba7724c910b0239a6f7e2027cf76eb74b129d85e",
+    "gpa": "sha256:e3a02f54aced0bb46ca9c321ba7724c910b0239a6f7e2027cf76eb74b129d85e",
+    "language": "sha256:e3a02f54aced0bb46ca9c321ba7724c910b0239a6f7e2027cf76eb74b129d85e"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ungs-grado-ar",
+  "status": "published",
+  "name": {
+    "ru": "UNGS: бакалавриат в Лос-Польворинес",
+    "orig": "Universidad Nacional de General Sarmiento — carreras de grado"
+  },
+  "hostCountry": "AR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Бесплатна учёба у вуза, это не стипендия на жильё и перелёт. Сверь документы иностранного выпускника и условия местного зачисления."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Las personas extranjeras que quieran estudiar en la Universidad deben contar con la convalidación de título de Escuela Media"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Las personas extranjeras que quieran estudiar en la Universidad deben contar con la convalidación de título de Escuela Media"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз не берёт плату за обучение по этому пути. Это не грант на проживание.",
+      "evidence": "una universidad nacional, pública y gratuita"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Регистрация на первый семестр 2027 идёт с 4 по 18 декабря 2026.",
+      "evidence": "al 18 de diciembre de 2026 (para iniciar la cursada el primer semestre de 2027)"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Вуз просит признание иностранного аттестата в министерстве. Для формы также указаны DNI и CUIL; проверь порядок оформления.",
+      "evidence": "Las personas extranjeras que quieran estudiar en la Universidad deben contar con la convalidación de título de Escuela Media"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-04",
+    "closes": "2026-12-18",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ungs.edu.ar/estudiar-en-la-ungs/inscripciones/ingreso-a-la-universidad",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.ungs.edu.ar/estudiar-en-la-ungs/inscripciones/ingreso-a-la-universidad",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.ungs.edu.ar/estudiar-en-la-ungs/inscripciones/ingreso-a-la-universidad",
+        "contentHash": "sha256:bfbb778cb8c1b31069fbbe318db6edb10669ebb4d7e1ab04b193bedc4cb405f7"
+      },
+      {
+        "url": "https://www.ungs.edu.ar/new/la-universidad-publica-desde-adentro",
+        "contentHash": "sha256:6422f910be16ba8d0592f06118bb303fdd7e1c89ac3c7444c7847a40be97cb22"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ab4449a6f5f36552285f76dfb61b8e8c573d9df02fb5984648508b7bf9c975a5",
+    "schoolYears": "sha256:ab4449a6f5f36552285f76dfb61b8e8c573d9df02fb5984648508b7bf9c975a5",
+    "age": "sha256:ab4449a6f5f36552285f76dfb61b8e8c573d9df02fb5984648508b7bf9c975a5",
+    "gpa": "sha256:ab4449a6f5f36552285f76dfb61b8e8c573d9df02fb5984648508b7bf9c975a5",
+    "language": "sha256:ab4449a6f5f36552285f76dfb61b8e8c573d9df02fb5984648508b7bf9c975a5"
+  }
+}
