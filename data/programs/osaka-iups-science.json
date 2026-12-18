@@ -1,0 +1,154 @@
+{
+  "id": "osaka-iups-science",
+  "status": "published",
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "natural"
+  ],
+  "name": {
+    "ru": "The University of Osaka: естественные науки IUPS, подготовка с октября 2027",
+    "orig": "The University of Osaka — International Undergraduate Program in Science (IUPS)"
+  },
+  "coverage": {
+    "tuition": false,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Подготовительный семестр платный. На полное или частичное освобождение от платы можно претендовать отдельно, гарантий нет. Стипендии после зачисления не заменяют бюджет на дорогу, жильё и подготовительный этап."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International applicants (students from outside of Japan) who have completed a standard 12-year school education curriculum of a country other than Japan."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "The applicants should have completed at least 11 years of education in a country outside Japan at institution(s) that meet standards laid down by the Japanese Ministry of Education, Culture, Sports, Science and Technology."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "students meeting at least one of the following criteria by September 30, 2027 can apply."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "(8) Certification of English Language Proficiency (9) Certification of Japanese Language Proficiency"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "Note, however, that we do not accept SAT scores."
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подготовительный этап начнётся 1 октября 2027 и продлится 6 месяцев. Четырёхлетний бакалавриат начинается 1 апреля 2028. Выбери математику, физику, химию или биологические науки.",
+      "evidence": "From October 1, 2027, to March 31, 2028 (6 months)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Зарегистрируйся и оплати взнос до 6 января 2027. Оригиналы, отправленные почтой, должны поступить до 8 января; оба срока по времени Японии.",
+      "evidence": "the application deadline is January 8, 2027, while the payment deadline is January 6, 2027"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Взнос за подачу — 26 800 иен.",
+      "evidence": "Application Fee: 26,800 JPY",
+      "fee": {
+        "amount": 26800,
+        "currency": "JPY",
+        "evidence": "Application Fee: 26,800 JPY"
+      }
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Подготовительный этап: 84 600 иен вступительного взноса и 173 400 иен обучения за полгода по тарифам 2026; к набору суммы могут измениться.",
+      "evidence": "Enrollment fee: 84,600 JPY (as of 2026) Tuition fees: 173,400 JPY for 6 months (as of 2026)"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Можно отдельно запросить освобождение от половины или всей платы. Это не гарантированная оплата бакалавриата или подготовки. Стипендии IUPS оформляют после зачисления.",
+      "evidence": "All Osaka University students are eligible to apply for a tuition fee exemption (for either half or all tuition fees)."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Эта программа не подходит для резервирования стипендии JASSO до приезда по англоязычному маршруту: обучение не полностью на английском.",
+      "evidence": "the International Undergraduate Program in Science are not eligible because the International Undergraduate Program in Science is not conducted completely in English."
+    },
+    {
+      "kind": "workaround",
+      "field": "schoolYears",
+      "ru": "11-летняя школа может подойти, если её признаёт MEXT. Спроси в приёмной до оплаты; программа отдельно перечисляет признанные подготовительные и международные маршруты.",
+      "evidence": "The applicants should have completed at least 11 years of education in a country outside Japan at institution(s) that meet standards laid down by the Japanese Ministry of Education, Culture, Sports, Science and Technology."
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Подтверди японский: JLPT N3, для биологии N2 или эквивалентная справка. На старших курсах обучение в основном по-японски.",
+      "evidence": "Level N3 (N2 in case of the Department of Biological Sciences) or higher"
+    },
+    {
+      "kind": "must",
+      "field": "exam",
+      "ru": "Подтверди английский отдельно, по вариантам в §6. SAT не принимают; проверь подходящий экзамен и предметы для своей кафедры.",
+      "evidence": "Note, however, that we do not accept SAT scores."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Понадобятся аттестат или справка о выпуске, рекомендация, эссе и переводы документов не на английском.",
+      "evidence": "All certificates and other application documents must have an English translation attached"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-01-06",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.sci.osaka-u.ac.jp/en/iups/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "The University of Osaka, School of Science"
+    }
+  },
+  "source": {
+    "url": "https://www.sci.osaka-u.ac.jp/en/iups/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.sci.osaka-u.ac.jp/en/iups/",
+        "contentHash": "sha256:7fe88a1e14d9d57904a7bccd226ae0892d7d1013513987d8cebc3afcd2eab645"
+      },
+      {
+        "url": "https://www.sci.osaka-u.ac.jp/en/iups/pdf/Application-Guidelines-for-April-2028-enrollment.pdf",
+        "contentHash": "sha256:ccfce35b85a7a693bbcf04fa9a476e6810d700d9164881675d1fb82652464b41"
+      },
+      {
+        "url": "https://www.osaka-u.ac.jp/en/campus/tuition/scholar/support",
+        "contentHash": "sha256:6e8aab90bf3bf4e6381ab963d9a3266dd41cfeb4c3c884cdf2795f490477d758"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:53b3d0aae66ad778c2434837ec6714cc68fe35d2d0a956bc54336ab837564f33",
+    "age": "sha256:53b3d0aae66ad778c2434837ec6714cc68fe35d2d0a956bc54336ab837564f33",
+    "gpa": "sha256:53b3d0aae66ad778c2434837ec6714cc68fe35d2d0a956bc54336ab837564f33"
+  }
+}
