@@ -73,7 +73,7 @@ test('известный пробник планируется только до
   for (const extra of [{ tooLate: true }, { lastDate: '2026-12-16' }]) {
     const late = plan([exam], { examPlans: { [exam.id]: extra } });
     const tasks = late.weeks.flatMap(({ tasks }) => tasks);
-    assert.ok(tasks.some(({ title }) => title === 'Сверь формат и дату экзамена'));
+    assert.ok(tasks.some(({ title }) => title === 'Сверь формат и дату: ACT'));
     assert.ok(tasks.every(({ kind }) => kind !== 'mock' && kind !== 'practice'));
   }
 });
@@ -117,5 +117,5 @@ test('явный выбор экзамена заменяет общую про�
   assert.ok(choice);
   assert.ok(mock && mock.dependsOn.includes(choice.taskId));
   assert.ok(tasks.indexOf(choice) < tasks.indexOf(mock));
-  assert.ok(!tasks.some(({ title }) => title === 'Сверь формат и дату экзамена'));
+  assert.ok(!tasks.some(({ title }) => title === 'Сверь формат и дату: ACT'));
 });

@@ -244,6 +244,10 @@ export function weekList(model, props) {
     const label = el('label', 'route-step-title', `${weekTaskTitle(task,props)} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
     label.htmlFor = check.id;
     body.append(label, dayPicker(week, task, handlers));
+    if (task.programIds?.length > 1) {
+      const names = props.route?.goals.filter(goal => task.programIds.includes(goal.id)).map(goal => shortName(goal.name));
+      if (names?.length > 1) body.append(el('p', 'route-detail', `Для: ${[...new Set(names)].join(', ')}`));
+    }
     appendPrivateDue(body, task, props.today);
     const how=step?howBlock(step):null;
     if(how)body.append(how);

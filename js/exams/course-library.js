@@ -172,14 +172,33 @@ export function applicationCourse(kind) {
   return Object.hasOwn(applicationCourses, kind) ? applicationCourses[kind] : null;
 }
 
+const onCourseScale = (course, score) => Number.isFinite(score) && course.scoreRange
+  && score >= course.scoreRange.min && score <= course.scoreRange.max
+  && Math.abs(Math.round((score - course.scoreRange.min) / course.scoreRange.step)
+    - (score - course.scoreRange.min) / course.scoreRange.step) < 1e-8;
+const scoreLabel = (test, value) => {
+  if (test === 'JLPT') return `N${6 - value}`;
+  if (test === 'GOETHE') return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][value - 1];
+  if (test === 'TESTDAF') return `TDN ${value}`;
+  return String(value).replace('.', ',');
+};
+
+export function learningContext(course, { test, current, target, recommended, recent } = {}) {
+  if (!course || !test || !onCourseScale(course, target)) return '';
+  const aim = scoreLabel(test, target);
+  const weak = Object.entries(recent?.parts ?? {}).filter(([, score]) => Number.isFinite(score)).sort((a,b) => a[1] - b[1])[0]?.[0];
+  const focus = weak && course.modules.find(({ part }) => weak === part)?.title;
+  const source = recommended ? 'ориентир программы' : 'порог программы';
+  if (onCourseScale(course, current)) return `${course.name}: ${recent ? 'пробник' : 'указанный балл'} ${scoreLabel(test, current)} → ${source} ${aim}.${focus ? ` Сначала: ${focus[0].toLowerCase() + focus.slice(1)}.` : ''}`;
+  return `${course.name}: ${source} ${aim}. Сначала определи стартовый результат по пробным заданиям.`;
+}
+
 export function mockAdvice(course, { target, current, parts, recent, tooLate, knownCertificate = false } = {}) {
   if (tooLate) return 'Не спеши оплачивать экзамен: проверь, успеет ли результат, доступна ли разрешённая программой замена или следующий набор.';
   const least = recent?.parts && Object.entries(recent.parts).filter(([, score]) => Number.isFinite(score)).sort((a, b) => a[1] - b[1])[0]?.[0];
   const focus = least && course.modules.find(({ part }) => part === least);
   // Например, 180 баллов HSK нельзя сравнивать с отметкой уровня 5.
-  const range = course.scoreRange;
-  const onScale = (score) => Number.isFinite(score) && range && score >= range.min && score <= range.max;
-  if (!onScale(target) || !onScale(current)) return `${course.checkpoint.check} Если не получилось: ${course.checkpoint.retry}`;
+  if (!onCourseScale(course, target) || !onCourseScale(course, current)) return `${course.checkpoint.check} Если не получилось: ${course.checkpoint.retry}`;
   if (current < target) return [
     knownCertificate ? 'Текущий сертификат ниже цели.' : 'Результат пробы ниже цели.',
     focus ? `${focus.title}.` : null, course.checkpoint.retry,

@@ -13,14 +13,18 @@ export function weekKey(day) {
 export function buildStudyPlan({ steps, tracks, plans, state, today }) {
   const start = mondayOf(state.studyStarted && state.studyStarted<=today ? state.studyStarted : today);
   const current = mondayOf(today);
-  const active = steps.filter(step => !step.done && step.target?.test && tracks[step.track]?.weekTemplates?.length && !plans[step.id]?.historicalScale)
+  const active = steps.filter(step => !step.done && step.target?.test && plans[step.id] && tracks[step.track] && !plans[step.id].historicalScale)
     .map(step => {
       const plan=plans[step.id], track=tracks[step.track];
       const end=plan.booked && !plan.pastBooking && (!plan.lastDate || plan.booked<=plan.lastDate) ? plan.booked : plan.lastDate;
       const parts=Object.entries(plan.recent?.parts ?? {}).filter(([,score]) => Number.isFinite(score));
       const weak=parts.sort((a,b) => a[1]-b[1])[0]?.[0] ?? null;
-      return { step, plan, track, end, weak, course: examCourse(step) };
-    }).filter(item => !item.plan.expired && (!item.end || item.end>=today));
+      const course = examCourse(step);
+      const templates = track.weekTemplates?.length ? track.weekTemplates : course?.modules
+        .filter(({ only }) => only !== 'optional')
+        .map(({ part, id, title, source }) => ({ id, part, title, url: source.url }));
+      return { step, plan, track, end, weak, course, templates };
+    }).filter(item => item.templates?.length && !item.plan.expired && (!item.end || item.end>=today));
   if (!active.length) return { weeks:[], active:[], minutes:state.hoursPerWeek*60 };
   const end = active.map(item => item.end ?? shift(current,6)).sort().at(-1);
   const minutes=state.hoursPerWeek*60;
@@ -30,26 +34,28 @@ export function buildStudyPlan({ steps, tracks, plans, state, today }) {
     if (!exams.length) continue;
     const key=weekKey(day), candidates=[];
     for (const item of exams) {
-      const { plan,track,weak,course }=item;
-      const mock=index%3===0 || (day===current && plan.current==null);
+      const { plan,track,weak,course,templates }=item;
+      const low = Number.isFinite(plan.current) && plan.target != null && plan.current < plan.target;
+      const mock = (index%3===0 && !(day===current && low)) || (day===current && plan.current==null);
       const mockSource=course?.checkpoint;
       if (mock) candidates.push({ code:plan.code, test:plan.test, template:'mock', kind:'mock',
         title:mockSource?.title ?? `Поработать с пробником ${track.name}`, url:mockSource?.source.url ?? track.practice?.url,
         ...(mockSource ? { moduleId: 'mock', estimateMinutes: mockSource.minutes } : {}), weight:2 });
-      track.weekTemplates.forEach((template,rank) => {
+      templates.forEach((template,rank) => {
         const module=course?.modules.find(item => item.part===template.part);
         candidates.push({ ...template, rank, code:plan.code, test:plan.test, template:template.id, kind:'practice',
           ...(module ? { title:module.title, url:module.source.url, moduleId:module.id, estimateMinutes:module.minutes } : {}),
-          weight:template.part===weak ? 2:1 });
+          firstFocus: day===current && low && template.part===weak, weight:template.part===weak ? 2:1 });
       });
     }
     // Rotate parts between weeks while preserving the scheduled mock sessions.
     const mocks=candidates.filter(item => item.kind==='mock').slice(0,4);
     const exercises=candidates.filter(item => item.kind!=='mock').sort((a,b)=>a.rank-b.rank);
     const offset=((index-1)*4)%exercises.length;
-    const rotated=[...exercises.slice(offset),...exercises.slice(0,offset)];
+    const rotated=[...exercises.slice(offset),...exercises.slice(0,offset)]
+      .sort((a,b) => Number(Boolean(b.firstFocus)) - Number(Boolean(a.firstFocus)));
     const selected=[...mocks,...rotated.slice(0,4-mocks.length)];
-    while (selected.length<3 && exercises.length) selected.push({ ...exercises[selected.length%exercises.length], template:`${exercises[selected.length%exercises.length].template}-review`, title:'Разобрать ошибки предыдущих заданий' });
+    while (selected.length<3 && exercises.length) selected.push({ ...exercises[selected.length%exercises.length], template:`${exercises[selected.length%exercises.length].template}-review`, title:`Разбери ошибки после занятия: ${exercises[selected.length%exercises.length].title}` });
     const totalWeight=selected.reduce((sum,item) => sum+item.weight,0);
     let remaining=minutes;
     const tasks=selected.map((item,i) => {
