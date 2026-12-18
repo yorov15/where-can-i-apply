@@ -96,3 +96,24 @@ test('испорченная циклическая зависимость не 
     { taskId: 'free', dependsOn: ['old-completed-key'] }];
   assert.deepEqual(orderWeekTasks(tasks).map(({ taskId }) => taskId), ['free', 'loop-a', 'loop-b']);
 });
+
+test('реальный срок раньше необязательного пробника; зависимость не задерживает конкурирующую заявку', () => {
+  const x = [
+    { taskId: 'mock', priorityDate: '2027-05-01', checkpointKind: 'exam' },
+    { taskId: 'later-apply', actionDue: '2027-05-04', priorityDate: '2027-05-04', dependsOn: ['choice'] },
+    { taskId: 'earlier-apply', actionDue: '2027-05-02', priorityDate: '2027-05-02' },
+    { taskId: 'choice', priorityDate: '2027-05-03' },
+  ];
+  assert.deepEqual(orderWeekTasks(x).map(({ taskId }) => taskId), ['earlier-apply', 'choice', 'later-apply', 'mock']);
+  assert.equal(x[3].actionDue, undefined);
+});
+
+test('уменьшение часов не скрывает зачтённую работу и не добавляет сверх неё новых минут', () => {
+  const today = '2027-04-26';
+  const state = setStudyHours(setGoals(loadRouteState(), ['auca']), 2);
+  state.weekPlan['2027-W17'] = [{ taskId: 'early-completed', title: 'Готовый табель', minutes: 140, done: true }];
+  const { weekly } = weekAt(['auca'], today, state);
+  assert.equal(weekly.week.budget, 120);
+  assert.equal(weekly.week.minutes, 140);
+  assert.deepEqual(weekly.week.tasks.map(({ taskId }) => taskId), ['early-completed']);
+});

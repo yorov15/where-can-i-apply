@@ -323,6 +323,32 @@ function renderPlan(root, props) {
     cols.append(side);
   } else main.append(link('Выбрать программу', '#programs'));
 
+  if (personal) {
+    const urgent = personal.warnings.filter(({ code, actionDue }) => code === 'application-capacity' && actionDue && actionDue <= personal.week.end);
+    for (const warning of urgent) {
+      const name = personal.goals.find(({ id }) => id === warning.goalId)?.name.split(' — ')[0];
+      const row = el('p', 'route-warn', `Срок подачи${name ? ` в ${name}` : ''}: ${formatDate(warning.actionDue)}. ${warning.text}`);
+      if (warning.goalId) row.append(' ', link('Открыть условия подачи', `#program/${encodeURIComponent(warning.goalId)}`));
+      main.append(row);
+    }
+    const notices = personal.warnings.filter(({ code }) => code === 'language-readiness');
+    if (notices.length) {
+      const box = el('section', 'route-week');
+      box.dataset.languageCheck = '';
+      box.append(el('h3', 'route-phase-title', 'Язык обучения и подача'));
+      for (const notice of notices) {
+        const goal = personal.goals.find(({ id }) => id === notice.goalId);
+        const title = goal?.name.split(' — ')[0];
+        const row = el('div', 'route-week-item');
+        if (title) row.append(el('p', 'route-step-title', title));
+        row.append(el('p', notice.checkBeforeFiling ? 'route-warn' : 'route-detail', notice.text));
+        for (const source of notice.notes) row.append(el('p', 'route-detail', source));
+        if (notice.url) row.append(link('Условия программы', notice.url));
+        box.append(row);
+      }
+      main.append(box);
+    }
+  }
   // Ниже первого экрана: неделя, уровень и даты. Их дом — «Мой план», задача 0019.
   const more = el('div', 'home-more');
   if (model.week?.tasks.length) {
@@ -336,6 +362,7 @@ function renderPlan(root, props) {
   }
   if (personal) {
     for (const warning of personal.warnings) {
+      if (warning.code === 'language-readiness' || warning.code === 'application-capacity' && warning.actionDue && warning.actionDue <= personal.week.end) continue;
       const name = personal.goals.find((goal) => goal.id === warning.goalId)?.name.split(' — ')[0];
       main.append(el('p', 'route-warn', name ? `${name}: ${warning.text}` : warning.text));
     }

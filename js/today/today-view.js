@@ -11,6 +11,7 @@ import { pendingPractice } from '../portfolio/portfolio-learning.js';
 import { howBlock } from '../route/route-view.js';
 import { countryName } from '../lib/countries.js';
 import { DAYS, weekDates } from '../nero/mentor-view.js';
+import { scopedHskProgress } from '../route/language-readiness.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const shortName = (name) => String(name ?? '').split(' — ')[0];
@@ -37,7 +38,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
 
   // Уровень — только там, где известны и текущий балл, и нужный: иначе
   // «5.0 → ?» выглядит как обещание, которого у нас нет.
-  const levels = (study?.active ?? []).map(({ plan, track }) => ({
+  const levels = (study?.active ?? []).map(({ plan, track, step }) => ({
     code: plan.code,
     name: track.name,
     test: plan.test,
@@ -47,6 +48,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
     lastDate: plan.lastDate,
     daysLeft: plan.daysLeft,
     expectedDeadline: plan.expectedDeadline,
+    scoped: scopedHskProgress(weekly?.personalPlan?.warnings ?? [], step?.programIds, plan.test, plan.current),
   }));
 
   const applications = (route?.goals ?? []).map(goal => {
@@ -58,8 +60,10 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
   // Когда в плане недели пусто, «Сегодня» не должен говорить «дел нет»:
   // у цели есть дела со сроками (документы, деньги, вопросы вузу), просто
   // ни одно не попало в неделю. Показываем три ближайших по сроку.
+  const openGoals = (route?.goals ?? []).filter(({ id, deadline }) => deadline?.state !== 'closed' && !isSent(statusOf(routeState, id).status));
   const byDue = (route?.steps ?? [])
-    .filter(step => !step.done && step.kind !== 'apply' && isTask(step))
+    .filter(step => !step.done && step.kind !== 'apply' && isTask(step)
+      && (!step.programIds || openGoals.some(({ id }) => isTaskForGoal(step, id))))
     .map((step, order) => ({ step, order }))
     .sort((a, b) => (a.step.due ?? '9999').localeCompare(b.step.due ?? '9999') || a.order - b.order)
     .map(item => item.step);
@@ -176,6 +180,9 @@ export function nowCard(model, props) {
   card.append(el('h3', 'today-now-title', weekTaskTitle(next, props)));
   if (next.minutes > 0) card.append(el('p', 'route-detail', `${next.minutes} мин из плана недели`));
   appendPrivateDue(card, next, props.today);
+  if (next.checkpointKind === 'apply' && next.officialDue && next.actionDue) {
+    card.append(el('p', 'route-detail', `Срок подачи: ${formatDate(next.actionDue)}`));
+  }
   if (next.examBeforeApplyFor?.length) {
     card.append(el('p', 'route-detail', 'Сначала выбери экзамен: принимаемый результат входит в комплект заявки.'));
     if (next.priorityDate && next.priorityKind !== 'application-target') {
@@ -272,14 +279,16 @@ export function levelBlock(model) {
   for (const level of model.levels) {
     const row = el('p', 'today-level');
     row.dataset.level = level.code;
-    if (level.current != null && level.target != null) {
+    if (level.scoped) {
+      row.append(el('strong', null, level.scoped));
+    } else if (level.current != null && level.target != null) {
       row.append(el('strong', null, `${level.test}: ${level.current} → ${level.target}`));
     } else if (level.target != null) {
       row.append(el('strong', null, `${level.test}: ${level.recommended ? 'рекомендуют' : 'нужно'} ${level.target}`), ' · текущий балл не указан');
     } else {
       row.append(el('strong', null, `${level.test}`), ' · нужный балл программа не называет');
     }
-    if (level.current != null && level.target != null && level.recommended) row.append(` · ${level.target} — рекомендация вуза`);
+    if (!level.scoped && level.current != null && level.target != null && level.recommended) row.append(` · ${level.target} — рекомендация вуза`);
     if (level.daysLeft != null) row.append(` · на сдачу ${level.daysLeft} ${plural(level.daysLeft, 'день', 'дня', 'дней')}`);
     box.append(row);
   }

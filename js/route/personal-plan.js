@@ -7,7 +7,8 @@ import { applicationActions } from '../application/application.js';
 import { evaluate } from '../catalog/verdict.js';
 import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { applicationForm, orderWeekTasks } from './week-priority.js';
+import { applicationForm, examRelevantBeforeFiling, orderWeekTasks } from './week-priority.js';
+import { languageNotice, scopedHskProgress } from './language-readiness.js';
 import { distinguishWeekTitles, documentTitle, schoolTranscriptRequest, shortGoal } from './week-task-copy.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -64,7 +65,7 @@ function identifyGoals({ route, programs, profile, today, routeState, budgetUsd,
     const sent = isSent(status);
     const block = verdict?.reasons.some(({ field, status }) => status === 'fail' && BLOCKS.has(field));
     const fee = feeOf({ textConditions: conditions[goal.id], feeWaiver: pages[goal.id]?.feeWaiver });
-    const blocked = goal.deadline.state === 'closed' || block;
+    const blocked = goal.deadline.state === 'closed' || Boolean(goal.deadline.closes && goal.deadline.closes < today) || block;
     return { ...goal, program, index, status, sent, blocked, verdict, fee,
       budget: feeStatus(fee, budgetUsd), role: null,
       reason: sent ? 'Заявка уже отправлена.' : blocked ? 'На этот цикл не планируем подачу. Сверь причину в карточке программы.' : '' };
@@ -121,7 +122,7 @@ function makeWeeks(today, goals, budget) {
   const last = goals.filter((goal) => !goal.sent && !goal.blocked && goal.deadline.closes)
     .map((goal) => goal.deadline.closes).sort().at(-1) ?? today;
   const weeks = [];
-  for (let start = mondayOf(today); start <= last && weeks.length < MAX_WEEKS; start = shift(start, 7)) {
+  for (let start = mondayOf(today); start <= pickLater(today, last) && weeks.length < MAX_WEEKS; start = shift(start, 7)) {
     weeks.push({ key: weekKey(start), start, end: shift(start, 6), budget, minutes: 0, tasks: [] });
   }
   return weeks;
@@ -191,6 +192,14 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   const courses = new Map();
   const warnings = [];
   const applyWarnings = new Set();
+  for (const goal of active) {
+    const notice = goal.program && profile && languageNotice({ goalId: goal.id, rule: goal.program.eligibility?.language,
+      verdict: goal.verdict, profile, conditions: conditions[goal.id], page: pages[goal.id] });
+    if (notice) {
+      warnings.push(notice);
+      if (notice.checkBeforeFiling) applyWarnings.add(goal.id);
+    }
+  }
   const knownFees = active.filter((goal) => ['within-fee-only', 'over'].includes(goal.budget) && goal.fee?.currency === 'USD');
   if (budgetUsd != null && knownFees.reduce((sum, goal) => sum + goal.fee.amount, 0) > budgetUsd) {
     warnings.push({ code: 'budget-plan-over', text: 'Известные взносы вместе превышают твой бюджет. Сравни цели прежде, чем платить.' });
@@ -215,7 +224,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     return !step.done && step.kind === 'test' && isTask(step) && (exam?.tooLate
       || (exam?.lastDate && exam.lastDate < today)
       || (step.dueKind === 'exam-plan' && step.due && step.due < today));
-  }).flatMap((step) => step.taskProgramIds ?? step.programIds ?? []));
+  }).flatMap((step) => active.filter(({ id, program }) => isTaskForGoal(step, id)
+    && examRelevantBeforeFiling(step, id, program, conditions[id])).map(({ id }) => id)));
 
   const choiceTasks = new Map();
   const examNeeded = new Set();
@@ -239,6 +249,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       const taskId = `plan:${week.key}:choice:${step.id}`;
       const candidate = { taskId, title, kind: 'action', checkpointKind: 'exam-choice', minutes: 15, done: false,
         programIds: goalIds, examBeforeApplyFor: goalIds, priorityDate,
+        ...(step.dueKind === 'booked' && priorityDate === step.due ? { actionDue: step.due } : {}),
         priorityKind: step.due && priorityDate === step.due ? (step.dueKind === 'booked' ? 'booking' : 'exam-estimate') : 'application-target',
         plannedBy: pickEarlier(bound, week.end),
         hint: 'Определи, какой из принимаемых результатов приложишь к заявке. Если результат уже есть, сверь его с требованиями.',
@@ -251,7 +262,9 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
   const choicesFor = (ids) => [...choiceTasks.values()].filter(({ goalIds }) => ids.some((id) => goalIds.includes(id)));
 
-  for (const goal of goals) {
+  const filing = [...goals].sort((a, b) => compareDate(a.deadline.confidence === 'confirmed' && !a.blocked && !a.sent ? a.deadline.closes : null,
+    b.deadline.confidence === 'confirmed' && !b.blocked && !b.sent ? b.deadline.closes : null));
+  for (const goal of filing) {
     if (goal.budget) warnings.push({ code: `budget-${goal.budget}`, goalId: goal.id, text: BUDGET_TEXT[goal.budget] });
     if (goal.blocked && !goal.sent) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
     if (!goal.sent && !goal.blocked && lateTest.has(goal.id)) warnings.push({ code: 'exam-too-late', goalId: goal.id,
@@ -282,11 +295,13 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       title: conditional ? 'Сверь, получится ли подать заявку' : 'Проверь комплект и подай заявку',
       applicationGoalId: goal.id,
       kind: 'action', checkpointKind: 'apply', minutes: 20, done: false, programIds: [goal.id], plannedBy: closes, priorityDate: closes,
+      ...(official ? { actionDue: closes } : {}),
       ...(dependsOn.length ? { dependsOn } : {}),
       officialDue: official, hint: conditional ? 'Сверь цикл, комплект и ограничения. Не отправляй, пока они не прояснились.'
         : 'Открой официальный канал, проверь обязательные материалы и сохрани подтверждение отправки.',
       url: safeHttpUrl(step?.links?.[0]?.url) }, week === current ? old : [], closes)) {
-      warnings.push({ code: 'application-capacity', goalId: goal.id, text: 'Не хватило места для проверки подачи. Пересмотри список целей и свободное время.' });
+      warnings.push({ code: 'application-capacity', goalId: goal.id, ...(official ? { actionDue: closes } : {}),
+        text: 'Не хватило времени на проверку заявки. Открой условия подачи сейчас и проверь, что можно отправить вовремя.' });
     }
   }
 
@@ -303,8 +318,10 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       const resource = safeHttpUrl(task.url);
       const courseId = createCourse(courses, { id: `course:${step.id}`, kind: 'exam', title: `Подготовься к ${track.name}`,
         goalIds: programIds, library });
-      const progress = library && learningContext(library, plan);
-      const advice = library && mockAdvice(library, { ...plan, parts: plan.partsUnknown || step.target?.perPart, knownCertificate: !plan.recent });
+      const scoped = scopedHskProgress(warnings, programIds, plan.test, plan.current);
+      const progress = scoped ?? (library && learningContext(library, plan));
+      const advice = scoped ? 'Разбери ошибки в одном разделе и повтори его в том же формате.'
+        : library && mockAdvice(library, { ...plan, parts: plan.partsUnknown || step.target?.perPart, knownCertificate: !plan.recent });
       const choice = choiceTasks.get(step.id);
       if (choice && choice.week.start > week.start) continue;
       const candidate = { ...task, taskId: task.id, kind: task.kind,
@@ -405,7 +422,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     }, week === current ? old : [], lastAllowed));
     if (placed && kind === 'exam' && library && !exam?.certifiedTargetMet && !exam?.expired && !exam?.tooLate
         && (!exam?.lastDate || exam.lastDate >= today)) {
-      const advice = mockAdvice(library, { ...examInfo, parts: examInfo.partsUnknown || step.target?.perPart || step.target?.parts,
+      const adviceForLevel = scopedHskProgress(warnings, goalIds, examInfo.test ?? step.target?.test, examInfo.current);
+      const advice = adviceForLevel ? 'Разбери ошибки в одном разделе и повтори его в том же формате.' : mockAdvice(library, { ...examInfo, parts: examInfo.partsUnknown || step.target?.perPart || step.target?.parts,
         knownCertificate: !examInfo.recent });
       const bound = [due, exam?.booked >= today && exam.booked, exam?.lastDate, step.due].filter(Boolean).sort()[0];
       // Без подтверждённой даты не строим месяцы занятий: показываем шаг на этой неделе.
@@ -423,7 +441,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
           done: false, courseId, moduleId, programIds: goalIds, plannedBy: pickEarlier(bound, week.end), priorityDate: bound,
           ...(examChoice ? { dependsOn: [examChoice.taskId] } : {}),
           url: practice.source.url,
-          hint: [progress, moduleId === 'mock' ? `Начни с одного раздела, если времени мало. ${advice}`
+          hint: [adviceForLevel ?? progress, moduleId === 'mock' ? `Начни с одного раздела, если времени мало. ${advice}`
             : 'Пройди часть модуля за отведённое время. Оставшееся можно продолжить позже.'].filter(Boolean).join(' ') } });
       }
     }
@@ -436,10 +454,15 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const row of practiceRows.filter((item) => firstPractice.get(item.week) !== item)) addTask(row.week, row.task, row.week === current ? old : [], row.latest);
 
   for (const week of weeks) {
-    for (const task of week.tasks) if (task.checkpointKind === 'apply' && task.programIds.some((id) => applyWarnings.has(id))) {
-      task.title = 'Сверь, получится ли подать заявку';
-      delete task.routeId;
-      task.hint = 'Проверь срок, обязательные дела и расходы. Не отмечай подачу, пока она не подтверждена.';
+    for (const task of week.tasks) {
+      if (task.done || task.checkpointKind !== 'apply') continue;
+      if (task.programIds.some((id) => applyWarnings.has(id))) {
+        task.title = 'Сверь, получится ли подать заявку';
+        delete task.routeId;
+        task.hint = 'Проверь срок, обязательные дела и расходы. Не отмечай подачу, пока она не подтверждена.';
+      }
+      const name = shortGoal(byId.get(task.applicationGoalId));
+      if (name) task.title = `${task.title}: ${name}`;
     }
     distinguishWeekTitles(week.tasks, byId, tasksById);
     week.tasks = orderWeekTasks(week.tasks);
