@@ -1,0 +1,101 @@
+{
+  "id": "icu-peace-bell",
+  "name": {
+    "ru": "ICU: стипендия Peace Bell на английском ELBA",
+    "orig": "International Christian University — ICU Peace Bell Scholarship, September ELBA"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает вступительный взнос, плату за обучение, инфраструктуру и место в общежитии с сентября по июнь. Можно получать четыре года при сохранении условий стипендии. За июль и август, питание и другие расходы платишь отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "enrollment Regular Nationality Any"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "expected to graduate by the time of enrollment to ICU"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "До 14 стипендиатов по всем маршрутам ICU. В покрытие входит проживание в общежитии, кроме июля и августа; ежемесячной выплаты нет.",
+      "evidence": "Expected number of recipients: 14 Scholarship Amount: Matriculation fee, dormitory admission fee, annual tuition and facilities fee, and annual on-campus dormitory fees (excluding July and August) for the four years (if a scholar is qualified on a continuous basis)."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подача на осень 2027 из-за рубежа: 6–14 января или 15–25 февраля, последний срок 23:59 по Японии. Помимо заявки ELBA подай отдельную заявку Gaxi.",
+      "evidence": "00 Feb. 15, 2027 (JST) to 23:59 Feb.25, 2027 (JST)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Оценивают финансовое положение семьи. Подготовь подтверждения дохода и следуй инструкциям именно для Peace Bell, а не для University of Tomorrow.",
+      "evidence": "Q2 My parents live abroad and cannot obtain an income certificate"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-02-15",
+    "closes": "2027-02-25",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.icu.ac.jp/en/admissions/finance/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "International Christian University"
+    }
+  },
+  "majors": [
+    "humanities",
+    "social",
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
+    "schoolYears": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
+    "age": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
+    "gpa": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
+    "language": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.icu.ac.jp/en/admissions/finance/",
+    "pages": [
+      {
+        "url": "https://www.icu.ac.jp/en/admissions/finance/",
+        "contentHash": "sha256:ff1100d33e41a381b067dc30fb9e84c6e3645b27dc459788e5d6866141b8ab2e"
+      },
+      {
+        "url": "https://www.icu.ac.jp/en/admissions/finance/images/PBS_UofT_ELBA9_Guide.pdf",
+        "contentHash": "sha256:cd05562f56c073933518e2d6896d00faf5d9eaf12c6aad7714a5ab5ae7c87568"
+      },
+      {
+        "url": "https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/",
+        "contentHash": "sha256:a7382c014600be3c3218ecb38f9d17d0ede96a6d50b51408291cce4044ef5dc5"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

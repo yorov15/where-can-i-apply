@@ -1,0 +1,101 @@
+{
+  "id": "tcu-full-tuition-merit",
+  "name": {
+    "ru": "Tokyo City University: льгота для лучших иностранных поступающих",
+    "orig": "Tokyo City University — International Entrance Merit Scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Лучшим кандидатам на специальном конкурсе снимают всю плату за обучение, как правило, до четырёх лет. Стандартная скидка для иностранцев 30% не равна этой льготе. Набор 2027 закрыт."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "日本国以外の国籍を有し"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027年3月31日までに修了あるいは取得すること"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "notMeasured": true,
+      "evidence": "340点以上（400点満点）を取得【必須】"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полное освобождение: верхняя категория для лучших результатов на факультете, при статусе Student или перспективе его получить.",
+      "evidence": "私費外国人留学生（在留資格「留学」を有する者、または取得見込みの者）かつ各学部・学環の成績上位者を対象とした「特待生制度」があります。特待生は、1年次から原則として 最長4年間の授業料が全額免除"
+    },
+    {
+      "kind": "must",
+      "field": "exam",
+      "ru": "Требовалось минимум 340 из 400 за чтение и аудирование EJU по японскому в опубликованные сессии.",
+      "evidence": "2025年11月または2026年6月実施回を受験し、日本語（読解、聴解、聴読解） 340点以上（400点満点）を取得【必須】"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "На поступление в 2027 подача закрылась 13 октября 2026 в 17:00 по Японии; очный экзамен был 5 декабря в Setagaya. Новая подача на этот конкурс не объявлена.",
+      "evidence": "10月6日（火）9:00〜10月13日（火）17:00 ▼ 試験日 12月5日（土） 試験場 【世田谷キャンパス】"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-06",
+    "closes": "2026-10-13",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.comm.tcu.ac.jp/nyushi/exam/mod/foreign_student/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Tokyo City University"
+    }
+  },
+  "majors": [
+    "engineering",
+    "cs",
+    "natural",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a739316e9503414a1853ae232e83b4af44a0e4cf64cda7798d74048fd4913fb8",
+    "schoolYears": "sha256:a739316e9503414a1853ae232e83b4af44a0e4cf64cda7798d74048fd4913fb8",
+    "age": "sha256:a739316e9503414a1853ae232e83b4af44a0e4cf64cda7798d74048fd4913fb8",
+    "gpa": "sha256:a739316e9503414a1853ae232e83b4af44a0e4cf64cda7798d74048fd4913fb8",
+    "language": "sha256:a739316e9503414a1853ae232e83b4af44a0e4cf64cda7798d74048fd4913fb8"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.comm.tcu.ac.jp/nyushi/exam/mod/foreign_student/",
+    "pages": [
+      {
+        "url": "https://www.comm.tcu.ac.jp/nyushi/exam/mod/foreign_student/",
+        "contentHash": "sha256:79dae93dd1fe5a875176ed9ce1fe9a960684385b40b82e77dc9d2507a216671e"
+      },
+      {
+        "url": "https://www.comm.tcu.ac.jp/nyushi/scholarship/",
+        "contentHash": "sha256:365b0cf66b051fb52b188d7c20371f9752f362509d240f3890f6c2cd97f8b24a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

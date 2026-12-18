@@ -1,0 +1,108 @@
+{
+  "id": "doshisha-japanese-category-s",
+  "name": {
+    "ru": "Doshisha: стипендия S на японскоязычный бакалавриат",
+    "orig": "Doshisha University — Japanese-Taught Degree, Merit Scholarship Category S"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Высшая категория S равна полной плате за обучение. Первое назначение на два года, затем возможны продление на обычный срок программы и изменение размера по успеваемости. Набор 2027 по этому маршруту закрыт."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "外国籍を有し、以下の3項目を満たす者。"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027年3月末日までに修了見込みの者"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Категория S равна полной плате за соответствующий курс. Прочие обязательные сборы и жизнь не включены.",
+      "evidence": "入学年度ごとの各年次に 応じた授業料相当額"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "После двух лет вуз пересматривает решение. Сумма может уменьшиться; продление зависит от оценок и числа зачётных единиц.",
+      "evidence": "時から2年とし、一定の成績基準を満たす学生については標準修業年限を上限に更新することができます。更新時には、在学中の成績によって受給区分が変動することがあります。"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Японскоязычный набор I/II 2027 закрыт: последние документы принимали по почте до 16 ноября 2026, 17:00 по Японии. Это не англоязычный ILA, у которого отдельные сроки.",
+      "evidence": "出願受付期間 2026年11月2日（月）～2026年11月16日（月）17時（日本時間）"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-02",
+    "closes": "2026-11-16",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://intad.doshisha.ac.jp/intad/japanese_program/guide_entrance_exam.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Doshisha University"
+    }
+  },
+  "majors": [
+    "humanities",
+    "social",
+    "business",
+    "engineering",
+    "natural",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:0cc1e3efdac3bd8ef7f3dd6e7ba5a1f9c57374b257cab4def87f9493f55d168f",
+    "schoolYears": "sha256:0cc1e3efdac3bd8ef7f3dd6e7ba5a1f9c57374b257cab4def87f9493f55d168f",
+    "age": "sha256:0cc1e3efdac3bd8ef7f3dd6e7ba5a1f9c57374b257cab4def87f9493f55d168f",
+    "gpa": "sha256:0cc1e3efdac3bd8ef7f3dd6e7ba5a1f9c57374b257cab4def87f9493f55d168f",
+    "language": "sha256:0cc1e3efdac3bd8ef7f3dd6e7ba5a1f9c57374b257cab4def87f9493f55d168f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://intad.doshisha.ac.jp/intad/japanese_program/guide_entrance_exam.html",
+    "pages": [
+      {
+        "url": "https://intad.doshisha.ac.jp/intad/japanese_program/guide_entrance_exam.html",
+        "contentHash": "sha256:3bbb38d3f2873f0ec17f439623c94fde32d0f9a001cb3b31cd82fdd01182ad38"
+      },
+      {
+        "url": "https://intad.doshisha.ac.jp/files/ois/page/2027_youkou.pdf",
+        "contentHash": "sha256:3112e445255d6f0b72b4cc11b628475eb5d3fef7fdb47d4335ed6dab5330e8fe"
+      },
+      {
+        "url": "https://ois.doshisha.ac.jp/ois/scholarships/merit.html",
+        "contentHash": "sha256:95392c7184474cd0d46d6efed85a3f7e8c3e02da2e272961a15792da57d6efa9"
+      },
+      {
+        "url": "https://ois.doshisha.ac.jp/ois/attach/page/EXCHANGE_STUDENT-PAGE-JA-61/171063/file/merit2025_1.pdf",
+        "contentHash": "sha256:146b019db8bd7da1f02f297e085552431677b8c571c305e70c1350602229399e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

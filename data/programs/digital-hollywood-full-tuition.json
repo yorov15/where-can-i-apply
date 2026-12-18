@@ -1,0 +1,104 @@
+{
+  "id": "digital-hollywood-full-tuition",
+  "name": {
+    "ru": "Digital Hollywood: полное освобождение, тип 1",
+    "orig": "Digital Hollywood University — Scholarship Exam, Type 1"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Тип 1 снимает всю плату за обучение, 1 040 000 JPY в год, максимум на четыре года. Другие сборы и проживание остаются. До февраля доступен только отбор для живущих в Японии."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "入学後に在留資格「留学」を取得もしくは更新できる外国籍の者。"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027年3月までにこれに該当する見込みの者"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "日本語能力試験（JLPT）N2以上 日本留学試験（EJU：日本語［記述除く］）220点以上"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "У типа 1 полная льгота до четырёх лет. Не путай с соседним конкурсом, по которому после первого курса снимают только половину.",
+      "evidence": "授業料全額 （104万円） 最大4年間免除"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Документы второго внутреннего раунда должны поступить до 24 февраля 2027; заявление из-за рубежа на него не принимают.",
+      "evidence": "特待生選考 2026年 9月1日 火 2027年 2月24日 水 ! 郵送・窓口持込ともに必着"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Отдельный зарубежный стипендиальный отбор 2027 закрыт 18 ноября 2026. Открытый обычный набор не даёт нового срока для этой льготы.",
+      "evidence": "特待生選考 2026年 9月1日 火 2026年 11月18日 水"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Из языковых подтверждений подходят, например, JLPT N2 или EJU по японскому от 220 без письменной части. См. полный список условий в руководстве.",
+      "evidence": "日本語能力試験（JLPT）N2以上 日本留学試験（EJU：日本語［記述除く］）220点以上"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-09-01",
+    "closes": "2027-02-24",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.dhw.ac.jp/wp/wp-content/uploads/2026/07/dhu_international_students_2027_v2.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Digital Hollywood University"
+    }
+  },
+  "majors": [
+    "arts",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:9fe8c25882a2aa14de86086acae38634fda0ecb0a500670df1bf86d293ca3b3f",
+    "schoolYears": "sha256:9fe8c25882a2aa14de86086acae38634fda0ecb0a500670df1bf86d293ca3b3f",
+    "age": "sha256:9fe8c25882a2aa14de86086acae38634fda0ecb0a500670df1bf86d293ca3b3f",
+    "gpa": "sha256:9fe8c25882a2aa14de86086acae38634fda0ecb0a500670df1bf86d293ca3b3f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.dhw.ac.jp/wp/wp-content/uploads/2026/07/dhu_international_students_2027_v2.pdf",
+    "pages": [
+      {
+        "url": "https://www.dhw.ac.jp/wp/wp-content/uploads/2026/07/dhu_international_students_2027_v2.pdf",
+        "contentHash": "sha256:9cafb77550aff6d1227f1a0c7b23da121c150459fd8239b8c14cc7e6557aec70"
+      },
+      {
+        "url": "https://www.dhw.ac.jp/en/admissions/",
+        "contentHash": "sha256:41c92d8086af5004711608677ad016abfd2ff09c090a37d1626f3797779705db"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}
