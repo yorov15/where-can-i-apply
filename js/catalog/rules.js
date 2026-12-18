@@ -110,6 +110,11 @@ export function checkSchoolYears(profile, rule, ctx) {
   if (!rule) return r('unknown', 'schoolYears.missing-rule');
   if (noLimit(rule)) return r('pass');
   if (delegated(rule)) return r('unknown', 'schoolYears.by-institution');
+  // Вуз требует аттестат; короткую школьную систему нужно сверить отдельно.
+  if (rule.verifyShortSchool === true && (profile.schoolYears == null || profile.schoolYears < 12)) {
+    return profile.schoolYears == null ? r('unknown', 'schoolYears.no-value')
+      : r('unknown', 'schoolYears.verify-recognition', { mine: profile.schoolYears });
+  }
   // askBelow: источник называет, сколько лет школы ждёт, но засчитают ли
   // более короткую, решает вуз. Это не отказ и не «программа числа не называет».
   if (notMeasured(rule) && rule.askBelow == null) return r('unknown', 'schoolYears.not-measured');

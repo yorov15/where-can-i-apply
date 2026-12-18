@@ -61,6 +61,18 @@ test('ни одна корейская программа не выглядит 
   for (const program of korea) assert.notEqual(bucketOf(evaluate(me, program, today)), 'likely', program.id);
 });
 
+test('К16: Hanseo и Utah Asia Campus не выдают 12 лет за условие вуза', () => {
+  for (const id of ['hanseo-aviation-languages','hanseo-it','hanseo-korean-studies','hanseo-robotics',
+    'utah-asia-horizon-film','utah-asia-horizon-electrical']) {
+    const prog = byId(id);
+    const issue = evaluate(me, prog, today).reasons.find(r => r.field === 'schoolYears');
+    assert.equal(issue?.code, 'schoolYears.verify-recognition', id);
+    assert.match(reasonText(issue).detail, /требует|просит/);
+    assert.doesNotMatch(reasonText(issue).detail, /12/u);
+    assert.ok(!evaluate({...me, schoolYears:12}, prog, today).reasons.some(r => r.code === issue.code), id);
+  }
+});
+
 test('поиск понимает страну по-английски и вуз по-русски', () => {
   const find = (query) => index.programs.filter((p) => matchesFilter({ title: p.name.ru, orig: p.name.orig ?? '', country: p.hostCountry, kind: p.kind, bucket: 'all' }, { query, bucket: 'all' }));
   assert.equal(find('Korea').length >= index.programs.filter((p) => p.hostCountry === 'KR').length, true);

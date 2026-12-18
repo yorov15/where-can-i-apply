@@ -113,6 +113,9 @@ def merge_proposed(current, proposed: dict) -> dict:
     if kept.get("askBelow") and years and years.get("notMeasured") and "askBelow" not in years:
         years["askBelow"] = kept["askBelow"]
 
+    if kept.get("verifyShortSchool") and years and years.get("notMeasured") and "askBelow" not in years:
+        years.setdefault("verifyShortSchool", True)
+
     declined = (current or {}).get("leftEmpty")
     if declined:
         merged["leftEmpty"] = copy.deepcopy(declined)

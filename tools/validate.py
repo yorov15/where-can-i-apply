@@ -117,6 +117,9 @@ def validate_program(
                 )
             continue
 
+        if "verifyShortSchool" in rule and (field != "schoolYears" or rule.get("notMeasured") is not True
+                                                or rule["verifyShortSchool"] is not True or "askBelow" in rule):
+            problems.append(f"{field}: verifyShortSchool бывает только у schoolYears с notMeasured, без askBelow")
         if "askBelow" in rule:
             years = rule["askBelow"]
             if field != "schoolYears" or rule.get("notMeasured") is not True:

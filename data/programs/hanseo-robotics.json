@@ -28,7 +28,11 @@
       "evidence": "부모 및 지원자 모두 외국국적 소지"
     },
     "schoolCountry": null,
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "정규 고등학교 졸업자 또는 졸업예정자",
+      "verifyShortSchool": true
+    },
     "graduationYear": {
       "notMeasured": true,
       "evidence": "정규 고등학교 졸업자 또는 졸업예정자"
@@ -93,6 +97,12 @@
       "field": null,
       "ru": "Подготовь документ о родстве, паспорта, табель, подтверждение выпуска с апостилем или консульским заверением и план учёбы.",
       "evidence": "아포스티유(APOSTILLE) 확인 또는 영사확인 필수"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Нужно подтвердить окончание школы. По 11-летнему аттестату сначала уточни признание у вуза: в условиях для этой подачи нет прямого ответа.",
+      "evidence": "정규 고등학교 졸업자 또는 졸업예정자"
     }
   ],
   "deadline": {
@@ -104,7 +114,6 @@
   "applyUrl": "https://helper.hanseo.ac.kr/Upl/kr/hdbook/foreigner_admission01.pdf?ver=250604",
   "leftEmpty": {
     "schoolCountry": "sha256:3fcf07f2e1cfdd0ee45ebf79a06df7dc6abd6e7009cf09a689b7c4a83888f623",
-    "schoolYears": "sha256:3fcf07f2e1cfdd0ee45ebf79a06df7dc6abd6e7009cf09a689b7c4a83888f623",
     "age": "sha256:3fcf07f2e1cfdd0ee45ebf79a06df7dc6abd6e7009cf09a689b7c4a83888f623",
     "gpa": "sha256:3fcf07f2e1cfdd0ee45ebf79a06df7dc6abd6e7009cf09a689b7c4a83888f623"
   },

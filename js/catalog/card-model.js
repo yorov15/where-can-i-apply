@@ -43,7 +43,7 @@ export function notLimitedItems(program, fields, notes) {
 // PROGRAM_SIDE_STATES в wording.js: там — «человеку делать нечего», и
 // минимумов по частям экзамена в том списке нет, потому что свои баллы
 // человек как раз сверить может.
-const SAYS_STATES = new Set(['not-measured', 'by-institution', 'missing-rule', 'parts-unknown', 'ask-school']);
+const SAYS_STATES = new Set(['not-measured', 'by-institution', 'missing-rule', 'parts-unknown', 'ask-school', 'verify-recognition']);
 
 export { extraFor } from './card-extra.js';
 

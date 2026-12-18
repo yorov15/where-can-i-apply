@@ -25,7 +25,11 @@
       "evidence": "Open to both U.S. and non-U.S. citizens."
     },
     "schoolCountry": null,
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "proof of graduation",
+      "verifyShortSchool": true
+    },
     "graduationYear": {
       "notMeasured": true,
       "evidence": "proof of graduation"
@@ -84,6 +88,12 @@
       "field": null,
       "ru": "У студента будут обязательные семестры в Солт-Лейк-Сити. Поддержку на них назначают по другому конкурсу, не автоматически.",
       "evidence": "during their required semesters at the home campus"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Нужно подтвердить окончание школы. По 11-летнему аттестату сначала уточни признание у вуза: в условиях для этой подачи нет прямого ответа.",
+      "evidence": "proof of graduation"
     }
   ],
   "deadline": {
@@ -95,7 +105,6 @@
   "applyUrl": "https://asiacampus.utah.edu/apply/freshman-students/",
   "leftEmpty": {
     "schoolCountry": "sha256:fad239d8801a1ec5b9813291ac0f999eb313f286dc2c3140799381b0af171971",
-    "schoolYears": "sha256:fad239d8801a1ec5b9813291ac0f999eb313f286dc2c3140799381b0af171971",
     "age": "sha256:fad239d8801a1ec5b9813291ac0f999eb313f286dc2c3140799381b0af171971",
     "gpa": "sha256:fad239d8801a1ec5b9813291ac0f999eb313f286dc2c3140799381b0af171971"
   },

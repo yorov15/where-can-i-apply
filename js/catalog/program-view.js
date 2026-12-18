@@ -39,7 +39,7 @@ export function programRow(program, profile, today) {
 // закроет сам — их называет только вуз, поэтому «Уточнить у вуза».
 export function stepTag(reason) {
   const state = reason.code.split('.')[1];
-  if (PROGRAM_SIDE_STATES.has(state) || state === 'ask-school') return 'Уточнить у вуза';
+  if (PROGRAM_SIDE_STATES.has(state) || ['ask-school', 'verify-recognition'].includes(state)) return 'Уточнить у вуза';
   return reason.status === 'fail' ? 'Не хватает' : 'Проверить';
 }
 
