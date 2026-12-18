@@ -93,6 +93,17 @@ export function profileSummary(profile) {
   return parts.length ? parts.join(' · ') : 'Заполни анкету';
 }
 
+// Сверяем только явное противоречие. Гражданство и страна школы могут
+// различаться; уже прошедший год выпуска сам по себе не ошибка.
+export function profileConflict(profile) {
+  const { birthDate, graduationYear, schoolYears } = profile;
+  const birthYear = /^\d{4}-\d{2}-\d{2}$/.test(birthDate) ? Number(birthDate.slice(0, 4)) : null;
+  if (!birthYear || !Number.isInteger(graduationYear) || !Number.isInteger(schoolYears) || schoolYears <= 0) return null;
+  return graduationYear - birthYear < schoolYears
+    ? 'Проверь дату рождения, год выпуска и число лет школы: к указанному году выпуска лет от рождения меньше, чем лет школы.'
+    : null;
+}
+
 export function profileReady(profile) {
   return Boolean(
     profile.citizenship && profile.schoolCountry && profile.schoolYears != null && profile.graduationYear != null,

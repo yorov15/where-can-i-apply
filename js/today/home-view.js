@@ -3,7 +3,7 @@
 import { formatDate, formatDue, dateTile, daysBetween, plural } from '../lib/format.js';
 import { shiftSchoolDay } from '../route/school-week.js';
 import { WEEK_HOURS } from '../route/route-state-core.js';
-import { planTaskLabel } from '../lib/goal-status.js';
+import { isSent, statusOf, planTaskLabel } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderOfferActions } from '../application/offer-actions-view.js';
 import { neroLink } from '../nero/week-view.js';
@@ -15,7 +15,8 @@ import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBloc
 import { renderWeekRecovery, renderWeekReview, renderGoalChange } from './weekly-view.js';
 import { renderApplicationMoney } from './application-money-view.js';
 import { renderReadiness, renderFutureReadiness } from './filing-readiness-view.js';
-import { homeStage, homePlan, homeChoose, stepFor, daysText } from './home.js';
+import { profileConflict } from '../profile/profile.js';
+import { homeStage, homePlan, homeChoose, missingPlanAnswers, stepFor, daysText } from './home.js';
 import { decisionSource } from './week-why.js';
 
 const el = (tag, className, text) => {
@@ -115,11 +116,47 @@ function renderWait(root, title, text) {
 
 function renderStart(root, props) {
   const box = el('section', 'home-start');
-  box.append(el('p', null, 'Ответь на вопросы — сайт покажет, куда ты можешь подать документы.'),
+  box.dataset.planEdge = 'empty';
+  const missing = props.profile ? missingPlanAnswers(props.profile) : [];
+  box.append(el('p', null, missing.length
+    ? `Для подбора заполни: ${missing.join(', ')}. Пока можно открыть общий каталог.`
+    : 'Ответь на вопросы — сайт покажет, куда ты можешь подать документы.'),
     button('Ответить на вопросы', props.handlers.onStartProfile),
     el('p', 'home-note', '5 шагов, 2–3 минуты. Баллов не знаешь — пропусти.'),
     link('Сначала посмотреть программы', '#programs'));
   root.replaceChildren(head('С чего начать'), box, savedLine(props.account, { choosing: true }));
+}
+
+function renderProfileHold(root, props, conflict) {
+  globalThis.__nerioWeekPreview?.clear();
+  const box = el('section', 'home-start');
+  box.dataset.planEdge = conflict ? 'conflict' : 'empty';
+  box.append(el('p', null, conflict ?? `Для плана заполни: ${missingPlanAnswers(props.profile).join(', ')}. Баллы можно добавить позже.`));
+  if (props.hasGoals) box.append(el('p', 'home-note', 'Выбранные программы и отметки сохранены.'));
+  box.append(link('Открыть анкету', '#profile', 'button'), link('Посмотреть программы', '#programs'));
+  if (props.hasGoals) box.append(link('Ранее отправленные заявки', '#route/applications'));
+  root.replaceChildren(head(conflict ? 'Ответы в анкете противоречат друг другу' : 'Для плана не хватает ответов'), box, savedLine(props.account));
+}
+
+function noFitHelp(view) {
+  const box = el('section', 'home-block');
+  box.dataset.planEdge = 'no-fit';
+  box.append(el('h3', null, 'Что изменить, чтобы появились варианты'));
+  if (view.changes.length) {
+    const list = el('ul', 'route-gaps');
+    for (const change of view.changes) {
+      const row = el('li');
+      row.append(link(change.name, `#program/${encodeURIComponent(change.id)}`), el('p', null, change.reason), el('p', 'route-detail', change.action));
+      list.append(row);
+    }
+    box.append(list, el('p', 'home-note', 'Это шаги для проверки условий, а не гарантия зачисления. Перед оплатой экзамена сверь требования у программы.'));
+  } else {
+    box.append(el('p', null, view.checked
+      ? 'Не нашли программу, для которой можно назвать одно проверенное изменение. Сними фильтры по стране или направлению и сравни условия других программ. Меняй ответы в анкете только если они неверны или появился новый результат.'
+      : 'В каталоге не осталось программ с непрошедшим сроком или без указанного срока. Проверь следующий набор на официальных страницах, не меняя ответы анкеты ради результата.'));
+  }
+  box.append(link('Открыть весь каталог', '#programs'));
+  return box;
 }
 
 function renderChoose(root, props) {
@@ -134,6 +171,7 @@ function renderChoose(root, props) {
   if (view.likely) box.append(el('p', 'home-note', `Ещё ${view.likely} ${plural(view.likely, 'программа', 'программы', 'программ')}: похоже, подходишь, но точных чисел ${plural(view.likely, 'она не называет', 'они не называют', 'они не называют')}.`));
   box.append(button(view.yes ? 'Выбрать программу' : 'Посмотреть программы', handlers.onChooseGoals));
   const parts = [head(title), box];
+  if (!view.yes) parts.push(noFitHelp(view));
   const goalChange = renderGoalChange(props.goalChange, props);
   if (goalChange) parts.push(goalChange);
   if (view.rows.length) parts.push(rows('Ближайшие сроки', view.rows.map((row) => dateRow({
@@ -491,6 +529,30 @@ function schoolWeekPicker(routeState, week, handlers) {
   return details;
 }
 
+function nextCycleCard(cycle, props) {
+  const box = el('section', 'home-block');
+  box.dataset.planEdge = 'closed-cycle';
+  box.append(el('h3', null, 'Подтверждённые сроки всех ещё не поданных заявок прошли'),
+    el('p', null, `${cycle.year} — ориентир для подготовки, не объявление нового набора. Сайт не подтверждает открытие, даты или повтор прежних условий.`));
+  const steps = el('ol');
+  for (const text of [
+    'Проверь объявления о новом наборе и требования к своему году выпуска на сайтах программ.',
+    'Собери имеющиеся оценки и документы. С переводом и оплатой подожди до подтверждения требований.',
+    'Начни с бесплатной подготовки. Перед записью на экзамен проверь, какой сертификат принимают и до какого дня нужен результат.',
+  ]) steps.append(el('li', null, text));
+  box.append(steps);
+  const links = el('ul', 'route-gaps');
+  for (const goal of cycle.goals) {
+    const official = safeHttpUrl(props.details?.programs?.[goal.id]?.source?.url);
+    const row = el('li');
+    row.append(link(official ? `Официальные условия: ${goal.name}` : `Карточка и источники: ${goal.name}`,
+      official ?? `#program/${encodeURIComponent(goal.id)}`));
+    links.append(row);
+  }
+  box.append(links, link('Посмотреть другие программы', '#programs'));
+  return box;
+}
+
 function renderPlan(root, props, model = todayModel(props)) {
   const { handlers, route, routeState, today } = props;
   const personal = props.weekly?.personalPlan;
@@ -499,6 +561,7 @@ function renderPlan(root, props, model = todayModel(props)) {
   if (personal) props = { ...props, copyHints: planCopyHints(personal, props.personalCopy, { offline: globalThis.navigator?.onLine === false }).hints };
   const view = homePlan(model, { route, routeState, today });
   const main = el('div', 'home-main');
+  if (view.nextCycle && !props.todayFocus) main.append(nextCycleCard(view.nextCycle, props));
   for (const goal of view.past) main.append(pastCard(goal, handlers));
   const schoolNote = personal?.warnings.find(({ code }) => code === 'school-exam-week');
   if (schoolNote) {
@@ -506,8 +569,8 @@ function renderPlan(root, props, model = todayModel(props)) {
     if (personal.week.historyOutsideBudget) main.append(el('p', 'route-detail',
       'Отмеченные дела уже заняли больше времени, чем новый лимит. Отметки остались в журнале. Новых дел пока нет.'));
   }
-  if (model.next || props.todayFocus || personal) main.append(nowCard(model, props));
-  else if (view.now) main.append(stepCard(view.now, handlers));
+  if (model.next || props.todayFocus || personal && !view.nextCycle) main.append(nowCard(model, props));
+  else if (view.now && !view.nextCycle) main.append(stepCard(view.now, handlers));
   else if (view.finish) {
     const card = el('section', 'today-now');
     card.append(el('p', 'today-tag', 'Следующее дело'), el('h3', 'today-now-title', view.finish.text));
@@ -672,8 +735,24 @@ export function renderHome(root, props) {
   else if (stage === 'failed') {
     globalThis.__nerioWeekPreview?.discard();
     root.replaceChildren(head('Главная', 'Не получилось загрузить данные. Проверь интернет.'), button('Попробовать ещё раз', props.handlers.onRetryHome));
-  } else if (stage === 'start') renderStart(root, props);
-  else if (stage === 'choose') renderChoose(root, props);
-  else return renderPlan(root, props, model);
+  } else {
+    const conflict = props.profile && profileConflict(props.profile);
+    const savedApplications = props.routeState?.goals?.some(id => isSent(statusOf(props.routeState, id).status));
+    if (!props.todayFocus && (conflict || props.hasGoals && !props.profileDone && props.profile)) {
+      if (savedApplications && stage === 'plan') {
+        // Уже отправленные заявки и офферы должны оставаться доступны.
+        const view = renderPlan(root, props, model);
+        const note = el('p', 'route-warn', conflict ?? 'Для проверки новых программ заполни основные поля анкеты.');
+        note.dataset.planEdge = conflict ? 'conflict' : 'empty';
+        note.append(' ', link('Открыть анкету', '#profile'));
+        root.firstElementChild.append(note);
+        return { ...view, preview: null };
+      }
+      root.dataset.stage = 'profile-hold';
+      renderProfileHold(root, props, conflict);
+    } else if (stage === 'start') renderStart(root, props);
+    else if (stage === 'choose') renderChoose(root, props);
+    else return renderPlan(root, props, model);
+  }
   return null;
 }

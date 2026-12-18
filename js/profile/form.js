@@ -1,6 +1,6 @@
 // Единственный файл, который знает про поля формы. Читает и пишет
 // профиль в той же форме, что описана в js/profile/profile.js.
-import { emptyProfile, profileSummary, profileReady } from './profile.js';
+import { emptyProfile, profileSummary, profileReady, profileConflict } from './profile.js';
 import { SCORE_LIMITS, GPA_LIMITS, scoreProblem, gpaProblem, graduationYearProblem, birthDateProblem } from '../lib/limits.js';
 
 // TOEFL_IBT — старая шкала 0–120 (сдан до 21 января 2026), TOEFL_IBT_2026 —
@@ -44,6 +44,11 @@ export function formProblems(root) {
   const add = (name, message) => { if (message) found.push({ name, message }); };
   add('graduationYear', graduationYearProblem(num(f.graduationYear.value)));
   add('birthDate', birthDateProblem(f.birthDate.value, today()));
+  if (!found.length) {
+    const conflict = profileConflict({ birthDate: f.birthDate.value, graduationYear: num(f.graduationYear.value),
+      schoolYears: num(f.schoolYears.value) });
+    if (conflict) found.push({ name: 'birthDate', message: conflict, relational: true });
+  }
   add('gpaValue', gpaProblem(num(f.gpaValue.value), f.gpaScale.value));
   for (const t of [...LANG_TESTS, ...EXAM_TESTS]) add(`score-${t}`, scoreProblem(t, num(f[`score-${t}`].value)));
   return found;
@@ -60,7 +65,9 @@ const ordered = (root, name) =>
 export function readForm(root) {
   const f = root.elements;
   const profile = emptyProfile();
-  const bad = new Set(formProblems(root).map((p) => p.name));
+  // Для сводки сохраняем обе части противоречия: иначе они выглядят
+  // как незаполненное поле и непонятно, что поправить.
+  const bad = new Set(formProblems(root).filter(p => !p.relational).map(p => p.name));
   const clean = (name, value) => (bad.has(name) ? null : value);
 
   profile.citizenship = f.citizenship.value || null;

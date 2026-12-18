@@ -3,7 +3,7 @@ import { withDeadlineTiming } from '../lib/deadline.js';
 import { formatDate, planStepTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { isSent, planTaskLabel, statusOf } from '../lib/goal-status.js';
-import { loadProfile } from '../profile/profile.js';
+import { loadProfile, profileReady, profileConflict } from '../profile/profile.js';
 import { exportState, loadRouteState, reconcileProgress } from '../route/route-state-core.js';
 import { buildWeek } from './week-kernel.js';
 import { weekHeading } from './week-heading.js';
@@ -11,6 +11,7 @@ import { explainWeekTask } from './week-why.js';
 
 export function firstWeek(packets, ids, now = Date.now(), warmZone) {
   const profile = loadProfile(localStorage);
+  if (!profileReady(profile) || profileConflict(profile)) return null;
   const saved = loadRouteState(localStorage);
   if (saved.goals.join(',') !== ids.join(',') || saved.migrationNotice
     || saved.goals.some(id => isSent(statusOf(saved,id).status))) return null;
