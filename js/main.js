@@ -346,7 +346,16 @@ function buildCards() {
   try { refresh(); } finally { forceCards = false; }
 }
 
-const syncScreen = () => showScreen(screenFromHash());
+const bootNote = document.getElementById('app-boot');
+function syncScreen() {
+  showScreen(screenFromHash());
+  if (bootNote.hidden) return;
+  // Если модули не доехали или первый экран не нарисовался, подсказка
+  // остаётся рабочей ссылкой, а кнопки приложения ещё недоступны.
+  document.getElementById('main').inert = false;
+  document.querySelector('.data-cleanup').inert = false;
+  bootNote.hidden = true;
+}
 // Новая страница каталога (программа, страна, список стран) открывается сверху, а не с места прошлой.
 addEventListener('hashchange', () => {
   syncScreen();

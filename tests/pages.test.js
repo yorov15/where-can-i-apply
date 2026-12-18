@@ -40,3 +40,12 @@ test('лента изменений объявлена на главной и в
   assert.equal(shown, Math.min(log.length, 40));
   assert.ok(log.every((e) => e.date && e.id && e.changes.length), 'запись журнала без даты, id или изменений');
 });
+
+test('при незагруженном приложении работает самостоятельная ссылка повтора без параметров входа', () => {
+  const html = read('index.html');
+  const note = html.match(/<aside id="app-boot"[^>]*>([\s\S]*?)<\/aside>/);
+  assert.ok(note && note.index < html.indexOf('<main id="main"'));
+  assert.match(note[1], /<a[^>]*href="\.\/">Попробовать снова/);
+  assert.match(html, /<main id="main"[^>]*\binert\b[^>]*>/);
+  assert.match(read('js/main.js'), /showScreen\(screenFromHash\(\)\);[\s\S]*?\.inert = false;[\s\S]*?bootNote\.hidden = true;/);
+});
