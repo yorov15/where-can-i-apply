@@ -88,22 +88,49 @@ function fitMajors(profile, goals) {
 
 const eligibleMajor = (p, majors) => !majors.length || coversAnyMajor(p.majors) || majors.some(m => hasMajor(p.majors, m));
 
+// Только явно подписанные требования с узкой формой. Не выводим допуск,
+// баллы или отказ из произвольного описания в карточке.
+function uncoveredExamProof(page, entries) {
+  if (!page?.source?.approvedBy || !page.source.lastVerified) return '';
+  const checks = [];
+  for (const { kind, field, ru } of entries ?? []) {
+    if (kind !== 'must' || typeof ru !== 'string') continue;
+    if (field === 'exam' && /^(?:Обязателен|Нужен) (?:экзамен )?CSCA(?=[\s:.,]|$)/iu.test(ru.trim())) {
+      checks.push('Подтверди отчёт CSCA по предметам программы.');
+    }
+    if (field === 'language' && /^Нужен китайский HSK(?=[\s,])/iu.test(ru.trim())) {
+      const part = ru.match(/по каждой части больше (\d{1,3}) баллов(?=[\s.,;]|$)/iu);
+      if (part) checks.push(`Сверь в отчёте больше ${part[1]} баллов по каждой части HSK или условия освобождения.`);
+    }
+  }
+  return [...new Set(checks)].sort((a,b) => Number(!a.includes('CSCA')) - Number(!b.includes('CSCA'))).join(' ');
+}
+
+const explicitNoExam = (entries) => (entries ?? []).some(({ kind, field, ru }) =>
+  ['must', 'note'].includes(kind) && field === 'exam' && typeof ru === 'string'
+  && /^Вступительный экзамен не требуется[.!]?$/iu.test(ru.trim()));
+
 function fundingNote(program, fee, waiver) {
-  const assistance = program.kind === 'need-aid'
-    ? 'Есть путь с финансовой помощью, которую вуз рассчитывает отдельно.'
-    : 'В каталоге у конкурса подтверждено покрытие обучения и проживания для получателей.';
+  const assistance = program.coverage.living !== true
+    ? `Стипендия покрывает обучение. Для этой записи ${program.coverage.living === false
+      ? 'проживание не покрывается' : 'покрытие проживания не подтверждено'}. Проверь стоимость жилья и источник оплаты.`
+    : program.kind === 'need-aid' ? 'Есть путь с финансовой помощью, которую вуз рассчитывает отдельно.'
+      : 'В каталоге у конкурса подтверждено покрытие обучения и проживания для получателей.';
   const application = program.feeFree === true ? 'Взноса за подачу нет.'
     : waiver ? 'Взнос снимают автоматически, если в заявке попросить финансовую помощь.'
       : fee ? `Указанный взнос за подачу: ${money(fee.amount, fee.currency)}.` : 'Проверь размер взноса перед подачей.';
   return `${assistance} ${application} Отдельно проверь остальные расходы.`;
 }
 
-function certifiedCandidate({ program, selected, pages, conditions, profile, today, budgetUsd, majors }) {
-  const page = pages[program.id], source = page?.source;
+function certifiedCandidate({ program, selected, pages, conditions, profile, today, budgetUsd, majors, requireLivingCoverage }) {
+  const page = pages[program.id], source = page?.source, entries = conditions[program.id];
   if (program.level !== 'bachelor' || !eligibleMajor(program, majors) || !safeHttpUrl(source?.url)
       || !source?.approvedBy || !source.lastVerified || !safeHttpUrl(page.applyUrl ?? source.url)
-      || program.coverage?.tuition !== true || program.coverage?.living !== true
+      || program.coverage?.tuition !== true || requireLivingCoverage && program.coverage?.living !== true
+      || !(program.eligibility?.exam || explicitNoExam(entries)) || uncoveredExamProof(page, entries)
       || selected.some(goal => !independent(program, goal.program, pages))) return null;
+  const conditional = program.coverage.living !== true;
+  if (conditional && program.feeFree !== true) return null;
   const deadline = program.deadline;
   const state = deadlineState(deadline, today);
   if (deadline?.confidence !== 'confirmed' || !deadline.closes || state === 'closed') return null;
@@ -111,7 +138,7 @@ function certifiedCandidate({ program, selected, pages, conditions, profile, tod
   // На запас не отправляем за непроверенным сертификатом, допуском или
   // отсутствующим документом. Рекомендация выше твоего балла — не отказ.
   if (verdict.status !== 'yes' && (verdict.reasons.some(reason => !advisoryGap(reason)) || budgetUsd === 0)) return null;
-  const fee = feeOf({ textConditions: conditions[program.id], feeWaiver: page.feeWaiver });
+  const fee = feeOf({ textConditions: entries, feeWaiver: page.feeWaiver });
   const waiver = page.feeWaiver?.mode === 'automatic' && page.feeWaiver.scope === 'international'
     && profile.citizenship !== program.hostCountry && safeHttpUrl(page.feeWaiver.source?.url);
   if (budgetUsd === 0 && program.feeFree !== true) return null;
@@ -123,7 +150,7 @@ function certifiedCandidate({ program, selected, pages, conditions, profile, tod
   const major = majors.find(m => hasMajor(program.majors, m) && majorLabel(m));
   const majorNote = major ? `Есть выбранное направление: ${majorLabel(major)}.` : '';
   const comparison = verdict.reasons.find(advisoryGap);
-  return { program, target, reason: [formalNote(target, profile), deadlineNote(target.deadline), majorNote,
+  return { program, target, conditional, reason: [formalNote(target, profile), deadlineNote(target.deadline), majorNote,
     comparison && reasonFor(comparison),
     fundingNote(program, fee, waiver), noPromise].filter(Boolean).join(' ') };
 }
@@ -137,7 +164,7 @@ function optionalPlanIssue(goal, risks, notices) {
   return null;
 }
 
-export function goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices, routeState }) {
+export function goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices, routeState, requireLivingCoverage }) {
   const ready = [];
   for (const goal of goals) {
     if (goal.sent) {
@@ -161,22 +188,27 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
     const cost = goal.budget === 'over' && goal.fee ? `Взнос за подачу — ${money(goal.fee.amount, goal.fee.currency)}; он выше бюджета. Проверь право на освобождение.`
       : goal.budget === 'conditional' ? 'До оплаты проверь, действует ли для тебя освобождение от взноса.'
         : goal.budget === 'unknown' ? 'Взнос не подтверждён. Сверь его и не считай подачу бесплатной.'
-          : budgetUsd === 0 && (goal.program?.coverage?.tuition !== true || goal.program?.coverage?.living !== true)
+          : requireLivingCoverage && (goal.program?.coverage?.tuition !== true || goal.program?.coverage?.living !== true)
             ? 'Проверь, что стипендия покрывает обучение и проживание: полное покрытие в каталоге не подтверждено.' : '';
     const timing = deadlineNote(goal.deadline);
+    const proof = uncoveredExamProof(pages[goal.id], conditions[goal.id]);
+    if (proof) goal.requiredExamProof = proof;
     const issue = optionalPlanIssue(goal, risks, notices);
     const notConfirmed = goal.deadline.confidence !== 'confirmed' || !goal.deadline.closes;
     const competitive = selectionNote(conditions[goal.id]);
-    if (failure || critical || issue || notConfirmed || cost || competitive || reasons.length || goal.verdict?.status !== 'yes') {
+    if (failure || critical || proof || issue || notConfirmed || cost || competitive || reasons.length || goal.verdict?.status !== 'yes') {
       goal.role = 'dream';
       goal.reason = [failure ? `${reasonFor(failure)} Пока не отмечай заявку готовой.`
-        : critical ? reasonFor(critical) : issue || (reasons[0] && reasonFor(reasons[0])),
+        : critical ? reasonFor(critical) : !proof && (issue || (reasons[0] && reasonFor(reasons[0]))),
+        proof,
         school && school === critical && issue ? issue : '', notConfirmed ? timing : '', cost,
         competitive ? 'По опубликованным условиям это конкурсный отбор с ограничением по местам или повышенной конкуренцией.' : '']
         .filter(Boolean).join(' ') || 'Сверь требования к аттестату и допуск в этом наборе.';
     } else {
       goal.role = 'realistic';
-      goal.reason = `${formalNote(goal, profile)} ${timing} ${noPromise}`;
+      const housing = goal.program?.coverage?.living === true ? ''
+        : ' Проверь расходы на проживание отдельно от взноса за подачу.';
+      goal.reason = `${formalNote(goal, profile)} ${timing}${housing} ${noPromise}`;
       ready.push(goal);
     }
   }
@@ -205,9 +237,9 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
 
   const selected = new Set([...goals.map(goal => goal.id), ...(routeState?.goals ?? [])]);
   const candidate = programs.filter(program => !selected.has(program.id) && !isSent(statusOf(routeState,program.id).status))
-    .map(program => certifiedCandidate({ program, selected:goals, pages, conditions, profile, today, budgetUsd, majors }))
-    .filter(Boolean).sort((a,b) => compare(a.program,b.program))[0];
+    .map(program => certifiedCandidate({ program, selected:goals, pages, conditions, profile, today, budgetUsd, majors, requireLivingCoverage }))
+    .filter(Boolean).sort((a,b) => Number(a.conditional)-Number(b.conditional) || compare(a.program,b.program))[0];
   if (!candidate) return { status:'unavailable',
-    reason: `Сейчас подходящий независимый запас не найден. Сверь условия и даты или пересмотри страны и направления.${budgetUsd === 0 ? ' При бюджете 0 не считай неподтверждённую плату нулевой.' : ''}` };
-  return { status:'suggested', id:candidate.target.id, name:shortGoal(candidate.target), role:'backup', reason:candidate.reason };
+    reason: `Сейчас подходящий независимый запас не найден. Сверь условия и даты или пересмотри страны и направления.${requireLivingCoverage ? ' Нужна подтверждённая оплата проживания.' : ''}${budgetUsd === 0 ? ' При бюджете 0 не считай неподтверждённую плату нулевой.' : ''}` };
+  return { status:candidate.conditional ? 'conditional' : 'suggested', id:candidate.target.id, name:shortGoal(candidate.target), role:'backup', reason:candidate.reason };
 }

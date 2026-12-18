@@ -203,8 +203,8 @@ function checkpoints(plan, props) {
   if (plan.backup) {
     const reserve = el('section', 'route-week');
     reserve.dataset.planBackup = plan.backup.status;
-    reserve.append(el('h4', 'route-phase-title', 'Запас'));
-    if (plan.backup.status === 'suggested') {
+    reserve.append(el('h4', 'route-phase-title', plan.backup.status === 'conditional' ? 'Запас: проверь расходы' : 'Запас'));
+    if (plan.backup.id) {
       reserve.append(link(plan.backup.name, `#program/${encodeURIComponent(plan.backup.id)}`),
         el('p', 'route-detail', 'Предложение, не сохранённая цель.'));
     }

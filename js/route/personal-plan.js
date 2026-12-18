@@ -162,7 +162,7 @@ function checkpoint(goal, tasks, today) {
 }
 
 export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, routeState, weekly, study, programs = [],
-  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {} }) {
+  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {}, requireLivingCoverage = false }) {
   const goals = identifyGoals({ route, programs, profile, today, routeState, budgetUsd, conditions, pages });
   const active = goals.filter(({ sent, blocked }) => !sent && !blocked);
   const byId = new Map(goals.map((goal) => [goal.id, goal]));
@@ -270,7 +270,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
   const choicesFor = (ids) => [...choiceTasks.values()].filter(({ goalIds }) => ids.some((id) => goalIds.includes(id)));
 
-  const backup = goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices:warnings, routeState });
+  const backup = goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices:warnings, routeState, requireLivingCoverage:requireLivingCoverage === true });
   const filing = [...goals].sort((a, b) => compareDate(a.deadline.confidence === 'confirmed' && !a.blocked && !a.sent ? a.deadline.closes : null,
     b.deadline.confidence === 'confirmed' && !b.blocked && !b.sent ? b.deadline.closes : null));
   const nextActions = [];
@@ -286,6 +286,12 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         applyWarnings.add(goal.id);
         decisionHints.set(goal.id, notice);
       }
+    }
+    if (goal.requiredExamProof) {
+      applyWarnings.add(goal.id);
+      const prior = decisionHints.get(goal.id);
+      decisionHints.set(goal.id, { text:[goal.requiredExamProof, prior?.text].filter(Boolean).join(' '),
+        url:prior?.url ?? safeHttpUrl(pages[goal.id]?.source?.url) });
     }
     if (goal.blocked && !goal.sent && !risks.has(goal.id)) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
     for (const risk of risks.get(goal.id) ?? []) {
