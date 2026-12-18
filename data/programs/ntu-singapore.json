@@ -137,14 +137,14 @@
       "kind": "note"
     },
     {
-      "ru": "Набор один раз в год, учёба начинается в конце июля. Заявку с прочим международным аттестатом принимают с 15 октября 2026 по 20 января 2027. У этой строки на странице сейчас стоит статус «Closed», то есть подача ещё не открыта.",
-      "evidence": "We offer one intake per academic year, with the first term typically commencing in late July.",
+      "ru": "С прочим международным аттестатом заявку принимают с 15 октября 2026 по 20 января 2027.",
+      "evidence": "All other international qualifications not listed below (including German Abitur, Turkish High School, New Zealand NCEA, Bangladesh HSC, Pakistan HSC, Iran High School Diploma etc.) Open 15 Oct 2026 - 20 Jan 2027",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Документы догружают не позже чем через три дня после закрытия подачи. Опоздания не принимают.",
-      "evidence": "Upload/Submit documents according to the Checklist within 3 days after application closing date.",
+      "ru": "Подтверждающие документы из чек-листа загружают не позже чем через три дня после закрытия подачи. Языковые результаты и дополнительные материалы для Art, Design and Media (ADM) подают в срок самой заявки.",
+      "evidence": "All required supporting documents listed in the Checklist must be uploaded or submitted within three (3) days after the application closing date",
       "field": null,
       "kind": "steps"
     },
@@ -184,16 +184,22 @@
       "kind": "documents"
     },
     {
-      "ru": "Для программы Art, Design & Media, кроме документов по чек-листу, нужны дополнительные материалы, и подать их надо внутри срока подачи.",
-      "evidence": "This will not include the submission of additional materials for Art, Design & Media Programme. These materials must be submitted within the application period.",
+      "ru": "Для Art, Design and Media (ADM) дополнительные материалы подают в срок самой подачи, а не в следующие три дня.",
+      "evidence": "This does not apply to the additional admission materials required for the Art, Design and Media (ADM) programme, which must be submitted within the application period.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Для медицины (LKCMedicine) или Renaissance Engineering Programme помимо самой заявки подаёшь личное заявление (personal statement) и особые документы программы через меню статуса заявки.",
-      "evidence": "If one of your choices is the LKCMedicine or Renaisssance Engineering Programme, you will have to complete the application by submitting a personal statement and supporting documents required by the programme via the application status menu.",
+      "ru": "Для LKCMedicine через меню статуса заявки подай мотивационное заявление и дополнительные документы программы.",
+      "evidence": "If one of your choices is the LKCMedicine, you will have to complete the application by submitting a personal statement and supporting documents required by the programme via the application status menu.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Для Renaissance Engineering подай личное эссе и хотя бы один отзыв рекомендателя. Форму отзыва заполняют через меню статуса заявки.",
+      "evidence": "Applicants are required to submit a personal essay and provide at least 1 referee's appraisal with their applications.",
+      "field": null,
+      "kind": "steps"
     }
   ],
   "deadline": {
@@ -212,25 +218,25 @@
   },
   "source": {
     "url": "https://www.ntu.edu.sg/admissions/undergraduate/admission-guide/international-qualifications",
-    "lastVerified": "2026-11-25",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://www.ntu.edu.sg/admissions/undergraduate/admission-guide/international-qualifications",
-        "contentHash": "sha256:cc8c6e07ae7c86b3dcdcbd6d4708669dfb0abad680dbc40c8b5ac05c7a8b4552"
+        "contentHash": "sha256:da0d543b75efbef3c4da0d4e4109335a39c97bab01f1a150024d0e5d9e6f8744"
       },
       {
         "url": "https://www.ntu.edu.sg/admissions/undergraduate/financial-matters/tuition-grants",
-        "contentHash": "sha256:4fc100b50b73cdf839be11f0ec27de04a84e2c29a93fe2e694a74a2d6d6ad543"
+        "contentHash": "sha256:97a8e30d764f3b17dc57f36eaf094ff732343e6f240a2187821868f94cb0653f"
       },
       {
         "url": "https://www.ntu.edu.sg/admissions/undergraduate/financial-matters/tuition-fees",
-        "contentHash": "sha256:4fc100b50b73cdf839be11f0ec27de04a84e2c29a93fe2e694a74a2d6d6ad543"
+        "contentHash": "sha256:97a8e30d764f3b17dc57f36eaf094ff732343e6f240a2187821868f94cb0653f"
       },
       {
         "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships",
-        "contentHash": "sha256:26d3fa0b963d23792c0322f7d529e4330a547bc10a28fcc386ea681d1f24c279"
+        "contentHash": "sha256:f2c35810782f843919a9a1c7bd5a7b1a33893d410567964a7f2d1e87d9dc5e13"
       },
       {
         "url": "https://www.moe.gov.sg/financial-matters/tuition-grant-scheme",
@@ -242,7 +248,15 @@
       },
       {
         "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/application-process",
-        "contentHash": "sha256:bd50b08ed9856afe29ef647ed1c299784438499100f510b84dcb46aea8eebdd9"
+        "contentHash": "sha256:d3a8e9db1299f9a1cf39329a4bb0258bda56f7856186c479ebb83154af2ba13a"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/medicine/education/bachelor-of-medicine-and-bachelor-of-surgery-%28mbbs%29/entry-requirements",
+        "contentHash": "sha256:2ca20d3fa843a0c4c29ff438b032f535ad429df91c2e49b4d50954c03ec087da"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/undergraduate-programme/renaissance-engineering-programme-%28rep%29",
+        "contentHash": "sha256:c30c9b66f9dba3d51af44be98b60403e3faf550c30f2579880adc968cb2921d5"
       }
     ]
   },

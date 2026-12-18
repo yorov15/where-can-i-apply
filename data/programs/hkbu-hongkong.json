@@ -62,6 +62,16 @@
           "test": "IELTS",
           "min": 6.0,
           "evidence": "IELTS Academic Overall Band: 6.0"
+        },
+        {
+          "test": "TOEFL_IBT",
+          "min": 79,
+          "evidence": "79 (tests taken before 21 January 2026) in the Internet-based Test (iBT)"
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 4.5,
+          "evidence": "Minimum score of 4.5 (tests taken on or after 21 January 2026)"
         }
       ],
       "evidence": "IELTS Academic Overall Band: 6.0"
@@ -74,6 +84,12 @@
       "evidence": "IELTS Academic Overall Band: 6.0",
       "field": "language",
       "kind": "must"
+    },
+    {
+      "ru": "Вместо IELTS Academic 6,0 можно сдать TOEFL iBT. Для тестов с 21 января 2026 нужен минимум 4,5 по новой шкале, для более ранних тестов — 79 по старой. MyBest не принимают.",
+      "evidence": "Minimum score of 4.5 (tests taken on or after 21 January 2026) or 79 (tests taken before 21 January 2026) in the Internet-based Test (iBT)",
+      "field": "language",
+      "kind": "note"
     },
     {
       "ru": "Год обучения для не-местных студентов стоит 240 000 гонконгских долларов на 2027/28 год (местные — 49 500).",
@@ -148,7 +164,7 @@
     "pages": [
       {
         "url": "https://admissions.hkbu.edu.hk/admissions/international-qualifications.html",
-        "contentHash": "sha256:7f94fced72eb73c7ba0a0fe252d4a13c575bcc4003127f3419786c141aea75e3"
+        "contentHash": "sha256:23c54a38b80ec6a04916b084e43970ffbbd59bf67b1cfb24fe04a1b6327943ef"
       },
       {
         "url": "https://admissions.hkbu.edu.hk/fees-and-scholarships.html",
@@ -164,18 +180,18 @@
       },
       {
         "url": "https://admissions.hkbu.edu.hk/content/ito/en/_jcr_content.ssocheck.json?pathPdf=%2Fcontent%2Fdam%2Fao-assets%2Fdocument%2Fnon-jupas%2Fapplication_guidelines.pdf",
-        "contentHash": "sha256:db7f71fd9c0ee5ad618636465c530272fe14e654fc97cd57592c4d6459e72e92"
+        "contentHash": "sha256:864e1c5fa7685049c5be5c06d9a25ecbfc5b420c21fb982cf79ac63a13903919"
       },
       {
         "url": "https://admissions.hkbu.edu.hk/content/ito/en/_jcr_content.ssocheck.json?pathPdf=%2Fcontent%2Fdam%2Fao-assets%2Fdocument%2Fnon-jupas%2Fsupporting_documents_checklist.pdf",
-        "contentHash": "sha256:24c750cf18d1c32337bbe2f5c2761e3439dc9d570dbbbe5f67b8378b3e476ee4"
+        "contentHash": "sha256:c0b6f78c1df3feb4ff87873f6e564c3dcb439f635e738750cf3c893eaa308125"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
   "leftEmpty": {
-    "schoolYears": "sha256:a404dcffbb2a015f94e1faf126e2a7e3a6e54f73833f35c9129459120b87837f"
+    "schoolYears": "sha256:9168c3d88ad607dcadd35a71a1453bc66f7ead0bce1485fd5c57250de71b4c50"
   }
 }

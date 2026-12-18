@@ -6,7 +6,10 @@
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "words", "max": 150},
+      "limit": {
+        "unit": "words",
+        "max": 150
+      },
       "prompt": "Please describe how you have learned about and engaged with Tufts during your college search process",
       "who": null,
       "language": "en",
@@ -23,7 +26,10 @@
       "type": "essay",
       "need": "some",
       "count": null,
-      "limit": {"unit": "words", "max": 200},
+      "limit": {
+        "unit": "words",
+        "max": 200
+      },
       "prompt": "Tell us about one of your favorite school assignments in the past two years. What was the assignment and why did you enjoy it?",
       "who": null,
       "language": "en",
@@ -40,7 +46,10 @@
       "type": "essay",
       "need": "some",
       "count": null,
-      "limit": {"unit": "words", "max": 200},
+      "limit": {
+        "unit": "words",
+        "max": 200
+      },
       "prompt": "Tell us about an engineering or science-related project that you have helped build, design, create, or iterate in the past two years. What was the project and what was your role?",
       "who": null,
       "language": "en",
@@ -57,7 +66,10 @@
       "type": "essay",
       "need": "some",
       "count": null,
-      "limit": {"unit": "words", "max": 200},
+      "limit": {
+        "unit": "words",
+        "max": 200
+      },
       "prompt": "Tell us more about a specific piece in your portfolio. What were the ideas you intended to explore, and how did those ideas inform the process of making the piece?",
       "who": null,
       "language": "en",
@@ -74,7 +86,10 @@
       "type": "essay",
       "need": "some",
       "count": null,
-      "limit": {"unit": "words", "max": 200},
+      "limit": {
+        "unit": "words",
+        "max": 200
+      },
       "prompt": "Tell us more about a specific piece in your portfolio. How did an academic course, project, or interest inspire the ideas that you explored in this piece? Or, how did making this piece influence your academic interests?",
       "who": null,
       "language": "en",
@@ -100,8 +115,8 @@
       "evidence": "Counselor/School Official Recommendation",
       "source": {
         "url": "https://admissions.tufts.edu/apply/applying-to-tufts/checklist-and-deadlines/",
-        "lastVerified": "2026-11-25",
-        "contentHash": "sha256:b0838a1b4dfc90b2a51c59948f79d23021298820d3ca03d1282bcea1c937692e"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:4e31d5b3906ef9d91213ad8a14514280ddf646d0b0bd7fe5309a96511877572a"
       }
     },
     {
@@ -117,8 +132,8 @@
       "evidence": "Teacher Recommendation from a core academic teacher in English, mathematics, natural or physical science, history or social science, or world language.",
       "source": {
         "url": "https://admissions.tufts.edu/apply/applying-to-tufts/checklist-and-deadlines/",
-        "lastVerified": "2026-11-25",
-        "contentHash": "sha256:b0838a1b4dfc90b2a51c59948f79d23021298820d3ca03d1282bcea1c937692e"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:4e31d5b3906ef9d91213ad8a14514280ddf646d0b0bd7fe5309a96511877572a"
       }
     },
     {
@@ -134,8 +149,8 @@
       "evidence": "Visual Art Portfolio : Required for applicants to the BFA or BFA+BA/BS Combined Degree programs at SMFA at Tufts.",
       "source": {
         "url": "https://admissions.tufts.edu/apply/applying-to-tufts/checklist-and-deadlines/",
-        "lastVerified": "2026-11-25",
-        "contentHash": "sha256:b0838a1b4dfc90b2a51c59948f79d23021298820d3ca03d1282bcea1c937692e"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:4e31d5b3906ef9d91213ad8a14514280ddf646d0b0bd7fe5309a96511877572a"
       }
     },
     {
@@ -156,6 +171,12 @@
       }
     }
   ],
-  "notStated": ["cv", "awards", "studyPlan", "video", "certificates"],
+  "notStated": [
+    "cv",
+    "awards",
+    "studyPlan",
+    "video",
+    "certificates"
+  ],
   "note": "Общее эссе и список активностей Common App общие, не внесены. Портфолио обязательно только для BFA и BFA+BA/BS."
 }

@@ -67,19 +67,13 @@
           "test": "IELTS",
           "min": 7.0,
           "parts": true,
-          "evidence": "IELTS Academic (International English Language Testing Service) Including online version 7.0 overall and 7.0 in each component (in one exam sitting only)"
-        },
-        {
-          "test": "TOEFL_IBT",
-          "min": 100,
-          "parts": true,
-          "evidence": "TOEFL iBT (including Home and Paper Editions) 100 overall , with a minimum of: 27 in Writing 25 in Reading 24 in Listening 24 in Speaking (in one exam sitting only)"
+          "evidence": "IELTS Academic (International English Language Testing Service) 7.0 overall and 7.0 in each component (in one exam sitting only)"
         },
         {
           "test": "TOEFL_IBT_2026",
-          "min": 5.5,
+          "min": 5,
           "parts": true,
-          "evidence": "Updated scale (tests from January 2026)* 5.5 overall , with a minimum of: 5 in Writing 5 in Reading 5 in Listening 5 in Speaking (in one exam sitting only)"
+          "evidence": "TOEFL iBT (including Home and Paper Editions) 5 overall , with a minimum of: 5 in Writing 5 in Reading 5 in Listening 5 in Speaking (in one exam sitting only)"
         },
         {
           "test": "PTE",
@@ -160,14 +154,14 @@
       "kind": "must"
     },
     {
-      "ru": "IELTS Academic (включая онлайн-версию) — 7.0 в целом и 7.0 по каждой части, за один сеанс.",
-      "evidence": "IELTS Academic (International English Language Testing Service) Including online version 7.0 overall and 7.0 in each component (in one exam sitting only)",
+      "ru": "IELTS Academic — 7,0 в целом и 7,0 по каждой части за один экзамен. Страница больше не называет онлайн-версию отдельно.",
+      "evidence": "IELTS Academic (International English Language Testing Service) 7.0 overall and 7.0 in each component (in one exam sitting only)",
       "field": "language",
       "kind": "must"
     },
     {
-      "ru": "TOEFL iBT (включая Home и Paper) — 100 в целом при минимумах 27 письмо, 25 чтение, 24 аудирование, 24 говорение; по новой шкале с января 2026 — 5.5 в целом и минимум 5 по каждой части.",
-      "evidence": "TOEFL iBT (including Home and Paper Editions) 100 overall , with a minimum of: 27 in Writing 25 in Reading 24 in Listening 24 in Speaking (in one exam sitting only) *Updated scale (tests from January 2026)* 5.5 overall , with a minimum of: 5 in Writing 5 in Reading 5 in Listening 5 in Speaking (in one exam sitting only)",
+      "ru": "TOEFL iBT (Home и Paper Editions тоже подходят) — 5,0 в целом и по каждой части за один экзамен. В таблице нет отдельного порога для сертификата по старой шкале; если он у тебя есть, уточни у LSE.",
+      "evidence": "TOEFL iBT (including Home and Paper Editions) 5 overall , with a minimum of: 5 in Writing 5 in Reading 5 in Listening 5 in Speaking (in one exam sitting only)",
       "field": "language",
       "kind": "must"
     },
@@ -270,11 +264,11 @@
       },
       {
         "url": "https://www.lse.ac.uk/study-at-lse/international-students/country-pages/tajikistan",
-        "contentHash": "sha256:74a020eba7aec97b4abe38e51e197a083f8043fc41d2cfa694e9a7f1822a5c4e"
+        "contentHash": "sha256:7e361c7a0c64327ec5d6237fdef2596f7aef6f61780c30a9db174d30a672a956"
       },
       {
         "url": "https://www.lse.ac.uk/study-at-lse/Undergraduate/Prospective-Students/How-to-Apply/English-language-requirements",
-        "contentHash": "sha256:136505428fdf513c24c0a5747a990bfaab89ed6b0b82b4aff8ae53c091ed70cc"
+        "contentHash": "sha256:726a35cbafee00b334034259e8cd08964986ab0b4cfb5a51d10933c600787384"
       },
       {
         "url": "https://www.lse.ac.uk/study-at-lse/Undergraduate/fees-and-funding",
@@ -297,7 +291,7 @@
         "contentHash": "sha256:c665845da06f09a109325a330501de5fef5c097750448cb24f50a42ad958c077"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-18",
     "humanChecked": false
   }
 }

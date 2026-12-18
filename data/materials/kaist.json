@@ -6,8 +6,11 @@
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "chars", "max": 1600},
-      "prompt": "Q1. KAIST seeks to foster individuals with a questioning spirit. Write about a question you have in the field of STEM * that sets you apart from others, and describe the reason that inspired you to ask this question.",
+      "limit": {
+        "unit": "chars",
+        "max": 1600
+      },
+      "prompt": "Q1. KAIST seeks to foster individuals with a questioning spirit. Write about a question you have in the field of STEM* that sets you apart from others, and describe the reason that inspired you to ask this question.",
       "who": null,
       "language": "en",
       "via": "platform",
@@ -15,15 +18,18 @@
       "evidence": "Write a question (within 300 characters, including spaces; portal system limit: 300 bytes) Describe the reason (within 1,600 characters, including spaces; portal system limit: 1,600 bytes)",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "chars", "max": 1500},
+      "limit": {
+        "unit": "chars",
+        "max": 1500
+      },
       "prompt": "Q2. Please write the personal statement with a focus on what you learned from and felt during curricular and/or extracurricular activities (up to three) to which you attached meaning and devoted yourself in high school. (within 1,500 characters, including spaces; portal system limit: 1,500 bytes)",
       "who": null,
       "language": "en",
@@ -32,15 +38,18 @@
       "evidence": "Q2. Please write the personal statement with a focus on what you learned from and felt during curricular and/or extracurricular activities (up to three) to which you attached meaning and devoted yourself in high school. (within 1,500 characters, including spaces; portal system limit: 1,500 bytes)",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "chars", "max": 1500},
+      "limit": {
+        "unit": "chars",
+        "max": 1500
+      },
       "prompt": "Q3. Please cite any cases in which you thought and/or made attempts in ways different from those of others and describe how such ideas and/or attempts affected you and people around you. (within 1,500 characters, including spaces; portal system limit: 1,500 bytes)",
       "who": null,
       "language": "en",
@@ -49,15 +58,18 @@
       "evidence": "Q3. Please cite any cases in which you thought and/or made attempts in ways different from those of others and describe how such ideas and/or attempts affected you and people around you. (within 1,500 characters, including spaces; portal system limit: 1,500 bytes)",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "chars", "max": 1500},
+      "limit": {
+        "unit": "chars",
+        "max": 1500
+      },
       "prompt": "Q4. Please cite any cases in which you practiced consideration, sharing, cooperation, and/or conflict management and describe what you learned from and felt during the process(es). (within 1,500 characters, including spaces; portal system limit: 1,500 bytes)",
       "who": null,
       "language": "en",
@@ -66,15 +78,18 @@
       "evidence": "Q4. Please cite any cases in which you practiced consideration, sharing, cooperation, and/or conflict management and describe what you learned from and felt during the process(es). (within 1,500 characters, including spaces; portal system limit: 1,500 bytes)",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
       "type": "essay",
       "need": "optional",
       "count": null,
-      "limit": {"unit": "chars", "max": 1000},
+      "limit": {
+        "unit": "chars",
+        "max": 1000
+      },
       "prompt": "Q5. Please write if there is any other information you would like to tell us regarding your family/social background or difficulties you had to overcome in the past. (within 1,000 characters, including spaces; portal system limit: 1,000 bytes)",
       "who": null,
       "language": "en",
@@ -83,8 +98,8 @@
       "evidence": "Q5. Please write if there is any other information you would like to tell us regarding your family/social background or difficulties you had to overcome in the past. (within 1,000 characters, including spaces; portal system limit: 1,000 bytes)",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
@@ -100,8 +115,8 @@
       "evidence": "Applicants may submit up to two recommendation letters; although optional, submission is highly recommended.",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
@@ -117,8 +132,8 @@
       "evidence": "Applicants may submit up to five honors or awards obtained during their high school years.",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
@@ -142,7 +157,10 @@
       "type": "other",
       "need": "some",
       "count": null,
-      "limit": {"unit": "pages", "max": 1},
+      "limit": {
+        "unit": "pages",
+        "max": 1
+      },
       "prompt": null,
       "who": null,
       "language": "en",
@@ -151,8 +169,8 @@
       "evidence": "Applicants who have submitted their High School Leaving Exam or University Entrance Exam results are required to provide a one-page summary of the exam. This should cover the exam procedure, competition rate, results, and any other relevant information.",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
@@ -165,11 +183,11 @@
       "language": "en",
       "via": "upload",
       "ru": "School Report — официальный документ школы о системе оценок и успеваемости ученика в контексте школы.",
-      "evidence": "A School Report is an official document issued by the applicant's high school, providing information on the school's academic system, grading scale, and the applicant's academic performance in context .",
+      "evidence": "A School Report is an official document issued by the applicant's high school, providing information on the school's academic system, grading scale, and the applicant's academic performance in context.",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     },
     {
@@ -185,8 +203,8 @@
       "evidence": "Applicants may submit an official high school profile, brochure or other documents published by the applicant's high school or the Ministry of Education.",
       "source": {
         "url": "https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
-        "lastVerified": "2026-09-14",
-        "contentHash": "sha256:18d4f3eec23a312f0a98873975ac4848d8b67ac17936a8de8429e4a196f1edbb"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
       }
     }
   ],

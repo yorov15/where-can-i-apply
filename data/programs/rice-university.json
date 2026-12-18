@@ -74,7 +74,7 @@
         {
           "test": "IELTS",
           "min": 7,
-          "evidence": "International English Language Testing System (IELTS) 7"
+          "evidence": "International English Language Testing System (IELTS) ** 7.0 (Academic module)"
         },
         {
           "test": "DUOLINGO",
@@ -178,7 +178,7 @@
       "kind": "note"
     },
     {
-      "ru": "Английский нужен, если родной язык не английский: либо два года очной учёбы по английской программе до подачи, либо сертификат. Минимум: TOEFL 100 (5,0 по новой шкале), IELTS 7, Duolingo 130.",
+      "ru": "Английский нужен, если родной язык не английский: либо два года очной учёбы по английской программе до подачи, либо сертификат. Минимум: TOEFL 100 (5,0 по новой шкале), IELTS Academic 7,0, Duolingo 130.",
       "evidence": "Completing at least two years of full-time study in an English language curriculum prior to submitting an application.",
       "field": "language",
       "kind": "workaround"
@@ -196,7 +196,7 @@
       "kind": "must"
     },
     {
-      "ru": "Сроки: ранний тур I — до 1 ноября; ранний тур II и обычный — до 4 января. CSS Profile: 15 ноября, 4 января и 1 февраля соответственно.",
+      "ru": "Заявка на поступление: до 1 ноября для раннего тура I, до 4 января для раннего тура II и обычного тура.",
       "evidence": "Students who apply Early Decision I must submit their materials by November 1, while students who apply Early Decision II must submit their materials by January 4.",
       "field": null,
       "kind": "steps"
@@ -242,6 +242,12 @@
       "evidence": "Architecture portfolio (Architecture applicants only)",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Сроки CSS Profile для иностранцев: 15 ноября для раннего тура I, 15 января для раннего тура II и 1 февраля для обычного тура.",
+      "evidence": "Jan. 15 Due 2027-2028 CSS Profile School Code 6609",
+      "field": null,
+      "kind": "steps"
     }
   ],
   "deadline": {
@@ -264,14 +270,14 @@
     "pages": [
       {
         "url": "https://admission.rice.edu/apply/first-year-international-applicants",
-        "contentHash": "sha256:5b2496c5feccbb8602f213814fe51677e6cb14ae20bca19a938d5df4d164ba11"
+        "contentHash": "sha256:3687d3804bc8c4cbacf9b07404a1cfff442142d286c7949b2f7f941041175d51"
       },
       {
         "url": "https://financialaid.rice.edu/apply-aid/international-students",
-        "contentHash": "sha256:bdba9a8860f358d9368e4835b14c6784e5d89b43567e5eeda3e0bb3afdb62455"
+        "contentHash": "sha256:6f83b4c770e6c99e7de89fb88d66f8c52c0b4757ca0b808a4bc7853405b3b09c"
       }
     ],
-    "lastVerified": "2026-10-19",
+    "lastVerified": "2026-12-18",
     "humanChecked": false
   },
   "applyChannel": {

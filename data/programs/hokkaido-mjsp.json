@@ -62,12 +62,12 @@
         {
           "test": "TOEFL_IBT",
           "min": 79,
-          "evidence": "TOEFL-iBT (including Home Edition) : Band Score 4.5 or higher, or 0 -120 score 79 or higher"
+          "evidence": "TOEFL-iBT (including Home Edition): Band Score 4.5 or higher, or 0-120 score 79 or higher"
         },
         {
           "test": "TOEFL_IBT_2026",
           "min": 4.5,
-          "evidence": "TOEFL-iBT (including Home Edition) : Band Score 4.5 or higher, or 0 -120 score 79 or higher"
+          "evidence": "TOEFL-iBT (including Home Edition): Band Score 4.5 or higher, or 0-120 score 79 or higher"
         },
         {
           "test": "IELTS",
@@ -94,7 +94,7 @@
   },
   "textConditions": [
     {
-      "ru": "Гражданство: подавать могут только иностранцы, обладателям японского вида на жительство нельзя. Японское гражданство тоже мешает, но у кого оно есть вместе с иностранным, тот проходит предварительную проверку допуска: первый поток — с 1 по 8 октября 2026, второй — с 6 по 13 января 2027.",
+      "ru": "Подавать могут иностранные граждане, но не обладатели постоянного вида на жительство в Японии. При сочетании японского и другого гражданства у вуза есть предварительная проверка допуска.",
       "evidence": "Individuals who have Japanese permanent resident status are not eligible to apply.",
       "field": "citizenship",
       "kind": "must"
@@ -143,7 +143,7 @@
     },
     {
       "ru": "Балл английского можно не сдавать, если четыре года и больше средней или высшей школы ты учился на английском как на основном языке обучения. Просто уроки английского как предмет эти четыре года не считаются; если школа учит на двух и больше языках и справку с одним английским дать не могут, балл всё равно потребуют.",
-      "evidence": "Individuals who have received , or are expected to receive, four years or more of their secondary education (at junior or senior high school, etc.) , or higher education (at university or college) in English as their primary language of instruction by September 30, 2027.",
+      "evidence": "Individuals who have received, or are expected to receive, four years or more of their secondary education (at junior or senior high school, etc.), or higher education (at university or college) in English as their primary language of instruction by September 30, 2027.",
       "field": "language",
       "kind": "workaround"
     },
@@ -249,8 +249,8 @@
       "kind": "note"
     },
     {
-      "ru": "Если тебя уже приняли на другую программу Хоккайдо — Integrated Science Program или International Qualification-Based Admission — и ты подтвердил зачисление, в MJSP принять не могут. Подавать одновременно в несколько программ одного вуза нельзя.",
-      "evidence": "Students admitted to Hokkaido University's Undergraduate Courses, the Integrated Science Program (Undergraduate) or International Qualification -Based Admission, who complete the enrollment procedures, will not be accepted into the Modern Japanese Studies Program.",
+      "ru": "Если тебя уже приняли на другую бакалаврскую программу Хоккайдо и ты завершил оформление зачисления, в MJSP принять не могут.",
+      "evidence": "Students admitted to Hokkaido University's Undergraduate Courses, the Integrated Science Program (Undergraduate) or International Qualification-Based Admission, who complete the enrollment procedures, will not be accepted into the Modern Japanese Studies Program.",
       "field": null,
       "kind": "note"
     },
@@ -359,11 +359,11 @@
     "pages": [
       {
         "url": "https://www.oia.hokudai.ac.jp/mjsp/application/",
-        "contentHash": "sha256:e7d5a6b81e93ef6eec2672898422cb83eb1b5725e4bd5510b9e21324ee6769fe"
+        "contentHash": "sha256:b71cbe44e45e9ded0d68a8d2b1db1e094a6e86afe211466ac67a5fb4fdfbec53"
       },
       {
         "url": "https://www.oia.hokudai.ac.jp/mjsp/wp-content/uploads/2026/07/MJSP-Application-Guidelines-2028-Enrollment.pdf",
-        "contentHash": "sha256:8d85319bc1d351b8a5af00633f94719dcc21c1849199d7def07f649041ce73af"
+        "contentHash": "sha256:1dc9d30379834c91ca58c3dbd9ec07f8ead4e8e9d243291694068f801f5b4a19"
       },
       {
         "url": "https://www.oia.hokudai.ac.jp/mjsp/application/fees-scholarships/",
@@ -371,10 +371,10 @@
       },
       {
         "url": "https://www.oia.hokudai.ac.jp/mjsp/",
-        "contentHash": "sha256:f617bd1596d08ad4a55ffe5d6c9dbbd373198067137b045f57b5338b3eaf1289"
+        "contentHash": "sha256:0f8312c48a34146e3b80247b9345fe09d77ca146ff034329e4e86633291c2753"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-18",
     "humanChecked": false
   }
 }

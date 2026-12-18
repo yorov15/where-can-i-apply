@@ -33,12 +33,12 @@
     },
     "schoolYears": {
       "notMeasured": true,
-      "evidence": "The applicant has completed, or is expected to complete, a 12 -year curriculum by September 30, 2027, in an education institution located in a foreign country",
+      "evidence": "The applicant has completed, or is expected to complete, a 12-year curriculum by September 30, 2027, in an education institution located in a foreign country",
       "askBelow": 12
     },
     "graduationYear": {
       "notMeasured": true,
-      "evidence": "The applicant has completed, or is expected to complete, a 12 -year curriculum by September 30, 2027"
+      "evidence": "The applicant has completed, or is expected to complete, a 12-year curriculum by September 30, 2027"
     },
     "age": {
       "noLimit": true,
@@ -64,12 +64,17 @@
         {
           "test": "TOEFL_IBT",
           "min": 80,
-          "evidence": "TOEFL 80 iBT 60 Paper-delivered Test"
+          "evidence": "Overall score of 80 (PreJanuary 2026 scoring system)"
         },
         {
           "test": "DUOLINGO",
           "min": 110,
           "evidence": "Duolingo English Test (DET) 110 and above"
+        },
+        {
+          "test": "TOEFL_IBT_2026",
+          "min": 4,
+          "evidence": "4.0 (Post-January 2026 scoring system)"
         }
       ],
       "evidence": "Applicants who graduate from a high school where the primary language of instruction is not English must submit one of the English language proficiency test scores listed in Appendix 1."
@@ -98,7 +103,7 @@
     },
     {
       "ru": "Основной путь: 12 лет школы за пределами Японии, при этом хотя бы два из трёх последних лет средней школы учёба шла не по японской системе, и 12-летний курс завершён (или будет завершён) к 30 сентября 2027. Таджикская школа одиннадцатилетняя, поэтому прямо этот пункт она не закрывает.",
-      "evidence": "The applicant has completed, or is expected to complete, a 12 -year curriculum by September 30, 2027, in an education institution located in a foreign country",
+      "evidence": "The applicant has completed, or is expected to complete, a 12-year curriculum by September 30, 2027, in an education institution located in a foreign country",
       "field": "schoolYears",
       "kind": "must"
     },
@@ -116,7 +121,7 @@
     },
     {
       "ru": "Ещё пути без 12 лет школы: диплом IB, Abitur, Baccalauréat, A-Level, международный A-Level или Европейский бакалавриат; либо 12 лет в школе, аккредитованной WASC, ACSI, CIS, NEASC, Cognia или COBIS.",
-      "evidence": "The applicant has acquired, or is expected to acquire the International Baccalaureate, the Abitur, the Baccalauréat, the General Certificate of Education (GCE) Advanced Level (A -Level), Cambridge International A Levels or the European Baccalaureate by September 30, 2027.",
+      "evidence": "The applicant has acquired, or is expected to acquire the International Baccalaureate, the Abitur, the Baccalauréat, the General Certificate of Education (GCE) Advanced Level (A-Level), Cambridge International A Levels or the European Baccalaureate by September 30, 2027.",
       "field": "schoolYears",
       "kind": "workaround"
     },
@@ -133,7 +138,7 @@
       "kind": "note"
     },
     {
-      "ru": "Балл английского нужен, если английский не был языком обучения в школе: IELTS Academic не ниже 6,0 (One Skill Retake разрешён), TOEFL iBT не ниже 80 (Home Edition и MyBest разрешены), Duolingo не ниже 110, либо CEFR C1 и выше в официальном табеле. TOEIC и TOEFL ITP не принимают. Коды: TOEFL — 7256, IELTS и Duolingo — по названию вуза.",
+      "ru": "Балл английского нужен, если английский не был языком обучения в школе: IELTS Academic не ниже 6,0 (One Skill Retake разрешён), TOEFL iBT не ниже 80 по старой шкале или 4,0 по новой (Home Edition и MyBest разрешены), Duolingo не ниже 110, либо CEFR C1 и выше в официальном табеле. TOEIC и TOEFL ITP не принимают. Коды: TOEFL — 7256, IELTS и Duolingo — по названию вуза.",
       "evidence": "TOEIC® and TOEFL- ITP® are not accepted",
       "field": "language",
       "kind": "must"
@@ -212,26 +217,26 @@
     "pages": [
       {
         "url": "https://admissions.g30.nagoya-u.ac.jp/admissions/undergraduate/",
-        "contentHash": "sha256:fe5fd3fc47dc4f72c909bbdc1c2aaa6534516ed10af5f0ddd26fe0480cb4008d"
+        "contentHash": "sha256:e95b48cd08b6422d3cb9840ea137d2324dabfcd29b2f9e373254ec06ee01b1eb"
       },
       {
         "url": "https://admissions.g30.nagoya-u.ac.jp/upload/2027_admission_requirements_en.pdf",
-        "contentHash": "sha256:747f22ace437f01cba854be4e0879563dde2d2ec1dc7740fad913a657e15aa29"
+        "contentHash": "sha256:174148f3754f754bc884ba4839c28dc68e6021fe7cb57f6de87f93785c56628b"
       },
       {
         "url": "https://admissions.g30.nagoya-u.ac.jp/wp-content/uploads/2025/08/List-of-English-Qualifications-Application-Requirements-II.-2-1.pdf",
-        "contentHash": "sha256:0c053c5edec5d6f8d5149a381dce2c84082ac8fd6af2545d0b3a95c81cba620f"
+        "contentHash": "sha256:45b802cfba5cec6885594da030cd010cae20c6c64c438c79d0e25f3a71da97c2"
       },
       {
         "url": "https://admissions.g30.nagoya-u.ac.jp/admission_/tuition/",
-        "contentHash": "sha256:72268742b3e9f0405e6ce2268ac4e1ff198b656a090c28b16bb955a9d1cad105"
+        "contentHash": "sha256:1ad2a9ec7cd0e8a34f1a77e2904ccb36bb6b660c6ff0cc46f39bc1114a4c85d0"
       },
       {
         "url": "https://en.nagoya-u.ac.jp/admissions/financial/exemptions/",
-        "contentHash": "sha256:22df5438b5208dec46b0aa69aa8aaf6e6acc85fb8b519d2c3c849e055f50ccf3"
+        "contentHash": "sha256:ec6e6e136e4988622b71bcd1756137f1d2a0c4bc2bd6777d12b0ff163a91a903"
       }
     ],
-    "lastVerified": "2026-10-05",
+    "lastVerified": "2026-12-18",
     "humanChecked": false
   }
 }
