@@ -2,7 +2,7 @@
 // «Мой путь» и «Сегодня» рисуют то, что вернули они, и ничего не досчитывают.
 // Идея — из трекеров Naviance, Scoir и ApplyBoard (docs/PLATFORMS.md): список
 // «рассматриваю → подаю → подал» и «чего не хватает» по каждой заявке.
-import { formatDate, splitTitle, displayTitle } from './format.js';
+import { formatDate, splitTitle, displayTitle, planStepTitle } from './format.js';
 
 export const GOAL_STATUSES = [
   ['thinking', 'Рассматриваю'],
@@ -63,13 +63,14 @@ export function isTask(step) {
 }
 
 export const isTaskForGoal = (step, goalId) => (step.taskProgramIds ?? step.programIds)?.includes(goalId) === true && isTask(step);
+export const planTaskLabel = (step) => isTask(step) ? planStepTitle(step) : displayTitle(step);
 
 // Сколько дел по цели сделано и что не хватает. Общие дела (один IELTS на
 // шесть программ) считаются у каждой из программ, куда они входят.
 export function goalProgress(route, goalId) {
   const steps = (route?.steps ?? []).filter((step) => isTaskForGoal(step, goalId));
   const missing = steps.filter((step) => !step.done)
-    .map((step, order) => ({ id: step.id, title: splitTitle(displayTitle(step)).short, due: step.due ?? null, order }))
+    .map((step, order) => ({ id: step.id, title: splitTitle(planTaskLabel(step)).short, due: step.due ?? null, order }))
     .sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || a.order - b.order);
   return { total: steps.length, done: steps.length - missing.length, missing };
 }

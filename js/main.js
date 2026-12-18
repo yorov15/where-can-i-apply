@@ -17,7 +17,7 @@ import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, save
 import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
 import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
 import { scheduleRoute, routeCalendarEvents } from './catalog/agenda.js';
-import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance } from './route/route-state.js';
+import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget } from './route/route-state.js';
 import { examPlan } from './exams/exam-plan.js';
 import { buildStudyPlan } from './exams/study-plan.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
@@ -625,7 +625,7 @@ function rebuildRoute() {
   route.tracksLoaded=routeCtx.every(context=>(context.prepared?.tests??[]).every(code=>Boolean(routeTracks[code])));
   const preparing=hasPreparationGoals(route,routeState),routine=preparing?route:{...route,steps:[],week:[]};
   const study=buildStudyPlan({steps:routine.steps,tracks:routeTracks,plans,state:routeState,today});
-  weeklySnapshot=prepareCurrentWeek(routeState,routine,study,today);
+  weeklySnapshot=prepareCurrentWeek(routeState,routine,study,today,{profile:readForm(form),programs,documents:routeDocuments,pages:details.programs,conditions:details.conditions,examPlans:plans});
   if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
   route.parentReport=parentReport({route,state:routeState,weekly:weeklySnapshot,cost:planCost(routeCtx.map(context=>context.program),details),today});
 }
@@ -846,6 +846,11 @@ function renderRouteView() {
         activeBody().querySelector(`[data-week-task="${CSS.escape(taskId)}"] select`)?.focus();
       },
       onReview(taskIds) {routeState=reviewWeeks(routeState,today,taskIds);persistRoute();rebuildRoute();renderRouteView();},
+      onPlanBudget(value) {
+        routeState=setPlanBudget(routeState,value);persistRoute();rebuildRoute();renderRouteView();
+        const box=activeBody().querySelector('[data-plan-budget]');
+        if(box){box.open=true;box.querySelector('button')?.focus();}
+      },
       onMock(code, score) {
         const next=recordMock(routeState,code,score,today);
         if (!next) return 'Проверь дату и шкалу балла.';

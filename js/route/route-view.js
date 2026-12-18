@@ -13,7 +13,7 @@ import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
 import { renderEssays } from '../application/essay-view.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
-import { GOAL_STATUSES, statusOf, isSent, goalProgress, progressLine, hasPreparationGoals } from '../lib/goal-status.js';
+import { GOAL_STATUSES, statusOf, isSent, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
 import { renderPortfolioSteps } from '../materials/portfolio-steps-view.js';
 import { renderRecommenders } from '../application/recommenders-view.js';
 import { renderBragSheet, forgetBragSheetView } from '../application/brag-sheet-view.js';
@@ -64,6 +64,10 @@ function link(text, url, className) {
 // Отдельные абзацы вместо переносов строк — без нового CSS.
 export function stepHelp(step) {
   const nodes = String(step.detail ?? '').split('\n').filter(line => line.trim()).map(line => el('p', 'route-detail', line));
+  const source = step.kind === 'document' && !step.documentCode ? step.sourceTitle : '';
+  if (source && !source.startsWith('Запросить список документов') && planTaskLabel(step) !== displayTitle(step) && !step.detail?.includes(source)) {
+    nodes.unshift(el('p', 'route-detail', `Требование программы: ${source}`));
+  }
   for (const item of step.links ?? []) {
     const node = link(item.label, item.url);
     if (!node) continue;
@@ -327,7 +331,8 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
   check.addEventListener('change', () => onToggle(step.id));
   const body = el('div', 'route-step-body');
   // В неделе нужен короткий заголовок: там строка одна на дело, а не абзац.
-  const parts = compact ? { short: displayTitle(step), rest: '' } : splitTitle(displayTitle(step));
+  const labelText = planTaskLabel(step);
+  const parts = compact ? { short: labelText, rest: '' } : splitTitle(labelText);
   const label = el('label', 'route-step-title', parts.short);
   label.htmlFor = check.id;
   body.append(label);
@@ -336,7 +341,7 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
     `Для: ${[...new Set(step.members.map(member => shortName({ name: { ru: member.name } })))].join(', ')}`));
   if (step.due) body.append(el('span', 'route-due', `${step.dueKind==='planning'?'План: к ':step.dueKind==='booked'?'Записан на ':step.dueKind==='exam-plan'?'Расчёт: до ':'до '}${formatDate(step.due)}${step.dueExpected?' · срок подачи ожидаемый':''}`));
   if (!compact) {
-    body.append(...stepHelp({ detail: step.detail }));
+    body.append(...stepHelp({ ...step, links: [] }));
     if(step.dueKind==='planning') body.append(el('p','route-detail','Дата для твоего плана взята по сроку подачи. Отдельный срок документа или платежа уточни у вуза.'));
     if(step.startBy) body.append(el('p','route-detail',`Начни до ${formatDate(step.startBy)} — расчёт по оценке времени изготовления.`));
     if (step.docSource) {

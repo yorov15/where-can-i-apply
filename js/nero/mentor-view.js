@@ -7,6 +7,7 @@ import { formatDate } from '../lib/format.js';
 import { statusOf, isSent } from '../lib/goal-status.js';
 import { MENTOR_ON } from '../lib/config.js';
 import { neroChat } from './nero-chat-view.js';
+import { MENTOR_DEADLINE_NOTE, mentorTaskAvailable } from './mentor.js';
 
 export const DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 export const NERO_HASH = '#route/nero';
@@ -21,7 +22,7 @@ const el = (tag, className, text) => {
 };
 
 // Ближайшие даты: выбранные дни дел, последний день сдать экзамен, сроки
-// подачи. Их видит Главная («Уровень и даты») и получает наставник.
+// подачи. Главная показывает все; наставник получает только сроки из каталога и расчёта без личных дел.
 export function weekDates({ route, routeState, weekly, study, today }) {
   const dates = [];
   for (const task of weekly?.week?.tasks ?? []) {
@@ -29,7 +30,7 @@ export function weekDates({ route, routeState, weekly, study, today }) {
   }
   for (const { plan, track } of study?.active ?? []) {
     if (plan.lastDate && plan.lastDate >= today) {
-      dates.push({ date: plan.lastDate, title: `Последний день сдать ${track.name || plan.test}`, note: 'Расчёт Nerio от срока подачи' });
+      dates.push({ date: plan.lastDate, title: `Последний день сдать ${track.name || plan.test}`, note: MENTOR_DEADLINE_NOTE.exam });
     }
   }
   const open = (route?.goals ?? [])
@@ -40,7 +41,7 @@ export function weekDates({ route, routeState, weekly, study, today }) {
     dates.push({
       date: goal.deadline.closes,
       title: `Подача в ${shortName(goal.name)}`,
-      note: goal.deadline.confidence === 'confirmed' ? 'Подтверждённый срок' : 'Ожидаемый срок',
+      note: goal.deadline.confidence === 'confirmed' ? MENTOR_DEADLINE_NOTE.confirmed : MENTOR_DEADLINE_NOTE.expected,
     });
   }
   return dates.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
@@ -49,8 +50,7 @@ export function weekDates({ route, routeState, weekly, study, today }) {
 // model — { week, tasks, dates }: неделя из weekly.js и даты из weekDates.
 export function mentorBlock(model, props) {
   const { mentor, handlers } = props;
-  const open = model.tasks.filter((task) => !task.done);
-  if (!mentor || !open.length) return null;
+  if (!mentor || !model.tasks.some(mentorTaskAvailable)) return null;
   const box = el('section', 'route-week');
   box.dataset.mentor = '';
   box.append(el('h3', 'route-phase-title', 'Nero, ИИ-наставник'));
@@ -63,7 +63,7 @@ export function mentorBlock(model, props) {
   ask.disabled = mentor.busy || mentor.left <= 0;
   ask.addEventListener('click', () => handlers.onMentorAsk(model.week, model.dates));
   if (!mentor.plan) {
-    box.append(el('p', 'route-detail', 'Разложит дела этой недели по дням и подскажет, с чего начать каждое. Дела и сроки считает сайт, Nero их не меняет.'), ask);
+    box.append(el('p', 'route-detail', 'Разложит обычные дела недели по дням и подскажет, с чего начать. Сроки не меняет. Личные дела по ответам вузов Nero не получает.'), ask);
   } else {
     box.append(el('p', null, mentor.plan.focus));
     const list = el('ul', 'route-week-list');
@@ -97,7 +97,7 @@ export function mentorBlock(model, props) {
 
 // Строка на Главной вместо блока наставника.
 export function neroLink(model, props) {
-  if (!props.mentor || !model.tasks.some((task) => !task.done)) return null;
+  if (!props.mentor || !model.tasks.some(mentorTaskAvailable)) return null;
   const link = el('a', 'link-button', 'Nero разложит неделю по дням →');
   link.href = NERO_HASH;
   return link;
@@ -124,7 +124,8 @@ export function renderNero(root, props) {
     box.dataset.mentor = '';
     const why = props.loading ? 'Собираю план…'
       : !MENTOR_ON ? 'Наставник недели сейчас выключен. Чат и кнопки у шага работают.'
-        : model.tasks.length ? 'На этой неделе все дела уже сделаны. Nero разложит новые, когда они появятся.'
+        : model.tasks.some((task) => !task.done) ? 'Нет дел для наставника. Личные дела по ответам вузов остаются в плане недели.'
+          : model.tasks.length ? 'На этой неделе все дела уже сделаны. Nero разложит новые, когда они появятся.'
           : 'Nero разложит дела недели по дням, когда в плане будут дела. Выбери программы — дела появятся на Главной.';
     box.append(el('h3', 'route-phase-title', 'Nero, ИИ-наставник'), el('p', 'route-detail', why));
     page.append(box);

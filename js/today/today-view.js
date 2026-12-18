@@ -2,9 +2,9 @@
 // и ближайшие даты. Собирает их home-view.js. Ничего не считается заново: данные приходят из движка
 // маршрута (route.js), недельного плана (weekly.js) и плана экзамена
 // (exam-plan.js). Здесь только выбор того, что показать первым.
-import { formatDate, plural, daysBetween, displayTitle } from '../lib/format.js';
+import { formatDate, plural, daysBetween, displayTitle, planStepTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine } from '../lib/goal-status.js';
+import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine, planTaskLabel } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/portfolio-view.js';
 import { applicationActions } from '../application/application.js';
 import { pendingPractice } from '../portfolio/portfolio-learning.js';
@@ -85,7 +85,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
     week, tasks, next, doneCount,
     doneMinutes: tasks.filter(task => task.done).reduce((sum, task) => sum + task.minutes, 0),
     levels,
-    // Те же даты получает наставник на вкладке Nero (js/nero/mentor-view.js).
+    // Наставник получит только сроки каталога и расчёт последнего дня экзамена.
     dates: weekDates({ route, routeState, weekly, study, today }),
     applications: applications.some(goal => goal.status !== 'thinking') ? applications : [],
   };
@@ -101,6 +101,7 @@ function dayPicker(week, task, handlers) {
   select.append(none);
   for (let i = 0; i < 7; i++) {
     const day = shift(week.start, i);
+    if (task.plannedBy && day > task.plannedBy) break;
     const option = el('option', null, `${DAYS[i]} · ${formatDate(day)}`);
     option.value = day;
     select.append(option);
@@ -128,6 +129,33 @@ function taskLabel(task,state) {
   return {title:practice?`Учебная проба: ${practice.lesson.title}`:step?displayTitle(step):task.title,context:step?entry.title:null};
 }
 
+export function weekTaskTitle(task, props) {
+  const step = task.routeId ? props.route?.steps.find((item) => item.id === task.routeId) : null;
+  // Этап курса не заменяет общее требование; проверка подачи не означает отправку.
+  if (task.checkpointKind) return planStepTitle({ kind: task.checkpointKind === 'exam' ? 'test' : null, title: task.title });
+  if (!step) return taskLabel(task, props.routeState).title;
+  return planTaskLabel(step);
+}
+
+export function privateDueText(dueOn, today, done = false) {
+  if (!dueOn) return null;
+  return `Срок из ответа: ${formatDate(dueOn)}${!done && dueOn < today ? ' · прошёл' : ''}`;
+}
+
+export function checkpointDateText(goal, task, today) {
+  const point = goal.checkpoint;
+  if (!point?.date) return null;
+  if (point.privateDue) return privateDueText(point.date, today, task?.done);
+  const official = !point.estimated && goal.deadline?.confidence === 'confirmed' && point.date === goal.deadline?.closes;
+  const label = official ? 'Срок подачи' : task?.day === point.date ? 'Выбранный день' : 'Ориентир';
+  return `${label}: ${formatDate(point.date)}`;
+}
+
+function appendPrivateDue(node, task, today) {
+  const text = privateDueText(task.dueOn, today, task.done);
+  if (text) node.append(el('p', !task.done && task.dueOn < today ? 'route-warn' : 'route-detail', text));
+}
+
 // Карточка следующего дела недели; home-view рисует её первой.
 export function nowCard(model, props) {
   const {handlers,routeState}=props;
@@ -145,8 +173,12 @@ export function nowCard(model, props) {
   const label=taskLabel(next,routeState);
   const step=next.routeId?props.route?.steps.find(item=>item.id===next.routeId):null;
   card.append(el('p', 'today-tag', step?.kind === 'document' ? 'Следующее дело · документ' : 'Следующее дело'));
-  card.append(el('h3', 'today-now-title', step?displayTitle(step):label.title));
-  if(step?.members?.length)card.append(el('p','route-detail',`Для: ${[...new Set(step.members.map(member=>member.name.split(' — ')[0]))].join(', ')}`));
+  card.append(el('h3', 'today-now-title', weekTaskTitle(next, props)));
+  if (next.minutes > 0) card.append(el('p', 'route-detail', `${next.minutes} мин из плана недели`));
+  appendPrivateDue(card, next, props.today);
+  const ids=next.programIds;
+  const names=ids?.length?props.route?.goals.filter(goal=>ids.includes(goal.id)).map(goal=>shortName(goal.name)):(step?.members??[]).map(member=>shortName(member.name));
+  if(names?.length)card.append(el('p','route-detail',`Для: ${[...new Set(names)].join(', ')}`));
   if(step?.kind==='apply'){
     // «Подать заявку» не должно читаться так, будто документы уже не нужны.
     const left=props.route.steps.filter(item=>!item.done&&item.phase==='docs'&&step.programIds?.some(id=>isTaskForGoal(item,id))).length;
@@ -154,6 +186,9 @@ export function nowCard(model, props) {
   }
   const how=step?howBlock(step):null;
   if(how)card.append(how);
+  if(next.hint)card.append(el('p','route-detail',next.hint));
+  const coaching = props.copyHints?.get(next.taskId);
+  if(coaching && coaching!==next.hint)card.append(el('p','route-detail',coaching));
   if(label.context)card.append(el('p','route-detail',`Работа: ${label.context}`));
   if(next.expected)card.append(el('p','route-detail',`Результат шага: ${next.expected}`));
   const entry=routeState.portfolio?.experiences.find(item=>item.id===next.experienceId);
@@ -199,11 +234,13 @@ export function weekList(model, props) {
     const body = el('div', 'route-step-body');
     const display=taskLabel(task,props.routeState);
     const step=task.routeId?props.route?.steps.find(item=>item.id===task.routeId):null;
-    const label = el('label', 'route-step-title', `${step?displayTitle(step):display.title} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
+    const label = el('label', 'route-step-title', `${weekTaskTitle(task,props)} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
     label.htmlFor = check.id;
     body.append(label, dayPicker(week, task, handlers));
+    appendPrivateDue(body, task, props.today);
     const how=step?howBlock(step):null;
     if(how)body.append(how);
+    if(task.hint)body.append(el('p','route-detail',task.hint));
     if(display.context)body.append(el('p','route-detail',`Работа: ${display.context}`));
     if(task.expected)body.append(el('p','route-detail',`Результат шага: ${task.expected}`));
     if(task.taskId!==model.next?.taskId)body.append(renderTaskOutcome(week.key, task, props));
@@ -212,7 +249,7 @@ export function weekList(model, props) {
     list.append(row);
   }
   box.append(list, el('p', 'route-detail', 'Минуты — время, отведённое в твоём плане недели.'));
-  if(week.minutes<week.budget)box.append(el('p','route-detail',`В плане ${week.minutes} из ${week.budget} доступных минут. Следующий шаг работы появится после завершения текущего, если останется время и место в плане.`));
+  if(week.minutes<week.budget)box.append(el('p','route-detail',`В плане ${week.minutes} из ${week.budget} доступных минут.`));
   if(week.minutes>week.budget)box.append(el('p','route-detail',`У отмеченных дел запланировано ${week.minutes} минут — больше нынешнего бюджета ${week.budget} минут. Новые сессии пока не добавлены.`));
   return box;
 }

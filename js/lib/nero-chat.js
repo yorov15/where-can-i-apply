@@ -15,8 +15,10 @@ const ANSWER_MAX = 4000;
 const SCREENS = ['program', 'today', 'path', 'catalog', 'other'];
 const ID = /^[\w:.-]{1,80}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const OFFER_ID = /(?:^|:)offer(?::|$)/i;
+const publicId = (value) => typeof value === 'string' && ID.test(value) && !OFFER_ID.test(value);
 
-export const CHAT_SENDS = 'Уйдут: твой вопрос, экран, id программы и целей, дела недели, три прошлых вопроса и ответа, случайный код устройства. Анкета, имя и баллы не уходят.';
+export const CHAT_SENDS = 'Уйдут: твой вопрос, экран, id программы и целей, обычные дела недели, три прошлых вопроса и ответа, случайный код устройства. Личные дела по ответам вузов, анкета, имя и баллы не добавляются.';
 export const CHAT_ERRORS = {
   rate: 'На сегодня вопросы к Nero закончились. Завтра можно снова.',
   off: 'Чат с Nero сейчас недоступен. Кнопки «Спросить Nero» в плане работают.',
@@ -28,6 +30,18 @@ export const CHAT_ERRORS = {
 };
 
 const clip = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max).trim() : '');
+
+// При восстановлении недели могут остаться только старые id без признака privateAction.
+export function isPrivatePlanItem(item) {
+  return Boolean(item && (item.privateAction || item.privateDue || item.dueOn != null || item.conditionId != null
+    || item.kind === 'offer' || item.checkpointKind === 'offer' || item.type === 'condition' || item.type === 'reply'
+    || [item.id, item.taskId, item.routeId].some((id) => typeof id === 'string' && OFFER_ID.test(id))));
+}
+
+export function isShareableNeroTask(task) {
+  return typeof task?.taskId === 'string' && /^[\w:.-]{1,200}$/.test(task.taskId)
+    && Boolean(clip(task.title, 160)) && !isPrivatePlanItem(task);
+}
 
 // С какой программы человек открыл вкладку Nero: id из адреса или ''.
 export function programOf(url) {
@@ -62,12 +76,12 @@ export function reserveChat(storage, today) {
 // Тело запроса: только поля контракта и в их пределах.
 export function chatRequest({ question, screen, programId, goalIds = [], week = null, history = [], deviceId }) {
   const where = SCREENS.includes(screen) ? screen : 'other';
-  const tasks = (Array.isArray(week?.tasks) ? week.tasks : []).filter((task) => clip(task?.title, 160)).slice(0, 12)
+  const tasks = (Array.isArray(week?.tasks) ? week.tasks : []).filter(isShareableNeroTask).slice(0, 12)
     .map((task) => ({
       title: clip(task.title, 160),
       minutes: Math.min(600, Math.max(0, Math.round(Number(task.minutes) || 0))),
       done: Boolean(task.done),
-      ...(DAY.test(task.day ?? '') ? { day: task.day } : {}),
+      ...(typeof task.day === 'string' && DAY.test(task.day) ? { day: task.day } : {}),
     }));
   const past = (Array.isArray(history) ? history : []).filter((pair) => clip(pair?.q, QUESTION_MAX) && clip(pair?.a, 1200))
     .slice(-HISTORY_SENT).map((pair) => ({ q: clip(pair.q, QUESTION_MAX), a: clip(pair.a, 1200) }));
@@ -76,8 +90,8 @@ export function chatRequest({ question, screen, programId, goalIds = [], week = 
     deviceId,
     question: clip(question, QUESTION_MAX),
     screen: where,
-    ...(where === 'program' && ID.test(programId ?? '') ? { programId } : {}),
-    goalIds: [...new Set((Array.isArray(goalIds) ? goalIds : []).filter((id) => ID.test(id ?? '')))].slice(0, 10),
+    ...(where === 'program' && publicId(programId) ? { programId } : {}),
+    goalIds: [...new Set((Array.isArray(goalIds) ? goalIds : []).filter(publicId))].slice(0, 10),
     ...(tasks.length ? { week: tasks } : {}),
     ...(past.length ? { history: past } : {}),
   };

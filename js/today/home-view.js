@@ -1,13 +1,16 @@
 // Экран «Главная»: пустой адрес, #today и логотип. Отвечает на два вопроса:
 // где я и что дальше. Что показать, решает home.js; здесь только разметка.
-import { formatDate, dateTile, daysBetween, plural, displayTitle } from '../lib/format.js';
+import { formatDate, dateTile, daysBetween, plural } from '../lib/format.js';
+import { planTaskLabel } from '../lib/goal-status.js';
+import { safeHttpUrl } from '../lib/url.js';
 import { renderOfferActions } from '../application/application-view.js';
 import { renderRecommenderToday } from '../application/recommenders-view.js';
 import { neroLink } from '../nero/mentor-view.js';
+import { planCopyHints } from '../nero/personal-copy.js';
 import { howBlock } from '../route/route-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine } from '../account/login-entry.js';
 import { savedWhen } from '../account/account-view.js';
-import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock } from './today-view.js';
+import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText } from './today-view.js';
 import { renderWeekReview } from './weekly-view.js';
 import { homeStage, homePlan, homeChoose, stepFor, daysText } from './home.js';
 
@@ -125,7 +128,7 @@ function renderChoose(root, props) {
 // Дело из маршрута, когда в неделе его нет: та же карточка, галочка — в маршрут.
 function stepCard(step, handlers) {
   const card = el('section', 'today-now');
-  card.append(el('p', 'today-tag', 'Следующее дело'), el('h3', 'today-now-title', displayTitle(step)));
+  card.append(el('p', 'today-tag', 'Следующее дело'), el('h3', 'today-now-title', planTaskLabel(step)));
   if (stepFor(step)) card.append(el('p', 'route-detail', stepFor(step)));
   const how = howBlock(step);
   if (how) card.append(how);
@@ -151,13 +154,100 @@ function goalRow(goal, today, handlers, past) {
   return dateRow({ date: goal.sent ? null : goal.closes, title: goal.name, note: when + left, run: () => handlers.onOpenApplication(goal.id) });
 }
 
+const ROLES = { dream: 'Мечта', realistic: 'Реальный вариант', backup: 'Запас' };
+
+function upcomingWeeks(plan, props) {
+  const weeks = plan.weeks.filter((week) => week.key !== plan.week.key && week.tasks.length);
+  if (!weeks.length) return null;
+  const box = el('details', 'fold');
+  box.append(el('summary', null, 'Следующие недели'), el('p', 'route-detail', 'План уточняется раз в неделю. Это ориентиры, не новые даты от вуза.'));
+  for (const week of weeks) {
+    const item = el('details', 'route-more');
+    item.append(el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.minutes} мин`));
+    const tasks = el('ul', 'route-gaps');
+    for (const task of week.tasks) {
+      const due = privateDueText(task.dueOn, props.today, task.done);
+      tasks.append(el('li', null, `${weekTaskTitle(task, props)} · ${task.minutes} мин${due ? ` · ${due}` : ''}`));
+    }
+    item.append(tasks);
+    box.append(item);
+  }
+  return box;
+}
+
+function checkpoints(plan, props) {
+  if (!plan.goals.length) return null;
+  const box = el('section', 'home-block');
+  box.dataset.planCheckpoints = '';
+  box.append(el('h3', null, 'Ближайшая контрольная по каждой цели'));
+  const rows = el('ul', 'route-gaps');
+  const byId = new Map(plan.weeks.flatMap((week) => week.tasks).map((task) => [task.taskId, task]));
+  for (const goal of plan.goals) {
+    const row = el('li');
+    row.append(link(goal.name.split(' — ')[0], `#program/${encodeURIComponent(goal.id)}`));
+    if (ROLES[goal.role]) row.append(el('p', 'route-detail', ROLES[goal.role]));
+    const point = goal.checkpoint;
+    if (point) {
+      const task = byId.get(point.taskId);
+      row.append(el('p', null, task ? weekTaskTitle(task, props) : point.title));
+      const date = checkpointDateText(goal, task, props.today);
+      if (date) row.append(el('p', point.privateDue && point.date < props.today ? 'route-warn' : 'route-detail', date));
+    }
+    if (goal.reason) row.append(el('p', 'route-detail', goal.reason));
+    rows.append(row);
+  }
+  box.append(rows);
+  return box;
+}
+
+function courseList(plan, props) {
+  if (!plan.courses.length) return null;
+  const box = el('details', 'fold');
+  box.dataset.planCourses = '';
+  box.append(el('summary', null, 'Мои курсы'));
+  for (const course of plan.courses) {
+    const item = el('details', 'route-more');
+    item.append(el('summary', null, course.title));
+    const thisWeek = plan.week.tasks.filter((task) => task.courseId === course.id);
+    for (const task of thisWeek) item.append(el('p', 'route-detail', `${weekTaskTitle(task, props)} · ${task.minutes} мин`));
+    const modules = el('ol', 'route-gaps');
+    for (const module of course.modules ?? []) modules.append(el('li', null, typeof module === 'string' ? module : module.title));
+    if (modules.children.length) item.append(modules);
+    const source = safeHttpUrl(course.resourceUrl);
+    if (source) item.append(link('Открыть материал курса', source));
+    box.append(item);
+  }
+  return box;
+}
+
+function budgetPicker(routeState, handlers) {
+  if (!handlers.onPlanBudget) return null;
+  const box = el('details', 'fold');
+  box.dataset.planBudget = '';
+  box.append(el('summary', null, 'Бюджет на подачу'));
+  const form = el('form');
+  const label = el('label', null, 'Сколько можешь потратить на взнос, USD ');
+  const input = el('input');
+  input.type = 'number'; input.min = '0'; input.max = '1000000'; input.step = 'any';
+  input.value = routeState?.planBudgetUsd ?? '';
+  label.append(input);
+  const submit = el('button', 'button button-quiet', 'Сохранить бюджет');
+  submit.type = 'submit';
+  form.append(label, el('p', 'route-detail', 'Оставь пустым, если не знаешь. Ноль значит, что сейчас денег на взнос нет.'), submit);
+  form.addEventListener('submit', (event) => { event.preventDefault(); if (form.reportValidity()) handlers.onPlanBudget(input.value === '' ? null : input.valueAsNumber); });
+  box.append(form);
+  return box;
+}
+
 function renderPlan(root, props) {
   const { handlers, route, routeState, today } = props;
+  const personal = props.weekly?.personalPlan;
+  if (personal) props = { ...props, copyHints: planCopyHints(personal, props.personalCopy, { offline: globalThis.navigator?.onLine === false }).hints };
   const model = todayModel(props);
   const view = homePlan(model, { route, routeState, today });
   const main = el('div', 'home-main');
   for (const goal of view.past) main.append(pastCard(goal, handlers));
-  if (model.next || props.todayFocus) main.append(nowCard(model, props));
+  if (model.next || props.todayFocus || personal) main.append(nowCard(model, props));
   else if (view.now) main.append(stepCard(view.now, handlers));
   else if (view.finish) {
     const card = el('section', 'today-now');
@@ -167,8 +257,8 @@ function renderPlan(root, props) {
   }
   for (const part of [renderOfferActions(model.offerActions, props), renderRecommenderToday(props),
     props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
-  if (view.next.length) main.append(rows('Дальше', view.next.map((step) => dateRow({
-    date: step.due ?? null, title: displayTitle(step), note: [step.kind === 'document' ? 'Документ' : '', stepFor(step)].filter(Boolean).join(' · ') || 'без срока', run: () => handlers.onOpenStep(step.id),
+  if (!personal && view.next.length) main.append(rows('Дальше', view.next.map((step) => dateRow({
+    date: step.due ?? null, title: planTaskLabel(step), note: [step.kind === 'document' ? 'Документ' : '', stepFor(step)].filter(Boolean).join(' · ') || 'без срока', run: () => handlers.onOpenStep(step.id),
   })), link('Все дела', '#route/preparation')));
 
   const cols = el('div', 'home-cols');
@@ -187,8 +277,18 @@ function renderPlan(root, props) {
     const list = weekList(model, props);
     const nero = neroLink(model, props);
     if (nero) list.append(nero);
-    week.append(el('summary', null, `Вся неделя · ${model.doneCount} из ${model.tasks.length}`), list);
-    more.append(week);
+    week.append(el('summary', null, `Вся неделя · ${model.doneCount} из ${model.tasks.length} · ${model.week.minutes} из ${model.week.budget} мин`), list);
+    week.open = Boolean(personal);
+    (personal ? main : more).append(week);
+  }
+  if (personal) {
+    for (const warning of personal.warnings) {
+      const name = personal.goals.find((goal) => goal.id === warning.goalId)?.name.split(' — ')[0];
+      main.append(el('p', 'route-warn', name ? `${name}: ${warning.text}` : warning.text));
+    }
+    for (const part of [checkpoints(personal, props), courseList(personal, props), upcomingWeeks(personal, props), budgetPicker(routeState, handlers)]) {
+      if (part) main.append(part);
+    }
   }
   if (props.weekly?.workBacklog) more.append(el('p', 'route-detail', `Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Моём плане».`));
   const reference = el('details', 'fold');

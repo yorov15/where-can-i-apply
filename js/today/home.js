@@ -2,7 +2,7 @@
 // дни, дела и вердикты приходят из todayModel и evaluate. Здесь только выбор.
 // DOM — в home-view.js.
 import { formatDate, plural } from '../lib/format.js';
-import { statusOf, isSent } from '../lib/goal-status.js';
+import { statusOf, isSent, planTaskLabel } from '../lib/goal-status.js';
 import { deadlineState } from '../lib/deadline.js';
 import { evaluate } from '../catalog/verdict.js';
 import { bucketOf } from '../catalog/wording.js';
@@ -76,5 +76,5 @@ export function homeChoose(profile, programs, today) {
 // Последний вид Главной: js/home-early.js рисует его, пока грузятся модули.
 export function homeSnapshot(view, goals) {
   if (!goals.length || !view.closes || !view.now) return null;
-  return { v: 1, goals: [...goals], closes: view.closes, line: view.line, title: view.now.title, for: stepFor(view.now) };
+  return { v: 1, goals: [...goals], closes: view.closes, line: view.line, title: planTaskLabel(view.now), for: stepFor(view.now) };
 }
