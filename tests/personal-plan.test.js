@@ -132,7 +132,7 @@ test('saved offer reply and condition use exact private due dates in chronologic
   const tasks = plan.week.tasks.filter((task) => task.checkpointKind === 'offer');
   assert.deepEqual(tasks.map((task) => task.dueOn), [today, '2026-12-19', '2027-01-04']);
   assert.ok(tasks.every((task) => task.privateAction && !task.officialDue));
-  assert.deepEqual(tasks.map((task) => task.plannedBy), tasks.map((task) => task.dueOn));
+  assert.deepEqual(tasks.map((task) => task.plannedBy), [today, today, '2027-01-02']); // До двух дней запаса, не раньше сегодняшнего дня.
   assert.deepEqual([plan.goals[0].checkpoint.date, plan.goals[0].checkpoint.estimated, plan.goals[0].checkpoint.privateDue], [today, false, true]);
   assert.ok(!JSON.stringify(plan).includes('Личная формулировка'));
   const exported = importState(exportState({ ...routeState, weekPlan: { [plan.week.key]: tasks } }));
