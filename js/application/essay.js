@@ -112,3 +112,13 @@ export function essayCourseStages(spec, today) {
       hint: 'Проверь комплект, формат и объём и сохрани окончательный текст. Эта отметка не отправляет заявку.' },
   ];
 }
+
+// Черновики живут только в памяти вкладки. main очищает их при выходе или
+// сбросе без загрузки модуля экрана и без записи в хранилище.
+const drafts = new Map();
+export function essayDraft(goalId, itemId) {
+  const key = `${goalId}:${itemId}`;
+  if (!drafts.has(key)) drafts.set(key, { text: '', checks: [] });
+  return drafts.get(key);
+}
+export function clearEssayDrafts() { drafts.clear(); }

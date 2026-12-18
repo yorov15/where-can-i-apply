@@ -8,7 +8,7 @@
 // Разделы справочника — раскрывающиеся: иначе экран превращается в стену
 // текста, и «что делать» теряется среди «что вообще бывает».
 import { reasonText } from '../catalog/wording.js';
-import { formatDate, formatDue, plural, splitTitle, displayTitle } from '../lib/format.js';
+import { formatDate, formatDue, plural, splitTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
 import { renderEssays } from '../application/essay-view.js';
@@ -21,6 +21,7 @@ import { renderBragSheet, forgetBragSheetView } from '../application/brag-sheet-
 import { renderApplications } from '../application/application-view.js';
 import { renderInterview, interviewEntry } from '../application/interview-view.js';
 import { balanceWarnings, visibleBalance } from './balance.js';
+import { howBlock, stepHelp } from './step-help-view.js';
 import { renderApplicationNotes } from '../application/application-notes-view.js';
 import { renderNero } from '../nero/mentor-view.js';
 
@@ -59,32 +60,6 @@ function link(text, url, className) {
   node.target = '_blank';
   node.rel = 'noopener';
   return node;
-}
-
-// «Как сделать»: текст шага построчно и ссылки из данных программы.
-// Отдельные абзацы вместо переносов строк — без нового CSS.
-export function stepHelp(step) {
-  const nodes = String(step.detail ?? '').split('\n').filter(line => line.trim()).map(line => el('p', 'route-detail', line));
-  const source = step.kind === 'document' && !step.documentCode ? step.sourceTitle : '';
-  if (source && !source.startsWith('Запросить список документов') && planTaskLabel(step) !== displayTitle(step) && !step.detail?.includes(source)) {
-    nodes.unshift(el('p', 'route-detail', `Требование программы: ${source}`));
-  }
-  for (const item of step.links ?? []) {
-    const node = link(item.label, item.url);
-    if (!node) continue;
-    const p = el('p', 'route-detail');
-    p.append(node, item.lastVerified ? ` · проверено ${formatDate(item.lastVerified)}` : '');
-    nodes.push(p);
-  }
-  return nodes;
-}
-
-export function howBlock(step) {
-  const nodes = stepHelp(step);
-  if (!nodes.length) return null;
-  const more = el('details', 'route-more');
-  more.append(el('summary', null, 'Как сделать'), ...nodes);
-  return more;
 }
 
 function coverageLine(coverage) {

@@ -10,7 +10,7 @@ import { neroLink } from '../nero/mentor-view.js';
 import { planCopyHints } from '../nero/personal-copy.js';
 import { askWeekExplanation, readWeekExplanation } from '../nero/week-explanation.js';
 import { WEEK_EXPLANATION_ON, WEEK_EXPLANATION_PROVIDER } from '../lib/config.js';
-import { howBlock } from '../route/route-view.js';
+import { howBlock } from '../route/step-help-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine } from '../account/login-entry.js';
 import { savedWhen } from '../account/account-view.js';
 import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText } from './today-view.js';

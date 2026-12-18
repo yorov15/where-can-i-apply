@@ -8,6 +8,22 @@
   function read(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
   ask('data/index.json');
 
+  // На прямой ссылке качаем именно нужный экран до разбора всего приложения.
+  function hint(path) {
+    var link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = path;
+    document.head.append(link);
+  }
+  var hash = location.hash;
+  if (/^#(?:plan|route)(?:\/|$)/.test(hash) || hash === '#nero' || (hash !== '#me/profile' && /^#me(?:\/|$)/.test(hash))) {
+    hint('js/route/route-view.js');
+    hint('js/guide/glossary-view.js');
+  } else if (hash.indexOf('#program/') === 0) {
+    hint('js/catalog/program-view.js');
+    hint('js/guide/glossary-view.js');
+  }
+
   var plan = read('eligibility-route');
   var form = read('eligibility-profile');
   var goals = Array.isArray(plan.goals) ? plan.goals : [];

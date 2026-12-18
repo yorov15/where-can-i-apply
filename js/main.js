@@ -28,7 +28,6 @@ import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from '.
 import { parentReport,printParentReport } from './today/parent-report.js';
 import { planCost } from './catalog/cost.js';
 import { buildCombinedRoute } from './route/route-combined.js';
-import { renderRoute } from './route/route-view.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
@@ -37,15 +36,13 @@ import { interviewLive } from './application/interview-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON, COUNTERSCALE_URL, COUNTERSCALE_SITE } from './lib/config.js';
 import { renderHome } from './today/home-view.js';
 import { HOME_KEY, homeSnapshot } from './today/home.js';
-import { renderProgram, programRow } from './catalog/program-view.js';
-import { annotateTerms } from './guide/glossary-view.js';
 import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
   togglePortfolioWorkStep, savePortfolioBrief, savePortfolioReview, updatePortfolioLearning } from './portfolio/portfolio.js';
 import { clearPortfolioDrafts } from './portfolio/portfolio-view.js';
 import { forgetLearningDrafts } from './portfolio/portfolio-learning-view.js';
 import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf } from './application/application.js';
 import { clearApplicationDrafts } from './application/application-view.js';
-import { clearEssayDrafts } from './application/essay-view.js';
+import { clearEssayDrafts } from './application/essay.js';
 import { clearApplicationNotesDrafts } from './application/application-notes-view.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
 import { hasPreparationGoals } from './lib/goal-status.js';
@@ -122,11 +119,21 @@ function updateTip(){
   if(tip)renderTip(tip,tipFor(document.body.dataset.screen,{hasPlan:routeState.goals.length>0,seen:readSeen(),hash:location.hash}),owned().hasAnswers,(key)=>markSeen(key));
   placeTip();
 }
-// В «Подготовке» подсказка стоит под плитками этапов, а не над ними: первое дело
-// должно быть на первом экране. Перед перерисовкой её возвращаем на место,
-// иначе она удалилась бы вместе со старым содержимым.
-function parkTip(){const tip=document.getElementById('screen-tip');if(tip&&routeBody.contains(tip))authScreen.after(tip);}
-function placeTip(){const tip=document.getElementById('screen-tip'),slot=todayScreen.hidden?routeBody.querySelector('.route-phases'):null;if(!tip)return;if(slot)slot.after(tip);else parkTip();}
+// Держим подсказку внутри Плана даже до его загрузки: при переносе
+// под этапы шапка и весь экран не должны прыгать.
+function parkTip() {
+  const tip = document.getElementById('screen-tip');
+  if (!tip) return;
+  if (routeScreen.hidden) {
+    if (routeScreen.contains(tip)) authScreen.after(tip);
+  } else if (tip.parentElement !== routeScreen) routeScreen.append(tip);
+}
+function placeTip() {
+  const tip = document.getElementById('screen-tip');
+  const slot = routeScreen.hidden ? null : routeBody.querySelector('.route-phases');
+  if (tip && slot) slot.after(tip);
+  else parkTip();
+}
 // Маршрут и Главная питаются одним состоянием; фокус после перерисовки
 // возвращаем на том экране, который сейчас открыт.
 const activeBody = () => (todayScreen.hidden ? routeBody : todayBody);
@@ -147,7 +154,6 @@ function showScreen(name) {
   authScreen.hidden = name !== 'auth';
   if (name === 'landing') renderLanding();
   if (name === 'auth') renderAuth(previous !== 'auth');
-  updateTip();
   // Уходя на экран программы, запоминаем место в списке: назад человек
   // возвращается к тому же вузу, а не в начало трёхсот строк.
   if (name === 'program' && !answerScreen.hidden) answerScroll = window.scrollY;
@@ -156,6 +162,7 @@ function showScreen(name) {
   programScreen.hidden = name !== 'program';
   routeScreen.hidden = name !== 'route';
   todayScreen.hidden = name !== 'today';
+  updateTip();
   document.getElementById('profile-box').hidden = name !== 'profile';
   document.getElementById('profile-intro').hidden = name !== 'profile';
   if (name === 'profile') {
@@ -186,6 +193,18 @@ function showScreen(name) {
 
 let answerScroll = 0;
 const PROGRAM_PREFIX = '#program/';
+
+// Экран по прямому адресу нужен сразу; остальные модули грузим по переходу.
+// Вложенная страница не задерживает каталог и Неделю.
+let fullPlanView, detailView;
+let planViewRequest, detailViewRequest;
+function screenStatus(root, text) {
+  const note = document.createElement('p');
+  note.setAttribute('role', 'status');
+  note.textContent = text;
+  root.replaceChildren(note);
+}
+
 
 function screenFromHash() {
   if (isAuth(location.hash)) return 'auth';
@@ -277,6 +296,24 @@ function renderProgramView() {
     if (label) document.title = `${label} — Nerio`;
     return;
   }
+  if (!detailView) {
+    const loadingLabel = 'Загружаю программу.';
+    if (programBody.textContent !== loadingLabel) screenStatus(programBody, loadingLabel);
+    if (!detailViewRequest) {
+      detailViewRequest = Promise.all([
+        import('./catalog/program-view.js'),
+        import('./guide/glossary-view.js'),
+      ]).then(([program, glossary]) => {
+        detailView = { ...program, annotateTerms: glossary.annotateTerms };
+        if (!programScreen.hidden && location.hash.startsWith(PROGRAM_PREFIX)) renderProgramView();
+      }, () => {
+        detailViewRequest = null;
+        if (!programScreen.hidden && location.hash.startsWith(PROGRAM_PREFIX)) screenStatus(programBody, 'Экран не загрузился. Обнови страницу.');
+      });
+    }
+    return;
+  }
+  const { renderProgram, programRow, annotateTerms } = detailView;
   const id = programIdFromHash();
   const program = programs.find((item) => item.id === id);
   if (program?.name?.ru) document.title = `${program.name.ru.split(' — ')[0]} — Nerio`;
@@ -612,18 +649,20 @@ async function refreshRoute() {
     return;
   }
   const codes = [...new Set(selected.flatMap(program => preparedEntry(program.id)?.tests ?? []))];
-  const loaded = await Promise.all(codes.map((code) => loadTrack(code)));
-  codes.forEach((code, index) => { if (loaded[index]) routeTracks[code] = loaded[index]; });
+  const tracksLoading = Promise.all(codes.map((code) => loadTrack(code)));
+  const essayIds=selected.filter(program=>preparedEntry(program.id)?.hasEssays || routeData?.essayPrograms?.includes(program.id)).map(program=>program.id);
+  const essaysLoading=Promise.all(essayIds.map(loadEssaySpec));
   await Promise.all(selected.map(program => details.ensure(program.id)));
   const docCodes = [...new Set(selected.flatMap(program => (details.conditions[program.id] ?? [])
     .flatMap(condition => [condition.doc, ...(condition.docExtras ?? []).map(extra => extra.code)]).filter(Boolean)))];
-  const documents = await Promise.all(docCodes.map(loadDocument));
-  docCodes.forEach((code, index) => { if (documents[index]) routeDocuments[code] = documents[index]; });
-  const essayIds=selected.filter(program=>preparedEntry(program.id)?.hasEssays || routeData?.essayPrograms?.includes(program.id)).map(program=>program.id);
-  const essaySpecs=await Promise.all(essayIds.map(loadEssaySpec));
+  const [loaded, documents, essaySpecs] = await Promise.all([
+    tracksLoading, Promise.all(docCodes.map(loadDocument)), essaysLoading,
+  ]);
   if (ticket !== routeRequest || ids.join(',') !== routeState.goals.join(',')) return;
+  codes.forEach((code, index) => { if (loaded[index]) routeTracks[code] = loaded[index]; });
+  docCodes.forEach((code, index) => { if (documents[index]) routeDocuments[code] = documents[index]; });
   routeEssays=Object.fromEntries(essayIds.map((id,index)=>[id,essaySpecs[index]]));
-  routeCtx = selected.map(program => ({ program, conditions: details.conditions[program.id] ?? null, prepared: preparedEntry(program.id), page: details.programs?.[program.id] ?? null }));
+  routeCtx = selected.map(program => ({ program, conditions: details.conditions[program.id] ?? null, prepared: preparedEntry(program.id) }));
   rebuildRoute();
   routeState = reconcileProgress(routeState, route.steps);
   if (routeState.migrationNotice) {
@@ -648,7 +687,8 @@ function rebuildRoute() {
   }
   if (!routeState.studyStarted) { routeState = { ...routeState, studyStarted: today }; persistRoute(); }
   route = buildCombinedRoute({
-    contexts: routeCtx,
+    // Подробности могут приехать после первых условий и треков.
+    contexts: routeCtx.map(context => ({ ...context, page: details.programs?.[context.program.id] ?? null })),
     profile: readForm(form),
     today,
     tracks: routeTracks,
@@ -693,6 +733,22 @@ function rememberHome(view) {
 }
 
 function renderRouteView() {
+  if (todayScreen.hidden && !fullPlanView) {
+    if (!routeScreen.hidden && !planViewRequest) {
+      screenStatus(routeBody, 'Загружаю план.');
+      planViewRequest = Promise.all([
+        import('./route/route-view.js'),
+        import('./guide/glossary-view.js'),
+      ]).then(([planModule, glossary]) => {
+        fullPlanView = { render: planModule.renderRoute, annotateTerms: glossary.annotateTerms };
+        if (!routeScreen.hidden) renderRouteView();
+      }, () => {
+        planViewRequest = null;
+        if (!routeScreen.hidden) screenStatus(routeBody, 'Экран не загрузился. Обнови страницу.');
+      });
+    }
+    return;
+  }
   // Условия программы догружаются в фоне. Они не должны заменять открытую
   // форму новой работы между вводом и нажатием кнопки сохранения.
   if (!routeScreen.hidden && location.hash==='#route/new' && !portfolioFocus
@@ -705,7 +761,7 @@ function renderRouteView() {
   // Вопрос к Nero на вкладке Nero: фоновая перерисовка не должна выбивать курсор из поля.
   const typing=document.activeElement?.matches?.('#route-body [data-nero-chat] textarea')?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
   parkTip();
-  const homeView = (todayScreen.hidden ? renderRoute : renderHome)(todayScreen.hidden ? routeBody : todayBody, {
+  const homeView = (todayScreen.hidden ? fullPlanView.render : renderHome)(todayScreen.hidden ? routeBody : todayBody, {
     // Первая работа — короткая форма с примером, дальше полная.
     guidedStart: !owned().hasWorks,
     focusExperience: portfolioFocus,
@@ -1042,7 +1098,7 @@ function renderRouteView() {
   if(typing){const input=routeBody.querySelector('[data-nero-chat] textarea');if(input){input.focus({preventScroll:true});input.setSelectionRange(...typing);}}
   // В «Моём пути» — только строки из данных маршрута, не тексты самого ученика.
   placeTip();
-  if (todayScreen.hidden) annotateTerms(routeBody, '.route-step, .route-detail, .route-warn');
+  if (todayScreen.hidden) fullPlanView.annotateTerms(routeBody, '.route-step, .route-detail, .route-warn');
   if(applicationFocus&&!routeLoading&&!routeScreen.hidden){
     const goal=routeBody.querySelector(`[data-application-goal="${CSS.escape(applicationFocus)}"]`);
     if(goal){goal.open=true;goal.scrollIntoView({block:'start'});goal.querySelector('summary')?.focus();applicationFocus=null;}

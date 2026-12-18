@@ -127,3 +127,9 @@ body[data-screen=auth] .topbar [data-login]{display:none}
 .land-demo{animation:land-rise .3s var(--ease) backwards}
 @keyframes land-rise{from{transform:translateY(12px)}}
 }
+
+/* До данных футер не должен мелькать между шапкой и задачами. */
+@media(max-width:1023px){
+html[data-known] .week-shell,body:is([data-screen=answer],[data-screen=program],[data-screen=route],[data-screen=today]) .week-shell{min-height:calc(100svh - 7rem)}
+html[data-known] #app-boot:not([hidden]){position:fixed;inset:auto 1.25rem 1.25rem;margin:0 auto;max-width:32rem;z-index:2}
+}

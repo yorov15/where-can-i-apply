@@ -8,7 +8,7 @@ import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, p
 import { renderTaskOutcome } from '../portfolio/portfolio-view.js';
 import { applicationActions } from '../application/application.js';
 import { pendingPractice } from '../portfolio/portfolio-learning.js';
-import { howBlock } from '../route/route-view.js';
+import { howBlock } from '../route/step-help-view.js';
 import { countryName } from '../lib/countries.js';
 import { DAYS, weekDates } from '../nero/mentor-view.js';
 import { scopedHskProgress } from '../route/language-readiness.js';

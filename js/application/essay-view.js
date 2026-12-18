@@ -1,10 +1,7 @@
-import { essayCount, essayCourseStages, essayOutline } from './essay.js';
+import { essayDraft, essayCount, essayCourseStages, essayOutline } from './essay.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { formatDate } from '../lib/format.js';
 
-// Поле тренировки и отметки существуют только в памяти вкладки. Ничего
-// не пишем в анкету, не синхронизируем и не посылаем текст на проверку.
-const drafts = new Map();
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -37,10 +34,7 @@ function textField(goal, item, onSaveVersion, onVersionSaved) {
   } else {
     field.append(el('p', 'route-detail', 'Точную формулировку вопроса не подтвердили. Смотри свою форму по ссылке.'));
   }
-  const key = `${goal.id}:${item.id}`;
-  if (!drafts.has(key)) drafts.set(key, { text: '', checks: [] });
-  const saved = drafts.get(key);
-  if (item.requirements?.length) {
+  const saved = essayDraft(goal.id, item.id);  if (item.requirements?.length) {
     for (const [i, requirement] of item.requirements.entries()) {
       const line = el('label', 'row'), check = el('input');
       check.type = 'checkbox'; check.checked = saved.checks[i] === true;
@@ -80,8 +74,6 @@ function textField(goal, item, onSaveVersion, onVersionSaved) {
   }
   return field;
 }
-
-export function clearEssayDrafts() { drafts.clear(); }
 
 export function renderEssays(goals, specs, onRetry, { today, fallback = {}, onSaveVersion, onVersionSaved } = {}) {
   const entries = goals.filter(goal => Object.hasOwn(specs, goal.id) || fallback[goal.id]);
