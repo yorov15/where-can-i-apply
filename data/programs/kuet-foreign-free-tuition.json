@@ -1,0 +1,96 @@
+{
+  "id": "kuet-foreign-free-tuition",
+  "name": {
+    "ru": "KUET: бесплатный бакалавриат для иностранных студентов",
+    "orig": "Khulna University of Engineering & Technology — Foreign Undergraduate Tuition Waiver"
+  },
+  "hostCountry": "BD",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Государственный технический вуз: зачисленным иностранным студентам снимают плату за весь бакалавриат и дают место в общежитии. Перелёт и повседневные расходы не покрыты автоматически."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "invites foreign students to apply"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Higher Secondary or equivalent exam in 2026"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "notMeasured": true,
+      "evidence": "grade B in Physics, Chemistry and Mathematics"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полная льгота на весь срок и бесплатное проживание в кампусе.",
+      "evidence": "full tuition fee waiver for the whole period of study"
+    },
+    {
+      "kind": "must",
+      "field": "exam",
+      "ru": "Для маршрута по A-Level обычно требуется B по физике, химии и математике; для биомедицинского инжиниринга отдельно проверь биологию. Если у тебя другой школьный аттестат, проверь порядок подтверждения эквивалента.",
+      "evidence": "grade B in Physics, Chemistry and Mathematics"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "До 31 января 2027 отправь заявку по электронной почте из руководства для иностранцев. Не подменяй срок датой внутреннего вступительного экзамена.",
+      "evidence": "Deadline: 31 January 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admission.kuet.ac.bd/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Khulna University of Engineering & Technology"
+    }
+  },
+  "majors": [
+    "engineering",
+    "cs",
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:15913c4529d5a7e1bdd1b003ad76152ab7c8120e092ea0677f99bd8907845645",
+    "schoolYears": "sha256:15913c4529d5a7e1bdd1b003ad76152ab7c8120e092ea0677f99bd8907845645",
+    "age": "sha256:15913c4529d5a7e1bdd1b003ad76152ab7c8120e092ea0677f99bd8907845645",
+    "gpa": "sha256:15913c4529d5a7e1bdd1b003ad76152ab7c8120e092ea0677f99bd8907845645",
+    "language": "sha256:15913c4529d5a7e1bdd1b003ad76152ab7c8120e092ea0677f99bd8907845645"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admission.kuet.ac.bd/uploads/notices/3.Prospectus-Eng.pdf",
+    "pages": [
+      {
+        "url": "https://admission.kuet.ac.bd/uploads/notices/3.Prospectus-Eng.pdf",
+        "contentHash": "sha256:9f151555352ec1bec8d8f4e0377bde8efeeb3b7cd9c0aa44ca2628e941c4bc00"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "bracu-international-full",
+  "name": {
+    "ru": "BRAC University: полный грант для иностранных абитуриентов",
+    "orig": "BRAC University — BRAC Scholarship for International Applicants"
+  },
+  "hostCountry": "BD",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Для отобранных нуждающихся: 100% платы за учёбу и университетских сборов, питание и жильё. Льгота действует на нормативные кредиты, не на пересдачи и дополнительные курсы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International Undergraduate Students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Secondary / O-Level Higher Secondary / A-Level"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полное покрытие не получают все иностранные студенты. Вуз указывает программы для стран с низким и ниже среднего доходом; проверь актуальную классификацию для своей страны.",
+      "evidence": "low or lower-middle income countries"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Жильё и питание входят в полную категорию. Размер может измениться, если студент не восстановит нужную успеваемость.",
+      "evidence": "For international students, the BRAC Scholarship offers food and accommodation free of cost alongside 100% tuition and fee waivers."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Вуз отдельно публикует набор Spring 2027 и форму иностранного гранта. Заполни форму на выбранный семестр. Отдельный срок иностранного гранта не найден; не используй срок внутренних грантов.",
+      "evidence": "International Scholarship Application Form for BRAC Scholarship Program"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.bracu.ac.bd/admissions/international-applicants/scholarship-financial-aid",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "BRAC University"
+    }
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3b51197cc37d21643d6d19b1abe948017acfb50324493b4d4963e3b95b6f3263",
+    "schoolYears": "sha256:3b51197cc37d21643d6d19b1abe948017acfb50324493b4d4963e3b95b6f3263",
+    "age": "sha256:3b51197cc37d21643d6d19b1abe948017acfb50324493b4d4963e3b95b6f3263",
+    "gpa": "sha256:3b51197cc37d21643d6d19b1abe948017acfb50324493b4d4963e3b95b6f3263",
+    "language": "sha256:3b51197cc37d21643d6d19b1abe948017acfb50324493b4d4963e3b95b6f3263"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.bracu.ac.bd/sites/default/files/uploads/2026/12/17/Application%20form%20for%20Foreign%20students%20-%202027.pdf",
+    "pages": [
+      {
+        "url": "https://www.bracu.ac.bd/sites/default/files/uploads/2026/12/17/Application%20form%20for%20Foreign%20students%20-%202027.pdf",
+        "contentHash": "sha256:110bb640fde44f46345701196f13c9516b0f8268fc9d01f38b9d3e29453b4167"
+      },
+      {
+        "url": "https://www.bracu.ac.bd/no-poverty",
+        "contentHash": "sha256:f4f250ebaa9c28bb3d67d55254dc68d7ad4a8e02b8eb5236f7c5f17d26cb644c"
+      },
+      {
+        "url": "https://www.bracu.ac.bd/admissions/international-applicants/scholarship-financial-aid",
+        "contentHash": "sha256:c353e31e65c5601106c946c91b20d49fc51abeefb3baf14931c3bbb9bf2593eb"
+      },
+      {
+        "url": "https://www.bracu.ac.bd/admissions/tuition-and-fees",
+        "contentHash": "sha256:8a0d7a9baab970a588537ee6e163a06297969e3846274317103d6ae45af060cd"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

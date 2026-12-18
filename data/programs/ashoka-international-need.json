@@ -1,0 +1,108 @@
+{
+  "id": "ashoka-international-need",
+  "name": {
+    "ru": "Ashoka University: помощь по нуждаемости до 100% платы",
+    "orig": "Ashoka University — International Need-Based Scholarship"
+  },
+  "hostCountry": "IN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Покрытие может снимать 100% платы за весь бакалавриат при подтверждённой нуждаемости. Сумма зависит от состояния финансов семьи; проживание и перелёт не считай покрытыми без решения."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The Merit and Need-Based Scholarships for International students are the same as they are for Indian Students."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Class XII (final or predicted) board scores"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "Applicants for the UG 2027 intake must not exceed the age of 22 years as on December 31st, 2027"
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Иностранные абитуриенты подают на тех же условиях. Максимум полной помощи не гарантирован: вуз оценивает доходы, накопления и расходы семьи.",
+      "evidence": "Up to 100% Need-based Tuition Fee/Full waiver"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала подай на набор 2027, потом заполни форму финансовой помощи после получения оффера. У конкретных раундов разные сроки, проверь их перед отправкой.",
+      "evidence": "Application for Need-based Scholarships open for students with offers of admission"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Размер помощи рассчитан на весь бакалавриат. При изменении семейного дохода возможен пересмотр.",
+      "evidence": "applicable for the entire duration of your undergraduate programme at Ashoka University."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://application.ashoka.edu.in/ug/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Ashoka University"
+    }
+  },
+  "majors": [
+    "humanities",
+    "social",
+    "natural",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f",
+    "schoolYears": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f",
+    "gpa": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f",
+    "language": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://application.ashoka.edu.in/ug/",
+    "pages": [
+      {
+        "url": "https://application.ashoka.edu.in/ug/",
+        "contentHash": "sha256:e3d1e51bec6962dd5766a18fc247008c7c8fcb00045d3a4266b268dfa0a34911"
+      },
+      {
+        "url": "https://www.ashoka.edu.in/undergraduate-international-students-financial-aid/",
+        "contentHash": "sha256:488257f88e74c04717ca6608ac1d58ac3c45712b9ff44b8451a864cc3a8aea99"
+      },
+      {
+        "url": "https://www.ashoka.edu.in/admissions/scholarships/",
+        "contentHash": "sha256:401803989ee439b083d5006a2b2940b624b1a9954212b4807de70d92dd3e6b9c"
+      },
+      {
+        "url": "https://www.ashoka.edu.in/undergraduate-international-admissions-process-key-policies/",
+        "contentHash": "sha256:5d2ceb9d0ad812e4d0423f40fb3325d475505511e8f7cdb16c629b9f9f61a28e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

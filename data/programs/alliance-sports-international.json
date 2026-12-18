@@ -1,0 +1,104 @@
+{
+  "id": "alliance-sports-international",
+  "name": {
+    "ru": "Alliance University: полная спортивная льгота на BSc Data Science",
+    "orig": "Alliance University — International-Level Sports Scholarship"
+  },
+  "hostCountry": "IN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Спортсменам международного уровня вуз может снять 100% платы за обучение. Для продления нужно выполнять условия спортивной категории. Вступительный взнос и проживание считай отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "US$50 for foreign nationals"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "10+2 from recognized Board / Council"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В таблице набора 2027–2028 международным спортсменам доступна полная скидка; нужны оценки не ниже 50% в 10-м и 12-м классах. Требования к математике или информатике для направления отдельно.",
+      "evidence": "International-Level Player X & XII ≥ 50% 100% Tuition Fee Waiver"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подтверди участие в официальном международном соревновании по дисциплине вуза. Льгота не следует из одной школьной оценки.",
+      "evidence": "Participation in international-level competitions or championships is eligible for a 100% tuition fee waiver."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подайся на опубликованный набор 2027–2028, сдай принимаемый тест и пройди собеседование. Дедлайн для этого конкурса вуз отдельно не указал.",
+      "evidence": "Step 3 Appear for AAT / SAT / ACT Entrance Test Step 4 Personal Interview assessment"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.alliance.edu.in/admissions/international-admissions/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Alliance University"
+    }
+  },
+  "majors": [
+    "cs",
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ff802b4430f656facca2b5d79d5c4e7fcd547f2cce69f4c963d1a7372358d709",
+    "schoolYears": "sha256:ff802b4430f656facca2b5d79d5c4e7fcd547f2cce69f4c963d1a7372358d709",
+    "age": "sha256:ff802b4430f656facca2b5d79d5c4e7fcd547f2cce69f4c963d1a7372358d709",
+    "gpa": "sha256:ff802b4430f656facca2b5d79d5c4e7fcd547f2cce69f4c963d1a7372358d709",
+    "language": "sha256:ff802b4430f656facca2b5d79d5c4e7fcd547f2cce69f4c963d1a7372358d709"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.alliance.edu.in/admissions/international-admissions/",
+    "pages": [
+      {
+        "url": "https://www.alliance.edu.in/admissions/international-admissions/",
+        "contentHash": "sha256:d11a97ff403f4081bb69a563faf9ea784b939ce66257301c67bf6aa799fd0ade"
+      },
+      {
+        "url": "https://www.alliance.edu.in/admissions/scholarships/",
+        "contentHash": "sha256:6a6e9b8e5b195ec9618c000bed41cca8dc5b0340b9641bae1542d8373df777e5"
+      },
+      {
+        "url": "https://www.alliance.edu.in/program/bsc-data-science/",
+        "contentHash": "sha256:5540bee91ff5ddebd69dacbfdd9887459ea05fb68634f6f0b9ef32e6cfc57baa"
+      },
+      {
+        "url": "https://www.alliance.edu.in/wp-content/uploads/2026/02/ug-liberal-arts-fee-structure-2027.pdf",
+        "contentHash": "sha256:213b0ba7ac011510665739a21d86b038617899c39bf16a30bfdab2b1187f91ea"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

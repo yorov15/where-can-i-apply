@@ -1,0 +1,103 @@
+{
+  "id": "flame-international-merit",
+  "name": {
+    "ru": "FLAME University: вступительная стипендия до 100% платы",
+    "orig": "FLAME University — Undergraduate Merit Scholarship"
+  },
+  "hostCountry": "IN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Лучшие результаты общего отбора могут дать полное освобождение от платы на нормативный срок. Каждый семестр проверяют успеваемость; состав покрытия уточни по офферу."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants who have obtained 10+2 equivalent qualification from a foreign university / board / institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "before 30th September 2027"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Общий конкурс при поступлении: размер сообщают в оффере. Не путай со стипендией FLAME Fellows, которая относится к последипломному образованию.",
+      "evidence": "The scholarship may range from partial to full fee waivers."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Продление после каждого семестра зависит от оценок. Для вступительной категории нужен семестровый и суммарный GPA от 7.",
+      "evidence": "maintaining a GPA and CGPA of 7"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Набор 2027: последний опубликованный срок заявки 2 мая. Если сдаёшь тест FLAME, проверь даты экзамена заранее: он может быть раньше срока заявки. Для отдельных зарубежных квалификаций подтверждают эквивалент.",
+      "evidence": "the application deadline is May 2, 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-02",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "FLAME University"
+    }
+  },
+  "majors": [
+    "humanities",
+    "social",
+    "business",
+    "cs",
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
+    "schoolYears": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
+    "age": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
+    "gpa": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
+    "language": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.flame.edu.in/admissions/ug/minimum-eligibility",
+    "pages": [
+      {
+        "url": "https://www.flame.edu.in/admissions/ug/minimum-eligibility",
+        "contentHash": "sha256:360b35798e6f1a7690eb8a0f7fef936e56679aee9d3073659bf5df969a7efcfc"
+      },
+      {
+        "url": "https://www.flame.edu.in/admissions/scholarships",
+        "contentHash": "sha256:0b733f1023323d11ca0ff40316acbe4c17170736732021aac753cad56a4dcde8"
+      },
+      {
+        "url": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+        "contentHash": "sha256:406f860bf2d175e9a70b5c23e0f02b02e5f06c40433002febc58324d018f1346"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

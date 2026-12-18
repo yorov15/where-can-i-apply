@@ -1,0 +1,100 @@
+{
+  "id": "shiv-nadar-ihs-full",
+  "name": {
+    "ru": "Shiv Nadar University: бакалавриат IHS без платы за обучение",
+    "orig": "Shiv Nadar University Delhi NCR — IHS Full Tuition Scholarship"
+  },
+  "hostCountry": "IN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Снимает 100% платы за обучение на четыре года для принятых на IHS через указанные вступительные маршруты при выполнении требований. Проживание и другие расходы отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "No, there is no separate application process for international students."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Class XII eligibility criteria"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Проверь, что оффер выдан на B.A. (Research) in Interdisciplinary Humanities and Social Sciences по одному из указанных путей; одна и та же льгота действует на весь четырёхлетний бакалавриат.",
+      "evidence": "a 100% tuition fee waiver for all four years of study"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В расписании набора 2027 первый этап закрывается 31 декабря 2026. Для иностранцев используется та же подача.",
+      "evidence": "(Phase 1) Deadline: 31 Dec 2026"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Следи за условиями продления в оффере; отдельной схемы подать вместо общей заявки для иностранцев нет.",
+      "evidence": "there is no separate application process for international students."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-12-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://snu.edu.in/admissions/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Shiv Nadar University Delhi NCR"
+    }
+  },
+  "majors": [
+    "humanities",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:68e4616afa8359a66ddc650121104d0fffced94249e13ce7ee0031e92756dd3f",
+    "schoolYears": "sha256:68e4616afa8359a66ddc650121104d0fffced94249e13ce7ee0031e92756dd3f",
+    "age": "sha256:68e4616afa8359a66ddc650121104d0fffced94249e13ce7ee0031e92756dd3f",
+    "gpa": "sha256:68e4616afa8359a66ddc650121104d0fffced94249e13ce7ee0031e92756dd3f",
+    "language": "sha256:68e4616afa8359a66ddc650121104d0fffced94249e13ce7ee0031e92756dd3f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://snu.edu.in/admissions/",
+    "pages": [
+      {
+        "url": "https://snu.edu.in/admissions/",
+        "contentHash": "sha256:53416c84deecc1dbe3768e83173d155df4873c3e4d60d149b09d3a03bd483499"
+      },
+      {
+        "url": "https://ugapplications.snu.edu.in/under-graduate-form/",
+        "contentHash": "sha256:8f40e95c1b078c1034ca505046051449435480a2de1065de56652602bca747bb"
+      },
+      {
+        "url": "https://snu.edu.in/site/assets/files/16490/frequently_asked_questions_faq_25.pdf?v=2",
+        "contentHash": "sha256:1bd55069a8e0aaf96d8daabf64cd2b0952c1f734340e260603961a7fbfdcd4dd"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

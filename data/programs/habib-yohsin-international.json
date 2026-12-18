@@ -1,0 +1,107 @@
+{
+  "id": "habib-yohsin-international",
+  "name": {
+    "ru": "Habib University: полная стипендия Yohsin для международных экзаменов",
+    "orig": "Habib University — Yohsin Scholarship for International Board Applicants"
+  },
+  "hostCountry": "PK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает 100% платы за обучение, лаборатории и студии на четыре года при сохранении CGPA не ниже 3,5. Жильё, питание и перелёт не входят автоматически."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "An individual of foreign nationality who does not have a Pakistani passport"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "High School Diploma/International Baccalaureate Diplomas or any other equivalent qualification(s) by June 2027"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Yohsin покрывает всю плату и расходы на лаборатории и студии, но отбор конкурсный. Не путай эту льготу с местным конкурсом TOPS.",
+      "evidence": "100% Scholarships available, on tuition & laboratory and/or studio fees"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "К заявке международного экзаменационного потока добавь отдельную форму на стипендию. В позднем раунде обе формы до 16 февраля 2027.",
+      "evidence": "16 th February 2027 Submission of Scholarship and Financial Aid"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Продление на четыре года при очном обучении и CGPA от 3,5. При зарубежном аттестате проверь эквивалент IBCC и требования своей программы.",
+      "evidence": "3.5 for YOHSIN Scholarship"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-16",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://habib.edu.pk/admissions/admissions-faqs/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Habib University"
+    }
+  },
+  "majors": [
+    "engineering",
+    "cs",
+    "humanities",
+    "social",
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:092aa70a30f60afc38d326da02257be8ab6bba123b588e653b40a98f4b21422c",
+    "schoolYears": "sha256:092aa70a30f60afc38d326da02257be8ab6bba123b588e653b40a98f4b21422c",
+    "age": "sha256:092aa70a30f60afc38d326da02257be8ab6bba123b588e653b40a98f4b21422c",
+    "gpa": "sha256:092aa70a30f60afc38d326da02257be8ab6bba123b588e653b40a98f4b21422c",
+    "language": "sha256:092aa70a30f60afc38d326da02257be8ab6bba123b588e653b40a98f4b21422c"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://habib.edu.pk/admissions/admissions-faqs/",
+    "pages": [
+      {
+        "url": "https://habib.edu.pk/admissions/admissions-faqs/",
+        "contentHash": "sha256:9d82ad31b81f137588f36739c3c8d102d430e307406b4a3ad8b0f2a18161b7c8"
+      },
+      {
+        "url": "https://habib.edu.pk/admissions/international-students/",
+        "contentHash": "sha256:2997adc542bfec202500340e78b03d1efba6bc1c98e1fda4d4d8cab85342f126"
+      },
+      {
+        "url": "https://habib.edu.pk/admissions/international-examination-board/admission-schedule/",
+        "contentHash": "sha256:221ffdaaa69ead601270b5ec735d001f3628460bfb463ade70d41a8795dad3af"
+      },
+      {
+        "url": "https://habib.edu.pk/admissions/international-examination-board/admission-prerequisites/",
+        "contentHash": "sha256:aa72666ffbd86344f56afbe12eee0a243c9a1a6d07ae76ee83b668ab3071f826"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}
