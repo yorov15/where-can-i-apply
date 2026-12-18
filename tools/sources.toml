@@ -35,6 +35,22 @@ approvedAt = "2026-09-03"
 # сообщало бы об изменении требований там, где ничего не менялось.
 volatile = ["Диданд: \\d+"]
 
+# Домен sie.tju.edu.cn уже одобрен для Tianjin University. Таблицы опубликованы
+# университетом, но XLS/XLSX не читаются конвейером. Для повторного экспорта
+# см. docs/archive/CATALOG-K1.md, раздел о Тяньцзине.
+[tianjin-government-scholarship]
+name = "Tianjin Government Scholarship (First Prize) — Environmental Engineering (English)"
+urls = [
+  "https://sie.tju.edu.cn/en/jxj/tjszfjxj/",
+  "https://sie.tju.edu.cn/en/xwxm/UNDERGRADUATE/202609/t20260930_324729.html",
+]
+files = [
+  { path = "manual/tianjin-government-scholarship/award-bachelor.html", url = "https://sie.tju.edu.cn/en/jxj/tjszfjxj/202410/W020261211523105665728.xlsx" },
+  { path = "manual/tianjin-government-scholarship/admission-catalog.html", url = "https://sie.tju.edu.cn/en/xwxm/UNDERGRADUATE/202609/W020260930599325301070.xls" },
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
 # Türkiye Bursları — государственная стипендия Турции.
 # Одна заявка покрывает много вузов сразу: человек выбирает их внутри
 # заявки, а не подаётся в каждый отдельно. Точное число на утверждённых
