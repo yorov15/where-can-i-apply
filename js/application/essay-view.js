@@ -93,7 +93,14 @@ export function renderEssays(goals, specs, onRetry, { today, fallback = {}, onSa
     }
     if (info.verified) {
       box.append(el('p', 'route-detail', info.cycle.label));
-      box.append(el('p', 'route-detail', info.count == null ? 'Число текстов не подтверждено.' : `Число обязательных текстов по источнику: ${info.count}.`));
+      box.append(el('p', 'route-detail', info.count == null ? 'Число текстов не подтверждено.'
+        : `Обязательных текстов ${info.cycle.countScope ?? 'по источнику'}: ${info.count}.`));
+      const alternative = info.cycle.alternativeRoute;
+      if (alternative) {
+        box.append(el('p', 'route-detail', alternative.note));
+        const link = sourceLink(alternative.source, 'Правило для общей заявки с Duke University');
+        if (link) box.append(link);
+      }
     } else box.append(el('p', 'route-detail',
       'Для действующего набора не подтвердили задание, язык и объём. Открой требования программы. Не бери тему прошлого набора.'));
     if (info.policy?.review === 'blocked') {

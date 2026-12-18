@@ -428,7 +428,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     .filter(({ goalIds, step, kind }) => goalIds.length && (kind !== 'exam' || !exams.some(({ step: exam }) => exam.id === step.id)));
   for (const goal of active) {
     const summary = essayOutline(essaySpecs[goal.id], today);
-    if (!summary.count || admin.some(({ step, kind, goalIds }) => kind === 'essay' && goalIds.includes(goal.id)
+    if (!summary.count || summary.cycle.countScope || admin.some(({ step, kind, goalIds }) => kind === 'essay' && goalIds.includes(goal.id)
       && !['conditional', 'optional-or-none', 'historical'].includes(essayScope(step.conditionText ?? step.sourceTitle ?? step.title)))) continue;
     // У опубликованного курса может быть подтверждённый текст, но ещё нет
     // отдельной строки в каталожном маршруте. Курс не добавляет новый вердикт.
@@ -443,17 +443,21 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     if (kind === 'essay') {
       const id = goalIds[0], spec = goalIds.length === 1 ? essaySpecs[id] : null;
       const scope = essayScope(step.conditionText ?? step.sourceTitle ?? step.title);
-      if (scope === 'conditional') {
+      const intake = essayOutline(spec, today);
+      const scopedCount = intake.verified && Boolean(intake.cycle.countScope);
+      if (scope === 'conditional' || scopedCount) {
         const source = spec?.essayCycle?.source ?? pages[id]?.source;
         addTask(current, { taskId: `plan:${current.key}:essay-scope:${step.id}`,
-          title: `Сверь, нужно ли эссе: ${shortGoal(byId.get(id))}`, kind: 'verify',
+          title: scopedCount ? `Сверь способ подачи и число эссе: ${shortGoal(byId.get(id))}`
+            : `Сверь, нужно ли эссе: ${shortGoal(byId.get(id))}`, kind: 'verify',
           minutes: 10, done: false, programIds: goalIds,
-          hint: 'Текст нужен не всем. Открой форму для своей программы или стипендии и сверь условия.',
+          hint: scopedCount ? intake.cycle.alternativeRoute.note
+            : 'Текст нужен не всем. Открой форму для своей программы или стипендии и сверь условия.',
           url: safeHttpUrl(source?.url ?? step.links?.[0]?.url) }, old);
         continue;
       }
       if (scope === 'historical' || scope === 'optional-or-none') continue;
-      const outline = essayOutline(spec, today);
+      const outline = intake;
       const stages = essayCourseStages(spec, today);
       const source = spec?.essayCycle?.source ?? outline.items[0]?.source ?? pages[id]?.source;
       const url = safeHttpUrl(source?.url ?? step.links?.[0]?.url);

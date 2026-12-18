@@ -43,7 +43,7 @@ def validate_essays(prep, program, root):
         errors.append('essayOnly must be true and may not advertise a prepared route or tests')
     if 'essayCycle' in prep:
         if (not isinstance(cycle, dict) or not {'year', 'label', 'source'} <= set(cycle)
-            or set(cycle) - {'year', 'label', 'source', 'count', 'writing'}
+            or set(cycle) - {'year', 'label', 'source', 'count', 'writing', 'countScope', 'alternativeRoute'}
             or type(cycle['year']) is not int or not 2025 <= cycle['year'] <= 2100
             or not isinstance(cycle['label'], str) or str(cycle['year']) not in cycle['label']):
             errors.append('essayCycle requires a labelled published intake year and source')
@@ -54,6 +54,16 @@ def validate_essays(prep, program, root):
                 errors.append('essayCycle intake year absent from source')
             if 'count' in cycle and (type(cycle['count']) is not int or not 1 <= cycle['count'] <= len(essays)):
                 errors.append('essayCycle invalid required text count')
+            if 'countScope' in cycle and ('count' not in cycle or not isinstance(cycle['countScope'], str)
+                    or not 1 <= len(cycle['countScope']) <= 120 or 'alternativeRoute' not in cycle):
+                errors.append('essayCycle countScope needs an explicit count and evidence for the other route')
+            if 'alternativeRoute' in cycle:
+                alternative = cycle['alternativeRoute']
+                if (not isinstance(alternative, dict) or set(alternative) != {'note', 'source'}
+                        or not isinstance(alternative['note'], str) or not 1 <= len(alternative['note']) <= 240):
+                    errors.append('invalid essayCycle alternativeRoute')
+                else:
+                    errors += source_problems(alternative['source'], program, root)
             if 'writing' in cycle and type(cycle['writing']) is not bool:
                 errors.append('essayCycle.writing must be boolean')
     if not isinstance(policy, dict) or policy.get('review') not in ('unknown', 'blocked'):

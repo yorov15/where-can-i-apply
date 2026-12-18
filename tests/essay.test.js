@@ -183,3 +183,17 @@ test('курс не переносит тему старого цикла, не 
   assert.deepEqual(essayCourseStages(verified, '2027-01-05').map(s => s.id), ['choose', 'draft', 'revise', 'final']);
   assert.match(essayCourseStages(old, '2027-01-05')[0].hint, /сверь.*форм/i);
 });
+
+test('Birmingham shows a published question and the three-question source; DKU count is scoped', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { essayOutline } = await import('../js/application/essay.js');
+  const load = id => JSON.parse(readFileSync(new URL(`../data/prep/${id}.json`, import.meta.url), 'utf8'));
+  const birmingham = essayOutline(load('birmingham'), '2026-12-18');
+  assert.equal(birmingham.items[0].excerpt, 'Why do you want to study this course or subject?');
+  assert.match(birmingham.items[0].requirements[0], /три официальных вопроса по ссылке/);
+  const dku = essayOutline(load('duke-kunshan'), '2026-12-18');
+  assert.equal(dku.count, 2);
+  assert.match(dku.cycle.countScope, /прямой подаче в DKU через Common App/);
+  assert.match(dku.cycle.alternativeRoute.note, /Duke University.*необязательно/);
+  assert.match(dku.cycle.alternativeRoute.source.url, /dkus-connection-with-duke-university/);
+});

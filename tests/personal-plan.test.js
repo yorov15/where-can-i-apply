@@ -182,3 +182,16 @@ test('signed count can supply a course without pretending that a catalogue task 
   assert.ok(work.every(task => !task.routeId));
   assert.deepEqual(plan.facts.filter(item => item.field === 'essay'), []);
 });
+
+test('a scoped DKU count is not a universal essay obligation for the shared Duke route', async () => {
+  const { readFileSync } = await import('node:fs');
+  const source = JSON.parse(readFileSync(new URL('../data/prep/duke-kunshan.json', import.meta.url), 'utf8'));
+  const goal = makeGoal('duke-kunshan');
+  const evidence = makeStep('doc:dku-essay', { title: 'Эссе Duke Kunshan', documentCode: 'essay',
+    programIds: ['duke-kunshan'] });
+  const plan = makePlan({ goals: [goal], steps: [evidence], essaySpecs: { 'duke-kunshan': source } });
+  const tasks = plan.weeks.flatMap(week => week.tasks);
+  assert.ok(tasks.some(task => task.checkpointKind !== 'essay' && /способ подачи/u.test(task.title)));
+  assert.ok(tasks.every(task => task.checkpointKind !== 'essay' && task.routeId !== evidence.id));
+  assert.ok(tasks.find(task => task.checkpointKind === 'apply')?.routeId);
+});

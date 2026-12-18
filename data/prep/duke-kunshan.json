@@ -20,7 +20,8 @@
         "quotes": [
           "The application includes the Common App essay and 2 DKU-specific essays"
         ]
-      }
+      },
+      "scope": "Прямая подача в DKU через Common App"
     },
     {
       "id": "dku-required",
@@ -39,7 +40,8 @@
           "Why do you think Duke Kunshan University is a good match for you?"
         ]
       },
-      "excerpt": "Why do you think Duke Kunshan University is a good match for you?"
+      "excerpt": "Why do you think Duke Kunshan University is a good match for you?",
+      "scope": "Прямая подача в DKU через Common App"
     },
     {
       "id": "dku-optional",
@@ -59,7 +61,7 @@
           "\" (Optional) School Report"
         ]
       },
-      "scope": "Необязательный ответ",
+      "scope": "Прямая подача в DKU через Common App · необязательный ответ",
       "excerpt": "Is there anything else you would like the Admissions Committee to know about you?"
     }
   ],
@@ -79,6 +81,20 @@
         "2026-2027 International Student Application Checklist"
       ]
     },
-    "count": 2
+    "count": 2,
+    "countScope": "при прямой подаче в DKU через Common App",
+    "alternativeRoute": {
+      "note": "Если ты делишься заявкой Duke University с DKU через отметку в Common App, дополнительное эссе DKU необязательно.",
+      "source": {
+        "url": "https://admissions.dukekunshan.edu.cn/en/dkus-connection-with-duke-university/",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:c0b9758e705acfce1357b3c031575cbdc36a1530a06dfd650359a59c37afa36f",
+        "snapshot": "raw/essays/2026-12-18/duke-kunshan-w6-shared-duke.txt",
+        "quotes": [
+          "Duke applicants to DKU are asked to complete an optional supplemental essay."
+        ],
+        "contentHash": "sha256:4b9182149add1a6a64f98d8f5b5759649b763a15194c5c97aad74634edb82a0c"
+      }
+    }
   }
 }
