@@ -271,7 +271,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       text: 'По расчёту результат экзамена не успевает к подаче. Сверь разрешённую альтернативу или следующий набор.' });
     if (goal.sent) {
       if (goal.status === 'submitted') addTask(current, {
-        taskId: `plan:${current.key}:answer:${goal.id}`, title: 'Проверь, ответил ли вуз', kind: 'followup', checkpointKind: 'response',
+        taskId: `plan:${current.key}:answer:${goal.id}`, title: `Проверь ответ по заявке: ${shortGoal(goal) || goal.id}`, kind: 'followup', checkpointKind: 'response',
         minutes: 10, done: false, programIds: [goal.id], hint: 'Открой кабинет подачи. Если пришёл ответ, сохрани его в «Заявках». Дата ответа не назначена.',
       }, old);
       continue;
@@ -305,8 +305,39 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     }
   }
 
-  // Сначала оставляем место одной практике и одному делу портфолио, чтобы
-  // бумаги не вытеснили всё обучение. Остальные сессии делят ту же очередь.
+  // До первой фактически помещённой пробы навык не считается измеренным.
+  // Храним зависимость внутри недели, чтобы сортировка не подняла практику над диагностикой.
+  const diagnostics = new Map();
+  const passed = new Set(Object.values(routeState.weekPlan).flat()
+    .filter(task => task.done && (task.kind === 'mock' || /^study:.*:mock$/u.test(task.taskId)))
+    .map(task => task.code ?? task.taskId.split(':').at(-2)));
+  const placedPractice = new Set();
+  const addPractice = (row) => {
+    const { week, latest, diagnostic, needsDiagnostic } = row;
+    let { task } = row;
+    let initial = false;
+    if (diagnostic && needsDiagnostic && !passed.has(task.code)) {
+      const already = diagnostics.get(task.courseId);
+      if (!already || already.start > week.start) {
+        initial = true;
+        if (task.kind !== 'mock') {
+          const taskId = task.taskId.startsWith('study:') ? task.taskId.replace(/:[^:]+$/u, ':mock') : task.taskId;
+          task = { ...task, taskId, id: taskId, kind: 'mock', moduleId: 'mock', template: 'mock', part: undefined,
+            estimateMinutes: diagnostic.minutes,
+            title: diagnostic.title, url: diagnostic.source.url,
+            hint: [row.diagnosticHint || 'Сначала определи стартовый результат.', diagnostic.check].join(' ') };
+        }
+      } else if (already.start === week.start) {
+        if (already.taskId === task.taskId) return false;
+        task = { ...task, dependsOn: unique([...(task.dependsOn ?? []), already.taskId]) };
+      }
+    }
+    if (!addTask(week, task, week === current ? old : [], latest)) return false;
+    if (initial) diagnostics.set(task.courseId, { taskId: task.taskId, start: week.start });
+    placedPractice.add(row);
+    return true;
+  };
+
   const practiceRows = [];
   for (const week of weeks) {
     const practice = study?.weeks.find(({ key }) => key === week.key);
@@ -328,7 +359,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         minutes: Math.min(45, Math.max(15, task.minutes)), done: false, programIds, courseId,
         priorityDate: exam.end ?? plan.lastDate ?? step.due, ...(choice ? { dependsOn: [choice.taskId] } : {}),
         hint: [progress, advice ?? studyAdvice(exam, routeState)].filter(Boolean).join(' '), url: resource };
-      practiceRows.push({ week, task: candidate, needsProgress: !plan.recommended && Number.isFinite(plan.current) && plan.gap > 0,
+      practiceRows.push({ week, task: candidate, diagnostic: library?.checkpoint, diagnosticHint: progress, needsDiagnostic: !Number.isFinite(plan.current),
+        needsProgress: !plan.recommended && Number.isFinite(plan.current) && plan.gap > 0,
         latest: exam.end ?? week.end });
     }
   }
@@ -337,13 +369,21 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const currentChoice = firstPractice.get(row.week);
     if (!currentChoice || row.needsProgress && !currentChoice.needsProgress) firstPractice.set(row.week, row);
   }
-  for (const row of firstPractice.values()) addTask(row.week, row.task, row.week === current ? old : [], row.latest);
+  for (const row of firstPractice.values()) {
+    // Новый пробник не вытесняет настоящее дело с более ранним сроком.
+    const nearer = active.some(goal => goal.deadline.confidence === 'confirmed' && goal.deadline.closes
+      && goal.deadline.closes <= row.week.end && goal.deadline.closes < row.latest)
+      || route.steps.some(step => !step.done && step.phase !== 'tests' && isTask(step) && step.actionDue
+        && step.actionDue <= row.week.end && step.actionDue < row.latest);
+    if (!row.needsDiagnostic || row.week === current && !nearer) addPractice(row);
+  }
   for (const task of (weekly?.week.tasks ?? []).filter((item) => !item.done && item.kind === 'portfolio').slice(0, 1)) addTask(current, { ...task, programIds: [] }, old);
 
   const admin = route.steps.filter((step) => !step.done && isTask(step) && step.kind !== 'apply')
     .map((step) => ({ step, goalIds: active.filter(({ id }) => isTaskForGoal(step, id)).map(({ id }) => id), kind: actionType(step) }))
     .filter(({ goalIds, step, kind }) => goalIds.length && (kind !== 'exam' || !exams.some(({ step: exam }) => exam.id === step.id)));
   const extraPractice = [];
+  const schoolRequests = admin.filter(({ step }) => schoolTranscriptRequest(step));
   let sharedSchoolRequest;
   admin.sort((a,b) => compareDate(a.step.startBy ?? a.step.due, b.step.startBy ?? b.step.due));
   for (const { step, goalIds, kind } of admin) {
@@ -383,10 +423,14 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const startModule = !form && library?.modules.find(({ id }) => id === { essay: 'choose', recommendation: 'examples', documents: 'request' }[kind]);
     let firstWeek = null;
     let earlierDraft;
-    if (startModule && !saved && lastAllowed > current.end) {
+    const canShare = schoolTranscriptRequest(step);
+    const peer = canShare && schoolRequests.some(({ step: other, goalIds: ids }) =>
+      other.id !== step.id && ids.every(id => !goalIds.includes(id)));
+    const fitsWithCheck = peer && current.minutes + 15 + library.checkpoint.minutes <= current.budget
+      && current.tasks.filter(task => !task.done).length <= 6;
+    if (startModule && !saved && (lastAllowed > current.end || peer && (sharedSchoolRequest || fitsWithCheck))) {
       const draftId = `plan:${current.key}:start:${step.id}`;
       const completed = Object.values(routeState.weekPlan).flat().some((task) => task.done && task.taskId.endsWith(`:start:${step.id}`));
-      const canShare = schoolTranscriptRequest(step);
       const request = !completed && canShare && sharedSchoolRequest && !sharedSchoolRequest.weekday
         && !old.some(({ taskId, day }) => taskId === draftId && day)
         && !goalIds.some(id => sharedSchoolRequest.programIds.includes(id)) ? sharedSchoolRequest : null;
@@ -396,12 +440,13 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         sharedSchoolRequest.programIds = task.programIds;
         task.title = 'Попроси в школе общую официальную выписку оценок';
         task.priorityDate = [task.priorityDate, priorityDate].filter(Boolean).sort()[0];
+        task.plannedBy = pickEarlier(task.plannedBy, lastAllowed);
         task.hint = 'Запроси выписку один раз. Укажи все требуемые годы и школы; загрузку, формат и дополнительные справки проверь отдельно для каждой заявки.';
         firstWeek = current;
         earlierDraft = request.taskId;
       } else if (completed || addTask(current, { taskId: draftId, title: documentTitle(step, kind, 'start'), kind: 'action', checkpointKind: kind,
         minutes: Math.min(15, startModule.minutes), done: false, courseId, moduleId: startModule.id, programIds: goalIds,
-        plannedBy: current.end, priorityDate, hint, url: source, preparesRouteId: step.id }, old)) {
+        plannedBy: pickEarlier(current.end, lastAllowed), priorityDate, hint, url: source, preparesRouteId: step.id }, old, lastAllowed)) {
         if (!completed && canShare && !sharedSchoolRequest) {
           sharedSchoolRequest = { taskId: draftId, programIds: goalIds, weekday: old.find(({ taskId }) => taskId === draftId)?.day };
         }
@@ -436,7 +481,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         const practice = i % 3 === (beginWithSkill ? 2 : 0) ? library.checkpoint : modules[i % modules.length];
         const moduleId = practice.id ?? 'mock';
         const length = Math.min(30, practice.minutes);
-        extraPractice.push({ week, bound, task: { taskId: `plan:${week.key}:practice:${step.id}`, title: practice.title,
+        extraPractice.push({ week, latest: bound, diagnostic: library.checkpoint, diagnosticHint: adviceForLevel ?? progress, needsDiagnostic: !Number.isFinite(examInfo.current),
+          task: { taskId: `plan:${week.key}:practice:${step.id}`, title: practice.title, code: examInfo.code ?? step.id.slice(5),
           kind: moduleId === 'mock' ? 'mock' : 'practice', checkpointKind: 'exam', minutes: length,
           done: false, courseId, moduleId, programIds: goalIds, plannedBy: pickEarlier(bound, week.end), priorityDate: bound,
           ...(examChoice ? { dependsOn: [examChoice.taskId] } : {}),
@@ -450,8 +496,9 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       warnings.push({ code: 'preparation-capacity', goalId: goalIds[0], text: 'Дело осталось за пределами плана. Проверь, можно ли успеть или выбрать другую цель.' });
     }
   }
-  for (const { week, bound, task } of extraPractice) addTask(week, task, week === current ? old : [], bound);
-  for (const row of practiceRows.filter((item) => firstPractice.get(item.week) !== item)) addTask(row.week, row.task, row.week === current ? old : [], row.latest);
+  for (const row of [...extraPractice, ...practiceRows].sort((a,b) => a.week.start.localeCompare(b.week.start))) {
+    if (!placedPractice.has(row)) addPractice(row);
+  }
 
   for (const week of weeks) {
     for (const task of week.tasks) {

@@ -30,7 +30,8 @@ const objects = [
 
 export function documentTitle(step, kind, stage) {
   const source = docText(step);
-  const named = objects.find(([match]) => match.test(source))?.[1];
+  const named = schoolTranscriptRequest(step) && stage === 'check' ? 'Проверь, как приложить школьную выписку'
+    : objects.find(([match]) => match.test(source))?.[1];
   let title = named ?? planStepTitle(step);
   if (kind === 'documents' && stage === 'full' && !step.conditionText && !step.sourceTitle
       && /^(?:Запросить|Подготовить|Проверить)\s/u.test(step.title)) return step.title;
@@ -67,11 +68,15 @@ export function documentTitle(step, kind, stage) {
 // Только запрос общего школьного первоисточника, не галочка за подачу.
 // Другой уровень образования, язык, заверение и формат не взаимозаменяемы.
 export function schoolTranscriptRequest(step) {
-  if (step.documentCode !== 'transcript' || !step.conditionText || step.phase !== 'docs') return false;
-  const text = step.conditionText;
-  return /официальн\p{L}*.*(?:выписк|табел|транскрипт)/iu.test(text)
-    && !/заверен|перевод|на (?:английском|китайском|немецком|французском)|апостил|легализ|по форм[еа]|только.*портал|из колледжа|из университет[ао]/iu.test(text)
-    && !/поступающ\p{L}* переводом|после зачисления/iu.test(text);
+  if (step.phase !== 'docs' || (step.documentCode && step.documentCode !== 'transcript')) return false;
+  const text = docText(step).trim();
+  if (/заверен|перевод|на (?:английском|китайском|немецком|французском)|апостил|легализ|по форм[еа]|только.*портал|из колледжа|из университет[ао]|после зачисления/iu.test(text)) return false;
+  // Некодированные записи принимаем только при явном школьном первоисточнике;
+  // особые варианты, совмещённые справки и просто «оценки» не объединяем.
+  if (!step.documentCode) {
+    return /^(?:официальный )?(?:школьный (?:табель(?: успеваемости| оценок)?|транскрипт)|(?:табель|выписка) успеваемости из школы)(?:\s*\((?:Academic Transcript|School Transcript|Official Transcript)\))?[.!]?$/iu.test(text);
+  }
+  return Boolean(step.conditionText && /официальн\p{L}*.*(?:выписк|табел|транскрипт)/iu.test(text));
 }
 
 export const shortGoal = (goal) => goal?.label ?? goal?.name?.split(/\s[—–]\s|\s\(|:/u)[0] ?? '';

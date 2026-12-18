@@ -83,3 +83,55 @@ test('достаточный настоящий сертификат не зап
   assert.ok(tasks.some(({ title }) => title === 'Сверь, как приложить результат IELTS Academic'));
   assert.ok(!tasks.some(({ kind }) => ['practice','mock'].includes(kind)));
 });
+
+test('короткий школьный табель без кода входит в общий запрос даже перед близкой подачей', () => {
+  const close = { ...deadline, closes: '2026-12-19' };
+  const shortGoals = [{ ...goals[0], deadline: close }, goals[1]];
+  const a = { id: 'doc:school-grades-a', title: 'Школьный табель успеваемости (Academic Transcript)', kind: 'document',
+    phase: 'docs', sourceTitle: 'Школьный табель успеваемости (Academic Transcript).', programIds: ['a'] };
+  const b = step('b', 'second', 'Официальный табель успеваемости (Official Transcript).');
+  assert.equal(schoolTranscriptRequest(a), true);
+  assert.equal(schoolTranscriptRequest({ ...a, sourceTitle: 'Документы, подтверждающие школьные оценки.' }), false);
+  assert.equal(schoolTranscriptRequest({ ...a, sourceTitle: 'Школьный табель успеваемости (Academic Transcript) с заверенным переводом.' }), false);
+  const plan = buildPersonalPlan({ ...options, route: { goals: shortGoals, steps: [a,b] } });
+  const requests = plan.week.tasks.filter(({ taskId }) => taskId.includes(':start:'));
+  assert.equal(requests.length, 1);
+  assert.deepEqual(requests[0].programIds, ['a', 'b']);
+  assert.equal(requests[0].plannedBy, '2026-12-19');
+  assert.equal(requests[0].routeId, undefined);
+  const first = plan.week.tasks.find(({ routeId }) => routeId === a.id);
+  assert.ok(first?.dependsOn.includes(requests[0].taskId));
+  assert.ok(plan.weeks.flatMap(({ tasks }) => tasks).some(({ routeId }) => routeId === b.id));
+  assert.ok(plan.week.minutes <= 120);
+});
+
+test('ответ по отправленной заявке называет нужный вуз при наличии другой активной цели', () => {
+  const submitted = { ...options.routeState, statuses: { b: { status: 'submitted', since: today } } };
+  const plan = buildPersonalPlan({ ...options, routeState: submitted, route: { goals, steps: [] } });
+  const response = plan.week.tasks.find(({ checkpointKind }) => checkpointKind === 'response');
+  assert.match(response.title, /Вуз Б/u);
+  assert.deepEqual(response.programIds, ['b']);
+});
+
+test('при занятой срочными делами неделе первая реальная IELTS-сессия позже всё равно диагностика', () => {
+  const close = { ...deadline, closes: '2026-12-19' };
+  const shortGoals = [{ ...goals[0], deadline: close }, goals[1]];
+  const papers = Array.from({ length: 4 }, (_, i) => ({
+    id: `doc:urgent-${i}`, kind: 'document', phase: 'docs', title: `Подготовить обязательную справку ${i}`,
+    due: close.closes, programIds: ['a'],
+  }));
+  const exam = { id: 'test:ielts', track: 'ielts', target: { test: 'IELTS', min: 6.5 }, kind:'test',
+    phase:'tests', title:'Подготовить IELTS', programIds:['b'] };
+  const track = { name:'IELTS', parts:[{ code:'R', name:'Reading' }, { code:'W', name:'Writing' }],
+    weekTemplates:[{ id:'r', part:'R' }, { id:'w', part:'W' }] };
+  const examPlans = { [exam.id]: { code:'ielts', test:'IELTS', target:6.5, current:null, lastDate:'2027-01-08' } };
+  const study = buildStudyPlan({ steps:[exam], tracks:{ ielts:track }, plans:examPlans, state:options.routeState, today });
+  const plan = buildPersonalPlan({ ...options, route:{ goals:shortGoals, steps:[...papers,exam] }, study, examPlans });
+  assert.ok(papers.every(paper => plan.week.tasks.some(({ routeId }) => routeId === paper.id)));
+  assert.ok(!plan.week.tasks.some(({ courseId }) => courseId === 'course:test:ielts'));
+  const preparation = plan.weeks.flatMap(({ tasks }) => tasks).filter(({ courseId }) => courseId === 'course:test:ielts');
+  assert.equal(preparation[0].kind, 'mock');
+  assert.match(preparation[0].url, /^https:\/\/ielts\.org/u);
+  assert.match(preparation[0].title, /проб.*IELTS/u);
+  assert.ok(plan.weeks.every(({ minutes }) => minutes <= 120));
+});
