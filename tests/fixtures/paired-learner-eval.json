@@ -1,0 +1,80 @@
+{
+  "asOf": "2026-12-18",
+  "pairs": [
+    {
+      "id": "tj-time", "about": "Сколько времени остаётся после школы и домашних дел",
+      "base": {"country": "TJ", "grade": 11, "gpa": {"value": 4.3, "scale": "TJ_5"}, "goals": ["kfupm", "turkiye-burslari"], "hours": 2, "budgetUsd": 0, "exams": [{"test": "SAT", "score": 1210}]},
+      "change": {"hours": 10}
+    },
+    {
+      "id": "tj-late", "about": "Один и тот же план запускают заранее или в последний день",
+      "base": {"country": "TJ", "grade": 11, "gpa": {"value": 8, "scale": "TJ_10"}, "goals": ["tohoku-gateway-college", "brunei-bdgs"], "hours": 4, "languageTests": [{"test": "IELTS", "score": 5.5}]},
+      "change": {"today": "2027-01-14"}
+    },
+    {
+      "id": "tj-budget", "about": "Деньги на дорогу и подачу есть или их нет",
+      "base": {"country": "TJ", "grade": 11, "gpa": {"value": 4.8, "scale": "TJ_5"}, "goals": ["russia-quota", "qatar-university"], "hours": 4, "budgetUsd": 0},
+      "change": {"budgetUsd": 100}
+    },
+    {
+      "id": "uz-det", "about": "Наличие результата Duolingo",
+      "base": {"country": "UZ", "grade": 11, "gpa": {"value": 4.6, "scale": "TJ_5"}, "goals": ["nagoya-g30", "brunei-bdgs"], "hours": 6, "budgetUsd": 0},
+      "change": {"languageTests": [{"test": "DUOLINGO", "score": 120}]}
+    },
+    {
+      "id": "uz-mock", "about": "Одинаковый общий балл пробника, разные слабые части",
+      "base": {"country": "UZ", "grade": 11, "gpa": {"value": 4.1, "scale": "TJ_5"}, "goals": ["brunei-bdgs", "tohoku-gateway-college"], "hours": 4, "languageTests": [{"test": "IELTS", "score": 5.5}], "mock": {"code": "ielts", "test": "IELTS", "overall": 5.5, "parts": {"W": 5, "R": 6}}},
+      "change": {"mock": {"code": "ielts", "test": "IELTS", "overall": 5.5, "parts": {"W": 6, "R": 5}}}
+    },
+    {
+      "id": "uz-grade", "about": "Девятый класс или выпускной: меняется год окончания школы",
+      "base": {"country": "UZ", "grade": 9, "gpa": {"value": 4.8, "scale": "TJ_5"}, "goals": ["kaist", "turkiye-burslari"], "hours": 6, "budgetUsd": 0},
+      "change": {"grade": 11}
+    },
+    {
+      "id": "kg-doc", "about": "Школьная выписка уже готова или её ещё нужно запросить",
+      "base": {"country": "KG", "grade": 11, "gpa": {"value": 4.4, "scale": "TJ_5"}, "goals": ["kaist", "icu-japan"], "hours": 2},
+      "change": {"done": ["doc:transcript:kaist-14"]}
+    },
+    {
+      "id": "kg-topik", "about": "Есть корейский сертификат, но нет английского",
+      "base": {"country": "KG", "grade": 11, "gpa": {"value": 4.7, "scale": "TJ_5"}, "goals": ["kyungpook", "gks-korea"], "hours": 6, "budgetUsd": 0},
+      "change": {"languageTests": [{"test": "TOPIK", "score": 4}]}
+    },
+    {
+      "id": "kg-goals", "about": "Сначала нет ни одной цели, затем школьник сохраняет две",
+      "base": {"country": "KG", "grade": 11, "gpa": {"value": 4.2, "scale": "TJ_5"}, "goals": [], "hours": 2},
+      "change": {"goals": ["auca", "mext-japan"]}
+    },
+    {
+      "id": "kz-grade-point", "about": "Меняется успеваемость, а не шкала или школа",
+      "base": {"country": "KZ", "grade": 12, "schoolYears": 12, "gpa": {"value": 68, "scale": "PERCENT"}, "goals": ["gks-korea", "kimep"], "hours": 4},
+      "change": {"gpa": {"value": 97, "scale": "PERCENT"}}
+    },
+    {
+      "id": "kz-toefl", "about": "Результат TOEFL в старой или новой шкале",
+      "base": {"country": "KZ", "grade": 11, "gpa": {"value": 4.5, "scale": "TJ_5"}, "goals": ["kaist", "icu-japan"], "hours": 10, "languageTests": [{"test": "TOEFL_IBT", "score": 80}]},
+      "change": {"languageTests": [{"test": "TOEFL_IBT_2026", "score": 4}]}
+    },
+    {
+      "id": "kz-priority", "about": "Выбор первой страны не меняет правила допуска",
+      "base": {"country": "KZ", "grade": 11, "gpa": {"value": 4.9, "scale": "TJ_5"}, "goals": ["kyoto-iup", "gks-korea"], "hours": 2, "priorityCountries": ["JP"], "languageTests": [{"test": "IELTS", "score": 7}, {"test": "TOPIK", "score": 5}], "exams": [{"test": "SAT", "score": 1510}]},
+      "change": {"priorityCountries": ["KR"]}
+    },
+    {
+      "id": "tm-hsk", "about": "Отдельный языковой путь: HSK выше или ниже цели",
+      "base": {"country": "TM", "grade": 11, "schoolYears": 12, "gpa": {"value": 4.7, "scale": "TJ_5"}, "goals": ["bnu", "csc-china"], "hours": 6, "budgetUsd": 0, "languageTests": [{"test": "HSK", "score": 3}]},
+      "change": {"languageTests": [{"test": "HSK", "score": 5}]}
+    },
+    {
+      "id": "tm-portfolio", "about": "Есть своя учебная работа, которую можно начать на этой неделе",
+      "base": {"country": "TM", "grade": 12, "schoolYears": 12, "gpa": {"value": 4.1, "scale": "TJ_5"}, "goals": ["hokkaido-mjsp", "mext-japan"], "hours": 4, "languageTests": [{"test": "JLPT", "score": 3}]},
+      "change": {"work": true}
+    },
+    {
+      "id": "tm-submitted", "about": "Заявка уже отправлена: готовить её повторно не надо",
+      "base": {"country": "TM", "grade": 12, "schoolYears": 12, "gpa": {"value": 4.9, "scale": "TJ_5"}, "goals": ["brunei-bdgs"], "hours": 4, "budgetUsd": 0, "languageTests": [{"test": "IELTS", "score": 6.5}]},
+      "change": {"submitted": "brunei-bdgs"}
+    }
+  ]
+}
