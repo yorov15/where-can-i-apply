@@ -45,20 +45,7 @@ export function notLimitedItems(program, fields, notes) {
 // человек как раз сверить может.
 const SAYS_STATES = new Set(['not-measured', 'by-institution', 'missing-rule', 'parts-unknown', 'ask-school']);
 
-// К лёгкой записи программы подмешиваются её условия. Пока файл не приехал,
-// textConditions остаётся undefined, и карточка знает, что программу ещё не
-// прочитали, — вместо «условий нет». Значение null значит «файл не приехал»:
-// это тоже не «условий нет», и карточка их различает.
-//
-// Доступ один на всех: и карточка, и план, и сравнение читают условия отсюда,
-// иначе после переезда условий в отдельный файл кто-нибудь из них молча
-// показывал бы пустоту.
-export function extraFor(details, id) {
-  const entry = details?.programs?.[id];
-  if (!entry) return null;
-  const list = details.conditions?.[id];
-  return { ...entry, textConditions: list, ruleNotes: details.ruleNotes?.[id], conditionsPending: list === undefined };
-}
+export { extraFor } from './card-extra.js';
 
 export function cardModel({ program, verdict, deadline }, extra, today) {
   const hasDetails = extra != null;

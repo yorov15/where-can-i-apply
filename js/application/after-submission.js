@@ -1,6 +1,6 @@
 // Только следующие действия по состоянию, которое сохранил ученик. Частные
 // сроки передаются планировщику отдельно от его оценок времени на подготовку.
-import { applicationsOf } from './application.js';
+import { applicationsOf } from './application-plan.js';
 import { isSent, statusOf } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
 

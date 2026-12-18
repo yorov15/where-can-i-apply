@@ -3,7 +3,7 @@
 // состояния маршрута и подписи, которые одинаковы на всех трёх экранах.
 import { loadMaterials } from './materials-data.js';
 import { materialsTable, portfolioMode, materialGaps, MATERIAL_TYPES, NEED_LABELS, GAP_KINDS } from '../portfolio/materials-plan.js';
-import { portfolioOf } from '../portfolio/portfolio.js';
+import { portfolioOf } from '../portfolio/portfolio-state.js';
 import { recommendersOf, leadWeeksOf } from '../application/recommenders.js';
 import { applicationsOf } from '../application/application.js';
 import { formatDate, daysBetween, plural } from '../lib/format.js';

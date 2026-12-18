@@ -2,7 +2,7 @@
 // принимаемый вариант. TOEFL по разным шкалам не сравниваем как числа.
 import { buildRoute, weekOf } from './route.js';
 import { doneStepGoals, isStepDone } from './route-state.js';
-import { taskKey } from '../catalog/plan.js';
+import { taskKey } from '../lib/task-key.js';
 import { testName } from '../catalog/wording.js';
 import { isSent, isTask, statusOf } from '../lib/goal-status.js';
 

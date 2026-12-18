@@ -1,6 +1,6 @@
 import { mondayOf,weekKey } from '../exams/study-plan.js';
 import { importState,exportState } from '../route/route-state.js';
-import { nextPortfolioTasks } from '../portfolio/portfolio.js';
+import { nextPortfolioTasks } from '../portfolio/portfolio-state.js';
 import { buildPersonalPlan } from '../route/personal-plan.js';
 import { rememberPlanDeadlines } from '../route/plan-recovery.js';
 import { isStepDoneForGoal } from '../lib/goal-status.js';

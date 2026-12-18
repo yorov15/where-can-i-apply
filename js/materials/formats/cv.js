@@ -1,7 +1,7 @@
 // CV из записей: награды отдельной секцией, остальное — по видам записей.
 // order — порядок записей под цель (portfolio.order[goalId]); записи вне
 // него идут следом в прежнем порядке.
-import { EXPERIENCE_KINDS } from '../../portfolio/portfolio.js';
+import { EXPERIENCE_KINDS } from '../../portfolio/portfolio-state.js';
 import { sentence, clean } from './measure.js';
 
 export function ordered(entries, order = []) {

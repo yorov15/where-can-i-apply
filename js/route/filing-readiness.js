@@ -3,8 +3,8 @@ import { deadlineSchedule, programDeadlineInstant } from '../lib/deadline.js';
 import { daysBetween } from '../lib/format.js';
 import { isSent } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { applicationsOf } from '../application/application.js';
-import { detectRecommendations, recommendationCourse, recommendersOf } from '../application/recommenders.js';
+import { applicationsOf } from '../application/application-plan.js';
+import { detectRecommendations, recommendationCourse, recommendersOf } from '../application/recommenders-plan.js';
 
 const DAYS = [14, 7, 2];
 const STAGES = new Set(['application', 'recommendation']);

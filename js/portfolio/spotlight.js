@@ -4,7 +4,7 @@
 // старые файлы и экспорт без неё остаются прежними.
 // spotlightText(state, goalId) — чистая функция: её берут и другие экраны
 // (памятка для учителя), поэтому DOM здесь не трогаем.
-import { EXPERIENCE_KINDS, EXPERIENCE_SKILLS, portfolioOf } from './portfolio.js';
+import { EXPERIENCE_KINDS, EXPERIENCE_SKILLS, portfolioOf } from './portfolio-state.js';
 import { safeHttpUrl } from '../lib/url.js';
 
 export const SPOTLIGHT_MAX = 5;

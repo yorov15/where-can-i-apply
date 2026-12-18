@@ -7,7 +7,7 @@
 import { formatDate } from '../lib/format.js';
 import { normalizeSheet, channelText } from './recommenders.js';
 import { spotlightOf, spotlightText, spotlightName } from '../portfolio/spotlight.js';
-import { portfolioOf } from '../portfolio/portfolio.js';
+import { portfolioOf } from '../portfolio/portfolio-state.js';
 
 const PREFIX = '#route/recommenders/';
 export const bragSheetHash = personId => `${PREFIX.slice(1)}${encodeURIComponent(personId)}/sheet`;

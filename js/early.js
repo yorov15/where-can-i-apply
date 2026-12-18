@@ -19,14 +19,6 @@
     if (typeof code === 'string' && /^[a-z0-9-]+$/.test(code)) ask('data/prep/' + folder + code + '.json');
   }
   function read(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
-  // Запрос из HTML сохраняет no-cache; preload с обычным HTTP-кэшем
-  // мог бы отдать индекс от прошлого выпуска под новую оболочку.
-  if (globalThis.__nerioBootIndex) {
-    early['data/index.json'] = globalThis.__nerioBootIndex;
-    requested.add('data/index.json');
-    delete globalThis.__nerioBootIndex;
-  } else ask('data/index.json');
-
   // На прямой ссылке качаем именно нужный экран до разбора всего приложения.
   function hint(path) {
     var link = document.createElement('link');
@@ -47,6 +39,29 @@
   var form = read('eligibility-profile');
   var goals = Array.isArray(plan.goals) ? plan.goals.slice(0, 5).filter(function (id) { return typeof id === 'string'; }) : [];
   var week = ['', '#today', '#week', '#welcome', '#start'].indexOf(hash) >= 0;
+  var fast = null;
+  try {
+    var meta = JSON.parse(localStorage.getItem('nerio-sync') || '{}');
+    if (['', '#today', '#week'].indexOf(hash) >= 0 && !new URLSearchParams(location.search).has('login')
+      && meta && typeof meta === 'object' && !Array.isArray(meta) && Object.keys(meta).length === 0
+      && plan.version === 2 && !plan.migrationNotice && form.citizenship
+      && Array.isArray(plan.goals) && plan.goals.length > 0 && plan.goals.length <= 8
+      && new Set(plan.goals).size === plan.goals.length
+      && plan.goals.every(function (id) { return typeof id === 'string' && /^[a-z0-9-]+$/.test(id); })) {
+      var packets = Object.fromEntries(plan.goals.map(function (id) {
+        return [id, ask('data/week/v1/' + id + '.json?fresh=1', {cache:'no-store', credentials:'omit', redirect:'error'})];
+      }));
+      fast = globalThis.__nerioFastWeek = {
+        ids:plan.goals, packets:packets, hash:hash,
+        profile:localStorage.getItem('eligibility-profile'), route:localStorage.getItem('eligibility-route'),
+      };
+      hint('js/app-entry.js');
+      hint('js/today/week-start-view.js');
+      hint('js/shell/week-data.js');
+    }
+  } catch (e) { /* Нет проверенного локального маршрута. */ }
+  function legacyData() {
+  ask('data/index.json', {cache:'no-cache', priority:'high'});
   var needPrep = week || hash.indexOf('#today/work/') === 0;
   if (goals.length) {
     var route = ask('data/route.json');
@@ -73,6 +88,18 @@
       });
     });
   }
+  }
+  if (fast) fast.legacyData = legacyData;
+  else {
+    legacyData();
+    document.addEventListener('DOMContentLoaded', function () {
+      var preloads = document.getElementById('app-module-preloads');
+      if (preloads && !preloads.dataset.active) {
+        preloads.dataset.active = 'true';
+        document.head.append(preloads.content.cloneNode(true));
+      }
+    }, {once:true});
+  }
   // Кто вошёл: ответ нужен сразу, от него зависит, что показать.
   var login = /[?&]login=ok\b/.test(location.search);
   var signed = read('nerio-sync').on === true || login;
@@ -95,5 +122,5 @@
   else if (home && mine) html.setAttribute('data-home', 'mine');
   var preview = false;
   try { preview = home && mine && localStorage.getItem('nerio-home') !== null; } catch (e) { /* нет копии */ }
-  if (signed || preview) ask('/api/account?do=status', { credentials: 'same-origin', cache: 'no-store' });
+  if (fast || signed || preview) ask('/api/account?do=status', { credentials: 'same-origin', cache: 'no-store' });
 }());

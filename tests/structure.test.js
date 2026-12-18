@@ -13,7 +13,7 @@ const read = (path) => readFileSync(join(root, path), 'utf8');
 const ORDER = ['lib', 'profile', 'exams', 'portfolio', 'application', 'materials', 'catalog',
   'nero', 'route', 'account', 'start', 'today', 'shell', 'guide'];
 // В корне js/ — только файлы, которые подключает HTML.
-const ENTRIES = ['early.js', 'glossary-page.js', 'home-early.js', 'main.js', 'opportunities-page.js', 'theme.js'];
+const ENTRIES = ['app-entry.js', 'early.js', 'glossary-page.js', 'home-early.js', 'main.js', 'opportunities-page.js', 'theme.js'];
 // Экраны без -view в имени. Новый экран называть <имя>-view.js, сюда не дописывать.
 const SCREENS = ['catalog/render.js', 'catalog/priority.js', 'profile/form.js', 'profile/steps.js',
   'today/parent-report.js', 'guide/offline-page.js',
@@ -34,6 +34,8 @@ const graph = new Map(files.map((file) => [file, importsOf(file, read(`js/${file
 function sectionProblem(from, to) {
   const a = sectionOf(from);
   const b = sectionOf(to);
+  // HTML-оболочка запускает полный вход только после готовности Недели.
+  if (from === 'app-entry.js' && to === 'main.js') return null;
   if (b === null) return `${from} берёт код из входного файла ${to}`;
   if (a === null || a === b) return null;
   return ORDER.indexOf(b) < ORDER.indexOf(a) ? null : `${from} берёт код из ${to}: раздел ${b} стоит не ниже ${a}`;

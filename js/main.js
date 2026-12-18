@@ -18,14 +18,12 @@ import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-
 import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, savedMentorPlan } from './nero/mentor.js';
 import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
 import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
-import { scheduleRoute, routeCalendarEvents } from './catalog/agenda.js';
+import { routeCalendarEvents } from './catalog/agenda.js';
 import { loadRouteState, saveRouteState, setGoals, replaceGoal, acknowledgeGoalChange, goalChangeSummary, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget, setSchoolWeek } from './route/route-state.js';
-import { examPlan } from './exams/exam-plan.js';
-import { buildStudyPlan } from './exams/study-plan.js';
+import { buildWeek, examForRouteStep } from './today/week-kernel.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
 import { parentReport,printParentReport } from './today/parent-report.js';
 import { planCost } from './catalog/cost.js';
-import { buildCombinedRoute } from './route/route-combined.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
@@ -39,7 +37,7 @@ import { saveReadinessCheck } from './route/filing-readiness.js';
 import { clearPortfolioForm } from './portfolio/form-view.js';
 import { clearEssayDrafts } from './application/essay.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
-import { hasPreparationGoals, isStepDoneForGoal } from './lib/goal-status.js';
+import { isStepDoneForGoal } from './lib/goal-status.js';
 import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
 import { firstPathStep, routeHeading, toInternal } from './shell/routes.js';
 
@@ -464,7 +462,6 @@ function buildCards() {
 const bootNote = document.getElementById('app-boot');
 function syncScreen() {
   showScreen(screenFromHash());
-  if (bootNote.hidden) return;
   // Если модули не доехали или первый экран не нарисовался, подсказка
   // остаётся рабочей ссылкой, а кнопки приложения ещё недоступны.
   document.getElementById('main').inert = false;
@@ -521,6 +518,9 @@ const details = {
   // Возвращает промис, по которому карточка перерисовывает себя: файл
   // условий едет по требованию, а не вместе со всеми деталями.
   ensure(id) {
+    if (details.conditions[id] !== undefined && details.ruleNotes[id] === undefined) {
+      return loadRuleNotes(id).then(notes=>{ details.ruleNotes[id]=notes; });
+    }
     if (details.conditions[id] !== undefined) return Promise.resolve();
     return Promise.all([loadConditions(id), loadRuleNotes(id)]).then(([list, notes]) => {
       details.conditions[id] = list ?? null;
@@ -728,21 +728,11 @@ function rebuildRoute() {
   }
   if (!routeState.studyStarted) { routeState = { ...routeState, studyStarted: today }; persistRoute(); }
   const profile = readForm(form);
-  route = buildCombinedRoute({
-    // Подробности могут приехать после первых условий и треков.
-    contexts: routeCtx.map(context => ({ ...context, page: details.programs?.[context.program.id] ?? null })),
-    profile,
-    today,
-    tracks: routeTracks,
-    documents: routeDocuments,
-    state: routeState,
-  });
-  const plans=Object.fromEntries(route.steps.filter(step=>routeTracks[step.track]).map(step=>[step.id,examForStep(step)]));
-  route=scheduleRoute(route,plans,routeDocuments,today);
-  route.tracksLoaded=routeCtx.every(context=>(context.prepared?.tests??[]).every(code=>Boolean(routeTracks[code])));
-  const preparing=hasPreparationGoals(route,routeState),routine=preparing?route:{...route,steps:[],week:[]};
-  currentStudy=buildStudyPlan({steps:routine.steps,tracks:routeTracks,plans,state:routeState,today});
-  weeklySnapshot=prepareCurrentWeek(routeState,routine,currentStudy,today,{profile,programs,documents:routeDocuments,pages:details.programs,conditions:details.conditions,examPlans:plans,examTracks:routeTracks,essaySpecs:routeEssays});
+  ({route,currentStudy,weeklySnapshot}=buildWeek({
+    contexts:routeCtx.map(context=>({...context,page:details.programs[context.program.id]??null})),
+    profile,today,tracks:routeTracks,documents:routeDocuments,state:routeState,programs,
+    pages:details.programs,conditions:details.conditions,essaySpecs:routeEssays,
+  }));
   if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
   route.parentReport=parentReport({route,state:routeState,weekly:weeklySnapshot,cost:planCost(routeCtx.map(context=>context.program),details),today});
 }
@@ -753,12 +743,7 @@ const showRouteStatus = (message) => {
 };
 
 function examForStep(step) {
-  const related = route.goals.filter(goal => step.programIds.includes(goal.id) && goal.deadline.closes);
-  const pending = related.filter(goal => !isStepDoneForGoal(step, goal.id));
-  const goals = pending.length ? pending : related;
-  const open = goals.filter(goal => goal.deadline.state !== 'closed');
-  const deadline = (open.length ? open : goals).sort((a,b) => a.deadline.closes.localeCompare(b.deadline.closes))[0]?.deadline;
-  return examPlan({ step, track: routeTracks[step.track], state: routeState, profile: readForm(form), today, deadline });
+  return examForRouteStep(step,route,routeTracks,routeState,readForm(form),today);
 }
 
 // Для наставника у шага: имя программы, её источник и условия — то, что сайт уже показал.
@@ -783,7 +768,31 @@ function rememberHome(view) {
   preview.remember(view.preview, until);
 }
 
+// Снимок с отдельного входа не пересчитываем при подключении общего кода.
+const initialWeek = globalThis.__nerioWeekSeed;
+delete globalThis.__nerioWeekSeed;
+let bootWeek = initialWeek?.matches() && initialWeek.today === today && initialWeek.timeZone === calendarZone
+  && !initialWeek.programs.some(program => {
+    const point = programDeadlineInstant(program.deadline);
+    return point !== null && initialWeek.now < point && calendarInstant >= point;
+  }) ? initialWeek : null;
+if (bootWeek) {
+  route = bootWeek.route;
+  routeCtx = bootWeek.contexts;
+  currentStudy = bootWeek.currentStudy;
+  weeklySnapshot = bootWeek.weeklySnapshot;
+  routeState = weeklySnapshot.state;
+  routeData = bootWeek.packets.route;
+  routeTracks = bootWeek.packets.tracks;
+  routeDocuments = bootWeek.packets.documents;
+  routeEssays = bootWeek.packets.essays;
+  programs = bootWeek.programs;
+  details.programs = bootWeek.packets.details;
+  Object.assign(details.conditions, bootWeek.packets.conditions);
+}
+
 function renderRouteView() {
+  if (bootWeek && !todayScreen.hidden && indexLoading && !account.state().user) return;
   if (todayScreen.hidden && !fullPlanView) {
     if (!routeScreen.hidden && !planViewRequest) {
       screenStatus(routeBody, 'Загружаю план.');
@@ -1520,7 +1529,9 @@ window.addEventListener('pageshow', (event) => { if (event.persisted) checkAccou
 window.addEventListener('online', () => account.start());
 window.addEventListener('storage', ({ key, storageArea }) => { if (storageArea === localStorage) account.changed(key); });
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  const install = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if(document.readyState === 'complete') install();
+  else window.addEventListener('load', install, {once:true});
 }
 
 function showPriorityCounts() {
@@ -1559,6 +1570,16 @@ loadIndex()
     const detailsFallback = firstWeek && !detailsStarted ? setTimeout(startInitialDetails, 1600) : null;
     // Маршрут — отдельный маленький файл: если человек пришёл сразу на
     // #route, к моменту нажатия он уже приехал.
+    if (bootWeek) {
+      // Полный каталог нужен остальным вкладкам, но не первому делу.
+      // После его загрузки обновим снимок один раз с полными данными.
+      bootWeek = null;
+      routeData = null;
+      if (!detailsStarted) startInitialDetails();
+      loadRouteData();
+      if (onPlanScreen()) renderRouteView();
+      return;
+    }
     loadRouteData().then(() => {
       // И для разделов пути (#route/preparation и т. п.): прямая ссылка туда
       // могла открыться раньше списка программ и показать «не загрузился».
@@ -1617,4 +1638,5 @@ if (beacon) {
   addCounter(beacon.step);
   beacon.visit(document.referrer);
 }
-window.addEventListener('load', () => countReturn({ today }), { once: true });
+if(document.readyState === 'complete') countReturn({ today });
+else window.addEventListener('load', () => countReturn({ today }), { once: true });

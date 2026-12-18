@@ -7,6 +7,9 @@ import { compareDeadlines, deadlineSchedule, deadlineState, officialInstant, pro
 import { safeHttpUrl } from '../lib/url.js';
 import { SITE_HOST } from '../lib/site.js';
 
+import { taskKey } from '../lib/task-key.js';
+export { taskKey };
+
 export const PLAN_KEY = 'eligibility-plan';
 
 export function loadPlan(storage) {
@@ -194,13 +197,6 @@ export function saveDone(done, storage) {
 // Отметка привязана к тексту дела, а не к номеру: когда условия программы
 // перепишут, старая отметка не встанет на чужое дело, а пропадёт вместе с
 // прежним текстом.
-function hash(text) {
-  let h = 5381;
-  for (const ch of text) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;
-  return h.toString(36);
-}
-
-export const taskKey = (id, text) => `${id}#${hash(text)}`;
 
 const TASK_KINDS = ['documents', 'must', 'steps', 'money'];
 

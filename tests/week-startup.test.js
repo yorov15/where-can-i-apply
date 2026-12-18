@@ -1,30 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const early = readFileSync(new URL('../js/early.js', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-function start(hash, goals) {
+function start(hash, goals, local = {}) {
   const requested = [];
+  const optionsByPath = new Map();
   const data = {
     'data/route.json': { prepared: [{id: 'chosen', tests: ['ielts'], hasEssays: true}, {id: 'other', tests: ['sat']}], essayPrograms: [] },
     'data/conditions/chosen.json': { textConditions: [{ doc: 'passport', docExtras: [{code: 'photo'}, {code: 'passport'}] }] },
   };
   const effects = {
-    fetch(path) {
+    URLSearchParams,
+    fetch(path, options) {
       requested.push(path);
+      optionsByPath.set(path,options);
       return Promise.resolve({ ok: true, clone: () => ({ json: async () => data[path] }) });
     },
-    document: { documentElement: { setAttribute() {} } },
-    localStorage: { getItem: key => key === 'eligibility-route' ? JSON.stringify({ goals }) : null },
+    document: { addEventListener() {}, createElement: () => ({}), head: { append() {} }, documentElement: { setAttribute() {} } },
+    localStorage: { getItem: key => key in local ? local[key] : key === 'eligibility-route' ? JSON.stringify({ goals }) : null },
     sessionStorage: { getItem: () => null },
     location: { hash, search: '' },
   };
   runInNewContext(early, effects);
-  return { effects, requested };
+  return { effects, requested, optionsByPath };
 }
 
 test('неделя запрашивает материалы только выбранной цели, не дожидаясь main.js', async () => {
@@ -54,10 +56,20 @@ test('гостевой снимок обнаруживается до скрип
   assert.ok(preload > 0 && preload < html.indexOf('src="js/early.js"'));
 });
 
-test('ранний индекс сохраняет no-cache и обычный CSP без unsafe-inline', () => {
-  const script = html.match(/<script>(globalThis\.__nerioBootIndex[^<]+)<\/script>/)?.[1];
-  assert.match(script, /fetch\('data\/index.json',\{cache:'no-cache'/);
-  assert.ok(html.indexOf(script) < html.indexOf('src="js/early.js"'));
-  assert.ok(html.includes(`'sha256-${createHash('sha256').update(script).digest('base64')}'`));
+test('отдельный вход на Неделю запрашивает публичный пакет и проверяет гостя до каталога', () => {
+  const local = {'eligibility-route': JSON.stringify({version:2,goals:['chosen']}),
+    'eligibility-profile': JSON.stringify({citizenship:'TJ'})};
+  const fast = start('#week',['chosen'],local);
+  const packet = 'data/week/v1/chosen.json?fresh=1';
+  assert.deepEqual(fast.requested, [packet,'/api/account?do=status']);
+  assert.equal(fast.optionsByPath.get(packet).credentials,'omit');
+  assert.equal(fast.optionsByPath.get(packet).cache,'no-store');
+  fast.effects.__nerioFastWeek.legacyData();
+  assert.equal(fast.optionsByPath.get('data/index.json').cache,'no-cache');
+  const signed = start('#week',['chosen'],{...local,'nerio-sync':'{"on":true}'});
+  assert.ok(signed.requested.includes('data/index.json'));
+  assert.ok(!signed.requested.includes(packet));
+  assert.match(html, /<template id="app-module-preloads">[\s\S]*href="js\/main\.js"[\s\S]*<\/template>/);
+  assert.match(html, /src="js\/app-entry\.js"/);
   assert.doesNotMatch(html, /unsafe-inline/);
 });

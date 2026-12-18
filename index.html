@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fWNk7O49edd4VxSK3Ehk71L4/rC0BAVZ4yImMI9hjLI=' 'sha256-NVmaoqim+vu6+WtLH+2ovZop/38bOVebaDfjMon0DgI='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://where-can-i-apply.vercel.app https://nerio-app.vercel.app https://nerio.study; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NVmaoqim+vu6+WtLH+2ovZop/38bOVebaDfjMon0DgI='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://where-can-i-apply.vercel.app https://nerio-app.vercel.app https://nerio.study; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#c93d1c">
@@ -15,7 +15,6 @@
 <title>Nerio — поступление за границу и стипендии</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<script>globalThis.__nerioBootIndex=fetch('data/index.json',{cache:'no-cache',priority:'high'}).catch(()=>null)</script>
 <link rel="preload" href="css/style.css" as="style" fetchpriority="high">
 <link rel="preload" href="css/landing.css" as="style" fetchpriority="high">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +23,19 @@
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/landing.css">
+<template id="app-module-preloads">
 <link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/today/week-kernel.js">
+<link rel="modulepreload" href="js/application/application-plan.js">
+<link rel="modulepreload" href="js/application/recommenders-plan.js">
+<link rel="modulepreload" href="js/application/interview-plan.js">
+<link rel="modulepreload" href="js/application/interview.js">
+<link rel="modulepreload" href="js/application/essay-plan.js">
+<link rel="modulepreload" href="js/lib/task-key.js">
+<link rel="modulepreload" href="js/catalog/agenda-schedule.js">
+<link rel="modulepreload" href="js/portfolio/portfolio-state.js">
+<link rel="modulepreload" href="js/portfolio/portfolio-work-state.js">
+<link rel="modulepreload" href="js/portfolio/portfolio-learning-state.js">
 <link rel="modulepreload" href="js/shell/routes.js">
 <link rel="modulepreload" href="js/profile/profile.js">
 <link rel="modulepreload" href="js/profile/form.js">
@@ -58,6 +69,7 @@
 <link rel="modulepreload" href="js/lib/format.js">
 <link rel="modulepreload" href="js/catalog/wording.js">
 <link rel="modulepreload" href="js/catalog/card-model.js">
+<link rel="modulepreload" href="js/catalog/card-extra.js">
 <link rel="modulepreload" href="js/catalog/agenda.js">
 <link rel="modulepreload" href="js/lib/url.js">
 <link rel="modulepreload" href="js/lib/config.js">
@@ -110,6 +122,7 @@
 <link rel="modulepreload" href="js/portfolio/outcome-view.js">
 <link rel="modulepreload" href="js/application/offer-actions-view.js">
 <link rel="modulepreload" href="js/nero/week-view.js">
+</template>
 <meta name="description" content="Nerio: найди университеты и стипендии за рубежом после школы. Условия, документы и официальные источники. Бесплатно, без регистрации; анкета остаётся на устройстве.">
 <link rel="canonical" href="https://nerio.study/">
 <meta property="og:site_name" content="Nerio">
@@ -510,7 +523,6 @@
 </footer>
 
 
-<script type="module" src="js/main.js"></script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script type="module" src="js/app-entry.js"></script>
 </body>
 </html>
