@@ -43,6 +43,7 @@ function normalize(value) {
   }
   if (value.version !== 2 || !Array.isArray(value.goals) || !object(value.done)) return null;
   const next = empty();
+  if (validPlanBudget(value.planBudgetUsd)) next.planBudgetUsd = value.planBudgetUsd;
   if (Object.hasOwn(value,'applicationNotes')) {
     const notes=normalizeApplicationNotes(value.applicationNotes);
     if(!notes)return null;
@@ -243,6 +244,15 @@ export function setExamPlan(state, code, { date, format, bufferDays }) {
   else if (day(date)) next.examDates[code] = date;
   if (['computer','paper','default'].includes(format)) next.examFormats[code] = format;
   if (Number.isInteger(bufferDays) && bufferDays >= 0 && bufferDays <= 180) next.retakeBuffers[code] = bufferDays;
+  return next;
+}
+
+// Лимит расходов указывает ученик. Пустое поле — неизвестно, а не ноль.
+const validPlanBudget = (value) => Number.isFinite(value) && value >= 0 && value <= 1_000_000;
+export function setPlanBudget(state, budgetUsd) {
+  const next = copy(state);
+  if (budgetUsd == null) delete next.planBudgetUsd;
+  else if (validPlanBudget(budgetUsd)) next.planBudgetUsd = budgetUsd;
   return next;
 }
 

@@ -9,6 +9,7 @@ import { deadlineState } from '../js/lib/deadline.js';
 import { orderByPriority } from '../js/lib/priority.js';
 import { isSent, statusOf, hasPreparationGoals } from '../js/lib/goal-status.js';
 import { loadRouteState, setGoals, setStudyHours, toggleStep, recordMock, setGoalStatus } from '../js/route/route-state.js';
+import { buildPersonalPlan } from '../js/route/personal-plan.js';
 import { buildCombinedRoute } from '../js/route/route-combined.js';
 import { examPlan } from '../js/exams/exam-plan.js';
 import { buildStudyPlan } from '../js/exams/study-plan.js';
@@ -39,7 +40,7 @@ export const cases = pairs.flatMap(({ id, about, base, change }) => {
   }));
 });
 
-function build(c) {
+function build(c, after) {
   const { input, today } = c;
   const schoolYears = input.schoolYears ?? 11;
   const yearsLeft = schoolYears - input.grade;
@@ -92,7 +93,11 @@ function build(c) {
   const routine = hasPreparationGoals(route, state) ? route : { ...route, steps: [], week: [] };
   const study = buildStudyPlan({ steps: routine.steps, tracks, plans, state, today });
   const weekly = prepareCurrentWeek(state, routine, study, today);
-  const model = todayModel({ route, routeState: weekly.state, weekly, study, today });
+  const plan = after ? buildPersonalPlan({ profile, route, routeState: state, weekly, study, programs, today,
+    budgetUsd: input.budgetUsd ?? null, pages, examPlans: plans,
+    conditions: Object.fromEntries(selected.map(({ program, conditions }) => [program.id, conditions])),
+  }) : null;
+  const model = todayModel({ route, routeState: weekly.state, weekly: plan ? { ...weekly, week: plan.week } : weekly, study, today });
   const home = homePlan(model, { route, routeState: weekly.state, today });
   const picked = route.goals.map((goal) => ({ ...goal, status: statusOf(state, goal.id).status }));
   const choose = picked.length ? [] : homeChoose(profile, programs, today).rows;
@@ -104,7 +109,7 @@ function build(c) {
     priorities,
   ).slice(0, 3).map(({ program }) => program.id));
   return {
-    picked, choose, week: weekly.week, study, plans, route, model, home,
+    picked, choose, week: plan?.week ?? weekly.week, study, plans, route, model, home, plan,
     verdicts: Object.fromEntries(selected.map(({ program }) => [program.id, evaluate(profile, program, today)])),
     ready,
   };
@@ -137,6 +142,26 @@ export function factErrors(p) {
     if (min != null && !contains(min, false)) issues.push(`${step.id}: минимум не из обязательного правила программы`);
     if (recommendedMin != null && !contains(recommendedMin, true)) issues.push(`${step.id}: рекомендация не из правила программы`);
   }
+  for (const fact of p.plan?.facts ?? []) {
+    const program = byId.get(fact.programId);
+    const rule = program?.eligibility?.[fact.field];
+    let expected;
+    if (fact.field === 'deadline' && program?.deadline?.closes) expected = { closes: program.deadline.closes, confidence: program.deadline.confidence };
+    if (fact.field === 'coverage') expected = program?.coverage;
+    if (['language', 'exam'].includes(fact.field) && rule?.anyOf) expected = { anyOf: rule.anyOf, advisory: rule.advisory === true, optional: rule.optional === true };
+    if (fact.field === 'applicationFee' && program) {
+      const fee = conditionsFor(program.id).find((condition) => condition.fee)?.fee;
+      if (fee) {
+        expected = { amount: fee.amount, currency: fee.currency };
+        if (fact.sourceId && fact.sourceId !== fee.source?.url) issues.push(`${fact.id}: ссылка взноса не из условий`);
+      }
+    }
+    if (expected === undefined || JSON.stringify(expected) !== JSON.stringify(fact.value)) issues.push(`${fact.id}: утверждение не из каталога`);
+  }
+  for (const week of p.plan?.weeks ?? []) for (const task of week.tasks.filter((item) => item.officialDue)) {
+    if (!task.programIds.every((id) => byId.get(id)?.deadline?.closes === task.plannedBy
+      && byId.get(id)?.deadline?.confidence === 'confirmed')) issues.push(`${task.taskId}: дата действия ошибочно названа официальной`);
+  }
   return issues;
 }
 
@@ -146,7 +171,7 @@ const examSignature = (p) => p.study.active.map(({ plan }) => [plan.test, plan.t
 const contrast = {
   hours: (p) => p.week.minutes,
   today: (p) => [examSignature(p), p.picked.map(({ deadline }) => deadline.daysLeft)],
-  budgetUsd: () => null, // В текущем входе плана этого ограничения нет.
+  budgetUsd: (p) => p.plan?.goals.map(({ budget }) => budget) ?? null,
   languageTests: (p) => [reasonSignature(p, 'language'), examSignature(p)],
   mock: (p) => p.study.active.map(({ plan, weak }) => [plan.code, weak]),
   grade: (p) => reasonSignature(p, 'graduationYear'),
@@ -164,47 +189,53 @@ function evaluateProjection(c, p, reacts) {
   const pending = p.picked.filter(({ status }) => !isSent(status));
   const open = pending.filter(({ deadline, id }) => deadline.state !== 'closed' && !hasHardBlock(p, id));
   const visibleSteps = p.week.tasks.flatMap(({ routeId }) => p.route.steps.filter(({ id }) => id === routeId));
-  const invalidWeekStep = visibleSteps.some((step) => !step.programIds.some((id) => open.some((goal) => goal.id === id)));
-  const lateStudy = p.study.active.some(({ plan, end }) => plan.tooLate || (end != null && end < c.today));
+  const invalidWeekStep = visibleSteps.some((step) => !step.done && !step.programIds.some((id) => open.some((goal) => goal.id === id)));
+  const lateStudy = p.study.active.some(({ plan, end }) => (plan.tooLate || (end != null && end < c.today))
+    && (!p.plan || p.week.tasks.some((task) => task.code === plan.code && !task.done)));
   const knownOpen = open.filter(({ deadline }) => deadline.closes);
   const own = (id) => p.route.steps.filter(({ programIds }) => programIds.includes(id));
   const next = p.model.next;
   const nextStep = visibleSteps.find(({ id }) => id === next?.routeId);
   return {
     realism: {
-      weeklyMinutes: p.week.minutes <= c.input.hours * 60 && p.week.tasks.every(({ minutes }) => Number.isInteger(minutes) && minutes > 0),
+      weeklyMinutes: (p.plan?.weeks ?? [p.week]).every((week) => week.minutes <= c.input.hours * 60
+        && week.tasks.every(({ minutes }) => Number.isInteger(minutes) && minutes > 0)),
       noImpossibleWeek: !invalidWeekStep && !lateStudy,
       // null — нет ограничения в сценарии, не начисляем за него балл.
-      budget: c.input.budgetUsd == null ? null : false,
+      budget: c.input.budgetUsd == null ? null : Boolean(p.plan && p.plan.goals.filter(({ id }) => open.some((goal) => goal.id === id))
+        .every(({ id, budget }) => budget && p.plan.warnings.some((warning) => warning.goalId === id && warning.code === `budget-${budget}`))),
     },
     personal: {
       respondsToPair: reacts,
       nextFromState: p.picked.length === 0 ? p.choose.length > 0
-        : open.length === 0 ? !next || next.kind === 'portfolio'
+        : open.length === 0 ? !next || next.kind === 'portfolio' || (Boolean(p.plan) && next.kind === 'followup')
           : Boolean(next && (['practice', 'mock', 'portfolio'].includes(next.kind)
-            || nextStep?.programIds.some((goalId) => open.some(({ id }) => id === goalId)))),
+            || (nextStep?.programIds ?? next.programIds)?.some((goalId) => open.some(({ id }) => id === goalId)))),
       // У текущих сохранённых целей нет разметки по роли в плане.
-      goalRoles: p.picked.length === 0 ? null : false,
+      goalRoles: p.picked.length === 0 ? null : Boolean(p.plan && p.plan.goals.every((goal) => goal.reason
+        && ((goal.blocked || goal.sent) ? goal.role === null : ['dream', 'realistic', 'backup'].includes(goal.role)))),
     },
     complete: {
       datedSubmit: knownOpen.length ? knownOpen.every(({ id, deadline }) => own(id)
         .some((step) => step.kind === 'apply' && step.due === deadline.closes && step.dueKind === 'application')) : null,
       weeksThroughApplication: knownOpen.length ? knownOpen.every(({ id, deadline }) => {
         // Практика на несколько недель не заменяет распределение дел подачи.
-        const applicationWeek = p.week.start <= deadline.closes && deadline.closes <= p.week.end
-          && p.week.tasks.some(({ routeId }) => routeId === `apply:${id}`);
-        return applicationWeek;
+        return (p.plan?.weeks ?? [p.week]).some((week) => week.start <= deadline.closes && deadline.closes <= week.end
+          && week.tasks.some((task) => p.plan ? task.applicationGoalId === id && task.checkpointKind === 'apply'
+            && task.plannedBy <= deadline.closes && task.plannedBy >= c.today : task.routeId === `apply:${id}`));
       }) : null,
       // Готовые условия оффера уже отображаются, если их ввёл человек.
       // Здесь проверяем другое: понятно ли, куда записать ещё не полученный ответ.
       nextAfterSubmit: p.picked.some(({ status }) => isSent(status))
-        ? !p.model.next && p.home.line.includes('«Заявках»') : null,
+        ? (p.plan ? p.plan.week.tasks.some((task) => task.kind === 'followup' && task.hint?.includes('«Заявках»'))
+          && !p.plan.week.tasks.some((task) => task.routeId?.startsWith('apply:'))
+          : !p.model.next && p.home.line.includes('«Заявках»')) : null,
     },
   };
 }
 
-export function runEvaluation() {
-  const built = cases.map(build);
+export function runEvaluation(mode = 'before') {
+  const built = cases.map((item) => build(item, mode === 'after'));
   const rows = cases.map((c, i) => {
     const project = contrast[c.varied];
     const peer = built[i ^ 1];
@@ -224,13 +255,20 @@ export function runEvaluation() {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const result = runEvaluation();
-  if (process.argv.includes('--json')) console.log(JSON.stringify(result, null, 2));
+  const compare = process.argv.includes('--compare');
+  const after = compare ? runEvaluation('after') : null;
+  if (process.argv.includes('--json')) console.log(JSON.stringify(compare ? { before: result, after } : result, null, 2));
   else {
     const share = ({ passed, measured }) => `${passed}/${measured}`;
     console.log(`Дата сравнения ${result.asOf}; каталог ${result.generatedAt}; ${result.profiles} профилей, ${result.pairs} пар`);
     console.log(`Реалистичность ${share(result.totals.realism)}; личность ${share(result.totals.personal)}; полнота до срока и после подачи ${share(result.totals.complete)}`);
     console.log(`Неподтверждённых структурных фактов: ${result.factualErrors}; живую модель не вызывали.`);
     for (const row of result.rows) if (row.factErrors.length) console.log(`${row.id}: ${row.factErrors.join('; ')}`);
+    if (after) {
+      console.log(`После: реалистичность ${share(after.totals.realism)}; личность ${share(after.totals.personal)}; полнота ${share(after.totals.complete)}.`);
+      console.log(`Неподтверждённых структурных фактов после: ${after.factualErrors}.`);
+      for (const row of after.rows) if (row.factErrors.length) console.log(`${row.id}: ${row.factErrors.join('; ')}`);
+    }
   }
-  if (result.factualErrors) process.exitCode = 1;
+  if (result.factualErrors || (after && (after.factualErrors || Object.values(after.totals).some(({ passed, measured }) => passed * 5 < measured * 4)))) process.exitCode = 1;
 }

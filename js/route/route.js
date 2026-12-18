@@ -13,6 +13,7 @@ import { money } from '../catalog/cost.js';
 import { hasActionTitle, isTask, isTaskForGoal } from '../lib/goal-status.js';
 
 export { isTask } from '../lib/goal-status.js';
+export { buildPersonalPlan } from './personal-plan.js';
 export { ROUTE_STATE_KEY, ROUTE_VERSION, loadRouteState, saveRouteState, setGoal, setGoals,
   toggleStep, clearProgress, exportState, importState, isDone } from './route-state.js';
 import { isDone } from './route-state.js';
