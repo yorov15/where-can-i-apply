@@ -96,6 +96,22 @@ test('К15: новые рекомендации по источнику; CSCA н
   }
 });
 
+test('К16: семь требований к письмам опираются на цитаты именно о рекомендациях', () => {
+  const fixtures = [
+    ...['calligraphy', 'history', 'journalism', 'stomatology'].map(suffix =>
+      ['jinan-guangdong-' + suffix, /Submit one letter.+graduating secondary school/]),
+    ['njfu-freshman-chinese-education', /Two Recommendation Letters.+Chinese or English/, 2],
+    ['sjtu-medicine-sgs-mbbs', /Two Recommendation Letters.+high school teacher/, 2],
+    ['st-lawrence-international-aid', /Counselor recommendation letter Teacher recommendation letter/],
+  ];
+  for (const [id, evidence, n] of fixtures) {
+    const result = detectRecommendations(program(id));
+    assert.equal(result?.need, 'required', id);
+    assert.ok(result.items.some(item => evidence.test(item.evidence)), id);
+    if (n) assert.deepEqual(result.count, { n, mod: 'exact' }, id);
+  }
+});
+
 test('по всему каталогу находится больше сотни программ, и у каждого пункта есть цитата', () => {
   let found = 0;
   for (const file of readdirSync(join(root, 'data/programs'))) {
@@ -105,8 +121,8 @@ test('по всему каталогу находится больше сотн�
     found += 1;
     for (const item of result.items) assert.ok(item.evidence, `${data.id}: пункт без цитаты`);
   }
-  // К15 добавил четыре проверенных случая, перечисленных выше.
-  assert.ok(found >= 110 && found <= 164, `нашлось ${found}`);
+  // Верхний предел учитывает четыре подтверждённых случая К15 и семь К16.
+  assert.ok(found >= 110 && found <= 164 + 7, `нашлось ${found}`);
 });
 
 // ——— число из цитаты ———
