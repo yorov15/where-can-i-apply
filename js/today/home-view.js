@@ -1,6 +1,7 @@
 // Экран «Главная»: пустой адрес, #today и логотип. Отвечает на два вопроса:
 // где я и что дальше. Что показать, решает home.js; здесь только разметка.
 import { formatDate, dateTile, daysBetween, plural } from '../lib/format.js';
+import { shiftSchoolDay } from '../route/school-week.js';
 import { planTaskLabel } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderOfferActions } from '../application/application-view.js';
@@ -268,6 +269,57 @@ function budgetPicker(routeState, handlers) {
   return box;
 }
 
+function schoolWeekPicker(routeState, week, handlers) {
+  if (!handlers.onSchoolWeek || !week) return null;
+  const details = el('details', 'fold');
+  details.dataset.schoolWeek = '';
+  details.append(el('summary', null, 'Неделя школьных экзаменов'));
+  const form = el('form');
+  const when = el('select');
+  const starts = [week.start, shiftSchoolDay(week.start, 7)];
+  for (const [index, start] of starts.entries()) {
+    const option = el('option', null, `${index === 0 ? 'Эта неделя' : 'Следующая неделя'} · с ${formatDate(start)}`);
+    option.value = start; when.append(option);
+  }
+  const whenLabel = el('label', null, 'Когда школьные экзамены? ');
+  whenLabel.append(when);
+  const minutes = el('input');
+  minutes.type = 'number'; minutes.min = '0'; minutes.max = '600'; minutes.step = '1'; minutes.required = true;
+  const minuteLabel = el('label', null, 'Минуты на поступление за всю неделю ');
+  minuteLabel.append(minutes);
+  const days = el('fieldset');
+  const dayInputs = [];
+  const drawDays = () => {
+    const saved = routeState?.schoolWeek?.start === when.value ? routeState.schoolWeek : null;
+    minutes.value = saved?.minutes ?? '';
+    days.replaceChildren(el('legend', null, 'Дни, когда не можешь заниматься'));
+    dayInputs.splice(0);
+    for (let i = 0; i < 7; i++) {
+      const day = shiftSchoolDay(when.value, i);
+      const checkbox = el('input');
+      checkbox.type = 'checkbox'; checkbox.checked = saved?.blockedDays.includes(day) === true; checkbox.value = day;
+      const label = el('label'); label.append(checkbox, ` ${formatDate(day)}`);
+      const row = el('p'); row.append(label); days.append(row);
+      dayInputs.push(checkbox);
+    }
+  };
+  if (starts.includes(routeState?.schoolWeek?.start)) when.value = routeState.schoolWeek.start;
+  when.addEventListener('change', drawDays);
+  drawDays();
+  const save = el('button', 'button button-quiet', 'Сохранить школьную неделю');
+  save.type = 'submit';
+  form.append(whenLabel, el('p', 'route-detail', 'Лимит действует только на выбранную неделю. Укажи время, которое реально остаётся, в том числе 0.'),
+    minuteLabel, days, save);
+  if (routeState?.schoolWeek) form.append(button('Убрать школьную неделю', () => handlers.onSchoolWeek(null), 'button button-quiet'));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (form.reportValidity()) handlers.onSchoolWeek({ start: when.value, minutes: minutes.valueAsNumber,
+      blockedDays: dayInputs.filter(input => input.checked).map(input => input.value) });
+  });
+  details.append(form);
+  return details;
+}
+
 function renderPlan(root, props) {
   const { handlers, route, routeState, today } = props;
   const personal = props.weekly?.personalPlan;
@@ -276,6 +328,12 @@ function renderPlan(root, props) {
   const view = homePlan(model, { route, routeState, today });
   const main = el('div', 'home-main');
   for (const goal of view.past) main.append(pastCard(goal, handlers));
+  const schoolNote = personal?.warnings.find(({ code }) => code === 'school-exam-week');
+  if (schoolNote) {
+    main.append(el('p', 'route-detail', schoolNote.text));
+    if (personal.week.historyOutsideBudget) main.append(el('p', 'route-detail',
+      'Ранее отмеченная работа уже превышает новый лимит. Отметки сохранены в журнале; новых дел пока нет.'));
+  }
   if (model.next || props.todayFocus || personal) main.append(nowCard(model, props));
   else if (view.now) main.append(stepCard(view.now, handlers));
   else if (view.finish) {
@@ -362,11 +420,16 @@ function renderPlan(root, props) {
   }
   if (personal) {
     for (const warning of personal.warnings) {
-      if (warning.code === 'language-readiness' || warning.code === 'application-capacity' && warning.actionDue && warning.actionDue <= personal.week.end) continue;
+      if (warning.code === 'language-readiness' || warning.code === 'school-exam-week' || warning.code === 'application-capacity' && warning.actionDue && warning.actionDue <= personal.week.end) continue;
       const name = personal.goals.find((goal) => goal.id === warning.goalId)?.name.split(' — ')[0];
-      main.append(el('p', 'route-warn', name ? `${name}: ${warning.text}` : warning.text));
+      const row = el('p', 'route-warn', name ? `${name}: ${warning.text}` : warning.text);
+      const source = safeHttpUrl(warning.url);
+      const free = safeHttpUrl(warning.freeUrl);
+      if (source) row.append(' ', link('Сверить официальные условия', source));
+      if (free) row.append(' ', link(warning.freeLabel, free));
+      main.append(row);
     }
-    for (const part of [checkpoints(personal, props), courseList(personal, props), upcomingWeeks(personal, props), budgetPicker(routeState, handlers)]) {
+    for (const part of [checkpoints(personal, props), courseList(personal, props), upcomingWeeks(personal, props), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
       if (part) main.append(part);
     }
   }

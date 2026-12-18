@@ -172,7 +172,10 @@ const contrast = {
   hours: (p) => p.week.minutes,
   today: (p) => [examSignature(p), p.picked.map(({ deadline }) => deadline.daysLeft)],
   budgetUsd: (p) => p.plan?.goals.map(({ budget }) => budget) ?? null,
-  languageTests: (p) => [reasonSignature(p, 'language'), examSignature(p)],
+  // При ветвящемся пороге один числовой target ложен. Проверяем также видимую
+  // реакцию на сертификат: предупреждение и следующий шаг для конкретной цели.
+  languageTests: (p) => [reasonSignature(p, 'language'), examSignature(p),
+    p.plan?.warnings.filter(({ code }) => code === 'language-readiness').map(({ goalId, text }) => [goalId, text]) ?? []],
   mock: (p) => p.study.active.map(({ plan, weak }) => [plan.code, weak]),
   grade: (p) => reasonSignature(p, 'graduationYear'),
   done: (p) => p.route.steps.filter((step) => step.done).map(({ id }) => id),

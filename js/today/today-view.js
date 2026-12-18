@@ -106,6 +106,7 @@ function dayPicker(week, task, handlers) {
   for (let i = 0; i < 7; i++) {
     const day = shift(week.start, i);
     if (task.plannedBy && day > task.plannedBy) break;
+    if (week.schoolWeek && !week.availableDays?.includes(day)) continue;
     const option = el('option', null, `${DAYS[i]} · ${formatDate(day)}`);
     option.value = day;
     select.append(option);
@@ -166,6 +167,11 @@ export function nowCard(model, props) {
   const { next, week } = model;
   const card = el('section', 'today-now');
   if (!next) {
+    if (week?.schoolWeek) {
+      card.append(el('p', 'route-detail', 'На неделе школьных экзаменов нет новых назначенных дел.'),
+        el('p', null, 'Если срок подачи близко, проверь условия в карточке программы. Можно изменить минуты и занятые дни ниже.'));
+      return card;
+    }
     if(props.todayFocus){
       card.append(el('p',null,'Для этой работы пока нет дел в плане недели. Результаты сохранены; открой работу, чтобы посмотреть её шаги.'));
       const open=el('button','button','Открыть мою работу');open.type='button';open.addEventListener('click',()=>handlers.onOpenPortfolio(props.todayFocus));card.append(open);return card;

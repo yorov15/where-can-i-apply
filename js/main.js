@@ -17,7 +17,7 @@ import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, save
 import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
 import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
 import { scheduleRoute, routeCalendarEvents } from './catalog/agenda.js';
-import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget } from './route/route-state.js';
+import { loadRouteState, saveRouteState, setGoals, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget, setSchoolWeek } from './route/route-state.js';
 import { examPlan } from './exams/exam-plan.js';
 import { buildStudyPlan } from './exams/study-plan.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
@@ -869,6 +869,11 @@ function renderRouteView() {
         activeBody().querySelector(`[data-week-task="${CSS.escape(taskId)}"] select`)?.focus();
       },
       onReview(taskIds) {routeState=reviewWeeks(routeState,today,taskIds);persistRoute();rebuildRoute();renderRouteView();},
+      onSchoolWeek(value) {
+        routeState=setSchoolWeek(routeState,value);persistRoute();rebuildRoute();renderRouteView();
+        const box=activeBody().querySelector('[data-school-week]');
+        if(box){box.open=true;box.querySelector('button')?.focus();}
+      },
       onPlanBudget(value) {
         routeState=setPlanBudget(routeState,value);persistRoute();rebuildRoute();renderRouteView();
         const box=activeBody().querySelector('[data-plan-budget]');

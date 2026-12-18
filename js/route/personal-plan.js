@@ -9,6 +9,8 @@ import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { applicationForm, examRelevantBeforeFiling, orderWeekTasks } from './week-priority.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
+import { schoolWindow } from './school-week.js';
+import { examFallback, examTimingRisk, zeroBudgetNotice } from './plan-constraints.js';
 import { distinguishWeekTitles, documentTitle, schoolTranscriptRequest, shortGoal } from './week-task-copy.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -39,9 +41,9 @@ function actionType(step) {
 function feeStatus(fee, budget) {
   if (budget == null) return null;
   if (!amountKnown(fee)) return 'unknown';
-  if (fee.amount === 0) return 'free';
   // Даже автоматическое освобождение действует только после выполнения условий.
-  if (fee.waivedForAid) return 'conditional';
+  if (fee.waivedForAid || fee.amount === 0 && fee.unconditional === false) return 'conditional';
+  if (fee.amount === 0) return 'free';
   if (budget === 0) return 'over';
   if (fee.currency !== 'USD') return 'unknown';
   return fee.amount > budget ? 'over' : 'within-fee-only';
@@ -67,7 +69,7 @@ function identifyGoals({ route, programs, profile, today, routeState, budgetUsd,
     const fee = feeOf({ textConditions: conditions[goal.id], feeWaiver: pages[goal.id]?.feeWaiver });
     const blocked = goal.deadline.state === 'closed' || Boolean(goal.deadline.closes && goal.deadline.closes < today) || block;
     return { ...goal, program, index, status, sent, blocked, verdict, fee,
-      budget: feeStatus(fee, budgetUsd), role: null,
+      budget: budgetUsd != null && !fee && program?.feeFree === true ? 'free' : feeStatus(fee, budgetUsd), role: null,
       reason: sent ? 'Заявка уже отправлена.' : blocked ? 'На этот цикл не планируем подачу. Сверь причину в карточке программы.' : '' };
   });
   const active = goals.filter((goal) => !goal.sent && !goal.blocked);
@@ -118,12 +120,12 @@ const asTitle = (step, kind) => {
   return TASK_NAMES[kind][0];
 };
 
-function makeWeeks(today, goals, budget) {
+function makeWeeks(today, goals, budget, routeState) {
   const last = goals.filter((goal) => !goal.sent && !goal.blocked && goal.deadline.closes)
     .map((goal) => goal.deadline.closes).sort().at(-1) ?? today;
   const weeks = [];
   for (let start = mondayOf(today); start <= pickLater(today, last) && weeks.length < MAX_WEEKS; start = shift(start, 7)) {
-    weeks.push({ key: weekKey(start), start, end: shift(start, 6), budget, minutes: 0, tasks: [] });
+    weeks.push({ key: weekKey(start), start, end: shift(start, 6), ...schoolWindow(routeState, start, budget, today), minutes: 0, tasks: [] });
   }
   return weeks;
 }
@@ -143,7 +145,8 @@ function storedTask(current, candidate) {
 
 function addTask(week, task, old, latest = week.end) {
   const candidate = storedTask(old, task);
-  if (candidate.day && (candidate.day < week.start || candidate.day > pickEarlier(latest, week.end))) delete candidate.day;
+  if (candidate.day && (candidate.day < week.start || candidate.day > pickEarlier(latest, week.end)
+    || !candidate.done && week.schoolWeek && !week.availableDays.includes(candidate.day))) delete candidate.day;
   if (week.tasks.some(({ taskId }) => taskId === candidate.taskId)) return false;
   if (!knownMinutes(candidate.minutes)) {
     if (!candidate.done) return false;
@@ -151,7 +154,13 @@ function addTask(week, task, old, latest = week.end) {
     candidate.minutes = 0;
     candidate.durationUnknown = true;
   }
-  if (!candidate.done && (week.minutes + candidate.minutes > week.budget || week.tasks.filter((item) => !item.done).length >= 8)) return false;
+  if (week.schoolWeek && candidate.done && week.minutes + candidate.minutes > week.budget) {
+    // Старые отметки остаются в журнале; уже потраченное время не выдаём за свободное.
+    week.historyOutsideBudget = (week.historyOutsideBudget ?? 0) + 1;
+    return false;
+  }
+  if (!candidate.done && (week.historyOutsideBudget || week.schoolWeek && !week.availableDays.some(day => day <= latest)
+    || week.minutes + candidate.minutes > week.budget || week.tasks.filter((item) => !item.done).length >= 8)) return false;
   week.tasks.push(candidate);
   week.minutes += candidate.minutes;
   return true;
@@ -181,16 +190,20 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   const active = goals.filter(({ sent, blocked }) => !sent && !blocked);
   const byId = new Map(goals.map((goal) => [goal.id, goal]));
   const minutes = (routeState.hoursPerWeek ?? 4) * 60;
-  const weeks = makeWeeks(today, goals, minutes);
+  const weeks = makeWeeks(today, goals, minutes, routeState);
   const current = weeks[0];
   const persisted = routeState.weekPlan[current.key] ?? [];
   const old = [...persisted, ...(weekly?.week.tasks ?? [])];
   // Старую запись только с id восстанавливаем при создании её настоящего
   // дела: без заголовка её нельзя показать, а без минут нельзя тратить бюджет.
-  for (const task of old.filter((task) => task.done && task.title?.trim())) addTask(current, { ...task, programIds: task.programIds ?? [] }, old);
+  for (const task of new Map(old.filter(task => task.done && task.title?.trim()).map(task => [task.taskId, task])).values()) {
+    addTask(current, { ...task, programIds: task.programIds ?? [] }, old);
+  }
   const tasksById = new Map(route.steps.map((step) => [step.id, step]));
   const courses = new Map();
   const warnings = [];
+  if (current.schoolWeek) warnings.push({ code: 'school-exam-week',
+    text: `Школьные экзамены: на этой неделе доступно ${current.budget} мин вместо обычных ${minutes}. ${current.blockedDays.length ? 'На занятые дни дела не назначаются. ' : ''}Несрочные тренировки перенесены или пропущены. Если подача близко, сначала открой условия и проверь, что можно успеть.` });
   const applyWarnings = new Set();
   for (const goal of active) {
     const notice = goal.program && profile && languageNotice({ goalId: goal.id, rule: goal.program.eligibility?.language,
@@ -219,13 +232,19 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
   const exams = (study?.active ?? []).map((entry) => ({ ...entry, programIds: active
     .filter(({ id }) => isTaskForGoal(entry.step, id)).map(({ id }) => id) })).filter((entry) => entry.programIds.length);
-  const lateTest = new Set(route.steps.filter((step) => {
+  const risks = new Map();
+  for (const step of route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step))) {
     const exam = examPlans[step.id];
-    return !step.done && step.kind === 'test' && isTask(step) && (exam?.tooLate
-      || (exam?.lastDate && exam.lastDate < today)
-      || (step.dueKind === 'exam-plan' && step.due && step.due < today));
-  }).flatMap((step) => active.filter(({ id, program }) => isTaskForGoal(step, id)
-    && examRelevantBeforeFiling(step, id, program, conditions[id])).map(({ id }) => id)));
+    const signal = examTimingRisk(step, exam, today);
+    if (!signal) continue;
+    for (const goal of active) {
+      if (!isTaskForGoal(step, goal.id) || !examRelevantBeforeFiling(step, goal.id, goal.program, conditions[goal.id])) continue;
+      if (signal === 'late' && exam?.resultDate && goal.deadline.closes && exam.resultDate <= goal.deadline.closes) continue;
+      if (!risks.has(goal.id)) risks.set(goal.id, []);
+      risks.get(goal.id).push({ step, signal });
+    }
+  }
+  const lateTest = new Set(risks.keys());
 
   const choiceTasks = new Map();
   const examNeeded = new Set();
@@ -264,11 +283,30 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
 
   const filing = [...goals].sort((a, b) => compareDate(a.deadline.confidence === 'confirmed' && !a.blocked && !a.sent ? a.deadline.closes : null,
     b.deadline.confidence === 'confirmed' && !b.blocked && !b.sent ? b.deadline.closes : null));
+  const nextActions = [];
+  const decisionHints = new Map();
   for (const goal of filing) {
-    if (goal.budget) warnings.push({ code: `budget-${goal.budget}`, goalId: goal.id, text: BUDGET_TEXT[goal.budget] });
+    if (goal.budget) {
+      const zero = budgetUsd === 0 && !goal.sent && !goal.blocked;
+      const taskSteps = route.steps.filter(step => !step.done && step.kind === 'test' && isTaskForGoal(step, goal.id));
+      const notice = zero ? zeroBudgetNotice(goal, pages[goal.id], taskSteps)
+        : { code: `budget-${goal.budget}`, goalId: goal.id, text: BUDGET_TEXT[goal.budget] };
+      warnings.push(notice);
+      if (zero && goal.budget !== 'free') {
+        applyWarnings.add(goal.id);
+        decisionHints.set(goal.id, notice);
+      }
+    }
     if (goal.blocked && !goal.sent) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
-    if (!goal.sent && !goal.blocked && lateTest.has(goal.id)) warnings.push({ code: 'exam-too-late', goalId: goal.id,
-      text: 'По расчёту результат экзамена не успевает к подаче. Сверь разрешённую альтернативу или следующий набор.' });
+    for (const risk of risks.get(goal.id) ?? []) {
+      const other = active.find(candidate => candidate.id !== goal.id && candidate.role === 'backup' && !lateTest.has(candidate.id)
+        && (budgetUsd !== 0 || candidate.budget === 'free'));
+      const notice = examFallback({ ...risk, goal, page: pages[goal.id], other });
+      warnings.push(notice);
+      nextActions.push({ goal, risk, notice });
+      const previous = decisionHints.get(goal.id);
+      if (!previous) decisionHints.set(goal.id, notice);
+    }
     if (goal.sent) {
       if (goal.status === 'submitted') addTask(current, {
         taskId: `plan:${current.key}:answer:${goal.id}`, title: `Проверь ответ по заявке: ${shortGoal(goal) || goal.id}`, kind: 'followup', checkpointKind: 'response',
@@ -303,6 +341,15 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       warnings.push({ code: 'application-capacity', goalId: goal.id, ...(official ? { actionDue: closes } : {}),
         text: 'Не хватило времени на проверку заявки. Открой условия подачи сейчас и проверь, что можно отправить вовремя.' });
     }
+  }
+
+  for (const { goal, risk, notice } of nextActions) {
+    const closes = goal.deadline.closes;
+    const name = shortGoal(goal);
+    const due = closes ? pickEarlier(closes, current.end) : current.end;
+    addTask(current, { taskId: `plan:${current.key}:fallback:${goal.id}:${risk.step.id}`, kind: 'verify',
+      title: `Проверь, успеет ли результат: ${name}`, checkpointKind: 'exam-fallback', priorityDate: closes,
+      minutes: 15, done: false, programIds: [goal.id], plannedBy: due, url: notice.url, hint: notice.text }, old, due);
   }
 
   // До первой фактически помещённой пробы навык не считается измеренным.
@@ -389,7 +436,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const { step, goalIds, kind } of admin) {
     const library = kind === 'exam' ? examCourse(step) : applicationCourse(kind);
     const exam = examPlans[step.id];
-    const source = safeHttpUrl(step.links?.[0]?.url);
+    const source = budgetUsd === 0 && (kind === 'fees' || kind === 'exam') ? safeHttpUrl(library?.checkpoint?.source?.url ?? pages[goalIds[0]]?.source?.url) : safeHttpUrl(step.links?.[0]?.url);
     const courseId = library ? createCourse(courses, { id: `course:${step.id}`, kind,
       title: kind === 'exam' ? `Подготовься к ${library.name}` : library.name, goalIds, library }) : null;
     const title = kind === 'exam'
@@ -401,13 +448,15 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const examInfo = exam ?? { test: step.target?.test, target: step.target?.min ?? step.target?.recommendedMin,
       current: certificate?.score, recommended: step.target?.min == null && step.target?.recommendedMin != null };
     const progress = library && kind === 'exam' ? learningContext(library, examInfo) : '';
-    const late = exam?.tooLate || exam?.lastDate && exam.lastDate < today;
+    const late = examTimingRisk(step, exam, today);
+    const noPay = budgetUsd === 0 ? ' Не записывайся и не оплачивай, пока не проверишь цену и освобождение.' : '';
     const hint = kind === 'exam' ? [exam?.certifiedTargetMet ? '' : progress, exam?.certifiedTargetMet
       ? 'Указанный сертификат достигает записанного порога. Повторять тест по этому порогу не нужно; проверь допустимую дату, способ отправки и полный список условий.'
       : late
       ? 'По текущему расчёту результат может не успеть. Сверь разрешённую альтернативу или следующий набор до оплаты экзамена.'
-      : 'Сверь принимаемый формат, уровень и дату; пробник не заменяет сертификат.'].filter(Boolean).join(' ')
-      : TASK_NAMES[kind][1];
+      : 'Сверь принимаемый формат, уровень и дату; пробник не заменяет сертификат.'].filter(Boolean).join(' ') + noPay
+      : kind === 'fees' && budgetUsd === 0 ? goalIds.map(id => decisionHints.get(id)?.text).filter(Boolean)[0]
+        ?? 'Сначала проверь цену и условия освобождения. Пока не оплачивай.' : TASK_NAMES[kind][1];
     const closes = goalIds.map((id) => byId.get(id).deadline.closes).filter(Boolean).sort()[0];
     const priorityDate = [step.startBy, step.due, closes].filter(Boolean).sort()[0];
     const due = closes ?? current.end;
@@ -506,7 +555,9 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       if (task.programIds.some((id) => applyWarnings.has(id))) {
         task.title = 'Сверь, получится ли подать заявку';
         delete task.routeId;
-        task.hint = 'Проверь срок, обязательные дела и расходы. Не отмечай подачу, пока она не подтверждена.';
+        const constraint = decisionHints.get(task.applicationGoalId);
+        task.hint = constraint?.text ?? 'Проверь срок, обязательные дела и расходы. Не отмечай подачу, пока она не подтверждена.';
+        if (budgetUsd === 0 && constraint) task.url = constraint.url;
       }
       const name = shortGoal(byId.get(task.applicationGoalId));
       if (name) task.title = `${task.title}: ${name}`;

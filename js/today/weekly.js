@@ -2,6 +2,7 @@ import { mondayOf,weekKey } from '../exams/study-plan.js';
 import { importState,exportState } from '../route/route-state.js';
 import { nextPortfolioTasks } from '../portfolio/portfolio.js';
 import { buildPersonalPlan } from '../route/personal-plan.js';
+import { schoolDayAllowed, schoolWindow } from '../route/school-week.js';
 const clone=state=>importState(exportState(state));
 const shift=(day,n)=>new Date(Date.parse(`${day}T00:00:00Z`)+n*86400000).toISOString().slice(0,10);
 const keyOf=task=>task.kind==='portfolio'?task.taskId:task.routeId??`${task.code??''}:${task.title}`;
@@ -50,8 +51,16 @@ export function prepareCurrentWeek(state,route,study,today,options=null) {
   const candidates=[...completed,...scheduled,...validCarry,...admin.slice(0,1),...projects.slice(0,1),...exercises,...projects.slice(1),...admin.slice(1)];
   const unique=firstUnique(candidates);
   // Carried tasks keep priority. At most five sessions share the total budget.
-  const budget=next.hoursPerWeek*60,spent=completed.reduce((sum,task)=>sum+(task.minutes??0),0);
-  const available=Math.max(0,budget-spent),done=unique.filter(task=>task.done).slice(0,5);
+  const weekLimits=schoolWindow(next,start,next.hoursPerWeek*60,today);
+  const budget=weekLimits.budget,spent=completed.reduce((sum,task)=>sum+(task.minutes??0),0);
+  let shown=0;
+  const done=unique.filter(task=>task.done).filter(task=>{
+    if(!weekLimits.schoolWeek)return true;
+    if(shown+(task.minutes??0)>budget)return false;
+    shown+=task.minutes??0;
+    return true;
+  }).slice(0,5);
+  const available=Math.max(0,budget-spent);
   // Не создаём нулевые сессии, когда почти весь бюджет уже использован.
   const slots=Math.max(0,Math.min(5-done.length,Math.floor(available/5)));
   const pending=unique.filter(task=>!task.done).slice(0,slots),selected=[...done,...pending];
@@ -70,14 +79,14 @@ export function prepareCurrentWeek(state,route,study,today,options=null) {
     const old=stored.find(item=>item.taskId===task.taskId);
     const minutes=task.done?task.minutes??0:allocated[index-done.length];
     const item={...task,minutes,done:old?.done??false};
-    if(old?.day&&old.day>=start&&old.day<=end)item.day=old.day;
+    if(old?.day&&old.day>=start&&old.day<=end&&(item.done||schoolDayAllowed(next,old.day)))item.day=old.day;
     if(old?.completedAt)item.completedAt=old.completedAt;
     return item;
   });
   // Preserve completed history when a changed goal or budget removes a row.
   next.weekPlan[key]=[...tasks,...stored.filter(task=>task.done&&!tasks.some(item=>item.taskId===task.taskId))];
   next.carryTasks=validCarry;
-  const weekly = { state:next,week:{key,start,end,tasks,budget,minutes:tasks.reduce((sum,task)=>sum+task.minutes,0)},
+  const weekly = { state:next,week:{key,start,end,...weekLimits,tasks,minutes:tasks.reduce((sum,task)=>sum+task.minutes,0)},
     review:pendingReview(next,today),backlog:validCarry.filter(task=>!tasks.some(item=>item.taskId===task.taskId)).length,
     workBacklog:projects.filter(task=>!tasks.some(item=>item.taskId===task.taskId)).length };
   if (!options || !route.goals?.length) return weekly;
@@ -94,13 +103,13 @@ export function prepareCurrentWeek(state,route,study,today,options=null) {
 
 export function setTaskDay(state,week,taskId,day,today) {
   const next=clone(state),start=mondayOf(today),end=shift(start,6);
-  if(week!==weekKey(today)||day!==''&&(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(`${day}T00:00:00Z`))||new Date(`${day}T00:00:00Z`).toISOString().slice(0,10)!==day||day<start||day>end))return next;
+  if(week!==weekKey(today)||day!==''&&(!schoolDayAllowed(next,day)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(`${day}T00:00:00Z`))||new Date(`${day}T00:00:00Z`).toISOString().slice(0,10)!==day||day<start||day>end))return next;
   const task=next.weekPlan[week]?.find(item=>item.taskId===taskId);
   if(task){if(day)task.day=day;else delete task.day;}
   return next;
 }
 
 export function studyCalendarEvents(state,today) {
-  return Object.values(state.weekPlan).flatMap(tasks=>tasks.filter(task=>task.title&&task.day&&task.day>=today&&!task.done)
+  return Object.values(state.weekPlan).flatMap(tasks=>tasks.filter(task=>task.title&&task.day&&task.day>=today&&!task.done&&schoolDayAllowed(state,task.day))
     .map(task=>({id:`study-${task.taskId}`,date:task.day,title:task.title,description:`День выбран тобой. Запланированное время: ${task.minutes??0} мин; это не обещание, что всё дело займёт столько времени.`,url:task.url})));
 }

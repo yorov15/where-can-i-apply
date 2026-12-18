@@ -202,14 +202,16 @@ function statusRow(goal, route, routeState, handlers) {
   return box;
 }
 
-function trackBlock(step, tracks) {
+function trackBlock(step, tracks, zeroBudget) {
   const track = tracks[step.track];
   if (!track) return null;
   const details = el('details', 'route-track');
   details.append(el('summary', null, `Как подготовиться: ${track.name}`));
   if (track.format) details.append(el('p', null, track.format));
   if (track.scoring) details.append(el('p', null, track.scoring));
-  if (track.register) {
+  if (track.register && zeroBudget) {
+    details.append(el('p', 'route-warn', 'Бюджет 0: прежде чем записываться, проверь цену и освобождение от платы. Для начала используй бесплатные материалы ниже.'));
+  } else if (track.register) {
     const node = link('Записаться на экзамен', track.register);
     if (node) {
       const p = el('p');
@@ -321,7 +323,7 @@ function stepMentorBlock(step, mentor) {
   return box;
 }
 
-export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan, stepMentor = null, compact = false }) {
+export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan, stepMentor = null, compact = false, zeroBudget = false }) {
   const row = el('div', step.done ? 'route-step is-done' : 'route-step');
   const check = el('input', 'route-check');
   check.type = 'checkbox';
@@ -361,7 +363,7 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
       more.append(el('p', 'route-detail', parts.rest));
       body.append(more);
     }
-    const track = step.track ? trackBlock(step, tracks) : null;
+    const track = step.track ? trackBlock(step, tracks, zeroBudget) : null;
     if (track) body.append(track);
     if (stepMentor && !step.done) body.append(stepMentorBlock(step, stepMentor));
   } else {
@@ -768,7 +770,7 @@ export function renderRoute(root, props) {
 
   const warn = conditionsWarn(route, handlers.onRetry);
   if (warn) main.append(warn);
-  main.append(phaseBlock(route,{...handlers,tracks}));
+  main.append(phaseBlock(route,{...handlers,tracks,zeroBudget:props.routeState?.planBudgetUsd===0}));
   const gaps = gapBlock(route);
   if (gaps) main.append(gaps);
   }
@@ -786,7 +788,7 @@ export function renderRoute(root, props) {
 
   // ——— разделы-справочники (правая колонка на широком экране) ———
   const side = el('div', 'route-side');
-  if(!preparing){const archive=el('details','route-phase');archive.append(el('summary',null,'Подготовка до подачи · справка'),phaseBlock(route,{...handlers,tracks}));side.append(archive);}
+  if(!preparing){const archive=el('details','route-phase');archive.append(el('summary',null,'Подготовка до подачи · справка'),phaseBlock(route,{...handlers,tracks,zeroBudget:props.routeState?.planBudgetUsd===0}));side.append(archive);}
   const applyNotes = applyNotesBlock(route);
   if (applyNotes) side.append(applyNotes);
   const essays=renderEssays(route.goals,props.essays??{},handlers.onRetry,handlers.onSaveEssayVersion,handlers.onEssayVersionSaved,handlers);
