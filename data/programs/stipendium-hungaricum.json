@@ -25,7 +25,7 @@
       "deny": [
         "HU"
       ],
-      "evidence": "Hungarian citizen s (including those with dual citizenships)"
+      "evidence": "Hungarian citizens (including those with dual citizenships)"
     },
     "schoolCountry": {
       "noLimit": true,
@@ -51,7 +51,7 @@
         "relativeTo": "applicationYear",
         "monthDay": "08-31"
       },
-      "evidence": "Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026"
+      "evidence": "Applicants born after 31 August 2009 (= applicants under 18 years old as of 31 August 2027 except applicants applying for Dance study programmes"
     },
     "gpa": {
       "noLimit": true,
@@ -67,8 +67,8 @@
   },
   "textConditions": [
     {
-      "ru": "Срок взят по прошлому циклу и потому помечен неподтверждённым. Утверждённый документ, который мы читаем, — это призыв на 2026/27, и его срок 15 января 2026 уже прошёл. Призыв на 2027/28 выходит осенью 2026 отдельным PDF, и дата в нём может сдвинуться.",
-      "evidence": "The deadline for submitting the complete application: 15 January 2026, 2 p.m. (Central European Time)",
+      "ru": "В цикле 2027/28 отправь полную онлайн-заявку до 15 января 2027 года, 14:00 CET. Отдельно проверь сроки и порядок подачи у своего отправляющего партнёра.",
+      "evidence": "The deadline for submitting the complete application: 15 January 2027, 2 p.m. (Central European Time)",
       "field": null,
       "kind": "note"
     },
@@ -103,13 +103,7 @@
       "kind": "must"
     },
     {
-      "ru": "Даты в записи — от цикла 2026/2027: тогда срок был 15 января. Призыв на следующий цикл на момент проверки не опубликован, поэтому точной даты пока нет.",
-      "evidence": "2026-01-15 Submitting application: to TPF and to Sendiong partner",
-      "field": null,
-      "kind": "note"
-    },
-    {
-      "ru": "Нижний порог в 18 лет не действует для программ по танцу.",
+      "ru": "На 31 августа 2027 года в общем конкурсе нужно быть не младше 18 лет. На танцевальные программы это ограничение не распространяется. Общая оценка возраста в Nerio не учитывает выбранную специальность.",
       "evidence": "except applicants applying for Dance study programmes",
       "field": "age",
       "kind": "note"
@@ -135,7 +129,7 @@
     },
     {
       "ru": "Абитуриенту бакалавриата нужен скан оригинала аттестата о среднем образовании или его эквивалента и его перевод.",
-      "evidence": "bachelor-level full -time programmes: scanned copy of the original secondary school graduation certificate or equivalent AND its translation",
+      "evidence": "bachelor-level programmes: scanned copy of the original secondary school graduation certificate or equivalent AND its translation",
       "field": null,
       "kind": "documents",
       "doc": "diploma",
@@ -196,7 +190,7 @@
     "opens": null,
     "closes": "2027-01-15",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://stipendiumhungaricum.hu/apply/",
   "coversInstitutions": {
@@ -208,20 +202,20 @@
   },
   "source": {
     "url": "https://stipendiumhungaricum.hu/apply/",
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "pages": [
       {
         "url": "https://stipendiumhungaricum.hu/apply/",
-        "contentHash": "sha256:7408155ba676319a0b219f8e84d50e1e93c813fe15c11f8c8ef1af1296fbfa1e"
+        "contentHash": "sha256:526193c168fffbcf78804e62ef879d0ec480d3e0ec6d56597398d98d85be86d9"
       },
       {
         "url": "https://stipendiumhungaricum.hu/partners/",
-        "contentHash": "sha256:8856744628d5ac8207798215a7755e8568c623e0640760427b65a7e0c4669b2e"
+        "contentHash": "sha256:6f1f4fce767ab3e801f10ada7186640beea7d58bfb7bdb1ab3dce1fd5bfbcf93"
       },
       {
-        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf",
-        "contentHash": "sha256:d076b9643c5237e086f56456ccb872a3bf01481281bfc9e000973bc66a4f56ea"
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+        "contentHash": "sha256:139f9143fb106babef9bf449dbb02b4f2be1d64c84728ef361a72837c2d44725"
       }
     ],
     "approvedBy": "assistant"

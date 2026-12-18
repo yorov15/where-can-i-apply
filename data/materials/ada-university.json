@@ -1,12 +1,15 @@
 {
   "id": "ada-university",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-18",
   "items": [
     {
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "words", "max": 500},
+      "limit": {
+        "unit": "words",
+        "max": 500
+      },
       "prompt": null,
       "who": null,
       "language": "en",
@@ -15,15 +18,18 @@
       "evidence": "Statement of Purpose describing motivation for applying to this program, future goals and career aspirations (minimum 300, maximum 500 words)",
       "source": {
         "url": "https://www.ada.edu.az/en/admission/undergraduate",
-        "lastVerified": "2026-09-19",
-        "contentHash": "sha256:8550875ca02923ea4c790b1f1456a7d74248abb0501b63d75d25403c72d6b926"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:46bca74c93a9b0205c8ce1e0d231d2557a2295853e80b9f9e75a2864708b01cf"
       }
     },
     {
       "type": "cv",
       "need": "required",
       "count": null,
-      "limit": {"unit": "pages", "max": 2},
+      "limit": {
+        "unit": "pages",
+        "max": 2
+      },
       "prompt": null,
       "who": null,
       "language": "en",
@@ -32,8 +38,8 @@
       "evidence": "CV (no more than 2 pages)",
       "source": {
         "url": "https://www.ada.edu.az/en/admission/undergraduate",
-        "lastVerified": "2026-09-19",
-        "contentHash": "sha256:8550875ca02923ea4c790b1f1456a7d74248abb0501b63d75d25403c72d6b926"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:46bca74c93a9b0205c8ce1e0d231d2557a2295853e80b9f9e75a2864708b01cf"
       }
     },
     {
@@ -49,8 +55,8 @@
       "evidence": "Shortlisted applicants are invited for an evaluative interview which is held in English. Admission Committee reviews applicant's prior academic records, intellectual capacity, potential for growth, career focus, and ability to succeed at ADA University. Interview serves as a final step of admission process, and final decisions are made based on the applicant's interview results.",
       "source": {
         "url": "https://www.ada.edu.az/en/admission/undergraduate",
-        "lastVerified": "2026-09-19",
-        "contentHash": "sha256:8550875ca02923ea4c790b1f1456a7d74248abb0501b63d75d25403c72d6b926"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:46bca74c93a9b0205c8ce1e0d231d2557a2295853e80b9f9e75a2864708b01cf"
       }
     }
   ],

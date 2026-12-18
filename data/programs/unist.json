@@ -8,26 +8,23 @@
     "natural"
   ],
   "name": {
-    "ru": "UNIST (Ulsan National Institute of Science and Technology, Ульсан) — научно-технический вуз; всем новым студентам покрывают вступительный взнос и плату за обучение на 100%",
+    "ru": "UNIST (Ulsan National Institute of Science and Technology, Ульсан) — бакалавриат",
     "orig": "울산과학기술원 (UNIST)"
   },
   "hostCountry": "KR",
   "level": "bachelor",
   "coverage": {
-    "tuition": true,
+    "tuition": null,
     "living": null,
     "travel": null,
     "note": {
-      "ru": "На корейской странице приёма сказано, что всем новым студентам вступительный взнос и плату за обучение покрывают на 100%. Слово «иностранец» в этой фразе не стоит: это общее обещание вуза, и распространяется ли оно на иностранцев, страница не уточняет. Жильё, питание и дорогу страница не называет вовсе."
+      "ru": "Таблица UNIST для иностранцев указывает полное освобождение от платы за учёбу в первом семестре. Со второго семестра оно зависит от набранных кредитов и GPA. На осень 2027 вуз также может предложить место без стипендии: проверь условия в письме о зачислении. Полное покрытие расходов на жизнь не гарантировано."
     }
   },
   "eligibility": {
     "citizenship": {
-      "allow": "*",
-      "deny": [
-        "KR"
-      ],
-      "evidence": "you are not of a Korean nationality"
+      "definedBy": "institution",
+      "evidence": "For applicants with Foreign Citizenship: Neither of the applicant's parents is a Korean citizen."
     },
     "schoolCountry": {
       "noLimit": true,
@@ -46,7 +43,7 @@
       "evidence": null,
       "checkedBy": "assistant",
       "checkedAt": "2026-09-27",
-      "note": "года выпуска скачанные страницы UNIST не называют ни в одной строке: правила для иностранцев вуз держит на отдельном сайте International Undergraduate Admissions, которого в снимке нет. Ограничения не видно, но и подтвердить его отсутствие нечем — проверь сроки и год выпуска там"
+      "note": "Осенний набор 2027: нужно окончить школу или подтвердить эквивалент к началу семестра. Отдельного ограничения по году выпуска не названо."
     },
     "age": {
       "noLimit": true,
@@ -61,7 +58,7 @@
     },
     "language": {
       "notMeasured": true,
-      "evidence": "Foreigners do not necessarily have to possess excellent Korean language skills or pass the Korean Language Proficiency Test in order to apply for a Korean university."
+      "evidence": "An official English test report must be included in the required PDF"
     },
     "exam": {
       "noLimit": true,
@@ -103,16 +100,34 @@
       "kind": "note"
     },
     {
-      "ru": "Своего порога по языку в снимке нет: на скачанных страницах UNIST ни TOPIK, ни IELTS, ни TOEFL не упомянуты ни разу. Министерство образования Кореи пишет в своём FAQ, что для подачи в корейский вуз не обязательно знать корейский на высоком уровне и сдавать TOPIK, но тут же оговаривается, что правила языка каждый вуз задаёт сам. Свои требования спрашивай на сайте International Undergraduate Admissions.",
-      "evidence": "Foreigners do not necessarily have to possess excellent Korean language skills or pass the Korean Language Proficiency Test in order to apply for a Korean university.",
+      "ru": "Приложи официальный результат TOEFL, IELTS, TEPS или TOEIC. Результат должен быть получен не раньше чем за два года до срока подачи. Руководство освобождает от этого требования граждан США, Канады, Великобритании, Австралии, Новой Зеландии и Ирландии.",
+      "evidence": "An official English test report must be included in the required PDF",
       "field": "language",
       "kind": "note"
     },
     {
-      "ru": "Всем новым студентам вуз покрывает вступительный взнос и плату за обучение на 100% — это обещание университета целиком, слово «иностранец» в нём не стоит. Если плата за учёбу решает, подавать ли, спроси приёмную комиссию письмом, что эта строка значит для тебя.",
-      "evidence": "서류 및 면접 전형을 통해 인재를 선발하며, 모든 신입생에게 입학금과 등록금을 100% 지원합니다.",
+      "ru": "В таблице стипендий для иностранных первокурсников UNIST указывает полное освобождение от платы за учёбу в первом семестре. Руководство на осень 2027 отдельно допускает предложения без стипендии: проверь, что указано в твоём письме.",
+      "evidence": "All Freshmen gets full scholarship in their 1st term",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "Для полного освобождения во втором семестре нужно набрать в первом не меньше 12 кредитов и GPA от 2,0.",
+      "evidence": "Acquired credits: 12 GPA: 2.0 or above",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Дальше для полного освобождения нужны не меньше 12 кредитов и GPA от 2,7 за предыдущий семестр.",
+      "evidence": "Acquired credits: 12 GPA: 2.7 or above",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Руководство международного набора на осень 2027 допускает предложения о зачислении без стипендии.",
+      "evidence": "Offers of admission through the non-scholarship track may be made to selected candidates.",
+      "field": null,
+      "kind": "note"
     },
     {
       "ru": "Отбор идёт по документам и собеседованию; отдельного вступительного экзамена страница приёма не называет.",
@@ -121,8 +136,8 @@
       "kind": "steps"
     },
     {
-      "ru": "Требования к иностранцам UNIST держит на отдельном сайте International Undergraduate Admissions, и его страниц в снимке нет. Поэтому здесь нет ни сроков, ни платы за подачу, ни порога по языку — смотри расписание подачи и требования там и не считай отсутствие строки в этой карточке за отсутствие требования.",
-      "evidence": "학부 입학 홈페이지 International Undergraduate Admissions",
+      "ru": "Для осеннего набора 2027 окончи школу или получи эквивалентный документ к началу семестра. В заявке можно приложить школьную справку об ожидаемом выпуске.",
+      "evidence": "Applicants who have graduated from high school or have attained an equivalent level of education by the beginning of the Fall 2027 semester",
       "field": null,
       "kind": "steps"
     },
@@ -143,8 +158,8 @@
       }
     },
     {
-      "ru": "Онлайн-заявка и загрузка документов на осень 2027 открылись 2 декабря 2026 года в 9:00 и закрываются 22 января 2027 года в 16:00 по корейскому времени. Оценку документов ведут с 8 марта по 9 апреля 2027, собеседование могут назначить с 29 марта по 9 апреля, результаты объявят 7 мая 2027.",
-      "evidence": "Online application Dec. 2, 2026 (Wed) 9:00 Jan. 22, 2027 (Fri) 16:00 (KST) https://studyinkorea.go.kr/ Submission of documents Dec. 2, 2026 (Wed) 9:00 Jan. 22, 2027 (Fri) 16:00 (KST) Online Submission Evaluation Mar. 8, 2027 (Mon) - Apr. 9, 2027 (Fri) * Interview may be scheduled between Mar . 29, 2027 (Mon) - Apr . 9, 2027 (Fri). * Interview dates cannot be changed due to personal circumstances. Announcement May 7, 2027 (Fri) Expected",
+      "ru": "Онлайн-заявку и документы на осень 2027 принимают с 2 декабря 2026, 9:00, до 22 января 2027, 16:00 по корейскому времени (KST).",
+      "evidence": "Online application Dec. 2, 2026 (Wed) 9:00 Jan. 22, 2027 (Fri) 16:00 (KST)",
       "field": null,
       "kind": "steps"
     },
@@ -211,6 +226,12 @@
       "kind": "documents",
       "doc": "translation",
       "docTitle": "Перевести документы на английский"
+    },
+    {
+      "ru": "В международном наборе руководством описаны два пути: для иностранного абитуриента, если ни один из родителей не гражданин Кореи, либо для того, кто прошёл всю школу вне Кореи по эквивалентной программе. Во втором случае могут подавать и граждане Кореи.",
+      "evidence": "For applicants with Foreign Citizenship: Neither of the applicant's parents is a Korean citizen. ▶ For applicants with Foreign or Korean Citizenship: The applicant must have completed his or her entire elementary, middle, and high school education outside of Korea",
+      "field": "citizenship",
+      "kind": "note"
     }
   ],
   "deadline": {
@@ -229,7 +250,7 @@
   },
   "source": {
     "approvedBy": "assistant",
-    "url": "https://www.unist.ac.kr/en/admissions/",
+    "url": "https://www.unist.ac.kr/unist/admissions/admissions.do",
     "pages": [
       {
         "url": "https://www.unist.ac.kr/unist/admissions/admissions.do",
@@ -249,10 +270,14 @@
       },
       {
         "url": "https://admu-intl.unist.ac.kr/_attach/unist/file/2026/08/ZPKdOcrcvGhdnIBqrOMzYdBxNb.pdf",
-        "contentHash": "sha256:3245173a22cb2a601c5a5f4aeefebd3afd2ca43c39940aa3ebfeee4a03885425"
+        "contentHash": "sha256:e3440b975b4d45859454b7b01ca5f98159ba7a5fa440e23e8878f46951b7f87c"
+      },
+      {
+        "url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+        "contentHash": "sha256:019ac0f46cbec9e6a802dbbf154ef431c138256c167ea9ea3038f5229c948024"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-18",
     "humanChecked": false
   },
   "applyChannel": {

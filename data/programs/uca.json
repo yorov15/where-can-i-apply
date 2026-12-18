@@ -64,7 +64,7 @@
     },
     "language": {
       "notMeasured": true,
-      "evidence": "The minimum threshold to be shortlisted is a B1 level for UCA's preparatory programme"
+      "evidence": "Applicants may submit valid IELTS, TOEFL, or Cambridge English results instead of taking UCA's English language admissions test."
     },
     "exam": {
       "alternative": true,
@@ -74,33 +74,45 @@
           "min": null
         }
       ],
-      "evidence": "UCA Admissions Test or SAT Scores"
+      "evidence": "Applicants may submit SAT scores instead of the relevant UCA Admissions Test components."
     }
   },
   "textConditions": [
     {
-      "ru": "Поступающие сдают вступительный тест UCA по английскому и математике. Он стоит 15 долларов. Вместо него можно отправить результаты SAT по коду UCA 7834.",
-      "evidence": "UCA's Admissions Test will be conducted at designated testing locations and is comprised of two sections including English and mathematics.",
-      "field": "gpa",
-      "kind": "must"
+      "ru": "Вступительный тест UCA стоит 15 долларов США. Сама заявка бесплатна.",
+      "evidence": "The Admissions Test fee is USD 15.",
+      "field": null,
+      "kind": "money"
     },
     {
-      "ru": "SAT здесь — замена собственному вступительному тесту UCA, а не обязательное условие. ACT в списке не назван.",
-      "evidence": "UCA Admissions Test or SAT Scores",
+      "ru": "Уточни, зачтут ли SAT вместо вступительного теста UCA.",
+      "evidence": "Applicants may submit SAT scores instead of the relevant UCA Admissions Test components.",
       "field": "exam",
       "kind": "workaround"
     },
     {
-      "ru": "В Таджикистане тест сдают в Душанбе, Хороге, Худжанде, Кулябе и Бохтаре. Место назначают в письме, и сдавать можно только там.",
-      "evidence": "Tajikistan (Dushanbe, Khorog, Khudjand, Kulob & Bokhtar)",
+      "ru": "Вуз сообщает место тестирования в приглашении; не выбирай его по прошлогоднему списку.",
+      "evidence": "Invited applicants will receive further instructions, including their test-centre location",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Для отбора по английскому нужен уровень B1: с ним берут на подготовительный год. Для прямого зачисления нужен B2–C1. Вместо английской части теста можно показать IELTS: с 6–6.5 берут на подготовительный год, с 7 и выше сразу на второй курс. По TOEFL iBT это 79–95 и от 96.",
-      "evidence": "IELTS. PP - 6 to 6.5, DE - 7 and higher",
+      "ru": "Проверь, зачтут ли сертификат вместо теста по английскому.",
+      "evidence": "Applicants may submit valid IELTS, TOEFL, or Cambridge English results instead of taking UCA's English language admissions test.",
       "field": "language",
       "kind": "workaround"
+    },
+    {
+      "ru": "Если UCA зачтёт IELTS, TOEFL или Cambridge English, ты пропускаешь только английскую часть. Тест по математике и взнос 15 долларов США остаются.",
+      "evidence": "They are still required to take the Mathematics test, for which the USD 15 Admissions Test fee applies.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Если сдаёшь вступительный тест онлайн, дополнительно заплатишь 38 долларов США за прокторинг внешнему сервису, а не UCA. Это не плата за подачу заявки.",
+      "evidence": "Applicants taking the test online are additionally required to pay a USD 38 online proctoring fee. This fee is charged directly by the external proctoring service and is not a fee charged by UCA.",
+      "field": null,
+      "kind": "money"
     },
     {
       "ru": "Программа длится пять лет, первый год — подготовительный. С исключительным результатом теста могут условно зачислить сразу на второй курс.",
@@ -109,8 +121,8 @@
       "kind": "note"
     },
     {
-      "ru": "В прошлом цикле заявки принимали с 1 октября 2025 по 14 февраля 2026. Приём 2027: заявки с 15 октября 2026 до 15 февраля 2027, 18:00 по GMT+6; тест 6–7 марта 2027.",
-      "evidence": "UCA's application process will begin on October 1, 2025, and will close on February 14, 2026.",
+      "ru": "Заявка на 2027/28: до 18:00 15 февраля 2027 по GMT+6. В Таджикистане это 17:00 по местному времени.",
+      "evidence": "Review and submit the completed application before the application deadline on 15 February, 2027 at 18:00 (GMT +6)",
       "field": null,
       "kind": "note"
     },
@@ -119,12 +131,6 @@
       "evidence": "academic transcripts for the last three years of study (mandatory for international students only)",
       "field": null,
       "kind": "steps"
-    },
-    {
-      "ru": "Абитуриентов не из Таджикистана, Кыргызстана и Казахстана сначала отбирают по документам и только потом зовут на тест.",
-      "evidence": "Students from outside Tajikistan, Kyrgyzstan, or Kazakhstan will be shortlisted after preliminary review and invited to take the admissions test.",
-      "field": "citizenship",
-      "kind": "note"
     },
     {
       "ru": "Полные стипендии — абитуриентам из Таджикистана, Кыргызстана и Казахстана, на конкурсе: за исключительный результат теста UCA, первое место на республиканской олимпиаде или золотой сертификат ОРТ.",
@@ -151,18 +157,6 @@
       "kind": "money"
     },
     {
-      "ru": "Помощь собирается из стипендий, грантов по нужде и студенческих займов; для займа нужны два поручителя, один из них — родитель. Так сказано в пакете на финпомощь для студентов из других стран; для Таджикистана, Кыргызстана и Казахстана у вуза отдельные пакеты.",
-      "evidence": "For student loans, two Guarantors will be required including a parent/guardian.",
-      "field": null,
-      "kind": "money"
-    },
-    {
-      "ru": "Парням важно: подготовительный год не даёт отсрочки от армии — поступивших на него могут призвать.",
-      "evidence": "enrollment in the Preparatory Program of its School of Arts and Sciences does not serve as a ground for military deferment under applicable laws",
-      "field": null,
-      "kind": "note"
-    },
-    {
       "ru": "Направлений четыре: информатика и коммуникации и медиа — в Нарыне (Кыргызстан), глобальная экономика и науки о Земле и окружающей среде — в Хороге (Таджикистан). Учёба на английском, жить в общежитии обязательно.",
       "evidence": "Computer Science and Communications and Media in Naryn, Kyrgyzstan, and Global Economics and Earth and Environmental Sciences in Khorog, Tajikistan",
       "field": null,
@@ -181,8 +175,8 @@
       "kind": "note"
     },
     {
-      "ru": "Заполненная заявка первого этапа (UCA Stage 1 Application Form)",
-      "evidence": "Completed Stage 1 Application Form",
+      "ru": "Заполни все обязательные поля онлайн-заявки.",
+      "evidence": "Complete all required sections of the online application form",
       "field": null,
       "kind": "documents",
       "doc": "application",
@@ -190,8 +184,8 @@
       "docTitle": "Заполнить форму заявки"
     },
     {
-      "ru": "Чёткая копия удостоверения личности, выданного государством, или паспорта",
-      "evidence": "A clear copy of a government-issued photo ID or Passport",
+      "ru": "Чёткая копия паспорта или национального удостоверения личности.",
+      "evidence": "A clear copy of your passport or national ID card",
       "field": null,
       "kind": "documents",
       "doc": "passport",
@@ -199,8 +193,8 @@
       "docTitle": "Подготовить подтверждение личности и гражданства"
     },
     {
-      "ru": "Одна фотография на белом фоне, сделанная за последние три месяца",
-      "evidence": "One photograph on a white background showing the applicant's face, taken during the last three months.",
+      "ru": "Одна фотография на белом фоне, сделанная за последние три месяца.",
+      "evidence": "One current photograph on a white background, taken within the last three months",
       "field": null,
       "kind": "documents",
       "doc": "photo",
@@ -218,9 +212,9 @@
         "unconditional": true,
         "evidence": "There is no application fee to apply to UCA.",
         "source": {
-          "url": "https://ucentralasia.org/admissions/undergraduate/how-to-applyeur",
-          "lastVerified": "2026-12-02",
-          "contentHash": "sha256:900338ccb980c2bc8ab009c9f6197992287d53bcf5992135d5c8ac7db179ea2b"
+          "url": "https://ucentralasia.org/undergraduate-admissions",
+          "lastVerified": "2026-12-18",
+          "contentHash": "sha256:7fa93d92c69e66701e61f4f623b03206ac989f3369de3285652431c31f087c60"
         }
       }
     },
@@ -237,7 +231,7 @@
     "recurring": "annual",
     "confidence": "confirmed"
   },
-  "applyUrl": "https://admissions.ucentralasia.org/apply/stage-1/",
+  "applyUrl": "https://ucentralasia.org/undergraduate-admissions",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -246,42 +240,22 @@
     }
   },
   "source": {
-    "url": "https://admissions.ucentralasia.org/apply/admission-overview/",
-    "lastVerified": "2026-12-02",
+    "url": "https://ucentralasia.org/schools/school-of-arts-and-sciences/undergraduate-programme/frequently-asked-questions",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
-      {
-        "url": "https://admissions.ucentralasia.org/apply/admission-overview/",
-        "contentHash": "sha256:648497583b7b61f2b487a0178a6b77127017d8969f08871557835db983a920e6"
-      },
-      {
-        "url": "https://admissions.ucentralasia.org/apply/stage-1/",
-        "contentHash": "sha256:97c83ecf485da74e224fd18f891e1d8850c164e182594a18a4e8fc0ab0b181bf"
-      },
-      {
-        "url": "https://admissions.ucentralasia.org/apply/stage-2/",
-        "contentHash": "sha256:4f1eb9c9dff6636b7d91e5b2bbb9996c447d1a37ccef9c5c8a1642dd6b82a479"
-      },
-      {
-        "url": "https://admissions.ucentralasia.org/apply/stage-4/",
-        "contentHash": "sha256:f8021b21f9d33166eb21cd9816ef764504c67efb3744de4d08154722d2a7185f"
-      },
       {
         "url": "https://ucentralasia.org/schools/school-of-arts-and-sciences/undergraduate-programme/frequently-asked-questions",
         "contentHash": "sha256:78290fc20ce4d8d96a1a0f1ae62a35def65dcc2f209072ec2f609fb4604cc6e4"
       },
       {
-        "url": "https://ucentralasia.org/admissions/undergraduate/how-to-applyeur",
-        "contentHash": "sha256:900338ccb980c2bc8ab009c9f6197992287d53bcf5992135d5c8ac7db179ea2b"
+        "url": "https://ucentralasia.org/undergraduate-admissions",
+        "contentHash": "sha256:7fa93d92c69e66701e61f4f623b03206ac989f3369de3285652431c31f087c60"
       },
       {
-        "url": "https://admissions.ucentralasia.org/wp-content/uploads/2026/04/UCA-FA-Application-Package-INT-for-2026-27.pdf",
-        "contentHash": "sha256:6039c9cf52550fdea294eeb7a442464cecbb8535a85113cabdf9c92e80ec5cb4"
-      },
-      {
-        "url": "https://admissions.ucentralasia.org/apply/stage-3/",
-        "contentHash": "sha256:ea4e85a8d722b11fdc61f96f958c1fab15fa0439f2156e7a1ae7d8693aa3c42a"
+        "url": "https://ucentralasia.org/schools/school-of-arts-and-sciences/fees-and-financial-assistance",
+        "contentHash": "sha256:073b1dfc591e61c00d8ad9bddd64ef720726de4197d3700e223381e54c2fdb77"
       }
     ]
   }

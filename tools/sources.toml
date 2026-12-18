@@ -165,7 +165,7 @@ name = "Stipendium Hungaricum"
 urls = [
   "https://stipendiumhungaricum.hu/apply/",
   "https://stipendiumhungaricum.hu/partners/",
-  "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf",
+  "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-04"
@@ -544,15 +544,9 @@ approvedAt = "2026-09-11"
 [uca]
 name = "University of Central Asia — Undergraduate (Khorog, Naryn)"
 urls = [
-  "https://admissions.ucentralasia.org/apply/admission-overview/",
-  "https://admissions.ucentralasia.org/apply/stage-1/",
-  "https://admissions.ucentralasia.org/apply/stage-2/",
-  "https://admissions.ucentralasia.org/apply/stage-4/",
   "https://ucentralasia.org/schools/school-of-arts-and-sciences/undergraduate-programme/frequently-asked-questions",
-  "https://ucentralasia.org/admissions/undergraduate/how-to-applyeur",
-  "https://admissions.ucentralasia.org/wp-content/uploads/2026/04/UCA-FA-Application-Package-INT-for-2026-27.pdf",
-  # Партия 3C: Stage 3 — форма и интервью (эссе, вопросы).
-  "https://admissions.ucentralasia.org/apply/stage-3/",
+  "https://ucentralasia.org/undergraduate-admissions",
+  "https://ucentralasia.org/schools/school-of-arts-and-sciences/fees-and-financial-assistance",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-11"
@@ -2453,6 +2447,7 @@ urls = [
   "https://admu-intl.unist.ac.kr/admission-eng/contact/faq.do",
   # Гид приёма на осень 2027: сроки, документы, взнос.
   "https://admu-intl.unist.ac.kr/_attach/unist/file/2026/08/ZPKdOcrcvGhdnIBqrOMzYdBxNb.pdf",
+  "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-27"
@@ -4621,10 +4616,12 @@ approvedAt = "2026-10-01"
 # Домен elte.hu одобрен Муродом 2026-10-01 (список из 27 кандидатов, ответ «1» — весь список, кроме КазНУ).
 [elte]
 name = "Eötvös Loránd University, ELTE (Венгрия): бакалавриат"
-files = [
-  { path = "manual/elte/00-sh-before.html", url = "https://www.elte.hu/en/current-students/stipendium-hungaricum/before" },
-  { path = "manual/elte/02-how-to-apply.html", url = "https://www.elte.hu/en/how-to-apply" },
+urls = [
+  "https://www.elte.hu/en/current-students/stipendium-hungaricum/before",
+  "https://www.elte.hu/en/how-to-apply",
 ]
+# На этой странице при каждом GET меняются только числа в CAPTCHA подписки.
+volatile = ['(?<=CAPTCHA Math question )\(\d+ \+ \d+ =\)(?= Solve this simple math problem and enter the result\.)']
 approvedBy = "human"
 approvedAt = "2026-10-01"
 
