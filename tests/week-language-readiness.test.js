@@ -22,12 +22,15 @@ test('BNU: HSK 3 и HSK 5 честно различаются; две ветки
     const { plan } = buildCase(item);
     const language = plan.warnings.find(({ goalId, code }) => goalId === 'bnu' && code === 'language-readiness');
     assert.ok(language);
-    assert.match(language.notes.join(' '), /на китайском.*(?:4-й уровень|HSK\s*4).*(?:5-й уровень|HSK\s*5)/u);
+    assert.match(language.notes.join(' '), /на китайском.*(?:4-й уровень|HSK\s*4).*(?:5-й уровень|HSK\s*5)/iu);
     assert.match(language.text, suffix === 'a' ? /HSK 3: это ниже обоих указанных уровней/u : /HSK 5\..*для твоей специальности/u);
     assert.doesNotMatch(language.text, /не примут|соответствуешь всем/u);
     assert.equal(new URL(language.url).hostname, 'admission-is.bnu.edu.cn');
-    if (suffix === 'a') assert.ok(plan.week.tasks.some(({ hint }) => /HSK: указан уровень 3.*уровень 4 или 5/u.test(hint ?? '')),
+    const hints = plan.week.tasks.map(({ hint }) => hint ?? '');
+    const structuredHsk = index.programs.find(({ id }) => id === 'bnu').eligibility.language?.anyOf?.some(({ test }) => test === 'HSK');
+    if (suffix === 'a' && structuredHsk) assert.ok(hints.some((hint) => /HSK: указан уровень 3.*уровень 4 или 5/u.test(hint)),
       'нельзя обещать один порог всему курсу HSK');
+    if (!structuredHsk) assert.ok(hints.every((hint) => !/порог программы 5/u.test(hint)), 'у A4 уровни HSK относятся к условной ветке');
     assert.match(fixture('csc-china', [{ test: 'HSK', score: suffix === 'a' ? 3 : 5 }]).notes.join(' '),
       /на китайском.*HSK.*на английском.*IELTS или TOEFL/u);
   }
@@ -72,4 +75,39 @@ test('проверка ближайшей заявки называет прог
   assert.equal(model.next.applicationGoalId, 'tohoku-gateway-college');
   assert.match(model.next.title, /Сверь.*подать заявку.*Tohoku University, Gateway College/iu);
   assert.equal(model.next.routeId, undefined);
+});
+
+test('обновлённая формулировка BNU не теряет китайский язык, выбор 4/5 и условие освобождения от HSK', () => {
+  const conditions = [
+    { kind: 'must', field: 'language', ru: 'Учёба на китайском. Если подаёшь отчёт HSK, для «Китайский как второй язык» и «Преподавание китайского как иностранного» нужны HSK 4 и минимум 180 баллов, для других специальностей нужны HSK 5 и 180 баллов.' },
+    { kind: 'workaround', field: 'language', ru: 'Если по китайскому предмету CSCA у тебя 75 баллов или больше, отчёт HSK не нужен. Это не отменяет остальные требования приёма.' },
+  ];
+  for (const value of [3, 5]) {
+    const notice = languageNotice({ goalId: 'bnu', rule: { notMeasured: true }, profile: { languageTests: [{ test: 'HSK', score: value }] }, conditions });
+    assert.deepEqual(notice.scopedHsk, [4, 5]);
+    assert.match(notice.text, value === 3 ? /HSK 3: это ниже обоих/u : /HSK 5\..*специальности/u);
+    assert.match(notice.notes.join(' '), /Учёба на китайском.*CSCA.*75.*отчёт HSK не нужен/u);
+  }
+});
+
+test('в шести открытых сценариях Tohoku и Nagoya язык самого бакалавриата виден отдельно от результата экзамена', () => {
+  for (const [prefix, goalId, label] of [
+    ['tj-late', 'tohoku-gateway-college', 'Tohoku Gateway College'],
+    ['uz-mock', 'tohoku-gateway-college', 'Tohoku Gateway College'],
+    ['uz-det', 'nagoya-g30', 'Nagoya Global 30'],
+  ]) for (const suffix of ['a', 'b']) {
+    const { plan } = buildCase(cases.find(({ id }) => id === `${prefix}-${suffix}`));
+    const notice = plan.warnings.find((row) => row.goalId === goalId && row.code === 'language-readiness');
+    assert.ok(notice?.notes.includes(`Язык обучения в ${label} — английский.`));
+    assert.match(notice.text, /IELTS от 6/u);
+  }
+});
+
+test('Nagoya: официальный школьный табель размечен отдельным документом, без смешения с переводом или поздней отправкой', () => {
+  const { textConditions } = read('conditions/nagoya-g30.json');
+  const rows = textConditions.filter((item) => item.kind === 'documents' && item.doc === 'transcript');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].docVariant, 'nagoya-g30-school');
+  assert.match(rows[0].ru, /два последних года.*печать школы или подпись/u);
+  assert.doesNotMatch(rows[0].ru, /перевод|веренн|после зачисления/u);
 });

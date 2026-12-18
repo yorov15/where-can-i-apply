@@ -3,11 +3,11 @@ import { safeHttpUrl } from '../lib/url.js';
 
 const linesOf = (conditions) => (conditions ?? []).filter(({ kind, field, ru, test }) => typeof ru === 'string'
   && (field === 'language' || kind === 'documents' && ['language', 'english', 'chinese', 'japanese', 'korean', 'german'].includes(test?.group)
-    || field == null && kind === 'note' && /(?:язык|на (?:китайском|английском|японском|корейском))/iu.test(ru)));
+    || field == null && kind === 'note' && /(?:язык|англоязычн|двуязычн|на (?:китайском|английском|японском|корейском|немецком))/iu.test(ru)));
 const teaching = /(?:язык(?:а|у)? обучени|на (?:английском|китайском|корейском|японском|немецком)|англоязычн|двуязычн)/iu;
 const stage = /(?:для выпуска|к выпуску|на диплом|после (?:подачи|оплаты заявки|зачисления)|до подачи не требуется|знать заранее не нужно|первые полгода)/iu;
-const branches = /(?:зависит от языка|язык зависит от программы|для программ не на английском|для остальных специальностей|требовани[ея] (?:выбранного вуза|кафедры))/iu;
-const alternative = /(?:вместо (?:балла|сертификата)|(?:можно не сдавать|освобождают) (?:если|при|тех)|принимают (?:также|и другой)|подходят и английский|языков(?:ого|ый) курс при вузе)/iu;
+const branches = /(?:зависит от языка|язык зависит от программы|для программ не на английском|для (?:остальных|других) специальностей|требовани[ея] (?:выбранного вуза|кафедры))/iu;
+const alternative = /(?:вместо (?:балла|сертификата)|(?:можно не сдавать|освобождают)[, —:]+(?:если|при|тех)|принимают (?:также|и другой)|подходят и английский|языков(?:ого|ый) курс при вузе)/iu;
 const admission = /(?:минимал[а-яё]* балл[а-яё]*|минимума нет|нужен (?:один сертификат|английский|балл английского)|сертификат по английскому обязателен)/iu;
 const variations = /(?:формат|шкал[аеуы]|верси[июя]|порог.{0,25}факультет|факультет.{0,25}требу)/iu;
 const score = (value) => typeof value === 'number' && Number.isFinite(value);
@@ -26,7 +26,7 @@ export function languageNotice({ goalId, rule, verdict, profile, conditions, pag
   const lines = linesOf(conditions);
   const context = lines.find(({ ru }) => stage.test(ru) && (teaching.test(ru) || /язы|HSK|TOEFL/iu.test(ru)));
   const scope = lines.find(({ ru }) => branches.test(ru));
-  const instruction = lines.find(({ ru }) => /^(?:Учат на|Обучают на|Язык обучени|Обучение проходит на|Бакалавриат целиком на)/iu.test(ru));
+  const instruction = lines.find(({ ru }) => /^(?:Учат на|Обучают на|Язык обучени|Уч[её]ба на|Обучение проходит на|Бакалавриат целиком на|(?:Лекции|Занятия|Курсы) (?:проходят|ведутся) на)/iu.test(ru));
   const choice = lines.find(({ ru }) => alternative.test(ru) || variations.test(ru) && /(?:факультет|версию TOEFL не уточняет)/iu.test(ru));
   const gate = lines.find(({ ru }) => admission.test(ru));
   const exam = Array.isArray(rule?.anyOf) ? rule.anyOf : [];
@@ -70,7 +70,8 @@ export function languageNotice({ goalId, rule, verdict, profile, conditions, pag
   // не теряли оговорок, а вывеска HSK 4 не превращалась в порог для всех.
   const notes = [...new Set([scope, context, instruction, gate, choice].filter(Boolean)
     .map(({ ru }) => ru.replace(/\s+Сертификат не старше \d{1,2} [а-яё]+ 20\d{2}\.?$/iu, '')))].slice(0, 3);
-  const exemption = scope && lines.find(({ ru }) => /CSCA/u.test(ru) && /(?:освобожд|можно не пода|не требуют (?:HSK|сертификат))/iu.test(ru));
+  const exemption = scope && lines.find(({ ru }) => /CSCA/u.test(ru)
+    && /(?:освобожд|можно не пода|не требуют (?:HSK|сертификат)|(?:отч[её]т|сертификат) HSK не нужен)/iu.test(ru));
   if (exemption && !notes.includes(exemption.ru)) notes.push(exemption.ru);
   const postFiling = context && /после (?:подачи|оплаты заявки)/iu.test(context.ru);
   const checkBeforeFiling = !postFiling && !rule?.optional && !rule?.advisory && Boolean(scope || exam.length && missing);

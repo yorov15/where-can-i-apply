@@ -138,6 +138,12 @@
       "kind": "note"
     },
     {
+      "ru": "Язык обучения в Nagoya Global 30 — английский.",
+      "evidence": "full-degree programs taught entirely in English",
+      "field": "language",
+      "kind": "note"
+    },
+    {
       "ru": "Балл английского нужен, если английский не был языком обучения в школе: IELTS Academic не ниже 6,0 (One Skill Retake разрешён), TOEFL iBT не ниже 80 по старой шкале или 4,0 по новой (Home Edition и MyBest разрешены), Duolingo не ниже 110, либо CEFR C1 и выше в официальном табеле. TOEIC и TOEFL ITP не принимают. Коды: TOEFL — 7256, IELTS и Duolingo — по названию вуза.",
       "evidence": "TOEIC® and TOEFL- ITP® are not accepted",
       "field": "language",
@@ -191,6 +197,15 @@
       "kind": "money"
     },
     {
+      "ru": "Официальный табель из старшей школы с оценками за два последних года или больше; нужна официальная печать школы или подпись.",
+      "evidence": "High school academic transcripts must include the school's official seal or signature. Please submit grades/marks from the last two or more years of high school.",
+      "field": null,
+      "kind": "documents",
+      "doc": "transcript",
+      "docVariant": "nagoya-g30-school",
+      "docTitle": "Запросить школьный табель с печатью или подписью"
+    },
+    {
       "ru": "Нужны: справка об окончании школы, табель за последние два и больше года, два эссе (мотивационное и по программе), письмо от школьного учителя, копия паспорта. Писать эссе с помощью генеративного ИИ запрещено, все тексты проверяют программой обнаружения ИИ. Документы не на английском — с заверенным переводом.",
       "evidence": "the use of generative AI tools to create text or any other content-including essays-for application documents is strictly prohibited",
       "field": null,
@@ -234,6 +249,10 @@
       {
         "url": "https://en.nagoya-u.ac.jp/admissions/financial/exemptions/",
         "contentHash": "sha256:ec6e6e136e4988622b71bcd1756137f1d2a0c4bc2bd6777d12b0ff163a91a903"
+      },
+      {
+        "url": "https://admissions.g30.nagoya-u.ac.jp/about/englishprogram/",
+        "contentHash": "sha256:c7f7c52bce7e171698d8da109d0480721eabfb4664518e12a4d47de2839666a7"
       }
     ],
     "lastVerified": "2026-12-18",

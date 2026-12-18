@@ -13,6 +13,7 @@
 | `HANDOFF.md`, `PROPOSED-SOURCES.md` | журнал вузов и предложенные источники; на них ссылается `tools/sources.toml` |
 | `ROUTE-SPEC.md` | маршрут: правила движка |
 | `PLAN-V3.md` | личный план: варианты курса, граница Nero и офлайн-мерило |
+| `W4-LANGUAGE-SOURCES.md` | подтверждение языка обучения Tohoku и Nagoya, школьный табель Nagoya |
 | `PREP-EXAMS.md` | треки экзаменов |
 | `A2-CONTRACT.md` | договор между логикой портфолио и экраном |
 | `MATERIALS-SCHEMA.md`, `APPLY-CHANNEL-SCHEMA.md` | поля данных о материалах и каналах подачи |
