@@ -2,7 +2,7 @@
 // приоритеты, не сохраняется и никуда не отправляется. Код и поля основания
 // нужны для проверки текста на том же снимке плана, из которого он получен.
 import { formatDate, formatDue } from '../lib/format.js';
-import { isSent, needsTaskForGoal, statusOf } from '../lib/goal-status.js';
+import { isSent, isTaskForGoal, needsTaskForGoal, statusOf } from '../lib/goal-status.js';
 import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
 import { testName } from '../catalog/wording.js';
 
@@ -102,6 +102,10 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
     return result('unknown-deadline', 'В плане нет подтверждённого срока для этого набора; сначала сверь его у программы.',
       { goalId: unknown.id, field: 'deadline.confidence' });
   }
+  if (kind === 'essay-scope' && related.length) {
+    return result('essay-scope', 'Подготовка эссе зависит от способа подачи. Сверь требования своей формы, прежде чем писать.',
+      { goalId: related[0].id, field: 'checkpointKind' });
+  }
   const previous = priorTask(task, routeState, week);
   if (previous) return result('previous-done', 'Предыдущая подготовка отмечена в плане; это следующий шаг.', { previousTaskIds: previous });
   const exam = ['exam', 'mock', 'practice', 'review', 'lesson'].includes(kind) || step?.kind === 'test'
@@ -120,6 +124,12 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
       { goalId: due.id, field: 'deadline.closes', day: closes, ...(clock ? { clock } : {}) });
   }
   if (exam) return exam;
+  const examGoal = kind === 'exam' && task.preparesRouteId && step?.kind === 'test'
+    ? related.find(goal => isTaskForGoal(step, goal.id)) : null;
+  if (examGoal) {
+    return result('exam-check', 'Для этой заявки нужно сверить формат результата, его срок действия и отправку.',
+      { goalId: examGoal.id, stepId: step.id, field: 'preparesRouteId' });
+  }
   if (kind === 'exam-choice' && related.some(goal => task.examBeforeApplyFor?.includes(goal.id))) {
     return result('exam-choice', 'До подачи план предлагает выбрать один из результатов, которые принимает программа.',
       { goalIds: related.filter(goal => task.examBeforeApplyFor.includes(goal.id)).map(goal => goal.id), field: 'examBeforeApplyFor' });

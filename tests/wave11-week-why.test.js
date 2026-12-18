@@ -142,6 +142,13 @@ test('в реальных программах каждое открытое д�
         assert.equal(goal.deadline.clock ?? null, basis.clock ?? null, where);
       } else if (why.code === 'unknown-deadline' || why.code === 'conditional-filing') {
         assert.ok(!goal.deadline.closes || goal.deadline.confidence !== 'confirmed', where);
+      } else if (why.code === 'essay-scope') {
+        assert.equal(task.checkpointKind, 'essay-scope', where);
+        assert.equal(task.kind, 'verify', where);
+      } else if (why.code === 'exam-check') {
+        assert.equal(task.checkpointKind, 'exam', where);
+        assert.equal(task.preparesRouteId, basis.stepId, where);
+        assert.ok(data.route.steps.some(step => step.id === basis.stepId && step.kind === 'test'), where);
       } else if (why.code === 'route-action') {
         assert.ok(data.route.steps.some(step => step.id === basis.stepId && needsTaskForGoal(step, basis.goalId)), where);
       } else if (why.code === 'submitted') {

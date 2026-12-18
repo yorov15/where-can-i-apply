@@ -644,7 +644,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         const source = spec?.essayCycle?.source ?? pages[id]?.source;
         addTask(current, { taskId: `plan:${current.key}:essay-scope:${step.id}`,
           title: scopedCount ? `Сверь способ подачи и число эссе: ${shortGoal(byId.get(id))}`
-            : `Сверь, нужно ли эссе: ${shortGoal(byId.get(id))}`, kind: 'verify',
+            : `Сверь, нужно ли эссе: ${shortGoal(byId.get(id))}`, kind: 'verify', checkpointKind: 'essay-scope',
           minutes: 10, done: false, programIds: goalIds,
           hint: scopedCount ? intake.cycle.alternativeRoute.note
             : 'Текст нужен не всем. Открой форму для своей программы или стипендии и сверь условия.',
@@ -780,7 +780,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const placed = examChoice?.week ?? eligibleWeeks.find((week) => week.start <= lastAllowed && (!saved || week === current)
       && prior.every((choice) => choice.week.start <= week.start) && addTask(week, {
       taskId: `week:${week.key}:${step.id}`,
-      ...(!['exam', 'fees'].includes(kind) ? { routeId: step.id } : {}),
+      ...(!['exam', 'fees'].includes(kind) ? { routeId: step.id }
+        : kind === 'exam' ? { preparesRouteId: step.id } : {}),
       title: firstWeek && kind !== 'recommendation' ? documentTitle(step, kind, 'check') : title, kind: 'action', checkpointKind: kind,
       minutes: kind !== 'exam' && library ? Math.min(45, library.checkpoint.minutes) : 25, done: false,
       courseId, programIds: goalIds, plannedBy: pickEarlier(lastAllowed, week.end), priorityDate,
