@@ -98,5 +98,5 @@ test('«Я» и Nero — отдельные экраны, в разделах п
   const sections = source.match(/const PATH_SECTIONS = \[[\s\S]*?\]\];/)[0];
   assert.doesNotMatch(sections, /#route\/(files|nero)/);
   assert.match(source, /if \(!\['files', 'nero'\]\.includes\(section\)\) root\.append\(pathNav\(section\)\)/);
-  for (const href of ['#profile', '#route/applications', 'privacy.html']) assert.ok(source.includes(`'${href}'`), href);
+  for (const href of ['#me/profile', '#route/applications', 'privacy.html']) assert.ok(source.includes(`'${href}'`), href);
 });

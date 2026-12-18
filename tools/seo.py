@@ -60,7 +60,26 @@ def country_names(root):
     return dict(re.findall(r"([A-Z]{2}):\s*'([^']+)'", block))
 
 
-def page(title, description, path, body, crumbs, extra=None):
+def catalog_shell(body):
+    tabs = (
+        ("today", "Неделя", '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16"/>'),
+        ("programs", "Программы", '<path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11.5V17c3 2.5 8 2.5 11 0v-5.5"/>'),
+        ("plan", "План", '<path d="m4 6 1.5 1.5L8 5M4 12.5 5.5 14 8 11.5M12 6.5h8M12 13h8M4.5 19.5H20"/>'),
+        ("nero", "Nero", '<path d="M4 5h16v11h-8.5L7 20v-4H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'),
+    )
+    nav = []
+    for key, label, icon in tabs:
+        current = ' aria-current="true"' if key == "programs" else ""
+        nav.append(f'<a class="tab" href="../#{key}"{current}><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>{label}</a>')
+    return (
+        '<header class="catalog-top"><a class="brand" href="../">Nerio</a><button type="button" id="theme-toggle" hidden>Тёмная тема</button>'
+        '<a class="me-link" href="../#me" aria-label="Я: аккаунт, ответы и настройки">Я</a></header>'
+        '<div class="week-shell"><nav class="tabbar" aria-label="Разделы сайта">' + "".join(nav)
+        + f'</nav><main id="main" tabindex="-1">{body}</main></div>'
+    )
+
+
+def page(title, description, path, body, crumbs, extra=None, *, shell=False):
     url = f"{ORIGIN}/{path}"
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": description, "inLanguage": "ru", "isPartOf": {"@id": ORIGIN + "/#website"}, "publisher": {"@id": ORGANIZATION["@id"]}, **(extra or {})},
@@ -68,6 +87,13 @@ def page(title, description, path, body, crumbs, extra=None):
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": name, "item": address} for i, (name, address) in enumerate(crumbs)]},
     ]}
     schema, digest = json_ld(data)
+    theme = '<script src="../js/theme.js"></script>' if shell else ''
+    body_class = ' class="catalog-shell"' if shell else ''
+    content = catalog_shell(body) if shell else (
+        '<header><a class="brand" href="../">Nerio</a><nav aria-label="Разделы"><a href="../programs/">Программы</a>'
+        '<a href="../countries/">Страны</a><a href="../faq.html">Вопросы</a></nav></header>\n'
+        f'<main id="main">{body}</main>'
+    )
     return f'''<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -78,11 +104,10 @@ def page(title, description, path, body, crumbs, extra=None):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(url)}">
 <meta property="og:image" content="{ORIGIN}/icons/icon-512.png"><meta property="og:image:alt" content="Nerio">
 <link rel="icon" href="../icons/logo.svg" type="image/svg+xml"><link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../css/catalog.css">{schema}
-</head><body>{MARKER}
+{theme}<link rel="stylesheet" href="../css/catalog.css">{schema}
+</head><body{body_class}>{MARKER}
 <a class="skip" href="#main">К содержимому</a>
-<header><a class="brand" href="../">Nerio</a><nav aria-label="Разделы"><a href="../programs/">Программы</a><a href="../countries/">Страны</a><a href="../faq.html">Вопросы</a></nav></header>
-<main id="main">{body}</main>
+{content}
 <footer><span>Nerio (Нерио) — бесплатный инструмент для поступления за границу</span><a href="../privacy.html">Конфиденциальность</a><a href="../#profile">Проверить по своей анкете</a></footer>
 </body></html>
 '''
@@ -421,7 +446,7 @@ def country_html(code, programs, countries, today, topic_pages):
     if topic_pages:
         body += '<section><h2>Подборки по всем странам</h2><nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a>' for slug in topic_pages) + '</nav></section>'
     body += '<section class="next"><h2>Что проверить дальше</h2><p>Гражданство, страну и годы школы, возраст, оценки и экзамены. Заполни анкету: Nerio покажет, какие условия подходят, а что нужно уточнить.</p><a class="primary" href="../#profile">Открыть анкету Nerio</a></section>'
-    return page(title + " — Nerio", description, country_path(code), body, [("Nerio", ORIGIN + "/"), ("Страны", ORIGIN + "/countries/"), (country, ORIGIN + "/" + country_path(code))])
+    return page(title + " — Nerio", description, country_path(code), body, [("Nerio", ORIGIN + "/"), ("Страны", ORIGIN + "/countries/"), (country, ORIGIN + "/" + country_path(code))], shell=True)
 
 
 def countries_index_html(groups, countries, topic_pages):
@@ -431,7 +456,7 @@ def countries_index_html(groups, countries, topic_pages):
     if topic_pages:
         body += '<section><h2>Подборки</h2><nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a>' for slug in topic_pages) + '</nav></section>'
     body += '<p><a href="../programs/">Все программы одним списком</a></p>'
-    return page("Учёба за рубежом по странам — Nerio", "Университеты и стипендии за рубежом по странам: финансирование и сроки подачи по официальным источникам. Бесплатно, без регистрации.", "countries/", body, [("Nerio", ORIGIN + "/"), ("Страны", ORIGIN + "/countries/")])
+    return page("Учёба за рубежом по странам — Nerio", "Университеты и стипендии за рубежом по странам: финансирование и сроки подачи по официальным источникам. Бесплатно, без регистрации.", "countries/", body, [("Nerio", ORIGIN + "/"), ("Страны", ORIGIN + "/countries/")], shell=True)
 
 
 def topic_programs(slug, programs, today):
@@ -453,7 +478,7 @@ def topic_html(slug, programs, countries, today, topic_pages):
     if others:
         body += '<section><h2>Другие подборки</h2><nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="{esc(other)}.html">{esc(TOPICS[other]["short"])}</a>' for other in others) + '</nav></section>'
     body += '<p><a href="../countries/">Программы по странам</a></p>'
-    return page(topic["title"] + " — Nerio", description, topic_path(slug), body, [("Nerio", ORIGIN + "/"), ("Программы", ORIGIN + "/programs/"), (topic["short"], ORIGIN + "/" + topic_path(slug))])
+    return page(topic["title"] + " — Nerio", description, topic_path(slug), body, [("Nerio", ORIGIN + "/"), ("Программы", ORIGIN + "/programs/"), (topic["short"], ORIGIN + "/" + topic_path(slug))], shell=True)
 
 
 def remove_stale(folder, expected):

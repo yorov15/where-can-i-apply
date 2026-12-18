@@ -46,7 +46,7 @@ import { saveSpotlight } from './portfolio/spotlight.js';
 import { hasPreparationGoals } from './lib/goal-status.js';
 import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
 import { renderCountry, renderCountries } from './catalog/country-view.js';
-import { firstPathStep, toInternal } from './shell/routes.js';
+import { firstPathStep, routeHeading, toInternal } from './shell/routes.js';
 
 // Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
 // но запись плана или анкеты после входа уходит и в аккаунт.
@@ -123,19 +123,11 @@ function placeTip(){const tip=document.getElementById('screen-tip'),slot=todaySc
 // возвращаем на том экране, который сейчас открыт.
 const activeBody = () => (todayScreen.hidden ? routeBody : todayBody);
 
-// Анкета меняет только персональную проверку. Навигация и работы доступны всем.
-let finished = false;
-
-// Вводная фраза нужна тому, кто пришёл впервые. Когда анкета готова, она
-// только отодвигает ответ вниз: на телефоне это пять строк до первого слова.
-const lead = document.querySelector('.lead');
-
 // Заголовок вкладки называет открытый экран; у лендинга остаётся тот, что в index.html.
 const HOME_TITLE = document.title;
 function setTitle(name) {
-  const section = location.hash.split('/')[1];
   const label = { answer: 'Программы', today: 'Неделя', profile: 'Анкета', auth: 'Вход', program: 'Программы',
-    route: section === 'nero' ? 'Nero' : section === 'files' ? 'Я' : 'Мой план' }[name];
+    route: routeHeading(location.hash)[1] }[name];
   document.title = label ? `${label} — Nerio` : HOME_TITLE;
 }
 
@@ -159,14 +151,25 @@ function showScreen(name) {
   document.getElementById('profile-box').hidden = name !== 'profile';
   document.getElementById('profile-intro').hidden = name !== 'profile';
   if (name === 'profile') {
+    const fromMe = location.hash === '#me/profile';
+    document.getElementById('profile-kicker').textContent = fromMe ? 'Я' : 'Программы';
+    document.getElementById('profile-back').hidden = !fromMe;
     document.getElementById('profile-box').open = true;
     if (!wizard.active) { wizard.start(); requestAnimationFrame(updatePreview); }
   }
   if (name === 'answer') buildCards();
-  if (name === 'program') renderProgramView();
+  if (name === 'program') {
+    programScreen.setAttribute('aria-label', location.hash.startsWith(PROGRAM_PREFIX) ? 'Программа' : 'Страны');
+    renderProgramView();
+  }
   if (back && answerScroll) requestAnimationFrame(() => window.scrollTo({ top: answerScroll, behavior: 'instant' }));
+  if (name === 'route') {
+    const [kicker, title, intro] = routeHeading(location.hash);
+    document.getElementById('route-kicker').textContent = kicker;
+    document.getElementById('route-title').textContent = title;
+    document.getElementById('route-intro').textContent = intro;
+  }
   if (name === 'route' || name === 'today') openRoute();
-  if (lead) lead.hidden = true;
   tabbar.show(name !== 'landing' && name !== 'auth');
   tabbar.sync();
   paintFirstPath(name, previous !== name);
@@ -180,7 +183,7 @@ function screenFromHash() {
   if (isAuth(location.hash)) return 'auth';
   if (isLanding(location.hash, { ...owned(), signedIn: awaiting() || Boolean(account.state().user) })) return 'landing';
   if (location.hash === '#route' || location.hash.startsWith('#route/')) return 'route';
-  if (location.hash === '#profile') return 'profile';
+  if (location.hash === '#profile' || location.hash === '#me/profile') return 'profile';
   if (location.hash === '#today' || location.hash.startsWith('#today/work/')) return 'today';
   // Страны живут на экране программы: это тоже страница каталога с кнопкой «назад» в браузере.
   if (location.hash.startsWith(PROGRAM_PREFIX) || location.hash === '#countries' || location.hash.startsWith('#country/')) return 'program';
@@ -252,12 +255,18 @@ addEventListener('hashchange', () => { leftFirstPage = true; });
 // план или приезжают подробности.
 function renderProgramView() {
   const loading = details.status === 'loading' && !programs.length;
-  if (location.hash === '#countries') { renderCountries(programBody, { programs, loading }); return; }
+  if (location.hash === '#countries') {
+    renderCountries(programBody, { programs, loading });
+    document.title = 'Страны — Nerio';
+    return;
+  }
   if (location.hash.startsWith('#country/')) {
     let code = '';
     try { code = decodeURIComponent(location.hash.slice('#country/'.length)); } catch { /* битая ссылка — пустая страна */ }
     const profile = readForm(form);
     renderCountry(programBody, { code, programs, profile, guest: !profileReady(profile), today, loading });
+    const label = programBody.querySelector('h2')?.textContent;
+    if (label) document.title = `${label} — Nerio`;
     return;
   }
   const id = programIdFromHash();
@@ -381,21 +390,36 @@ function syncScreen() {
   document.querySelector('.data-cleanup').inert = false;
   bootNote.hidden = true;
 }
-// Новая страница каталога (программа, страна, список стран) открывается сверху, а не с места прошлой.
-addEventListener('hashchange', () => {
+// Не меняем hash для ссылки пропуска: #main не является маршрутом приложения.
+const appMain = document.getElementById('main');
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+  if (appMain.inert) return;
+  event.preventDefault();
+  appMain.focus();
+});
+
+function focusScreen(previousHash) {
+  const name = document.body.dataset.screen;
+  if (name === 'landing' || name === 'auth' || document.activeElement === firstWeekLink) return;
+  if (location.hash.startsWith('#today/work/') || stepFocus || applicationFocus || portfolioFocus) return;
+  // У программы/страны список заменяется после прихода данных. Сам раздел
+  // стабилен и держит фокус, даже если его заголовок ещё не загрузился.
+  const section = document.getElementById(name === 'profile' ? 'profile-intro' : name);
+  const heading = name === 'program' || name === 'today' ? section : section?.querySelector('h2');
+  if (!heading || !heading.getClientRects().length) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  if (!(name === 'answer' && previousHash.startsWith(PROGRAM_PREFIX))) window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+addEventListener('hashchange', (event) => {
   syncScreen();
-  if (/^#(program\/|country\/|countries$)/.test(location.hash)) window.scrollTo({ top: 0, behavior: 'instant' });
+  focusScreen(new URL(event.oldURL).hash);
 });
 
 document.getElementById('show-results').addEventListener('click', () => {
   if (location.hash === '#programs') openAnswer();
 });
-
-// Шапка обещает, что данные никуда не уходят. Пока объяснялка выключена,
-// это правда; когда включена, единственное исключение называется здесь же.
-if (EXPLAIN_URL) {
-  if (lead) lead.append(' Кнопка «Nero: объяснить» отправляет только причины по одной программе.');
-}
 
 let programs = [];
 let indexLoading = true;
@@ -696,7 +720,6 @@ function renderRouteView() {
     waiting: awaiting() || (Boolean(account.state().user) && !account.state().ready && !account.state().error && !account.state().ask),
     failed: indexFailed || (Boolean(knownGoals().length) && !route && !routeLoading && routeTried === routeKey()),
     hasGoals: indexLoading || indexFailed ? routeState.goals.length > 0 : knownGoals().length > 0,
-    applyUrl: routeState.goals.length === 1 ? details.programs?.[routeState.goals[0]]?.applyUrl ?? null : null,
     handlers: {
       getRouteState: () => routeState,
       onSaveApplicationNotes(next,message) {
@@ -937,7 +960,7 @@ function renderRouteView() {
           if (withAnswers) {
             writeForm(form, answers);
             priority.set(answers);
-            if (profileReady(answers)) { finished = true; wizard.end(); }
+            if (profileReady(answers)) wizard.end();
           }
           form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
           persistRoute();
@@ -1052,8 +1075,7 @@ const wizard = setupWizard({
 
 // Вернувшегося человека с готовой анкетой мастер не встречает: он сразу
 // видит ответ. Новичок идёт по шагам.
-finished = profileReady(saved);
-if (finished) wizard.end(); else wizard.start();
+if (profileReady(saved)) wizard.end(); else wizard.start();
 syncScreen();
 document.documentElement.removeAttribute('data-known');
 document.documentElement.removeAttribute('data-home');
@@ -1067,7 +1089,6 @@ finishButton.addEventListener('click', (event) => {
     return;
   }
   wizard.end();
-  finished = true;
   countStep('check-done', { today });
   location.hash = 'programs';
   syncScreen();
@@ -1170,7 +1191,6 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   routeDocuments = {};
   routeStatus = '';
   box.open = true;
-  finished = false;
   location.hash = 'today';
   wizard.start();
   updatePreview();

@@ -114,9 +114,6 @@ export function renderNero(root, props) {
   const model = { week, tasks: week?.tasks ?? [], dates: weekDates(props) };
   const page = el('div');
   page.dataset.nero = '';
-  const head = el('header', 'page-heading');
-  head.append(el('h2', null, 'Nero'), el('p', null, 'ИИ-помощник. Объясняет программы, сроки и дела твоего плана. Может ошибаться: важное сверяй на сайте вуза.'));
-  page.append(head);
   const mentor = week ? mentorBlock(model, props) : null;
   if (mentor) page.append(mentor);
   else {
@@ -148,7 +145,7 @@ export function renderNero(root, props) {
     chat.append(row);
   }
   // Со страницы программы пришли спросить про неё: чат выше недели.
-  if (about) head.after(chat); else page.append(chat);
+  if (about) page.prepend(chat); else page.append(chat);
 
   const more = el('section', 'route-week');
   more.append(el('h3', 'route-phase-title', 'Ещё Nero помогает'));

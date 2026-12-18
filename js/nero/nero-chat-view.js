@@ -96,9 +96,10 @@ export function neroChat({ context }) {
   input.value = state.draft;
   const count = el('p', 'fineprint');
   count.id = `${id}-count`;
-  input.setAttribute('aria-describedby', count.id);
+  note.id = `${id}-privacy`;
+  input.setAttribute('aria-describedby', `${note.id} ${count.id}`);
   const row = el('div', 'ask-actions');
-  const button = el('button', 'button', 'Отправить');
+  const button = el('button', 'button', 'Отправить Nero');
   button.type = 'button';
   row.append(button);
   const status = el('p', 'route-detail');
@@ -129,7 +130,7 @@ ${pair.a}`);
       count.textContent = `${input.value.length} из ${QUESTION_MAX} знаков`;
       const left = CHAT_PER_DAY - usage(context().today);
       button.disabled = state.busy || left <= 0;
-      button.textContent = state.busy ? 'Nero думает…' : 'Отправить';
+      button.textContent = state.busy ? 'Nero думает…' : 'Отправить Nero';
       status.textContent = state.busy ? 'Nero думает, до минуты…' : state.error || (left <= 0 ? CHAT_ERRORS.rate : '');
     },
   };

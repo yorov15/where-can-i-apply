@@ -69,7 +69,7 @@ export function renderAccount(account, note = null) {
     card.replaceChildren();
     if (!current.enabled) { card.hidden = true; return; }
     card.hidden = false;
-    card.append(el('h4', null, 'Аккаунт'));
+    card.append(el('h3', null, 'Аккаунт'));
     if (note) card.append(el('p', 'route-detail', note));
     if (NOTICES[current.notice]) card.append(el('p', 'route-detail', NOTICES[current.notice]));
     if (!current.user) {

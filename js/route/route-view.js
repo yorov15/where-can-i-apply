@@ -445,21 +445,16 @@ function applyNotesBlock(route) {
   return details;
 }
 
-function actionsBlock(route, handlers, statusText, applyUrl) {
+function actionsBlock(route, handlers, statusText) {
   const box = el('div', 'route-actions');
   const status = el('p', 'route-status', statusText ?? '');
   status.setAttribute('role', 'status');
   const say = (message) => handlers.onStatus(message ?? '');
 
-  if (applyUrl) {
-    const site = link('Сайт программы', applyUrl, 'button');
-    if (site) box.append(site);
-  }
-
   // Две карточки вместо россыпи кнопок: что отдать наружу и как сохранить своё.
   if (route) {
   const share = el('div', 'file-card');
-  share.append(el('h4', null, 'Отчёт и календарь'), el('p', 'journey-meta', 'Сроки — в календарь телефона, отчёт — родителю текстом или PDF.'));
+  share.append(el('h3', null, 'Отчёт и календарь'), el('p', 'journey-meta', 'Сроки — в календарь телефона, отчёт — родителю текстом или PDF.'));
   box.append(share);
   const calendar = el('button', 'button button-quiet', 'Обновить календарь');
   calendar.type = 'button';
@@ -491,7 +486,7 @@ function actionsBlock(route, handlers, statusText, applyUrl) {
   }
 
   const more = el('div', 'file-card');
-  more.append(el('h4', null, 'Резервная копия'), el('p', 'journey-meta', 'Скачай файл перед сменой устройства и загрузи его на новом.'));
+  more.append(el('h3', null, 'Резервная копия'), el('p', 'journey-meta', 'Скачай файл перед сменой устройства и загрузи его на новом.'));
   const save = el('button', 'button button-quiet', 'Скачать маршрут');
   save.type = 'button';
   save.addEventListener('click', () => say(handlers.onExport()));
@@ -563,8 +558,8 @@ export function pathNav(current) {
 // Ответы, цели и данные: короткие пути к тому, что человек вводил сам.
 function mineBlock() {
   const box = el('div', 'file-card');
-  box.append(el('h4', null, 'Ответы и данные'));
-  for (const [title, href] of [['Ответы анкеты', '#profile'], ['Цели и заявки', '#route/applications'], ['Конфиденциальность', 'privacy.html']]) {
+  box.append(el('h3', null, 'Ответы и данные'));
+  for (const [title, href] of [['Ответы анкеты', '#me/profile'], ['Цели и заявки', '#route/applications'], ['Конфиденциальность', 'privacy.html']]) {
     const item = el('a', 'button button-quiet', title);
     item.href = href;
     box.append(item);
@@ -586,7 +581,7 @@ function mineBlock() {
 // Тема и справка. Нажатие на кнопку темы слушает js/theme.js, он же меняет подпись.
 function settingsBlock() {
   const box = el('div', 'file-card');
-  box.append(el('h4', null, 'Вид и справка'));
+  box.append(el('h3', null, 'Вид и справка'));
   const theme = el('button', 'button button-quiet', document.documentElement.dataset.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема');
   theme.type = 'button';
   theme.dataset.themeToggle = '';
@@ -602,11 +597,11 @@ function settingsBlock() {
 const openedGoals = new Set();
 export function routeSection(hash) {
   const section = hash.split('/')[1];
-  return ['nero', 'preparation', 'applications', 'interview', 'files'].includes(section) ? section : 'works';
+  return ['nero', 'preparation', 'applications', 'interview', 'files', 'recommenders'].includes(section) ? section : 'works';
 }
 
 export function renderRoute(root, props) {
-  const { programs, route, planIds, tracks, status, loading, applyUrl, handlers } = props;
+  const { programs, route, planIds, tracks, status, loading, handlers } = props;
   if (renderApplicationNotes(root, props)) return;
   if (renderBragSheet(root, props)) return;
   forgetBragSheetView(root);
@@ -626,12 +621,17 @@ export function renderRoute(root, props) {
   let materials=null;
   if(section==='preparation') {
     materials=el('section','route-phase');materials.append(el('h3',null,'Собери факты для заявки'));
-    for(const [id,title,description] of [['stories','Банк историй','Случаи для эссе, рекомендаций и интервью.'],['school','Сведения о школе','Шкала оценок, выпуск и другие факты для форм.']]) {
+    for(const [id,title,description] of [['stories','Банк историй','Случаи для эссе, рекомендаций и интервью.'],['school','Сведения о школе','Шкала оценок, выпуск и другие факты для форм.'],['recommenders','Рекомендации','Кого попросить написать письмо.']]) {
       const line=el('p','route-detail'),link=el('a',null,title);link.href=`#route/${id}`;line.append(link,` · ${description}`);materials.append(line);
     }
   }
   if (section === 'works') {
     root.append(renderPortfolioSteps(props));
+    return;
+  }
+  if (section === 'recommenders') {
+    const panel = renderRecommenders(props);
+    root.append(panel ?? emptyNotice({ prepared: [], failed: !loading && planIds.length > 0, onRetry: handlers.onRetry }));
     return;
   }
   if (section === 'interview') {
@@ -647,11 +647,8 @@ export function renderRoute(root, props) {
     return;
   }
   if (section === 'files') {
-    const head = el('header', 'page-heading');
-    head.append(el('h2', null, 'Я'), el('p', null, 'Аккаунт, ответы анкеты, резервная копия, тема и справка.'));
-    root.append(head);
     if (handlers.renderAccount) root.append(handlers.renderAccount());
-    const actions = actionsBlock(route, handlers, status, applyUrl);
+    const actions = actionsBlock(route, handlers, status);
     actions.prepend(mineBlock(), settingsBlock());
     root.append(actions);
     return;

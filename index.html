@@ -152,7 +152,6 @@
 </div>
 <header class="hero sr-only">
   <h1>Nerio — от твоих интересов к поступлению</h1>
-  <p class="lead">Программы, портфолио и подготовка к поступлению. Бесплатно, без регистрации.</p>
 </header>
 
 <aside id="app-boot" class="hint" aria-label="Открытие приложения">
@@ -167,7 +166,7 @@
     <a class="tab" data-tab="plan" href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12.5 5.5 14 8 11.5"/><path d="M12 6.5h8M12 13h8M4.5 19.5H20"/></svg>План</a>
     <a class="tab" data-tab="nero" href="#nero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Nero</a>
   </nav>
-<main id="main" data-week-content inert>
+<main id="main" data-week-content tabindex="-1" inert>
 <section id="landing" class="landing" aria-label="О сервисе">
   <div class="land-hero">
     <div class="land-pitch">
@@ -248,8 +247,10 @@
 </aside>
 <p id="offline" class="summary-note" role="status" hidden>Нет сети. Показано то, что сохранилось на этом устройстве при прошлом заходе: сроки могли измениться, сверяй их на сайтах программ.</p>
   <header id="profile-intro" class="page-heading" hidden>
-    <h2>Пять шагов — и увидишь, куда можно подать</h2>
+    <p class="week-kicker" id="profile-kicker">Программы</p>
+    <h2>Анкета</h2>
     <p>Обязательны только первые два шага. Баллы и экзамены не знаешь — пропусти. <span data-login-note>Без аккаунта ответы остаются только на этом устройстве.</span></p>
+    <a id="profile-back" class="link-button" href="#me" hidden>К аккаунту и настройкам</a>
   </header>
   <details id="profile-box" class="profile-box" open hidden>
     <summary>
@@ -436,7 +437,7 @@
       <h2>Найди свою программу</h2>
       <p>Сравни условия, проверь ответ по анкете и добавь подходящую программу в план.</p>
     </header>
-    <nav class="path-nav" aria-label="Разделы каталога"><a href="#programs" aria-current="page">Программы</a><a href="#countries">Страны</a><a href="opportunities.html">Конкурсы и олимпиады</a></nav>
+    <nav class="path-nav" aria-label="Разделы каталога"><a href="#programs" aria-current="page">Программы</a><a href="#countries">Страны</a><a href="topics/polnoe-finansirovanie.html">Подборки</a><a href="opportunities.html">Конкурсы и олимпиады</a></nav>
     <div class="today-actions"><a class="link-button" href="#profile">Проверить по моей анкете</a></div>
     <div id="summary" class="summary" aria-live="polite" aria-atomic="true"></div>
 
@@ -495,8 +496,8 @@
     <script src="js/home-early.js"></script>
   </section>
 
-  <section id="route" aria-label="Мой план" hidden>
-    <header class="page-heading"><p class="week-kicker">План</p><h2>Мои цели и подготовка</h2><p>Собери материалы, проверь сроки и следи за заявками.</p></header>
+  <section id="route" aria-labelledby="route-title" hidden>
+    <header class="page-heading"><p class="week-kicker" id="route-kicker">План</p><h2 id="route-title">Мои цели и подготовка</h2><p id="route-intro">Собери материалы, проверь сроки и следи за заявками.</p></header>
     <div id="route-body"></div>
     <details class="route-phase" hidden>
       <summary class="route-phase-title">План, сравнение и сроки</summary>

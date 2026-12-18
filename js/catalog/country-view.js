@@ -15,7 +15,7 @@ export const countryHref = (code) => `#country/${encodeURIComponent(code)}`;
 export function catalogNav(current) {
   const nav = el('nav', 'path-nav');
   nav.setAttribute('aria-label', 'Разделы каталога');
-  for (const [key, text, href] of [['programs', 'Программы', '#programs'], ['countries', 'Страны', '#countries'], ['opportunities', 'Конкурсы и олимпиады', 'opportunities.html']]) {
+  for (const [key, text, href] of [['programs', 'Программы', '#programs'], ['countries', 'Страны', '#countries'], ['topics', 'Подборки', 'topics/polnoe-finansirovanie.html'], ['opportunities', 'Конкурсы и олимпиады', 'opportunities.html']]) {
     const link = el('a', null, text);
     link.href = href;
     if (key === current) link.setAttribute('aria-current', 'page');
@@ -125,20 +125,19 @@ function programLine(row, today) {
 
 function heading(title, lead) {
   const page = el('header', 'page-heading');
-  page.append(el('h2', null, title), el('p', null, lead));
+  page.append(el('p', 'week-kicker', 'Программы · Страны'), el('h2', null, title), el('p', null, lead));
   return page;
 }
 
 // props: { code, programs, profile, guest, today, loading }.
 export function renderCountry(root, { code, programs, profile, guest, today, loading }) {
   root.textContent = '';
-  root.append(catalogNav('countries'));
   const stats = countryStats(programs, code, today);
   if (!stats.total) {
-    root.append(el('p', 'empty', loading ? 'Загружаю программы…' : 'Программ из этой страны на сайте пока нет.'));
+    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'Программ из этой страны на сайте пока нет.'), catalogNav('countries'));
     return;
   }
-  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)} на сайте. Условия и сроки — с официальных страниц.`));
+  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)} на сайте. Условия и сроки — с официальных страниц.`), catalogNav('countries'));
   const facts = el('dl', 'facts');
   const nearest = stats.nearest
     ? `${formatDate(stats.nearest.deadline.closes)} — ${stats.nearest.name?.ru ?? stats.nearest.id}`
@@ -169,13 +168,12 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
 
 export function renderCountries(root, { programs, loading }) {
   root.textContent = '';
-  root.append(catalogNav('countries'));
   const countries = countryList(programs);
   if (!countries.length) {
-    root.append(el('p', 'empty', loading ? 'Загружаю программы…' : 'Программ пока нет.'));
+    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'Программ пока нет.'), catalogNav('countries'));
     return;
   }
-  root.append(heading('Страны', `${countries.length} ${plural(countries.length, 'страна', 'страны', 'стран')}. В каждой — что покрывают стипендии, какие экзамены просят и все программы страны.`));
+  root.append(heading('Страны', `${countries.length} ${plural(countries.length, 'страна', 'страны', 'стран')}. В каждой — что покрывают стипендии, какие экзамены просят и все программы страны.`), catalogNav('countries'));
   const nav = el('nav', 'link-grid');
   nav.setAttribute('aria-label', 'Страны');
   for (const country of countries) {

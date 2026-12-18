@@ -19,6 +19,7 @@ const PLAN = '#route/preparation';
 // Новый адрес → нынешний внутренний; всё остальное возвращается как есть.
 export function toInternal(hash) {
   if (hash === '#check') return '#profile';
+  if (hash === '#me/profile') return hash;
   if (hash === '#me' || hash.startsWith('#me/')) return '#route/files';
   // «Неделя» сохраняет прежние адреса Главной.
   if (hash === '#week' || hash === '#welcome' || hash === '#start') return '#today';
@@ -38,6 +39,22 @@ export function toInternal(hash) {
     return Object.hasOwn(MATERIALS, parts[1]) ? MATERIALS[parts[1]] : '#route';
   }
   return PLAN;
+}
+
+const PLAN_HEADING = ['План', 'Мои цели и подготовка', 'Собери материалы, проверь сроки и следи за заявками.'];
+const MATERIAL_HEADING = ['План', 'Материалы для заявок', 'Собери работы, сверь требования и подготовь материалы для выбранных программ.'];
+const ROUTE_HEADINGS = {
+  files: ['Я', 'Аккаунт и настройки', 'Ответы анкеты, резервная копия, тема и справка.'],
+  nero: ['Помощник', 'Nero', 'ИИ-помощник объясняет программы, сроки и дела. Важное сверяй на сайте вуза.'],
+  stories: ['План · Материалы', 'Материалы для заявок', 'Собери случаи из жизни для эссе, рекомендаций и интервью.'],
+  school: ['План · Материалы', 'Материалы для заявок', 'Сохрани школьные данные, чтобы не вводить их в каждой заявке.'],
+  recommenders: ['План · Материалы', 'Рекомендации', 'Запиши, кого попросить и о каких программах рассказать.'],
+};
+
+export function routeHeading(hash) {
+  const section = hash.split('/')[1] ?? '';
+  if (Object.hasOwn(ROUTE_HEADINGS, section)) return ROUTE_HEADINGS[section];
+  return ['', 'needs', 'gaps', 'work', 'new', 'pack', 'spotlight'].includes(section) ? MATERIAL_HEADING : PLAN_HEADING;
 }
 
 // Номер показываем только на первом пути после явного открытия анкеты.
