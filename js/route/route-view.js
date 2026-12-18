@@ -12,7 +12,7 @@ import { formatDate, formatDue, plural, splitTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
 import { renderExamDiagnostic } from '../exams/exam-diagnostic-view.js';
-import { renderEssays } from '../application/essay-view.js';
+import { essayCourseGuide, renderEssays } from '../application/essay-view.js';
 import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
 import { GOAL_STATUSES, statusOf, isSent, isTaskForGoal, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
@@ -698,6 +698,11 @@ export function renderRoute(root, props) {
     const courseRow = el('p', 'route-detail');
     courseRow.append(course, ' · Короткая проба и курс под свои часы.');
     materials.append(courseRow);
+    const essays = el('a', null, 'Открыть курсы эссе');
+    essays.href = '#route/essays';
+    const essayRow = el('p', 'route-detail');
+    essayRow.append(essays, ' · Разбери свой тип текста.');
+    materials.append(essayRow);
     for(const [id,title,description] of [['stories','Банк историй','Случаи для эссе, рекомендаций и интервью.'],['school','Сведения о школе','Шкала оценок, выпуск и другие факты для форм.'],['recommenders','Рекомендации','Кого попросить написать письмо.']]) {
       const line=el('p','route-detail'),link=el('a',null,title);link.href=`#route/${id}`;line.append(link,` · ${description}`);materials.append(line);
     }
@@ -738,6 +743,18 @@ export function renderRoute(root, props) {
     return;
   }
 
+  if (section === 'essays') {
+    const back = el('a', 'link-button', 'К подготовке');
+    back.href = '#route/preparation';
+    const lessons = el('section', 'route-phase');
+    lessons.dataset.essayCourses = '';
+    lessons.append(el('h3', null, 'Курсы эссе'), essayCourseGuide());
+    root.append(back, lessons);
+    const goals = route && essayLane(route, props);
+    root.append(goals ?? el('p', 'route-detail', 'Тренироваться можно и без цели. Задание конкретного вуза здесь пока не показано.'));
+    return;
+  }
+
   if (!route) {
     if(section === 'applications') { const applications=renderApplications(props);if(applications)root.append(applications); }
     root.append(emptyNotice({ prepared: [], failed: planIds.length > 0, onRetry: handlers.onRetry }));
@@ -752,13 +769,6 @@ export function renderRoute(root, props) {
       root.append(remove);
     }
     root.append(choose);
-    return;
-  }
-
-  if (section === 'essays') {
-    const back = el('a', 'link-button', 'К подготовке');
-    back.href = '#route/preparation';
-    root.append(back, essayLane(route, props) ?? el('p', 'route-detail', 'Для твоих целей мы пока не нашли подтверждённого задания на эссе.'));
     return;
   }
 

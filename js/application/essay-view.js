@@ -16,7 +16,51 @@ function sourceLink(source, label) {
   return link;
 }
 
-function textField(goal, item, onSaveVersion, onVersionSaved) {
+const STUDY_PLAN = { 'csc-china': 'csc', 'gks-korea': 'gks', 'mext-japan': 'mext' };
+const FIT_FIELDS = {
+  'columbia-university': 'why-columbia',
+  'duke-kunshan': 'dku-required',
+  'duke-university': 'duke-fit',
+  'uchicago': 'why-uchicago',
+  'rice-university': 'rice-experience',
+};
+// Точные идентификаторы: короткий ответ о себе и вопрос о выборе вуза — не одно поле.
+const fieldLesson = (goalId, field) => field === 'common-app' ? 'personal'
+  : field === 'ucas-personal-statement' ? 'europe'
+    : FIT_FIELDS[goalId] === field ? 'why-us' : null;
+
+const openedGuides = new Set();
+export function essayCourseGuide(context = {}, { startOpen = false } = {}) {
+  const key = context.goal ? `${context.goal.id}:${context.item?.id ?? context.type}` : 'all';
+  const details = el('details', 'route-more');
+  details.dataset.essayCourse = key;
+  details.open = startOpen || openedGuides.has(key);
+  details.append(el('summary', null, context.goal ? 'Разобрать этот тип текста' : 'Выбрать тип текста'));
+  const slot = el('div');
+  details.append(slot);
+  let loading = false;
+  async function load() {
+    if (!details.open || !details.isConnected || loading) return;
+    loading = true;
+    slot.textContent = 'Открываю курс…';
+    try {
+      const { mountEssayCourse } = await import('./essay-course-v2-view.js');
+      if (details.isConnected) mountEssayCourse(slot, context);
+    } catch {
+      slot.textContent = 'Курс не загрузился. Закрой и открой его ещё раз.';
+      loading = false;
+    }
+  }
+  details.addEventListener('toggle', () => {
+    if (!details.isConnected) return;
+    if (details.open) openedGuides.add(key); else openedGuides.delete(key);
+    load();
+  });
+  if (details.open) queueMicrotask(load);
+  return details;
+}
+
+function textField(goal, item, onSaveVersion, onVersionSaved, info, today) {
   const field = el('details', 'route-more');
   field.dataset.essayField = item.id;
   field.append(el('summary', null, item.title));
@@ -39,7 +83,12 @@ function textField(goal, item, onSaveVersion, onVersionSaved) {
   } else {
     field.append(el('p', 'route-detail', 'Точную формулировку вопроса не подтвердили. Смотри свою форму по ссылке.'));
   }
-  const saved = essayDraft(goal.id, item.id);  if (item.requirements?.length) {
+  const type = fieldLesson(goal.id, item.id);
+  if (type && info.policy?.review !== 'blocked') field.append(essayCourseGuide({
+    goal, item, type, cycle: info.cycle, today, source: item.source,
+  }));
+  const saved = essayDraft(goal.id, item.id);
+  if (item.requirements?.length) {
     for (const [i, requirement] of item.requirements.entries()) {
       const line = el('label', 'row'), check = el('input');
       check.type = 'checkbox'; check.checked = saved.checks[i] === true;
@@ -81,7 +130,7 @@ function textField(goal, item, onSaveVersion, onVersionSaved) {
 }
 
 export function renderEssays(goals, specs, onRetry, { today, fallback = {}, onSaveVersion, onVersionSaved } = {}) {
-  const entries = goals.filter(goal => Object.hasOwn(specs, goal.id) || fallback[goal.id]);
+  const entries = goals.filter(goal => Object.hasOwn(specs, goal.id) || fallback[goal.id] || Object.hasOwn(STUDY_PLAN, goal.id));
   if (!entries.length) return null;
   const section = el('section', 'route-phase');
   section.dataset.essays = '';
@@ -124,7 +173,10 @@ export function renderEssays(goals, specs, onRetry, { today, fallback = {}, onSa
       }
       box.append(steps);
     }
-    for (const item of info.items) box.append(textField(goal, item, onSaveVersion, onVersionSaved));
+    if (Object.hasOwn(STUDY_PLAN, goal.id) && info.policy?.review !== 'blocked') {
+      box.append(essayCourseGuide({ goal, type: STUDY_PLAN[goal.id], source: fallback[goal.id] }));
+    }
+    for (const item of info.items) box.append(textField(goal, item, onSaveVersion, onVersionSaved, info, today));
     section.append(box);
   }
   return section;
