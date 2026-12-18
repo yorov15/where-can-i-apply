@@ -1,0 +1,111 @@
+{
+  "id": "tcu-international-scholarship",
+  "name": {
+    "ru": "Tzu Chi University: поддержка обучения и проживания по конкурсу",
+    "orig": "Tzu Chi University — International Student Scholarship"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "По результатам отбора вуз может покрыть обучение, сборы и общежитие и назначить до NT$5 000 в месяц. Пакет индивидуальный. Для стран без отдельной шкалы вуз просит сопоставимые высокие оценки."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "По результатам отбора вуз может покрыть обучение, сборы и общежитие и назначить до NT$5 000 в месяц. Пакет индивидуальный. Для стран без отдельной шкалы вуз просит сопоставимые высокие оценки.",
+      "evidence": "Actual coverage items and award amounts will be determined based on the review results."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Выбери стипендию в онлайн-заявке и загрузи подтверждения. Конкурс для бакалавров открыт в том числе по категории Other; с Taiwan Scholarship его совмещать нельзя.",
+      "evidence": "Applicants who wish to apply must select the scholarship application option during the online application"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В карточке указан первый раунд осени 2027. Поздние раунды доступны не для всех отделений: например, фармация принимает заявки только в первом раунде.",
+      "evidence": "Application Dates Dec. 21, 2026 | Jan. 18, 2027"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-21",
+    "closes": "2027-01-18",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://oga.tcu.edu.tw/international-student-2/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Tzu Chi University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:0cee65ce248adf070338bd5d3318e913e2eab7e12e1ac2a8255be9b173b3ecf9",
+    "age": "sha256:0cee65ce248adf070338bd5d3318e913e2eab7e12e1ac2a8255be9b173b3ecf9",
+    "gpa": "sha256:0cee65ce248adf070338bd5d3318e913e2eab7e12e1ac2a8255be9b173b3ecf9",
+    "language": "sha256:0cee65ce248adf070338bd5d3318e913e2eab7e12e1ac2a8255be9b173b3ecf9"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oga.tcu.edu.tw/international-student-2/",
+    "pages": [
+      {
+        "url": "https://oga.tcu.edu.tw/international-student-2/",
+        "contentHash": "sha256:4568e5be7362830956a9b38de669ec04c0c6675d4612a42345f73a77401b01ef"
+      },
+      {
+        "url": "https://oga.tcu.edu.tw/wp-content/uploads/2026/12/TCU-Application-Guidelines-for-International-StudentsFall-2027-Spring-2028.pdf",
+        "contentHash": "sha256:832873a916a483f11aa1156a15b3290e82ee2e7ed6a9cb276c9b9df32fb4f9e1"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

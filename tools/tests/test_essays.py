@@ -1,8 +1,10 @@
 import copy
 import json
+import re
 import unittest
+from collections import defaultdict
 from pathlib import Path
-from tools.essays import validate_essays
+from tools.essays import source_problems, validate_essays
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -44,3 +46,27 @@ class EssayValidationTest(unittest.TestCase):
         self.check_bad(lambda p: p['essays'][0].update(words={'max':999}))
         self.check_bad(lambda p: p.update(essayPolicy={'review':'allowed'}))
         self.check_bad(lambda p: p.update(essayPolicy={'review':'blocked','note':'No AI'}))
+
+    def test_wave8_excerpt_signature_cannot_be_reused_for_another_program_or_day(self):
+        prep = json.loads((ROOT/'data/prep/upenn.json').read_text(encoding='utf-8'))
+        program = json.loads((ROOT/'data/programs/upenn.json').read_text(encoding='utf-8'))
+        source = prep['essays'][0]['source']
+        self.assertEqual(source_problems(source, program, ROOT), [])
+        for changed in [{'lastVerified': '2026-12-17'}, {'contentHash': 'sha256:'+'0'*64},
+                        {'snapshot': prep['essayCycle']['source']['snapshot']}]:
+            self.assertTrue(source_problems({**source, **changed}, program, ROOT))
+        self.assertTrue(source_problems(source, {**program, 'id': 'another-program'}, ROOT))
+        prep['essayCycle']['year'] = 2028
+        prep['essayCycle']['label'] = 'Penn · 2028'
+        self.assertIn('essayCycle intake year absent from source', validate_essays(prep, program, ROOT))
+
+    def test_signed_excerpts_keep_a_short_aggregate_quote_budget_per_page(self):
+        manifest = json.loads((ROOT/'tools/essay-sources.json').read_text(encoding='utf-8'))
+        quotes = defaultdict(set)
+        for pages in manifest.values():
+            for url, data in pages.items():
+                for snapshot in data['excerpts']:
+                    quotes[url].update(q.strip() for q in (ROOT/snapshot).read_text(encoding='utf-8').split('\n\n'))
+        for url, snippets in quotes.items():
+            distinct = [q for q in snippets if q and not any(q != other and q in other for other in snippets)]
+            self.assertLessEqual(sum(len(re.findall(r"\b[\w-]+(?:'[\w-]+)?\b", q)) for q in distinct), 25, url)

@@ -1,8 +1,28 @@
 """Validate essay requirements against excerpts of approved programme pages."""
 import hashlib
+import json
 import re
 from pathlib import Path
 from tools.snapshot import normalize
+
+
+def signed_excerpt(source, program, root: Path):
+    """Подпись привязана к программе, URL, странице и конкретной выдержке."""
+    try:
+        manifest = json.loads((root / 'tools/essay-sources.json').read_text(encoding='utf-8'))
+        pages = manifest.get(program.get('id'), {})
+        entry = pages.get(source.get('url'), {})
+        return (
+            entry.get('approvedBy') in ('human', 'assistant')
+            and source.get('url', '').startswith('https://')
+            and entry.get('checked') == source.get('lastVerified')
+            and re.fullmatch(r'sha256:[0-9a-f]{64}', str(source.get('pageHash')))
+            and entry.get('pageHash') == source.get('pageHash')
+            and entry.get('excerpts', {}).get(source.get('snapshot')) == source.get('contentHash')
+            and re.fullmatch(r'sha256:[0-9a-f]{64}', str(source.get('contentHash')))
+        )
+    except (OSError, ValueError, TypeError, AttributeError):
+        return False
 
 
 def source_problems(source, program, root: Path):
@@ -12,9 +32,10 @@ def source_problems(source, program, root: Path):
     errors = []
     if not _is_http(source.get('url')) or not _is_iso_day(source.get('lastVerified')):
         errors.append('essay source URL/date required')
-    if not any(page.get('url') == source.get('url') and page.get('contentHash') == source.get('pageHash')
-               for page in program.get('source', {}).get('pages', [])):
-        errors.append('essay source must match an approved programme page')
+    if (not any(page.get('url') == source.get('url') and page.get('contentHash') == source.get('pageHash')
+                for page in program.get('source', {}).get('pages', []))
+            and not signed_excerpt(source, program, root)):
+        errors.append('essay source must match an approved programme page or signed excerpt')
     try:
         path = (root / source['snapshot']).resolve()
         if not path.is_relative_to((root / 'raw/essays').resolve()) or path.stat().st_size > 32768:
@@ -50,7 +71,10 @@ def validate_essays(prep, program, root):
         else:
             errors += source_problems(cycle['source'], program, root)
             quoted = cycle['source'].get('quotes', []) if isinstance(cycle['source'], dict) else []
-            if not any(str(cycle['year']) in str(quote) for quote in quoted):
+            year = cycle['year']
+            # На американских формах учебный год бывает записан «2026-27».
+            intake = rf'\b(?:{year}|{year - 1}\s*[-–/]\s*{year % 100:02d})\b'
+            if not any(re.search(intake, str(quote)) for quote in quoted):
                 errors.append('essayCycle intake year absent from source')
             if 'count' in cycle and (type(cycle['count']) is not int or not 1 <= cycle['count'] <= len(essays)):
                 errors.append('essayCycle invalid required text count')

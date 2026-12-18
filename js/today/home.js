@@ -2,7 +2,7 @@
 // дни, дела и вердикты приходят из todayModel и evaluate. Здесь только выбор.
 // DOM — в home-view.js.
 import { formatDue, plural } from '../lib/format.js';
-import { statusOf, isSent, planTaskLabel } from '../lib/goal-status.js';
+import { statusOf, isSent } from '../lib/goal-status.js';
 import { deadlineSchedule, deadlineState } from '../lib/deadline.js';
 import { evaluate } from '../catalog/verdict.js';
 import { bucketOf } from '../catalog/wording.js';
@@ -31,7 +31,10 @@ export function homePlan(model, { route, routeState, today }) {
   const sent = new Set(goals.filter((goal) => isSent(statusOf(routeState, goal.id).status)).map((goal) => goal.id));
   const waiting = goals.filter((goal) => !sent.has(goal.id));
   const past = waiting.filter((goal) => goal.deadline?.closes && (goal.deadline.state === 'closed' || goal.deadline.closes < today))
-    .map((goal) => ({ id: goal.id, name: shortName(goal.name), closes: goal.deadline.closes }));
+    .map((goal) => ({ id: goal.id, name: shortName(goal.name), closes: goal.deadline.closes,
+      ...(goal.deadline.clock ? { clock: goal.deadline.clock } : {}),
+      ...(goal.deadline.confidence && goal.deadline.confidence !== 'confirmed' ? { expected: true } : {}),
+    }));
   const near = model.nearest;
   const date = near ? formatDue(near.deadline.closes, near.deadline.clock) : '';
 
@@ -73,10 +76,4 @@ export function homeChoose(profile, programs, today) {
     if (bucket === 'yes' && day) rows.push({ id: program.id, name: program.name?.ru ?? program.id, closes: day, ...(clock ? { clock } : {}) });
   }
   return { ...count, rows: rows.sort((a, b) => a.closes.localeCompare(b.closes)).slice(0, 3) };
-}
-
-// Последний вид Главной: js/home-early.js рисует его, пока грузятся модули.
-export function homeSnapshot(view, goals) {
-  if (!goals.length || !view.closes || !view.now || view.closeClock) return null;
-  return { v: 1, goals: [...goals], closes: view.closes, line: view.line, title: planTaskLabel(view.now), for: stepFor(view.now) };
 }

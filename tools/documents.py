@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 from tools.route import _is_http, _is_iso_day
+from tools.snapshot import normalize, sha256_of_text
+from tools.sources import load_sources
 
 CODE = re.compile(r"^[a-z][a-z0-9-]{0,79}$")
 ACTION = re.compile(r"^(Подготовить|Запросить|Получить|Попросить|Написать|Заполнить|Проверить|Заказать|Подписать|Выбрать|Решить|Описать|Скачать|Перевести),?\s")
@@ -79,4 +81,57 @@ def check_document_refs(programs, prepared_ids, documents):
             for extra in extras:
                 if not isinstance(extra, dict) or not isinstance(extra.get('code'), str) or extra.get('code') not in documents or not action_title(extra.get('title')):
                     problems.append(f'{where}: invalid extra document action')
+    return problems
+
+
+def check_country_services(documents, root: Path):
+    """Require the source registry and an exact captured quote for each service."""
+    countries = {"TJ", "UZ", "KZ", "KG", "TM"}
+    if not any("countryServices" in item for item in documents.values()):
+        return []
+    registry = load_sources(root / "tools" / "sources.toml").get("document-services", {})
+    urls = set(registry.get("urls", [])) | {item["url"] for item in registry.get("files", [])}
+    problems = []
+    for code, item in documents.items():
+        regions = item.get("countryServices", {})
+        if not isinstance(regions, dict) or (regions and code not in {"passport", "legalization"}):
+            problems.append(f"{code}: unexpected country services")
+            continue
+        for country, service in regions.items():
+            where = f"{code}/{country}"
+            if country not in countries or not isinstance(service, dict) or not str(service.get("note") or "").strip():
+                problems.append(f"{where}: service country and instructions required")
+                continue
+            age = service.get("minAge")
+            if age is not None and (code != "passport" or type(age) is not int or not 0 <= age <= 30):
+                problems.append(f"{where}: invalid age scope")
+            wait = service.get("wait")
+            if wait is not None:
+                valid = isinstance(wait, dict) and wait.get("unit") in {"working-day", "month"}
+                if valid:
+                    low, high = wait.get("min"), wait.get("max")
+                    valid = type(high) is int and 1 <= high <= 60 and (low is None or type(low) is int and 1 <= low <= high)
+                    valid = valid and (wait["unit"] != "month" or high == 1 and low is None)
+                if not valid:
+                    problems.append(f"{where}: published service duration must specify its unit")
+            source = service.get("source") or {}
+            if not isinstance(source, dict):
+                problems.append(f"{where}: missing government service source")
+                continue
+            as_of, filename, quote = source.get("lastVerified"), source.get("snapshot"), source.get("quote")
+            if source.get("url") not in urls or source.get("origin") not in {"web", "manual"} or not _is_iso_day(as_of) \
+                or not isinstance(filename, str) or not re.fullmatch(r"[a-z-]+[.]txt", filename) or not isinstance(quote, str) or not quote.strip():
+                problems.append(f"{where}: source must be approved and identify its exact snapshot and quote")
+                continue
+            path = root / "raw" / "document-services" / as_of
+            try:
+                normalized = normalize((path / filename).read_text(encoding="utf-8"))
+                manifest = json.loads((path / "meta.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                problems.append(f"{where}: missing or invalid source snapshot")
+                continue
+            recorded = any(page.get("file") == filename and all(page.get(k) == source.get(k) for k in ("url", "contentHash", "origin"))
+                           for page in manifest.get("pages", []))
+            if not recorded or sha256_of_text(normalized) != source.get("contentHash") or normalize(quote) not in normalized:
+                problems.append(f"{where}: source hash or quote does not match its snapshot")
     return problems

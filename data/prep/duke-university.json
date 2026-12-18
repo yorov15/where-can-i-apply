@@ -1,0 +1,92 @@
+{
+  "id": "duke-university",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Duke · первый курс 2027",
+    "source": {
+      "url": "https://admissions.duke.edu/first-year-applicants/",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:6b631d3de8a5fdaaef868535123cd286d481a296673a878cbc71d3ceaa03a085",
+      "contentHash": "sha256:b3c176237ad3d2dd64cb776f5a9a6e62d93250aec95f13e7d03e815c3b56fbad",
+      "snapshot": "raw/essays/2026-12-18/duke-university-w8-cycle.txt",
+      "quotes": [
+        "2026-27 admission cycle"
+      ]
+    },
+    "count": 2
+  },
+  "essays": [
+    {
+      "id": "duke-fit",
+      "title": "Обязательный ответ о Duke",
+      "prompt": null,
+      "requirements": [
+        "Ответь, как ты воспринимаешь Duke и почему он подходит твоим целям и интересам."
+      ],
+      "source": {
+        "url": "https://admissions.duke.edu/first-year-applicants/",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:6b631d3de8a5fdaaef868535123cd286d481a296673a878cbc71d3ceaa03a085",
+        "contentHash": "sha256:061caf871e94455e25e6ce69eb0bbf38158f57b88b31e1edc576e73b5238b714",
+        "snapshot": "raw/essays/2026-12-18/duke-university-w8-duke-fit.txt",
+        "quotes": [
+          "your impression of Duke",
+          "250 words"
+        ]
+      },
+      "excerpt": "your impression of Duke",
+      "words": {
+        "max": 250
+      }
+    },
+    {
+      "id": "second-required",
+      "title": "Второй обязательный короткий ответ Duke",
+      "prompt": null,
+      "requirements": [
+        "Во втором обязательном ответе расскажи, какое сообщество сформировало тебя и чему ты научился в нём, что привнесёшь в Duke."
+      ],
+      "source": {
+        "url": "https://admissions.duke.edu/first-year-applicants/",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:6b631d3de8a5fdaaef868535123cd286d481a296673a878cbc71d3ceaa03a085",
+        "contentHash": "sha256:7d567483213a32a93808f59edade931bc88330b74a7d0bd5dbb0efac6ccf6d25",
+        "snapshot": "raw/essays/2026-12-18/duke-university-w8-second-required.txt",
+        "quotes": [
+          "community that has shaped who you are",
+          "250 words"
+        ]
+      },
+      "excerpt": "community that has shaped who you are",
+      "words": {
+        "max": 250
+      }
+    },
+    {
+      "id": "optional",
+      "title": "Дополнительное эссе · необязательно",
+      "prompt": null,
+      "requirements": [
+        "Если ответ даст важную новую информацию, выбери один из трёх вопросов; не нужно отвечать на все."
+      ],
+      "source": {
+        "url": "https://admissions.duke.edu/first-year-applicants/",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:6b631d3de8a5fdaaef868535123cd286d481a296673a878cbc71d3ceaa03a085",
+        "contentHash": "sha256:eabda3e7b61704dc0e45187a46f0ac576597c12b02052757c07f8bd31963a9b1",
+        "snapshot": "raw/essays/2026-12-18/duke-university-w8-optional.txt",
+        "quotes": [
+          "This essay is optional"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    }
+  ]
+}

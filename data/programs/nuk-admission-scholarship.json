@@ -1,0 +1,105 @@
+{
+  "id": "nuk-admission-scholarship",
+  "name": {
+    "ru": "National University of Kaohsiung: частичная компенсация расходов при зачислении",
+    "orig": "National University of Kaohsiung — Admission Scholarship for Foreign Students"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Единовременная выплата помогает оплатить примерно 20–50% стоимости обучения и сборов за первый семестр или первый год. Это не отдельная стипендия для уже обучающихся студентов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Единовременная выплата помогает оплатить примерно 20–50% стоимости обучения и сборов за первый семестр или первый год. Это не отдельная стипендия для уже обучающихся студентов.",
+      "evidence": "covering about 20~50% of the tuition fees for that period at NUK"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Загрузи форму на Admission Scholarship вместе с заявкой на поступление, приложи выписку оценок, языковые сертификаты и подтверждения достижений. Не жди мартовского конкурса для действующих студентов.",
+      "evidence": "The application form for admission scholarship must be submitted as applying online for admission if so desired."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://interadmission.nuk.edu.tw/p/412-1063-4994.php?Lang=zh-tw",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National University of Kaohsiung"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:898e961636aae921d2d922d2d1b5b890ba9c8209f1a58382308a483293f10730",
+    "age": "sha256:898e961636aae921d2d922d2d1b5b890ba9c8209f1a58382308a483293f10730",
+    "gpa": "sha256:898e961636aae921d2d922d2d1b5b890ba9c8209f1a58382308a483293f10730",
+    "language": "sha256:898e961636aae921d2d922d2d1b5b890ba9c8209f1a58382308a483293f10730"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://interadmission.nuk.edu.tw/p/412-1063-4994.php?Lang=zh-tw",
+    "pages": [
+      {
+        "url": "https://interadmission.nuk.edu.tw/p/412-1063-4994.php?Lang=zh-tw",
+        "contentHash": "sha256:a629feacb2a6713da8cda84fda5c520607f68b3307bdfa0f1e731c33bfeb7b62"
+      },
+      {
+        "url": "https://interadmission.nuk.edu.tw/p/412-1063-4975.php?Lang=zh-tw",
+        "contentHash": "sha256:3760e8fc0f9874cf89564ce9d2af129b9586704df8813a3ca0722f08830118d2"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

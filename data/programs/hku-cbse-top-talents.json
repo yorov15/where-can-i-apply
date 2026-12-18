@@ -1,0 +1,105 @@
+{
+  "id": "hku-cbse-top-talents",
+  "status": "published",
+  "name": {
+    "ru": "HKU: CBSE Top Talents за учёбу и достижения вне школы",
+    "orig": "HKU Full-Ride Scholarship for Central Board of Secondary Education (CBSE) Top Talents"
+  },
+  "hostCountry": "HK",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Максимальный пакет включает полную оплату обучения, жильё и пособие на жизнь. Размер индивидуальный: это не обещание полного пакета каждому номинанту."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Non-local students with an international qualification or other national examination qualifications other than Mainland China's National Joint College Entrance Examination (NJCEE) or GaoKao."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Students admitted to HKU's undergraduate programmes who demonstrate exceptional academic performance in the Central Board of Secondary Education (CBSE) examinations"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Максимальный пакет включает полную оплату обучения, жильё и пособие на жизнь. Размер индивидуальный: это не обещание полного пакета каждому номинанту.",
+      "evidence": "up to the amount to cover full tuition fees, accommodation, and living allowance."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны выдающиеся результаты именно по экзаменам CBSE и сильные достижения вне учёбы. Паспорт Индии в правилах не указан, но обычный аттестат любой из пяти стран Центральной Азии сам по себе не заменяет результаты CBSE.",
+      "evidence": "exceptional academic performance in the Central Board of Secondary Education (CBSE) examinations, along with outstanding extracurricular achievements"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Условие проверяют по школьной квалификации. CBSE описывает обычного кандидата как учащегося школы, который завершает курс и подаётся на экзамен совета; не считай местный аттестат основанием для отдельной регистрации на этот конкурс.",
+      "evidence": "a \"Regular Candidate\" means a student enrolled in a school, who has prosecuted a regular course of study in a school"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельной формы нет: HKU выдвигает поступающих на рассмотрение комиссии по мере поступления заявок.",
+      "evidence": "No application is required. Eligible candidates will be shortlisted and nominated for the selection committee's consideration on a rolling basis."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admissions.hku.hk/fees-and-scholarships/scholarships?field_hkuad_apply_student=non_local",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "HKU"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admissions.hku.hk/fees-and-scholarships/scholarships?field_hkuad_apply_student=non_local",
+    "pages": [
+      {
+        "url": "https://admissions.hku.hk/fees-and-scholarships/scholarships?field_hkuad_apply_student=non_local",
+        "contentHash": "sha256:49662298029c96a80ea9d34790835cdc988add89b2a90a0945ca282f8e5ce200"
+      },
+      {
+        "url": "https://www.admissions.hku.hk/apply/international-qualifications",
+        "contentHash": "sha256:ab5b369604e52262f629dd67902752830896fb14e31dd71ad630d55a8600dae0"
+      },
+      {
+        "url": "https://www.cbse.gov.in/examin~1/regularc.htm",
+        "contentHash": "sha256:d92333be227271a61b2872208f2d59749938d078651adfcc7dc9e81c9b37c61a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:427bc068fbbdc14a415523a192d46ec4ebc701ce1b5f8ee6d20450899d78e299",
+    "schoolYears": "sha256:427bc068fbbdc14a415523a192d46ec4ebc701ce1b5f8ee6d20450899d78e299",
+    "age": "sha256:427bc068fbbdc14a415523a192d46ec4ebc701ce1b5f8ee6d20450899d78e299",
+    "gpa": "sha256:427bc068fbbdc14a415523a192d46ec4ebc701ce1b5f8ee6d20450899d78e299",
+    "language": "sha256:427bc068fbbdc14a415523a192d46ec4ebc701ce1b5f8ee6d20450899d78e299"
+  }
+}

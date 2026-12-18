@@ -34,7 +34,7 @@ import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, p
 import { paintLanding } from './start/landing-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON, COUNTERSCALE_URL, COUNTERSCALE_SITE } from './lib/config.js';
 import { renderHome } from './today/home-view.js';
-import { HOME_KEY, homeSnapshot } from './today/home.js';
+import { HOME_KEY } from './today/home.js';
 import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
   togglePortfolioWorkStep, savePortfolioBrief, savePortfolioReview, updatePortfolioLearning } from './portfolio/portfolio.js';
 import { clearPortfolioDrafts } from './portfolio/portfolio-view.js';
@@ -190,6 +190,7 @@ function showScreen(name) {
   tabbar.show(name !== 'landing' && name !== 'auth');
   tabbar.sync();
   paintFirstPath(name, previous !== name);
+  if (name !== 'today') globalThis.__nerioWeekPreview?.discard();
   if (name === 'today' && previous !== name) requestAnimationFrame(() => { if (!todayScreen.hidden) window.scrollTo({ top: 0, behavior: 'instant' }); });
 }
 
@@ -729,13 +730,20 @@ function stepProgramsOf(step) {
     sourceUrl: details.programs[id]?.source?.url, conditions: details.conditions[id] ?? [] }));
 }
 
-// Последний вид Главной: home-early.js нарисует его при следующем открытии.
+// Короткий снимок только гостю. Не показываем прежний текст после точного
+// официального срока, даже если локальный календарный день не поменялся.
 function rememberHome(view) {
-  const shot = view && homeSnapshot(view, routeState.goals);
-  try {
-    if (shot) localStorage.setItem(HOME_KEY, JSON.stringify(shot));
-    else if (view) localStorage.removeItem(HOME_KEY);
-  } catch { /* приватный режим: покажем заготовку */ }
+  const preview = globalThis.__nerioWeekPreview;
+  if (!preview) return;
+  if (justLogged || account.state().user || signedBefore()) { preview.clear(); return; }
+  if (!view) {
+    if (['start', 'choose'].includes(todayBody.dataset.stage)) preview.clear();
+    return;
+  }
+  const until = Math.min(...routeState.goals
+    .map(id => programDeadlineInstant(programById(id)?.deadline))
+    .filter(stamp => stamp !== null && stamp > Date.now()));
+  preview.remember(view.preview, until);
 }
 
 function renderRouteView() {
@@ -815,7 +823,9 @@ function renderRouteView() {
         if (!next) return {ok:false,message:'Не сохранено: проверь текст. Своих вопросов — до 30.'};
         if (new TextEncoder().encode(exportState(next)).length > 500_000) return {ok:false,message:'Записей слишком много. Удали старые ответы в «Мои ответы».'};
         if (!saveRouteState(next, store)) return {ok:false,message:'Браузер не сохранил ответ. Освободи место или разреши локальное хранение.'};
+        const changedTrack = routeState.interview?.icuTrack !== next.interview?.icuTrack;
         routeState = next;
+        if (changedTrack) rebuildRoute();
         return {ok:true,message};
       },
       onSaveMaterialVersion(input) { return {...persistApplication(saveMaterialVersion(routeState,input,today),'Новая версия сохранена. Прежние версии остались.'),id:input.id}; },
@@ -825,7 +835,7 @@ function renderRouteView() {
       onSaveDecision(input) { const response=persistApplication(saveDecision(routeState,input,today),'Ответ и условия сохранены.');if(response.ok)rebuildRoute();return response; },
       onDecisionSaved(goalId,message) { routeStatus=message;applicationFocus=goalId;renderRouteView(); },
       onOfferCondition(goalId,id) { return persistApplication(toggleOfferCondition(routeState,goalId,id,today),'Отметка условия обновлена.'); },
-      onSaveRecommenders(next,message) { return persistPortfolio(next,message); },
+      onSaveRecommenders(next,message) { return persistWork(next,message); },
       onRemoveDecision(goalId) { return persistApplication(removeDecision(routeState,goalId),'Запись об ответе удалена.'); },
       onOpenApplication(goalId) { applicationFocus=goalId;if(location.hash==='#route/applications')renderRouteView();else location.hash='route/applications'; },
       onSaveEssayVersion(goalId,item,text) {
@@ -1358,9 +1368,15 @@ let essayAccount = null;
 function onAccount() {
   const state = account.state();
   const nextEssayAccount = state.user?.id ?? null;
-  if (essayAccount !== nextEssayAccount) clearEssayDrafts();
+  if (essayAccount !== nextEssayAccount) {
+    clearEssayDrafts();
+    globalThis.__nerioWeekPreview?.clear();
+  }
   essayAccount = nextEssayAccount;
-  if (justLogged || state.user || signedBefore()) clearOfflineWeek(localStorage);
+  if (justLogged || state.user || signedBefore()) {
+    clearOfflineWeek(localStorage);
+    globalThis.__nerioWeekPreview?.clear();
+  }
   tabbar.setUser(state.user);
   paintLogin(document, state, { known: accountKnown, hint: justLogged || signedBefore() });
   if (!authScreen.hidden) renderAuth();

@@ -1,0 +1,114 @@
+{
+  "id": "tunghai-international-scholarship",
+  "name": {
+    "ru": "Tunghai University: скидка на обучение по решению комиссии",
+    "orig": "Tunghai University — International Student Scholarship"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Сумму скидки на обучение комиссия назначает индивидуально и делит на два семестра. Лабораторные сборы, общежитие, интернет и страховка не покрыты. Продление зависит от успеваемости."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сумму скидки на обучение комиссия назначает индивидуально и делит на два семестра. Лабораторные сборы, общежитие, интернет и страховка не покрыты. Продление зависит от успеваемости.",
+      "evidence": "It does not cover miscellaneous fees, such as lab fees, dormitory fees, Internet fees, and student insurance."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отметь согласие участвовать в заявке на поступление. Отдельная форма не нужна. Получатели Taiwan Scholarship не участвуют.",
+      "evidence": "applicants do not need to complete a separate application form for this scholarship."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На осенний набор 2027 документы принимают с 27 января до 27 мая, 17:00 по тайваньскому времени. Это окно бакалавриата, а не подготовительного языкового курса.",
+      "evidence": "Application Period (Taiwan Standard Time) Fall Semester January 27 , 2027 ～ May 27 , 2027 The application deadline is 5:00 PM. based on Taiwan time."
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-27",
+    "closes": "2027-05-27",
+    "closesAt": "2027-05-27T17:00:00+08:00",
+    "closesEvidence": "Application Period (Taiwan Standard Time) Fall Semester January 27 , 2027 ～ May 27 , 2027 The application deadline is 5:00 PM. based on Taiwan time.",
+    "closesSource": "https://exam2.thu.edu.tw/EXAM/download.jsp?DOC=25&filename=116_regulations.pdf&title=Admission+for+International+Degree+Students+%28Fall+Semester%29%E7%B0%A1%E7%AB%A0",
+    "confidence": "confirmed",
+    "recurring": null
+  },
+  "applyUrl": "https://eng.thu.edu.tw/web/study/detail.php?scid=34&sid=94",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Tunghai University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:8a46718e9d6b5db1bb03ab578f99d236e05ff437011d7c580ac73589cd7c761f",
+    "age": "sha256:8a46718e9d6b5db1bb03ab578f99d236e05ff437011d7c580ac73589cd7c761f",
+    "gpa": "sha256:8a46718e9d6b5db1bb03ab578f99d236e05ff437011d7c580ac73589cd7c761f",
+    "language": "sha256:8a46718e9d6b5db1bb03ab578f99d236e05ff437011d7c580ac73589cd7c761f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://eng.thu.edu.tw/web/study/detail.php?scid=34&sid=94",
+    "pages": [
+      {
+        "url": "https://eng.thu.edu.tw/web/study/detail.php?scid=34&sid=94",
+        "contentHash": "sha256:0eb2efb41c7fc17ff54b4cd8e5535740e28b02f84ea143189ff1b808af576184"
+      },
+      {
+        "url": "https://exam2.thu.edu.tw/EXAM/download.jsp?DOC=25&filename=116_regulations.pdf&title=Admission+for+International+Degree+Students+%28Fall+Semester%29%E7%B0%A1%E7%AB%A0",
+        "contentHash": "sha256:16055ef6b7d87a26cac15c5bf6a04eca62613b6deabbcafaa218b2d5f71b2a86"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

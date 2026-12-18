@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { homeStage, homePlan, homeChoose, homeSnapshot } from '../js/today/home.js';
+import { homeStage, homePlan, homeChoose } from '../js/today/home.js';
 import { todayModel } from '../js/today/today-view.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -73,12 +73,6 @@ test('выбор программы: только открытые, сроки �
   assert.equal(homeChoose(profile, programs, '2035-01-01').rows.length, 0);
 });
 
-test('снимок Главной хранит срок и дело; без срока снимка нет', () => {
-  const view = plan({ goals: [goal('a', '2027-01-01')], steps: [step('1', 'a')] });
-  assert.deepEqual(homeSnapshot(view, ['a']), { v: 1, goals: ['a'], closes: '2027-01-01', line: 'a · подать до 1 января 2027', title: 'Дело 1', for: 'Для: a' });
-  assert.equal(homeSnapshot(plan({ goals: [], steps: [] }), []), null);
-});
-
 test('заготовка Главной рисуется до модулей: ключи и адреса те же', () => {
   const early = read('js/early.js');
   const paint = read('js/home-early.js');
@@ -90,6 +84,8 @@ test('заготовка Главной рисуется до модулей: к
   const modules = html.indexOf('rel="modulepreload"');
   for (const part of ['src="js/early.js"', 'src="js/theme.js"', 'rel="preload" href="js/home-early.js"']) assert.ok(html.indexOf(part) > 0 && html.indexOf(part) < modules, part);
   assert.doesNotMatch(paint, /innerHTML/);
+  assert.match(paint, /account\.user !== null/);
+  assert.match(paint, /shot\.state === state\(\)/);
 });
 
 test('переход из работы открывает её реальное дело и не меняет порядок общего плана',()=>{

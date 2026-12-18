@@ -38,6 +38,7 @@ NEGATIVE = re.compile(
     r"|\bdoes\s+not\s+(?:offer|require|conduct)"
     r"|\bdo\s+not\s+(?:offer|require|conduct)\s+(?:\w+\s+)?interviews?"
     r"|\bno\s+separate\b[^.]*interview"
+    r"|\bno\s+(?:(?:admission|admissions|selection|personal|formal)\s+)?interviews?\b"
     r"|\breserved\s+for\s+(?:U\.?S\.?|United\s+States)\s+citizens"
     r"|\binterview\s+sessions?\b"  # день открытых дверей, а не отбор
     r"|без\s+собеседовани"
@@ -48,8 +49,11 @@ NEGATIVE = re.compile(
 
 # «Not required» — тоже нет, если рядом не сказано, что собеседование
 # всё же предлагают по желанию («recommended but not required»).
-NOT_REQUIRED = re.compile(r"\bnot\s+required\b", re.I)
-OPTIONAL = re.compile(r"\boptional\b|\brecommended\b|\bencouraged\b|\bmajority\b", re.I)
+NOT_REQUIRED = re.compile(r"\bnot\s+(?:required|mandatory|compulsory)\b", re.I)
+OPTIONAL = re.compile(
+    r"\boptional\b|\brecommended\b|\bencouraged\b|\bmajority\b|\bmay\s+(?:be invited|be conducted|invite|conduct)\b",
+    re.I,
+)
 
 # Стороннее интервью для проверки английского — не собеседование программы.
 THIRD_PARTY = re.compile(
@@ -93,6 +97,13 @@ def is_interview_condition(condition: dict) -> bool:
     return True
 
 
+def interview_track(evidence: str) -> str | None:
+    """Тип только когда цитата сама требует именно его."""
+    if re.search(r"\btype\s+B\s+applicants\s+must\s+be\s+interviewed\b|\binterview\s*\(only\s+for\s+type\s+B\)", evidence, re.I):
+        return "B"
+    return None
+
+
 def is_topic_condition(condition: dict) -> bool:
     return is_interview_condition(condition) and bool(TOPIC.search(condition["evidence"]))
 
@@ -114,11 +125,13 @@ def detect(program: dict) -> dict | None:
     found = [item for item in found
              if not (item[2]["evidence"].strip() in seen or seen.add(item[2]["evidence"].strip()))]
     source = program.get("source") or {}
+    type_b = program.get("id") == "icu-japan" and any(interview_track(item[2]["evidence"]) == "B" for item in found)
     pick = lambda condition: {"evidence": condition["evidence"].strip(), "ru": condition.get("ru") or ""}
     return {
         "quotes": [pick(condition) for _, _, condition in found[:MAX_QUOTES]],
         "topics": [pick(condition) for _, _, condition in sorted(found, key=lambda item: item[1])
                    if TOPIC.search(condition["evidence"])],
+        **({"requiredTrack": "B"} if type_b else {}),
         "url": source.get("url"),
         "lastVerified": source.get("lastVerified"),
     }

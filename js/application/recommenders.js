@@ -43,7 +43,7 @@ const NOT_REQUIRED = /не\s+требуются|не\s+используются|
 const EXTRA_OPTIONAL = /(?:вторую|третью|ещё\s+одну)[^.;]{0,40}(?:по\s+желанию|можно)/i;
 const CONDITIONAL = /только\s+(?:при|для|если)|для\s+стипендии|если\s+потребуется|может\s+(?:её\s+|ее\s+)?(?:потребовать|запросить)|некоторые\s+направления|для\s+отдельных\s+программ|для\s+school\s+of|для\s+пути\s+без|отдельным\s+абитуриентам/i;
 const OPTIONAL = /по\s+желанию|необязательн|не\s+обязательн|на\s+выбор|если\s+есть|при\s+наличии|если\s+применимо|добровольно|может\s+дополнительно|можно\s+добавить|дополнительн\S*\s+рекомендаци|прочие\s+документы/i;
-const QUOTE_MENTIONS = /recommend|referee|reference|teacher\s+evaluation|推荐|推薦/i;
+const QUOTE_MENTIONS = /recommend|referee|reference|teacher\s+evaluation|推荐|推薦|추천서|рекомендательн/i;
 
 const NUMBERS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5 };
 const NOUN = String.raw`(?:letters?\s+of\s+(?:recommendation|reference)|(?:recommendation|reference)\s+letters?|teacher\s+evaluations?|recommendations?|references?|referees?|recommenders?)\b`;
@@ -134,6 +134,60 @@ export function detectRecommendations(program) {
   // Common App и UCAS — сами онлайн-системы; третий способ к ним не добавляем.
   if (channels.includes('commonapp') || channels.includes('ucas')) channels = channels.filter(code => code !== 'portal');
   return { need, count, items, channels };
+}
+
+// Для блокировки подачи мало того, что вуз где-то перечислил письма:
+// конкретная цитата должна привязать их к отправке заявки.
+const WITH_FILING = /\b(?:before\s+(?:(?:the\s+applicant|you)\s+)?(?:submitting|submit)\s+(?:(?:the|your|an)\s+)?application|(?:as\s+part\s+of|along\s+with|with)\s+(?:the|your)\s+(?:completed\s+)?application|cannot\s+submit[^.;]{0,65}\buntil)\b/iu;
+const SEPARATE = /\b(?:after\s+submi\w*|on\s+request|if\s+requested|optional|not\s+required|may\s+(?:include|submit|attach|send))\b/iu;
+
+// Для недельного курса одного пересказа мало: берём только цитаты,
+// пропущенные сборкой из утверждённых условий самой программы.
+const REFEREE_EMAIL_ONLY = /\bonly required to provide their referee's email address in the online application form\.[^.!?]*\bno need to upload or submit the recommendation letter\b/iu;
+const SCHOOL_UCAS_REFERENCE = /link your application to your school\/college so that they can provide support, including adding your reference/iu;
+
+export function recommendationCourse(conditions, state, goalId) {
+  const proof = (conditions ?? []).map(condition => condition.recommendationEvidence ?? '');
+  if (proof.some(evidence => REFEREE_EMAIL_ONLY.test(evidence))) return {
+    need: 'required', beforeFiling: true, mode: 'referee-contact', label: 'Контакт рекомендателя',
+    timing: 'В заявке нужен email рекомендателя. Самостоятельно загружать или отправлять письмо на этапе подачи не нужно.',
+    modules: [
+      { id: 'ask', title: 'Согласуй email рекомендателя', minutes: 10,
+        hint: 'Попроси разрешение указать рабочий адрес, объясни, для какой стипендии подаёшься. Не заказывай письмо для загрузки.' },
+      { id: 'status', title: 'Сверь email рекомендателя в заявке', minutes: 10,
+        hint: 'Перенеси согласованный адрес в форму и проверь написание. Если организатор обратится к рекомендателю, он сообщит, что дальше делать.' },
+    ],
+  };
+  if (proof.some(evidence => SCHOOL_UCAS_REFERENCE.test(evidence))) return {
+    need: 'conditional', beforeFiling: false, mode: 'school-reference', label: 'Рекомендация через школу в UCAS',
+    timing: 'Если школа сопровождает заявку, она добавит рекомендацию. При самостоятельной подаче проверь порядок у UCAS; отдельный срок рекомендации не назван.',
+    modules: [{ id: 'ask', title: 'Уточни у школы, как добавить рекомендацию в UCAS', minutes: 15,
+      hint: 'Если школа сопровождает заявку, попроси код школы (buzzword), затем сообщи учителю выбранные курсы и свой срок подачи. Если подаёшься сам, сверь порядок назначения рекомендателя в UCAS.' }],
+  };
+  const found = detectRecommendations({ textConditions: (conditions ?? [])
+    .filter(({ recommendationEvidence }) => typeof recommendationEvidence === 'string' && QUOTE_MENTIONS.test(recommendationEvidence))
+    .map(condition => ({ ...condition, evidence: condition.recommendationEvidence })) });
+  if (!found || found.need === 'notRequired') return null;
+  const people = recommendersOf(state).people.flatMap(person => person.goals.filter(goal => goal.goalId === goalId));
+  const anyAsked = people.some(({ status }) => status !== 'planned');
+  const enough = found.count && found.count.mod !== 'upTo'
+    && people.filter(({ status }) => status === 'sent').length >= found.count.n;
+  const requirement = found.items.find(({ need }) => need === found.need)?.ru;
+  const choose = found.need === 'required' ? 'Выбери рекомендателя и попроси письмо'
+    : 'Реши, нужна ли тебе рекомендация';
+  const modules = [
+    { id: 'ask', title: choose, minutes: 15, skip: anyAsked || enough,
+      hint: `${requirement} Если программа оставляет выбор, попроси человека, который видел твою работу и сможет привести пример.` },
+    { id: 'brief', title: 'Передай учителю памятку для рекомендации', minutes: 20, skip: enough,
+      hint: 'Если письмо нужно тебе, передай ссылку на программу, срок и способ отправки, два конкретных примера твоей работы. Не пиши письмо от имени учителя.' },
+    { id: 'status', title: 'Проверь, дошла ли рекомендация', minutes: 10, skip: enough,
+      hint: 'Если ты просил письмо, сверь отправку в кабинете или у рекомендателя. Если ответа нет, напомни один раз и проверь, можно ли попросить другого человека.' },
+  ];
+  const timing = (conditions ?? []).find(({ kind, ru, recommendationEvidence }) => kind === 'steps'
+    && typeof ru === 'string' && /срок[^.]*рекомендац/iu.test(ru) && recommendationEvidence)?.ru;
+  const beforeFiling = found.need === 'required' && found.items.some(({ need, evidence }) =>
+    need === 'required' && WITH_FILING.test(evidence) && !SEPARATE.test(evidence));
+  return { need: found.need, beforeFiling, modules, timing, chosen: people.length > 0 };
 }
 
 export function countLine(count) {

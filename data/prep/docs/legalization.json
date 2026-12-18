@@ -10,5 +10,83 @@
     "quote": "Official High School Diploma or Certificate of (Expected) Graduation",
     "lastVerified": "2026-12-18",
     "contentHash": "sha256:2bd964c8da47c4abaeae0b111a3b0c70c3059ea96b60c7c32a67d7a27baed29f"
+  },
+  "countryServices": {
+    "TJ": {
+      "note": "Если вуз принимает апостиль на школьную бумагу из Таджикистана, сверь общий порядок в консульском управлении МИД.",
+      "wait": {
+        "min": 5,
+        "max": 7,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://consular.tj/pages/apostille/",
+        "quote": "Бо тартиби умумӣ: - аз 5 то 7 рӯзи корӣ.",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:1a9a77561feb64176cd6bbd87c8b69f5845715fca1cfdd87a714650c2d29a0e4",
+        "snapshot": "tj-apostille.txt",
+        "origin": "web"
+      }
+    },
+    "UZ": {
+      "note": "Если вуз принимает апостиль на школьную бумагу из Узбекистана, проверь услугу на my.gov.uz. Обычный срок 2 дня, до 10 при дополнительной проверке.",
+      "wait": {
+        "min": 2,
+        "max": 10,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://my.gov.uz/ru/service/543",
+        "quote": "в течение 2 рабочих дней (при необходимости - в течение 10 рабочих дней)",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:af43d8c49e0bfca474eb70d517a5ee804d245cf092e8d54d15fdbead7570d956",
+        "snapshot": "uz-apostille.txt",
+        "origin": "web"
+      }
+    },
+    "KZ": {
+      "note": "Если вуз принимает апостиль на школьный документ из Казахстана, проверь услугу eGov для документов организаций образования.",
+      "wait": {
+        "min": 15,
+        "max": 15,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://beta.egov.kz/services/3068?lang=ru",
+        "quote": "15 рабочих дней - документы организаций начального, основного, общего среднего, технического и профессионального, послесреднего образования",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:e659a7a4110ca4c1fccb0916600a2a8eea47a27112c4bfe3b2578014db7c4c35",
+        "snapshot": "kz-apostille-beta.txt",
+        "origin": "web"
+      }
+    },
+    "KG": {
+      "note": "Если вуз принимает электронный апостиль Кыргызстана, сверь вид бумаги и срок на портале Минюста. Два рабочих дня — один из вариантов после приёма заявления.",
+      "wait": {
+        "min": 2,
+        "max": 2,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://apostille.minjust.gov.kg/ru/faq",
+        "quote": "Срок считается в рабочих часах или днях с момента, как заявление примут в работу. Срок Стоимость 2 дня",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:4aa8b1448af0ce72a08c41dcd43c2c80d56157ac2e169551f1a3760ff25c3fe6",
+        "snapshot": "kg-apostille-live.txt",
+        "origin": "manual"
+      }
+    },
+    "TM": {
+      "note": "Если для школьной бумаги из Туркменистана требуется консульская легализация, сверь порядок МИД Туркменистана. Не заказывай апостиль или нотариальную копию по умолчанию.",
+      "wait": null,
+      "source": {
+        "url": "https://www.mfa.gov.tm/ru/articles/57",
+        "quote": "Исключение составляют документы об образовании образца, установленного для использования за границей, которые легализуются в ОКС МИД Туркменистана в подлинниках",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:eca45f8d2c223780b7b505492887281e035fffac97ce232deb19fe0785d0be2e",
+        "snapshot": "tm-legalization.txt",
+        "origin": "web"
+      }
+    }
   }
 }

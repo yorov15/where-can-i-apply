@@ -1,0 +1,109 @@
+{
+  "id": "uajy-bima",
+  "name": {
+    "ru": "Атма Джая, Джокьякарта: стипендия BIMA",
+    "orig": "Universitas Atma Jaya Yogyakarta — BIMA Scholarship"
+  },
+  "hostCountry": "ID",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business",
+    "engineering",
+    "social"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "BIMA освобождает от платы за восемь семестров. Перелёт, жильё, питание и оформление права на пребывание оплачивает студент."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "ID"
+      ],
+      "evidence": "designed for foreign students only"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A High school graduate on the academic year of 2027/2028 or before that period"
+    },
+    "age": {
+      "max": 21,
+      "asOf": "2027-08-01",
+      "evidence": "The candidate should be 21 years old on August 1, 2027, at maximum"
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрыты вступительная, фиксированная и переменная части платы за обучение на восемь семестров.",
+      "evidence": "Tuition fee waiver (entry, fixed & variable) for 8 semesters"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Выбери из шести англоязычных программ: учёт, менеджмент, гражданское строительство, промышленная инженерия, коммуникации, право.",
+      "evidence": "All study programs are conducted in English."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для визы понадобится выписка родителя или опекуна, подтверждающая наличие 2 000 долларов.",
+      "evidence": "bank statement stating that they have US$2,000 as a requirement for visa application"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай документы с 15 ноября 2026 года по 11 апреля 2027 года. Дальше предусмотрены тест по английскому и собеседование.",
+      "evidence": "Submission 15 November 2026 - 11 April 2027"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-15",
+    "closes": "2027-04-11",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://kaa.uajy.ac.id/en/scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Universitas Atma Jaya Yogyakarta"
+    }
+  },
+  "source": {
+    "url": "https://kaa.uajy.ac.id/en/scholarship",
+    "pages": [
+      {
+        "url": "https://kaa.uajy.ac.id/en/scholarship",
+        "contentHash": "sha256:9a60646519c1e2f54c5972ede74ca1afa8f0e2750c4580612ef7ff2c371b6d5a"
+      },
+      {
+        "url": "https://cms-kaa.uajy.ac.id/iframe/8",
+        "contentHash": "sha256:0a0d6e085a9b69191a60697ff40ac540f389a66b3421415f3fd15197f4bee3bb"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:f988809fbe8c19de9d0f8ff24c848677567287477f0d06912a94cab0f1ec680e",
+    "schoolYears": "sha256:f988809fbe8c19de9d0f8ff24c848677567287477f0d06912a94cab0f1ec680e",
+    "gpa": "sha256:f988809fbe8c19de9d0f8ff24c848677567287477f0d06912a94cab0f1ec680e",
+    "language": "sha256:f988809fbe8c19de9d0f8ff24c848677567287477f0d06912a94cab0f1ec680e"
+  },
+  "status": "published"
+}

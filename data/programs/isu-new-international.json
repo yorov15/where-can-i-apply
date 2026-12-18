@@ -1,0 +1,105 @@
+{
+  "id": "isu-new-international",
+  "name": {
+    "ru": "I-Shou University: поддержка первого года и общежития",
+    "orig": "I-Shou University — Scholarships for New International Students"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "На обычном бакалавриате пакет может покрыть до полной платы за обучение и обязательных сборов за первый год плюс NT$20 000 на общежитие в кампусе. Комиссия распределяет помощь на два семестра."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На обычном бакалавриате пакет может покрыть до полной платы за обучение и обязательных сборов за первый год плюс NT$20 000 на общежитие в кампусе. Комиссия распределяет помощь на два семестра.",
+      "evidence": "Full tuition and required fees for the first academic year NT$20,000 on-campus accommodation subsidy"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай форму стипендии и подтверждающие документы. Специальные программы в этот конкурс не входят.",
+      "evidence": "Submit a complete scholarship application with supporting documents."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://international.isu.edu.tw/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "I-Shou University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:bd18c8f5cf24398b8134902670ebd9715d9f7f2b3495a2b50274c39908056ae3",
+    "age": "sha256:bd18c8f5cf24398b8134902670ebd9715d9f7f2b3495a2b50274c39908056ae3",
+    "gpa": "sha256:bd18c8f5cf24398b8134902670ebd9715d9f7f2b3495a2b50274c39908056ae3",
+    "language": "sha256:bd18c8f5cf24398b8134902670ebd9715d9f7f2b3495a2b50274c39908056ae3"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://international.isu.edu.tw/scholarships/",
+    "pages": [
+      {
+        "url": "https://international.isu.edu.tw/scholarships/",
+        "contentHash": "sha256:33cd52951513d103a2628afd33f57901d3d7e4953d190248709e9344d4b6d658"
+      },
+      {
+        "url": "https://international.isu.edu.tw/FAQ/",
+        "contentHash": "sha256:50781b94d1f61c008fd6473bd84792af41a385380dc055aee69b576b4d715d89"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

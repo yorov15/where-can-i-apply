@@ -1,5 +1,6 @@
 import json
 import unittest
+from pathlib import Path
 
 from tools.build import (
     MAX_CONDITIONS_WIRE_BYTES,
@@ -409,6 +410,34 @@ class TestDetails(unittest.TestCase):
 
     def test_details_limit_is_larger_than_index_limit(self):
         self.assertGreater(MAX_DETAILS_WIRE_BYTES, MAX_INDEX_WIRE_BYTES)
+
+    def test_admission_course_proof_is_carried_only_for_official_positive_conditions(self):
+        steps = [
+            {"kind": "documents", "ru": "Письмо от учителя.",
+             "evidence": "One letter of recommendation from a teacher."},
+            {"kind": "steps", "ru": "Рекомендация посольства.",
+             "evidence": "Apply by embassy recommendation."},
+            {"kind": "steps", "ru": "Кого-то зовут на собеседование.",
+             "evidence": "Shortlisted applicants may be invited for an interview."},
+            {"kind": "steps", "ru": "Собеседования нет.",
+             "evidence": "There are no admission interviews."},
+        ]
+        packed = conditions_entry({"textConditions": steps})["textConditions"]
+        self.assertEqual(packed[0]["recommendationEvidence"], steps[0]["evidence"])
+        self.assertNotIn("recommendationEvidence", packed[1])
+        self.assertEqual(packed[2]["interviewEvidence"], steps[2]["evidence"])
+        self.assertNotIn("interviewEvidence", packed[3])
+
+    def test_scoped_admission_course_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        def packed(id):
+            program = json.loads((root / "data/programs" / f"{id}.json").read_text(encoding="utf-8"))
+            return conditions_entry(program)["textConditions"]
+        self.assertTrue(any(row.get("interviewTrack") == "B" and "Type B" in row["interviewEvidence"] for row in packed("icu-japan")))
+        self.assertTrue(any("email address" in row.get("recommendationEvidence", "") for row in packed("brunei-bdgs")))
+        self.assertTrue(any("link your application to your school/college" in row.get("recommendationEvidence", "") for row in packed("birmingham")))
+        weak = conditions_entry({"textConditions": [{"kind": "documents", "evidence": "adding your reference"}]})
+        self.assertNotIn("recommendationEvidence", weak["textConditions"][0])
 
     def test_details_carry_no_conditions(self):
         """Условия уехали в отдельный файл: в общих деталях их быть не должно,

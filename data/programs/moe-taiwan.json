@@ -21,15 +21,15 @@
   },
   "eligibility": {
     "citizenship": {
-      "allow": "*",
+      "notMeasured": true,
       "evidence": "Each applicant shall be a foreign national who has a graduation certificate or diploma from a secondary school or post-secondary educational institution"
     },
     "schoolCountry": {
       "noLimit": true,
       "evidence": null,
       "checkedBy": "assistant",
-      "checkedAt": "2026-10-01",
-      "note": "Страна школы не ограничена: стипендия открыта иностранцам независимо от страны обучения; для граждан Таджикистана подача идёт через представительство в Анкаре."
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных страницах общих правил нет ограничения по стране школы. Это не подтверждение квоты представительства для конкретного гражданства."
     },
     "schoolYears": {
       "notMeasured": true,
@@ -92,14 +92,14 @@
       "kind": "money"
     },
     {
-      "ru": "Заявку подают не в министерство, а в представительство Тайваня, ответственное за граждан страны подачи. Для граждан Таджикистана это представительство в Анкаре (в его зоне — Казахстан, Узбекистан, Туркменистан, Кыргызстан, Таджикистан, Грузия).",
-      "evidence": "Applicants shall lodge their application at the representative office in their country of nationality or that is also responsible for handling applications from citizens of the applicant's country.",
+      "ru": "Для Казахстана, Кыргызстана, Узбекистана, Таджикистана и Туркменистана портал указывает представительство в Анкаре. Это зона обслуживания, а не подтверждение квоты. На 18 декабря 2026 окно онлайн-подачи в Анкаре не объявлено.",
+      "evidence": "Taipei Economic and Cultural Mission in Ankara: Cyprus, Türkiye, Georgia, Kazakhstan, Kyrgyzstan, Uzbekistan, Tajikistan, Turkmenistan, Cyprus(N) not available not available",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Срок подачи: с 1 февраля по 31 марта каждый год. Сначала нужно самостоятельно поступить в тайваньский вуз в тот же срок, затем подать на стипендию.",
-      "evidence": "In principle, the application period is from February 1 to March 31 each year.",
+      "ru": "Обычно ориентир на подачу: февраль–март. Действует только срок, который объявило ответственное представительство для твоего гражданства; даты на 2027 год для этих стран не подтверждены.",
+      "evidence": "The actual application period for each local representative office will, however, be the period announced in its publicly available guidelines.",
       "field": null,
       "kind": "steps"
     },
@@ -157,12 +157,24 @@
       "doc": "recommendation",
       "docVariant": "moe-taiwan-12",
       "docTitle": "Попросить рекомендательное письмо"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай две отдельные заявки: в представительство на стипендию и прямо в университет на поступление. Подтверждение отправки документов в вуз не означает зачисление.",
+      "evidence": "Scholarship applications must be submitted to a Republic of China (ROC) overseas mission and applicants must apply separately to a university or college in Taiwan for admission."
+    },
+    {
+      "kind": "note",
+      "field": "citizenship",
+      "ru": "Объявление Анкары за 2026 год прямо адресовано турецким студентам. Не используй его как подтверждение отбора для граждан стран Центральной Азии на 2027 год.",
+      "evidence": "The Ministry of Education (MOE) Taiwan Scholarship Program encourages outstanding Turkish students undertaking undergraduate and postgraduate studies in Taiwan."
     }
   ],
   "deadline": {
-    "opens": "2027-02-01",
-    "closes": "2027-03-31",
-    "recurring": "annual",
+    "opens": null,
+    "closes": null,
+    "recurring": null,
     "confidence": "expected"
   },
   "applyUrl": "https://taiwanscholarship.moe.gov.tw/Apply",
@@ -182,8 +194,8 @@
         "contentHash": "sha256:a7963b1927fb850613fdaa2798f25e967d70903ca2bb16823d2dbf1780456cc3"
       },
       {
-        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?lan=E&id=20492",
-        "contentHash": "sha256:68aa799e6f954bb35395284ae4857b5ad2d3ef0be23ddbcfb60163c3fc40d3e3"
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20492&lan=E",
+        "contentHash": "sha256:69f0e2a312fe7b4af54f085ce677db5ce4dbd054457bfdb5e9d7a21057df73f9"
       },
       {
         "url": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
@@ -196,9 +208,13 @@
       {
         "url": "https://www.roc-taiwan.org/tr_tr/post/4666.html",
         "contentHash": "sha256:37817e977ecf4a38991593dd9740c6c407c4dc37bdee09c6997145c1992ab6e5"
+      },
+      {
+        "url": "https://taiwanscholarship.moe.gov.tw/Apply/Enroll/AvailabilityStatus",
+        "contentHash": "sha256:7c4086b519f1691b0f798e5980d36242faebd0b0f76df15d25d5b357f2debeeb"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-18",
     "humanChecked": false
   }
 }

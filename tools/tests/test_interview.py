@@ -36,6 +36,8 @@ class InterviewRule(unittest.TestCase):
                      'Bates College Admission does not require interviews as part of our application review process.',
                      'Williams does not conduct interviews with prospective students',
                      'Interview not required.',
+                     'There are no admissions interviews.',
+                     'Interview is not mandatory.',
                      'There is no separate application or interview required; the committee considers all students.',
                      'Due to limited availability, interviews are reserved for United States citizens or permanent residents only.',
                      'a fee waiver code at an exhibition, seminar or interview session that you have attended']:

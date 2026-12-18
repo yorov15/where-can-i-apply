@@ -1,0 +1,96 @@
+{
+  "id": "uii-future-global-leaders",
+  "name": {
+    "ru": "Исламский университет Индонезии: Future Global Leaders",
+    "orig": "Universitas Islam Indonesia — Future Global Leaders Scholarship (Regular Scheme)"
+  },
+  "hostCountry": "ID",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Университет ежегодно проводит конкурс. Обучение оплачивают посеместрово; денежные выплаты и продление зависят от оценок. Даты нового набора не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "ID"
+      ],
+      "evidence": "citizens of countries other than Indonesia ( non-Indonesian citizens )"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Must have completed secondary education, senior high school, vocational school, or an equivalent institution."
+    },
+    "age": {
+      "max": 23,
+      "evidence": "Maximum age of 23 years at the time of application."
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Освобождают от регистрационного сбора и платы за обучение. Денежные выплаты на жизнь и жильё зависят от среднего балла уже в университете.",
+      "evidence": "Registration Fee Waived Once 2 Tuition Fee Waived Per Semester"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для выплат нужен средний балл не ниже 2,75 из 4. Каждый год подавай отчёт для продления.",
+      "evidence": "To be eligible for the scholarship allowance, students must have a minimum GPA of 2.75 on a 4.00 scale."
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "На момент подачи должно быть не больше 23 лет.",
+      "evidence": "Maximum age of 23 years at the time of application."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://pmb.uii.ac.id/international/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Universitas Islam Indonesia"
+    }
+  },
+  "source": {
+    "url": "https://pmb.uii.ac.id/international/scholarships/",
+    "pages": [
+      {
+        "url": "https://pmb.uii.ac.id/international/scholarships/",
+        "contentHash": "sha256:86f283f01a0e1540c75c7e4188b0077aa28e0b62b8bc4d86b6d7771024478623"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:e23e469092710605a95456ee141043bc51e03f97bee7a3cf01bdf573e7aa322c",
+    "schoolYears": "sha256:e23e469092710605a95456ee141043bc51e03f97bee7a3cf01bdf573e7aa322c",
+    "gpa": "sha256:e23e469092710605a95456ee141043bc51e03f97bee7a3cf01bdf573e7aa322c",
+    "language": "sha256:e23e469092710605a95456ee141043bc51e03f97bee7a3cf01bdf573e7aa322c"
+  },
+  "status": "published"
+}

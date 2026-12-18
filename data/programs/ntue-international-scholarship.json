@@ -1,0 +1,101 @@
+{
+  "id": "ntue-international-scholarship",
+  "name": {
+    "ru": "National Taipei University of Education: ежемесячная выплата с обязательной практикой",
+    "orig": "National Taipei University of Education — International Student Scholarship"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Выплата для бакалавра составляет NT$4 000–6 000 в месяц в течение одного учебного года. Нужно выполнить не менее 72 часов порученной вузом работы или общественной практики за учебный год."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Выплата для бакалавра составляет NT$4 000–6 000 в месяц в течение одного учебного года. Нужно выполнить не менее 72 часов порученной вузом работы или общественной практики за учебный год.",
+      "evidence": "Undergraduate NT$4,000-6,000 September-August (One academic year)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "При подаче электронной заявки на поступление выбери Yes в разделе о стипендии. Результат объявят вместе с решением о приёме.",
+      "evidence": "Select \"Yes\" in the scholarship section."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oia.ntue.edu.tw/p/412-1066-5100.php?Lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National Taipei University of Education"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:22d8317447b41c93a6647ca55509f1790916da134ff0cc654765a112ab6782df",
+    "age": "sha256:22d8317447b41c93a6647ca55509f1790916da134ff0cc654765a112ab6782df",
+    "gpa": "sha256:22d8317447b41c93a6647ca55509f1790916da134ff0cc654765a112ab6782df",
+    "language": "sha256:22d8317447b41c93a6647ca55509f1790916da134ff0cc654765a112ab6782df"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oia.ntue.edu.tw/p/412-1066-5100.php?Lang=en",
+    "pages": [
+      {
+        "url": "https://oia.ntue.edu.tw/p/412-1066-5100.php?Lang=en",
+        "contentHash": "sha256:5288e07c9fd85d710929cd8a1123f37f4e9cc80aca168499e532450eec74bab5"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,151 @@
+{
+  "id": "caltech",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "blocked",
+    "note": "Caltech допускает проверку грамматики и орфографии готового текста, но не создание плана, черновика или перевод эссе с ИИ. Проверка у Nero выключена.",
+    "source": {
+      "url": "https://www.admissions.caltech.edu/apply/first-year-applicants/supplemental-application-essays/ethical-use-of-ai-guidelines-for-fall-applicants",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:85d183f9f275dbbac697bb5c85d5794771836465a0406a9f904d440ab8ace61e",
+      "contentHash": "sha256:e72c558b85044a9d78399ab367238eee42b461161124d3dec921dd8aa0e84f32",
+      "snapshot": "raw/essays/2026-12-18/caltech-w8-policy.txt",
+      "quotes": [
+        "AI generated content to outline or draft",
+        "Translating an essay",
+        "review grammar and spelling of your completed essays"
+      ]
+    }
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Caltech · первый курс, осень 2027",
+    "source": {
+      "url": "https://www.admissions.caltech.edu/apply/first-year-applicants/supplemental-application-essays",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:68309eeb0b84b35173e9eea713a21d2ec16a170d855b1a6a37ad6428b9de2bf3",
+      "contentHash": "sha256:68f5acfbf87deb3c580604961f21c8f9785684f726a1e842a0d8c784747efeb2",
+      "snapshot": "raw/essays/2026-12-18/caltech-w8-cycle.txt",
+      "quotes": [
+        "Fall 2027"
+      ]
+    },
+    "count": 5
+  },
+  "essays": [
+    {
+      "id": "stem-interests",
+      "title": "Обязательное эссе о направлении STEM",
+      "prompt": null,
+      "requirements": [
+        "Назови одну или две области и объясни, почему выбрал именно их. Выбор в эссе не обязывает идти на эту специальность."
+      ],
+      "source": {
+        "url": "https://www.admissions.caltech.edu/apply/first-year-applicants/supplemental-application-essays",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:68309eeb0b84b35173e9eea713a21d2ec16a170d855b1a6a37ad6428b9de2bf3",
+        "contentHash": "sha256:aab3c8a9a03e3571384c4b8d78aefada50057588d5d046cd4b4fd0e4bbce4836",
+        "snapshot": "raw/essays/2026-12-18/caltech-w8-stem-interests.txt",
+        "quotes": [
+          "area of interest",
+          "150 / Max: 200 words"
+        ]
+      },
+      "excerpt": "area of interest",
+      "words": {
+        "min": 150,
+        "max": 200
+      }
+    },
+    {
+      "id": "scholarly-character",
+      "title": "Обязательный выбор одного вопроса Scholarly Character",
+      "prompt": null,
+      "requirements": [
+        "Один ответ из двух: про совместное обучение или про ход работы над задачей. Проверь полную формулировку на странице Caltech."
+      ],
+      "source": {
+        "url": "https://www.admissions.caltech.edu/apply/first-year-applicants/supplemental-application-essays",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:68309eeb0b84b35173e9eea713a21d2ec16a170d855b1a6a37ad6428b9de2bf3",
+        "contentHash": "sha256:bf73e5b1929ca2c857655e78b17d50669b5bde4699a5be3a8ea72f381c3f4182",
+        "snapshot": "raw/essays/2026-12-18/caltech-w8-scholarly-character.txt",
+        "quotes": [
+          "Scholarly Character",
+          "Max: 200 words"
+        ]
+      },
+      "guidanceOnly": true,
+      "words": {
+        "max": 200
+      }
+    },
+    {
+      "id": "scientific-drive",
+      "title": "Два обязательных ответа Scientific Drive",
+      "prompt": null,
+      "requirements": [
+        "Выбери два из трёх направлений: увлечённое изучение темы, длительная работа над вопросом или создание чего-либо. Предел относится к каждому ответу отдельно."
+      ],
+      "source": {
+        "url": "https://www.admissions.caltech.edu/apply/first-year-applicants/supplemental-application-essays",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:68309eeb0b84b35173e9eea713a21d2ec16a170d855b1a6a37ad6428b9de2bf3",
+        "contentHash": "sha256:5c71dfe53211d515dd076b9addc3cefcbfd458fbed05053b79230f1636fa89bd",
+        "snapshot": "raw/essays/2026-12-18/caltech-w8-scientific-drive.txt",
+        "quotes": [
+          "Scientific Drive",
+          "Two Essays",
+          "Max: 200 words"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    },
+    {
+      "id": "fun",
+      "title": "Обязательный ответ Fun Question",
+      "prompt": null,
+      "requirements": [
+        "Напиши, что тебе хотелось бы делать, показать, начать или привнести в сообщество Caltech."
+      ],
+      "source": {
+        "url": "https://www.admissions.caltech.edu/apply/first-year-applicants/supplemental-application-essays",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:68309eeb0b84b35173e9eea713a21d2ec16a170d855b1a6a37ad6428b9de2bf3",
+        "contentHash": "sha256:6e0efe52efc1a049eda4baff1d8f22f513b230a00ae65677c333abd4f008e813",
+        "snapshot": "raw/essays/2026-12-18/caltech-w8-fun.txt",
+        "quotes": [
+          "100 / Max: 150 words"
+        ]
+      },
+      "guidanceOnly": true,
+      "words": {
+        "min": 100,
+        "max": 150
+      }
+    },
+    {
+      "id": "extra",
+      "title": "Дополнительный академический контекст · необязательно",
+      "prompt": null,
+      "requirements": [
+        "Это отдельное необязательное поле, не один из обязательных ответов."
+      ],
+      "source": {
+        "url": "https://www.admissions.caltech.edu/apply/first-year-applicants/supplemental-application-essays",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:68309eeb0b84b35173e9eea713a21d2ec16a170d855b1a6a37ad6428b9de2bf3",
+        "contentHash": "sha256:99115875ec88c05b11ac66788a27cfe5c17834eaa84248f8c1fb2b0119134203",
+        "snapshot": "raw/essays/2026-12-18/caltech-w8-extra.txt",
+        "quotes": [
+          "Optional Academic Short Answer"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    }
+  ]
+}

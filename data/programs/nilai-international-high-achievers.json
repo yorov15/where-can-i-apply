@@ -1,0 +1,91 @@
+{
+  "id": "nilai-international-high-achievers",
+  "name": {
+    "ru": "Nilai University: High Achievers Scholarship",
+    "orig": "Nilai University — High Achievers Scholarship for international students"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка на 50% платы за обучение. Продление на следующий семестр зависит от среднего балла и посещаемости."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International Students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicable for Foundation, Diploma, Bachelor Degree and Master's programmes only"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Оплачивается половина стоимости обучения, а не жильё или другие расходы.",
+      "evidence": "50% tuition fees waiver"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Среди перечисленных путей: A-Level AAB, диплом IB с 40 баллами либо указанный университетом результат национального экзамена. Не пересчитывай свой аттестат в шкалу из 4 самостоятельно.",
+      "evidence": "International Baccalaureate 40 (out of 45) points National Examination Grade 12 CGPA 3.50 (Out of 4.0)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Чтобы сохранить скидку, нужен средний балл не ниже 3,50 каждый семестр и требуемая посещаемость.",
+      "evidence": "Require maintenance of CGPA ≥3.50 every semester"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.nilai.edu.my/scholarships/international-students",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Nilai University"
+    }
+  },
+  "source": {
+    "url": "https://www.nilai.edu.my/scholarships/international-students",
+    "pages": [
+      {
+        "url": "https://www.nilai.edu.my/scholarships/international-students",
+        "contentHash": "sha256:27295a3b06166930cfa3a5d11d74f071cd06d4cb9acd332b9d62757b17785000"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c633cb1c2c045da015789f3fe21e59354c9cd6510c955c9e7ce084d3cb083d77",
+    "schoolYears": "sha256:c633cb1c2c045da015789f3fe21e59354c9cd6510c955c9e7ce084d3cb083d77",
+    "age": "sha256:c633cb1c2c045da015789f3fe21e59354c9cd6510c955c9e7ce084d3cb083d77",
+    "gpa": "sha256:c633cb1c2c045da015789f3fe21e59354c9cd6510c955c9e7ce084d3cb083d77",
+    "language": "sha256:c633cb1c2c045da015789f3fe21e59354c9cd6510c955c9e7ce084d3cb083d77"
+  },
+  "status": "published"
+}

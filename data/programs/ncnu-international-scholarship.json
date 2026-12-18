@@ -1,0 +1,101 @@
+{
+  "id": "ncnu-international-scholarship",
+  "name": {
+    "ru": "National Chi Nan University: полное или частичное снижение платы за обучение",
+    "orig": "National Chi Nan University — International Student Scholarship"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для бакалавра есть два варианта: полное освобождение или снижение платы до тарифа местных студентов. Максимальный срок для бакалавра составляет четыре года. Денежные ставки для магистров к бакалаврам не относятся."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для бакалавра есть два варианта: полное освобождение или снижение платы до тарифа местных студентов. Максимальный срок для бакалавра составляет четыре года. Денежные ставки для магистров к бакалаврам не относятся.",
+      "evidence": "Partial reduction (General fee and Tuition criteria as domestic registered students) and full waiver."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай материалы на стипендию вместе с заявкой в университет. Апрельское и октябрьское окна на странице относятся к действующим студентам.",
+      "evidence": "submit them together when applying for admission to NCNU"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oia.ncnu.edu.tw/p/16-1017-8958.php?Lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National Chi Nan University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c95506092edbe5eb4c0ea415751e1242d5a86b44dd4bb1fc0e9cf5ae46046650",
+    "age": "sha256:c95506092edbe5eb4c0ea415751e1242d5a86b44dd4bb1fc0e9cf5ae46046650",
+    "gpa": "sha256:c95506092edbe5eb4c0ea415751e1242d5a86b44dd4bb1fc0e9cf5ae46046650",
+    "language": "sha256:c95506092edbe5eb4c0ea415751e1242d5a86b44dd4bb1fc0e9cf5ae46046650"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oia.ncnu.edu.tw/p/16-1017-8958.php?Lang=en",
+    "pages": [
+      {
+        "url": "https://oia.ncnu.edu.tw/p/16-1017-8958.php?Lang=en",
+        "contentHash": "sha256:efe78cdb726809347584f0069760ee450e943fd3ea300a1fe3aca9d46bbed4b7"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

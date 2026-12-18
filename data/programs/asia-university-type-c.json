@@ -1,0 +1,101 @@
+{
+  "id": "asia-university-type-c",
+  "name": {
+    "ru": "Asia University: скидка 50% для иностранных бакалавров",
+    "orig": "Asia University — International Student Admission Scholarship (Type C)"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для бакалавров предусмотрен тип C: скидка 50% на обучение. Обязательные сборы оплачивает студент. Максимум четыре года, а не обещание выплаты на весь срок."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для бакалавров предусмотрен тип C: скидка 50% на обучение. Обязательные сборы оплачивает студент. Максимум четыре года, а не обещание выплаты на весь срок.",
+      "evidence": "Bachelor Tuition Fee 50% Waiver Misc Fees Full Payment"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "При поступлении передай форму стипендии в международный отдел. Граждане Тайваня, лица со статусом overseas compatriot и получатели полной стипендии государственного учреждения Тайваня не участвуют.",
+      "evidence": "International students who do not hold overseas compatriot status or R.O.C. nationality."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oia.asia.edu.tw/p/412-1008-265.php?Lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Asia University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:6ee1a5597802768c512df09e4fbccb212be9d39109ef8d047e0fb21089669a7f",
+    "age": "sha256:6ee1a5597802768c512df09e4fbccb212be9d39109ef8d047e0fb21089669a7f",
+    "gpa": "sha256:6ee1a5597802768c512df09e4fbccb212be9d39109ef8d047e0fb21089669a7f",
+    "language": "sha256:6ee1a5597802768c512df09e4fbccb212be9d39109ef8d047e0fb21089669a7f"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oia.asia.edu.tw/p/412-1008-265.php?Lang=en",
+    "pages": [
+      {
+        "url": "https://oia.asia.edu.tw/p/412-1008-265.php?Lang=en",
+        "contentHash": "sha256:2b6b54b2ab9515a59b5656f5a80b81df2dfb566b19d7a622fe1e8e67b7be06dc"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

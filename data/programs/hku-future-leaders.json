@@ -1,0 +1,101 @@
+{
+  "id": "hku-future-leaders",
+  "status": "published",
+  "name": {
+    "ru": "HKU: Future Leaders для иностранных первокурсников",
+    "orig": "HKU Scholarships for Future Leaders"
+  },
+  "hostCountry": "HK",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия покрывает всю плату за обучение. HKU допускает большую сумму, но не называет ни размера доплаты, ни расходов, на которые она положена."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "first-year non-local full-time undergraduate students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "first-year non-local full-time undergraduate students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия покрывает всю плату за обучение. HKU допускает большую сумму, но не называет ни размера доплаты, ни расходов, на которые она положена.",
+      "evidence": "Full tuition scholarship or more"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Приоритет дают студентам из стран, которые ООН относит к развивающимся или к странам с переходной экономикой. Это преимущество при отборе, а не закрытый список гражданств.",
+      "evidence": "Preference shall be given to students from countries that are classified as economies in transition or developing economies by the United Nations."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В отборе смотрят на успеваемость, участие в жизни сообщества, лидерство, собеседование и трудности на пути к образованию.",
+      "evidence": "academic achievement; nature of the student's involvement in the local community; leadership abilities; interview performance; and nature of personal experiences on challenges and access to education."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельной заявки не нужно. У прошедших первичный отбор HKU может запросить дополнительные документы.",
+      "evidence": "Shortlisted candidates may need to supply additional documents. APPLICATION No application is required. Eligible Students are automatically considered."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://scholar.aas.hku.hk/?action=showonesscheme&backb=1&ss_id=631",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "HKU"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://scholar.aas.hku.hk/?action=showonesscheme&backb=1&ss_id=631",
+    "pages": [
+      {
+        "url": "https://scholar.aas.hku.hk/?action=showonesscheme&backb=1&ss_id=631",
+        "contentHash": "sha256:f685b9f3566ce5ca85de91bc5c03ca246ca2ebff3e8ecb3aeed66e27be74d087"
+      },
+      {
+        "url": "https://admissions.hku.hk/fees-and-scholarships/scholarships?field_hkuad_apply_student=non_local&page=1",
+        "contentHash": "sha256:99837ddd192248641fbf412ad122e4b1dc18f1e5e3030df7e20b81cce3214f30"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:1410a8c9fc40fc5a1b66350b371f51391ce585aebb210cc68b9f7a339227ad3d",
+    "schoolYears": "sha256:1410a8c9fc40fc5a1b66350b371f51391ce585aebb210cc68b9f7a339227ad3d",
+    "age": "sha256:1410a8c9fc40fc5a1b66350b371f51391ce585aebb210cc68b9f7a339227ad3d",
+    "gpa": "sha256:1410a8c9fc40fc5a1b66350b371f51391ce585aebb210cc68b9f7a339227ad3d",
+    "language": "sha256:1410a8c9fc40fc5a1b66350b371f51391ce585aebb210cc68b9f7a339227ad3d"
+  }
+}

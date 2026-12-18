@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from tools.documents import load_documents, check_document_refs
+from tools.documents import check_country_services, load_documents, check_document_refs
 
 QUOTE = 'Applicants must submit a passport copy.'
 HASH = 'sha256:' + 'a' * 64
@@ -57,3 +57,16 @@ class DocumentValidation(unittest.TestCase):
         prepared = {p.stem for p in (root/'data/prep').glob('*.json')
                     if not json.loads(p.read_text(encoding='utf-8')).get('essayOnly')}
         self.assertEqual(check_document_refs(programs, prepared, documents), [])
+
+    def test_government_durations_require_exact_captures_and_approved_urls(self):
+        root = Path(__file__).resolve().parents[2]
+        docs = {k: json.loads((root/'data/prep/docs'/f'{k}.json').read_text(encoding='utf-8'))
+                for k in ('passport', 'legalization')}
+        self.assertEqual(check_country_services(docs, root), [])
+        for k in docs:
+            self.assertEqual(set(docs[k]['countryServices']), {'TJ', 'UZ', 'KZ', 'KG', 'TM'})
+        for field, value in [('url', 'https://example.org/other'), ('quote', 'not in the page'), ('contentHash', HASH)]:
+            altered = copy.deepcopy(docs)
+            with self.subTest(field=field):
+                altered['passport']['countryServices']['TJ']['source'][field] = value
+                self.assertTrue(check_country_services(altered, root))

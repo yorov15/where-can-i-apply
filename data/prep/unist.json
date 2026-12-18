@@ -1,6 +1,120 @@
 {
   "id": "unist",
-  "checked": "2026-10-27",
+  "checked": "2026-12-18",
   "tests": [],
-  "note": "Требования к экзаменам UNIST в сохранённых источниках пока не подтверждены. Уточни их на странице International Undergraduate Admissions."
+  "note": "Требования к экзаменам UNIST в сохранённых источниках пока не подтверждены. Уточни их на странице International Undergraduate Admissions.",
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "essayCycle": {
+    "year": 2027,
+    "label": "UNIST · международная подача, осень 2027",
+    "source": {
+      "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:405b3466bf49859dbd17fabf189c73beb648d4f8b728e2ca3f362858ec1f9985",
+      "contentHash": "sha256:e6011a11d7a15d9f4e05b8f97bdb3d640a64d043f9a2efb97297f8740ec8e406",
+      "snapshot": "raw/essays/2026-12-18/unist-w8-cycle.txt",
+      "quotes": [
+        "Fall 2027 Undergraduate Admission"
+      ]
+    },
+    "count": 4
+  },
+  "essays": [
+    {
+      "id": "challenges",
+      "title": "Вопрос 1 · препятствия в школьные годы",
+      "prompt": null,
+      "requirements": [
+        "Опиши, как справлялся с препятствиями, которые мешали учёбе. Если речь о здоровье или семье, используй только официальную форму."
+      ],
+      "source": {
+        "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591436",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:6cbb366b1ded72d3f788dee6a0dbe0e39857df6c1e05ec4b8b976213e15790b2",
+        "contentHash": "sha256:16968d5676c6e02a9b58bcb95be8a476950c571c85850a2fe4cc1411c22cd2db",
+        "snapshot": "raw/essays/2026-12-18/unist-w8-challenges.txt",
+        "quotes": [
+          "must answer all four questions",
+          "700 words",
+          "social difficulties"
+        ]
+      },
+      "worksheet": false,
+      "scope": "Обязательный ответ в Study in Korea, по-английски, до 700 слов"
+    },
+    {
+      "id": "school-and-interests",
+      "title": "Вопрос 2 · школа и учебные интересы",
+      "prompt": null,
+      "requirements": [
+        "Объясни, чем отличалась твоя школа, и назови свои учебные интересы и способности в школьные годы."
+      ],
+      "source": {
+        "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591436",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:6cbb366b1ded72d3f788dee6a0dbe0e39857df6c1e05ec4b8b976213e15790b2",
+        "contentHash": "sha256:f7995573db314433993659e71c9fd4b88aa4706a245c2a90b6ab1b4de6bd46b9",
+        "snapshot": "raw/essays/2026-12-18/unist-w8-school-and-interests.txt",
+        "quotes": [
+          "unique characteristics",
+          "700 words"
+        ]
+      },
+      "excerpt": "unique characteristics",
+      "words": {
+        "max": 700
+      },
+      "language": "английский"
+    },
+    {
+      "id": "activities-work",
+      "title": "Вопрос 3 · занятия и работа",
+      "prompt": null,
+      "requirements": [
+        "Расскажи о занятиях вне уроков и имеющемся опыте работы."
+      ],
+      "source": {
+        "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591436",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:6cbb366b1ded72d3f788dee6a0dbe0e39857df6c1e05ec4b8b976213e15790b2",
+        "contentHash": "sha256:acf7e41f96e1f270ee670c1954a3e4e2a972fa87fe825d4255d2e5d411f74293",
+        "snapshot": "raw/essays/2026-12-18/unist-w8-activities-work.txt",
+        "quotes": [
+          "extracurricular activities and any work experience",
+          "700 words"
+        ]
+      },
+      "excerpt": "extracurricular activities and any work experience",
+      "words": {
+        "max": 700
+      },
+      "language": "английский"
+    },
+    {
+      "id": "study-plan",
+      "title": "Вопрос 4 · зачем UNIST и план учёбы",
+      "prompt": null,
+      "requirements": [
+        "Объясни выбор UNIST и конкретный план учёбы: интересы и программу, которые приблизят к твоим целям."
+      ],
+      "source": {
+        "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591436",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:6cbb366b1ded72d3f788dee6a0dbe0e39857df6c1e05ec4b8b976213e15790b2",
+        "contentHash": "sha256:939698d3deaf11a45171570398be0ce428330f4c106c13a67b7a0160806c79f3",
+        "snapshot": "raw/essays/2026-12-18/unist-w8-study-plan.txt",
+        "quotes": [
+          "why you wish to study at UNIST",
+          "700 words"
+        ]
+      },
+      "excerpt": "why you wish to study at UNIST",
+      "words": {
+        "max": 700
+      },
+      "language": "английский"
+    }
+  ]
 }

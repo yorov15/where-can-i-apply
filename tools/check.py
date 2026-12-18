@@ -7,12 +7,14 @@
 import json
 import sys
 from datetime import date, timedelta
+from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 
-from tools.fetch import http_fetch, page_to_text, with_retries
-from tools.livewatch import load_state, save_state, watch_pages
+from tools.fetch import http_fetch, kind_of, latest_snapshot
+from tools.livewatch import checked_text, load_state, save_state, watch_pages
 from tools.rollover import page_urls
-from tools.snapshot import sha256_of_text, strip_volatile
+from tools.snapshot import normalize, sha256_of_text, strip_volatile
 from tools.sources import load_sources
 
 INTERVAL_DAYS = {"daily": 1, "weekly": 7, "monthly": 30}
@@ -48,25 +50,118 @@ def is_due(program: dict, today: str) -> bool:
     return is_due_since(last, program.get("deadline") or {}, today)
 
 
-def compare_pages(pages, volatile, fetcher):
-    """Сверяет каждую страницу источника с записанным хешем.
 
-    Отдельная функция, потому что это и есть всё содержание слежения:
-    пока сравнение жило внутри main, проверить его можно было только
-    руками, и оно полгода смотрело на одну первую страницу.
+GONE = {404, 410}
+ACCESS_ERRORS = (OSError, HTTPException, ValueError)
 
-    Возвращает (изменившиеся адреса, недоступные с их ошибками).
-    """
-    changed, gone = [], []
-    for page in pages:
+
+class MissingSource(OSError):
+    """У проверки дважды зарегистрирован HTTP 404/410."""
+
+
+def fetch_for_check(url, fetcher):
+    try:
+        return fetcher(url)
+    except HTTPError as first:
+        first.close()
+        if first.code not in GONE:
+            raise
         try:
-            fresh = sha256_of_text(strip_volatile(page_to_text(fetcher(page["url"])), volatile))
-        except Exception as error:
-            gone.append((page["url"], error))
-            continue
-        if fresh != page.get("contentHash"):
-            changed.append(page["url"])
-    return changed, gone
+            return fetcher(url)
+        except HTTPError as second:
+            second.close()
+            if second.code in GONE:
+                raise MissingSource(str(second)) from None
+            raise
+
+
+def live_text(url, fetcher, expected=None):
+    """Два 404/410 подтверждают адрес; остальные сбои ничего не доказывают."""
+    try:
+        body = fetch_for_check(url, fetcher)
+        if expected and kind_of(body) != expected:
+            raise ValueError(f"ожидался {expected}, получен {kind_of(body)}")
+        return "ok", checked_text(body)
+    except MissingSource as error:
+        return "gone", str(error)
+    except ACCESS_ERRORS as error:
+        return "unverified", str(error)
+
+
+def archived_pages(root, program):
+    """Только страницы, хеш которых относится к подписанной записи."""
+    snapshot = latest_snapshot(root, program["id"])
+    if snapshot is None:
+        return {}
+    meta = json.loads((snapshot / "meta.json").read_text(encoding="utf-8"))
+    signed = {(page["url"], page["contentHash"]) for page in program["source"]["pages"]}
+    return {
+        page["url"]: ((snapshot / page["file"]).read_text(encoding="utf-8"), page.get("kind"))
+        for page in meta["pages"]
+        if (page["url"], page["contentHash"]) in signed
+    }
+
+
+def citations(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in {"evidence", "closesEvidence"} and isinstance(item, str):
+                if quote := normalize(item):
+                    yield quote
+            elif key != "source":
+                yield from citations(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from citations(item)
+
+
+def verified_pages(program, archived, volatile, fetcher):
+    """Различает потерянное доказательство и просто новый хеш/ошибку сети."""
+    source = program["source"]
+    results = {}
+    changed = set()
+    for page in source["pages"]:
+        url = page["url"]
+        state, text = live_text(url, fetcher, archived.get(url, ("", None))[1])
+        results[url] = state, text
+        if state == "ok" and sha256_of_text(strip_volatile(text, volatile)) != page["contentHash"]:
+            changed.add(url)
+
+    def missing_quotes():
+        fresh = [text for state, text in results.values() if state == "ok"]
+        unknown = [old for url, (old, _) in archived.items() if results[url][0] != "ok"]
+        return {quote for quote in quotes if not any(quote in text for text in fresh + unknown)}
+
+    quotes = set(citations(program))
+    missing = missing_quotes()
+    candidates = {url: sorted(q for q in missing if q in archived.get(url, ("", None))[0])
+                  for url in changed}
+    for url, original in sorted(candidates.items()):
+        if original:
+            state, text = live_text(url, fetcher, archived[url][1])
+            results[url] = (state if state == "ok" else "unverified"), text
+
+    confirmed = missing_quotes()
+    lost = {url: [quote for quote in original if quote in confirmed]
+            for url, original in candidates.items() if results[url][0] == "ok"}
+    return results, changed, {url: entries for url, entries in lost.items() if entries}
+
+
+def recheck_urls(source):
+    recheck = source.get("recheck")
+    history = recheck.get("urls") if isinstance(recheck, dict) else None
+    return {url for url in history if isinstance(url, str)} if isinstance(history, list) else set()
+
+
+def manual_due(record, deadline, today):
+    attempted = record.get("attempted")
+    checked = record.get("checked")
+    if attempted and attempted > (checked or ""):
+        # Сайт мог ограничить робота. Попробуем ещё раз быстрее месячного
+        # интервала, но не будем дёргать его каждый день без близкого срока.
+        delay = 1 if frequency_for(deadline, today) == "daily" else 7
+        return date.fromisoformat(today) >= date.fromisoformat(attempted) + timedelta(days=delay)
+    return is_due_since(checked, deadline, today)
 
 
 def exit_code(stale, missing, manual) -> int:
@@ -83,126 +178,122 @@ def exit_code(stale, missing, manual) -> int:
     return 1 if stale or missing else 0
 
 
-def main(argv=None) -> int:
-    # Без принудительного запуска слежение нельзя проверить иначе как
-    # ожиданием: сразу после review все записи свежие, и check честно
-    # отвечает «срок не подошёл». Проверять инструмент ожиданием — значит
-    # не проверять его вовсе.
+def main(argv=None, *, root=None, today=None, fetcher=None) -> int:
     force = "--now" in (argv if argv is not None else sys.argv[1:])
-
-    root = Path(__file__).resolve().parent.parent
-    programs_dir = root / "data" / "programs"
-    if not programs_dir.exists():
-        print("Программ пока нет.")
-        return 0
-
-    today = date.today().isoformat()
-    stale = []
-    missing = []
-    manual = []
-
-    # Изменчивые куски описаны там же, где источники: их объявляет человек.
-    sources = load_sources(root / "tools" / "sources.toml")
-
-    paths = sorted(programs_dir.glob("*.json"))
+    root = root if root is not None else Path(__file__).resolve().parent.parent
+    today = today if today is not None else date.today().isoformat()
+    fetcher = fetcher if fetcher is not None else http_fetch
+    paths = sorted((root / "data" / "programs").glob("*.json"))
     if not paths:
         print("Программ пока нет.")
         return 0
 
+    sources = load_sources(root / "tools" / "sources.toml")
     watch_path = root / "watch" / "live-hashes.json"
     watch_state = load_state(watch_path)
+    initial_state = dict(watch_state)
+    stale, missing, manual = [], [], []
     checked = 0
     for path in paths:
         program = json.loads(path.read_text(encoding="utf-8"))
-        entry = sources.get(program["id"], {})
+        key = program["id"]
+        entry = sources.get(key, {})
+        volatile = entry.get("volatile", [])
+        source = program.get("source") or {}
+        archived_urls = recheck_urls(source)
         if entry.get("files"):
-            # Ручной источник: страницу кладёт человек, но слежение всё равно
-            # скачивает адреса сама и сверяет с прошлой загрузкой.
-            record = watch_state.get(program["id"], {})
-            if not force and not is_due_since(record.get("checked"), program.get("deadline") or {}, today):
+            # У вручную сохранённой страницы свой хеш наблюдения: браузерный
+            # снимок и текст прямого GET не всегда совпадают.
+            record = watch_state.get(key, {})
+            if not force and not manual_due(record, program.get("deadline") or {}, today):
                 continue
+            checked += 1
             urls = page_urls(entry, limit=None)
-            pages, changed, unreachable = watch_pages(
-                urls, entry.get("volatile", []), record.get("pages", {}),
-                # Одна попытка: недоступных страниц у ручных программ много,
-                # и три попытки по 30 секунд на каждую растягивали прогон на часы.
-                with_retries(http_fetch, attempts=1),
+            failures = {}
+
+            def watch_fetch(url):
+                try:
+                    return fetch_for_check(url, fetcher)
+                except ACCESS_ERRORS as error:
+                    failures[url] = error
+                    raise
+
+            pages, manual_changes, unreachable = watch_pages(
+                urls, volatile, record.get("pages", {}), watch_fetch,
             )
-            watch_state[program["id"]] = {"checked": today, "pages": pages}
-            if changed:
-                stale.append(program["id"])
-                print(f"{program['id']}: СТРАНИЦА ИЗМЕНИЛАСЬ (ручной источник) — перепроверить требования")
-                for page_url in changed:
-                    print(f"   {page_url}")
-            if unreachable and len(unreachable) == len(urls):
-                manual.append(program["id"])
-                print(f"{program['id']}: ни одна страница не скачалась — пересохрани файлы вручную")
-            elif not changed:
-                print(f"{program['id']}: без изменений (ручной источник)")
+            watch_state[key] = {"attempted": today, "pages": pages}
+            if not unreachable:
+                watch_state[key]["checked"] = today
+            elif record.get("checked"):
+                watch_state[key]["checked"] = record["checked"]
+            if manual_changes:
+                stale.append(key)
+                print(f"ПРОБЛЕМА: {key}: подтверждено изменение отслеживаемого текста ручного источника")
+                for url in manual_changes:
+                    print(f"   {url}")
+            permanent = []
+            for url in unreachable:
+                error = failures.get(url)
+                if isinstance(error, MissingSource):
+                    if url in archived_urls:
+                        print(f"{key}: АРХИВНЫЙ АДРЕС — {url} — {error}")
+                    else:
+                        permanent.append(url)
+                        print(f"   {url} — {error}")
+                else:
+                    manual.append(key)
+                    detail = f" — {error}" if error else ""
+                    print(f"{key}: НЕ ПРОВЕРЕНО (ручной источник) — {url}{detail}")
+            if permanent:
+                missing.append(key)
+                print(f"ПРОБЛЕМА: {key}: подтверждён HTTP 404/410 ({len(permanent)} ручных адресов)")
             continue
 
         if not force and not is_due(program, today):
             continue
 
-        source = program.get("source") or {}
-        pages = source.get("pages") or []
-        if not pages:
-            print(f"{program['id']}: в записи нет страниц источника — перезапиши через review")
-            continue
-        url = source.get("url") or pages[0]["url"]
-
         checked += 1
-        volatile = sources.get(program["id"], {}).get("volatile", [])
+        if not source.get("pages"):
+            missing.append(key)
+            print(f"ПРОБЛЕМА: {key}: в записи нет страниц источника")
+            continue
+        results, changed, lost = verified_pages(program, archived_pages(root, program), volatile, fetcher)
+        permanent = []
+        for url, (state, detail) in results.items():
+            if state == "gone" and url not in archived_urls:
+                permanent.append(url)
+                print(f"   {url} — {detail}")
+            elif state == "gone":
+                print(f"{key}: АРХИВНЫЙ АДРЕС — {url} — {detail}")
+            elif state != "ok":
+                print(f"{key}: НЕ ПРОВЕРЕНО — {url} — {detail}")
+        if permanent:
+            missing.append(key)
+            print(f"ПРОБЛЕМА: {key}: подтверждён HTTP 404/410 ({len(permanent)} адресов)")
+        if lost:
+            stale.append(key)
+            print(f"ПРОБЛЕМА: {key}: цитаты больше не найдены в официальном источнике")
+            for url, quotes in lost.items():
+                print(f"   {url} ({len(quotes)} цитат)")
+                for quote in quotes:
+                    print(f"   {quote}")
 
-        # Источник может исчезнуть, и для PDF это не исключение, а норма:
-        # адрес «Call for Applications 2026/2027» через год отдаёт 404.
-        # Падать на этом нельзя — остальные программы тоже надо проверить.
-        # Каждая страница проверяется отдельно, и адрес изменившейся
-        # называется вслух: «что-то изменилось» по программе из трёх
-        # источников означает перечитывать все три заново.
-        # С повторами, как в fetch: одна оборванная связь не повод
-        # объявить источник исчезнувшим. Без этого слежение по расписанию
-        # поднимало бы ложную тревогу почти каждый запуск.
-        changed, gone = compare_pages(pages, volatile, with_retries(http_fetch))
+        for url in sorted(changed - lost.keys()):
+            if results[url][0] == "ok":
+                print(f"{key}: ХЕШ ИЗМЕНИЛСЯ — {url}; проверь разницу, дата не обновлена")
 
-        if gone:
-            missing.append(program["id"])
-            for page_url, error in gone:
-                print(f"{program['id']}: ИСТОЧНИК НЕДОСТУПЕН — {error}")
-                print(f"   {page_url}")
+        if not changed and all(state == "ok" for state, _ in results.values()):
+            if source.get("lastVerified") != today:
+                source["lastVerified"] = today
+                path.write_text(json.dumps(program, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"{key}: без изменений")
 
-        if changed:
-            stale.append(program["id"])
-            print(f"{program['id']}: СТРАНИЦА ИЗМЕНИЛАСЬ — перепроверить требования")
-            for page_url in changed:
-                print(f"   {page_url}")
-
-        if not gone and not changed:
-            program["source"]["lastVerified"] = today
-            path.write_text(
-                json.dumps(program, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-            )
-            print(f"{program['id']}: без изменений")
-
-    if manual:
-        print("\nЖдут ручного обновления: " + ", ".join(manual))
-        print("Открой адрес сам, пересохрани файл в manual/, потом python -m tools.fetch")
-
-    if missing:
-        print("\nИсточник недоступен: " + ", ".join(missing))
-        print("Если адрес изменился навсегда — впиши новый в tools/sources.toml.")
-
-    if stale:
-        print("\nУстарели: " + ", ".join(stale))
-        print("Дальше: python -m tools.fetch, потом extract, потом review.")
-
-    if exit_code(stale, missing, manual):
-        return 1
-
-    if checked == 0:
+    if watch_state != initial_state:
+        save_state(watch_path, watch_state)
+    if not checked:
         print(f"Проверять нечего: у всех {len(paths)} программ срок проверки ещё не подошёл.")
         print("Проверить всё равно: python -m tools.check --now")
-    return 0
+    return exit_code(stale, missing, manual)
 
 
 if __name__ == "__main__":

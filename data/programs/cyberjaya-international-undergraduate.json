@@ -1,0 +1,94 @@
+{
+  "id": "cyberjaya-international-undergraduate",
+  "name": {
+    "ru": "Университет Киберджая: стипендия иностранных бакалавров",
+    "orig": "University of Cyberjaya — UOC Undergraduate Scholarship for International Students"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "До 50% платы за обучение на выбранных программах бакалавриата. Отдельная заявка на стипендию не нужна."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "MY"
+      ],
+      "evidence": "International students only."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Must fulfil the admission requirements for the selected Bachelor's degree programme."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Размер скидки и её наличие зависят от программы; фактический результат будет в оффере.",
+      "evidence": "Up to 50% tuition fee waiver for international students on selected Bachelor's degree programmes."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Вместе с заявкой на поступление загрузи последние оценки, копию паспорта и результат теста по английскому.",
+      "evidence": "include your passport copy and English proficiency results"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Приёмная комиссия сама оценивает кандидата. Проверь письмо с предложением до оформления.",
+      "evidence": "There is no separate scholarship form."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-undergraduate-scholarship-international",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Cyberjaya"
+    }
+  },
+  "source": {
+    "url": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-undergraduate-scholarship-international",
+    "pages": [
+      {
+        "url": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-undergraduate-scholarship-international",
+        "contentHash": "sha256:b186fdb2f7275f590b3174a802ff684b8f79dc72e52450c35aa1a51dcb437278"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7e2305013839850d13652cb2d430ecd686a538ff47cb0cd6cc3045571b58c6fb",
+    "schoolYears": "sha256:7e2305013839850d13652cb2d430ecd686a538ff47cb0cd6cc3045571b58c6fb",
+    "age": "sha256:7e2305013839850d13652cb2d430ecd686a538ff47cb0cd6cc3045571b58c6fb",
+    "gpa": "sha256:7e2305013839850d13652cb2d430ecd686a538ff47cb0cd6cc3045571b58c6fb",
+    "language": "sha256:7e2305013839850d13652cb2d430ecd686a538ff47cb0cd6cc3045571b58c6fb"
+  },
+  "status": "published"
+}

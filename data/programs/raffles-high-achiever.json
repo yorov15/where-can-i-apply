@@ -1,0 +1,95 @@
+{
+  "id": "raffles-high-achiever",
+  "name": {
+    "ru": "Raffles University: академическая стипендия High Achiever",
+    "orig": "Raffles University — High Achiever 50% Scholarship"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business",
+    "arts",
+    "engineering",
+    "social",
+    "cs"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Один победитель от факультета за набор получает скидку 50% на обучение. Для отбора нужны высокие оценки и собеседование."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Malaysian & International Applicant UNDERGRADUATE PROGRAMME"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "for Foundation + Degree or Degree programmes"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Скидка составляет 50%; в каждом наборе на факультете всего одно место.",
+      "evidence": "limited to 3 recipients per faculty per year (1 recipient per intake)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Среди вариантов A-Level с тремя A или предуниверситетская программа с CGPA 3,50. Самостоятельно переводить школьные оценки в эти шкалы не нужно.",
+      "evidence": "A Level: 3As UEC: 5As Foundation / Pre-U: CGPA 3.50"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для продления нужен средний балл не ниже 3,00 во время учёбы.",
+      "evidence": "Scholarship recipients are required to maintain a CGPA of 3.00 or above throughout their studies."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://raffles-university.edu.my/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Raffles University"
+    }
+  },
+  "source": {
+    "url": "https://raffles-university.edu.my/scholarships/",
+    "pages": [
+      {
+        "url": "https://raffles-university.edu.my/scholarships/",
+        "contentHash": "sha256:d8f508c93f20da2c22b681b7b3afee33c95e26ad152faa0f30d64030a606dd8a"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "schoolYears": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "age": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "gpa": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "language": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726"
+  },
+  "status": "published"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "upenn",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Penn · первый курс 2027",
+    "source": {
+      "url": "https://admissions.upenn.edu/how-to-apply/preparing-your-application/writing",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:42b92d2ce178f2012ceb554ee8ddfb40c681293955f87f06540fc3e93a6225e2",
+      "contentHash": "sha256:ecf1fdcce643198bba843f713429dbe10e3b212815e092e97d2689a5cfb4028c",
+      "snapshot": "raw/essays/2026-12-18/upenn-w8-cycle.txt",
+      "quotes": [
+        "2026-27 Short Answer and Essay Prompts"
+      ]
+    }
+  },
+  "essays": [
+    {
+      "id": "thank-you",
+      "title": "Короткая благодарность",
+      "prompt": null,
+      "requirements": [
+        "Один из двух ответов для всех. Напиши человеку, которому ещё не выразил благодарность; делиться с ним этим текстом вуз предлагает, но не требует."
+      ],
+      "source": {
+        "url": "https://admissions.upenn.edu/how-to-apply/preparing-your-application/writing",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:42b92d2ce178f2012ceb554ee8ddfb40c681293955f87f06540fc3e93a6225e2",
+        "contentHash": "sha256:8fd598387e81f9577a149857b26c87ea1d2123f0dfdd1c60baf78e3599806564",
+        "snapshot": "raw/essays/2026-12-18/upenn-w8-thank-you.txt",
+        "quotes": [
+          "Write a short thank-you note",
+          "50-200 words"
+        ]
+      },
+      "excerpt": "Write a short thank-you note",
+      "words": {
+        "min": 50,
+        "max": 200
+      }
+    },
+    {
+      "id": "community",
+      "title": "Короткий ответ о сообществе Penn",
+      "prompt": "How will you explore community at Penn?",
+      "requirements": [
+        "Второй ответ для всех. Объясни, чему научишься у сообщества Penn и что привнесёшь в него."
+      ],
+      "source": {
+        "url": "https://admissions.upenn.edu/how-to-apply/preparing-your-application/writing",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:42b92d2ce178f2012ceb554ee8ddfb40c681293955f87f06540fc3e93a6225e2",
+        "contentHash": "sha256:39bf3fc235fe14424de129562b61be1947d3b9e6a0985c5b168f2fc3e0f1db8b",
+        "snapshot": "raw/essays/2026-12-18/upenn-w8-community.txt",
+        "quotes": [
+          "How will you explore community at Penn?",
+          "50-200 words"
+        ]
+      },
+      "words": {
+        "min": 50,
+        "max": 200
+      }
+    },
+    {
+      "id": "school-specific",
+      "title": "Ответ по выбранной школе или двойной программе",
+      "prompt": null,
+      "requirements": [
+        "Не используй вопрос другой школы. Специализированная программа может требовать отдельное эссе сверх основных ответов."
+      ],
+      "source": {
+        "url": "https://admissions.upenn.edu/how-to-apply/preparing-your-application/writing",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:42b92d2ce178f2012ceb554ee8ddfb40c681293955f87f06540fc3e93a6225e2",
+        "contentHash": "sha256:9716ec97dad08d5544df501740a3c135666817765d10dab0f7e0a243bc3da40b",
+        "snapshot": "raw/essays/2026-12-18/upenn-w8-school-specific.txt",
+        "quotes": [
+          "school-specific prompt",
+          "additional essays"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    }
+  ]
+}

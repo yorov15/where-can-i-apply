@@ -1,0 +1,105 @@
+{
+  "id": "nuu-international-scholarship",
+  "name": {
+    "ru": "National United University: освобождение от платы и конкурс на ежемесячную выплату",
+    "orig": "National United University — International Student Scholarship"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "На первом курсе возможно освобождение от платы за обучение и сборов. Отдельно по конкурсу бакалаврам платят NT$6 000 в месяц девять месяцев; оба вида помощи могут сочетаться."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На первом курсе возможно освобождение от платы за обучение и сборов. Отдельно по конкурсу бакалаврам платят NT$6 000 в месяц девять месяцев; оба вида помощи могут сочетаться.",
+      "evidence": "Bachelor's degree students receive a monthly stipend of NT$ 6,000 for nine months"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Список для освобождения от платы университет готовит до начала семестра. На денежную стипендию нужно подать документы в международное подразделение в первые три недели семестра.",
+      "evidence": "within the first three weeks at the beginning of semesters."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oia.nuu.edu.tw/p/412-1068-2208.php?Lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National United University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1",
+    "age": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1",
+    "gpa": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1",
+    "language": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oia.nuu.edu.tw/p/412-1068-2208.php?Lang=en",
+    "pages": [
+      {
+        "url": "https://oia.nuu.edu.tw/p/412-1068-2208.php?Lang=en",
+        "contentHash": "sha256:edc624b2ad6b30d53505461ae3dbae4ab7bc2a523203a09c8d61cfed8d58e402"
+      },
+      {
+        "url": "https://oia.nuu.edu.tw/var/file/68/1068/img/1183/NationalUnitedUniversityRegulationsforInternationalStudentScholarship.pdf",
+        "contentHash": "sha256:e322922466307af1552e228e14f3ce96a229dc02bb08326b7e8c12402847194c"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

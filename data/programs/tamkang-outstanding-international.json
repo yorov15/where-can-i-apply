@@ -1,0 +1,105 @@
+{
+  "id": "tamkang-outstanding-international",
+  "name": {
+    "ru": "Tamkang University: оплата первого года иностранному первокурснику",
+    "orig": "Tamkang University — Entrance Scholarship for Outstanding International Students"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Вуз оплачивает обучение и обязательные сборы за один учебный год. Это общий конкурс иностранцев, не отдельные квоты для конкретных стран и школ."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз оплачивает обучение и обязательные сборы за один учебный год. Это общий конкурс иностранцев, не отдельные квоты для конкретных стран и школ.",
+      "evidence": "the scholarship equals to the tuition and fees for one year."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Укажи именно Entrance Scholarship for Outstanding International Students в форме на поступление. При зачислении документы попадут на рассмотрение комиссии.",
+      "evidence": "Applicants must mark the scholarship type they are applying for on the entrance application form."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oieie.tku.edu.tw/oieie/?page_id=20970",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Tamkang University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c588f3745a321e424fb459c6521ee896883b9934c9a7e701a59a4d5628e27f58",
+    "age": "sha256:c588f3745a321e424fb459c6521ee896883b9934c9a7e701a59a4d5628e27f58",
+    "gpa": "sha256:c588f3745a321e424fb459c6521ee896883b9934c9a7e701a59a4d5628e27f58",
+    "language": "sha256:c588f3745a321e424fb459c6521ee896883b9934c9a7e701a59a4d5628e27f58"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oieie.tku.edu.tw/oieie/?page_id=20970",
+    "pages": [
+      {
+        "url": "https://oieie.tku.edu.tw/oieie/?page_id=20970",
+        "contentHash": "sha256:65ae7aa24f404743e0031c0a44fb87ea0717547f4e7259906272dd0edb69dabd"
+      },
+      {
+        "url": "https://english.tku.edu.tw/upload/englaws/20250121163807-6-49-1.pdf",
+        "contentHash": "sha256:b9b6e16d20754d7bf81bfaafff29cae778f08640bfa02895f8db9de9093258b5"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

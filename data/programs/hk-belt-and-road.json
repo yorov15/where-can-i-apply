@@ -1,0 +1,111 @@
+{
+  "id": "hk-belt-and-road",
+  "status": "published",
+  "name": {
+    "ru": "Гонконг: государственная Belt and Road для иностранного бакалавриата",
+    "orig": "HKSAR Government Belt and Road Scholarship (Undergraduate)"
+  },
+  "hostCountry": "HK",
+  "kind": "government",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия оплачивает всё обучение на нормативный срок программы. Продление ежегодное и зависит от успеваемости. Официальное описание не обещает оплату жилья или проезда."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Be a national of at least one of the participating Belt and Road countries"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "first-year non-local students pursuing full-time publicly-funded undergraduate studies in Hong Kong"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия оплачивает всё обучение на нормативный срок программы. Продление ежегодное и зависит от успеваемости. Официальное описание не обещает оплату жилья или проезда.",
+      "evidence": "These scholarships cover full tuition fees, and are tenable for the normal duration of the programmes concerned. The scholarships would be renewed annually subject to satisfactory academic performance of the awardees."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для иностранцев, поступающих на первый курс очного бакалавриата с государственным финансированием. Сюда не относится отдельный конкурс для аспирантов.",
+      "evidence": "(a) and (b) will be awarded to first-year non-local students pursuing full-time publicly-funded undergraduate studies in Hong Kong"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Среди шести отдельно названных стран есть Казахстан. Для граждан остальных стран действует отдельная ветка того же конкурса, только если страна участвует в Belt and Road. Список стран даёт официальный портал.",
+      "evidence": "(a) Belt and Road Scholarship (Designated Countries) - for students from Indonesia, Malaysia, Thailand, Myanmar, Mongolia and Kazakhstan; (b) Belt and Road Scholarship (Other Countries) - for students from Belt and Road countries other than Indonesia, Malaysia, Thailand, Myanmar, Mongolia and Kazakhstan;"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Уточняй подачу в принимающем вузе. Единого срока для всех вузов на странице правительства нет. Например, HKU принимает материалы до 31 января 2027; не используй эту дату для других вузов.",
+      "evidence": "Application Deadline: January 31, 2027"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "При подаче через HKU подготовь одностраничное объяснение, почему тебе нужна стипендия и что планируешь после выпуска, а также резюме и подтверждения.",
+      "evidence": "A one-page write-up on why they should be considered for the scholarship and their plans after graduation Their latest CV"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.studyinhongkong.edu.hk/en/hong-kong-education/scholarships.php",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Очный бакалавриат с государственным финансированием в Гонконге; проверяй свой вуз и программу."
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html",
+    "pages": [
+      {
+        "url": "https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html",
+        "contentHash": "sha256:5927d01e60d3a7035242364a4dca93f04f590cfb02782bb80a79710afba7fab8"
+      },
+      {
+        "url": "https://www.studyinhongkong.edu.hk/en/hong-kong-education/scholarships.php",
+        "contentHash": "sha256:9bf7325ca06d68a43ae3ae88ede8b0dbe494cbc339ef56478f221f2d73c2b843"
+      },
+      {
+        "url": "https://www.admissions.hku.hk/fees-and-scholarships/scholarships/belt-and-road-scholarship",
+        "contentHash": "sha256:ab2a68a0f4694fa495d1b3fc19b4dbaf464dcd356e9cf84a94566848ac72931a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:91b86bccc6a8f3ab5ee1571d17582ac379456b8b986115c3040777b082db74b2",
+    "schoolYears": "sha256:91b86bccc6a8f3ab5ee1571d17582ac379456b8b986115c3040777b082db74b2",
+    "age": "sha256:91b86bccc6a8f3ab5ee1571d17582ac379456b8b986115c3040777b082db74b2",
+    "gpa": "sha256:91b86bccc6a8f3ab5ee1571d17582ac379456b8b986115c3040777b082db74b2",
+    "language": "sha256:91b86bccc6a8f3ab5ee1571d17582ac379456b8b986115c3040777b082db74b2"
+  }
+}

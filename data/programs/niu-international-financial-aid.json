@@ -1,0 +1,104 @@
+{
+  "id": "niu-international-financial-aid",
+  "name": {
+    "ru": "National Ilan University: льготы и выплата за высокую успеваемость",
+    "orig": "National Ilan University — Financial Aid Awards for International Students"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "На первом году предусмотрена скидка 50% на обучение и обязательные сборы. За отличную учёбу комиссия может дать полное освобождение и NT$4 000 в месяц. Общежитие для бакалавра этим правилом не оплачивается."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На первом году предусмотрена скидка 50% на обучение и обязательные сборы. За отличную учёбу комиссия может дать полное освобождение и NT$4 000 в месяц. Общежитие для бакалавра этим правилом не оплачивается.",
+      "evidence": "Incoming undergraduate students who demonstrate excellent academic performance and overall conduct are also entitled to a full tuition waiver along with a monthly scholarship of NT$4,000."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Первый раунд осеннего набора 2027: до 3 января 2027, 17:00 по Тайваню. Для бакалавров также заявлен второй раунд: 1–30 апреля 2027. Проверь список направлений в руководстве.",
+      "evidence": "Fall Semester Round 2 (For Bachelor, Master, and Doctor): 10AM April 1, 2027 to 5PM April 30, 2027 (GMT+8)"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-01-03",
+    "closesAt": "2027-01-03T17:00:00+08:00",
+    "closesEvidence": "Fall Semester Round 1 (For Bachelor, Master, and Doctor):10AM December 1, 2026 to 5PM January 3, 2027 (GMT+8)",
+    "closesSource": "https://isa.niu.edu.tw/var/file/73/1073/img/116-regulations-for-academic.pdf",
+    "confidence": "confirmed",
+    "recurring": null
+  },
+  "applyUrl": "https://isa.niu.edu.tw/var/file/73/1073/img/116-regulations-for-academic.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National Ilan University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:a9794ef11bc1db1531be940a260eb741c7ac18e56a3bc9cf6296169afec2d5bb",
+    "age": "sha256:a9794ef11bc1db1531be940a260eb741c7ac18e56a3bc9cf6296169afec2d5bb",
+    "gpa": "sha256:a9794ef11bc1db1531be940a260eb741c7ac18e56a3bc9cf6296169afec2d5bb",
+    "language": "sha256:a9794ef11bc1db1531be940a260eb741c7ac18e56a3bc9cf6296169afec2d5bb"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://isa.niu.edu.tw/var/file/73/1073/img/116-regulations-for-academic.pdf",
+    "pages": [
+      {
+        "url": "https://isa.niu.edu.tw/var/file/73/1073/img/116-regulations-for-academic.pdf",
+        "contentHash": "sha256:64faf0b1d65761ce1b69c33a0ccc5224b788e1758786fbdac069abaffb856240"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,134 @@
+{
+  "id": "xinjiang-agricultural-csc-b",
+  "name": {
+    "ru": "Xinjiang Agricultural University: CSC Type B для пяти стран Центральной Азии",
+    "orig": "Xinjiang Agricultural University — Chinese Government Scholarship Type B (Ministry–Province Joint Programme)"
+  },
+  "kind": "government",
+  "hostCountry": "CN",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия оплачивает обучение, регистрацию, место в общежитии и медицинскую страховку. Бакалавру выплачивают 2 500 CNY в месяц."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "KZ",
+        "KG",
+        "UZ",
+        "TJ",
+        "TM"
+      ],
+      "evidence": "申请人须为哈萨克斯坦、吉尔吉斯斯坦、乌兹别克斯坦、 塔吉克斯坦、土库曼斯坦五国公民"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "申请攻读学士学位者，应当具有高中毕业同等学力， - 4 年龄一般不超过 25 周岁；"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "预毕业证明或在学证明"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "申请攻读学士学位者，应当具有高中毕业同等学力， - 4 年龄一般不超过 25 周岁；"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "中文水平原则上至少 达到汉语水平考试（HSK）四级；"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "申请攻读学士学位者须在申报截止日期前报名参加 CSCA 并 取得有效成绩单。"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "В наборе 2027 участвуют граждане Казахстана, Кыргызстана, Узбекистана, Таджикистана и Туркменистана.",
+      "evidence": "申请人须为哈萨克斯坦、吉尔吉斯斯坦、乌兹别克斯坦、 塔吉克斯坦、土库曼斯坦五国公民"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия оплачивает обучение, регистрацию, место в общежитии и медицинскую страховку. Бакалавру выплачивают 2 500 CNY в месяц.",
+      "evidence": "免交注册费、学费、校内住宿费； 2.提供来华留学生综合医疗保险费： 3.奖学金生活费： 本科生：2,500 元人民币/月"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "Нужен аттестат или его эквивалент. Обычно вуз принимает бакалавров не старше 25 лет; специальность подтверди в приёмной комиссии.",
+      "evidence": "申请攻读学士学位者，应当具有高中毕业同等学力， - 4 年龄一般不超过 25 周岁；"
+    },
+    {
+      "kind": "must",
+      "field": "exam",
+      "ru": "Выбери предметы CSCA для своей специальности и отправь результат до 31 марта. Это срок результата теста, не дедлайн всего конкурса.",
+      "evidence": "根据所报专业选择相应考试 科目进行测试，并在 3 月 31 日之前提交有效成绩单。"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Как правило, нужен HSK 4 или выше.",
+      "evidence": "中文水平原则上至少 达到汉语水平考试（HSK）四级；"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заполни заявку в системе CSC: Type B, код вуза 10758. Комплект документов отдельно отправь по инструкции университета в его приёмную.",
+      "evidence": "项目类型：省部共建项目 (Type B) 新疆农业大学机构代码：10758"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Приготовь учебный план не короче 200 слов или знаков по формулировке вуза. Вуз принимает план на китайском или английском.",
+      "evidence": "本科生不少于 200 字，研究 生不少于 1000 字。（用中文或英文书写）"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyinchina.csc.edu.cn/#/login",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Xinjiang Agricultural University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:03bf73ce492dfe747c2d1cfa68566269dffdf538945ebab2169aa42c58ffcd2a",
+    "gpa": "sha256:03bf73ce492dfe747c2d1cfa68566269dffdf538945ebab2169aa42c58ffcd2a"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://cie.xjau.edu.cn/2026/1120/c1279a119642/page.htm",
+    "pages": [
+      {
+        "url": "https://cie.xjau.edu.cn/2026/1120/c1279a119642/page.htm",
+        "contentHash": "sha256:72e95a12671f2700e011f5e8aa2a1f4443ee9bb716465f8411c8b0cefd0ee1ea"
+      },
+      {
+        "url": "https://cie.xjau.edu.cn/_upload/article/files/a8/40/fbd556e24544b95a68592dd9fbf5/6207e63d-8d2c-4643-b4da-63061acf2978.pdf",
+        "contentHash": "sha256:404104bf319438ba6cbfc0f47460237846f697a2d6eb71c662c549b5776f7404"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

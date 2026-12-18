@@ -1,0 +1,111 @@
+{
+  "id": "hkust-olympiad-medalists",
+  "status": "published",
+  "name": {
+    "ru": "HKUST: полная плата для призёров предметных олимпиад",
+    "orig": "HKUST University Admissions Scholarship for International/Asian Olympiad Medalists"
+  },
+  "hostCountry": "HK",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Оплачивается обучение. Международное золото даёт также 65 000 HKD в год на жизнь, международное серебро — только обучение. Суммы относятся к 2027/28."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Admissions scholarships are awarded to top students from all backgrounds based on academic merit, non-academic achievements, and other criteria."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "high school transcripts for the past three years"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Оплачивается обучение. Международное золото даёт также 65 000 HKD в год на жизнь, международное серебро — только обучение. Суммы относятся к 2027/28.",
+      "evidence": "International Olympiad Gold Medalists International Biology Olympiad Full tuition plus living allowance of HK$65,000 p.a., renewable for normative duration of study"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для международных олимпиад принимают золото или серебро по биологии, химии, математике, информатике и физике. Не всякая олимпиада с иностранными участниками подходит.",
+      "evidence": "International Chemistry Olympiad International Mathematical Olympiad International Olympiad in Informatics International Physics Olympiad International Olympiad Silver Medalists"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Серебро в одной из установленных международных олимпиад покрывает всю плату за обучение; продление рассчитано на нормативный срок программы.",
+      "evidence": "International Olympiad Silver Medalists International Biology Olympiad Full tuition p.a., renewable for normative duration of study"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "У азиатской квалификации нужен золотой результат: APMO, APhO или Азиатско-Тихоокеанская олимпиада по информатике. Для набора 2027/28 фонд указывает оплату обучения и 32 500 HKD в год.",
+      "evidence": "Asian Olympiad Gold Medalists Asian Pacific Mathematics Olympiad Full Tuition plus living allowance of HK$32,500 p.a., renewable for normal duration of study Asian Physics Olympiad Asia-Pacific Informatics Olympiad"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельной формы нет: подразделение HKUST выдвигает кандидата, университет принимает решение.",
+      "evidence": "Students do not have to apply for the Scheme. The University will select qualified students based on Schools' or Program Office's nominations"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://join.hkust.edu.hk/admissions/international-qualifications/application-procedures",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "HKUST"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://sfao.hkust.edu.hk/page.php?i=27",
+    "pages": [
+      {
+        "url": "https://sfao.hkust.edu.hk/page.php?i=27",
+        "contentHash": "sha256:4a583f82a99eac46ad83b79d889cf9acd7a325bd5fdfc8e151ad599b2e32556a"
+      },
+      {
+        "url": "https://join.hkust.edu.hk/fees-and-scholarships",
+        "contentHash": "sha256:bc38f66d62ad53cc78d023f14174fbc08ede6f6625c477dfb1bf01c2c2a35775"
+      },
+      {
+        "url": "https://join.hkust.edu.hk/admissions/international-qualifications/application-procedures",
+        "contentHash": "sha256:0fb77362eea383d9597a4a351279854778b99e67dee7a0ffa8f4ed058e73fe87"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:2e1d286d1fb72ca4af87bff7ca591cda5f57fb142abe81b0e2fb0610af6ff93d",
+    "schoolYears": "sha256:2e1d286d1fb72ca4af87bff7ca591cda5f57fb142abe81b0e2fb0610af6ff93d",
+    "age": "sha256:2e1d286d1fb72ca4af87bff7ca591cda5f57fb142abe81b0e2fb0610af6ff93d",
+    "gpa": "sha256:2e1d286d1fb72ca4af87bff7ca591cda5f57fb142abe81b0e2fb0610af6ff93d",
+    "language": "sha256:2e1d286d1fb72ca4af87bff7ca591cda5f57fb142abe81b0e2fb0610af6ff93d"
+  }
+}

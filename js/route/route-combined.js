@@ -103,6 +103,8 @@ export function buildCombinedRoute({ contexts = [], profile, today, timing, trac
     programIds: uniq(step.members.map(member => member.programId)),
     ...(step.taskProgramIds ? { taskProgramIds: uniq(step.taskProgramIds) } : {}),
     legacyIds: uniq(step.legacyIds),
+    ...(step.docSource?.program && step.members.some(member => member.programId !== step.docSource.program)
+      ? { docSourceIsExample: true } : {}),
     links: [...new Map((step.links ?? []).map(link => [link.url, link])).values()],
     done: isDone(state, step.id) || step.legacyIds.some(id => isDone(state, id)),
     detail: step.members.length > 1

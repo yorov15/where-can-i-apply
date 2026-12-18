@@ -204,36 +204,40 @@
       "docTitle": "Написать мотивационный текст"
     },
     {
-      "ru": "Аттестат о среднем образовании или справка об ожидаемом окончании школы — с апостилем или консульской легализацией Кореи.",
+      "ru": "Аттестат о среднем образовании или справка об ожидаемом окончании школы.",
       "evidence": "Official High School Diploma or Certificate of (Expected) Graduation",
       "field": null,
       "kind": "documents",
       "doc": "diploma",
       "docVariant": "postech-17",
-      "docTitle": "Подготовить документ об образовании",
-      "docExtras": [
-        {
-          "code": "legalization",
-          "variant": "postech-diploma",
-          "title": "Проверить апостиль или легализацию аттестата"
-        }
-      ]
+      "docTitle": "Подготовить документ об образовании"
     },
     {
-      "ru": "Официальный табель/выписка оценок из старшей школы (Transcript) — с апостилем или консульской легализацией Кореи.",
+      "ru": "После предварительного решения POSTECH: если тебя предварительно приняли, вышли аттестат или справку об ожидаемом выпуске с апостилем или консульским заверением Кореи по почте. Уточни срок оформления заранее и сверь срок доставки для своего набора.",
+      "evidence": "applicants who are preliminarily admitted must ensure that documents bearing Apostille or Korean Consular Authentication are received by POSTECH by post",
+      "field": null,
+      "kind": "documents",
+      "doc": "legalization",
+      "docVariant": "postech-diploma",
+      "docTitle": "Проверить апостиль или легализацию аттестата"
+    },
+    {
+      "ru": "Официальный табель/выписка оценок из старшей школы (Transcript).",
       "evidence": "Official High School Transcript(s) (with Apostille or Korean Consular Authentication)",
       "field": null,
       "kind": "documents",
       "doc": "transcript",
       "docVariant": "postech-18",
-      "docTitle": "Запросить официальные табели с оценками",
-      "docExtras": [
-        {
-          "code": "legalization",
-          "variant": "postech-transcript",
-          "title": "Проверить апостиль или легализацию табеля"
-        }
-      ]
+      "docTitle": "Запросить официальные табели с оценками"
+    },
+    {
+      "ru": "После предварительного решения POSTECH: если тебя предварительно приняли, вышли официальный табель из старшей школы с апостилем или консульским заверением Кореи по почте. Уточни срок оформления заранее и сверь срок доставки для своего набора.",
+      "evidence": "applicants who are preliminarily admitted must ensure that documents bearing Apostille or Korean Consular Authentication are received by POSTECH by post",
+      "field": null,
+      "kind": "documents",
+      "doc": "legalization",
+      "docVariant": "postech-transcript",
+      "docTitle": "Проверить апостиль или легализацию табеля"
     },
     {
       "ru": "Подтверждение гражданства абитуриента и обоих родителей (например, загранпаспорт).",

@@ -48,7 +48,7 @@
       "kind": "note"
     },
     {
-      "ru": "Получи рекомендацию посольства или консульства Индонезии по стране гражданства, а не по месту проживания. По справочнику последнего набора Казахстан и Таджикистан обслуживала Астана, Кыргызстан — Ташкент, Туркменистан — Тегеран. Если твоей страны нет в справочнике, проверь доступ на новый набор отдельно.",
+      "ru": "Рекомендацию запрашивают по гражданству, не по месту жительства. В справочнике набора 2026 Казахстан и Таджикистан относились к Астане, Кыргызстан к Ташкенту, Туркменистан к Тегерану. Для нового набора перепроверь, какое представительство принимает документы.",
       "evidence": "The recommendation letter must be from applicant country of origin, not country of domicile;",
       "field": "citizenship",
       "kind": "must"
@@ -94,6 +94,18 @@
       "evidence": "To learn more about the KNB Scholarship, including eligibility requirements and the application process, please visit the official website:",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Бакалаврские заявки на набор 2026 принимали со 2 февраля по 31 марта. На набор 2027 эти даты не перенесены.",
+      "evidence": "Submit Application 2 February - 31 March 2026"
+    },
+    {
+      "kind": "note",
+      "field": "citizenship",
+      "ru": "Самаркандский государственный университет ранее объявлял KNB на бакалавриат для граждан Узбекистана. Это подтверждает прежний доступ, но не место или квоту на 2027 год.",
+      "evidence": "Indonesia announces scholarship to Uzbek students for bachelor's, master's and doctoral degrees."
     }
   ],
   "deadline": {
@@ -121,15 +133,23 @@
       {
         "url": "https://www.its.ac.id/international/wp-content/uploads/sites/66/2026/02/KNB-Scholarship-Guidelines-2026-30012026update.pdf",
         "contentHash": "sha256:ec2dc82cc129e14fba7924875b6882ff14822b3ccb53cf11b0af06b549641b49"
+      },
+      {
+        "url": "https://kemlu.go.id/files/publikasi/additional_file/1770231985698398b17e532_KNB_Scholarship_Guidelines_2026.pdf",
+        "contentHash": "sha256:3ec71a3c7b368a1515f178adbe3c7aa83c0afa57635cc0564d1533baa6ec5881"
+      },
+      {
+        "url": "https://www.samdu.uz/en/announcements/51797",
+        "contentHash": "sha256:852bb10dcdaca764d27d9193f7a4e416b1c4916543b1e2a919c52cad93179adb"
       }
     ],
     "lastVerified": "2026-12-18",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:2a23fa9aace3abc5a2c8d46af72d3f8bca800d192d82c2ed0bc0d79daa7b4b24",
-    "age": "sha256:2a23fa9aace3abc5a2c8d46af72d3f8bca800d192d82c2ed0bc0d79daa7b4b24",
-    "gpa": "sha256:2a23fa9aace3abc5a2c8d46af72d3f8bca800d192d82c2ed0bc0d79daa7b4b24"
+    "schoolCountry": "sha256:3e34c451ea40bfe59ce3f363073f0e7b11f86fe9c019c4430b832a85cb23d485",
+    "age": "sha256:3e34c451ea40bfe59ce3f363073f0e7b11f86fe9c019c4430b832a85cb23d485",
+    "gpa": "sha256:3e34c451ea40bfe59ce3f363073f0e7b11f86fe9c019c4430b832a85cb23d485"
   },
   "status": "published"
 }

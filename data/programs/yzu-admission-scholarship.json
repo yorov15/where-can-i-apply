@@ -1,0 +1,101 @@
+{
+  "id": "yzu-admission-scholarship",
+  "name": {
+    "ru": "Yuan Ze University: возмещение платы за обучение",
+    "orig": "Yuan Ze University — Scholarships for International Students"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "После регистрации университет может возместить 20%, 50% или 100% платы за обучение, кредиты и обязательные сборы. Общежитие и страховка в это возмещение не входят; денежная стипендия возможна отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "После регистрации университет может возместить 20%, 50% или 100% платы за обучение, кредиты и обязательные сборы. Общежитие и страховка в это возмещение не входят; денежная стипендия возможна отдельно.",
+      "evidence": "20% reimbursement of tuition, miscellaneous, and credit fees"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Индивидуальных абитуриентов рассматривают с учётом регистрации в первом семестре. Возмещение не означает, что при поступлении ничего не нужно платить.",
+      "evidence": "Individual applicants who have completed the registration process in the first semester may be granted scholarships"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://gao.yzu.edu.tw/index.php/en/admission/admission-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Yuan Ze University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b1389561ec44edbb94899afe9cba29d5a23f1bae00b9fe1d9ce213fbd9d71c2c",
+    "age": "sha256:b1389561ec44edbb94899afe9cba29d5a23f1bae00b9fe1d9ce213fbd9d71c2c",
+    "gpa": "sha256:b1389561ec44edbb94899afe9cba29d5a23f1bae00b9fe1d9ce213fbd9d71c2c",
+    "language": "sha256:b1389561ec44edbb94899afe9cba29d5a23f1bae00b9fe1d9ce213fbd9d71c2c"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://gao.yzu.edu.tw/index.php/en/admission/admission-scholarship",
+    "pages": [
+      {
+        "url": "https://gao.yzu.edu.tw/index.php/en/admission/admission-scholarship",
+        "contentHash": "sha256:d0db75b63ca1334e442437d4d19b3873cf2fdd2dd726dce411c8e978235e88f6"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

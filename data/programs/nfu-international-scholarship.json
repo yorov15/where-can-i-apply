@@ -1,0 +1,101 @@
+{
+  "id": "nfu-international-scholarship",
+  "name": {
+    "ru": "National Formosa University: снижение платы и возможная стипендия",
+    "orig": "National Formosa University — Scholarship for International Students"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "На бакалавриате предусмотрено снижение платы за обучение; размер возможной ежемесячной выплаты определяет комиссия по успеваемости. Сумма заранее не фиксирована."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На бакалавриате предусмотрено снижение платы за обучение; размер возможной ежемесячной выплаты определяет комиссия по успеваемости. Сумма заранее не фиксирована.",
+      "evidence": "Undergraduate: Tuition reduction (exemption). Monthly stipend: The amount of monthly stipend will be decided by the commission"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Новому иностранному студенту нужно заявить об участии при подаче документов на поступление. Условия продления отличаются от условий для первокурсников.",
+      "evidence": "New international students have to apply for scholarship when they submit the application."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oia.nfu.edu.tw/en/OIA/index.php/zh_tw/scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National Formosa University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:cc3ab7d650e80931d524e5f46ff71c3928ff2351d67f68618276de33bb92fb03",
+    "age": "sha256:cc3ab7d650e80931d524e5f46ff71c3928ff2351d67f68618276de33bb92fb03",
+    "gpa": "sha256:cc3ab7d650e80931d524e5f46ff71c3928ff2351d67f68618276de33bb92fb03",
+    "language": "sha256:cc3ab7d650e80931d524e5f46ff71c3928ff2351d67f68618276de33bb92fb03"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oia.nfu.edu.tw/en/OIA/index.php/zh_tw/scholarship",
+    "pages": [
+      {
+        "url": "https://oia.nfu.edu.tw/en/OIA/index.php/zh_tw/scholarship",
+        "contentHash": "sha256:cc071cb364f3d027d41a1dbe37a448be033cdb6fe6cfaf64d4c6bffe3731cdfe"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

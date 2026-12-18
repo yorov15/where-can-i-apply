@@ -37,18 +37,28 @@ jobs:
         id: check
         run: |
           set -o pipefail
-          python -m tools.check | tee check.log || rc=$?
-          # Имена проблемных программ — в аннотации прогона, чтобы видеть их без лога.
-          grep -E "СТРАНИЦА ИЗМЕНИЛАСЬ|НЕДОСТУПЕН|нет страниц|не скачалась|^Устарели|^Источник недоступен" check.log | sed "s/^/::error::/" | head -40 || true
-          rm -f check.log
-          exit ${rc:-0}
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          rc=0
+          python -m tools.check | tee "$log" || rc=$?
+          # Сетевые ограничения и изменения хеша без утраты цитат видны в логе,
+          # но аннотациями не подменяют подтверждённые проблемы.
+          awk '/^ПРОБЛЕМА: / && n++ < 10 {sub(/^ПРОБЛЕМА: /, ""); gsub(/%/, "%25"); print "::error::" $0}' "$log"
+          if grep -q "^ПРОБЛЕМА: " "$log"; then
+            {
+              echo '### Подтверждённые проблемы с источниками'
+              echo
+              sed -n 's/^ПРОБЛЕМА: /- /p' "$log"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"
 
       # Хеши ручных источников (watch/) — точка отсчёта для следующего прогона.
       # Без записи каждый прогон считал бы первую загрузку заново и молчал бы.
       # Даты проверки записываются даже когда шаг выше упал: программа,
       # которая не менялась, всё равно проверена, и терять это незачем.
       - name: Записать новые даты проверки
-        if: always()
+        if: ${{ always() && (steps.check.outcome == 'success' || steps.check.outcome == 'failure') }}
         run: |
           if [ -z "$(git status --porcelain data/programs watch)" ]; then
             echo "Записи не изменились, коммитить нечего."
@@ -59,13 +69,15 @@ jobs:
           # Сайт читает не data/programs, а собранные index.json, details.json,
           # conditions/ и feed.xml. Без пересборки новая дата проверки
           # доехала бы до сайта только после чьей-то ручной сборки.
-          python -m tools.build
-          git add data feed.xml programs countries topics llms.txt llms-full.txt sitemap.xml
+          if [ -n "$(git status --porcelain data/programs)" ]; then
+            python -m tools.build
+            git add data feed.xml programs countries topics llms.txt llms-full.txt sitemap.xml
+          fi
           # watch/ появляется только когда заведён ручной источник; без него git add падает.
           [ -d watch ] && git add watch || true
           git commit -m "Слежение: источники проверены $(date -u +%Y-%m-%d)"
           # Не роняем прогон, если записать не дали: цвет прогона должен
           # означать «требования изменились», и ничего больше. Иначе он
           # краснеет каждый день и перестаёт что-либо значить.
-          git push || echo "ЗАПИСАТЬ ДАТЫ НЕ ВЫШЛО. Settings -> Actions -> General -> Workflow permissions -> Read and write."
+          git push || echo "::warning::Не удалось записать даты проверки. Проверь права GitHub Actions и изменения ветки."
 

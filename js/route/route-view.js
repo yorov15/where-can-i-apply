@@ -322,8 +322,8 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
     body.append(...stepHelp({ ...step, links: [] }));
     if(step.dueKind==='planning') body.append(el('p','route-detail','Дата для твоего плана взята по сроку подачи. Отдельный срок документа или платежа уточни у вуза.'));
     if(step.startBy) body.append(el('p','route-detail',`Начни до ${formatDate(step.startBy)} — расчёт по оценке времени изготовления.`));
-    if (step.docSource) {
-      const source = link('Источник инструкции', step.docSource.url);
+    if (step.docSource && !step.docSourceIsExample) {
+      const source = link(step.docServiceSource ? 'Официальное ведомство' : 'Источник инструкции', step.docSource.url);
       if (source) {
         const citation = el('p', 'route-detail');
         citation.append(source, ` · проверено ${formatDate(step.docSource.lastVerified)}`);

@@ -1,0 +1,91 @@
+{
+  "id": "raffles-elite-athlete",
+  "name": {
+    "ru": "Raffles University: стипендия для спортсменов сборных",
+    "orig": "Raffles University — Elite Athlete Scholarship"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "От 50 до 100% платы за одну программу. Конкурс для спортсменов, выступающих за штат или страну; киберспорт тоже учитывается."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "E1: ELITE ATHLETE SCHOLARSHIP Malaysian & International Applicant"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicable to any Raffles University programme."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Можно получить скидку от 50 до 100%. Число мест ограничено, полное финансирование не гарантировано.",
+      "evidence": "Eligible applicants may receive a 50%-100% tuition fee scholarship for a Raffles University programme."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Участвуют спортсмены уровня штата или национальной сборной, включая киберспорт. Любительских тренировок недостаточно.",
+      "evidence": "The Elite Athlete Scholarship is available to state or national athletes representing any sport, including E-sports."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "После зачисления для сохранения награды нужен средний балл не ниже 2,50 в каждом семестре.",
+      "evidence": "Scholarship recipients must maintain a CGPA of 2.50 or above every semester."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://raffles-university.edu.my/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Raffles University"
+    }
+  },
+  "source": {
+    "url": "https://raffles-university.edu.my/scholarships/",
+    "pages": [
+      {
+        "url": "https://raffles-university.edu.my/scholarships/",
+        "contentHash": "sha256:d8f508c93f20da2c22b681b7b3afee33c95e26ad152faa0f30d64030a606dd8a"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "schoolYears": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "age": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "gpa": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726",
+    "language": "sha256:8a2bbaa3688535e98aeef71b3a98251116dbaa8c923f5b9bf4ece89827941726"
+  },
+  "status": "published"
+}

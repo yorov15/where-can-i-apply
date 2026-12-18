@@ -1,0 +1,93 @@
+{
+  "id": "yale-college",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Yale · первый курс 2027",
+    "source": {
+      "url": "https://admissions.yale.edu/essay-topics",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:3226f68506e19b3102ec34943bd3bc229104d6f8b017740b48cbf0124e9848ad",
+      "contentHash": "sha256:576d886093529d9701412d0bb929c552d959c9d047541a9a9107474575b7986c",
+      "snapshot": "raw/essays/2026-12-18/yale-college-w8-cycle.txt",
+      "quotes": [
+        "2026-2027 essay topics"
+      ]
+    }
+  },
+  "essays": [
+    {
+      "id": "academic-interest",
+      "title": "Короткий ответ о научном интересе",
+      "prompt": null,
+      "requirements": [
+        "Ответь про идею из выбранной области. Это требование всех маршрутов; в QuestBridge ответ подают через Yale QuestBridge Questionnaire."
+      ],
+      "source": {
+        "url": "https://admissions.yale.edu/essay-topics",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:3226f68506e19b3102ec34943bd3bc229104d6f8b017740b48cbf0124e9848ad",
+        "contentHash": "sha256:9e3b153e4fdc2245014e5398341bd040b6e10d948a9df5a39889bd0499a5c46d",
+        "snapshot": "raw/essays/2026-12-18/yale-college-w8-academic-interest.txt",
+        "quotes": [
+          "200 words or fewer",
+          "Why are you drawn to it?"
+        ]
+      },
+      "excerpt": "Why are you drawn to it?",
+      "words": {
+        "max": 200
+      }
+    },
+    {
+      "id": "short-takes",
+      "title": "Три сверхкоротких ответа Yale",
+      "prompt": null,
+      "requirements": [
+        "Только Common App и Coalition. У каждого из трёх ответов свой предел в 200 знаков. Проверь варианты на официальной странице."
+      ],
+      "source": {
+        "url": "https://admissions.yale.edu/essay-topics",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:3226f68506e19b3102ec34943bd3bc229104d6f8b017740b48cbf0124e9848ad",
+        "contentHash": "sha256:d4c98372c4bb20bc8ad09b5f760c6e8981a4c1c610f5194e7e9089e4e59da5a8",
+        "snapshot": "raw/essays/2026-12-18/yale-college-w8-short-takes.txt",
+        "quotes": [
+          "Coalition Application only",
+          "200 characters"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    },
+    {
+      "id": "essay-choice",
+      "title": "Эссе Yale · выбери один из трёх вопросов",
+      "prompt": null,
+      "requirements": [
+        "Только Common App и Coalition. Напиши одно эссе: о разговоре с несогласным человеком, о важном сообществе либо об опыте, который привнесёшь в вуз. Не отвечай на все три."
+      ],
+      "source": {
+        "url": "https://admissions.yale.edu/essay-topics",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:3226f68506e19b3102ec34943bd3bc229104d6f8b017740b48cbf0124e9848ad",
+        "contentHash": "sha256:58f4c90a003df503f9db21e5309dda01d6d40cbe0ebf4b6b8985548c0e80296f",
+        "snapshot": "raw/essays/2026-12-18/yale-college-w8-essay-choice.txt",
+        "quotes": [
+          "400 words or fewer",
+          "feel connected"
+        ]
+      },
+      "excerpt": "feel connected",
+      "words": {
+        "max": 400
+      },
+      "scope": "Common App или Coalition; в QuestBridge не требуется по этой странице"
+    }
+  ]
+}

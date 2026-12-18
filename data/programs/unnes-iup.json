@@ -1,0 +1,104 @@
+{
+  "id": "unnes-iup",
+  "name": {
+    "ru": "Госуниверситет Семаранга: стипендия международного бакалавриата",
+    "orig": "Universitas Negeri Semarang — International Undergraduate Program Scholarship"
+  },
+  "hostCountry": "ID",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В опубликованном конкурсе IUP покрывают плату за обучение. Жильё, помощь с поездкой и выплаты на жизнь получают только отобранные на эти льготы участники. Окно 2026 года закрыто."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "ID"
+      ],
+      "evidence": "Non Indonesian citizen"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Hold a high school diploma"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В схеме указаны регистрационный сбор, плата за обучение UKT и взнос SPI; общежитие, виза первого года, дорога внутри страны и пособие помечены как выборочные.",
+      "evidence": "Domestic Travel Assistance* Living Allowance* Note : * Only for selected students"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В правилах набора 2026 предел возраста составлял 25 лет.",
+      "evidence": "Maximum age: 25 years."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "В наборе 2026 просили школьный аттестат, выписку на английском, две рекомендации: от школы и от посольства или консульства Индонезии.",
+      "evidence": "Provide a recommendation letter from the Indonesian Embassy or Consulate General in the applicant's country."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Регистрация прошлого набора закончилась 19 июня 2026 года. Даты следующего не подтверждены.",
+      "evidence": "Registration Januari 20 - June 19, 2026"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://unnes.ac.id/admission/en/iup-scholarship-2025/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Universitas Negeri Semarang"
+    }
+  },
+  "source": {
+    "url": "https://unnes.ac.id/admission/en/iup-scholarship-2025/",
+    "pages": [
+      {
+        "url": "https://unnes.ac.id/admission/en/iup-scholarship-2025/",
+        "contentHash": "sha256:ebec78e33a0e84776a8d99a703c225a9e94a0cae0735049fb01149a20f7a615a"
+      },
+      {
+        "url": "https://unnes.ac.id/admission/en/scholarship/",
+        "contentHash": "sha256:50d0ab9237582961fc3e0828491460aac3fe8b9a9d573fe9fd81d32532aa7d52"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:421e494ec8d5581ca553ae28390bad2ab7142bbdca6b824add0722a7a526f1c1",
+    "schoolYears": "sha256:421e494ec8d5581ca553ae28390bad2ab7142bbdca6b824add0722a7a526f1c1",
+    "age": "sha256:421e494ec8d5581ca553ae28390bad2ab7142bbdca6b824add0722a7a526f1c1",
+    "gpa": "sha256:421e494ec8d5581ca553ae28390bad2ab7142bbdca6b824add0722a7a526f1c1",
+    "language": "sha256:421e494ec8d5581ca553ae28390bad2ab7142bbdca6b824add0722a7a526f1c1"
+  },
+  "status": "published"
+}

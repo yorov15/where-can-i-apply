@@ -76,7 +76,7 @@ export function routeCalendarEvents(route, plans, tracks, urls, today) {
       :step.dueKind==='booked'?'Дата экзамена, которую ты указал.'
         :step.dueKind==='exam-plan'?'Расчётная дата сдачи. Учитывает опубликованное время результата и выбранный запас; места и доставку баллов проверь отдельно.'
           :'Твоя цель подготовки по ближайшему сроку подачи. Отдельный срок документа или платежа не подтверждён; уточни его у вуза.';
-    const url=step.kind==='test'?tracks[step.track]?.register:step.docSource?.url??urls[step.programIds[0]];
+    const url=step.kind==='test'?tracks[step.track]?.register:(step.docSourceIsExample?null:step.docSource?.url)??urls[step.programIds[0]];
     if(validDay(step.due)&&step.due>=today) result.push({id:`route-${step.id}`,date:step.due, ...(step.dueKind === 'application' && step.dueAt ? { dateTime: step.dueAt } : {}),
       title:`${step.dueKind==='planning'?'План: ':step.dueKind==='exam-plan'?'Ориентир: ':''}${step.title}`,
       description:[note,step.dueExpected?'Срок подачи ожидаемый — сверь на сайте.':'',`Цели: ${names}`,step.detail].filter(Boolean).join('\n'),url});

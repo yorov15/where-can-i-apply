@@ -106,6 +106,7 @@ function dayPicker(week, task, handlers) {
   for (let i = 0; i < 7; i++) {
     const day = shift(week.start, i);
     if (task.plannedBy && day > task.plannedBy) break;
+    if (week.availableFrom && day < week.availableFrom) continue;
     if (week.schoolWeek && !week.availableDays?.includes(day)) continue;
     const option = el('option', null, `${DAYS[i]} · ${formatDate(day)}`);
     option.value = day;

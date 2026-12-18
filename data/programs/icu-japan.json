@@ -156,7 +156,7 @@
       "kind": "note"
     },
     {
-      "ru": "Ты подаёшь по типу B: тип A — это японский или американский школьный диплом, диплом IB или британские A-Levels, у таджикского выпускника ничего из этого нет. Тип B означает дополнительный этап — онлайн-собеседование, к которому обязателен проверочный тест соединения.",
+      "ru": "Тип подачи зависит от школьной программы и квалификации, а не от гражданства. Type B относится к выпускникам, которые вправе поступать в вуз по своей системе, но не отвечают условиям Type A. Проверь свой тип у ICU.",
       "evidence": "Type B: Applicants who do not meet the Type A criteria but have completed senior secondary education with qualifications for university entrance in their respective educational system must apply under Type B.",
       "field": null,
       "kind": "must"
@@ -413,6 +413,18 @@
         "group": "standard",
         "title": "Проверить, нужен ли SAT или ACT для твоего типа заявки"
       }
+    },
+    {
+      "ru": "На первый курс в обычном отборе онлайн-собеседование требуется только для Type B. До встречи пройди отдельную проверку связи; время и инструкции ищи в OAS.",
+      "evidence": "Type B applicants must be interviewed online in addition to the documentary screening.",
+      "kind": "steps",
+      "field": null
+    },
+    {
+      "ru": "В графике второго потока сентября 2027 для Type B: проверка связи 29 марта, онлайн-собеседование 2 апреля. Время смотри в OAS.",
+      "evidence": "Apr. 2, 2027 (Connection Test: Mar. 29, 2027)",
+      "kind": "steps",
+      "field": "graduationYear"
     }
   ],
   "deadline": {

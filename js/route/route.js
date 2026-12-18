@@ -10,6 +10,7 @@ import { testName } from '../catalog/wording.js';
 import { formatDate, formatDue, daysBetween, nextIntakeLine, displayTitle } from '../lib/format.js';
 import { deadlineSchedule, deadlineState, programDeadlineInstant } from '../lib/deadline.js';
 import { money } from '../catalog/cost.js';
+import { documentCourseStep, serviceTiming } from '../application/document-course.js';
 import { hasActionTitle, isTask, isTaskForGoal } from '../lib/goal-status.js';
 
 export { isTask } from '../lib/goal-status.js';
@@ -274,12 +275,13 @@ const MONEY_FALLBACK = 'Уточнить плату за подачу на ст�
 // Что присылают уже зачисленные: в декабре это не дело и срок подачи к нему
 // не относится, поэтому такие бумаги уходят в «После подачи».
 export const AFTER_ADMISSION = /только для зачисленн|всем зачисленным|^после зачисления|после зачисления досыла|после выпуска нужно дослать|поступающий обязан прислать до конца|итоговый (?:табель|транскрипт)[^.]{0,40}(?:после (?:окончания|зачисления)|в июне|как только)/iu;
-const docPhase = (condition) => (AFTER_ADMISSION.test(condition.ru) ? 'after' : 'docs');
+const docPhase = (condition) => (AFTER_ADMISSION.test(condition.ru)
+  || /^После предварительного решения POSTECH:/u.test(condition.ru) ? 'after' : 'docs');
 
 // Документы: по шагу на условие, один и тот же текст — одна галочка.
 // null — условия ещё не приехали. Врать «документов нет» нельзя, а
 // перезапросить их может только UI: ждём его и шагов не строим.
-function documentSteps({ program, conditions, documents: library, page }) {
+function documentSteps({ program, conditions, documents: library, page, profile, today }) {
   if (conditions === null) return [];
   const documents = conditionsOf(conditions, 'documents');
   if (documents.length) {
@@ -290,7 +292,9 @@ function documentSteps({ program, conditions, documents: library, page }) {
         title: condition.ru,
         detail: 'Это пункт из списка документов программы. Выясни, кто готовит бумагу (ты, школа или учитель), и попроси заранее.',
       }), links: pageLinks(page) }];
-      return [{ code: condition.doc, title: condition.docTitle, variant: condition.docVariant }, ...(condition.docExtras ?? [])]
+      const primary = { code: condition.doc, title: condition.docTitle, variant: condition.docVariant };
+      const phase = docPhase(condition);
+      return [primary, ...(condition.docExtras ?? [])]
         .map(reference => {
           const instruction = library?.[reference.code];
           const title = reference.title ?? instruction?.title ?? 'Проверить требования к документу';
@@ -298,11 +302,17 @@ function documentSteps({ program, conditions, documents: library, page }) {
           const guidance = instruction ? [instruction.where, `Кто готовит: ${instruction.who}.`,
             wait == null ? 'Срок изготовления: уточни у того, кто выдаёт документ.'
               : `Срок изготовления: около ${wait} дней (оценка).`] : ['Инструкция не загрузилась. Требования программы приведены ниже; попробуй загрузить маршрут ещё раз.'];
-          return { ...makeStep(program, { phase: 'docs', kind: 'document', title,
+          const guide = documentCourseStep({ reference, primary, condition: condition.ru, instruction, profile, today });
+          if (guide?.local) guidance.push(guide.local.note, serviceTiming(guide.local.wait));
+          return { ...makeStep(program, { phase, kind: 'document', title,
             detail: [...guidance, `Требование программы: ${condition.ru}`].join('\n') }),
+            ...(phase === 'docs' && guide ? { documentCourse: guide } : {}),
             documentCode: reference.code, documentVariant: reference.variant ?? '', conditionText: condition.ru,
             documentGuidance: guidance.join('\n'),
-            docSource: instruction?.source ?? null, links: pageLinks(page) };
+            docSource: guide?.local?.source ?? instruction?.source ?? null,
+            ...(guide?.local ? { docServiceSource: true } : {}),
+            docSourceIsExample: Boolean(!guide?.local && instruction?.source?.program && instruction.source.program !== program.id),
+            links: pageLinks(page) };
         });
     });
   }

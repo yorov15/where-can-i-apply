@@ -1,6 +1,6 @@
 import unittest
 
-from tools.check import compare_pages, days_until, exit_code, frequency_for, is_due
+from tools.check import days_until, exit_code, frequency_for, is_due, verified_pages
 from tools.fetch import page_to_text
 from tools.snapshot import sha256_of_text, strip_volatile
 
@@ -58,10 +58,6 @@ class TestIsDue(unittest.TestCase):
         self.assertFalse(is_due(program, "2026-09-03"))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 def page(url, text):
     return {"url": url, "contentHash": sha256_of_text(text)}
 
@@ -74,6 +70,12 @@ def serving(pages_by_url):
             raise value
         return value.encode("utf-8")
     return fetcher
+
+
+def compare_pages(pages, volatile, fetcher):
+    program = {"source": {"pages": pages}}
+    results, changed, _ = verified_pages(program, {}, volatile, fetcher)
+    return sorted(changed), [(url, detail) for url, (state, detail) in results.items() if state != "ok"]
 
 
 class TestComparePages(unittest.TestCase):
@@ -108,9 +110,8 @@ class TestComparePages(unittest.TestCase):
         self.assertEqual(changed, ["https://a.gov/1", "https://a.gov/2"])
 
     def test_a_flaky_page_is_reported_once_not_per_attempt(self):
-        # compare_pages не повторяет сама: повторы навешивает вызывающий
-        # (with_retries), иначе одна и та же страница попала бы в список
-        # недоступных трижды.
+        # Обрыв соединения ничего не доказывает. Одна попытка и один
+        # диагностический результат; не записываем это как HTTP 404.
         calls = []
 
         def counting(url):
@@ -164,3 +165,7 @@ class TestExitCode(unittest.TestCase):
 
     def test_manual_does_not_hide_a_real_alarm(self):
         self.assertEqual(exit_code(["mit"], [], ["russia-quota"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

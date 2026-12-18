@@ -200,9 +200,10 @@ def write_route(root: Path = ROOT, programs: list[dict] | None = None, today: st
     tracks, track_problems = load_tracks(root / "data" / "prep" / "exams")
     prep, prep_problems = load_prep(programs, root / "data" / "prep", tracks)
     problems = track_problems + prep_problems
-    from tools.documents import load_documents, check_document_refs
+    from tools.documents import load_documents, check_document_refs, check_country_services
     documents, doc_problems = load_documents(programs, root / 'data' / 'prep' / 'docs')
     problems += doc_problems + check_document_refs(programs, {p['id'] for p in prep if not p.get('essayOnly')}, documents)
+    problems += check_country_services(documents, root)
 
     # Трек, на который никто не ссылается, — это забытый файл: он уедет
     # на сайт и будет грузиться по прямой ссылке, хотя он не нужен.

@@ -147,17 +147,14 @@ approvedAt = "2026-12-18"
 
 # MEXT — государственная стипендия Японии.
 #
-# Домен studyinjapan.go.jp утверждён человеком. Страница одна: на ней
-# лежат требования ко всем семи типам стипендии, включая бакалавриат, и
-# что она покрывает.
-#
-# Подробные гайдлайны раздают посольства, и в вебе их единого адреса нет.
-# Поэтому запись строится по этой странице, а всё, что решает посольство,
-# уходит в текстовые условия.
+# Домен studyinjapan.go.jp утверждён человеком. К общему перечню добавлено
+# руководство набора 2027 для отбора бакалавров через посольство. Местные
+# даты и набор направлений по-прежнему проверяются у посольства страны.
 [mext-japan]
 name = "Japanese Government (MEXT) Scholarship"
 urls = [
   "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+  "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-04"
@@ -6365,13 +6362,14 @@ approvedAt = "2026-10-01"
 name = "MOE Taiwan Scholarship (Тайвань): государственная стипендия иностранным студентам"
 urls = [
   "https://english.moe.gov.tw/fp-24-16833-23C09-1.html",
-  "https://edu.law.moe.gov.tw/EngLawContent.aspx?lan=E&id=20492",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20492&lan=E",
   "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
   "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8",
   "https://www.roc-taiwan.org/tr_tr/post/4666.html",
+  "https://taiwanscholarship.moe.gov.tw/Apply/Enroll/AvailabilityStatus",
 ]
-approvedBy = "human"
-approvedAt = "2026-10-01"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 # Партия 5. Домен одобрен Муродом 2026-10-01 («ok delay spisok», все 55 вузов).
 [chungbuk]
@@ -7548,6 +7546,8 @@ name = "Kemitraan Negara Berkembang (KNB) Scholarship"
 urls = [
   "https://admissions.ugm.ac.id/v26/international-applicants-foreign/non-degree/scholarship/",
   "https://www.its.ac.id/international/wp-content/uploads/sites/66/2026/02/KNB-Scholarship-Guidelines-2026-30012026update.pdf",
+  "https://kemlu.go.id/files/publikasi/additional_file/1770231985698398b17e532_KNB_Scholarship_Guidelines_2026.pdf",
+  "https://www.samdu.uz/en/announcements/51797",
 ]
 approvedBy = "assistant"
 approvedAt = "2026-12-18"
@@ -9607,3 +9607,489 @@ name = "Wake Forest University — Nancy Susan Reynolds Scholarship"
 urls = ["https://financialaid.wfu.edu/types-of-aid/scholarships/", "https://admissions.wfu.edu/become-a-deacon/international/"]
 approvedBy = "assistant"
 approvedAt = "2026-12-18"
+
+[ntnu-international-scholarship]
+name = "National Taiwan Normal University — International Student Scholarship"
+urls = [
+  "https://bds.oia.ntnu.edu.tw/bds/en/web/scholarship",
+  "https://bds.oia.ntnu.edu.tw/api/v1/pt/dl?f=%2Fpt%2Fcontents%2F2022052501%2Fupl_Guidelines+Regarding+National+Taiwan+Normal+University+2026.07.08.pdf",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ncnu-international-scholarship]
+name = "National Chi Nan University — International Student Scholarship"
+urls = [
+  "https://oia.ncnu.edu.tw/p/16-1017-8958.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nsysu-outstanding-international]
+name = "National Sun Yat-sen University — Scholarships for Outstanding International Students"
+urls = [
+  "https://oia.nsysu.edu.tw/p/412-1308-20732.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nchu-international-scholarship]
+name = "National Chung Hsing University — Scholarships for Foreign Students"
+urls = [
+  "https://oia.nchu.edu.tw/index.php/1-1-about-en/1-1-3-regulation-en/4219-regulation-r1-2",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ncu-international-scholarship]
+name = "National Central University — International Student Scholarship"
+urls = [
+  "https://oia.ncu.edu.tw/p/412-1026-2205.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nptu-international-scholarship]
+name = "National Pingtung University — International Students Scholarships"
+urls = [
+  "https://oia.nptu.edu.tw/p/412-1003-10956.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ntue-international-scholarship]
+name = "National Taipei University of Education — International Student Scholarship"
+urls = [
+  "https://oia.ntue.edu.tw/p/412-1066-5100.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[asia-university-type-c]
+name = "Asia University — International Student Admission Scholarship (Type C)"
+urls = [
+  "https://oia.asia.edu.tw/p/412-1008-265.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[tamkang-outstanding-international]
+name = "Tamkang University — Entrance Scholarship for Outstanding International Students"
+urls = [
+  "https://oieie.tku.edu.tw/oieie/?page_id=20970",
+  "https://english.tku.edu.tw/upload/englaws/20250121163807-6-49-1.pdf",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[fju-new-international]
+name = "Fu Jen Catholic University — Undergraduate Scholarships for New International Students"
+urls = [
+  "https://idsaoie.fju.edu.tw/generalServicesEN.jsp?labelID=2",
+  "https://idsaoiedocs.fju.edu.tw/FALL2027/FJCU_116-1Admission.pdf",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[yzu-admission-scholarship]
+name = "Yuan Ze University — Scholarships for International Students"
+urls = [
+  "https://gao.yzu.edu.tw/index.php/en/admission/admission-scholarship",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kmu-type-c]
+name = "Kaohsiung Medical University — KMU International Student Scholarship (Type C)"
+urls = [
+  "https://enroll.kmu.edu.tw/scholarships/",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[isu-new-international]
+name = "I-Shou University — Scholarships for New International Students"
+urls = [
+  "https://international.isu.edu.tw/scholarships/",
+  "https://international.isu.edu.tw/FAQ/",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nfu-international-scholarship]
+name = "National Formosa University — Scholarship for International Students"
+urls = [
+  "https://oia.nfu.edu.tw/en/OIA/index.php/zh_tw/scholarship",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[stust-international-scholarship]
+name = "Southern Taiwan University of Science and Technology — Scholarship for International Students"
+urls = [
+  "https://ic.stust.edu.tw/en/node/scholarship",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[document-services]
+name = "Паспорт и заверение школьных документов в Центральной Азии"
+urls = [
+  "https://consular.tj/ru/pages/passport-obtain-inside/",
+  "https://my.gov.uz/ru/service/418",
+  "https://www.gov.kz/situations/21/147?lang=ru",
+  "https://consular.tj/pages/apostille/",
+  "https://my.gov.uz/ru/service/543",
+  "https://beta.egov.kz/services/3068?lang=ru",
+  "https://www.mfa.gov.tm/ru/articles/57",
+]
+files = [
+  { path = "manual/document-services/kg-passport-live.html", url = "https://gukyzmat.gov.kg/categories/1/services/61" },
+  { path = "manual/document-services/tm-passport-live.html", url = "https://migration.gov.tm/services/dasarky-biometriki-passport-tm-16847397726372478" },
+  { path = "manual/document-services/kg-apostille-live.html", url = "https://apostille.minjust.gov.kg/ru/faq" },
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[tcu-international-scholarship]
+name = "Tzu Chi University — International Student Scholarship"
+urls = [
+  "https://oga.tcu.edu.tw/international-student-2/",
+  "https://oga.tcu.edu.tw/wp-content/uploads/2026/12/TCU-Application-Guidelines-for-International-StudentsFall-2027-Spring-2028.pdf",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[tunghai-international-scholarship]
+name = "Tunghai University — International Student Scholarship"
+urls = [
+  "https://eng.thu.edu.tw/web/study/detail.php?scid=34&sid=94",
+  "https://exam2.thu.edu.tw/EXAM/download.jsp?DOC=25&filename=116_regulations.pdf&title=Admission+for+International+Degree+Students+%28Fall+Semester%29%E7%B0%A1%E7%AB%A0",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nuk-admission-scholarship]
+name = "National University of Kaohsiung — Admission Scholarship for Foreign Students"
+urls = [
+  "https://interadmission.nuk.edu.tw/p/412-1063-4994.php?Lang=zh-tw",
+  "https://interadmission.nuk.edu.tw/p/412-1063-4975.php?Lang=zh-tw",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nuu-international-scholarship]
+name = "National United University — International Student Scholarship"
+urls = [
+  "https://oia.nuu.edu.tw/p/412-1068-2208.php?Lang=en",
+  "https://oia.nuu.edu.tw/var/file/68/1068/img/1183/NationalUnitedUniversityRegulationsforInternationalStudentScholarship.pdf",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[niu-international-financial-aid]
+name = "National Ilan University — Financial Aid Awards for International Students"
+urls = [
+  "https://isa.niu.edu.tw/var/file/73/1073/img/116-regulations-for-academic.pdf",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nqu-international-freshmen]
+name = "National Quemoy University — Scholarships for International Freshmen"
+urls = [
+  "https://oica.nqu.edu.tw/p/406-1003-31507%2Cr27.php?Lang=zh-tw",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[usc-global-education]
+name = "Shih Chien University — Global Education Scholarship"
+urls = [
+  "https://admissionu01.usc.edu.tw/p/412-1045-2996.php?Lang=zh-tw",
+  "https://recruit.usc.edu.tw/?cat=17",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ccu-international-mechanical]
+name = "National Chung Cheng University — International Students Scholarship (Mechanical Engineering undergraduate route)"
+urls = [
+  "https://ibpme.ccu.edu.tw/p/404-1269-61069.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ndhu-international-scholarship]
+name = "National Dong Hwa University — International Student Scholarship"
+urls = [
+  "https://oia.ndhu.edu.tw/p/412-1027-21529.php?Lang=en",
+  "https://rc038.ndhu.edu.tw/p/404-1075-160273.php?Lang=en",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nkust-international-freshman]
+name = "National Kaohsiung University of Science and Technology — Scholarship for Outstanding International Students (New Entrants)"
+urls = [
+  "https://oia.nkust.edu.tw/en/unit-11-262-5.html",
+  "https://oia.nkust.edu.tw/images/upload/files/Regulations%20of%20NKUST%20Scholarship%20for%20Outstanding%20Foreign%20Undergraduate%20and%20Master%E2%80%99s%20Degree%20Students_revised.pdf",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+  "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[uajy-bima]
+name = "Universitas Atma Jaya Yogyakarta — BIMA Scholarship"
+urls = [
+  "https://kaa.uajy.ac.id/en/scholarship",
+  "https://cms-kaa.uajy.ac.id/iframe/8",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uii-future-global-leaders]
+name = "Universitas Islam Indonesia — Future Global Leaders Scholarship (Regular Scheme)"
+urls = [
+  "https://pmb.uii.ac.id/international/scholarships/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uny-distinguished-international]
+name = "Universitas Negeri Yogyakarta — Distinguished International Student Scholarship"
+urls = [
+  "https://io.uny.ac.id/content/uny-diss-scholarship",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ums-international-priority]
+name = "Universitas Muhammadiyah Surakarta — International Priority Scholarship"
+urls = [
+  "https://isp.ums.ac.id/ums-scholarship",
+  "https://io.ums.ac.id/international-priority-scholarship-ips/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[unnes-iup]
+name = "Universitas Negeri Semarang — International Undergraduate Program Scholarship"
+urls = [
+  "https://unnes.ac.id/admission/en/iup-scholarship-2025/",
+  "https://unnes.ac.id/admission/en/scholarship/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uns-international-scholarship]
+name = "Universitas Sebelas Maret — UNS Scholarship"
+urls = [
+  "https://uns.ac.id/en/admission/uns-scholarship/",
+  "https://greencampus.uns.ac.id/2025-indicator-1-3-5/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uin-malang-international-scholarship]
+name = "UIN Maulana Malik Ibrahim Malang — International Student Scholarship"
+urls = [
+  "https://io.uin-malang.ac.id/en/iss-2027/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[binus-world-class]
+name = "BINUS International — BINUS World Class Scholarship"
+urls = [
+  "https://international.binus.ac.id/scholarship-international-students/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[inti-international-education]
+name = "INTI International Education Scholarship"
+urls = [
+  "https://newinti.edu.my/international-students/international-scholarship/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[imu-global-leadership]
+name = "IMU University — Global Leadership Scholarship"
+urls = [
+  "https://imu.edu.my/admissions/scholarship-bursary",
+  "https://imu.edu.my/wp-content/uploads/programme/brochure-global-leadership-scholarships.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nilai-international-high-achievers]
+name = "Nilai University — High Achievers Scholarship for international students"
+urls = [
+  "https://www.nilai.edu.my/scholarships/international-students",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cyberjaya-international-undergraduate]
+name = "University of Cyberjaya — UOC Undergraduate Scholarship for International Students"
+urls = [
+  "https://www.cyberjaya.edu.my/admission/scholarships/uoc-undergraduate-scholarship-international",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[help-international-distinction]
+name = "HELP University — Distinction Awards"
+# Сервер вернул сжатое HTTP-тело. Сохранён исходный HTML после распаковки gzip.
+files = [
+  { path = "manual/help-international-distinction/awards-2027.html", url = "https://university.help.edu.my/admissions-study-awards/study-awards-financial-aid/" },
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[raffles-high-achiever]
+name = "Raffles University — High Achiever 50% Scholarship"
+urls = [
+  "https://raffles-university.edu.my/scholarships/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[raffles-elite-athlete]
+name = "Raffles University — Elite Athlete Scholarship"
+urls = [
+  "https://raffles-university.edu.my/scholarships/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[lut-silk-road-csc-b]
+name = "Lanzhou University of Technology — Chinese Government Scholarship Silk Road, Type B"
+urls = []
+files = [
+  { path = "manual/lut-silk-road-csc-b/browser-rendered.html", url = "https://gjy.lut.edu.cn/info/1187/3181.htm" },
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+volatile = ["点击：\\s*\\d+\\s*次"]
+[hku-heforshe]
+name = "HKU HeForShe IMPACT Champion Scholarships"
+urls = ["https://www.admissions.hku.hk/fees-and-scholarships/scholarships/HeForShe-IMPACT-Champion-Scholarship", "https://www.admissions.hku.hk/apply/international-qualifications"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hkust-global-learners]
+name = "HKUST Global Learners Scholarship"
+urls = ["https://join.hkust.edu.hk/global-learners-scholarship", "https://sfao.hkust.edu.hk/page.php?i=27"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hkust-olympiad-medalists]
+name = "HKUST University Admissions Scholarship for International/Asian Olympiad Medalists"
+urls = ["https://sfao.hkust.edu.hk/page.php?i=27", "https://join.hkust.edu.hk/fees-and-scholarships", "https://join.hkust.edu.hk/admissions/international-qualifications/application-procedures"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hku-academy-arts-leaders]
+name = "HKU Academy for Young Global Arts Leaders Scholarship"
+urls = ["https://admissions.hku.hk/fees-and-scholarships/scholarships/academy-young-global-arts-leaders-scholarship"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hku-future-leaders]
+name = "HKU Scholarships for Future Leaders"
+urls = ["https://scholar.aas.hku.hk/?action=showonesscheme&backb=1&ss_id=631", "https://admissions.hku.hk/fees-and-scholarships/scholarships?field_hkuad_apply_student=non_local&page=1"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hk-jockey-club-chairman]
+name = "The Hong Kong Jockey Club Chairman’s Scholarship"
+urls = ["https://www.jcscholarships.hk/en-US/Scholarship-Schemes/Chairmans-Scholarship/", "https://www.jcscholarships.hk/en-US/Scholarship-Schemes/Chairmans-Scholarship/CM_ApplicationGuideline_EN"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hk-belt-and-road]
+name = "HKSAR Government Belt and Road Scholarship (Undergraduate)"
+urls = ["https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html", "https://www.studyinhongkong.edu.hk/en/hong-kong-education/scholarships.php", "https://www.admissions.hku.hk/fees-and-scholarships/scholarships/belt-and-road-scholarship"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hku-cbse-top-talents]
+name = "HKU Full-Ride Scholarship for Central Board of Secondary Education (CBSE) Top Talents"
+urls = ["https://admissions.hku.hk/fees-and-scholarships/scholarships?field_hkuad_apply_student=non_local", "https://www.admissions.hku.hk/apply/international-qualifications", "https://www.cbse.gov.in/examin~1/regularc.htm"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hku-bglis-entrance]
+name = "HKU Bachelor of Global Leadership, Innovation and Society Entrance Scholarship"
+urls = ["https://ug.hkubs.hku.hk/programme/degree-programmes/bglis/tuition-scholarship", "https://scholar.aas.hku.hk/?action=showonesscheme&ss_id=836", "https://ug.hkubs.hku.hk/programme/degree-programmes/bglis/frequently-asked-questions", "https://ug.hkubs.hku.hk/programme/degree-programmes/bglis/admissions-criteria"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[lingnan-economics-nonlocal]
+name = "Lingnan University Economics Entrance Scholarships for Non-Local Students"
+urls = ["https://www.ln.edu.hk/econ/programmes/undergraduate/bachelor-of-social-sciences-honours-in-economics/economics-entrance-scholarships-for-non-local-students-from-ay2026-27-entry"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[polyu-speed-belt-road]
+name = "PolyU SPEED Belt and Road Scholarship (September 2027, four-year undergraduate entry)"
+urls = ["https://speed-polyu.edu.hk/current-students/scholarships/belt-and-road-scholarship-2027-28", "https://www.speed-polyu.edu.hk/admission/admission-full-time-4-years-undergraduate-programmes/tuition-fees-full-time-4-year-undergraduate-programmes", "https://speed-polyu.edu.hk/admission/admission-full-time-4-years-undergraduate-programmes/programmes-open-for-application-full-time-4-year-undergraduate-programmes", "https://beltandroad.hktdc.com/en/country-profiles/tajikistan", "https://beltandroad.hktdc.com/en/country-profiles/kyrgyzstan", "https://beltandroad.hktdc.com/en/country-profiles/turkmenistan", "https://beltandroad.hktdc.com/en/country-profiles/uzbekistan"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[xinjiang-agricultural-csc-b]
+name = "Xinjiang Agricultural University — CSC Type B (Ministry–Province Joint Programme)"
+urls = [
+  "https://cie.xjau.edu.cn/2026/1120/c1279a119642/page.htm",
+  "https://cie.xjau.edu.cn/_upload/article/files/a8/40/fbd556e24544b95a68592dd9fbf5/6207e63d-8d2c-4643-b4da-63061acf2978.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+volatile = ["浏览次数：\\s*\\d+"]

@@ -1,0 +1,95 @@
+{
+  "id": "hkust-global-learners",
+  "status": "published",
+  "name": {
+    "ru": "HKUST: Global Learners для студентов из недопредставленных стран",
+    "orig": "HKUST Global Learners Scholarship"
+  },
+  "hostCountry": "HK",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Победителям отменяют всю плату за обучение. Стипендию продлевают на нормативный срок программы при удовлетворительной успеваемости."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "underrepresented nationalities"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "All undergraduate program applicants from underrepresented nationalities are automatically considered."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям отменяют всю плату за обучение. Стипендию продлевают на нормативный срок программы при удовлетворительной успеваемости.",
+      "evidence": "Successful awardees will receive a full tuition waiver, renewable for normal duration of study (subject to satisfactory academic performance)."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Университет рассматривает граждан стран, мало представленных среди его студентов. Полного списка стран в правилах нет: это не гарантия для любого иностранца.",
+      "evidence": "All undergraduate program applicants from underrepresented nationalities are automatically considered."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельно подаваться не нужно. Обычно о решении сообщают вместе с предложением о зачислении.",
+      "evidence": "Normally, students are notified of our scholarship decision when they receive their offer of admissions."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://join.hkust.edu.hk/global-learners-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "HKUST"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://join.hkust.edu.hk/global-learners-scholarship",
+    "pages": [
+      {
+        "url": "https://join.hkust.edu.hk/global-learners-scholarship",
+        "contentHash": "sha256:fa0f0462d9f2c4141e8a89c3a3d18626c57e2b2f5de283823a9286e82231fad8"
+      },
+      {
+        "url": "https://sfao.hkust.edu.hk/page.php?i=27",
+        "contentHash": "sha256:4a583f82a99eac46ad83b79d889cf9acd7a325bd5fdfc8e151ad599b2e32556a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ce7cc7f83a6f920d81e38db38c6c751e113d18709fbb3098a198d0636d129dae",
+    "schoolYears": "sha256:ce7cc7f83a6f920d81e38db38c6c751e113d18709fbb3098a198d0636d129dae",
+    "age": "sha256:ce7cc7f83a6f920d81e38db38c6c751e113d18709fbb3098a198d0636d129dae",
+    "gpa": "sha256:ce7cc7f83a6f920d81e38db38c6c751e113d18709fbb3098a198d0636d129dae",
+    "language": "sha256:ce7cc7f83a6f920d81e38db38c6c751e113d18709fbb3098a198d0636d129dae"
+  }
+}

@@ -96,6 +96,21 @@
       "evidence": "Undergraduate students Japanese, English, mathematics, science",
       "field": null,
       "kind": "must"
+    },
+    {
+      "ru": "Только для отбора через посольство: для набора 2027 просят рекомендательное письмо от классного руководителя или директора последней школы.",
+      "evidence": "Recommendation letter from either a class teacher or principal of last school attended",
+      "field": null,
+      "kind": "documents",
+      "doc": "recommendation",
+      "docVariant": "mext-embassy",
+      "docTitle": "Проверить рекомендацию для отбора MEXT через посольство"
+    },
+    {
+      "ru": "В наборе 2027 при подаче через посольство в первый этап входят документы, письменные экзамены и собеседование. Время и формат проверь в объявлении своего посольства; это не график отбора через вуз.",
+      "evidence": "submitted application documents, written academic examinations and interviews.",
+      "field": null,
+      "kind": "steps"
     }
   ],
   "deadline": {
@@ -114,12 +129,16 @@
   },
   "source": {
     "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "pages": [
       {
         "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
         "contentHash": "sha256:a5d288bbfc8c0672cc1820438a529178153ae2d29fe19eb394a45d07f5c0a298"
+      },
+      {
+        "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+        "contentHash": "sha256:3bc788d8737162c778d8498201964baa9be30a3d4cef8035739cb163639c79f2"
       }
     ],
     "approvedBy": "assistant"

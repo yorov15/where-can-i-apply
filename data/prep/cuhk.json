@@ -1,0 +1,68 @@
+{
+  "id": "cuhk",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "CUHK · международная подача 2027",
+    "source": {
+      "url": "https://www.cuhk.edu.hk/adm/ApplicationGuide/ApplicationGuide_International.pdf",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:a1cce282246dc6238ee8e8e8042392da9b475166c59648fe7971416d15932f00",
+      "contentHash": "sha256:84c966460e8aa9414825ce4d030ae18bd033abe0243add372eea6f1786cdd00e",
+      "snapshot": "raw/essays/2026-12-18/cuhk-w8-cycle.txt",
+      "quotes": [
+        "International Students Admissions Scheme (2027 Entry)"
+      ]
+    }
+  },
+  "essays": [
+    {
+      "id": "personal-statement",
+      "title": "Общее заявление на выбранные направления CUHK",
+      "prompt": null,
+      "requirements": [
+        "В международной заявке объясни, почему выбрал направления. Одно общее заявление, до 6 000 знаков."
+      ],
+      "source": {
+        "url": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/faq/",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:d8712601ec88b7da491c8b9ebfb6ff71d56b7e0505df5a49fc7d8a38890c5554",
+        "contentHash": "sha256:2b1c965e78cc5c70b0a15ac529ff0965509cce9fc014badbafaa9c93f5fbd40c",
+        "snapshot": "raw/essays/2026-12-18/cuhk-w8-personal-statement.txt",
+        "quotes": [
+          "one personal statement",
+          "6000 characters",
+          "why you choose the programme(s)"
+        ]
+      },
+      "excerpt": "why you choose the programme(s)",
+      "characters": 6000
+    },
+    {
+      "id": "medicine",
+      "title": "Дополнительное заявление · только Medicine",
+      "prompt": null,
+      "requirements": [
+        "При подаче на Medicine нужно отдельное заявление до 250 слов. Этот источник не публикует его полную тему."
+      ],
+      "source": {
+        "url": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/application-guides/",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:a1123a0a329344dba79d47e701766d3651d675ed989c19920d8866495b3d50e7",
+        "contentHash": "sha256:1fce220389c9fe9c2eb82a3fe13a127b6a0c5c448e7d7683b0c64c4fc86a6094",
+        "snapshot": "raw/essays/2026-12-18/cuhk-w8-medicine.txt",
+        "quotes": [
+          "separate 250-word personal statement",
+          "Applicants applying to Medicine"
+        ]
+      },
+      "scope": "Только Medicine, не для всех направлений",
+      "guidanceOnly": true
+    }
+  ]
+}

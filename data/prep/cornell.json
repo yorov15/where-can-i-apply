@@ -1,0 +1,67 @@
+{
+  "id": "cornell",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Cornell · осень 2027",
+    "source": {
+      "url": "https://faq.enrollment.cornell.edu/admissions/application-process-requirements/what-are-essay-questions-for-fall-2027-application",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:82d0727b3e1f8ed3b22c1abba71cdc791d99e1b6786c5a2aaebfb0f9d78be277",
+      "contentHash": "sha256:7f611d5d59ffcded75d9f845d7c7bf6e14dcb4674ae4d0e1bf4b4f8ad16d7f92",
+      "snapshot": "raw/essays/2026-12-18/cornell-w8-cycle.txt",
+      "quotes": [
+        "Fall 2027 entry"
+      ]
+    }
+  },
+  "essays": [
+    {
+      "id": "school-essay",
+      "title": "Эссе по школе Cornell · не общий текст",
+      "prompt": null,
+      "requirements": [
+        "В приложении Cornell к Common App только вопросы выбранной школы. Не переноси требования Engineering, Arts & Sciences или другой школы на весь Cornell."
+      ],
+      "source": {
+        "url": "https://faq.enrollment.cornell.edu/admissions/application-process-requirements/what-are-essay-questions-for-fall-2027-application",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:82d0727b3e1f8ed3b22c1abba71cdc791d99e1b6786c5a2aaebfb0f9d78be277",
+        "contentHash": "sha256:b6fe2383782c93d066e8e5e586f5c0c5bdac3736ea30589f5afb7dbd3471d0d3",
+        "snapshot": "raw/essays/2026-12-18/cornell-w8-school-essay.txt",
+        "quotes": [
+          "essay(s) that correspond to the undergraduate college or school"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    },
+    {
+      "id": "engineering-variant",
+      "title": "Duffield Engineering · пример отдельного набора",
+      "prompt": null,
+      "requirements": [
+        "У Engineering есть длинные и короткие ответы. Для инженерной заявки проверь полный набор на официальной странице; этот вопрос не относится ко всем школам."
+      ],
+      "source": {
+        "url": "https://faq.enrollment.cornell.edu/admissions/application-process-requirements/what-are-essay-questions-for-fall-2027-application",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:82d0727b3e1f8ed3b22c1abba71cdc791d99e1b6786c5a2aaebfb0f9d78be277",
+        "contentHash": "sha256:bfa73b8dca81102f49d210e30d5bd65ef23f2dcfd83a4a3677ee5ec9d8de2916",
+        "snapshot": "raw/essays/2026-12-18/cornell-w8-engineering-variant.txt",
+        "quotes": [
+          "Long Essays",
+          "Short Answer Responses",
+          "What brings you joy?"
+        ]
+      },
+      "excerpt": "What brings you joy?",
+      "scope": "Только Duffield College of Engineering"
+    }
+  ]
+}

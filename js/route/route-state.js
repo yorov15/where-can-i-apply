@@ -32,10 +32,13 @@ const STUDY_HOURS = [2, 3, 4, 6, 10];
 const empty = () => ({ version: 2, goals: [], hoursPerWeek: 4, scores: {}, examDates: {}, examFormats: {}, retakeBuffers: {}, done: {}, weekPlan: {}, carryTasks: [], studyStarted: null, lastReview: null, statuses: {} });
 const weeklyTask = task => ({ taskId:task.taskId, ...(day(task.day)?{day:task.day}:{}), done:task.done===true,
   ...(day(task.completedAt)?{completedAt:task.completedAt}:{}),
+  ...(day(task.missedDay)?{missedDay:task.missedDay}:{}),
+  ...(!task.privateAction&&day(task.actionDue)?{actionDue:task.actionDue}:{}),
+  ...(Array.isArray(task.programIds)&&task.programIds.length?{programIds:list(task.programIds).slice(0,MAX_GOALS)}:{}),
   ...(typeof task.title==='string'?{title:task.title.slice(0,200)}:{}),
   ...(Number.isInteger(task.minutes)&&task.minutes>=0&&task.minutes<=600?{minutes:task.minutes}:{}),
   ...(Number.isInteger(task.workMinutes)&&task.workMinutes>=15&&task.workMinutes<=120?{workMinutes:task.workMinutes}:{}),
-  ...Object.fromEntries(['kind','code','routeId','url','experienceId','workStepId','expected'].filter(key=>typeof task[key]==='string'&&task[key].length<=2000).map(key=>[key,task[key]])) });
+  ...Object.fromEntries(['kind','code','routeId','url','experienceId','workStepId','expected','checkpointKind'].filter(key=>typeof task[key]==='string'&&task[key].length<=2000).map(key=>[key,task[key]])) });
 
 function normalize(value) {
   if (!object(value)) return null;
@@ -101,6 +104,13 @@ function normalize(value) {
       .map(weeklyTask);
   }
   next.carryTasks=(Array.isArray(value.carryTasks)?value.carryTasks:[]).filter(task=>object(task)&&safeKey(task.taskId)).map(weeklyTask);
+  if (object(value.recoveryDeadlines)) {
+    const records = Object.entries(value.recoveryDeadlines).filter(([id, dates]) => safeKey(id) && Array.isArray(dates))
+      .map(([id, dates]) => [id, dates.filter(date => object(date) && day(date.closes)).slice(-2)
+        .map(({ closes, clock }) => ({ closes, ...(typeof clock === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/u.test(clock) ? { clock } : {}) }))])
+      .filter(([, dates]) => dates.length);
+    if (records.length) next.recoveryDeadlines = Object.fromEntries(records);
+  }
   next.statuses = Object.fromEntries(Object.entries(object(value.statuses) ? value.statuses : {})
     .filter(([id, entry]) => safeKey(id) && object(entry) && isGoalStatus(entry.status) && entry.status !== 'thinking' && (entry.since === null || day(entry.since)))
     .map(([id, entry]) => [id, { status: entry.status, since: entry.since }]));

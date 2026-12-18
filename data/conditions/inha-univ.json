@@ -7,7 +7,7 @@
 {"ru":"Решение принимают по проверке документов, отдельного минимального балла аттестата страница не называет. Аттестат при этом входит в список обязательных документов, так что оценки всё равно поедут вместе с заявкой.","field":"gpa","kind":"note"},
 {"ru":"Приём назван месяцами без чисел и без года: на март (весенний семестр) заявки принимают с середины октября до начала ноября предыдущего года, на сентябрь (осенний) — с середины апреля до середины мая.","field":"graduationYear","kind":"steps"},
 {"ru":"Точных дат на странице нет — только «середина октября» и подобное, год не напечатан. Всё остальное про поступление (требования, программы, стипендии, плата) вуз держит на сайте International Center.","field":null,"kind":"note"},
-{"ru":"Документы для подачи: заявка, аттестат школы, сертификат владения иностранным языком, сопроводительное письмо, план учёбы, рекомендация, справка из банка и копия паспорта.","field":null,"kind":"must"},
+{"ru":"Документы для подачи: заявка, аттестат школы, сертификат владения иностранным языком, сопроводительное письмо, план учёбы, рекомендация, справка из банка и копия паспорта.","field":null,"kind":"must","recommendationEvidence":"application form, high school diploma, foreign language proficiency certificate, cover letter, study plan, recommendation letter, bank account certificate, passport copy etc."},
 {"ru":"Подача идёт онлайн: заявку заполняют на сайте, а документы к ней прикладывают.","field":null,"kind":"steps"},
 {"ru":"Для иностранцев есть отдельная стипендия Global Scholarship: её дают тем, кто прошёл специальный отбор для иностранцев. Размер — от полной платы за обучение до её четверти — зависит от оценок за прошлый семестр, а на первом курсе его определяют при зачислении.","field":null,"kind":"money"},
 {"ru":"Заявка (application form).","field":null,"kind":"documents"},
@@ -15,7 +15,7 @@
 {"ru":"Сертификат владения иностранным языком (foreign language proficiency certificate).","field":null,"kind":"documents"},
 {"ru":"Сопроводительное письмо (cover letter).","field":null,"kind":"documents"},
 {"ru":"План учёбы (study plan).","field":null,"kind":"documents"},
-{"ru":"Рекомендательное письмо (recommendation letter).","field":null,"kind":"documents"},
+{"ru":"Рекомендательное письмо (recommendation letter).","field":null,"kind":"documents","recommendationEvidence":"recommendation letter"},
 {"ru":"Справка из банка (bank account certificate).","field":null,"kind":"documents"},
 {"ru":"Копия паспорта (passport copy).","field":null,"kind":"documents"}
 ],

@@ -1,0 +1,101 @@
+{
+  "id": "nptu-international-scholarship",
+  "name": {
+    "ru": "National Pingtung University: выбор между обучением, общежитием и выплатой",
+    "orig": "National Pingtung University — International Students Scholarships"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Бакалавру могут назначить один из вариантов: освобождение от платы за обучение, NT$4 000 в месяц или освобождение от платы за общежитие. Первое решение действует один учебный год, не все четыре сразу."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Бакалавру могут назначить один из вариантов: освобождение от платы за обучение, NT$4 000 в месяц или освобождение от платы за общежитие. Первое решение действует один учебный год, не все четыре сразу.",
+      "evidence": "Tuition fees waiver Or NTD 4,000 stipends per month Or dormitory fee waiver"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай запрос на стипендию вместе с онлайн-заявкой в университет. Вид помощи определяет комиссия.",
+      "evidence": "NPTU scholarships are available for prospective students for along with submitting their admission application online."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oia.nptu.edu.tw/p/412-1003-10956.php?Lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National Pingtung University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:cb60911908afe86b927826b7fb3fb32e4ef79eaf362ffbf4b7e51a72b1a96ecb",
+    "age": "sha256:cb60911908afe86b927826b7fb3fb32e4ef79eaf362ffbf4b7e51a72b1a96ecb",
+    "gpa": "sha256:cb60911908afe86b927826b7fb3fb32e4ef79eaf362ffbf4b7e51a72b1a96ecb",
+    "language": "sha256:cb60911908afe86b927826b7fb3fb32e4ef79eaf362ffbf4b7e51a72b1a96ecb"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oia.nptu.edu.tw/p/412-1003-10956.php?Lang=en",
+    "pages": [
+      {
+        "url": "https://oia.nptu.edu.tw/p/412-1003-10956.php?Lang=en",
+        "contentHash": "sha256:4e41b104f0212a2cbcfdafb7eacf6c5009fc4d278f7c75ac1990e3c8eec54185"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

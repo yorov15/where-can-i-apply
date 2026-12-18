@@ -1,0 +1,94 @@
+{
+  "id": "inti-international-education",
+  "name": {
+    "ru": "INTI: скидка на первый год для иностранных студентов",
+    "orig": "INTI International Education Scholarship"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Новые иностранные студенты могут получить скидку до 45% только на обучение первого года. Это ограниченное число наград, а не гарантированная скидка."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "MY"
+      ],
+      "evidence": "All new international students only ( not applicable to Malaysians )"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicant must only use the latest (current year) official results"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "До 45% платы за обучение; интенсивные курсы английского исключены. Сборы, страховка и виза оплачиваются отдельно.",
+      "evidence": "Programme of Study All Programme (except Intensive English Programme or English Improvement Programme) Scholarships Entitlement* Up to a maximum of 45%"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подай официальные результаты за текущий год. Всем кандидатам награду не обещают.",
+      "evidence": "Applicant must only use the latest (current year) official results"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Места распределяют в порядке поступления заявок.",
+      "evidence": "Scholarships are awarded on a first-come, first-served basis."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://newinti.edu.my/international-students/international-scholarship/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "INTI International University & Colleges"
+    }
+  },
+  "source": {
+    "url": "https://newinti.edu.my/international-students/international-scholarship/",
+    "pages": [
+      {
+        "url": "https://newinti.edu.my/international-students/international-scholarship/",
+        "contentHash": "sha256:2e1d63d333538cb5ebb92749e005944cab57ecf2f66248d6ca0281ad4aa1c8d4"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:eb6dd2b4dbff71c3a4925c5b347f2cb8e29f7a36d31c9881e33a5f4a3f501398",
+    "schoolYears": "sha256:eb6dd2b4dbff71c3a4925c5b347f2cb8e29f7a36d31c9881e33a5f4a3f501398",
+    "age": "sha256:eb6dd2b4dbff71c3a4925c5b347f2cb8e29f7a36d31c9881e33a5f4a3f501398",
+    "gpa": "sha256:eb6dd2b4dbff71c3a4925c5b347f2cb8e29f7a36d31c9881e33a5f4a3f501398",
+    "language": "sha256:eb6dd2b4dbff71c3a4925c5b347f2cb8e29f7a36d31c9881e33a5f4a3f501398"
+  },
+  "status": "published"
+}

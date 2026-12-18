@@ -1,0 +1,91 @@
+{
+  "id": "help-international-distinction",
+  "name": {
+    "ru": "HELP University: Distinction Awards",
+    "orig": "HELP University — Distinction Awards"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка первого года зависит от предыдущей квалификации. Иностранный аттестат сравнивают по правилам Malaysian Qualifications Agency; последнее решение за комиссией."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International students are also eligible to apply for the Distinction Awards"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Distinction Awards 2027 (for new and progressing students, where applicable)"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для поступающих после IB Diploma, A-Levels и других перечисленных предуниверситетских программ у вуза отдельная таблица. Полное покрытие в таблице Foundation не обещано бакалаврам.",
+      "evidence": "QUALIFICATION RM6,000 RM9,000 RM12,000 RM15,000 UEC"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Эквивалент иностранного документа проверяют по правилам MQA.",
+      "evidence": "based on the equivalent qualification outlined by the Malaysian Qualifications Agency (MQA)."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Новые студенты сначала подают документы на выбранную программу и платят сбор за подачу, затем подают форму на награду.",
+      "evidence": "pay the Student Application Fee before submitting the study award application form."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://university.help.edu.my/admissions-study-awards/study-awards-financial-aid/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "HELP University"
+    }
+  },
+  "source": {
+    "url": "https://university.help.edu.my/admissions-study-awards/study-awards-financial-aid/",
+    "pages": [
+      {
+        "url": "https://university.help.edu.my/admissions-study-awards/study-awards-financial-aid/",
+        "contentHash": "sha256:9e7e393756f1fe69cbf79c2d521d54d9517e26e22005d863fae938bd0ee1ab4f"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:3bc4815215e3c6922e658c4908b00980afe77ad189482d4264906fdad324bb68",
+    "schoolYears": "sha256:3bc4815215e3c6922e658c4908b00980afe77ad189482d4264906fdad324bb68",
+    "age": "sha256:3bc4815215e3c6922e658c4908b00980afe77ad189482d4264906fdad324bb68",
+    "gpa": "sha256:3bc4815215e3c6922e658c4908b00980afe77ad189482d4264906fdad324bb68",
+    "language": "sha256:3bc4815215e3c6922e658c4908b00980afe77ad189482d4264906fdad324bb68"
+  },
+  "status": "published"
+}

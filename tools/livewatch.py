@@ -13,17 +13,31 @@ watch/live-hashes.json. Первая загрузка ничего не сооб
 
 Страница, которая меняется сама по себе (счётчики, «сегодня»), при
 первой загрузке скачивается дважды: если хеши разные, она помечается
-как нестабильная и не сторожится. Иначе робот краснел бы каждый день.
+как нестабильная до устойчивой пары загрузок. Иначе робот краснел бы
+каждый день.
 """
 
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from pathlib import Path
 
 from tools.fetch import page_to_text
 from tools.snapshot import sha256_of_text, strip_volatile
 
 UNSTABLE = "unstable"
+BLOCK_PAGE = re.compile(
+    r"^(?:just a moment|access denied|request blocked|verify you are human|403 forbidden|"
+    r"enable javascript and cookies to continue)(?:\W|$)", re.IGNORECASE,
+)
+
+
+def checked_text(body: bytes) -> str:
+    text = page_to_text(body)
+    if not text or (len(text) < 400 and BLOCK_PAGE.match(text)):
+        raise ValueError("ответ пустой или вместо страницы показана блокировка")
+    return text
 
 
 def load_state(path) -> dict:
@@ -40,20 +54,20 @@ def save_state(path, state: dict) -> None:
 
 
 def _hash(fetcher, url: str, volatile: list) -> str:
-    return sha256_of_text(strip_volatile(page_to_text(fetcher(url)), volatile))
+    return sha256_of_text(strip_volatile(checked_text(fetcher(url)), volatile))
 
 
 def _fresh(fetcher, url: str, volatile: list, known):
     """(хеш, второй хеш для первой загрузки) или None, если страница недоступна."""
     try:
         first = _hash(fetcher, url, volatile)
-    except Exception:
+    except (OSError, HTTPException, ValueError):
         return None
-    if known is not None:
+    if known == first:
         return first, first
     try:
         return first, _hash(fetcher, url, volatile)
-    except Exception:
+    except (OSError, HTTPException, ValueError):
         return first, None
 
 
@@ -74,11 +88,12 @@ def watch_pages(urls: list, volatile: list, previous: dict, fetcher):
             continue
         fresh, again = result
         known = hashes.get(url)
-        if known is None:
-            hashes[url] = fresh if again == fresh else UNSTABLE
-        elif known == UNSTABLE:
+        if again is None:
+            unreachable.append(url)
             continue
-        elif known != fresh:
+        if known in (None, UNSTABLE):
+            hashes[url] = fresh if again == fresh else UNSTABLE
+        elif known != fresh and again == fresh:
             changed.append(url)
             hashes[url] = fresh
     return hashes, changed, unreachable

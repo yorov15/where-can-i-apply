@@ -1,0 +1,100 @@
+{
+  "id": "uin-malang-international-scholarship",
+  "name": {
+    "ru": "UIN Маланг: International Student Scholarship",
+    "orig": "UIN Maulana Malik Ibrahim Malang — International Student Scholarship"
+  },
+  "hostCountry": "ID",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Оплачиваются обучение, общежитие и ряд сборов; расходам на жизнь финансирование не предоставляется. Регистрация на февраль 2027 года завершилась 30 ноября 2026-го."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "ID"
+      ],
+      "evidence": "Foreign Citizens (WNA) who at least have completed secondary school for Bachelor's program applicant."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "completed secondary school for Bachelor's program applicant."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Пакет включает регистрационный и экзаменационный сборы, обучение, курс индонезийского и общежитие, но не расходы на жизнь.",
+      "evidence": "Tuition Fees Examination Fees Student Dormitory DISCLAIMER : ISS program year 2027 does not cover Living Cost."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для бакалавриата в конкурсе 2027 возраст не старше 22 лет.",
+      "evidence": "Maximum 22 years old for undergraduate applicants."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Документы нужно перевести на английский или индонезийский у официального либо сертифицированного переводчика.",
+      "evidence": "translated into English or Indonesian by an official or certified translator."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Дедлайн 30 ноября 2026 относился к конкретному набору, а не к следующему.",
+      "evidence": "Registration Until 30 November 2026"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-11-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://io.uin-malang.ac.id/en/iss-2027/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "UIN Maulana Malik Ibrahim Malang"
+    }
+  },
+  "source": {
+    "url": "https://io.uin-malang.ac.id/en/iss-2027/",
+    "pages": [
+      {
+        "url": "https://io.uin-malang.ac.id/en/iss-2027/",
+        "contentHash": "sha256:ac95c18ade19f007d8ffc55b37b5155067d241e6bd31e9dbf27f18a9c0962abe"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7488b4b000ef6b6ded51c6c1b5195c8e20400abcece548b815b0dde16ea7507e",
+    "schoolYears": "sha256:7488b4b000ef6b6ded51c6c1b5195c8e20400abcece548b815b0dde16ea7507e",
+    "age": "sha256:7488b4b000ef6b6ded51c6c1b5195c8e20400abcece548b815b0dde16ea7507e",
+    "gpa": "sha256:7488b4b000ef6b6ded51c6c1b5195c8e20400abcece548b815b0dde16ea7507e",
+    "language": "sha256:7488b4b000ef6b6ded51c6c1b5195c8e20400abcece548b815b0dde16ea7507e"
+  },
+  "status": "published"
+}

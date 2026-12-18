@@ -5,19 +5,21 @@
 ссылка на подачу, источник, заметка о деньгах. И `conditions/<id>.json` —
 тексты условий одной программы и заметки под её правилами: их читает только
 тот, кто раскрыл карточку, поэтому они едут по одному файлу и только по
-требованию. Цитаты не
-публикуются нигде: они нужны проверяющему, а не читателю. Публикуется лишь
+требованию. Для курсов в файле цели остаются короткие основания о
+рекомендациях и собеседовании. Публикуется лишь
 то, что утвердил человек, — это последний рубеж перед выдачей.
 """
 
 import gzip
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
 
 from tools.changelog import feed_xml
 from tools.fee_waivers import load_fee_waivers, attach_fee_waivers
+from tools.interview import interview_track, is_interview_condition
 from tools.route import write_route
 from tools.schema import FIELDS, KINDS, MAJORS, SIGNERS, approved_by
 
@@ -121,11 +123,29 @@ def workaround_fields(program: dict) -> list[str]:
     return [field for field in FIELDS if field in found]
 
 
+LETTER_PROOF = re.compile(
+    r"letters?\s+of\s+(?:recommendation|reference)|(?:recommendation|reference)\s+letters?"
+    r"|teacher\s+evaluations?|\breferees?\b|\brecommenders?\b|references?\s+from"
+    r"|link your application to your school/college so that they can provide support, including adding your reference"
+    r"|推荐信|推薦状|추천서|рекомендательн\w*\s+письм", re.I,
+)
+
+
 def _condition_for_site(condition: dict) -> dict:
     entry = {"ru": condition.get("ru") or ""}
     for key in ("field", "kind", "test", "doc", "docVariant", "docTitle", "docExtras"):
         if key in condition:
             entry[key] = condition[key]
+    evidence = condition.get("evidence")
+    # Приезжает только вместе с условиями выбранной цели, без нового запроса.
+    # Обрезанная посреди оговорки цитата не должна становиться основанием.
+    if isinstance(evidence, str) and 0 < len(evidence) <= 600:
+        if condition.get("kind") in {"documents", "must", "steps"} and LETTER_PROOF.search(evidence):
+            entry["recommendationEvidence"] = evidence
+        if is_interview_condition(condition):
+            entry["interviewEvidence"] = evidence
+            if track := interview_track(evidence):
+                entry["interviewTrack"] = track
     fee = condition.get("fee")
     if fee:
         # Цитата — для проверяющего, сайту хватает суммы и признака.

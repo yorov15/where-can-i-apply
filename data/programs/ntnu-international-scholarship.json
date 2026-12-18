@@ -1,0 +1,105 @@
+{
+  "id": "ntnu-international-scholarship",
+  "name": {
+    "ru": "National Taiwan Normal University: плата за первый год бакалавриата",
+    "orig": "National Taiwan Normal University — International Student Scholarship"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Вуз освобождает от платы за обучение и обязательных университетских сборов в обоих семестрах первого курса. Стипендия по конкурсу; число мест ограничено."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз освобождает от платы за обучение и обязательных университетских сборов в обоих семестрах первого курса. Стипендия по конкурсу; число мест ограничено.",
+      "evidence": "Tuition and miscellaneous fee waivers for each semester for the first academic year"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай запрос на стипендию вместе с заявкой на первый курс. Если тебе уже назначили стипендию государственного органа Тайваня, эта программа не подходит.",
+      "evidence": "Prospective students seeking admission to NTNU degree programs as first-year students, and are not awarded any scholarship by the Taiwan Government institution"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://bds.oia.ntnu.edu.tw/bds/en/web/scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "National Taiwan Normal University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:62180431e3cf2e9e690572a26091e902556150ffe83c2e9db13368778f372467",
+    "age": "sha256:62180431e3cf2e9e690572a26091e902556150ffe83c2e9db13368778f372467",
+    "gpa": "sha256:62180431e3cf2e9e690572a26091e902556150ffe83c2e9db13368778f372467",
+    "language": "sha256:62180431e3cf2e9e690572a26091e902556150ffe83c2e9db13368778f372467"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://bds.oia.ntnu.edu.tw/bds/en/web/scholarship",
+    "pages": [
+      {
+        "url": "https://bds.oia.ntnu.edu.tw/bds/en/web/scholarship",
+        "contentHash": "sha256:1cef4be7029f0396bbde8dbfc2c979a65543476901b6342c121062ca394724d3"
+      },
+      {
+        "url": "https://bds.oia.ntnu.edu.tw/api/v1/pt/dl?f=%2Fpt%2Fcontents%2F2022052501%2Fupl_Guidelines+Regarding+National+Taiwan+Normal+University+2026.07.08.pdf",
+        "contentHash": "sha256:68b9b78c7a964b53e62f700a24fba5121084956cb1475b7d5c1b60173ca1dc7b"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

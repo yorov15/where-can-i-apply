@@ -23,7 +23,12 @@ function textField(goal, item, onSaveVersion, onVersionSaved) {
   if (item.scope) field.append(el('p', 'route-detail', item.scope));
   field.append(el('p', 'route-detail', item.language ? `Язык ответа: ${item.language}.` : 'Язык ответа не подтверждён. Сверь форму.'));
   if (item.worksheet === false) {
-    field.append(el('p', 'route-detail', 'Этот вопрос открой в официальной форме. Не записывай личные или семейные сведения в Nerio.'));
+    if (item.guidanceOnly) {
+      if (item.excerpt) field.append(el('blockquote', null, item.excerpt));
+      for (const note of item.requirements ?? []) field.append(el('p', 'route-detail', note));
+    } else {
+      field.append(el('p', 'route-detail', 'Этот вопрос открой в официальной форме. Не записывай личные или семейные сведения в Nerio.'));
+    }
     const link = sourceLink(item.source);
     if (link) field.append(link);
     return field;

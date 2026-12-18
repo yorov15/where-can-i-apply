@@ -70,7 +70,36 @@ export function interviewFor(data, id) {
     quotes,
     topics: (Array.isArray(entry.topics) ? entry.topics : []).map(pick).filter(Boolean),
     url,
+    ...(id === 'icu-japan' && entry.requiredTrack === 'B' ? { requiredTrack: 'B' } : {}),
     lastVerified: isDay(entry.lastVerified) ? entry.lastVerified : null,
+  };
+}
+
+// Упражнения — совет, не требования и не вопросы приёмной комиссии.
+export function interviewCourse(conditions, choice, programId) {
+  const proof = (conditions ?? []).filter(condition => typeof condition.interviewEvidence === 'string'
+    && condition.interviewEvidence.trim());
+  if (!proof.length) return null;
+  const scoped = programId === 'icu-japan' ? proof.find(condition => condition.interviewTrack === 'B') : null;
+  if (scoped && choice === 'A') return null;
+  if (scoped && choice !== 'B') return {
+    checkTrack: true,
+    note: 'В обычном отборе ICU собеседование только для Type B. Сверь школьную квалификацию по инструкции и укажи свой тип подачи.',
+    modules: [{ id: 'track', title: 'Сверь, подаёшься ли в ICU по Type A или Type B', minutes: 10,
+      hint: 'Тип определяется школьной программой и квалификацией. Не ориентируйся только на гражданство.' }],
+  };
+  const scope = scoped?.ru ?? proof.map(({ ru }) => ru).find(ru => /приглас|посольств|по желанию/u.test(ru)) ?? proof[0].ru;
+  const schedule = (scoped ? conditions : proof).find(({ ru }) => ru !== scope && /в графике/iu.test(ru))?.ru;
+  return {
+    note: `${[scope, schedule].filter(Boolean).join(' ')} Дату, язык и формат сверь по своему отбору или приглашению. Тренировка не означает, что тебя пригласили.`.trim(),
+    modules: [
+      { id: 'check', title: 'Сверь условия собеседования', minutes: 10,
+        hint: 'Проверь, кого зовут, как сообщают дату и какой формат для твоего отбора. Если приглашения нет, не считай собеседование назначенным.' },
+      { id: 'practice', title: 'Потренируй два ответа вслух', minutes: 20,
+        hint: 'Возьми свои примеры: почему выбрал программу и что сделал сам. Общие вопросы не выданы за вопросы программы.' },
+      { id: 'rehearse', title: 'Проведи пробное собеседование', minutes: 25,
+        hint: 'В репетиции ответь без заученного текста, проверь примеры и время. Если встреча онлайн, заранее проверь звук и связь.' },
+    ],
   };
 }
 
@@ -206,8 +235,9 @@ export function normalizeInterview(value) {
       ? { id: item.id, text: item.text.trim().slice(0, MAX_QUESTION_TEXT) } : null)
     .filter(unique).slice(0, MAX_CUSTOM);
   const customSettings = settings.thinkSec !== DEFAULT_SETTINGS.thinkSec || settings.answerSec !== DEFAULT_SETTINGS.answerSec;
-  if (!answers.length && !custom.length && !customSettings) return null;
-  return { ...(customSettings ? { settings } : {}), answers, custom };
+  const icuTrack = ['A', 'B'].includes(value.icuTrack) ? value.icuTrack : null;
+  if (!answers.length && !custom.length && !customSettings && !icuTrack) return null;
+  return { ...(customSettings ? { settings } : {}), ...(icuTrack ? { icuTrack } : {}), answers, custom };
 }
 
 export function interviewOf(state) {
@@ -220,6 +250,15 @@ function withInterview(state, interview) {
   if (clean) next.interview = clean;
   else delete next.interview;
   return next;
+}
+
+export function getInterviewTrack(state, programId) {
+  return programId === 'icu-japan' ? interviewOf(state).icuTrack ?? null : null;
+}
+
+export function setInterviewTrack(state, programId, track) {
+  if (programId !== 'icu-japan' || !['A', 'B'].includes(track)) return null;
+  return withInterview(state, { ...interviewOf(state), icuTrack: track });
 }
 
 export function settingsOf(state) {

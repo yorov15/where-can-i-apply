@@ -14,7 +14,7 @@ import { howBlock } from '../route/step-help-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine } from '../account/login-entry.js';
 import { savedWhen } from '../account/account-view.js';
 import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText } from './today-view.js';
-import { renderWeekReview } from './weekly-view.js';
+import { renderWeekRecovery, renderWeekReview } from './weekly-view.js';
 import { homeStage, homePlan, homeChoose, stepFor, daysText } from './home.js';
 
 const el = (tag, className, text) => {
@@ -146,12 +146,15 @@ function pastCard(goal, handlers) {
   const actions = el('div', 'today-actions');
   actions.append(button('Отметить: подал', () => handlers.onGoalStatus(goal.id, 'submitted'), 'button button-quiet'),
     button('Убрать из плана', () => handlers.onRemoveGoal(goal.id), 'link-button'));
-  card.append(el('p', null, `Срок программы «${goal.name}» прошёл ${formatDate(goal.closes)}.`), actions);
+  const date = formatDue(goal.closes, goal.clock);
+  card.append(el('p', null, goal.expected
+    ? `Ожидаемая дата программы «${goal.name}» (${date}) прошла. Сверь, объявлен ли официальный срок.`
+    : `Срок программы «${goal.name}» прошёл ${date}.`), actions);
   return card;
 }
 
 function goalRow(goal, today, handlers, past) {
-  if (past) return dateRow({ date: past.closes, title: goal.name, note: 'срок прошёл', run: () => handlers.onOpenApplication(goal.id) });
+  if (past) return dateRow({ date: past.closes, title: goal.name, note: past.expected ? 'ожидаемая дата прошла' : 'срок прошёл', run: () => handlers.onOpenApplication(goal.id) });
   const left = goal.sent ? goal.line : `осталось ${goal.left} ${plural(goal.left, 'дело', 'дела', 'дел')}`;
   const when = goal.sent ? '' : goal.closes ? `${goal.days === 0 ? 'сегодня' : daysText(goal.days)}${goal.expected ? ' (ожидаемо)' : ''}${goal.clock ? ` · до ${goal.clock} по твоему времени` : ''} · ` : 'срок не назван · ';
   return dateRow({ date: goal.sent ? null : goal.closes, title: goal.name, note: when + left, run: () => handlers.onOpenApplication(goal.id) });
@@ -242,6 +245,11 @@ function courseList(plan, props) {
     item.append(el('p', 'route-detail', 'Время занятия примерное. Требования и сроки выдачи проверь у вуза. Оценка времени не обещает балл.'));
     if (course.note) item.append(el('p', 'route-detail', course.note));
     if (course.kind === 'essay') item.append(link('Открыть курс и требования', '#route/essays'));
+    if (course.kind === 'recommendation' && !course.mode) item.append(link('Открыть рекомендации и памятку', '#route/recommenders'));
+    if (course.kind === 'interview' || course.kind === 'interview-track') {
+      item.append(link(course.kind === 'interview' ? 'Открыть репетицию' : 'Указать тип подачи',
+        `#route/interview/${encodeURIComponent(course.goalIds[0])}`));
+    }
     const accessLink = (source) => {
       const url = safeHttpUrl(source?.url);
       if (!url) return null;
@@ -408,7 +416,7 @@ function renderPlan(root, props) {
     }
   }
   for (const part of [renderOfferActions(model.offerActions, props), renderRecommenderToday(props),
-    props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
+    personal ? renderWeekRecovery(personal.recovery, handlers) : props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
   if (!personal && view.next.length) main.append(rows('Дальше', view.next.map((step) => dateRow({
     date: step.due ?? null, title: planTaskLabel(step), note: [step.kind === 'document' ? 'Документ' : '', stepFor(step)].filter(Boolean).join(' · ') || 'без срока', run: () => handlers.onOpenStep(step.id),
   })), link('Все дела', '#route/preparation')));
@@ -482,7 +490,8 @@ function renderPlan(root, props) {
       if (examNotices.includes(warning)) continue;
       if (warning.code === 'language-readiness' || warning.code === 'school-exam-week' || warning.code === 'application-capacity' && warning.actionDue && warning.actionDue <= personal.week.end) continue;
       const name = personal.goals.find((goal) => goal.id === warning.goalId)?.name.split(' — ')[0];
-      const row = el('p', 'route-warn', name ? `${name}: ${warning.text}` : warning.text);
+      const note = [warning.text, warning.privateAction && privateDueText(warning.dueOn, today)].filter(Boolean).join(' ');
+      const row = el('p', 'route-warn', name ? `${name}: ${note}` : note);
       const source = safeHttpUrl(warning.url);
       const free = safeHttpUrl(warning.freeUrl);
       if (source) row.append(' ', link('Сверить официальные условия', source));
@@ -498,9 +507,27 @@ function renderPlan(root, props) {
   reference.append(el('summary', null, 'Уровень и даты'));
   for (const block of [levelBlock(model), datesBlock(model), model.goals.length ? null : applicationsBlock(model)]) if (block) reference.append(block);
   if (reference.children.length > 1) more.append(reference);
-  root.replaceChildren(head(view.title, view.line), cols, more, savedLine(props.account));
+  const heading = head(view.title, view.line);
+  const card = main.firstElementChild;
+  let preview = null;
+  // В копии нет личных ответов, заметок, работ, тем эссе и действий по
+  // офферу. Берём только обычное ближайшее дело и только текст до формы.
+  if (model.next && !props.todayFocus && !model.next.privateAction && !model.next.dueOn
+    && !model.next.experienceId && model.next.priorityKind !== 'booking'
+    && ['exam-choice', 'exam', 'documents', 'inquiry', 'fees', 'apply'].includes(model.next.checkpointKind)
+    && card?.className === 'today-now') {
+    const rows = [];
+    for (const node of card.children) {
+      const kind = {'today-tag': 'tag', 'today-now-title': 'title', 'route-detail': 'detail'}[node.className];
+      if (!kind || node.hidden || node.childElementCount) break;
+      if (node.textContent) rows.push([kind, node.textContent]);
+    }
+    preview = { heading: [view.title, view.line], rows, side: model.goals.length > 0 };
+  }
+  globalThis.__nerioWeekPreview?.hydrate(heading, card);
+  root.replaceChildren(heading, cols, more, savedLine(props.account));
   weeks?.restoreFocus?.focus({ preventScroll: true });
-  return view;
+  return { ...view, preview };
 }
 
 // Вернёт вид плана — по нему main.js запоминает последний вид Главной.
@@ -511,8 +538,10 @@ export function renderHome(root, props) {
   root.dataset.stage = stage;
   if (stage === 'wait') renderWait(root, 'Загружаю твой план', 'Сверяю этот браузер с аккаунтом.');
   else if (stage === 'loading') renderWait(root, 'Главная', 'Загружаю данные.');
-  else if (stage === 'failed') root.replaceChildren(head('Главная', 'Не получилось загрузить данные. Проверь интернет.'), button('Попробовать ещё раз', props.handlers.onRetryHome));
-  else if (stage === 'start') renderStart(root, props);
+  else if (stage === 'failed') {
+    globalThis.__nerioWeekPreview?.discard();
+    root.replaceChildren(head('Главная', 'Не получилось загрузить данные. Проверь интернет.'), button('Попробовать ещё раз', props.handlers.onRetryHome));
+  } else if (stage === 'start') renderStart(root, props);
   else if (stage === 'choose') renderChoose(root, props);
   else return renderPlan(root, props);
   return null;

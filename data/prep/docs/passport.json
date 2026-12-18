@@ -10,5 +10,88 @@
     "quote": "Applicants must submit a copy of applicant's passport or national ID card as proof of nationality.",
     "lastVerified": "2026-12-18",
     "contentHash": "sha256:9c4150c3742d5d3012bce9fc63d2575dd5c36774af0a6728860a399364229721"
+  },
+  "countryServices": {
+    "TJ": {
+      "note": "Если нужен новый загранпаспорт и оформляешь его в Таджикистане, открой порядок МИД. За рубежом правила иные.",
+      "wait": {
+        "min": 15,
+        "max": 15,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://consular.tj/ru/pages/passport-obtain-inside/",
+        "quote": "Заявления граждан Республики Таджикистан о выдаче общегражданских заграничных паспортов рассматриваются в течение 15 рабочих дней.",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:44f048e9498ea40022bc78f134a3709ac3072c22103bd3f9e62c201f238ec607",
+        "snapshot": "tj-passport.txt",
+        "origin": "web"
+      }
+    },
+    "UZ": {
+      "note": "Если нужен новый загранпаспорт, проверь услугу my.gov.uz. При дополнительной проверке в 16–25 лет ведомство указывает один месяц.",
+      "wait": {
+        "min": 10,
+        "max": 10,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://my.gov.uz/ru/service/418",
+        "quote": "10 рабочих дней (Для граждан Республики Узбекистан в возрасте от 16 до 25 лет, в особых случаях, когда требуется дополнительное изучение - один месяц).",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:9266e72116e5931d13a2f297768cc9f0c2c6948646d846ae43467891cee6efbc",
+        "snapshot": "uz-passport.txt",
+        "origin": "web"
+      }
+    },
+    "KZ": {
+      "note": "Если нужен новый паспорт в Казахстане, проверь порядок выдачи через ЦОН.",
+      "wait": {
+        "min": null,
+        "max": 15,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://www.gov.kz/situations/21/147?lang=ru",
+        "quote": "Срок оформления - до 15 рабочих дней.",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:66194aff32eae07bab1bfca805853c94f5a572b7f4db3983b9f4ed192080a231",
+        "snapshot": "kz-passport-gov.txt",
+        "origin": "web"
+      }
+    },
+    "KG": {
+      "note": "Если оформляешь первый загранпаспорт Кыргызстана с 16 лет, проверь услугу Кызмат. У заявителей младше 16 лет и за рубежом условия нужно уточнить отдельно.",
+      "minAge": 16,
+      "wait": {
+        "min": 18,
+        "max": 18,
+        "unit": "working-day"
+      },
+      "source": {
+        "url": "https://gukyzmat.gov.kg/categories/1/services/61",
+        "quote": "18 жумушчуу күн",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:7f4713daf6fc2f25a88ce68f363ff1fe3a5f02558316ed6e181efeb21a165cae",
+        "snapshot": "kg-passport-live.txt",
+        "origin": "manual"
+      }
+    },
+    "TM": {
+      "note": "Если нужен новый загранпаспорт и оформляешь его в Туркменистане, проверь порядок Государственной миграционной службы.",
+      "wait": {
+        "min": null,
+        "max": 1,
+        "unit": "month"
+      },
+      "source": {
+        "url": "https://migration.gov.tm/services/dasarky-biometriki-passport-tm-16847397726372478",
+        "quote": "Biometriki maglumatly pasport arzanyň berlen gününden başlap bir aýyň dowamynda resmileşdirilýär.",
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:073ead7cd390b2ee2d0d8c6306cba312a3288dcf680531abcddeb38f2902a45d",
+        "snapshot": "tm-passport-live.txt",
+        "origin": "manual"
+      }
+    }
   }
 }

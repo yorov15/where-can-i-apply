@@ -2,6 +2,7 @@ import { mondayOf,weekKey } from '../exams/study-plan.js';
 import { importState,exportState } from '../route/route-state.js';
 import { nextPortfolioTasks } from '../portfolio/portfolio.js';
 import { buildPersonalPlan } from '../route/personal-plan.js';
+import { rememberPlanDeadlines } from '../route/plan-recovery.js';
 import { schoolDayAllowed, schoolWindow } from '../route/school-week.js';
 const clone=state=>importState(exportState(state));
 const shift=(day,n)=>new Date(Date.parse(`${day}T00:00:00Z`)+n*86400000).toISOString().slice(0,10);
@@ -91,21 +92,31 @@ export function prepareCurrentWeek(state,route,study,today,options=null) {
     workBacklog:projects.filter(task=>!tasks.some(item=>item.taskId===task.taskId)).length };
   if (!options || !route.goals?.length) return weekly;
   // Используем старые id и выбранные дни, но уже после сверки галочек маршрута.
+  const deadlines = rememberPlanDeadlines(next.recoveryDeadlines, route.goals);
+  if (Object.keys(deadlines).length) next.recoveryDeadlines = deadlines;
+  else delete next.recoveryDeadlines;
   const routeState = { ...next, weekPlan: { ...next.weekPlan, [key]: stored } };
   const personalPlan = buildPersonalPlan({ ...options, route, routeState, weekly, study, today });
   const saved = personalPlan.week.tasks;
   // Состояние отмечается тем же обработчиком, что и для обычной недели.
   // Не стираем прошлые дела и отдельные завершённые записи этой недели.
-  next.weekPlan[key] = [...saved, ...next.weekPlan[key].filter((task) => task.done && !saved.some((item) => item.taskId === task.taskId))];
+  const used = new Set(saved.map(item => item.taskId));
+  const removed = stored.flatMap(task => {
+    const missedDay = task.day ?? task.missedDay;
+    if (used.has(task.taskId) || task.done || !missedDay || missedDay >= today || missedDay <= (next.lastReview ?? '')) return [];
+    const { day, ...row } = task;
+    return [{ ...row, missedDay }];
+  });
+  next.weekPlan[key] = [...saved, ...next.weekPlan[key].filter((task) => task.done && !used.has(task.taskId)), ...removed];
   return { ...weekly, week: personalPlan.week, personalPlan,
     workBacklog: projects.filter(task=>!saved.some(item=>item.taskId===task.taskId)).length };
 }
 
 export function setTaskDay(state,week,taskId,day,today) {
   const next=clone(state),start=mondayOf(today),end=shift(start,6);
-  if(week!==weekKey(today)||day!==''&&(!schoolDayAllowed(next,day)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(`${day}T00:00:00Z`))||new Date(`${day}T00:00:00Z`).toISOString().slice(0,10)!==day||day<start||day>end))return next;
+  if(week!==weekKey(today)||day!==''&&(!schoolDayAllowed(next,day)||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(`${day}T00:00:00Z`))||new Date(`${day}T00:00:00Z`).toISOString().slice(0,10)!==day||day<today||day<start||day>end))return next;
   const task=next.weekPlan[week]?.find(item=>item.taskId===taskId);
-  if(task){if(day)task.day=day;else delete task.day;}
+  if(task){if(day)task.day=day;else delete task.day;delete task.missedDay;}
   return next;
 }
 

@@ -58,7 +58,11 @@ test('«не требуются» — отдельный ответ, а «не �
 });
 
 test('ложные срабатывания отброшены: MEXT «по рекомендации посольства», ECNU саморекомендация, Amherst', () => {
-  assert.equal(detectRecommendations(program('mext-japan')), null);
+  const mext = program('mext-japan');
+  assert.equal(detectRecommendations(mext).need, 'conditional');
+  assert.match(detectRecommendations(mext).items[0].evidence, /class teacher or principal/u);
+  // Номинация посольства сама по себе не письмо от школы.
+  assert.equal(detectRecommendations({ ...mext, textConditions: mext.textConditions.filter(c => c.kind !== 'documents') }), null);
   assert.equal(detectRecommendations(program('ecnu')), null);
   assert.equal(detectRecommendations(program('amherst-college')), null);
   // У Tufts пункт про эссе («оценивают наравне с … рекомендациями») не считается письмом.

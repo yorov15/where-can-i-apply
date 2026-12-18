@@ -1,0 +1,105 @@
+{
+  "id": "usc-global-education",
+  "name": {
+    "ru": "Shih Chien University: скидка на обучение новым бакалаврам",
+    "orig": "Shih Chien University — Global Education Scholarship"
+  },
+  "hostCountry": "TW",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "При осеннем зачислении скидка 50% действует два семестра, при весеннем только один. Это снижение платы за обучение, а не денежная стипендия."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "A student who has graduated from a public senior high school, a registered private high school, or an equivalent level school, or who has possessed equivalent educational levels, may enroll in a bachelor's degree program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При осеннем зачислении скидка 50% действует два семестра, при весеннем только один. Это снижение платы за обучение, а не денежная стипендия.",
+      "evidence": "will be granted a 50% tuition waiver for the first two semesters of the academic year."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Поставь отметку о стипендии в онлайн-заявке и загрузи подписанную форму. Без отдельной формы право на скидку утрачивается.",
+      "evidence": "Please check the field of applying the scholarship and sign the application to upload to the system"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
+      "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admissionu01.usc.edu.tw/p/412-1045-2996.php?Lang=zh-tw",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Shih Chien University"
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:d992b977f8748b14e93144e7fbceee80c034d69a90a24de1f22fadcdf451e315",
+    "age": "sha256:d992b977f8748b14e93144e7fbceee80c034d69a90a24de1f22fadcdf451e315",
+    "gpa": "sha256:d992b977f8748b14e93144e7fbceee80c034d69a90a24de1f22fadcdf451e315",
+    "language": "sha256:d992b977f8748b14e93144e7fbceee80c034d69a90a24de1f22fadcdf451e315"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admissionu01.usc.edu.tw/p/412-1045-2996.php?Lang=zh-tw",
+    "pages": [
+      {
+        "url": "https://admissionu01.usc.edu.tw/p/412-1045-2996.php?Lang=zh-tw",
+        "contentHash": "sha256:a1daab5a2930b1d236481ce695a2f052b3232311f5ad81390c79b8dc1a532699"
+      },
+      {
+        "url": "https://recruit.usc.edu.tw/?cat=17",
+        "contentHash": "sha256:cbf1abf5a458a7e9747db23985c0b379d0fb2312ebedf199f1847ac0b6f0e805"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20506&lan=E",
+        "contentHash": "sha256:981f2909b000f85a3b6735ce001516976e9cb3bee1f90ed958fc6beac7ddd508"
+      },
+      {
+        "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
+        "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

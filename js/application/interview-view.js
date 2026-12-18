@@ -8,7 +8,7 @@ import { formatDate } from '../lib/format.js';
 import {
   interviewFor, quoteLang, questionsFor, startSession, advance, skip, remaining, milestone, formatClock, spoken,
   CHECKS, THINK_CHOICES, ANSWER_CHOICES, settingsOf, setSettings, saveAnswer, setChecks, removeAnswer,
-  addQuestion, removeQuestion, answersFor, interviewOf,
+  addQuestion, removeQuestion, answersFor, interviewOf, getInterviewTrack, setInterviewTrack,
 } from './interview.js';
 
 function el(tag, className, text) {
@@ -66,10 +66,12 @@ export function interviewEntry(programId, { compact = false } = {}) {
   loadInterviewData().then(value => {
     const entry = interviewFor(value, programId);
     if (!entry) return;
-    const open = el('a', compact ? 'button button-small button-quiet' : 'button', 'Потренировать собеседование');
+    const open = el('a', compact ? 'button button-small button-quiet' : 'button',
+      entry.requiredTrack ? 'Сверить тип подачи и собеседование' : 'Потренировать собеседование');
     open.href = interviewHash(programId);
     if (compact) {
-      const quote = el('p', 'route-goal-meta', `В условиях есть собеседование: «${entry.quotes[0].evidence}»`);
+      const label = entry.requiredTrack ? 'Обычное собеседование только для Type B' : 'В условиях есть собеседование';
+      const quote = el('p', 'route-goal-meta', `${label}: «${entry.quotes[0].evidence}»`);
       quote.lang = quoteLang(entry.quotes[0].evidence);
       box.append(quote, open);
     } else {
@@ -436,11 +438,29 @@ export function renderInterview(root, props) {
     return;
   }
   const entry = props.programId ? interviewFor(data, props.programId) : null;
+  const track = entry?.requiredTrack ? getInterviewTrack(state, props.programId) : null;
   if (props.programId) {
     const about = el('section', 'journey-reference');
     about.append(el('span', 'tag', 'Для программы'), el('p', 'journey-title', props.programName || props.programId));
     if (entry) about.append(el('p', 'route-detail', 'В условиях программы сказано:'), basis(entry));
     else about.append(el('p', 'route-detail', 'В условиях этой программы нет цитаты про собеседование. Сверь на её сайте, будет ли оно, а пока тренируйся на общих вопросах.'));
+    if (entry?.requiredTrack) {
+      const line = el('p', 'route-detail', track ? `Выбран Type ${track}.` : 'Сверь свою квалификацию на сайте ICU и выбери свой тип подачи.');
+      const status = el('p', 'route-status');
+      status.setAttribute('role', 'status');
+      const actions = el('div', 'journey-actions');
+      for (const type of ['A', 'B']) {
+        const pick = button(`Мой тип подачи: Type ${type}`, 'button button-quiet', () => {
+          const result = props.onSave(setInterviewTrack(props.getRouteState(), props.programId, type), 'Тип подачи сохранён.');
+          if (result.ok) { if (type === 'A' && live) endLive(); draw(); }
+          else status.textContent = result.message;
+        });
+        pick.setAttribute('aria-pressed', String(track === type));
+        actions.append(pick);
+      }
+      about.append(line, actions, status);
+      if (track === 'A') about.append(el('p', 'route-detail', 'В обычном отборе Type A собеседование не запланировано. Если ICU пришлёт отдельное приглашение, следуй его инструкции.'));
+    }
     const all = el('a', 'link-button', 'Тренироваться без программы');
     all.href = interviewHash(null);
     about.append(all);
@@ -449,7 +469,7 @@ export function renderInterview(root, props) {
     const goals = (props.goals ?? []).filter(goal => interviewFor(data, goal.id));
     if (goals.length) {
       const list = el('section', 'journey-reference');
-      list.append(el('h4', null, 'Цели с собеседованием'));
+      list.append(el('h4', null, 'Собеседования по целям'));
       for (const goal of goals) {
         const link = el('a', 'link-button', goal.name);
         link.href = interviewHash(goal.id);
@@ -458,6 +478,7 @@ export function renderInterview(root, props) {
       root.append(list);
     }
   }
+  if (entry?.requiredTrack && track !== entry.requiredTrack) return;
   if (live) { root.append(livePanel()); return; }
 
   const anchor = el('h4', null, 'Выбери вопрос');

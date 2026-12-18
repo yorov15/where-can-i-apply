@@ -6,21 +6,48 @@
   "essays": [
     {
       "id": "personal-statement",
-      "title": "Личное заявление на все выбранные программы",
+      "title": "Одно личное заявление на все выбранные программы",
       "prompt": null,
       "requirements": [
-        "Подготовь одно заявление на все программы. Проверь поле и правила загрузки в кабинете."
+        "Одно заявление для выбранных направлений: объясни интерес к HKU и программам. Для двойного диплома HKU–UCL по праву нужен отдельный текст."
       ],
       "source": {
-        "url": "https://admissions.hku.hk/sites/default/files/2026-09/UG_NJ_Admissions%20StepbyStep%20Guide_2027Intake.pdf",
-        "lastVerified": "2026-12-02",
-        "pageHash": "sha256:e57e9d6b09201fb1dd051142d7a7f5292ffe8a48bceb55180146c94f58c043d4",
-        "contentHash": "sha256:780a9fb5b63cb8c3cf4410233decf9f2ec9b36e2fda793d370d281f626244ecc",
-        "snapshot": "raw/essays/2026-12-18/hku-w6-personal-statement.txt",
+        "url": "https://admissions.hku.hk/node/165",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:fe82baa064d74e55da0796d122dcc4e2e73c8d1d333616d3c7b04018572b1657",
+        "contentHash": "sha256:38c8335d8202b69f5b667fdc7ce4d999963e2cb7fd7aa9c7a2e38de2412ecc95",
+        "snapshot": "raw/essays/2026-12-18/hku-w8-personal-statement.txt",
         "quotes": [
-          "One personal statement (regardless of the number of your programme choice(s))"
+          "1000 words",
+          "interest in applying to the University",
+          "one personal statement"
         ]
+      },
+      "excerpt": "interest in applying to the University",
+      "words": {
+        "max": 1000
       }
+    },
+    {
+      "id": "dual-law-statement",
+      "title": "Дополнительное заявление · только HKU–UCL Law",
+      "prompt": null,
+      "requirements": [
+        "Подай отдельный текст, если указываешь программу двойного диплома HKU–UCL по праву. Тема и лимит отдельного текста здесь не подтверждены."
+      ],
+      "source": {
+        "url": "https://admissions.hku.hk/node/165",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:fe82baa064d74e55da0796d122dcc4e2e73c8d1d333616d3c7b04018572b1657",
+        "contentHash": "sha256:44a1bd8e939586b0641520e884e90782fff1c55caf9c168fe7c7e4eb57b21815",
+        "snapshot": "raw/essays/2026-12-18/hku-w8-dual-law-statement.txt",
+        "quotes": [
+          "HKU-UCL Dual Degree Programme in Law",
+          "a separate personal statement is required"
+        ]
+      },
+      "scope": "Только HKU–UCL Dual Degree in Law",
+      "guidanceOnly": true
     }
   ],
   "essayPolicy": {
@@ -38,7 +65,6 @@
       "quotes": [
         "between September 2026 to June 2027"
       ]
-    },
-    "count": 1
+    }
   }
 }

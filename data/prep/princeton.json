@@ -1,0 +1,115 @@
+{
+  "id": "princeton",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Princeton · первый курс 2027",
+    "source": {
+      "url": "https://admission.princeton.edu/apply/princeton-specific-questions",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:d450b364f4011a22f1f772dbdf8749ebd5e3f52f5e5317ba6be6f7b06790c9dc",
+      "contentHash": "sha256:7393fd0aad9838c4ba4505276510cb875455b4e05ce1316e92ca387e4382b7be",
+      "snapshot": "raw/essays/2026-12-18/princeton-w8-cycle.txt",
+      "quotes": [
+        "2026-27 application cycle"
+      ]
+    }
+  },
+  "essays": [
+    {
+      "id": "academic",
+      "title": "Академическое эссе · по выбранной степени",
+      "prompt": null,
+      "requirements": [
+        "Вариант A.B. (или без решения) и вариант B.S.E. различаются. Выбери один нужный вопрос."
+      ],
+      "source": {
+        "url": "https://admission.princeton.edu/apply/princeton-specific-questions",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:d450b364f4011a22f1f772dbdf8749ebd5e3f52f5e5317ba6be6f7b06790c9dc",
+        "contentHash": "sha256:1e102b7693149f958c54f887cc0a61720746d976ee616a72b9132771eb3cb8f7",
+        "snapshot": "raw/essays/2026-12-18/princeton-w8-academic.txt",
+        "quotes": [
+          "one of the two academic prompts",
+          "250 words or fewer"
+        ]
+      },
+      "words": {
+        "max": 250
+      },
+      "guidanceOnly": true
+    },
+    {
+      "id": "your-voice",
+      "title": "Длинный ответ о жизненном опыте",
+      "prompt": null,
+      "requirements": [
+        "Ответь о своём опыте и о том, как он скажется на общении с людьми в Princeton. Полную формулировку смотри в Your Voice."
+      ],
+      "source": {
+        "url": "https://admission.princeton.edu/apply/princeton-specific-questions",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:d450b364f4011a22f1f772dbdf8749ebd5e3f52f5e5317ba6be6f7b06790c9dc",
+        "contentHash": "sha256:7860846682b0a0c16018341aafc869654e0238659a6a9cf7b03c7805dfb05c28",
+        "snapshot": "raw/essays/2026-12-18/princeton-w8-your-voice.txt",
+        "quotes": [
+          "Your Voice",
+          "400-500 words"
+        ]
+      },
+      "words": {
+        "min": 400,
+        "max": 500
+      },
+      "guidanceOnly": true
+    },
+    {
+      "id": "service",
+      "title": "Ответ о служении обществу",
+      "prompt": null,
+      "requirements": [
+        "В разделе Your Voice есть отдельное обязательное эссе о связи своего опыта со служением обществу."
+      ],
+      "source": {
+        "url": "https://admission.princeton.edu/apply/princeton-specific-questions",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:d450b364f4011a22f1f772dbdf8749ebd5e3f52f5e5317ba6be6f7b06790c9dc",
+        "contentHash": "sha256:c13ea68aae71ca7342f7173d17925ff8699d87d31b95ae841e7f4db250b278c1",
+        "snapshot": "raw/essays/2026-12-18/princeton-w8-service.txt",
+        "quotes": [
+          "intersect with these ideals",
+          "250 words or fewer"
+        ]
+      },
+      "excerpt": "intersect with these ideals",
+      "words": {
+        "max": 250
+      }
+    },
+    {
+      "id": "more-about-you",
+      "title": "Три коротких ответа More About You",
+      "prompt": null,
+      "requirements": [
+        "Не длинные эссе: один короткий ответ в каждом из трёх полей. Проверь три официальных вопроса."
+      ],
+      "source": {
+        "url": "https://admission.princeton.edu/apply/princeton-specific-questions",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:d450b364f4011a22f1f772dbdf8749ebd5e3f52f5e5317ba6be6f7b06790c9dc",
+        "contentHash": "sha256:be685b44cd7961f1e42c0b0ad5b769abd751e3a0a777a04fa8d3871b1a3d718a",
+        "snapshot": "raw/essays/2026-12-18/princeton-w8-more-about-you.txt",
+        "quotes": [
+          "50 words or fewer"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    }
+  ]
+}

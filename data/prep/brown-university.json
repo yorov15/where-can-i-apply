@@ -1,0 +1,95 @@
+{
+  "id": "brown-university",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Brown · первый курс 2027",
+    "source": {
+      "url": "https://admission.brown.edu/apply/how-apply",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:fb2315d64e7e56a8ff06f9d75aab945741f1e4b31424bc24e9191cce9b451d91",
+      "contentHash": "sha256:b29b835e72f1492269d0ca33d0afc51a34c4e8ec63193eb9191c0e9b260f4722",
+      "snapshot": "raw/essays/2026-12-18/brown-university-w8-cycle.txt",
+      "quotes": [
+        "2026-2027 application cycle"
+      ]
+    }
+  },
+  "essays": [
+    {
+      "id": "open-curriculum",
+      "title": "Эссе об академических интересах",
+      "prompt": null,
+      "requirements": [
+        "Объясни, как интересы повлияют на то, как ты выстроишь обучение в Brown."
+      ],
+      "source": {
+        "url": "https://admission.brown.edu/apply/how-apply",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:fb2315d64e7e56a8ff06f9d75aab945741f1e4b31424bc24e9191cce9b451d91",
+        "contentHash": "sha256:99dc2f11b08d64ad2e07589401cfdf3480ae90b0e87c1365099c5f7db45e5efa",
+        "snapshot": "raw/essays/2026-12-18/brown-university-w8-open-curriculum.txt",
+        "quotes": [
+          "your approach to the Open Curriculum",
+          "150-250 words"
+        ]
+      },
+      "excerpt": "your approach to the Open Curriculum",
+      "words": {
+        "min": 150,
+        "max": 250
+      }
+    },
+    {
+      "id": "upbringing",
+      "title": "Эссе о том, что тебя сформировало",
+      "prompt": null,
+      "requirements": [
+        "Опиши, что в твоём взрослении сформировало тебя и что это позволит привнести в Brown."
+      ],
+      "source": {
+        "url": "https://admission.brown.edu/apply/how-apply",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:fb2315d64e7e56a8ff06f9d75aab945741f1e4b31424bc24e9191cce9b451d91",
+        "contentHash": "sha256:973ccedcce421deb161cec3e664f491e955f41d078c9ea9fed1040093de62431",
+        "snapshot": "raw/essays/2026-12-18/brown-university-w8-upbringing.txt",
+        "quotes": [
+          "make to the Brown community",
+          "150-250 words"
+        ]
+      },
+      "excerpt": "make to the Brown community",
+      "words": {
+        "min": 150,
+        "max": 250
+      }
+    },
+    {
+      "id": "short-fields",
+      "title": "Два коротких ответа Brown",
+      "prompt": null,
+      "requirements": [
+        "В отдельных полях ответь, чему мог бы учить других и что приносит радость. Дополнительные вопросы PLME и Brown | RISD смотри отдельно: они не для общей заявки."
+      ],
+      "source": {
+        "url": "https://admission.brown.edu/apply/how-apply",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:fb2315d64e7e56a8ff06f9d75aab945741f1e4b31424bc24e9191cce9b451d91",
+        "contentHash": "sha256:2b82f67b5cbcade208f9502ecf653d1db08bfbf175c820cfb85ac25449f532a9",
+        "snapshot": "raw/essays/2026-12-18/brown-university-w8-short-fields.txt",
+        "quotes": [
+          "what would it be?",
+          "brings you joy",
+          "100-150 words"
+        ]
+      },
+      "guidanceOnly": true,
+      "worksheet": false
+    }
+  ]
+}

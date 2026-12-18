@@ -1,0 +1,50 @@
+{
+  "id": "manchester",
+  "tests": [],
+  "essayOnly": true,
+  "essayPolicy": {
+    "review": "unknown"
+  },
+  "checked": "2026-12-18",
+  "essayCycle": {
+    "year": 2027,
+    "label": "Manchester · поступление через UCAS 2027",
+    "source": {
+      "url": "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
+      "lastVerified": "2026-12-18",
+      "pageHash": "sha256:d337e92bab936840fe1b5de1b224f466c89172ff2ca75b8e76942a1a863be73e",
+      "contentHash": "sha256:c22105fcbedae71ab8efb7d273233a757e2e0935d894fa471d5cc808c8c83569",
+      "snapshot": "raw/essays/2026-12-18/manchester-w8-cycle.txt",
+      "quotes": [
+        "2027 cycle"
+      ]
+    },
+    "count": 1
+  },
+  "essays": [
+    {
+      "id": "ucas-personal-statement",
+      "title": "Одно личное заявление UCAS · три ответа",
+      "prompt": null,
+      "requirements": [
+        "Три вопроса: почему ты выбрал предмет; как знания и учёба тебя подготовили; что делал за пределами учёбы и чем это полезно. Минимум 350 знаков на ответ. Максимум 4 000 знаков с пробелами на все три ответа, не на каждый. Это общая форма UCAS, а не три эссе этого университета."
+      ],
+      "source": {
+        "url": "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement",
+        "lastVerified": "2026-12-18",
+        "pageHash": "sha256:06e2c903503385983249daf10eb5f13f6d3a51687dc5a65fbc7dc17cca5607c4",
+        "contentHash": "sha256:83e9d03952861e9ad76bb5d072a59f4a18146464f0520578dc01be6ddb32052c",
+        "snapshot": "raw/essays/2026-12-18/manchester-w8-ucas-personal-statement.txt",
+        "quotes": [
+          "Why do you want to study",
+          "qualifications and studies helped you",
+          "prepare outside of education",
+          "350 characters",
+          "4,000 character"
+        ]
+      },
+      "excerpt": "qualifications and studies helped you",
+      "scope": "Общий Personal Statement UCAS; проверяй дополнения конкретного курса"
+    }
+  ]
+}
