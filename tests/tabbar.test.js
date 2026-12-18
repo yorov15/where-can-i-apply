@@ -12,8 +12,9 @@ test('программы, анкета и страницы программ — 
   assert.equal(activeTab('#country/jp'), 'programs');
 });
 
-test('Главная и её дела — вкладка «Главная»', () => {
+test('Неделя и её дела — вкладка «Неделя»', () => {
   assert.equal(activeTab('#today'), 'home');
+  assert.equal(activeTab('#week'), 'home');
   assert.equal(activeTab('#today/work/test-id'), 'home');
 });
 
@@ -34,7 +35,7 @@ test('файлы и «Я» — кружок «Я» в шапке', () => {
   assert.equal(activeTab('#me/settings'), 'me');
 });
 
-test('на пустом адресе вкладка горит, только когда открыта Главная, а не лендинг', () => {
+test('на пустом адресе вкладка горит, только когда открыта Неделя, а не лендинг', () => {
   assert.equal(activeTab(''), null);
   assert.equal(activeTab('', 'home'), 'home');
   assert.equal(activeTab('#about'), null);
@@ -53,7 +54,7 @@ test('на всех страницах одни и те же четыре вкл
     const html = readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8');
     const bar = html.slice(html.indexOf('<nav id="tabbar"') < 0 ? html.indexOf('<nav class="tabbar"') : html.indexOf('<nav id="tabbar"')).split('</nav>')[0];
     const tabs = [...bar.matchAll(/<a class="tab"[^>]*href="([^"]+)"[^>]*>.*?<\/a>/gs)].map(([all, href]) => [href.replace(/^(\.\/|\/|index\.html)/, ''), all.replace(/<[^>]+>/g, '').trim()]);
-    assert.deepEqual(tabs, [['#today', 'Главная'], ['#programs', 'Программы'], ['#plan', 'План'], ['#nero', 'Nero']], page);
+    assert.deepEqual(tabs, [['#today', 'Неделя'], ['#programs', 'Программы'], ['#plan', 'План'], ['#nero', 'Nero']], page);
     assert.ok(/<a class="me-link"[^>]*href="[^"]*#me"[^>]*aria-label="Я/.test(html), page);
     assert.ok(!/help-link|ai-fab/.test(html), page);
     // Тема на страницах без «Я» под рукой остаётся в шапке, справка — ссылкой.

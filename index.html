@@ -140,12 +140,6 @@
 <a class="skip-link" href="#main">К содержимому</a>
 <div class="topbar">
   <a class="brand" href="./">Nerio</a>
-  <nav id="tabbar" class="tabbar" aria-label="Разделы сайта" hidden>
-    <a class="tab" data-tab="home" href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 9.5V20h12V9.5"/></svg>Главная</a>
-    <a class="tab" data-tab="programs" href="#programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11.5V17c3 2.5 8 2.5 11 0v-5.5"/></svg>Программы</a>
-    <a class="tab" data-tab="plan" href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12.5 5.5 14 8 11.5"/><path d="M12 6.5h8M12 13h8M4.5 19.5H20"/></svg>План</a>
-    <a class="tab" data-tab="nero" href="#nero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Nero</a>
-  </nav>
   <a class="button button-small button-quiet" hidden data-login data-login-open href="#login">Войти</a>
   <button type="button" id="theme-toggle" class="theme-toggle" hidden>Тёмная</button>
   <a class="me-link" data-tab="me" href="#me" aria-label="Я: аккаунт, ответы и настройки" title="Я" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-4 3.5-6 7-6s6.2 2 7 6"/></svg><span class="me-letter" aria-hidden="true"></span></a>
@@ -160,7 +154,14 @@
   <a class="link-button" href="./">Попробовать снова</a>
   <a class="link-button" href="programs/">Каталог без анкеты</a>
 </aside>
-<main id="main" inert>
+<div class="week-shell">
+  <nav id="tabbar" class="tabbar" aria-label="Разделы сайта" hidden>
+    <a class="tab" data-tab="home" href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16"/></svg>Неделя</a>
+    <a class="tab" data-tab="programs" href="#programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11.5V17c3 2.5 8 2.5 11 0v-5.5"/></svg>Программы</a>
+    <a class="tab" data-tab="plan" href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12.5 5.5 14 8 11.5"/><path d="M12 6.5h8M12 13h8M4.5 19.5H20"/></svg>План</a>
+    <a class="tab" data-tab="nero" href="#nero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Nero</a>
+  </nav>
+<main id="main" data-week-content inert>
 <section id="landing" class="landing" aria-label="О сервисе">
   <div class="land-hero">
     <div class="land-pitch">
@@ -232,6 +233,13 @@
 
 <aside id="screen-tip" class="hint" aria-label="Подсказка" hidden></aside>
 <div id="moved" class="route-warn" role="status" hidden></div>
+<aside id="first-path" aria-label="Путь к первому делу" hidden>
+  <ol class="first-path">
+    <li><span>1.</span> Анкета</li><li><span>2.</span> Программы</li>
+    <li><span>3.</span> План</li><li><span>4.</span> Неделя</li>
+  </ol>
+  <a id="first-week-link" class="button button-small" href="#week" hidden>Открыть дела недели</a>
+</aside>
 <p id="offline" class="summary-note" role="status" hidden>Нет сети. Показано то, что сохранилось на этом устройстве при прошлом заходе: сроки могли измениться, сверяй их на сайтах программ.</p>
   <header id="profile-intro" class="page-heading" hidden>
     <h2>Пять шагов — и увидишь, куда можно подать</h2>
@@ -464,9 +472,10 @@
     <div id="program-body"></div>
   </section>
 
-  <section id="today" class="home" aria-label="Главная" hidden>
+  <section id="today" class="home" aria-label="Неделя" hidden>
+    <p class="week-kicker">Неделя</p>
     <div id="today-body">
-      <header class="home-head" data-home-early=""><h2 data-home-early="title">Главная</h2><p data-home-early="line" hidden></p></header>
+      <header class="home-head" data-home-early=""><h2 data-home-early="title">Дела этой недели</h2><p data-home-early="line" hidden></p></header>
       <section class="today-now" hidden><p class="today-tag">Следующее дело</p><h3 class="today-now-title" data-home-early="step"></h3><p class="route-detail" data-home-early="for" hidden></p></section>
       <div class="skeleton-lines" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
       <p class="sr-only" role="status">Загружаю данные.</p>
@@ -484,6 +493,7 @@
   </section>
 <noscript><p>Проверке анкеты нужен JavaScript. <a href="programs/">Открой каталог университетов и стипендий без JavaScript</a>.</p></noscript>
 </main>
+</div>
 
 <footer class="site-footer">
   <nav aria-label="О сайте">
@@ -492,7 +502,7 @@
     <a href="topics/polnoe-finansirovanie.html">Полное финансирование</a>
     <a href="topics/sroki-podachi.html">Сроки подачи</a>
     <a href="#about">О Nerio</a>
-    <a href="#today">Главная</a>
+    <a href="#today">Неделя</a>
     <a href="faq.html">Вопросы и ответы</a>
     <a href="glossary.html">Словарь приёма</a>
     <a href="opportunities.html">Конкурсы и олимпиады</a>

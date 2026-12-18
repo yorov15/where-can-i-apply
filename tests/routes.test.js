@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toInternal } from '../js/shell/routes.js';
+import { firstPathStep, toInternal } from '../js/shell/routes.js';
 
 test('новые разделы переводятся в нынешние внутренние адреса', () => {
   assert.equal(toInternal('#plan'), '#route/preparation');
@@ -34,8 +34,8 @@ test('старые и чужие адреса не трогаются', () => {
   }
 });
 
-test('прежние первые экраны — теперь Главная', () => {
-  for (const hash of ['#welcome', '#start']) assert.equal(toInternal(hash), '#today');
+test('новый адрес недели и прежние первые экраны — тот же #today', () => {
+  for (const hash of ['#week', '#welcome', '#start']) assert.equal(toInternal(hash), '#today');
 });
 
 test('запасные ветки: неизвестный материал, лишний хвост цели, косые черты на конце', () => {
@@ -49,4 +49,19 @@ test('имена из Object.prototype не считаются материал�
   for (const name of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
     assert.equal(toInternal(`#plan/materials/${name}`), '#route');
   }
+});
+
+test('первый путь идёт от анкеты к делу и не захватывает старые ссылки', () => {
+  const start = { guiding: true, hasGoals: false };
+  const planned = { ...start, hasGoals: true };
+  assert.equal(firstPathStep('profile', '#profile', start), 1);
+  assert.equal(firstPathStep('answer', '#programs', start), 2);
+  assert.equal(firstPathStep('program', '#program/a', start), 2);
+  assert.equal(firstPathStep('program', '#country/jp', start), 0);
+  assert.equal(firstPathStep('route', '#route/preparation', start), 0);
+  assert.equal(firstPathStep('route', '#route/preparation', planned), 3);
+  assert.equal(firstPathStep('route', '#route/nero', planned), 0);
+  assert.equal(firstPathStep('today', '#today/work/a', planned), 0);
+  assert.equal(firstPathStep('today', '#today', planned), 4);
+  assert.equal(firstPathStep('today', '', { ...planned, guiding: false }), 0);
 });

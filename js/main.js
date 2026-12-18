@@ -46,7 +46,7 @@ import { saveSpotlight } from './portfolio/spotlight.js';
 import { hasPreparationGoals } from './lib/goal-status.js';
 import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
 import { renderCountry, renderCountries } from './catalog/country-view.js';
-import { toInternal } from './shell/routes.js';
+import { firstPathStep, toInternal } from './shell/routes.js';
 
 // Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
 // но запись плана или анкеты после входа уходит и в аккаунт.
@@ -63,6 +63,7 @@ const session = {
 };
 // Раньше здесь входили: пока сервер не ответил, не предлагаем войти снова.
 const signedBefore = () => { try { return JSON.parse(localStorage.getItem(SYNC_META_KEY) ?? 'null')?.on === true; } catch { return false; } };
+const FIRST_PATH_KEY = 'nerio-first-goal';
 let accountKnown = false;
 let authNote = null;
 // Вход начат с экрана аккаунта: пока план не приехал, человек ждёт на Главной.
@@ -91,6 +92,23 @@ const todayScreen = document.getElementById('today');
 const todayBody = document.getElementById('today-body');
 const landingScreen = document.getElementById('landing');
 const authScreen = document.getElementById('auth');
+const firstPath = document.getElementById('first-path');
+const firstWeekLink = document.getElementById('first-week-link');
+
+function paintFirstPath(name, changed) {
+  const { hasAnswers, hasGoals, hasWorks } = owned();
+  if (name === 'profile' && !hasAnswers && !hasGoals && !hasWorks) session.set(FIRST_PATH_KEY, '1');
+  const step = firstPathStep(name, location.hash, { guiding: session.get(FIRST_PATH_KEY) === '1', hasGoals });
+  firstPath.hidden = !step;
+  firstWeekLink.hidden = step !== 3;
+  for (const [index, item] of [...firstPath.querySelectorAll('li')].entries()) {
+    if (index === step - 1) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  }
+  if (changed && step === 3) firstWeekLink.focus({ preventScroll: true });
+  if (step === 4) session.set(FIRST_PATH_KEY, null);
+}
+
 function updateTip(){
   const tip=document.getElementById('screen-tip');
   if(tip)renderTip(tip,tipFor(document.body.dataset.screen,{hasPlan:routeState.goals.length>0,seen:readSeen(),hash:location.hash}),owned().hasAnswers,(key)=>markSeen(key));
@@ -116,7 +134,7 @@ const lead = document.querySelector('.lead');
 const HOME_TITLE = document.title;
 function setTitle(name) {
   const section = location.hash.split('/')[1];
-  const label = { answer: 'Программы', today: 'Главная', profile: 'Анкета', auth: 'Вход', program: 'Программы',
+  const label = { answer: 'Программы', today: 'Неделя', profile: 'Анкета', auth: 'Вход', program: 'Программы',
     route: section === 'nero' ? 'Nero' : section === 'files' ? 'Я' : 'Мой план' }[name];
   document.title = label ? `${label} — Nerio` : HOME_TITLE;
 }
@@ -151,6 +169,7 @@ function showScreen(name) {
   if (lead) lead.hidden = true;
   tabbar.show(name !== 'landing' && name !== 'auth');
   tabbar.sync();
+  paintFirstPath(name, previous !== name);
   if (name === 'today' && previous !== name) requestAnimationFrame(() => { if (!todayScreen.hidden) window.scrollTo({ top: 0, behavior: 'instant' }); });
 }
 
@@ -270,13 +289,13 @@ const catalogFilter = setupCatalogFilter({
   resultsNode: document.getElementById('results'),
 });
 
-// Четыре вкладки и кружок «Я». Экраны переключаются адресом, как и кнопками.
+// «Неделя» остаётся на прежнем #today, а #week работает как короткий адрес.
 const tabbar = setupTabbar({
   bar: document.getElementById('tabbar'),
   me: document.querySelector('.me-link'),
   hash: () => location.hash,
   watch: document.getElementById('catalog-tools'),
-  // Пустой адрес — Главная. На лендинге вкладка не горит.
+  // Пустой адрес у вернувшегося открывает Неделю; на лендинге вкладка не горит.
   home: () => (document.body.dataset.screen === 'today' ? 'home' : null),
   go(name) {
     // Сразу внутренний адрес: повторное нажатие на ту же вкладку не кладёт запись в историю.
@@ -304,6 +323,8 @@ const plan = {
   limit: MAX_GOALS,
   toggle(id) {
     const adding=!plan.ids.includes(id);
+    const firstGoal = adding && plan.ids.length === 0 && session.get(FIRST_PATH_KEY) === '1'
+      && (location.hash === '#programs' || location.hash.startsWith(PROGRAM_PREFIX));
     routeState = setGoals(routeState, plan.ids.includes(id)
       ? plan.ids.filter(goal => goal !== id) : [...plan.ids, id]);
     // Выбранная цель не может оставаться в «Отложено».
@@ -316,6 +337,10 @@ const plan = {
     // строка в плане была бы пустой до раскрытия карточки.
     if (plan.ids.includes(id)) details.ensure(id).then(() => refresh());
     if (!routeScreen.hidden || !todayScreen.hidden) openRoute();
+    if (firstGoal && plan.ids.includes(id)) {
+      location.hash = 'plan';
+      window.scrollTo({ top: 0 });
+    }
   },
   // «Не моё» в каталоге: хранится в том же состоянии и уходит в экспорт маршрута.
   get setAside(){return routeState.dismissed ?? [];},
@@ -1107,6 +1132,7 @@ document.getElementById('wizard-preview-open').addEventListener('click', () => f
 document.getElementById('clear-profile').addEventListener('click', () => {
   // Стираем этот браузер, а не аккаунт: сначала выходим, чтобы пустая анкета не ушла в копию.
   account.logout({ forget: true });
+  session.set(FIRST_PATH_KEY, null);
   clearPortfolioDrafts();
   clearApplicationDrafts();
   clearApplicationNotesDrafts();delete routeBody.dataset.notesView;

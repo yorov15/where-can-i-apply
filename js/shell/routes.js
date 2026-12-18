@@ -20,8 +20,8 @@ const PLAN = '#route/preparation';
 export function toInternal(hash) {
   if (hash === '#check') return '#profile';
   if (hash === '#me' || hash.startsWith('#me/')) return '#route/files';
-  // Главная одна: прежние «С чего начать» и «Начать подготовку» теперь она же.
-  if (hash === '#welcome' || hash === '#start') return '#today';
+  // «Неделя» сохраняет прежние адреса Главной.
+  if (hash === '#week' || hash === '#welcome' || hash === '#start') return '#today';
   if (hash === '#nero') return '#route/nero';
   if (hash === '#plan') return PLAN;
   if (!hash.startsWith('#plan/')) return hash;
@@ -38,4 +38,14 @@ export function toInternal(hash) {
     return Object.hasOwn(MATERIALS, parts[1]) ? MATERIALS[parts[1]] : '#route';
   }
   return PLAN;
+}
+
+// Номер показываем только на первом пути после явного открытия анкеты.
+export function firstPathStep(screen, hash, { guiding, hasGoals }) {
+  if (!guiding) return 0;
+  if (screen === 'profile' && !hasGoals) return 1;
+  if (screen === 'answer' || (screen === 'program' && hash.startsWith('#program/'))) return 2;
+  if (hasGoals && screen === 'route' && hash === PLAN) return 3;
+  if (hasGoals && screen === 'today' && (hash === '' || hash === '#today')) return 4;
+  return 0;
 }
