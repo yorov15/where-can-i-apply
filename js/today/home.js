@@ -1,7 +1,6 @@
 // Главная: что показать человеку на пустом адресе. Ничего не считается заново:
 // дни, дела и вердикты приходят из todayModel и evaluate. Здесь только выбор.
 // DOM — в home-view.js.
-import { formatDue, plural } from '../lib/format.js';
 import { statusOf, isSent } from '../lib/goal-status.js';
 import { deadlineSchedule, deadlineState } from '../lib/deadline.js';
 import { evaluate } from '../catalog/verdict.js';
@@ -9,8 +8,8 @@ import { bucketOf } from '../catalog/wording.js';
 
 export const HOME_KEY = 'nerio-home';
 
-const shortName = (name) => String(name ?? '').split(' — ')[0];
-export const daysText = (n) => `${n} ${plural(n, 'день', 'дня', 'дней')}`;
+import { shortName, weekHeading } from './week-heading.js';
+export { daysText } from './week-heading.js';
 
 // waiting — человек вошёл, а копия из аккаунта ещё не приехала.
 export function homeStage({ waiting, loading, failed, hasAnswers, hasGoals, hasTasks }) {
@@ -29,24 +28,11 @@ export const stepFor = (step) => {
 export function homePlan(model, { route, routeState, today }) {
   const goals = route?.goals ?? [];
   const sent = new Set(goals.filter((goal) => isSent(statusOf(routeState, goal.id).status)).map((goal) => goal.id));
-  const waiting = goals.filter((goal) => !sent.has(goal.id));
-  const past = waiting.filter((goal) => goal.deadline?.closes && (goal.deadline.state === 'closed' || goal.deadline.closes < today))
-    .map((goal) => ({ id: goal.id, name: shortName(goal.name), closes: goal.deadline.closes,
-      ...(goal.deadline.clock ? { clock: goal.deadline.clock } : {}),
-      ...(goal.deadline.confidence && goal.deadline.confidence !== 'confirmed' ? { expected: true } : {}),
-    }));
-  const near = model.nearest;
-  const date = near ? formatDue(near.deadline.closes, near.deadline.clock) : '';
-
-  let title = 'Мой план';
-  let line = '';
-  if (near) {
-    title = model.daysToNearest ? `До ближайшего срока ${daysText(model.daysToNearest)}` : 'Ближайший срок сегодня';
-    line = `${shortName(near.name)} · подать до ${date}${near.deadline.confidence === 'confirmed' ? '' : ' (ожидаемо, дата ещё не подтверждена)'}`;
-  } else if (goals.length && !waiting.length) {
-    title = 'Заявки отправлены';
-    line = 'Ответы вузов и их условия записывай в «Заявках».';
-  } else if (waiting.length > past.length) line = 'Срок программы пока не известен. Проверь на её сайте.';
+  const {title,line,date,nearest:near,past:pastGoals} = weekHeading(goals,routeState,today);
+  const past = pastGoals.map(goal => ({ id: goal.id, name: shortName(goal.name), closes: goal.deadline.closes,
+    ...(goal.deadline.clock ? { clock: goal.deadline.clock } : {}),
+    ...(goal.deadline.confidence && goal.deadline.confidence !== 'confirmed' ? { expected: true } : {}),
+  }));
 
   // Очередь — по сроку, без дел тех целей, куда уже подано.
   const open = model.steps.filter((step) => {

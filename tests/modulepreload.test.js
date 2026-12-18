@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { brotliCompressSync, constants } from 'node:zlib';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,4 +30,17 @@ test('index.html заранее называет все модули: иначе
   const needed = reachable('js/main.js');
   assert.deepEqual([...needed].filter((file) => !hinted.has(file)), [], 'не хватает modulepreload');
   assert.deepEqual([...hinted].filter((file) => !needed.has(file)), [], 'лишний modulepreload (файла нет в дереве импортов)');
+});
+
+test('быстрый вход называет только своё дерево и бережёт бюджет до первого дела', () => {
+  const early = read('js/early.js');
+  const needed = new Set([...reachable('js/app-entry.js'), ...reachable('js/today/week-start-view.js')]);
+  const hinted = [...early.matchAll(/^\s*'([a-z][a-z0-9/-]+\.js)',$/gm)].map(([,file])=>'js/'+file);
+  assert.deepEqual(hinted.sort(), [...needed].sort());
+  for (const file of ['js/early.js','js/home-early.js','js/theme.js']) needed.add(file);
+  const br = [...needed].reduce((total,file)=>total+brotliCompressSync(read(file),
+    {params:{[constants.BROTLI_PARAM_QUALITY]:11}}).length,0);
+  assert.ok(br <= 180000, `${br} Б Brotli-11`);
+  // Сжатие на сервере надо измерять отдельно, а не принимать Brotli-11 за сеть.
+  assert.ok(!hinted.some(file=>/main\.js|account\/|form\.js|catalog\/plan\.js|catalog\/render\.js/.test(file)));
 });

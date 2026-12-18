@@ -55,39 +55,93 @@
         ids:plan.goals, packets:packets, hash:hash,
         profile:localStorage.getItem('eligibility-profile'), route:localStorage.getItem('eligibility-route'),
       };
-      hint('js/app-entry.js');
-      hint('js/today/week-start-view.js');
-      hint('js/shell/week-data.js');
+      // Только импорты первого дела. Без этого парсер раскрывает граф по слоям.
+      [
+        'app-entry.js',
+        'shell/week-data.js',
+        'today/week-start-view.js',
+        'lib/dates.js',
+        'lib/deadline.js',
+        'lib/format.js',
+        'lib/url.js',
+        'lib/goal-status.js',
+        'profile/profile.js',
+        'route/route-state.js',
+        'lib/limits.js',
+        'route/school-week.js',
+        'exams/study-plan.js',
+        'exams/course-library.js',
+        'route/filing-readiness.js',
+        'application/application-plan.js',
+        'application/after-submission.js',
+        'application/visa-guides.js',
+        'application/recommenders-plan.js',
+        'portfolio/portfolio-state.js',
+        'portfolio/portfolio-work-state.js',
+        'portfolio/portfolio-learning-state.js',
+        'application/interview-plan.js',
+        'portfolio/spotlight.js',
+        'application/application-notes.js',
+        'today/week-kernel.js',
+        'catalog/agenda-schedule.js',
+        'exams/exam-plan.js',
+        'route/route-combined.js',
+        'route/route.js',
+        'catalog/verdict.js',
+        'catalog/rules.js',
+        'lib/scales.js',
+        'catalog/wording.js',
+        'catalog/cost.js',
+        'catalog/card-extra.js',
+        'application/document-course.js',
+        'lib/countries.js',
+        'route/personal-plan.js',
+        'application/application-money.js',
+        'application/essay-plan.js',
+        'route/week-priority.js',
+        'route/goal-roles.js',
+        'lib/majors.js',
+        'lib/priority.js',
+        'route/week-task-copy.js',
+        'route/plan-recovery.js',
+        'route/language-readiness.js',
+        'route/document-queue.js',
+        'route/plan-constraints.js',
+        'lib/task-key.js',
+        'today/weekly.js',
+        'today/week-heading.js',
+        'today/week-why.js',
+      ].forEach(function (path) { hint('js/' + path); });
     }
   } catch (e) { /* Нет проверенного локального маршрута. */ }
   function legacyData() {
-  ask('data/index.json', {cache:'no-cache', priority:'high'});
-  var needPrep = week || hash.indexOf('#today/work/') === 0;
-  if (goals.length) {
-    var route = ask('data/route.json');
-    if (needPrep) inspect(route, function (data) {
-      var prepared = Array.isArray(data.prepared) ? data.prepared : [];
-      var essayIds = Array.isArray(data.essayPrograms) ? data.essayPrograms : [];
-      goals.forEach(function (id) {
-        var goal = prepared.find(function (entry) { return entry && entry.id === id; });
-        if (goal && Array.isArray(goal.tests)) goal.tests.forEach(function (code) { prep('exams/', code); });
-        if ((goal && goal.hasEssays) || essayIds.indexOf(id) >= 0) prep('', id);
+    ask('data/index.json', {cache:'no-cache', priority:'high'});
+    var needPrep = week || hash.indexOf('#today/work/') === 0;
+    if (goals.length) {
+      var route = ask('data/route.json');
+      if (needPrep) inspect(route, function (data) {
+        var prepared = Array.isArray(data.prepared) ? data.prepared : [];
+        var essayIds = Array.isArray(data.essayPrograms) ? data.essayPrograms : [];
+        goals.forEach(function (id) {
+          var goal = prepared.find(function (entry) { return entry && entry.id === id; });
+          if (goal && Array.isArray(goal.tests)) goal.tests.forEach(function (code) { prep('exams/', code); });
+          if ((goal && goal.hasEssays) || essayIds.indexOf(id) >= 0) prep('', id);
+        });
       });
-    });
-    goals.forEach(function (id) {
-      var conditions = ask('data/conditions/' + encodeURIComponent(id) + '.json');
-      if (needPrep) inspect(conditions, function (data) {
-        if (!Array.isArray(data.textConditions)) return;
-        data.textConditions.forEach(function (condition) {
-          if (!condition) return;
-          prep('docs/', condition.doc);
-          if (Array.isArray(condition.docExtras)) condition.docExtras.forEach(function (extra) {
-            if (extra) prep('docs/', extra.code);
+      goals.forEach(function (id) {
+        var conditions = ask('data/conditions/' + encodeURIComponent(id) + '.json');
+        if (needPrep) inspect(conditions, function (data) {
+          if (!Array.isArray(data.textConditions)) return;
+          data.textConditions.forEach(function (condition) {
+            if (!condition) return;
+            prep('docs/', condition.doc);
+            if (Array.isArray(condition.docExtras)) condition.docExtras.forEach(function (extra) {
+              if (extra) prep('docs/', extra.code);
+            });
           });
         });
       });
-    });
-  }
+    }
   }
   if (fast) fast.legacyData = legacyData;
   else {

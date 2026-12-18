@@ -6,6 +6,7 @@ import { planTaskLabel } from '../lib/goal-status.js';
 import { loadProfile } from '../profile/profile.js';
 import { exportState, loadRouteState, reconcileProgress } from '../route/route-state.js';
 import { buildWeek } from './week-kernel.js';
+import { weekHeading } from './week-heading.js';
 import { weekTaskWhy } from './week-why.js';
 
 export function firstWeek(packets, ids, now = Date.now()) {
@@ -27,7 +28,7 @@ export function firstWeek(packets, ids, now = Date.now()) {
   const task = result.weeklySnapshot.week.tasks.find(item=>!item.done);
   // У работы, оффера и приватных задач свои обязательные формы и подписи.
   // Не заменяем их упрощённой версией.
-  if (!task || task.experienceId || task.dueOn || task.checkpointKind === 'apply' || task.kind === 'application') return null;
+  if (!task || task.experienceId || task.dueOn || task.privateAction || task.checkpointKind === 'apply' || task.kind === 'application') return null;
   return { ...result, task, today, timeZone, now, profile, programs, contexts };
 }
 
@@ -43,10 +44,13 @@ export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,t
     ? planStepTitle({kind:task.checkpointKind === 'exam' ? 'test' : null,title:task.title})
     : step ? planTaskLabel(step) : task.title;
   const head = el('header','home-head');
-  head.append(el('h2',null,'Дела этой недели'));
+  const heading=weekHeading(route.goals,weekly.state,today);
+  head.append(el('h2',null,heading.title));
+  if (heading.line) head.append(el('p',null,heading.line));
   const cols = el('div','home-cols');
   const main = el('div','home-main');
   const card = el('section','today-now');
+  card.dataset.weekFirstPaint = '';
   card.append(el('p','today-tag',step?.kind === 'document' ? 'Следующее дело · документ' : 'Следующее дело'));
   card.append(el('h3','today-now-title',title));
   const reason = weekTaskWhy(task,{route,routeState:weekly.state,study,today,profile},weekly.week);
@@ -82,6 +86,7 @@ export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,t
   body.dataset.stage = 'plan';
   body.replaceChildren(head,cols);
   document.documentElement.removeAttribute('data-week-preview-layout');
+  document.documentElement.removeAttribute('data-home');
   document.getElementById('landing').hidden = true;
   document.getElementById('today').hidden = false;
   document.getElementById('main').inert = false;
