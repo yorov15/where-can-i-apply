@@ -648,6 +648,16 @@ function renderPlan(root, props, model = todayModel(props)) {
     const list = weekList(model, props);
     const nero = neroLink(model, props);
     if (nero) list.append(nero);
+    if (handlers.onCalendar) {
+      const result = el('p', 'route-detail');
+      result.setAttribute('role', 'status');
+      const calendar = button('Скачать календарь (.ics)', async () => {
+        calendar.disabled = true;
+        try { result.textContent = await handlers.onCalendar(); }
+        finally { calendar.disabled = false; }
+      }, 'button button-quiet');
+      list.append(calendar, result);
+    }
     week.append(el('summary', null, `Вся неделя · ${model.doneCount} из ${model.tasks.length} · ${model.week.minutes} из ${model.week.budget} мин`), list);
     week.open = Boolean(personal);
     (personal ? main : more).append(week);

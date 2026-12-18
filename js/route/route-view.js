@@ -506,11 +506,14 @@ function actionsBlock(route, handlers, statusText) {
   // Две карточки вместо россыпи кнопок: что отдать наружу и как сохранить своё.
   if (route) {
   const share = el('div', 'file-card');
-  share.append(el('h3', null, 'Лист и календарь'), el('p', 'journey-meta', 'Скачай календарь или подготовь лист для разговора о поступлении.'));
+  share.append(el('h3', null, 'Лист и календарь'), el('p', 'journey-meta', 'Скачай сроки и дела недели в .ics или подготовь лист для разговора о поступлении.'));
   box.append(share);
-  const calendar = el('button', 'button button-quiet', 'Обновить календарь');
+  const calendar = el('button', 'button button-quiet', 'Скачать календарь (.ics)');
   calendar.type = 'button';
-  calendar.addEventListener('click', () => say(handlers.onCalendar()));
+  calendar.addEventListener('click', async () => {
+    calendar.disabled = true;
+    try { say(await handlers.onCalendar()); } finally { calendar.disabled = false; }
+  });
   share.append(calendar);
 
   const preview = el('details', 'route-more');

@@ -37,8 +37,9 @@ test('ICS dates, alarms, stable identity, UTF-8 folding and hostile text remain 
   const result=buildEventsIcs(items,today,'20261027T100000Z');
   assert.equal(result.events,1);
   assert.match(result.text,/DTEND;VALUE=DATE:20270101/);
-  assert.equal(result.text.match(/BEGIN:VALARM/g).length,2);
-  assert.match(result.text,/TRIGGER:-P7D/);assert.match(result.text,/TRIGGER:-P1D/);
+  assert.equal(result.text.match(/BEGIN:VALARM/g).length,3);
+  assert.match(result.text,/TRIGGER:-P14D/);assert.match(result.text,/TRIGGER:-P7D/);assert.match(result.text,/TRIGGER:-P2D/);
+  assert.doesNotMatch(result.text, /TRIGGER:-P1D/);
   assert.doesNotMatch(result.text,/\r\nURL:/);
   assert.equal(result.text.match(/\r\nBEGIN:VEVENT\r\n/g).length,1);
   for(const line of result.text.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75);

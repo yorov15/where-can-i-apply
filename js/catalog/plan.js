@@ -107,8 +107,15 @@ function nextDay(iso) {
   return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
 }
 
-// stamp — момент сборки в формате ГГГГММДДTЧЧММССZ. Напоминания: за неделю
-// и за день до срока. Закрытые сроки и программы без даты не попадают.
+const reminderDays = [14, 7, 2];
+function addAlarms(lines, title) {
+  const description = escapeText(title);
+  for (const days of reminderDays) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY',
+    `DESCRIPTION:${description}`, `TRIGGER:-P${days}D`, 'END:VALARM');
+}
+
+// stamp — момент сборки в формате ГГГГММДДTЧЧММССZ.
+// Закрытые сроки и программы без даты не попадают.
 export function buildIcs(programs, today, stamp, urls = {}) {
   const lines = [
     'BEGIN:VCALENDAR',
@@ -136,15 +143,7 @@ export function buildIcs(programs, today, stamp, urls = {}) {
       `DESCRIPTION:${escapeText(note)}`,
     );
     if (url) lines.push(`URL:${url}`);
-    for (const before of ['P7D', 'P1D']) {
-      lines.push(
-        'BEGIN:VALARM',
-        'ACTION:DISPLAY',
-        `DESCRIPTION:${escapeText(`Скоро срок: ${nameOf(program)}`)}`,
-        `TRIGGER:-${before}`,
-        'END:VALARM',
-      );
-    }
+    addAlarms(lines, `Скоро срок: ${nameOf(program)}`);
     lines.push('END:VEVENT');
     events += 1;
   }
@@ -159,18 +158,20 @@ function eventDates(day, instant) {
   return [`DTSTART:${new Date(instant).toISOString().replace(/[-:]|\.\d{3}/g, '')}`];
 }
 
-export function buildEventsIcs(items, today, stamp) {
+export function buildEventsIcs(items, today, stamp, now = null) {
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//nerio//route-v2//RU','CALSCALE:GREGORIAN','X-WR-CALNAME:Маршрут Nerio'];
   const seen=new Set();let events=0;
   for(const item of items) {
     if(typeof item.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date)||!Number.isFinite(Date.parse(`${item.date}T00:00:00Z`))||new Date(`${item.date}T00:00:00Z`).toISOString().slice(0,10)!==item.date||item.date<today||!item.id||seen.has(item.id))continue;
+    const instant = officialInstant(item.dateTime);
+    if (instant !== null && Number.isFinite(now) && instant <= now) continue;
     seen.add(item.id);
     const url=safeHttpUrl(item.url);
     lines.push('BEGIN:VEVENT',`UID:${encodeURIComponent(item.id)}@nerio`,`DTSTAMP:${stamp}`,`LAST-MODIFIED:${stamp}`,
-      ...eventDates(item.date, officialInstant(item.dateTime)),
+      ...eventDates(item.date, instant), ...(item.free ? ['TRANSP:TRANSPARENT'] : []),
       `SUMMARY:${escapeText(String(item.title??'План Nerio'))}`,`DESCRIPTION:${escapeText(String(item.description??''))}`);
     if(url)lines.push(`URL:${url}`);
-    for(const before of ['P7D','P1D'])lines.push('BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${escapeText(String(item.title??'План Nerio'))}`,`TRIGGER:-${before}`,'END:VALARM');
+    addAlarms(lines, String(item.title ?? 'План Nerio'));
     lines.push('END:VEVENT');events++;
   }
   lines.push('END:VCALENDAR');

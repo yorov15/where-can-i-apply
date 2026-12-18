@@ -198,7 +198,7 @@ function planBlock(planned, today, details, onOpenProgram, plan, entries, onOpen
     link.download = 'plan-postupleniya.ics';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    status.textContent = `Файл скачан: ${events} ${plural(events, 'срок', 'срока', 'сроков')} с напоминанием за неделю и за день. Открой его — и они окажутся в календаре телефона.`;
+    status.textContent = `Файл скачан: ${events} ${plural(events, 'срок', 'срока', 'сроков')} с напоминаниями за 14, 7 и 2 дня. Импортируй .ics на телефоне и проверь, включились ли они.`;
   });
 
   const copy = el('button', 'button button-quiet', 'Скопировать список');

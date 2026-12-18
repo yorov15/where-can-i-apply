@@ -46,16 +46,18 @@ test('пустой план — пустой текст', () => {
   assert.equal(planText([], '2026-09-26'), '');
 });
 
-test('календарь: событие на весь день, два напоминания, ожидаемая дата помечена', () => {
+test('календарь: событие на весь день, три напоминания, ожидаемая дата помечена', () => {
   const { text, events } = buildIcs([toronto, mit], '2026-09-26', '20260926T100000Z', { mit: 'https://mit.edu/apply' });
   assert.equal(events, 2);
   assert.match(text, /^BEGIN:VCALENDAR\r\n/);
   assert.match(text, /END:VCALENDAR\r\n$/);
   assert.match(text, /DTSTART;VALUE=DATE:20261009\r\nDTEND;VALUE=DATE:20261010/);
   assert.match(text, /DTSTART;VALUE=DATE:20270104\r\nDTEND;VALUE=DATE:20270105/);
-  assert.equal(text.match(/BEGIN:VALARM/g).length, 4);
+  assert.equal(text.match(/BEGIN:VALARM/g).length, 6);
   assert.match(text, /TRIGGER:-P7D/);
-  assert.match(text, /TRIGGER:-P1D/);
+  assert.match(text, /TRIGGER:-P14D/);
+  assert.match(text, /TRIGGER:-P2D/);
+  assert.doesNotMatch(text, /TRIGGER:-P1D/);
   assert.match(text.replace(/\r\n /g, ''), /Дедлайн \(ожидаемый\): Стипендия Пирсона/);
   assert.match(text.replace(/\r\n /g, ''), /SUMMARY:Дедлайн: MIT/);
   assert.match(text, /URL:https:\/\/mit\.edu\/apply/);

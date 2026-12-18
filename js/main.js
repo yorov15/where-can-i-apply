@@ -14,11 +14,11 @@ import { countStep, countReturn, addCounter, COUNT_KEY, COUNT_SINCE_KEY } from '
 import { createBeacon } from './lib/beacon.js';
 import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
 import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, savedMentorPlan } from './nero/mentor.js';
-import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
+import { PLAN_KEY, DONE_KEY } from './catalog/plan.js';
 import { loadRouteState, saveRouteState, setGoals, replaceGoal, acknowledgeGoalChange, goalChangeSummary, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget, setSchoolWeek } from './route/route-state.js';
 import { buildPersonalPlan, completePersonalPlan } from './route/route.js';
 import { buildWeek, examForRouteStep } from './today/week-kernel.js';
-import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
+import { prepareCurrentWeek,reviewWeeks,setTaskDay } from './today/weekly.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
@@ -804,12 +804,10 @@ function renderRouteView() {
         import('./portfolio/portfolio-learning-view.js'),
         import('./application/application-view.js'),
         import('./nero/mentor-step.js'),
-        import('./catalog/agenda.js'),
-      ]).then(([planModule, glossary, interview, notes, portfolio, learning, application, stepMentorView, agenda]) => {
+      ]).then(([planModule, glossary, interview, notes, portfolio, learning, application, stepMentorView]) => {
         fullPlanView = {
           render: planModule.renderRoute,
           stepMentor: stepMentorView,
-          routeCalendarEvents: agenda.routeCalendarEvents,
           annotateTerms: glossary.annotateTerms,
           interviewLive: interview.interviewLive,
           clearNotesDrafts: notes.clearApplicationNotesDrafts,
@@ -1117,22 +1115,15 @@ function renderRouteView() {
           programs: Object.fromEntries(routeCtx.map(({ program }) => [program.id, program])),
         });
       },
-      onCalendar() {
-        if (!routeCtx) return 'Срок некуда добавить.';
-        const urls = Object.fromEntries(routeCtx.map(context => [context.program.id, details.programs?.[context.program.id]?.applyUrl]));
-        const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
-        const plans=Object.fromEntries(route.steps.filter(step=>routeTracks[step.track]).map(step=>[step.id,examForStep(step)]));
-        const { text, events } = buildEventsIcs([...fullPlanView.routeCalendarEvents(route,plans,routeTracks,urls,today),...studyCalendarEvents(routeState,today)], today, stamp);
-        if (!events) return 'Подтверждённых или запланированных дат пока нет.';
+      async onCalendar() {
         try {
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
-          link.download = 'nerio-marshrut.ics';
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-          return `Календарь скачан: ${events} событий с напоминаниями за 7 и за 1 день. После изменений импортируй новый файл; проверь, не сохранил ли календарь старые события.`;
+          const { downloadPlanCalendar } = await import('./today/week-calendar-view.js');
+          if (!route || !routeCtx) return 'Сроков или дел для календаря пока нет.';
+          const urls = Object.fromEntries(routeCtx.map(({ program }) => [program.id, details.programs?.[program.id]?.applyUrl ?? program.applyUrl]));
+          const plans = Object.fromEntries(route.steps.filter(step => routeTracks[step.track]).map(step => [step.id, examForStep(step)]));
+          return downloadPlanCalendar({ route, plans, tracks: routeTracks, urls, week: weeklySnapshot?.week, today: localDay() });
         } catch {
-          return 'Браузер не дал скачать файл календаря.';
+          return 'Не удалось скачать календарь. Попробуй ещё раз.';
         }
       },
       onNeroOther() { neroProgram = ''; renderRouteView(); routeBody.querySelector('[data-nero-chat] textarea')?.focus(); },
