@@ -20,8 +20,10 @@ test('ISS F4 не автоматическая: правила весны 2027 �
   assert.match(form.evidence, /Other scholarships can only be awarded to scholarship applicants/u);
 });
 
-test('для Óbuda по Stipendium Hungaricum нет безусловного задания заказать перевод', () => {
-  for (const id of ['sh-obuda-mechatronics','sh-obuda-environmental']) {
+test('у 11 карточек Stipendium Hungaricum нет безусловного задания заказать перевод', () => {
+  for (const id of ['sh-obuda-mechatronics','sh-obuda-environmental','sh-elte-computer-science','sh-elte-english-american',
+    'sh-mate-food-engineering','sh-mate-horticulture','sh-sze-business-informatics','sh-sze-civil','sh-sze-int-relations',
+    'sh-sze-vehicle','stipendium-hungaricum']) {
     const p = program(id), documents = p.textConditions.filter(c => ['diploma','transcript'].includes(c.doc));
     assert.equal(documents.length, 2);
     assert.ok(documents.every(c => /перевод.+если/iu.test(c.ru) && !c.docExtras?.some(e => e.code === 'translation')));
