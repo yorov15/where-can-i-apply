@@ -1,0 +1,158 @@
+{
+  "id": "xinjiang-government-scholarship",
+  "name": {
+    "ru": "Китай: стипендия правительства Синьцзяна для студентов из соседних стран",
+    "orig": "People’s Government of Xinjiang Uygur Autonomous Region Scholarship for International Students from Neighboring Countries"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "cs",
+    "engineering",
+    "humanities",
+    "business",
+    "social"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В последнем объявлении (2026) грант покрывал обучение и регистрационный сбор; общежитие и выплаты на жизнь — на 10 месяцев, плюс медстраховка. Не считай жильё круглогодично бесплатным. Условия конкурса на 2027 пока не опубликованы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Be a non - Chinese citizen; in good health."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "with a high school diploma or above"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "with a high school diploma or above"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Programs taught in Chinese require HSK level certificates"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "本科 计算机科学与技术 中文 4 HSK4 理科中文、数学"
+    }
+  },
+  "textConditions": [
+    {
+      "ru": "Это отдельная региональная стипендия для иностранцев из соседних стран, не CSC. Вуз приглашал подаваться именно на этот грант на встрече в Узбекистане в 2025 году. Полный список стран на следующий конкурс не опубликован.",
+      "evidence": "特别强调新疆政府奖学金正在开放申请，鼓励学生积极申报。",
+      "field": "citizenship",
+      "kind": "must"
+    },
+    {
+      "ru": "В последнем конкурсе на бакалавриат требовался школьный аттестат. Сколько лет обучения должно быть в аттестате, объявление не уточняет.",
+      "evidence": "with a high school diploma or above",
+      "field": "schoolYears",
+      "kind": "must"
+    },
+    {
+      "ru": "В последнем наборе бакалавров принимали до 25 лет включительно. Проверь возраст по объявлению следующего конкурса.",
+      "evidence": "Bachelor no older than 25, with a high school diploma or above",
+      "field": "age",
+      "kind": "note"
+    },
+    {
+      "ru": "В общем каталоге бакалавриата 2027/28 перечислены направления на китайском: например, информатика, международная экономика, языки, журналистика и горное дело. Проверь, какие из них войдут именно в новый конкурс.",
+      "evidence": "新疆大学2027/2028学年国际学生招生专业信息配置表",
+      "field": null,
+      "kind": "must"
+    },
+    {
+      "ru": "Для информатики в общем каталоге 2027/28 указаны HSK 4 и CSCA по научному китайскому и математике. Проверь строку своего направления: например, у горного дела добавляются физика и химия.",
+      "evidence": "本科 计算机科学与技术 中文 4 HSK4 理科中文、数学",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "По прошлым условиям CSCA нужно было сдать до отправки заявления на стипендию. Не переноси сроки экзамена из набора 2026 на 2027.",
+      "evidence": "Applicants for undergraduate programs are required to take the \"China Scholastic Competency Assessment (CSCA)\" prior to submitting their applications.",
+      "field": "exam",
+      "kind": "must"
+    },
+    {
+      "ru": "По объявлению 2026 не брали регистрационный сбор и плату за обучение, давали место в кампусе и выплаты на жизнь на 10 месяцев. Суммы и срок покрытия на 2027 проверь после объявления.",
+      "evidence": "Exemption from registration fees, tuition fees, and on campus accommodation fees (10 months );",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В наборе 2026 бакалаврам платили 1 000 юаней в месяц на жизнь на 10 месяцев. Размер выплаты на 2027 не указан.",
+      "evidence": "Bachelor's student: RMB 1000/month",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "В последнем конкурсе просили нотариально заверенные документы об образовании на китайском или английском.",
+      "evidence": "Copy and notarized highest degree academic certificate ( Both Chinese and English are acceptable )",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "В последнем наборе, если тебе нет 18, просили документ, подписанный твоим опекуном в Китае.",
+      "evidence": "Applicants under the age of 18 shall submit a certificate of authorization signed by their guardian in China",
+      "field": null,
+      "kind": "documents"
+    },
+    {
+      "ru": "После нового объявления подай документы через систему Синьцзянского университета по инструкции приёмной. Ссылку ищи в свежем наборе; после отбора документов вуз проводит собеседование.",
+      "evidence": "After the application materials are approved, the applicant needs to participate in an interview.",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://gjjl.xju.edu.cn/info/1015/2564.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Запись подтверждает маршрут Синьцзянского университета. Не переносим эти условия на остальные вузы региона."
+    }
+  },
+  "source": {
+    "url": "https://gjjl.xju.edu.cn/info/1015/2564.htm",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://gjjl.xju.edu.cn/info/1015/2564.htm",
+        "contentHash": "sha256:6ea1cb0cdff520d1d740154ae147d1c8815e83256be35c768da0fc60a9083d69"
+      },
+      {
+        "url": "https://gjjl.xju.edu.cn/info/1014/2499.htm",
+        "contentHash": "sha256:97b8dae716b47ca26688bda4849253a1124b22d4bdae03bcfe134550c2af508d"
+      },
+      {
+        "url": "https://gjjl.xju.edu.cn/info/1015/2612.htm",
+        "contentHash": "sha256:5faf91c47c4446f0c9b6482d82d31546be1111b630f0cf00a5b8d9a50bcc610c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:502c2fb11faf03284212ac3bff220578866f94eadc2891af10ee3c993cd01f78",
+    "age": "sha256:502c2fb11faf03284212ac3bff220578866f94eadc2891af10ee3c993cd01f78",
+    "gpa": "sha256:502c2fb11faf03284212ac3bff220578866f94eadc2891af10ee3c993cd01f78"
+  },
+  "status": "published"
+}

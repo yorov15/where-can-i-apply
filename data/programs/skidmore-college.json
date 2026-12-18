@@ -1,0 +1,94 @@
+{
+  "id": "skidmore-college",
+  "status": "published",
+  "name": {
+    "ru": "Skidmore College: помощь при подаче на первый курс",
+    "orig": "Skidmore College"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Принятым студентам, которые вовремя подали заявку, закрывают рассчитанную вузом нужду. Это не обещание оплатить все расходы грантом."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students who are applying for financial aid must indicate that intention on the admission application"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полнота покрытия относится к рассчитанной вузом нужде и только к заявкам на помощь, поданным в срок.",
+      "evidence": "Skidmore commits to meeting the full demonstrated financial need of our admitted students who complete the financial aid application on-time"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отметь помощь в заявке. Если поступишь и начнёшь учёбу без неё, получить её позже не получится.",
+      "evidence": "If an international student is admitted and enrolls without financial aid, they cannot apply for financial aid in future years"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Пакеты могут включать не только гранты, но и заработок или заём. Проверь состав своего предложения.",
+      "evidence": "combination of grants, loans, and student employment"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.skidmore.edu/financial-aid/faq.php",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Skidmore College"
+    }
+  },
+  "source": {
+    "url": "https://www.skidmore.edu/financial-aid/faq.php",
+    "pages": [
+      {
+        "url": "https://www.skidmore.edu/financial-aid/faq.php",
+        "contentHash": "sha256:abee6ffa54d2095fe891819534a4eef70013dd7dfc397c84ac1101bc0b8b02e3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
+    "schoolYears": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
+    "age": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
+    "gpa": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
+    "language": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "university-of-rochester",
+  "status": "published",
+  "name": {
+    "ru": "University of Rochester: помощь по доходу семьи, кроме Eastman",
+    "orig": "University of Rochester"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Если тебя примут, вуз покроет разницу между своим расчётом расходов и вкладом семьи. Потребность в помощи влияет на приём. У музыкальной школы Eastman отдельные правила."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "full demonstrated need of all admitted students regardless of citizenship"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Secondary school transcript"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При отборе иностранцев вуз учитывает, нужна ли им помощь.",
+      "evidence": "Financial need is a contributing factor, however, for international applicants"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если не можешь оплатить обучение без помощи университета, заполни CSS Profile.",
+      "evidence": "without need-based aid or sponsorship from the University, you must submit the CSS Profile"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Этот путь не относится к бакалавриату музыки в Eastman: туда подают отдельно.",
+      "evidence": "for a bachelor of music degree, you must apply directly through the Eastman School of Music application"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admissions.rochester.edu/applying/international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Rochester"
+    }
+  },
+  "source": {
+    "url": "https://admissions.rochester.edu/applying/international-students/",
+    "pages": [
+      {
+        "url": "https://admissions.rochester.edu/applying/international-students/",
+        "contentHash": "sha256:7a7b0f4fca95e78dd25f36ee5447d10d10e525f00bef32a4c4923d161690917c"
+      },
+      {
+        "url": "https://www.esm.rochester.edu/financialaid/prospective/",
+        "contentHash": "sha256:3a69df5f82ee57fec055e30ff3726b4ed54bea32596964375df00d439f5befe6"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:6c99419cacfebb024a85e2b3aa0f04228184a0bb91c7608aae40254189a33161",
+    "age": "sha256:6c99419cacfebb024a85e2b3aa0f04228184a0bb91c7608aae40254189a33161",
+    "gpa": "sha256:6c99419cacfebb024a85e2b3aa0f04228184a0bb91c7608aae40254189a33161",
+    "language": "sha256:6c99419cacfebb024a85e2b3aa0f04228184a0bb91c7608aae40254189a33161"
+  }
+}

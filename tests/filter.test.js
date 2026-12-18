@@ -156,8 +156,15 @@ test('неизвестный код страны показывается как
 // имя — в списке страна выглядела бы кодом «BR».
 test('для каждой страны из данных есть русское название', () => {
   const { programs } = JSON.parse(readFileSync(new URL('../data/index.json', import.meta.url), 'utf8'));
-  const missing = [...new Set(programs.map((p) => p.hostCountry))].filter((code) => !COUNTRY_RU[code]);
+  const missing = [...new Set(programs.map((p) => p.hostCountry))].filter((code) => code !== null && !COUNTRY_RU[code]);
   assert.deepEqual(missing, []);
+});
+
+test('выездная стипендия без заданной страны видна в каталоге, но не среди программ в Узбекистане', () => {
+  const outbound = { title: 'Эл-юрт умиди', country: null, bucket: 'check', kind: 'government' };
+  const search = { ...none, query: 'Эл-юрт умиди' };
+  assert.equal(matchesFilter(outbound, search), true);
+  assert.equal(matchesFilter(outbound, { ...search, country: 'UZ' }), false);
 });
 
 test('длинные группы режутся страницами, а поиск показывает всё найденное', async () => {

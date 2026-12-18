@@ -1,0 +1,131 @@
+{
+  "id": "study-in-iraq",
+  "name": {
+    "ru": "Государственная программа Study in Iraq: полный грант",
+    "orig": "Study in Iraq (Full Scholarship)"
+  },
+  "hostCountry": "IQ",
+  "kind": "government",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Полная категория покрывает плату за обучение и жильё. Это не частичная категория, которая покрывает лишь часть платы за учёбу. Перелёт, питание, визовые расходы и выплаты на жизнь в этом пакете не указаны. Окно следующего набора не подтверждено."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "aims to attract students from all countries to study in Iraqi universities"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "to complete their undergraduate or postgraduate studies"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "offering accredited academic programs in Arabic and English across various disciplines"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "ru": "Это государственный конкурс для иностранных абитуриентов. В форме гражданства есть Казахстан, Кыргызстан, Таджикистан, Туркменистан и Узбекистан. Полный грант зависит от отбора и мест, а не от выбора страны в анкете.",
+      "evidence": "aims to attract students from all countries to study in Iraqi universities",
+      "field": "citizenship",
+      "kind": "note"
+    },
+    {
+      "ru": "Полные и частичные гранты есть на бакалавриате. Смотри, какие вузы и направления предлагают именно полный вариант в новом наборе.",
+      "evidence": "free and half-free scholarships in all disciplines and for all stages (Bachelor's, Master's, PhD) at Iraqi universities.",
+      "field": null,
+      "kind": "note"
+    },
+    {
+      "ru": "Выбери категорию منحة: пакет покрывает обучение и жильё. Питание, перелёт и визовые расходы в описании полного гранта не названы.",
+      "evidence": "وتشمل تغطية تكاليف الدراسة والسكن.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Не перепутай с منح نصف مجانية: это частичная оплата, не полный грант.",
+      "evidence": "تمثل فرصًا للطلاب الأجانب للحصول على دعم مالي يغطي نصف تكاليف الدراسة.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "Язык зависит от направления. Например, Багдадский университет указывает программы на арабском и на английском. Проверь язык, порог и признание аттестата у конкретного вуза.",
+      "evidence": "offering accredited academic programs in Arabic and English across various disciplines",
+      "field": "language",
+      "kind": "must"
+    },
+    {
+      "ru": "Следи за официальным порталом Study in Iraq. Когда откроется следующий набор, выбери вуз и полную категорию, а не частичную.",
+      "evidence": "When filling out the application form, please select \"University of Mosul\" among the available options.",
+      "field": null,
+      "kind": "steps"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyiniraq.scrd-gate.gov.iq/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Одна государственная программа. Список вузов и мест полной категории уточняй на портале при открытии следующего набора."
+    }
+  },
+  "source": {
+    "url": "https://studyiniraq.scrd-gate.gov.iq/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://studyiniraq.scrd-gate.gov.iq/",
+        "contentHash": "sha256:bc7566a3b6ff343d2a163d94f7b60d453a87534f0b4b961c0cf194b0f069fa24"
+      },
+      {
+        "url": "https://studyiniraq.scrd-gate.gov.iq/Information?id=containTitle1",
+        "contentHash": "sha256:06466f98dd9780a27e06777177b356745ff8f4baffab748b081e2e7548ff3775"
+      },
+      {
+        "url": "https://studyiniraq.scrd-gate.gov.iq/RegisterationPage",
+        "contentHash": "sha256:a5271f7ee9fec2e38daa8373908506423e38e7fb98256309335b3b1a96307e31"
+      },
+      {
+        "url": "https://uomosul.edu.iq/en/blog/2025/05/06/important-announcement-for-arab-and-foreign-students/",
+        "contentHash": "sha256:adf0b721f537ccbb9e45db51ad8cb658f5928f7e868de4ca4cab4a8472675f8e"
+      },
+      {
+        "url": "https://en.uobaghdad.edu.iq/?p=50440",
+        "contentHash": "sha256:c130f51258d1a9caa98f42503a45f1b1566e74d2fe435de3491e31f0008badc0"
+      },
+      {
+        "url": "https://en.uobaghdad.edu.iq/?p=54453",
+        "contentHash": "sha256:f8d1647f79a54fe76326bdadd1a4a309a8b20986ab6264c6e5ac5d717c4cde4d"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:3de22fefc8129fd4af3e1abb132b4b81f1d51f084a9fd1788a3bae6d589c6b36",
+    "schoolYears": "sha256:3de22fefc8129fd4af3e1abb132b4b81f1d51f084a9fd1788a3bae6d589c6b36",
+    "age": "sha256:3de22fefc8129fd4af3e1abb132b4b81f1d51f084a9fd1788a3bae6d589c6b36",
+    "gpa": "sha256:3de22fefc8129fd4af3e1abb132b4b81f1d51f084a9fd1788a3bae6d589c6b36"
+  },
+  "status": "published"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "colorado-college",
+  "status": "published",
+  "name": {
+    "ru": "Colorado College: помощь иностранцам на бакалавриате",
+    "orig": "Colorado College"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Колледж покрывает нужду принятых студентов по своему расчёту. Чтобы претендовать на помощь, отметь её при поступлении, даже если твоя школа не входит в сеть UWC."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "If you don't attend a UWC and are applying for financial aid"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Secondary School Report and high school transcript"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Каждый год нужду пересчитывают с учётом ожидаемого вклада семьи.",
+      "evidence": "\"Need\" is calculated annually by subtracting a student's expected family contribution"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Колледж закрывает рассчитанную нужду принятого студента.",
+      "evidence": "meets the full demonstrated need of every student"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если твоя школа не входит в UWC, можешь подать CSS Profile или внутреннюю форму ISFAA через кабинет.",
+      "evidence": "either the CSS Profile (and pay any College Board-assessed fees) or the Colorado College ISFAA"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Попроси помощь сразу при поступлении.",
+      "evidence": "You must apply for financial aid at the time of applying"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За заявку на поступление Colorado College не берёт сбор. Это не отменяет возможные расходы на тесты и CSS Profile.",
+      "evidence": "There is no fee to apply to Colorado College.",
+      "fee": {
+        "amount": 0,
+        "currency": null,
+        "unconditional": true,
+        "evidence": "There is no fee to apply to Colorado College.",
+        "source": {
+          "url": "https://www.coloradocollege.edu/admission/apply/international-students.html",
+          "contentHash": "sha256:c4fb62bbea1531f00ac05a4b5ae6a5ddb28540941b23bae0156c4ba61d7fc4c1",
+          "lastVerified": "2026-12-18"
+        }
+      }
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.coloradocollege.edu/admission/apply/international-students.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Colorado College"
+    }
+  },
+  "source": {
+    "url": "https://www.coloradocollege.edu/admission/apply/international-students.html",
+    "pages": [
+      {
+        "url": "https://www.coloradocollege.edu/admission/apply/international-students.html",
+        "contentHash": "sha256:c4fb62bbea1531f00ac05a4b5ae6a5ddb28540941b23bae0156c4ba61d7fc4c1"
+      },
+      {
+        "url": "https://www.coloradocollege.edu/offices/sfs/funding_guide/",
+        "contentHash": "sha256:9ec08dd8662153813265f1c34ccae64dff5df428112d24b08f1d5238a631286f"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:0914fdb38faa7de075461bdaae7d7f4ad23c2332d11eb1ad1e0a40b07cbf5706",
+    "age": "sha256:0914fdb38faa7de075461bdaae7d7f4ad23c2332d11eb1ad1e0a40b07cbf5706",
+    "gpa": "sha256:0914fdb38faa7de075461bdaae7d7f4ad23c2332d11eb1ad1e0a40b07cbf5706",
+    "language": "sha256:0914fdb38faa7de075461bdaae7d7f4ad23c2332d11eb1ad1e0a40b07cbf5706"
+  }
+}

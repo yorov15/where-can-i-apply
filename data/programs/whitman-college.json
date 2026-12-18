@@ -1,0 +1,100 @@
+{
+  "id": "whitman-college",
+  "status": "published",
+  "name": {
+    "ru": "Whitman College: помощь иностранцам за пределами США",
+    "orig": "Whitman College"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Укажи в собственной форме колледжа вклад семьи. Его вычтут из расчётных расходов, включая питание, жильё, книги и страховку. Размер нужды влияет на приём."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "meets 100% of demonstrated need for international students from outside the U.S."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Расчёт включает обучение, жильё, питание, книги, сопутствующие расходы и страховку.",
+      "evidence": "the total cost of attendance includes tuition, food and housing, books, incidentals, and health insurance"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заполни WISFAA: укажи, сколько семья может внести в долларах США.",
+      "evidence": "Whitman International Student Financial Aid Application (WISFAA) , which asks international students to indicate the amount in U.S. Dollars"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В WISFAA можно запросить оплату перелёта в одну сторону и/или сбора SEVIS. Она не гарантирована.",
+      "evidence": "you may request financial assistance to cover the cost of a one-way flight to Whitman and/or the cost of SEVIS fees"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Размер запрошенной помощи влияет на отбор.",
+      "evidence": "Whitman is highly need-aware for international students"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.whitman.edu/admission-and-aid/financial-aid-and-costs/international-and-daca-students",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Whitman College"
+    }
+  },
+  "source": {
+    "url": "https://www.whitman.edu/admission-and-aid/financial-aid-and-costs/international-and-daca-students",
+    "pages": [
+      {
+        "url": "https://www.whitman.edu/admission-and-aid/financial-aid-and-costs/international-and-daca-students",
+        "contentHash": "sha256:009fbccbec77737dc1a41de343abfa3c7c8f3bbd22f861d096f007b48076dc3f"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:fc44f196dd75c10ed8cec8d6641c921be9c8e9e939f682d2189efb191fb30cdb",
+    "schoolYears": "sha256:fc44f196dd75c10ed8cec8d6641c921be9c8e9e939f682d2189efb191fb30cdb",
+    "age": "sha256:fc44f196dd75c10ed8cec8d6641c921be9c8e9e939f682d2189efb191fb30cdb",
+    "gpa": "sha256:fc44f196dd75c10ed8cec8d6641c921be9c8e9e939f682d2189efb191fb30cdb",
+    "language": "sha256:fc44f196dd75c10ed8cec8d6641c921be9c8e9e939f682d2189efb191fb30cdb"
+  }
+}

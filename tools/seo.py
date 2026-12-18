@@ -175,7 +175,9 @@ def source_urls(program):
 def program_facts_card(program, country, today):
     closes = open_deadline(program, today)
     deadline = f'<time datetime="{closes}">{ru_date(closes)}</time>' if closes else "уточняется"
-    facts = [("Страна", esc(country)), ("Деньги", coverage_label(program)), ("Подать до", deadline)]
+    facts = [("Деньги", coverage_label(program)), ("Подать до", deadline)]
+    if country:
+        facts.insert(0, ("Страна", esc(country)))
     return '<dl class="facts">' + ''.join(f'<div><dt>{name}</dt><dd>{value}</dd></div>' for name, value in facts) + '</dl>'
 
 
@@ -228,14 +230,16 @@ def catalog_html(programs, countries, country_pages=(), topic_pages=()):
     groups = defaultdict(list)
     for program in programs:
         groups[program.get("hostCountry") or "other"].append(program)
-    ordered = sorted(groups, key=lambda code: countries.get(code, code))
+    def group_name(code):
+        return "Без фиксированной страны" if code == "other" else countries.get(code, code)
+    ordered = sorted(groups, key=lambda code: (code == "other", group_name(code)))
     body = '<h1>Университеты и стипендии за рубежом</h1><p class="intro">Программы для поступления после школы: условия, документы, финансирование и официальные источники. Каталог открыт без анкеты и регистрации.</p>'
     body += f'<p class="meta">Программ в каталоге: {len(programs)}. Соответствие требованиям зависит от твоей анкеты.</p><p><a class="primary" href="../#profile">Проверить, куда могу подать</a></p>'
     if topic_pages:
         body += '<nav class="chips" aria-label="Подборки">' + ''.join(f'<a href="../{esc(topic_path(slug))}">{esc(TOPICS[slug]["short"])}</a>' for slug in topic_pages) + '</nav>'
-    body += '<nav class="country-grid" aria-label="Страны">' + ''.join(f'<a href="#country-{esc(code)}"><span>{esc(countries.get(code, code))}</span><b>{len(groups[code])}</b></a>' for code in ordered) + '</nav>'
+    body += '<nav class="country-grid" aria-label="Страны">' + ''.join(f'<a href="#country-{esc(code)}"><span>{esc(group_name(code))}</span><b>{len(groups[code])}</b></a>' for code in ordered) + '</nav>'
     for code in ordered:
-        body += f'<section id="country-{esc(code)}"><h2>{esc(countries.get(code, code))}</h2>'
+        body += f'<section id="country-{esc(code)}"><h2>{esc(group_name(code))}</h2>'
         if code in country_pages:
             body += f'<p><a href="../{esc(country_path(code))}">Учёба {esc(LOCATIVE[code])}: сроки и финансирование</a></p>'
         body += '<ul class="program-list">'

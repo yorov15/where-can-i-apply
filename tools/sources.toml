@@ -1128,6 +1128,94 @@ approvedAt = "2026-09-12"
 # текст снят браузером и лежит в manual/. Плата за это — слежение: пока
 # файлы не пересохранены, tools.check видит прежний текст и об
 # изменениях на сайте не скажет. Перечитывать вручную раз в цикл.
+[connecticut-college]
+name = "Connecticut College"
+urls = [
+  "https://www.conncoll.edu/admission/international-applicants/faq/",
+  "https://www.conncoll.edu/admission/international-applicants/international-student-costs/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[university-of-rochester]
+name = "University of Rochester"
+urls = [
+  "https://admissions.rochester.edu/applying/international-students/",
+  "https://www.esm.rochester.edu/financialaid/prospective/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[skidmore-college]
+name = "Skidmore College"
+urls = [
+  "https://www.skidmore.edu/financial-aid/faq.php",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[trinity-college-hartford]
+name = "Trinity College (Hartford, Connecticut)"
+urls = [
+  "https://www.trincoll.edu/admissions/finaid/international-students/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[whitman-college]
+name = "Whitman College"
+urls = [
+  "https://www.whitman.edu/admission-and-aid/financial-aid-and-costs/international-and-daca-students",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[rhodes-college]
+name = "Rhodes College"
+urls = [
+  "https://www.rhodes.edu/admission-aid/international-student-admission/international-student-financial-aid",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[union-college-ny]
+name = "Union College (Schenectady, New York)"
+urls = [
+  "https://www.union.edu/admissions/apply/international",
+  "https://www.union.edu/admissions/admissions-review",
+  "https://www.union.edu/admissions/finaid",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[colorado-college]
+name = "Colorado College"
+urls = [
+  "https://www.coloradocollege.edu/admission/apply/international-students.html",
+  "https://www.coloradocollege.edu/offices/sfs/funding_guide/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[pitzer-college]
+name = "Pitzer College"
+urls = [
+  "https://www.pitzer.edu/admission-aid/how-apply/international-applicants",
+  "https://www.pitzer.edu/admission-aid/financial-aid-information",
+  "https://www.pitzer.edu/offices/financial-aid/apply-aid",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[thomas-aquinas-college]
+name = "Thomas Aquinas College"
+urls = [
+  "https://www.thomasaquinas.edu/financialaid/how-apply-financial-aid/international-students",
+  "https://www.thomasaquinas.edu/admissions",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
 [amherst-college]
 name = "Amherst College — need-blind financial aid for international students"
 files = [
@@ -3179,6 +3267,15 @@ urls = [
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
+
+[scuola-normale-pisa]
+name = "Scuola Normale Superiore, Pisa"
+urls = [
+  "https://www.sns.it/it/concorso-ordinario",
+  "https://www.sns.it/sites/default/files/2026-06/bando_sns_2026_27_rettificato.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 [aalto-finland]
 name = "Aalto University (Финляндия): англоязычный бакалавриат"
@@ -6535,4 +6632,57 @@ urls = [
 approvedBy = "human"
 approvedAt = "2026-12-01"
 
+# Доверенные официальные источники: государственная помощь Индонезии.
 
+[indonesia-knb]
+name = "Kemitraan Negara Berkembang (KNB) Scholarship"
+urls = [
+  "https://admissions.ugm.ac.id/v26/international-applicants-foreign/non-degree/scholarship/",
+  "https://www.its.ac.id/international/wp-content/uploads/sites/66/2026/02/KNB-Scholarship-Guidelines-2026-30012026update.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[indonesia-tias]
+name = "The Indonesian AID Scholarship (TIAS)"
+urls = [
+  "https://tias.kemenkeu.go.id/landing/",
+  "https://tias.kemenkeu.go.id/api/public/resources/booklet",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+# Региональный конкурс при Синьцзянском университете, отдельный от CSC.
+[xinjiang-government-scholarship]
+name = "People’s Government of Xinjiang Uygur Autonomous Region Scholarship for International Students from Neighboring Countries"
+urls = [
+  "https://gjjl.xju.edu.cn/info/1015/2564.htm",
+  "https://gjjl.xju.edu.cn/info/1014/2499.htm",
+  "https://gjjl.xju.edu.cn/info/1015/2612.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+# Правительственная программа Ирака: учитывается только полная категория.
+[study-in-iraq]
+name = "Study in Iraq (Full Scholarship)"
+urls = [
+  "https://studyiniraq.scrd-gate.gov.iq/",
+  "https://studyiniraq.scrd-gate.gov.iq/Information?id=containTitle1",
+  "https://studyiniraq.scrd-gate.gov.iq/RegisterationPage",
+  "https://uomosul.edu.iq/en/blog/2025/05/06/important-announcement-for-arab-and-foreign-students/",
+  "https://en.uobaghdad.edu.iq/?p=50440",
+  "https://en.uobaghdad.edu.iq/?p=54453",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+# Действующее положение фонда при Президенте Узбекистана: ПФ-77, приложение 3.
+[el-yurt-umidi]
+name = "El-yurt umidi"
+urls = [
+  "https://lex.uz/uz/docs/-7520218",
+  "https://president.uz/ru/lists/view/8111",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"

@@ -111,6 +111,15 @@ class CountryTopicPagesTest(unittest.TestCase):
         self.assertEqual(urls[ORIGIN+'/countries/cn.html'],'2026-09-03')
         self.assertIn('href="../countries/cn.html"',(root/'programs/index.html').read_text(encoding='utf-8'))
 
+    def test_outbound_scholarship_has_no_country_tag_or_country_listing(self):
+        p=make('outbound',None,kind='government')
+        root=self.build([p]+[make(f'uz-{i}','UZ') for i in range(3)])
+        catalog=(root/'programs/index.html').read_text(encoding='utf-8')
+        self.assertIn('<section id="country-other"><h2>Без фиксированной страны</h2>',catalog)
+        self.assertIn('href="outbound.html"',catalog.split('<section id="country-other">',1)[1])
+        self.assertNotIn('<dt>Страна</dt>',(root/'programs/outbound.html').read_text(encoding='utf-8'))
+        self.assertNotIn('outbound.html',(root/'countries/uz.html').read_text(encoding='utf-8'))
+
     def test_past_confirmed_deadline_leaves_deadline_page(self):
         past=make('past','CN',deadline={'closes':'2026-11-01','confidence':'confirmed'})
         soon=make('soon','CN',deadline={'closes':'2026-12-01','confidence':'confirmed'})

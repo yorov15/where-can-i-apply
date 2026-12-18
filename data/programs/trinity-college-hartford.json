@@ -1,0 +1,94 @@
+{
+  "id": "trinity-college-hartford",
+  "status": "published",
+  "name": {
+    "ru": "Trinity College в Хартфорде: помощь по доходу семьи",
+    "orig": "Trinity College (Hartford, Connecticut)"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Иностранцам после зачисления колледж закрывает рассчитанную им нужду. Ответ зависит от финансов семьи; это не фиксированная стипендия."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International Students Applying for Aid"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Колледж обещает принятым покрытие рассчитанной нужды.",
+      "evidence": "If you are admitted to Trinity, we will meet your full, demonstrated need"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отметь в заявке, что тебе нужна помощь.",
+      "evidence": "Indicate your intention to apply for financial aid on your admissions application"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заполни CSS Profile: по нему колледж рассчитывает помощь семьи.",
+      "evidence": "The CSS Profile enables our office to calculate a family's demonstrated level of need"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.trincoll.edu/admissions/finaid/international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Trinity College (Hartford, Connecticut)"
+    }
+  },
+  "source": {
+    "url": "https://www.trincoll.edu/admissions/finaid/international-students/",
+    "pages": [
+      {
+        "url": "https://www.trincoll.edu/admissions/finaid/international-students/",
+        "contentHash": "sha256:b0e96f43781da94db576e69812b1e62343a2a8ad171583a51a3dfa852cda3d53"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3eef23c3d2d2ae59193b459cf48b0273f542426e07dc7b14683570d89855aed3",
+    "schoolYears": "sha256:3eef23c3d2d2ae59193b459cf48b0273f542426e07dc7b14683570d89855aed3",
+    "age": "sha256:3eef23c3d2d2ae59193b459cf48b0273f542426e07dc7b14683570d89855aed3",
+    "gpa": "sha256:3eef23c3d2d2ae59193b459cf48b0273f542426e07dc7b14683570d89855aed3",
+    "language": "sha256:3eef23c3d2d2ae59193b459cf48b0273f542426e07dc7b14683570d89855aed3"
+  }
+}

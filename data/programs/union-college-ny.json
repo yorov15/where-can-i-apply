@@ -1,0 +1,104 @@
+{
+  "id": "union-college-ny",
+  "status": "published",
+  "name": {
+    "ru": "Union College в штате Нью-Йорк: помощь по доходу семьи",
+    "orig": "Union College (Schenectady, New York)"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Колледж закрывает рассчитанную нужду зачисленным, которые вовремя сдали все документы для помощи. Запрошенная сумма влияет на отбор."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "first-year international students (any applicant who is not a U.S. citizen or permanent resident)"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Official Secondary School Transcripts/Exam Scores"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Чтобы вуз покрыл рассчитанную нужду, сдай все документы на помощь к опубликованным срокам.",
+      "evidence": "We meet the full demonstrated financial need of admitted students who submit all financial aid materials by published deadlines"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Запрошенная помощь может повлиять на решение о зачислении.",
+      "evidence": "Admission to Union is need-aware"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "При подаче заявки, не после зачисления, сдай Certification of Finances.",
+      "evidence": "All international applicants are required to submit the Certification of Finances"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.union.edu/admissions/apply/international",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Union College (Schenectady, New York)"
+    }
+  },
+  "source": {
+    "url": "https://www.union.edu/admissions/apply/international",
+    "pages": [
+      {
+        "url": "https://www.union.edu/admissions/apply/international",
+        "contentHash": "sha256:1852f53cbc1598d9f920a75f40d980f75d996ed55ff859b6a76e1db4852cadc7"
+      },
+      {
+        "url": "https://www.union.edu/admissions/admissions-review",
+        "contentHash": "sha256:af52426362cba925d31f29abfe1fd4343ed9a6e8e8f66669c4a735f5f501f7a4"
+      },
+      {
+        "url": "https://www.union.edu/admissions/finaid",
+        "contentHash": "sha256:63780cf26e083fd6ba1419133a468eb2ee4aa8f1bb89a7132d8055679cd34c41"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:798f48e7c7067b90fb1ebb4e9653662f53c3ff018f6a8caf90adeaca772f1133",
+    "age": "sha256:798f48e7c7067b90fb1ebb4e9653662f53c3ff018f6a8caf90adeaca772f1133",
+    "gpa": "sha256:798f48e7c7067b90fb1ebb4e9653662f53c3ff018f6a8caf90adeaca772f1133",
+    "language": "sha256:798f48e7c7067b90fb1ebb4e9653662f53c3ff018f6a8caf90adeaca772f1133"
+  }
+}

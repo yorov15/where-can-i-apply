@@ -1,0 +1,98 @@
+{
+  "id": "connecticut-college",
+  "status": "published",
+  "name": {
+    "ru": "Connecticut College: помощь по доходу семьи",
+    "orig": "Connecticut College"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": false,
+    "note": {
+      "ru": "Колледж вычитает посильный вклад семьи. В зависимости от нужды пакет может покрыть учёбу и жильё. Поездку и личные расходы оплачивает студент."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "meets demonstrated need for all admitted students regardless of citizenship"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В зависимости от нужды пакет может покрыть учёбу, сборы, общежитие, питание, книги и страховку.",
+      "evidence": "financial aid packages may cover the full cost of tuition, fees, housing, food, books, supplies, and health insurance"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Заложи деньги на дорогу и личные расходы.",
+      "evidence": "all international students are expected to fund transportation costs and personal expenses"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "При подаче заполни форму о финансовой поддержке. Для помощи нужен также CSS Profile.",
+      "evidence": "must complete the CSS/Financial Aid Profile. All international students, whether applying for financial assistance or not, must submit the Verification of Financial Support"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.conncoll.edu/admission/international-applicants/faq/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Connecticut College"
+    }
+  },
+  "source": {
+    "url": "https://www.conncoll.edu/admission/international-applicants/faq/",
+    "pages": [
+      {
+        "url": "https://www.conncoll.edu/admission/international-applicants/faq/",
+        "contentHash": "sha256:ce161a965c0ab458c855d1d87bf2d0db75b4312777cc29797c36d49468bb3ffb"
+      },
+      {
+        "url": "https://www.conncoll.edu/admission/international-applicants/international-student-costs/",
+        "contentHash": "sha256:32eb2d2e8310ac773e77c6585a09c9a293f9c16250d2eecfdabc6ba3efd68ffd"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:56146b42867927388e2458f0042bbcf12457b4b050ba156accf063ba02029734",
+    "schoolYears": "sha256:56146b42867927388e2458f0042bbcf12457b4b050ba156accf063ba02029734",
+    "age": "sha256:56146b42867927388e2458f0042bbcf12457b4b050ba156accf063ba02029734",
+    "gpa": "sha256:56146b42867927388e2458f0042bbcf12457b4b050ba156accf063ba02029734",
+    "language": "sha256:56146b42867927388e2458f0042bbcf12457b4b050ba156accf063ba02029734"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "pitzer-college",
+  "status": "published",
+  "name": {
+    "ru": "Pitzer College: помощь по доходу семьи",
+    "orig": "Pitzer College"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Колледж покрывает рассчитанную нужду принятым студентам. Сначала выбери Yes на вопрос о помощи в Common Application, затем подай PIFAA. После No запросить помощь позже нельзя."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Pitzer International Financial Aid Application (PIFAA) for need-based financial aid"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Are you a current high school student? Or did you recently graduate but have not enrolled at another college?"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Колледж покрывает 100% рассчитанной нужды каждого принятого студента.",
+      "evidence": "we meet 100% of demonstrated financial need for every admitted student"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В Common Application сначала ответь Yes на вопрос о помощи. После No подать на неё нельзя всё время учёбы в Pitzer.",
+      "evidence": "not eligible to apply for financial aid at any time during their enrollment at Pitzer"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "После отправки Common Application заполни PIFAA. Для иностранцев это не FAFSA и не CSS Profile.",
+      "evidence": "Complete our Pitzer International Financial Aid Application (PIFAA) for need-based financial aid. Please do not fill out the CSS Profile or FAFSA"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "После зачисления понадобится декларация о финансовой ответственности.",
+      "evidence": "Admitted international students must submit a statement of financial responsibility"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.pitzer.edu/admission-aid/how-apply/international-applicants",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Pitzer College"
+    }
+  },
+  "source": {
+    "url": "https://www.pitzer.edu/admission-aid/how-apply/international-applicants",
+    "pages": [
+      {
+        "url": "https://www.pitzer.edu/admission-aid/how-apply/international-applicants",
+        "contentHash": "sha256:49ef8a06b1d782ee205b77c8ebde7e0af4f187f1b58a8a78d5c72461dcce3d06"
+      },
+      {
+        "url": "https://www.pitzer.edu/admission-aid/financial-aid-information",
+        "contentHash": "sha256:fcf4c8623da716978c18bde93d92872354a6232b0617aca0f8f1d3dece5d53ea"
+      },
+      {
+        "url": "https://www.pitzer.edu/offices/financial-aid/apply-aid",
+        "contentHash": "sha256:3ec81051e7de69b37a28eb455572cfdd3777a52071c4739fb6dee061ba99407a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:6b4016edb8a401091e800408545f26a99c8f1a81ac333c6b3ec6c28175a3c414",
+    "schoolYears": "sha256:6b4016edb8a401091e800408545f26a99c8f1a81ac333c6b3ec6c28175a3c414",
+    "age": "sha256:6b4016edb8a401091e800408545f26a99c8f1a81ac333c6b3ec6c28175a3c414",
+    "gpa": "sha256:6b4016edb8a401091e800408545f26a99c8f1a81ac333c6b3ec6c28175a3c414",
+    "language": "sha256:6b4016edb8a401091e800408545f26a99c8f1a81ac333c6b3ec6c28175a3c414"
+  }
+}

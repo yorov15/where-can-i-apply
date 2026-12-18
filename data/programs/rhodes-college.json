@@ -1,0 +1,94 @@
+{
+  "id": "rhodes-college",
+  "status": "published",
+  "name": {
+    "ru": "Rhodes College: помощь иностранцам на студенческой визе",
+    "orig": "Rhodes College"
+  },
+  "hostCountry": "US",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": false,
+    "note": {
+      "ru": "Пакет для принятого студента на визе может сочетать стипендию, помощь колледжа и работу. Из расчёта исключены, в частности, дорога, учебники и жильё на каникулах."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Rhodes meets demonstrated need for admitted international students on student visas"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "Проверенные страницы для поступающих на бакалавриат не задают конкретного календарного года окончания школы. Это не проверка эквивалентности аттестата."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Помощь может включать заработок студента. Колледж учитывает нужду при отборе.",
+      "evidence": "institutional financial aid, and work study. Our international admission process is need-aware"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Самостоятельно оплати дорогу, учебники, SEVIS, личные расходы и жильё во время зимних и летних каникул.",
+      "evidence": "does not include transportation, textbooks, SEVIS fees, housing costs during winter or summer breaks, and other personal expenses"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заполни бесплатную форму Rhodes Non-Citizen Financial Supplement в кабинете колледжа после Common Application.",
+      "evidence": "Rhodes Non-Citizen Financial Supplement, a free form available in their Rhodes portal after they submit the Common Application"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.rhodes.edu/admission-aid/international-student-admission/international-student-financial-aid",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Rhodes College"
+    }
+  },
+  "source": {
+    "url": "https://www.rhodes.edu/admission-aid/international-student-admission/international-student-financial-aid",
+    "pages": [
+      {
+        "url": "https://www.rhodes.edu/admission-aid/international-student-admission/international-student-financial-aid",
+        "contentHash": "sha256:0f30f998d323d059daf5440174ee2ae45ab2c258156b581c52d0ef4e503a74c7"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:8075716d51455089fe10d6b307c394b3da5f4e743eb24831b3c95d4928889fc5",
+    "schoolYears": "sha256:8075716d51455089fe10d6b307c394b3da5f4e743eb24831b3c95d4928889fc5",
+    "age": "sha256:8075716d51455089fe10d6b307c394b3da5f4e743eb24831b3c95d4928889fc5",
+    "gpa": "sha256:8075716d51455089fe10d6b307c394b3da5f4e743eb24831b3c95d4928889fc5",
+    "language": "sha256:8075716d51455089fe10d6b307c394b3da5f4e743eb24831b3c95d4928889fc5"
+  }
+}
