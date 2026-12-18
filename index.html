@@ -15,6 +15,8 @@
 <title>Nerio — поступление за границу и стипендии</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
+<link rel="preload" href="css/style.css" as="style" fetchpriority="high">
+<link rel="preload" href="css/landing.css" as="style" fetchpriority="high">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script src="js/early.js"></script>
 <script src="js/theme.js"></script>
@@ -89,7 +91,6 @@
 <link rel="modulepreload" href="js/today/parent-report.js">
 <link rel="modulepreload" href="js/application/essay.js">
 <link rel="modulepreload" href="js/application/application-notes.js">
-<link rel="modulepreload" href="js/application/application-notes-view.js">
 <link rel="modulepreload" href="js/portfolio/portfolio.js">
 <link rel="modulepreload" href="js/portfolio/portfolio-view.js">
 <link rel="modulepreload" href="js/materials/portfolio-plan.js">
@@ -103,7 +104,6 @@
 <link rel="modulepreload" href="js/application/application.js">
 <link rel="modulepreload" href="js/application/application-view.js">
 <link rel="modulepreload" href="js/application/interview.js">
-<link rel="modulepreload" href="js/application/interview-view.js">
 <link rel="modulepreload" href="js/application/recommenders.js">
 <link rel="modulepreload" href="js/application/recommenders-view.js">
 <link rel="modulepreload" href="js/application/brag-sheet.js">
@@ -153,11 +153,11 @@
     <a class="tab" data-tab="nero" href="#nero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Nero</a>
   </nav>
 <main id="main" data-week-content tabindex="-1" inert>
-<section id="landing" class="landing" aria-label="О сервисе">
+<section id="landing" class="landing" aria-label="О Nerio">
   <div class="land-hero">
     <div class="land-pitch">
-      <h2>Узнай, куда за границу ты можешь подать документы</h2>
-      <p data-landing-line>Университеты и стипендии за границей. Условия и сроки взяты с официальных сайтов программ.</p>
+      <h2>Узнай, куда можешь подать документы за границей</h2>
+      <p data-landing-line>Найди университеты и стипендии за границей. Сверь условия и сроки по официальным источникам.</p>
       <div class="land-actions">
         <a class="button" data-landing-cta href="#check">Узнать, куда я могу подать</a>
         <a class="button button-quiet" href="#programs">Посмотреть программы</a>
@@ -177,9 +177,9 @@
   <section class="land-part" aria-labelledby="land-how">
     <h2 id="land-how">Как составить план</h2>
     <ol class="land-route">
-      <li><b>Ответь на вопросы</b><p>Гражданство, школа, оценки, экзамены. Пять шагов, 2–3 минуты. Балл не знаешь? Пропусти.</p></li>
-      <li><b>Выбери программы</b><p>По каждой видно, проходишь ли ты, чего не хватает и до какого числа ждут заявку.</p></li>
-      <li><b>Делай по срокам</b><p>Сайт соберёт дела: экзамены, документы, эссе. План открывается и на телефоне, и на компьютере.</p></li>
+      <li><b>Ответь на вопросы</b><p>Укажи гражданство, школу, оценки и экзамены. Пять шагов займут 2–3 минуты. Не знаешь балл? Пропусти.</p></li>
+      <li><b>Выбери программы</b><p>Проверь, подходишь ли ты по условиям, чего не хватает и до какого числа ждут заявку.</p></li>
+      <li><b>Открой план</b><p>План соберёт дела по экзаменам, документам и эссе. Открой его на телефоне или компьютере.</p></li>
     </ol>
   </section>
 
@@ -192,16 +192,16 @@
   </section>
 
   <section class="land-part" aria-labelledby="land-why">
-    <h2 id="land-why">Данные, помощник и цена</h2>
+    <h2 id="land-why">Условия программ, Nero и доступ</h2>
     <dl class="land-facts">
-      <dt>Условия</dt><dd>У программы есть ссылка на официальную страницу. Чего вуз не написал, того мы не выдумываем.</dd>
-      <dt>Nero, ИИ-помощник</dt><dd>Объясняет условия простыми словами и раскладывает неделю по делам.</dd>
-      <dt>Цена</dt><dd>Бесплатно, аккаунт тоже. Каталог открыт и без аккаунта.</dd>
+      <dt>Условия</dt><dd>Открой ссылку на официальный источник в карточке. Если вуз не назвал условие, мы оставляем его неизвестным.</dd>
+      <dt>Nero, ИИ-помощник</dt><dd>Объясняет условия простыми словами. Когда разбор недели доступен, помогает разложить дела.</dd>
+      <dt>Цена</dt><dd>Nerio и аккаунт бесплатны. Каталог можно открыть без входа.</dd>
     </dl>
   </section>
 
   <section class="land-end" aria-labelledby="land-end">
-    <h2 id="land-end">Начни с анкеты: пять шагов, и список готов</h2>
+    <h2 id="land-end">Пройди пять шагов анкеты и открой список программ</h2>
     <a class="button" data-landing-cta href="#check">Узнать, куда я могу подать</a>
   </section>
 </section>
@@ -229,7 +229,8 @@
     <li><span>1.</span> Анкета</li><li><span>2.</span> Программы</li>
     <li><span>3.</span> План</li><li><span>4.</span> Неделя</li>
   </ol>
-  <a id="first-week-link" class="button button-small" href="#week" hidden>Открыть дела недели</a>
+  <p id="first-path-goal" class="route-detail" role="status" hidden></p>
+  <a id="first-week-link" class="button button-small" href="#week" aria-describedby="first-path-goal" hidden>Открыть дела недели</a>
 </aside>
 <p id="offline" class="summary-note" role="status" hidden>Нет сети. Показано то, что сохранилось на этом устройстве при прошлом заходе: сроки могли измениться, сверяй их на сайтах программ.</p>
   <header id="profile-intro" class="page-heading" hidden>
@@ -322,7 +323,7 @@
       <p class="field-error" role="alert"></p>
     </fieldset>
 
-    <fieldset class="step">
+    <fieldset class="step" id="profile-exams">
       <legend>Экзамены</legend>
       <p class="hint"><b>Пример.</b> Сдал IELTS на 6.5 — отметь IELTS и впиши 6.5. Записался, но ещё не сдавал — только отметь, балл оставь пустым: программа не отсеется, сайт покажет, какой балл нужен. Не сдавал и не собираешься — ничего не отмечай.</p>
 
@@ -440,8 +441,11 @@
           <button type="button" class="chip" data-bucket="no" aria-pressed="false"><span class="chip-glyph" aria-hidden="true">✕</span> Нельзя <span class="chip-count"></span></button>
         </div>
       </div>
+      <label for="catalog-country">Страна
+        <select id="catalog-country"><option value="">Все страны</option></select>
+      </label>
       <details class="catalog-more">
-        <summary>Страна, тип, срок и условия</summary>
+        <summary>Срок, финансирование и другие фильтры</summary>
         <label for="catalog-sort">Порядок
           <select id="catalog-sort"><option value="">Как обычно</option><option value="deadline">Сначала ближайший срок</option></select>
         </label>
@@ -452,9 +456,8 @@
         <label for="catalog-kind">Тип программы
           <select id="catalog-kind"><option value="">Все типы</option></select>
         </label>
-        <label for="catalog-country">Страна
-          <select id="catalog-country"><option value="">Все страны</option></select>
-        </label>
+      <label class="catalog-toggle" for="catalog-study-living-aid"><input type="checkbox" id="catalog-study-living-aid" aria-describedby="catalog-aid-note"> Помощь на учёбу и проживание</label>
+      <p id="catalog-aid-note" class="fineprint">Проверь, кому и сколько дают и нужно ли платить за подачу и дорогу.</p>
       <label class="catalog-toggle" for="catalog-duolingo"><input type="checkbox" id="catalog-duolingo" aria-describedby="catalog-source-note"> Принимают Duolingo</label>
       <label class="catalog-toggle" for="catalog-no-fee"><input type="checkbox" id="catalog-no-fee" aria-describedby="catalog-source-note"> Без взноса за подачу</label>
       <p id="catalog-source-note" class="fineprint">Показываем только программы, где это указано в источнике.</p>

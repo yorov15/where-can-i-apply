@@ -1,0 +1,120 @@
+{
+  "id": "trencin-materials-engineering",
+  "status": "published",
+  "name": {
+    "ru": "Университет Александра Дубчека в Тренчине: материаловедение",
+    "orig": "Materials Engineering"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На странице программы указана нулевая плата за стандартный срок очной учёбы на словацком. Жильё и дорогу этот путь не обещает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "If you are not a Union citizen, you will need to: Evidence of the highest level of educational attainment (recognition of a diploma/certificate is required).",
+      "note": "Если ты не гражданин ЕС, проверь признание школьного документа. Окончательный допуск определяет факультет."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education.",
+      "note": "Нужно полное среднее образование; с иностранным аттестатом проверь его признание."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education.",
+      "note": "Требуется документ об окончании школы. Отдельный порог по году выпуска в карточке программы не указан."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Information about teaching languages: Slovak",
+      "note": "Программа идёт на словацком. До подачи проверь, как факультет оценивает язык."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Платы за обучение нет при очной учёбе на словацком в пределах нормативного срока. Стипендия на жизнь и проезд не подтверждена.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата проверь процедуру признания; обычной копии может быть недостаточно.",
+      "evidence": "If you are not a Union citizen, you will need to: Evidence of the highest level of educational attainment (recognition of a diploma/certificate is required).",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Срок подачи на 2027/28: с 01.11.2026 по 30.04.2027.",
+      "evidence": "Apply the application for study 01.11.2026 - 30.04.2027",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Подготовь официально признанные документы об образовании, полученном за границей.",
+      "evidence": "Furthermore, the officially recognized/verified education documents obtained abroad are required.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Электронная заявка стоит 20 евро.",
+      "evidence": "E-application form: 20 €",
+      "field": null,
+      "fee": {
+        "amount": 20,
+        "currency": "EUR",
+        "evidence": "E-application form: 20 €"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-01",
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.portalvs.sk/en/studijny-program/tnuad-materialove-inzinierstvo3",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.portalvs.sk/en/studijny-program/tnuad-materialove-inzinierstvo3",
+    "pages": [
+      {
+        "url": "https://www.portalvs.sk/en/studijny-program/tnuad-materialove-inzinierstvo3",
+        "contentHash": "sha256:a52952ad6e3cf135c4a930707e838fa1ad56fc8cb6f304c34fd7175ce9852999"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:bee957b3c45a01599d40342a357d88bd3d92ed687c0e5f16683e5b8017ef51e3",
+    "age": "sha256:bee957b3c45a01599d40342a357d88bd3d92ed687c0e5f16683e5b8017ef51e3",
+    "gpa": "sha256:bee957b3c45a01599d40342a357d88bd3d92ed687c0e5f16683e5b8017ef51e3"
+  }
+}

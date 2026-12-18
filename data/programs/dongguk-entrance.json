@@ -1,0 +1,89 @@
+{
+  "id": "dongguk-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Dongguk University: скидка за корейский язык в первом семестре",
+    "orig": "Dongguk University — Scholarship for Excellence in Korean"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В первом семестре с TOPIK 3 вуз снимает 30% платы за обучение, с TOPIK 4 и выше — 50%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В первом семестре с TOPIK 3 вуз снимает 30% платы за обучение, с TOPIK 4 и выше — 50%.",
+      "evidence": "The First Semester Scholarship for excellence in Korean Those who have TOPIK level 3 30% of Tuition fee Those who have TOPIK level 4 or above 50% of Tuition fee"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.dongguk.edu/eng/page/422",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Dongguk University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.dongguk.edu/eng/page/422",
+    "pages": [
+      {
+        "url": "https://www.dongguk.edu/eng/page/422",
+        "contentHash": "sha256:1a97b27bc6af43a15ef167a6c5736258cdd98859e96913cf0d4dd8ac26bec1bc"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:3415311059c28b5050af0349343cb3c5fa5d3204d26949a445c48d538f0d8f1e",
+    "age": "sha256:3415311059c28b5050af0349343cb3c5fa5d3204d26949a445c48d538f0d8f1e",
+    "gpa": "sha256:3415311059c28b5050af0349343cb3c5fa5d3204d26949a445c48d538f0d8f1e",
+    "language": "sha256:3415311059c28b5050af0349343cb3c5fa5d3204d26949a445c48d538f0d8f1e"
+  }
+}

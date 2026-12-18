@@ -132,7 +132,7 @@
       "kind": "money"
     },
     {
-      "ru": "Прошение о нужде — через CSS Profile (код 5187) и налоговые документы в IDOC. Хотя в тексте стоит 5 февраля, в таблице для обычного тура стоит 10 февраля; документы переводят на английский, в доллары и с курсом пересчёта.",
+      "ru": "Подай CSS Profile (код 5187) и налоговые документы через IDOC до 5 февраля: это самый ранний ориентир в инструкции Emory для иностранцев. Налоговые документы переведи на английский и пересчитай суммы в доллары, указав курс.",
       "evidence": "Complete the CSS Profile before February 5th if you think you will need financial assistance at any time during your education",
       "field": null,
       "kind": "steps"
@@ -186,8 +186,26 @@
       "kind": "money"
     },
     {
-      "ru": "Сроки набора на осень 2027: ранний тур ED I — до 1 ноября, ED II и обычный тур — до 1 января 2027. Помощь просят позже: ED I — до 2 декабря, ED II — до 6 января, обычный тур — до 10 февраля.",
-      "evidence": "Regular Decision January 1 February 10 By April 1",
+      "ru": "Regular Decision: подай заявку до 1 января, решение обещают к 1 апреля. Общая таблица приёмной указывает 11 февраля для финансовой помощи, но не полагайся на эту дату: инструкция для иностранцев просит подать CSS Profile и IDOC до 5 февраля.",
+      "evidence": "Regular Decision Deadlines Application Deadline Financial Aid Deadline Notification Deadline Deposit Deadline January 1 February 11 by April 1",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "В таблице офиса финансовой помощи для иностранных абитуриентов стоит 10 февраля 2027, FAFSA не нужна. На отдельной странице для иностранцев тот же офис просит подать CSS Profile и IDOC до 5 февраля. Чтобы не опоздать, подай оба документа до 5 февраля.",
+      "evidence": "International Students February 10, 2027 Not Required April 2027",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Первый ранний тур ED I закрывается 1 ноября.",
+      "evidence": "Early Decision I Deadlines Application Deadline Financial Aid Deadline Decision Notification Deposit Deadline November 1",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "Второй ранний тур ED II закрывается 1 января.",
+      "evidence": "Application Deadline Financial Aid Deadline Decision Notification Deposit Deadline January 1 January 7",
       "field": null,
       "kind": "steps"
     },
@@ -263,13 +281,13 @@
       "kind": "documents"
     },
     {
-      "ru": "Для прошения о помощи по нужде до 5 февраля заполняют CSS Profile.",
+      "ru": "Если просишь помощь по нужде, отправь CSS Profile до 5 февраля: так указано в отдельной инструкции для иностранных абитуриентов.",
       "evidence": "Complete the CSS Profile before February 5th if you think you will need financial assistance at any time during your education",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Налоговые документы (или зарубежный эквивалент) до 5 февраля сдают в College Board IDOC.",
+      "ru": "Загрузи налоговые документы или зарубежный эквивалент в College Board IDOC до 5 февраля. Это самый ранний срок, который Emory указывает для иностранцев.",
       "evidence": "Submit your tax returns or foreign country equivalent to the College Board's Institutional Documentation (IDOC) Service before February 5",
       "field": null,
       "kind": "documents"
@@ -307,7 +325,7 @@
       },
       {
         "url": "https://studentaid.emory.edu/undergraduate/apply/new-students/index.html",
-        "contentHash": "sha256:ae692645ab0a45eb209b1a3875b892d613d3a6c7e84644d97036bafdca8081da"
+        "contentHash": "sha256:5f050d2cb971f4a981f9468482252b52b3449c0151e54a918bcd25bb75badcf5"
       },
       {
         "url": "https://apply.emory.edu/apply/requirements/exams",
@@ -318,8 +336,8 @@
         "contentHash": "sha256:5a56b891bce55ce80d3b4790be1d8382cb0e92947bbc073bf40530a47ca524da"
       },
       {
-        "url": "https://apply.web.emory.edu/apply/first-year/plans-deadlines/index.html",
-        "contentHash": "sha256:f406728f3cc78d5aed94eec73d8a19cf4f5056bc0a716ca2c166313ee30c8c48"
+        "url": "https://apply.emory.edu/apply/plans-deadlines/regular-decision",
+        "contentHash": "sha256:9cbb14e6c8f016933b6718df52aabbafe3a74759ae0501bd3476a3e54b5ebae5"
       },
       {
         "url": "https://apply.emory.edu/sites/emoryadmission/files/2026-09/Emory%20University%20-%20International%20Credential%20Recommendations%20Fall%202024.pdf",
@@ -332,6 +350,10 @@
       {
         "url": "https://apply.emory.edu/financial-aid/index.html",
         "contentHash": "sha256:d60de1b80f1fd4d92042d72d4806a712fe779e5b869c9127fd336edb44070648"
+      },
+      {
+        "url": "https://apply.emory.edu/apply/plans-deadlines/early-decision",
+        "contentHash": "sha256:a063bfa1d29f2c241bb316a3890d0ed9c4f932b138a16f7ae0cfd45ea0a26208"
       }
     ],
     "lastVerified": "2026-12-01",

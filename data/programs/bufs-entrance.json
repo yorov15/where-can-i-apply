@@ -1,0 +1,89 @@
+{
+  "id": "bufs-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Busan University of Foreign Studies: скидка в первом семестре за язык",
+    "orig": "Busan University of Foreign Studies — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Наивысшая указанная скидка за TOPIK 6 или IELTS 7,0 составляет 60% платы за первый семестр. Это не оплата всего курса."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Наивысшая указанная скидка за TOPIK 6 или IELTS 7,0 составляет 60% платы за первый семестр. Это не оплата всего курса.",
+      "evidence": "TOPIK Level 6 / IELTS 7.0 / TOEFL iBT 98+ 첫 학기 수업료 60% 1st Sem: 60% off"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oiaglobal.bufs.ac.kr/undergraduate",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Busan University of Foreign Studies"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oiaglobal.bufs.ac.kr/undergraduate",
+    "pages": [
+      {
+        "url": "https://oiaglobal.bufs.ac.kr/undergraduate",
+        "contentHash": "sha256:bc59d80e789fcade0c15e7af2a4e463cfba79ec344555c25aaa90b47ecb013ae"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:d3b7b90a81fbe71a560899e911f2d960b134e0bdd0a14f94f34214b2cfb4a1f8",
+    "age": "sha256:d3b7b90a81fbe71a560899e911f2d960b134e0bdd0a14f94f34214b2cfb4a1f8",
+    "gpa": "sha256:d3b7b90a81fbe71a560899e911f2d960b134e0bdd0a14f94f34214b2cfb4a1f8",
+    "language": "sha256:d3b7b90a81fbe71a560899e911f2d960b134e0bdd0a14f94f34214b2cfb4a1f8"
+  }
+}

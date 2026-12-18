@@ -32,7 +32,6 @@ import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
 import { paintLanding } from './start/landing-view.js';
-import { interviewLive } from './application/interview-view.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON, COUNTERSCALE_URL, COUNTERSCALE_SITE } from './lib/config.js';
 import { renderHome } from './today/home-view.js';
 import { HOME_KEY, homeSnapshot } from './today/home.js';
@@ -43,7 +42,6 @@ import { forgetLearningDrafts } from './portfolio/portfolio-learning-view.js';
 import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf } from './application/application.js';
 import { clearApplicationDrafts } from './application/application-view.js';
 import { clearEssayDrafts } from './application/essay.js';
-import { clearApplicationNotesDrafts } from './application/application-notes-view.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
 import { hasPreparationGoals } from './lib/goal-status.js';
 import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
@@ -99,6 +97,7 @@ const landingScreen = document.getElementById('landing');
 const authScreen = document.getElementById('auth');
 const firstPath = document.getElementById('first-path');
 const firstWeekLink = document.getElementById('first-week-link');
+const firstPathGoal = document.getElementById('first-path-goal');
 
 function paintFirstPath(name, changed) {
   const { hasAnswers, hasGoals, hasWorks } = owned();
@@ -106,6 +105,8 @@ function paintFirstPath(name, changed) {
   const step = firstPathStep(name, location.hash, { guiding: session.get(FIRST_PATH_KEY) === '1', hasGoals });
   firstPath.hidden = !step;
   firstWeekLink.hidden = step !== 3;
+  firstPathGoal.hidden = step !== 3;
+  if (step === 3 && firstPathGoal.textContent === '') firstPathGoal.textContent = 'Цель добавлена в план.';
   for (const [index, item] of [...firstPath.querySelectorAll('li')].entries()) {
     if (index === step - 1) item.setAttribute('aria-current', 'step');
     else item.removeAttribute('aria-current');
@@ -179,6 +180,7 @@ function showScreen(name) {
   }
   if (back && answerScroll) requestAnimationFrame(() => window.scrollTo({ top: answerScroll, behavior: 'instant' }));
   if (name === 'route') {
+    if (agendaStale) refreshCatalog(readForm(form));
     const [kicker, title, intro] = routeHeading(location.hash);
     document.getElementById('route-kicker').textContent = kicker;
     document.getElementById('route-title').textContent = title;
@@ -418,6 +420,7 @@ const nodes = {
 
 // Карточки списка отстали от анкеты, пока его не было на экране.
 let cardsStale = false;
+let agendaStale = false;
 let forceCards = false;
 function buildCards() {
   if (!cardsStale) return;
@@ -556,7 +559,7 @@ async function showAccountData({ reset }) {
     clearPortfolioDrafts();
     clearApplicationDrafts();
     clearEssayDrafts();
-    clearApplicationNotesDrafts();
+    fullPlanView?.clearNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
     if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY]) localStorage.removeItem(key);
     if (reset !== 'first') {
@@ -664,7 +667,10 @@ async function refreshRoute() {
   routeEssays=Object.fromEntries(essayIds.map((id,index)=>[id,essaySpecs[index]]));
   routeCtx = selected.map(program => ({ program, conditions: details.conditions[program.id] ?? null, prepared: preparedEntry(program.id) }));
   rebuildRoute();
+  const marked = routeState.done;
   routeState = reconcileProgress(routeState, route.steps);
+  const migrated = Object.keys(marked).length !== Object.keys(routeState.done).length
+    || Object.keys(marked).some(id => !Object.hasOwn(routeState.done, id) || marked[id] !== routeState.done[id]);
   if (routeState.migrationNotice) {
     const remaining = Object.keys(routeState.done).filter(id => !route.steps.some(step => step.id === id));
     routeStatus = remaining.length
@@ -673,7 +679,7 @@ async function refreshRoute() {
     delete routeState.migrationNotice;
   }
   persistRoute();
-  rebuildRoute();
+  if (migrated) rebuildRoute();
 }
 
 function rebuildRoute() {
@@ -739,8 +745,15 @@ function renderRouteView() {
       planViewRequest = Promise.all([
         import('./route/route-view.js'),
         import('./guide/glossary-view.js'),
-      ]).then(([planModule, glossary]) => {
-        fullPlanView = { render: planModule.renderRoute, annotateTerms: glossary.annotateTerms };
+        import('./application/interview-view.js'),
+        import('./application/application-notes-view.js'),
+      ]).then(([planModule, glossary, interview, notes]) => {
+        fullPlanView = {
+          render: planModule.renderRoute,
+          annotateTerms: glossary.annotateTerms,
+          interviewLive: interview.interviewLive,
+          clearNotesDrafts: notes.clearApplicationNotesDrafts,
+        };
         if (!routeScreen.hidden) renderRouteView();
       }, () => {
         planViewRequest = null;
@@ -754,7 +767,7 @@ function renderRouteView() {
   if (!routeScreen.hidden && location.hash==='#route/new' && !portfolioFocus
     && routeBody.querySelector('[data-work-picker][open] form')) return;
   // Идёт репетиция собеседования: фоновая перерисовка сбила бы фокус в поле ответа.
-  if (!routeScreen.hidden && location.hash.startsWith('#route/interview') && interviewLive()) return;
+  if (!routeScreen.hidden && location.hash.startsWith('#route/interview') && fullPlanView.interviewLive()) return;
   let todayFocus=null;
   if(location.hash.startsWith('#today/work/')){try{todayFocus=decodeURIComponent(location.hash.slice('#today/work/'.length))||null;}catch{ /* повреждённая ссылка возвращает общий план */ }}
   const plans = Object.fromEntries((route?.steps ?? []).filter(step => routeTracks[step.track]).map(step => [step.id, examForStep(step)]));
@@ -1026,7 +1039,7 @@ function renderRouteView() {
           clearPortfolioDrafts();
           clearApplicationDrafts();
     clearEssayDrafts();
-          clearApplicationNotesDrafts();delete routeBody.dataset.notesView;
+          fullPlanView?.clearNotesDrafts();delete routeBody.dataset.notesView;
           applicationFocus=null;
           portfolioFocus=null;
           routeState = imported;
@@ -1181,12 +1194,20 @@ finishButton.addEventListener('click', (event) => {
   syncScreen();
 }, true);
 
+function refreshCatalog(profile) {
+  cardsStale = Boolean(renderResults(nodes, profile, programs, today, details)?.skippedCards);
+  agendaStale = false;
+}
+
 function refresh(profile = readForm(form)) {
   const hours=Number(form.elements.hoursPerWeek.value);
   if (hours!==routeState.hoursPerWeek) { routeState=setStudyHours(routeState,hours);persistRoute(); }
   saveProfile(profile, store);
   profileBox.update(profile);
-  cardsStale = Boolean(renderResults(nodes, profile, programs, today, details)?.skippedCards);
+  // Краткая сводка каталога тоже проверяет все программы. На Неделе она
+  // невидима; пересчитаем, когда откроют каталог или встроенные сроки Плана.
+  if (todayScreen.hidden) refreshCatalog(profile);
+  else cardsStale = agendaStale = true;
   if (!programScreen.hidden) renderProgramView();
   // Маршрут строится из анкеты: поправил балл — маршрут и неделя другие.
   if (!routeScreen.hidden || !todayScreen.hidden) {
@@ -1250,7 +1271,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   clearPortfolioDrafts();
   clearApplicationDrafts();
   clearEssayDrafts();
-  clearApplicationNotesDrafts();delete routeBody.dataset.notesView;
+  fullPlanView?.clearNotesDrafts();delete routeBody.dataset.notesView;
   applicationFocus=null;
   portfolioFocus=null;
   const empty = emptyProfile();

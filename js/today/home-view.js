@@ -159,23 +159,38 @@ function goalRow(goal, today, handlers, past) {
 
 const ROLES = { dream: 'Мечта', realistic: 'Реальный вариант', backup: 'Запас' };
 
-function upcomingWeeks(plan, props) {
-  const weeks = plan.weeks.filter((week) => week.key !== plan.week.key && week.tasks.length);
-  if (!weeks.length) return null;
+function upcomingWeeks(plan, props, previous) {
+  const weeks = plan.weeks.slice(1).filter((week, index) => index === 0 || week.tasks.length);
+  if (!weeks.length) weeks.push({ start: shiftSchoolDay(plan.week.start, 7), end: shiftSchoolDay(plan.week.end, 7), tasks: [], minutes: 0 });
+  // Подробности могут приехать после открытия списка. Переносим раскрытия
+  // и фокус на ту же дату, но не тащим их за собой при смене текущей недели.
+  if (previous?.dataset.weekStart !== plan.week.start) previous = null;
+  const before = new Map(Array.from(previous?.querySelectorAll('details') ?? [], item => [item.dataset.weekStart, item]));
+  const active = document.activeElement;
   const box = el('details', 'fold');
-  box.append(el('summary', null, 'Следующие недели'), el('p', 'route-detail', 'План обновляется раз в неделю. Точные сроки проверь на сайте вуза.'));
+  box.id = 'upcoming-weeks';
+  box.dataset.weekStart = plan.week.start;
+  box.open = previous?.open ?? false;
+  const heading = el('summary', null, 'Следующие недели');
+  let restoreFocus = previous?.firstElementChild === active ? heading : null;
+  box.append(heading, el('p', 'route-detail', 'План обновляется раз в неделю. Точные сроки проверь на сайте вуза.'));
   for (const week of weeks) {
+    const prior = before.get(week.start);
     const item = el('details', 'route-more');
-    item.append(el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.minutes} мин`));
+    item.dataset.weekStart = week.start;
+    item.open = prior?.open ?? false;
+    const label = el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.minutes} мин`);
+    if (prior?.firstElementChild === active) restoreFocus = label;
+    item.append(label);
     const tasks = el('ul', 'route-gaps');
     for (const task of week.tasks) {
       const due = privateDueText(task.dueOn, props.today, task.done);
       tasks.append(el('li', null, `${weekTaskTitle(task, props)} · ${task.minutes} мин${due ? ` · ${due}` : ''}`));
     }
-    item.append(tasks);
+    item.append(week.tasks.length ? tasks : el('p', 'route-detail', 'Пока нет запланированных дел.'));
     box.append(item);
   }
-  return box;
+  return { box, restoreFocus };
 }
 
 function checkpoints(plan, props) {
@@ -354,6 +369,20 @@ function renderPlan(root, props) {
     card.append(link(`Открыть программу ${view.finish.name}`, `#program/${encodeURIComponent(view.finish.id)}`, 'button'));
     main.append(card);
   }
+  const weeks = personal && upcomingWeeks(personal, props, root.querySelector('#upcoming-weeks'));
+  if (weeks) {
+    const preview = button('Посмотреть следующую неделю', () => {
+      weeks.box.open = true;
+      const next = weeks.box.querySelector('details');
+      next.open = true;
+      const summary = next.querySelector('summary');
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'center' });
+    }, 'link-button');
+    preview.setAttribute('aria-controls', weeks.box.id);
+    preview.dataset.nextWeekLink = '';
+    main.append(preview);
+  }
   if (personal && WEEK_EXPLANATION_ON && typeof WEEK_EXPLANATION_PROVIDER === 'function') {
     const fallback = readWeekExplanation(personal, null).text;
     if (fallback) {
@@ -460,7 +489,7 @@ function renderPlan(root, props) {
       if (free) row.append(' ', link(warning.freeLabel, free));
       main.append(row);
     }
-    for (const part of [checkpoints(personal, props), courseList(personal, props), upcomingWeeks(personal, props), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
+    for (const part of [checkpoints(personal, props), courseList(personal, props), weeks?.box, schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
       if (part) main.append(part);
     }
   }
@@ -470,6 +499,7 @@ function renderPlan(root, props) {
   for (const block of [levelBlock(model), datesBlock(model), model.goals.length ? null : applicationsBlock(model)]) if (block) reference.append(block);
   if (reference.children.length > 1) more.append(reference);
   root.replaceChildren(head(view.title, view.line), cols, more, savedLine(props.account));
+  weeks?.restoreFocus?.focus({ preventScroll: true });
   return view;
 }
 

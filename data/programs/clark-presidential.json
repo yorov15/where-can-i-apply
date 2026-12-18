@@ -1,0 +1,95 @@
+{
+  "id": "clark-presidential",
+  "status": "published",
+  "name": {
+    "ru": "Clark University: стипендия Presidential на учёбу и проживание",
+    "orig": "Clark University — Presidential Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителям оплачивают учёбу, жильё в кампусе и питание на четыре года."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "All undergraduate admitted students, regardless of citizenship, are automatically considered for merit scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "All undergraduate admitted students, regardless of citizenship, are automatically considered for merit scholarships"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям оплачивают учёбу, жильё в кампусе и питание на четыре года.",
+      "evidence": "This scholarship covers full tuition, as well as on-campus housing and meals for all four years"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Остаются личные расходы: вуз оценивает их в 12–15 тысяч долларов в год.",
+      "evidence": "recipients are responsible for additional costs totaling approximately $12,000-$15,000 per year"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельная заявка не нужна; финалистов приглашают на интервью.",
+      "evidence": "Finalists will be selected and invited to interview"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.clarku.edu/undergraduate-admissions/apply/international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Clark University — Presidential Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.clarku.edu/undergraduate-admissions/apply/international-students/",
+    "pages": [
+      {
+        "url": "https://www.clarku.edu/undergraduate-admissions/apply/international-students/",
+        "contentHash": "sha256:45d6c23395c3c2f616b9f98f6f1d92e3ff139992d2c24a6e5862f5d64987c031"
+      },
+      {
+        "url": "https://www.clarku.edu/financial-aid/types/scholarships/",
+        "contentHash": "sha256:7057701a90c014d2f7cccc9002e5067abca344826255a1303c8a974e71d36bf4"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:f4a4353f87a8ccade39d9c012d7bc8efb2a80f49c3bf746b84922659d2beecb8",
+    "schoolYears": "sha256:f4a4353f87a8ccade39d9c012d7bc8efb2a80f49c3bf746b84922659d2beecb8",
+    "age": "sha256:f4a4353f87a8ccade39d9c012d7bc8efb2a80f49c3bf746b84922659d2beecb8",
+    "gpa": "sha256:f4a4353f87a8ccade39d9c012d7bc8efb2a80f49c3bf746b84922659d2beecb8",
+    "language": "sha256:f4a4353f87a8ccade39d9c012d7bc8efb2a80f49c3bf746b84922659d2beecb8"
+  }
+}

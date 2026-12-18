@@ -136,12 +136,14 @@ approvedAt = "2026-09-03"
 # текстовые условия — они здесь и есть главная польза.
 [russia-quota]
 name = "Квота Правительства Российской Федерации"
+urls = [
+  "https://studyinrussia.ru/ru/education",
+]
 files = [
   { path = "manual/russia-quota/admission-process.html", url = "https://education-in-russia.com/how-to-proceed/admission-process" },
-  { path = "manual/russia-quota/recognition.html", url = "https://education-in-russia.com/how-to-proceed/recognition-of-education" },
 ]
-approvedBy = "human"
-approvedAt = "2026-09-04"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 # MEXT — государственная стипендия Японии.
 #
@@ -2696,9 +2698,10 @@ urls = [
   "https://neweng.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=540",
   "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
   "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+  "https://oias.cau.ac.kr/cauoie/under/notice.do?mode=download&articleNo=51004&attachNo=62966",
 ]
-approvedBy = "human"
-approvedAt = "2026-09-26"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 [kyung-hee]
 name = "Kyung Hee University (Корея): бакалавриат для иностранцев"
@@ -2823,14 +2826,14 @@ approvedAt = "2026-09-26"
 name = "Keio University, Faculty of Economics, PEARL (Япония): бакалавриат на английском"
 urls = [
   "https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/",
-  "https://www.keio.ac.jp/files/c9c4d47ee5f4d118ad078942dac9baeb225edc5c1b26271959e2b80c4ed54c82",
+  "https://www.keio.ac.jp/fixed-files/PEARL_ApplicationGuidebook_2027.pdf",
   "https://www.keio.ac.jp/en/admissions/faculty/faq/pearl/",
   "https://www.keio.ac.jp/en/admissions/fee/faculty/",
   "https://www.keio.ac.jp/files/74725a53d22ba2b1b26d1889f8567d82404785eb0003ebc298aa8ae44022f822",
   "https://www.keio.ac.jp/en/admissions/scholarship/",
 ]
-approvedBy = "human"
-approvedAt = "2026-09-26"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 [sophia-fla]
 name = "Sophia University (Япония): Faculty of Liberal Arts, бакалавриат на английском"
@@ -3610,13 +3613,13 @@ approvedAt = "2026-09-28"
 [ozyegin-university]
 name = "Özyeğin University (Турция) — приём иностранцев на бакалавриат"
 urls = [
-  "https://admissions.ozyegin.edu.tr/en/admission-process-draft/",
+  "https://admissions.ozyegin.edu.tr/en/admission-process/",
   "https://admissions.ozyegin.edu.tr/en/tuition-fees-and-scholarship/",
   "https://www.ozyegin.edu.tr/en/student-services/application-admission/international-student-admission",
   "https://www.ozyegin.edu.tr/en/student-services/scholarships-and-financial-support/admission-scholarships",
 ]
-approvedBy = "human"
-approvedAt = "2026-09-28"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 # Istanbul Bilgi University (Турция).
 # Домен bilgi.edu.tr одобрен Муродом 2026-09-28 (список из 50, ответ «да»).
@@ -5849,8 +5852,11 @@ approvedAt = "2026-10-01"
 # Страницы внутри одобренного домена найдены по навигации сайта и сняты curl (origin=manual).
 [tongji]
 name = "Tongji University (Китай)"
+urls = [
+  "https://study.tongji.edu.cn/en/CURRENT_STUDENTS/Free_Costs.htm",
+  "https://study.tongji.edu.cn/en/ADMISSION/Undergraduate_Programs/Degree_programs_English_taught.htm",
+]
 files = [
-  { path = "manual/tongji/06-fees.html", url = "https://study.tongji.edu.cn/en/CURRENT_STUDENTS/Free_Costs.htm" },
   { path = "manual/tongji/13-undergrad-guide-2026.pdf", url = "https://study.tongji.edu.cn/__local/6/AE/A6/66E0A7D71A250672DFF40ED4048_3682FBF2_3762E.pdf" },
   { path = "manual/tongji/20-excellence-scholarship.pdf", url = "https://study.tongji.edu.cn/__local/7/40/E6/33242F66C35759EE3833FC51C5A_31D69880_20DD6.pdf" },
   { path = "manual/tongji/sch-1002.html", url = "https://study.tongji.edu.cn/en/info/1049/1002.htm" },
@@ -5858,10 +5864,9 @@ files = [
   { path = "manual/tongji/04-application-updates.html", url = "https://study.tongji.edu.cn/en/ADMISSION/Application_Information_Updates.htm" },
   { path = "manual/tongji/05-school-scholarship.html", url = "https://study.tongji.edu.cn/en/Admission_Information/Scholarship/School_Scholarship.htm" },
   { path = "manual/tongji/02-undergrad-chinese-taught.html", url = "https://study.tongji.edu.cn/en/ADMISSION/Undergraduate_Programs/Degree_programs_Chinese_taught.htm" },
-  { path = "manual/tongji/03-undergrad-english-taught.html", url = "https://study.tongji.edu.cn/en/ADMISSION/Degree_Programs_English_Taught/Undergraduate_Programs.htm" },
 ]
-approvedBy = "human"
-approvedAt = "2026-10-01"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 # Партия 5. Домен одобрен Муродом 2026-10-01 («ok delay spisok», все 55 вузов).
 # Страницы внутри одобренного домена найдены по навигации сайта и сняты curl (origin=manual).
@@ -6557,20 +6562,23 @@ approvedAt = "2026-10-01"
 # Страницы внутри одобренного домена сняты вручную (Cloudflare режет сборщика), origin=manual.
 [emory]
 name = "Emory — помощь по нужде для считанных иностранцев, полного покрытия не обещают"
+urls = [
+  "https://apply.emory.edu/apply/international",
+  "https://studentaid.emory.edu/undergraduate/apply/new-students/index.html",
+  "https://apply.emory.edu/apply/plans-deadlines/early-decision",
+  "https://apply.emory.edu/apply/plans-deadlines/regular-decision",
+]
 files = [
-  { path = "manual/emory/00.html", url = "https://apply.emory.edu/apply/international" },
   { path = "manual/emory/01.html", url = "https://apply.emory.edu/apply/requirements" },
   { path = "manual/emory/02.html", url = "https://studentaid.emory.edu/undergraduate/apply/new-students/international.html" },
-  { path = "manual/emory/03.html", url = "https://studentaid.emory.edu/undergraduate/apply/new-students/index.html" },
   { path = "manual/emory/04.html", url = "https://apply.emory.edu/apply/requirements/exams" },
   { path = "manual/emory/05.html", url = "https://apply.emory.edu/apply/first-year" },
-  { path = "manual/emory/06.html", url = "https://apply.web.emory.edu/apply/first-year/plans-deadlines/index.html" },
   { path = "manual/emory/09.html", url = "https://apply.emory.edu/sites/emoryadmission/files/2026-09/Emory%20University%20-%20International%20Credential%20Recommendations%20Fall%202024.pdf" },
   { path = "manual/emory/11.html", url = "https://studentaid.emory.edu/_includes/documents/sections/undergraduate/apply/cost-of-attendance-worksheet.pdf" },
   { path = "manual/emory/12.html", url = "https://apply.emory.edu/financial-aid/index.html" },
 ]
-approvedBy = "human"
-approvedAt = "2026-10-01"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 # Партия 5. Домен одобрен Муродом 2026-10-01 («ok delay spisok», все 55 вузов).
 # Страницы внутри одобренного домена сняты вручную (Cloudflare режет сборщика), origin=manual.
@@ -6846,9 +6854,12 @@ urls = [
   "https://ju.edu.sa/sites/default/files/2025-03/International_Students_Guide.pdf",
   "https://www.ju.edu.sa/en/deanship-admission-and-registration",
   "https://www.ju.edu.sa/en/academic-calendar",
+  "https://studyinsaudi.sa/en/faq",
+  "https://studyinsaudi.sa/en/Institutions/Details/1fad2bfb-0d51-4900-bf03-06bc9a93b78a",
+  "https://ju.edu.sa/en/announces-admission-international-scholarships-1448-ah",
 ]
-approvedBy = "human"
-approvedAt = "2026-11-28"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 [aud-dubai]
 name = "Американский университет в Дубае (ОАЭ): бакалавриат для иностранцев"
@@ -7087,16 +7098,17 @@ approvedAt = "2026-11-30"
 name = "Университет Камерино (Италия): бакалавриат для иностранцев"
 urls = [
   "https://international.unicam.it/admissions-info",
-  "https://international.unicam.it/admissions/tuition-fees-2025-26",
+  "https://international.unicam.it/node/55",
   "https://international.unicam.it/tuition-fees",
   # 02.12.2026: страница предзачисления на 2027/28 (появилась в меню).
   "https://international.unicam.it/admissions/pre-admissions-2027-2028",
   # 02.12.2026: как готовить документы к предзачислению.
   "https://international.unicam.it/admissions/how-to-prepare",
   "https://universitaly-private.cineca.it/uploads/universitaly-pubblico/Circolare_2026-2027_studenti_internazionali.pdf",
+  "https://www.universitaly.it/it",
 ]
-approvedBy = "human"
-approvedAt = "2026-11-30"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 [udine]
 name = "Университет Удине (Италия): бакалавриат для иностранцев"
@@ -9000,5 +9012,598 @@ name = "Walailak University International College Undergraduate Excellence Schol
 urls = [
   "https://wu.ac.th/en/news/21035/index.html",
 ]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[banska-arts-theatre]
+name = "Theatre Dramaturgy and Directing"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/au-divadelna-dramaturgia-a-rezia",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ruzomberok-physiotherapy]
+name = "Physiotherapy"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/ku-fyzioterapia",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[presov-dental-hygiene]
+name = "Dental hygiene"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/dentalna-hygiena",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[zvolen-timber-structures]
+name = "Timber and wood structures"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/konstrukcia-drevenych-stavieb-a-nabytku",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[trencin-materials-engineering]
+name = "Materials Engineering"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/tnuad-materialove-inzinierstvo3",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[trnava-social-work]
+name = "Social Work"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/socialna-praca5",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ukf-nitra-applied-informatics]
+name = "Applied Informatics"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/ukf-aplikovana-informatika",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[matej-bel-tourism]
+name = "Tourism"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/umb-cestovny-ruch",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bratislava-performing-arts-puppetry]
+name = "Theatre Arts - Puppetry"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/vsmu-divadelne-umenie12",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kosice-veterinary-nursing]
+name = "Veterinary nurse"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/uvlf-veterinarna-sestra2",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[safarik-history-philosophy]
+name = "History - Philosophy"
+urls = [
+  "https://www.portalvs.sk/en/studijny-program/upjs-historia-filozofia",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[king-khalid-usul-al-din]
+name = "King Khalid University: Fundamentals of Religion (Usul al-Din)"
+urls = [
+  "https://studyinsaudi.sa/en/Programs/Details/5a54c4d6-8df0-45a0-b095-eb7ae13439fb",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[northern-borders-islamic-studies]
+name = "Northern Border University: Islamic Studies"
+urls = [
+  "https://studyinsaudi.sa/en/Programs/Details/409331b7-1d90-44df-8e01-fc05122601c5",
+  "https://www.nbu.edu.sa/en/media-center/media-link/nbu-scholarship",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[qassim-external-sharia]
+name = "Qassim University: external scholarship for international students"
+urls = [
+  "https://www.qu.edu.sa/en/faqs/?faqs_type=6&jsf=jet-engine&pagenum=7",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[iccr-radhakrishnan-cultural-exchange]
+name = "ICCR Dr. S. Radhakrishnan Cultural Exchange Scholarship Scheme (A1206)"
+urls = [
+  "https://www.a2ascholarships.iccr.gov.in/home/scheme",
+  "https://www.hcinicosia.gov.in/section/news/dr-s-radhakrishnan-cultural-exchange-scholarship-scheme-a1206/",
+  "https://www.pmindia.gov.in/en/news_updates/joint-statement-during-the-state-visit-of-prime-minister-narendra-modi-to-uzbekistan/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[vse-prague-international-relations]
+name = "Prague University of Economics and Business: Faculty of International Relations, Czech bachelor programmes"
+urls = [
+  "https://fmv.vse.cz/bakalarske-studium/prijimaci-rizeni/",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[jihlava-applied-engineering]
+name = "College of Polytechnics Jihlava: Applied Engineering"
+urls = [
+  "https://www.vspj.cz/en/zajemce-o-studium/e-prihlaska?oborwid=2",
+  "https://www.vspj.cz/en/skola/uredni-deska/poplatky-spojene-se-studiem",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[silesian-opava-czech-literature]
+name = "Silesian University in Opava: Český jazyk a literatura"
+urls = [
+  "https://studyin.gov.cz/en/plan-your-studies/universities/silesian-university-in-opava/cesky-jazyk-a-literatura-1",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hansung-entrance]
+name = "Hansung University — отмена платы за первый семестр с TOPIK 6"
+urls = [
+  "https://www.hansung.ac.kr/global_en/886/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+  "https://www.hansung.ac.kr/global_en/885/subview.do",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[woosong-entrance]
+name = "Woosong University — полная оплата обучения с TOPIK 6"
+urls = [
+  "https://engforeign.wsu.ac.kr/page/index.jsp?code=n_engforeign0204",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[shinhan-entrance]
+name = "Shinhan University — стипендия для поступающих по иностранному конкурсу"
+urls = [
+  "https://en.shinhan.ac.kr/en/3895/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[dongseo-entrance]
+name = "Dongseo University — оплата первого семестра на корейском треке"
+urls = [
+  "https://uni.dongseo.ac.kr/eng/index.php?pCode=CostsNAid",
+  "https://uni.dongseo.ac.kr/eng/index.php?idx=534&mode=fdn&num=1&pCode=MN5000141&pg=2",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mokpo-entrance]
+name = "Mokpo National University — оплата обучения для 10% лучших с TOPIK 5"
+urls = [
+  "https://www.mokpo.ac.kr/eng/778/subview.do",
+  "https://www.mokpo.ac.kr/eng/644/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[daegu-entrance]
+name = "Daegu University — вступительная стипендия на 40% стоимости обучения"
+urls = [
+  "https://eng.daegu.ac.kr/page/716",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[dongguk-entrance]
+name = "Dongguk University — скидка за корейский язык в первом семестре"
+urls = [
+  "https://www.dongguk.edu/eng/page/422",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hallym-entrance]
+name = "Hallym University — стипендия при поступлении по иностранному конкурсу"
+urls = [
+  "https://admission.hallym.ac.kr/hallym/1111/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hannam-entrance]
+name = "Hannam University — половина стоимости первого семестра"
+urls = [
+  "https://int.hnu.kr/eng/sub.php?menuIdx=54",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[cup-beijing-csc-b]
+name = "China University of Petroleum (Beijing) \u2014 CSC Type B Silk Road"
+urls = [
+  "https://www.cup.edu.cn/overseas/admission/jxj/index.htm",
+  "https://www.cup.edu.cn/overseas/admission/xm/bksq/index.htm",
+  "https://www.cup.edu.cn/overseas/admission/docs/2026-10/a202a3219d9d472a9d2b4fef4b366a86.pdf",
+  "https://www.mfa.gov.cn/eng/zy/gb/202405/t20240531_11367504.html",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cugb-beijing-csc-b]
+name = "China University of Geosciences (Beijing) \u2014 Chinese Government Scholarship, Type B"
+urls = [
+  "https://bm.cugb.edu.cn/gjhzyjl-en/upload/resources/file/2026/12/03/320999.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cug-wuhan-csc-b]
+name = "China University of Geosciences (Wuhan) — CSC Silk Road Scholarship"
+urls = [
+  "https://eniec.cug.edu.cn/info/1012/9141.htm",
+  "https://eniec.cug.edu.cn/gjjyen/Scholarships/Application_Notes.htm",
+  "https://eniec.cug.edu.cn/Scholarships/Chinese_Government_Scholarships.htm",
+  "https://eniec.cug.edu.cn/info/1053/9541.htm",
+  "https://www.mfa.gov.cn/eng/zy/gb/202405/t20240531_11367504.html",
+]
+# Оригинал PDF без текстового слоя. Получение OCR-копии и SHA-256 оригинала см. CATALOG-W7-K9-CHINA.md.
+files = [
+  { path = "manual/cug-wuhan-csc-b/2027-bachelor-ocr.pdf", url = "https://eniec.cug.edu.cn/__local/F/E2/78/C116171FCBDD8E6E6F53BCEA54E_34B8311A_EFE784.pdf" },
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[clark-presidential]
+name = "Clark University — Presidential Scholarship"
+urls = ["https://www.clarku.edu/undergraduate-admissions/apply/international-students/", "https://www.clarku.edu/financial-aid/types/scholarships/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[boston-college-gabelli]
+name = "Boston College — Gabelli Presidential Scholars Program"
+urls = ["https://www.bc.edu/content/bc-web/academics/sites/gabelli-presidential-scholars-program/about/faq.html"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[richmond-scholars]
+name = "University of Richmond — Richmond Scholars Program"
+urls = ["https://scholars.richmond.edu/prospective-scholars/index.html", "https://financialaid.richmond.edu/undergraduate/apply/international.html"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mississippi-stamps]
+name = "University of Mississippi — Stamps Scholarship"
+urls = ["https://olemiss.edu/global/international-students-oge/scholarships-international-students/", "https://olemiss.edu/finaid/types-of-aid/scholarships/non-resident/entering-freshman/competitive-awards/nr-freshman-competitive/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[alabama-presidential-elite]
+name = "The University of Alabama — Presidential Elite"
+urls = ["https://afford.ua.edu/scholarships/oos-international-freshman/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[emory-woodruff]
+name = "Emory College — Robert W. Woodruff Scholarship"
+urls = ["https://apply.emory.edu/financial-aid/scholar-program", "https://oue.college.emory.edu/scholars/scholarships/woodruff-scholarships/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[rollins-alfond]
+name = "Rollins College — Alfond Scholars Program"
+urls = ["https://www.rollins.edu/scholarships-aid/scholarships/alfond-scholars-program/faq/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[vanderbilt-cornelius]
+name = "Vanderbilt University — Cornelius Vanderbilt Scholarship"
+urls = ["https://www.vanderbilt.edu/scholarships/signature/", "https://www.vanderbilt.edu/scholarships/faq/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[vanderbilt-ingram]
+name = "Vanderbilt University — Ingram Scholars Program"
+urls = ["https://www.vanderbilt.edu/scholarships/ingram/", "https://www.vanderbilt.edu/scholarships/faq/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[marquette-global-scholar]
+name = "Marquette University — Global Scholar Award"
+urls = ["https://www.marquette.edu/tuition-financial-aid/scholarship-global-scholar.php"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[soongsil-entrance]
+name = "Soongsil University — вступительная стипендия за TOPIK"
+urls = [
+  "https://admission.ssu.ac.kr/upload/SSU%281%29_26102292916.pdf",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[chosun-entrance]
+name = "Chosun University — полная плата за первый семестр с TOPIK 4"
+urls = [
+  "https://global.chosun.ac.kr/global/2678/subview.do",
+  "https://eng.chosun.ac.kr/bbs/global/424/379008/download.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cheongju-entrance]
+name = "Cheongju University — скидка первокурсникам за TOPIK"
+urls = [
+  "https://fled.cju.ac.kr/intl/130/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[duksung-partnership]
+name = "Duksung Women's University — четыре года обучения по Global Partnership Scholarship"
+urls = [
+  "https://www.duksung.ac.kr/eng/contents/contents.do?ciIdx=2581&menuId=3763",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[sungshin-entrance]
+name = "Sungshin Women's University — вступительная стипендия международной школы"
+urls = [
+  "https://www.sungshin.ac.kr/engintschool/21417/subview.do",
+  "https://www.sungshin.ac.kr/engintschool/21416/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[seoulwomen-entrance]
+name = "Seoul Women's University — стипендия поступающим с TOPIK"
+urls = [
+  "https://www.swu.ac.kr/ir/2678/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kwangwoon-entrance]
+name = "Kwangwoon University — скидка на оплату при поступлении"
+urls = [
+  "https://oia.kw.ac.kr/campus/scholarship.php",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[dongafresh-entrance]
+name = "Dong-A University — стипендия отличившимся поступающим на корейский трек"
+urls = [
+  "https://dongatourism.donga.ac.kr/dongaoia/CMS/Contents/Contents.do?mCode=MN112",
+  "https://stu.donga.ac.kr/dongaoia/CMS/Contents/Contents.do?mCode=MN092",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bufs-entrance]
+name = "Busan University of Foreign Studies — скидка в первом семестре за язык"
+urls = [
+  "https://oiaglobal.bufs.ac.kr/undergraduate",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[tcu-chancellor]
+name = "Texas Christian University — Chancellor's Scholarship"
+urls = ["https://admissions.tcu.edu/chancellors-scholars.php", "https://admissions.tcu.edu/afford/scholarship-aid/international.php"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[washington-lee-johnson]
+name = "Washington and Lee University — Johnson Scholarship"
+urls = ["https://www.wlu.edu/admissions/the-johnson-scholarship", "https://www.wlu.edu/admissions/apply/for-international-applicants", "https://www.wlu.edu/admissions/the-johnson-scholarship/application-instructions"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[davidson-belk]
+name = "Davidson College — John M. Belk Scholarship"
+urls = ["https://www.davidson.edu/admission-and-financial-aid/financial-aid/types-financial-aid/scholarships/nomination-scholarships/john-m-belk-scholarship", "https://www.davidson.edu/admission-and-financial-aid/admission-process-help/frequently-asked-questions/international-admission-aid-faqs"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[lafayette-marquis-fellowship]
+name = "Lafayette College — Marquis Fellowship"
+urls = ["https://admissions.lafayette.edu/scholarships/", "https://admissions.lafayette.edu/apply/international-students/international-student-faq/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[depauw-rector]
+name = "DePauw University — Edward G. Rector Scholarship"
+urls = ["https://www.depauw.edu/admission-aid/apply/international-applicants/international-students/scholarships-and-financial-aid-for-international-students/", "https://www.depauw.edu/admission-aid/scholarships-aid/types-of-aid/scholarships/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[curtis-music-merit]
+name = "Curtis Institute of Music — Bachelor of Music merit scholarship"
+urls = ["https://www.curtis.edu/apply/financial-aid/", "https://www.curtis.edu/apply/faq/", "https://www.curtis.edu/learn/degrees-diplomas/bachelor-of-music/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[coe-global-leadership]
+name = "Coe College — Global Leadership Full-Tuition Scholarship"
+urls = ["https://apply.coe.edu/register/global-leadership-scholarship"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[wooster-presidential]
+name = "The College of Wooster — Presidential Scholar"
+urls = ["https://wooster.edu/scholarship-aid/merit-scholarships"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[southern-miss-academic-excellence]
+name = "The University of Southern Mississippi — Academic Excellence Scholarship, full tuition tier"
+urls = ["https://www.usm.edu/scholarships-financial-wellness/freshman_scholarships/academicexcellence.php", "https://www.usm.edu/undergraduate-admissions/international-admissions/", "https://www.usm.edu/scholarships-financial-wellness/freshman-scholarships.php"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[kongju-entrance]
+name = "Kongju National University — покрытие части платы для иностранных первокурсников"
+urls = [
+  "https://onestop.kongju.ac.kr/eng/14118/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[myongji-entrance]
+name = "Myongji University — 50% обучения по иностранному конкурсу"
+urls = [
+  "https://mju.ac.kr/us/3561/subview.do",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[sangmyung-entrance]
+name = "Sangmyung University (Чхонан) — стипендия при поступлении за язык или вступительный результат"
+urls = [
+  "https://uni.smu.ac.kr/cms/fileDownload.do?path=%2F_res%2Funi%2Fetc%2F2027%ED%95%99%EB%85%84%EB%8F%84_%EC%A0%84%EA%B8%B0_%EC%8B%A0%ED%8E%B8%EC%9E%85%ED%95%99_%EC%99%B8%EA%B5%AD%EC%9D%B8%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kangnam-guide-entrance]
+name = "Kangnam University — плата за первый семестр с TOPIK 6"
+urls = [
+  "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=paper&file_seq=4307",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[silla-entrance]
+name = "Silla University — стипендия за язык в первом семестре"
+urls = [
+  "https://global.silla.ac.kr/global/index.php?CgCode=0004&idx=738&mode=fdn&num=1&pCode=notice",
+  "https://global.silla.ac.kr/global/index.php?pCode=admission01",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hoseoguide-entrance]
+name = "Hoseo University — вступительная стипендия за корейский язык"
+urls = [
+  "https://eng.hoseo.ac.kr/File/Download.do?dir=board&savename=20261027164235_603748182183&realname=Spring+2027_Admission+guideline+of+Undergraduate+School_Hoseo+eng..pdf",
+  "https://eng.hoseo.ac.kr/Home/BBSView.mbz?action=MAPP_1709050255&schCategorycode=CTG_17090500025&schIdx=100189",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kyungsung-entrance]
+name = "Kyungsung University — конкурс на оплату первого семестра"
+urls = [
+  "https://kscms.ks.ac.kr/eng/CMS/Contents/Contents.do?mCode=MN047",
+  "https://global.ks.ac.kr/file/preview/20260904100521579sR4gwyp8NRT2E",
+  "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[china-academy-art-csc-b]
+name = "China Academy of Art — CSC Type B Silk Road"
+urls = [
+  "https://admission.caa.edu.cn/en/info/1058/1041.htm",
+  "https://admission.caa.edu.cn/en/Admissions/Admission.htm",
+  "https://www.mfa.gov.cn/eng/zy/gb/202405/t20240531_11367504.html",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cufe-silk-road-csc-b]
+name = "Central University of Finance and Economics — CSC Silk Road Type B"
+# Каноническая HTTPS-страница сверена с исходным HTML с HTTP-зеркала того же университета; см. CATALOG-W7-K9-CHINA.md.
+files = [
+  { path = "manual/cufe-silk-road-csc-b/guide-2027.html", url = "https://sice.cufe.edu.cn/info/1061/4359.htm" },
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+[washu-danforth]
+name = "Washington University in St. Louis — Danforth Scholars Program"
+urls = ["https://admissions.washu.edu/danforth-scholars-program/", "https://scholars.washu.edu/about/scholar-program-faq/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[washu-rodriguez]
+name = "Washington University in St. Louis — Annika Rodriguez Scholars Program"
+urls = ["https://admissions.washu.edu/annika-rodriguez-scholars-program/", "https://scholars.washu.edu/about/scholar-program-faq/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[lincoln-international-merit]
+name = "Lincoln University (Pennsylvania) — International Student Merit Scholarship"
+urls = ["https://www.lincoln.edu/admissions/undergraduate/scholarships/index.html"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[wake-stamps]
+name = "Wake Forest University — Stamps Scholarship"
+urls = ["https://financialaid.wfu.edu/types-of-aid/scholarships/", "https://admissions.wfu.edu/become-a-deacon/international/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[beloit-international-full-tuition]
+name = "Beloit College — International full-tuition merit award"
+urls = ["https://www.beloit.edu/offices/financial-aid/apply-for-aid/international-students/", "https://www.beloit.edu/admission/apply/international-applicants/"]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[wake-reynolds]
+name = "Wake Forest University — Nancy Susan Reynolds Scholarship"
+urls = ["https://financialaid.wfu.edu/types-of-aid/scholarships/", "https://admissions.wfu.edu/become-a-deacon/international/"]
 approvedBy = "assistant"
 approvedAt = "2026-12-18"

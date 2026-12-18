@@ -1,0 +1,91 @@
+{
+  "id": "rollins-alfond",
+  "status": "published",
+  "name": {
+    "ru": "Rollins College: стипендия Alfond на обучение, жильё и питание",
+    "orig": "Rollins College — Alfond Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителям оплачивают обучение, жильё и питание. Книги, страховка, личные расходы и налоги не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "All incoming first-year students applying for the fall term, including international students, are eligible"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "All incoming first-year students applying for the fall term"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям оплачивают обучение, жильё и питание. Книги, страховка, личные расходы и налоги не входят.",
+      "evidence": "The scholarship covers tuition, room, and board. Expenses such as books, health insurance, personal costs, and taxes are not covered"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Набор только осенью на первый курс; переводы и перерыв после школы больше двух лет не подходят.",
+      "evidence": "the maximum number of gap years a student could have completed at the time of applying is two"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на ранний раунд к 15 ноября. Проверь год набора.",
+      "evidence": "November 15 priority deadline"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.rollins.edu/scholarships-aid/scholarships/alfond-scholars-program/faq/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Rollins College — Alfond Scholars Program"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.rollins.edu/scholarships-aid/scholarships/alfond-scholars-program/faq/",
+    "pages": [
+      {
+        "url": "https://www.rollins.edu/scholarships-aid/scholarships/alfond-scholars-program/faq/",
+        "contentHash": "sha256:859e93f97a63a454731c60e5a067ff6e687401a6039dc8067a948c8bf73de2f3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:2c1c23f441880e9124af10f85102194799b9e855c8d0e37377ef2cbeed087909",
+    "schoolYears": "sha256:2c1c23f441880e9124af10f85102194799b9e855c8d0e37377ef2cbeed087909",
+    "age": "sha256:2c1c23f441880e9124af10f85102194799b9e855c8d0e37377ef2cbeed087909",
+    "gpa": "sha256:2c1c23f441880e9124af10f85102194799b9e855c8d0e37377ef2cbeed087909",
+    "language": "sha256:2c1c23f441880e9124af10f85102194799b9e855c8d0e37377ef2cbeed087909"
+  }
+}

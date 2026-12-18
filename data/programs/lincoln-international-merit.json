@@ -1,0 +1,105 @@
+{
+  "id": "lincoln-international-merit",
+  "status": "published",
+  "name": {
+    "ru": "Lincoln University: стипендия для иностранцев на учёбу и основные сборы",
+    "orig": "Lincoln University (Pennsylvania) — International Student Merit Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для победителей покрывают обучение и общие сборы. Награду можно продлить ещё до трёх лет при выполнении условий."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Must be an international student (F1 - Visa Status)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Academic level : Incoming freshman"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": 1020,
+          "evidence": "1020 SAT"
+        },
+        {
+          "test": "ACT",
+          "min": 20,
+          "evidence": "20 ACT (Composite)"
+        }
+      ],
+      "evidence": "Minimum Test Score: 1020 SAT 20 ACT (Composite)"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для победителей покрывают обучение и общие сборы. Награду можно продлить ещё до трёх лет при выполнении условий.",
+      "evidence": "International Student - Merit Scholarship AMOUNT : Tuition & General Fees RENEWABLE : Yes"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Только для принятых на первый курс очно со статусом F-1. Указаны GPA от 3,30 и SAT от 1020 или ACT от 20.",
+      "evidence": "Minimum GPA : 3.30 cumulative Minimum Test Score: 1020 SAT 20 ACT (Composite) Academic level : Incoming freshman"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай конкурсную заявку: оценивают успехи в учёбе, тесты и занятия вне школы.",
+      "evidence": "outstanding academic achievement and standardized test scores (ACT or SAT) as well as co-curricular involvement demonstrated in the scholarship application."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.lincoln.edu/admissions/undergraduate/scholarships/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Lincoln University (Pennsylvania) — International Student Merit Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.lincoln.edu/admissions/undergraduate/scholarships/index.html",
+    "pages": [
+      {
+        "url": "https://www.lincoln.edu/admissions/undergraduate/scholarships/index.html",
+        "contentHash": "sha256:6f4753848bdf64f69c31e0ef2359d775154b9f527d68cc6c3dfdb6e82b8a1e81"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:71409aca470b61111865c267985b7ac19a8d1e63c18f5d27396cc339d329919d",
+    "schoolYears": "sha256:71409aca470b61111865c267985b7ac19a8d1e63c18f5d27396cc339d329919d",
+    "age": "sha256:71409aca470b61111865c267985b7ac19a8d1e63c18f5d27396cc339d329919d",
+    "gpa": "sha256:71409aca470b61111865c267985b7ac19a8d1e63c18f5d27396cc339d329919d",
+    "language": "sha256:71409aca470b61111865c267985b7ac19a8d1e63c18f5d27396cc339d329919d"
+  }
+}

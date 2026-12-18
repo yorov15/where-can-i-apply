@@ -56,6 +56,12 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
 
   const values = () => Object.fromEntries(STEP_REQUIRED.flat().map((name) => [name, form.elements[name]?.value ?? '']));
 
+  function paintNext() {
+    const current = steps[step];
+    const noExams = current?.id === 'profile-exams' && !current.querySelector('input[type=checkbox]:checked');
+    next.textContent = noExams ? 'Пропустить экзамены' : 'Далее';
+  }
+
   function paint(moveFocus) {
     const view = stepView(step, steps.length);
     steps.forEach((node, i) => node.classList.toggle('is-current', i === step));
@@ -66,6 +72,7 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
     progressLabel.textContent = progressLine(view, steps[step + 1]?.querySelector('legend').textContent ?? '');
     back.hidden = !view.showBack;
     next.hidden = !view.showNext;
+    paintNext();
     finish.hidden = !view.showFinish;
     error.textContent = '';
     if (moveFocus) {
@@ -83,6 +90,8 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
     if (on) paint(false);
     else finish.hidden = false;
   }
+
+  form.addEventListener('change', () => { if (active) paintNext(); });
 
   next.addEventListener('click', () => {
     const missing = firstMissing(step, values());

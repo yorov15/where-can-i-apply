@@ -1,0 +1,89 @@
+{
+  "id": "daegu-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Daegu University: вступительная стипендия на 40% стоимости обучения",
+    "orig": "Daegu University — Admission Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Иностранным студентам при зачислении вуз оплачивает 40% стоимости обучения. Это частичная стипендия."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Иностранным студентам при зачислении вуз оплачивает 40% стоимости обучения. Это частичная стипендия.",
+      "evidence": "When international students are admitted to Daegu University, they are provided a 40 percent tuition scholarship."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://eng.daegu.ac.kr/page/716",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Daegu University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://eng.daegu.ac.kr/page/716",
+    "pages": [
+      {
+        "url": "https://eng.daegu.ac.kr/page/716",
+        "contentHash": "sha256:294bfcba740d2d7396f2d695177947a8b751d927cef174a96b6fa1fc96fac3f0"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:bc89709e871e3089aeaadee612245afe417a14f98172f7a10c04de14103e2516",
+    "age": "sha256:bc89709e871e3089aeaadee612245afe417a14f98172f7a10c04de14103e2516",
+    "gpa": "sha256:bc89709e871e3089aeaadee612245afe417a14f98172f7a10c04de14103e2516",
+    "language": "sha256:bc89709e871e3089aeaadee612245afe417a14f98172f7a10c04de14103e2516"
+  }
+}

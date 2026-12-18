@@ -12,8 +12,8 @@ import { splitHeadline } from '../catalog/render.js';
 // Объём каталога берём из данных: цифра в тексте не должна устаревать.
 export function catalogLine(programs) {
   const n = programs?.length ?? 0;
-  const tail = 'Условия и сроки взяты с официальных сайтов программ.';
-  if (!n) return `Университеты и стипендии за границей. ${tail}`;
+  const tail = 'Сверь условия и сроки по официальным источникам.';
+  if (!n) return `Найди университеты и стипендии за границей. ${tail}`;
   const c = new Set(programs.map((program) => program.hostCountry).filter(Boolean)).size;
   return `${n} ${plural(n, 'программа', 'программы', 'программ')}: университеты и стипендии в ${c} ${plural(c, 'стране', 'странах', 'странах')}. ${tail}`;
 }

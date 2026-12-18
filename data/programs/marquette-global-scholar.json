@@ -1,0 +1,99 @@
+{
+  "id": "marquette-global-scholar",
+  "status": "published",
+  "name": {
+    "ru": "Marquette: Global Scholar Award для выпускника школы за пределами США",
+    "orig": "Marquette University — Global Scholar Award"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителю оплачивают учёбу, жильё, питание и студенческие сборы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "one talented international freshman who will first enroll in the fall semester with F-1 visa status"
+    },
+    "schoolCountry": {
+      "allow": "*",
+      "deny": [
+        "US"
+      ],
+      "evidence": "High school is located outside the United States."
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "High school senior who will enter Marquette as a freshman (first-year)."
+    },
+    "age": null,
+    "gpa": {
+      "min": 3.25,
+      "scale": "GPA_4",
+      "evidence": "Minimum 3.25 GPA (on an unweighted 4.0 scale) in all college preparatory courses."
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителю оплачивают учёбу, жильё, питание и студенческие сборы.",
+      "evidence": "Full tuition, housing and food, and student fees"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны школа за пределами США, GPA от 3,25 по невзвешенной шкале 4,0, лидерский опыт и статус F-1 осенью.",
+      "evidence": "High school is located outside the United States. Minimum 3.25 GPA (on an unweighted 4.0 scale)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай на поступление к 1 февраля. Для стипендии указан срок 1 марта; проверь год конкурса.",
+      "evidence": "Apply for admission into Marquette by the February 1 Regular Decision deadline."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.marquette.edu/tuition-financial-aid/scholarship-global-scholar.php",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Marquette University — Global Scholar Award"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.marquette.edu/tuition-financial-aid/scholarship-global-scholar.php",
+    "pages": [
+      {
+        "url": "https://www.marquette.edu/tuition-financial-aid/scholarship-global-scholar.php",
+        "contentHash": "sha256:03ab7dcdd1f85320b56070927581c732f36cf61855a8bdbc75729043b4521d58"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:bb7c69679382fcc86fd2c0f99cde4d469bc88fef2b7316a28a5360aecaf01a09",
+    "age": "sha256:bb7c69679382fcc86fd2c0f99cde4d469bc88fef2b7316a28a5360aecaf01a09",
+    "language": "sha256:bb7c69679382fcc86fd2c0f99cde4d469bc88fef2b7316a28a5360aecaf01a09"
+  }
+}

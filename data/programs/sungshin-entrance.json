@@ -1,0 +1,105 @@
+{
+  "id": "sungshin-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Sungshin Women's University: вступительная стипендия международной школы",
+    "orig": "Sungshin Women's University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для корейского трека с TOPIK от 4 стипендия равна всей плате первого семестра. Только 60% платят сразу; ещё 40% выплачивают как пособие тем, кто зачислен на обычный восьмой семестр."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicants must have graduated from a high school in South Korea or other country, or be a graduate-to-be."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для корейского трека с TOPIK от 4 стипендия равна всей плате первого семестра. Только 60% платят сразу; ещё 40% выплачивают как пособие тем, кто зачислен на обычный восьмой семестр.",
+      "evidence": "Freshmen Admission Scholarships for foreigner 1 TOPIK Level 4 or higher Same as the language requirements for application 100% of the 1st semester's tuition 60% 1st semester 40% *8th semester"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "До начала программы уровня старшей школы у заявителя и обоих родителей должно быть некорейское гражданство.",
+      "evidence": "(Before starting the curriculum corresponding to high school) Applicants and their both parents have non-Korean nationality"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Проверь правила International School of Korean Culture and Technology: для обычного восьмого семестра в таблице установлено отдельное условие выплаты.",
+      "evidence": "The admission scholarships paid during the 8th semester will be given as academic subsidy for those who enrolls the regular 8th semester."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.sungshin.ac.kr/engintschool/21417/subview.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Sungshin Women's University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.sungshin.ac.kr/engintschool/21417/subview.do",
+    "pages": [
+      {
+        "url": "https://www.sungshin.ac.kr/engintschool/21417/subview.do",
+        "contentHash": "sha256:be45ffd32783599c8c9324c80ad7a8d481288bdc61c14e1206dc46f5beacb079"
+      },
+      {
+        "url": "https://www.sungshin.ac.kr/engintschool/21416/subview.do",
+        "contentHash": "sha256:505dce1b0046879d0a153b91063fa9b4d040c8cccc6d7b53fa7b8a120dfcaa6a"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:43a1b3246e0bdf0d139876b59cf27e589b45cdccffe60a32bb5abc1bc6db3e73",
+    "age": "sha256:43a1b3246e0bdf0d139876b59cf27e589b45cdccffe60a32bb5abc1bc6db3e73",
+    "gpa": "sha256:43a1b3246e0bdf0d139876b59cf27e589b45cdccffe60a32bb5abc1bc6db3e73",
+    "language": "sha256:43a1b3246e0bdf0d139876b59cf27e589b45cdccffe60a32bb5abc1bc6db3e73"
+  }
+}

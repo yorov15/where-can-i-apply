@@ -119,8 +119,14 @@
       "kind": "must"
     },
     {
-      "ru": "Заявку подают через официальный портал «Study in Saudi Arabia» (studyinsaudi.moe.gov.sa).",
-      "evidence": "International students from outside Saudi Arabia may apply through the official \"Study in Saudi Arabia\" portal: https://studyinsaudi.moe.gov.sa/",
+      "ru": "Заявки на стипендию принимают через Study in Saudi. На странице Jouf University на портале можно посмотреть программы. Новый срок подачи не подтверждён.",
+      "evidence": "You can apply through the \"Study in Saudi Arabia\" platform at: https://studyinsaudi.sa",
+      "field": null,
+      "kind": "steps"
+    },
+    {
+      "ru": "В объявлении Джауфа прошлый срок подачи на внутренние и внешние стипендии — 21 мая 2026. Этот срок уже прошёл.",
+      "evidence": "The Deanship confirmed that the application deadline is Thursday, May 21, 2026",
       "field": null,
       "kind": "steps"
     },
@@ -143,7 +149,7 @@
     "recurring": "annual",
     "confidence": "expected"
   },
-  "applyUrl": "https://www.ju.edu.sa/en/international-students",
+  "applyUrl": null,
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -173,6 +179,18 @@
       {
         "url": "https://www.ju.edu.sa/en/academic-calendar",
         "contentHash": "sha256:d4daa4d76272b70ce75b484bb0aaae80183c22bdd3d2a278b841d6bd03fa94d2"
+      },
+      {
+        "url": "https://studyinsaudi.sa/en/faq",
+        "contentHash": "sha256:44c8972863d6f936722ae50f48fd141297aee84faa3ac13f430e90e8b189b9ab"
+      },
+      {
+        "url": "https://studyinsaudi.sa/en/Institutions/Details/1fad2bfb-0d51-4900-bf03-06bc9a93b78a",
+        "contentHash": "sha256:65ce802125df2138c4ad078c1386ef9f2ce898affc777ba4a14576ead8a49ede"
+      },
+      {
+        "url": "https://ju.edu.sa/en/announces-admission-international-scholarships-1448-ah",
+        "contentHash": "sha256:b00fbd72dca56becbb8e47f490ae18e10cf00cf3a7e0cd522239a78c8b9a95ae"
       }
     ],
     "lastVerified": "2026-12-02",

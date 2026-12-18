@@ -1,0 +1,95 @@
+{
+  "id": "qassim-external-sharia",
+  "status": "published",
+  "name": {
+    "ru": "Университет Касима: внешняя стипендия на бакалавриат, включая шариат",
+    "orig": "Qassim University: external scholarship for international students"
+  },
+  "hostCountry": "SA",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": true,
+    "note": {
+      "ru": "Вуз освобождает внешних стипендиатов от платы за обучение и академические услуги. Есть жильё, ежемесячная выплата и ежегодный перелёт; размер выплаты не указан."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "the university grants international students applying for external scholarships a full exemption from tuition fees and academic service fees.",
+      "note": "Речь о внешних стипендиатах. Список гражданств и доступных мест проверь перед подачей."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The university offers long-term programs (Bachelor's, Master's, and Doctorate) in Sharia, Humanities, Engineering, and Sciences",
+      "note": "FAQ подтверждает бакалавриат, но не называет предельный год выпуска. Сверь правила конкретной специальности."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Внешний грант снимает плату за обучение и академические услуги.",
+      "evidence": "the university grants international students applying for external scholarships a full exemption from tuition fees and academic service fees.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Университет указывает бесплатное меблированное жильё, ежемесячную выплату и ежегодные билеты домой и обратно.",
+      "evidence": "The student receives a monthly financial reward, free furnished university housing with internet, and annual round-trip travel tickets to their home country.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "В списке долгих программ найди бакалавриат по шариату или другой подходящей дисциплине. Краткий диплом арабского не заменяет бакалавриат.",
+      "evidence": "The university offers long-term programs (Bachelor's, Master's, and Doctorate) in Sharia, Humanities, Engineering, and Sciences",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.qu.edu.sa/en/faqs/?faqs_type=6&jsf=jet-engine&pagenum=7",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.qu.edu.sa/en/faqs/?faqs_type=6&jsf=jet-engine&pagenum=7",
+    "pages": [
+      {
+        "url": "https://www.qu.edu.sa/en/faqs/?faqs_type=6&jsf=jet-engine&pagenum=7",
+        "contentHash": "sha256:2fc7dacf93dfaab93dd26649d32e18f9da83a2d9e2277a3d4d1f95277fc723e4"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities",
+    "engineering",
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:1586ba145e501b1b17532e532483bb7fbd0a738ca70254118e1be72dfd4619ee",
+    "schoolYears": "sha256:1586ba145e501b1b17532e532483bb7fbd0a738ca70254118e1be72dfd4619ee",
+    "age": "sha256:1586ba145e501b1b17532e532483bb7fbd0a738ca70254118e1be72dfd4619ee",
+    "gpa": "sha256:1586ba145e501b1b17532e532483bb7fbd0a738ca70254118e1be72dfd4619ee",
+    "language": "sha256:1586ba145e501b1b17532e532483bb7fbd0a738ca70254118e1be72dfd4619ee"
+  }
+}

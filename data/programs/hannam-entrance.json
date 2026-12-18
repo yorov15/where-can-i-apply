@@ -1,0 +1,89 @@
+{
+  "id": "hannam-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Hannam University: половина стоимости первого семестра",
+    "orig": "Hannam University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Бакалавру-первокурснику университет указывает стипендию 50% от платы за обучение в первом семестре. Полный срок обучения она не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Бакалавру-первокурснику университет указывает стипендию 50% от платы за обучение в первом семестре. Полный срок обучения она не покрывает.",
+      "evidence": "Classification Undergraduate Program Type Scholarship Grant 50% of Tuition Requirement For the first semester of the freshman year"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://int.hnu.kr/eng/sub.php?menuIdx=54",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Hannam University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://int.hnu.kr/eng/sub.php?menuIdx=54",
+    "pages": [
+      {
+        "url": "https://int.hnu.kr/eng/sub.php?menuIdx=54",
+        "contentHash": "sha256:a90038ce6177278779aa716ca3864ef1fe380a10cc51372d685b337e225dbb32"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:e7ecc09f0651d73ea3f448e86fe6a1bb7c4e29f78613aa045728a678ef4f6aa9",
+    "age": "sha256:e7ecc09f0651d73ea3f448e86fe6a1bb7c4e29f78613aa045728a678ef4f6aa9",
+    "gpa": "sha256:e7ecc09f0651d73ea3f448e86fe6a1bb7c4e29f78613aa045728a678ef4f6aa9",
+    "language": "sha256:e7ecc09f0651d73ea3f448e86fe6a1bb7c4e29f78613aa045728a678ef4f6aa9"
+  }
+}

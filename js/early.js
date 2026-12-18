@@ -4,7 +4,20 @@
 // Каждый запрос один раз забирает takeEarly в js/shell/data.js.
 (function () {
   var early = globalThis.__nerioEarly = {};
-  function ask(path, init) { early[path] = fetch(path, init || { cache: 'no-cache' }).catch(function () { return null; }); }
+  var requested = new Set();
+  function ask(path, init) {
+    if (requested.has(path)) return null;
+    requested.add(path);
+    return early[path] = fetch(path, init || { cache: 'no-cache' }).catch(function () { return null; });
+  }
+  // Берём копию, чтобы app и ранний поиск зависимостей не делили один body.
+  function inspect(request, use) {
+    if (request) request.then(function (res) { if (res && res.ok) return res.clone().json(); })
+      .then(function (value) { if (value) use(value); }).catch(function () {});
+  }
+  function prep(folder, code) {
+    if (typeof code === 'string' && /^[a-z0-9-]+$/.test(code)) ask('data/prep/' + folder + code + '.json');
+  }
   function read(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
   ask('data/index.json');
 
@@ -26,10 +39,33 @@
 
   var plan = read('eligibility-route');
   var form = read('eligibility-profile');
-  var goals = Array.isArray(plan.goals) ? plan.goals : [];
+  var goals = Array.isArray(plan.goals) ? plan.goals.slice(0, 5).filter(function (id) { return typeof id === 'string'; }) : [];
+  var week = ['', '#today', '#week', '#welcome', '#start'].indexOf(hash) >= 0;
+  var needPrep = week || hash.indexOf('#today/work/') === 0;
   if (goals.length) {
-    ask('data/route.json');
-    goals.slice(0, 5).forEach(function (id) { ask('data/conditions/' + encodeURIComponent(id) + '.json'); });
+    var route = ask('data/route.json');
+    if (needPrep) inspect(route, function (data) {
+      var prepared = Array.isArray(data.prepared) ? data.prepared : [];
+      var essayIds = Array.isArray(data.essayPrograms) ? data.essayPrograms : [];
+      goals.forEach(function (id) {
+        var goal = prepared.find(function (entry) { return entry && entry.id === id; });
+        if (goal && Array.isArray(goal.tests)) goal.tests.forEach(function (code) { prep('exams/', code); });
+        if ((goal && goal.hasEssays) || essayIds.indexOf(id) >= 0) prep('', id);
+      });
+    });
+    goals.forEach(function (id) {
+      var conditions = ask('data/conditions/' + encodeURIComponent(id) + '.json');
+      if (needPrep) inspect(conditions, function (data) {
+        if (!Array.isArray(data.textConditions)) return;
+        data.textConditions.forEach(function (condition) {
+          if (!condition) return;
+          prep('docs/', condition.doc);
+          if (Array.isArray(condition.docExtras)) condition.docExtras.forEach(function (extra) {
+            if (extra) prep('docs/', extra.code);
+          });
+        });
+      });
+    });
   }
   // Кто вошёл: ответ нужен сразу, от него зависит, что показать.
   var login = /[?&]login=ok\b/.test(location.search);
@@ -49,7 +85,7 @@
   // Главная: заголовок и заготовка видны до модулей (js/home-early.js).
   var from = '';
   try { from = sessionStorage.getItem('nerio-login-from') || ''; } catch (e) { /* приватный режим */ }
-  var home = ['', '#today', '#week', '#welcome', '#start'].indexOf(location.hash) >= 0 || (login && /^#(login|signup)$/.test(from));
+  var home = week || (login && /^#(login|signup)$/.test(from));
   if (home && mine) html.setAttribute('data-home', 'mine');
   else if (home && signed) html.setAttribute('data-home', 'wait');
 }());

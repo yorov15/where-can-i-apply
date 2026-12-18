@@ -1,0 +1,95 @@
+{
+  "id": "kongju-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Kongju National University: покрытие части платы для иностранных первокурсников",
+    "orig": "Kongju National University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "При поступлении по иностранному конкурсу вуз оплачивает вступительный сбор и компонент платы Type 1. Компонент Type 2 отдельно; всю плату за обучение эта запись не обещает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При поступлении по иностранному конкурсу вуз оплачивает вступительный сбор и компонент платы Type 1. Компонент Type 2 отдельно; всю плату за обучение эта запись не обещает.",
+      "evidence": "Admission fee, the full amount of tuition type 1 (Students who are above level 4 of the Test of Proficiency in Korean (TOPIK) will receive an additional half of tuition type 2)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужно поступать по специальному иностранному конкурсу через приёмную комиссию.",
+      "evidence": "Foreigners (limited to students who applied for the foreigner admission conducted by the Admissions Office)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ipsi.kongju.ac.kr/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kongju National University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://onestop.kongju.ac.kr/eng/14118/subview.do",
+    "pages": [
+      {
+        "url": "https://onestop.kongju.ac.kr/eng/14118/subview.do",
+        "contentHash": "sha256:dfa912a425bc527eb3f21b878786e832c6dad602ffa7d6263c437b17939116db"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:9b78ec21f505aa92919cae9a14d2ea14b42e3cc216b94389b8c184e1fc35c358",
+    "age": "sha256:9b78ec21f505aa92919cae9a14d2ea14b42e3cc216b94389b8c184e1fc35c358",
+    "gpa": "sha256:9b78ec21f505aa92919cae9a14d2ea14b42e3cc216b94389b8c184e1fc35c358",
+    "language": "sha256:9b78ec21f505aa92919cae9a14d2ea14b42e3cc216b94389b8c184e1fc35c358"
+  }
+}

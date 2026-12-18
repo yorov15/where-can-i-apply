@@ -1,0 +1,89 @@
+{
+  "id": "seoulwomen-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Seoul Women's University: стипендия поступающим с TOPIK",
+    "orig": "Seoul Women's University — Foreign Freshman Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "По иностранному конкурсу с TOPIK 6 вуз покрывает плату за обучение при поступлении. С TOPIK 4 или 5 скидка составляет 70%. Последующие выплаты зависят от успеваемости."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "По иностранному конкурсу с TOPIK 6 вуз покрывает плату за обучение при поступлении. С TOPIK 4 или 5 скидка составляет 70%. Последующие выплаты зависят от успеваемости.",
+      "evidence": "TOPIK 4급 및 5급 취득자 : 수업료의 70% TOPIK 6급 취득자 : 수업료 전액"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.swu.ac.kr/ir/2678/subview.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Seoul Women's University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.swu.ac.kr/ir/2678/subview.do",
+    "pages": [
+      {
+        "url": "https://www.swu.ac.kr/ir/2678/subview.do",
+        "contentHash": "sha256:31b6363246b3c6b3cafc5ac81e87c507e7e1c59e6b950d58147af5fb2e5fe1c5"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ba388414eff3d322573c02184b7193193a4bdc3e85bca0037093d351b860bf4f",
+    "age": "sha256:ba388414eff3d322573c02184b7193193a4bdc3e85bca0037093d351b860bf4f",
+    "gpa": "sha256:ba388414eff3d322573c02184b7193193a4bdc3e85bca0037093d351b860bf4f",
+    "language": "sha256:ba388414eff3d322573c02184b7193193a4bdc3e85bca0037093d351b860bf4f"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "hoseoguide-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Hoseo University: вступительная стипендия за корейский язык",
+    "orig": "Hoseo University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для поступающих в бакалавриат высшая ставка скидки по корейскому — 100% при уровне 6, при уровне 5 — 60%. Это условия вступительной стипендии, последующие семестры оцениваются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Certificate of Academic Degree for High School Graduation"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для поступающих в бакалавриат высшая ставка скидки по корейскому — 100% при уровне 6, при уровне 5 — 60%. Это условия вступительной стипендии, последующие семестры оцениваются отдельно.",
+      "evidence": "Level 5 Level 6 Notes Base Ratio 40% 50% 60% 100%"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Последний указанный в руководстве раунд подачи на весну 2027 заканчивается 18 декабря 2026.",
+      "evidence": "2026.12.07.(Mon) ~ 2026.12.18.(Fri)"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-07",
+    "closes": "2026-12-18",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://eng.hoseo.ac.kr/Home/BBSView.mbz?action=MAPP_1709050255&schCategorycode=CTG_17090500025&schIdx=100189",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Hoseo University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://eng.hoseo.ac.kr/File/Download.do?dir=board&savename=20261027164235_603748182183&realname=Spring+2027_Admission+guideline+of+Undergraduate+School_Hoseo+eng..pdf",
+    "pages": [
+      {
+        "url": "https://eng.hoseo.ac.kr/File/Download.do?dir=board&savename=20261027164235_603748182183&realname=Spring+2027_Admission+guideline+of+Undergraduate+School_Hoseo+eng..pdf",
+        "contentHash": "sha256:9fd6523af1705628937a1d5aebd927c3ef63da3d337c17bb37bccf02cb5e1d81"
+      },
+      {
+        "url": "https://eng.hoseo.ac.kr/Home/BBSView.mbz?action=MAPP_1709050255&schCategorycode=CTG_17090500025&schIdx=100189",
+        "contentHash": "sha256:5abecbbfed1b1c8b6fd7abf36e286ac3da85b364f310043e2019f8bb48767328"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:a55210af197f528d102c4c9e1543d29a4561755f2321eb9bf5fb4d3fa2354c41",
+    "age": "sha256:a55210af197f528d102c4c9e1543d29a4561755f2321eb9bf5fb4d3fa2354c41",
+    "gpa": "sha256:a55210af197f528d102c4c9e1543d29a4561755f2321eb9bf5fb4d3fa2354c41",
+    "language": "sha256:a55210af197f528d102c4c9e1543d29a4561755f2321eb9bf5fb4d3fa2354c41"
+  }
+}

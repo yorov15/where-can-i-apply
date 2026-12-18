@@ -1,0 +1,93 @@
+{
+  "id": "mokpo-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Mokpo National University: оплата обучения для 10% лучших с TOPIK 5",
+    "orig": "Mokpo National University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Полную плату за обучение вуз снимает у первокурсника или переводника с TOPIK от 5, который вошёл в первые 10%. Одного сертификата недостаточно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "First Year Students High school graduate"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полную плату за обучение вуз снимает у первокурсника или переводника с TOPIK от 5, который вошёл в первые 10%. Одного сертификата недостаточно.",
+      "evidence": "A freshman or transferring student with first-semester TOPIK Grade 5 or higher who makes it to top 10% Full tuition waived"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.mokpo.ac.kr/eng/644/subview.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Mokpo National University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.mokpo.ac.kr/eng/778/subview.do",
+    "pages": [
+      {
+        "url": "https://www.mokpo.ac.kr/eng/778/subview.do",
+        "contentHash": "sha256:13c49a1d37a8c12f9f170acd82533de72520462a29572e61254e5870c586b3b7"
+      },
+      {
+        "url": "https://www.mokpo.ac.kr/eng/644/subview.do",
+        "contentHash": "sha256:37038b4b429ac2b08dfaee3ff466e2631b833b5e49fbfbf86729f64d2c71a007"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:1e3697fc6d62c1916557ae7d2a6112445cf7876b09273fff9b63703c4a788dae",
+    "age": "sha256:1e3697fc6d62c1916557ae7d2a6112445cf7876b09273fff9b63703c4a788dae",
+    "gpa": "sha256:1e3697fc6d62c1916557ae7d2a6112445cf7876b09273fff9b63703c4a788dae",
+    "language": "sha256:1e3697fc6d62c1916557ae7d2a6112445cf7876b09273fff9b63703c4a788dae"
+  }
+}

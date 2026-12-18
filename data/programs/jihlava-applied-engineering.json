@@ -1,0 +1,110 @@
+{
+  "id": "jihlava-applied-engineering",
+  "status": "published",
+  "name": {
+    "ru": "Политехнический институт Йиглавы: прикладная инженерия",
+    "orig": "College of Polytechnics Jihlava: Applied Engineering"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Учёба на чешском без платы за обучение. Жильё, питание, дорога и возможные сборы за подачу не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "note": "На чешском плата в государственном вузе не зависит от гражданства. Приём и признание аттестата проверяются отдельно."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Deadline for delivery of proof of secondary education with school-leaving examination",
+      "note": "Календарный порог по году выпуска для этого пути не подтверждён. Проверь требования факультета к школьному документу."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Foreigners (except for the Slovak Republic) must prove their knowledge of the Czech language",
+      "note": "Для учёбы на чешском проверь способ подтверждения языка в правилах программы."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай программу на чешском: в государственном вузе бесплатная учёба не зависит от гражданства.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Иностранцу, кроме указанного исключения для Словакии, нужен чешский выпускной экзамен, письменный тест или устное собеседование.",
+      "evidence": "Foreigners (except for the Slovak Republic) must prove their knowledge of the Czech language by passing a school-leaving examination in Czech (successfully completed school-leaving examination at a Czech secondary school) or by passing a written test or oral interview",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "До 12 мая 2027 подай заявку в основной тур и оплати 650 крон. На поздние дополнительные туры не рассчитывай заранее.",
+      "evidence": "Round 1 Application Deadline by May 12, 2027 The deadline for payment of the fee for the admission procedure 650 CZK by May 12, 2027",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Проверь раздел дополнительных туров: для второго тура указан отдельный срок 21 июля.",
+      "evidence": "Round 2 (supplemental) Application Deadline by July 21, 2027",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-12",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.vspj.cz/en/zajemce-o-studium/e-prihlaska?oborwid=2",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.vspj.cz/en/zajemce-o-studium/e-prihlaska?oborwid=2",
+    "pages": [
+      {
+        "url": "https://www.vspj.cz/en/zajemce-o-studium/e-prihlaska?oborwid=2",
+        "contentHash": "sha256:ac7aef2ad63f09e69a0a413732eb634316c11335289918bcba671497c7cdde30"
+      },
+      {
+        "url": "https://www.vspj.cz/en/skola/uredni-deska/poplatky-spojene-se-studiem",
+        "contentHash": "sha256:f3fff539a35dc7bd6759b01a4183c0d5b943b9796d7087b977a451d04064c9d7"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:443b95b2bd6ce5c1819b39761e950dc68caf76ce30397371acd02dabc7198e81",
+    "schoolYears": "sha256:443b95b2bd6ce5c1819b39761e950dc68caf76ce30397371acd02dabc7198e81",
+    "age": "sha256:443b95b2bd6ce5c1819b39761e950dc68caf76ce30397371acd02dabc7198e81",
+    "gpa": "sha256:443b95b2bd6ce5c1819b39761e950dc68caf76ce30397371acd02dabc7198e81"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "presov-dental-hygiene",
+  "status": "published",
+  "name": {
+    "ru": "Прешовский университет: стоматологическая гигиена",
+    "orig": "Dental hygiene"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На странице программы указана нулевая плата за стандартный срок очной учёбы на словацком. Жильё и дорогу этот путь не обещает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "If you are not a Union citizen, you will need to: Evidence of the highest level of educational attainment (recognition of a diploma/certificate is required).",
+      "note": "Если ты не гражданин ЕС, проверь признание школьного документа. Окончательный допуск определяет факультет."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education.",
+      "note": "Нужно полное среднее образование; с иностранным аттестатом проверь его признание."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education.",
+      "note": "Требуется документ об окончании школы. Отдельный порог по году выпуска в карточке программы не указан."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "requires knowledge of the Slovak language at least at the B1 level.",
+      "note": "Минимум B1 по словацкому; проверь форму подтверждения."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Платы за обучение нет при очной учёбе на словацком в пределах нормативного срока. Стипендия на жизнь и проезд не подтверждена.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата проверь процедуру признания; обычной копии может быть недостаточно.",
+      "evidence": "If you are not a Union citizen, you will need to: Evidence of the highest level of educational attainment (recognition of a diploma/certificate is required).",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Срок подачи на 2027/28: до 31.03.2027.",
+      "evidence": "Apply the application for study 31.03.2027",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для поступления иностранцу нужен словацкий не ниже B1. Проверь перечень допустимых подтверждений.",
+      "evidence": "requires knowledge of the Slovak language at least at the B1 level.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Электронная заявка стоит 40 евро.",
+      "evidence": "E-application form: 40 €",
+      "field": null,
+      "fee": {
+        "amount": 40,
+        "currency": "EUR",
+        "evidence": "E-application form: 40 €"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.portalvs.sk/en/studijny-program/dentalna-hygiena",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.portalvs.sk/en/studijny-program/dentalna-hygiena",
+    "pages": [
+      {
+        "url": "https://www.portalvs.sk/en/studijny-program/dentalna-hygiena",
+        "contentHash": "sha256:91becdda7a6acfd27266cd256075746e15e612c0ba3edae83d4c216e8e25b84b"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "medicine"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:d801b21e13e5ebfb9695974fed6fc781e872f1ae8cd6e6a75311c76818f6db59",
+    "age": "sha256:d801b21e13e5ebfb9695974fed6fc781e872f1ae8cd6e6a75311c76818f6db59",
+    "gpa": "sha256:d801b21e13e5ebfb9695974fed6fc781e872f1ae8cd6e6a75311c76818f6db59"
+  }
+}

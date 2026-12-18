@@ -1,0 +1,172 @@
+{
+  "id": "cufe-silk-road-csc-b",
+  "status": "published",
+  "name": {
+    "ru": "Central University of Finance and Economics: CSC Silk Road для граждан Казахстана и ещё девяти стран",
+    "orig": "Central University of Finance and Economics — CSC Silk Road Type B"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Вуз называет стипендию полной, но в объявлении не расписывает, что она покрывает и сколько платят в месяц. Взнос за подачу заявки невозвратный."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "VN",
+        "MY",
+        "KH",
+        "ID",
+        "RU",
+        "MM",
+        "MN",
+        "KR",
+        "TH",
+        "KZ"
+      ],
+      "evidence": "国别 仅限于越南、马来西亚 、 柬埔寨、 印度尼西亚 、 俄罗斯，缅甸，蒙古，韩国，泰国，哈萨克斯坦 1 0 国"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "报考本科项目的申请人年龄一般不超过 25 周岁且具有高中或以上学历。"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "应届毕业生需由就读院校开具 预毕业 证明（包含预计毕业时间、在校表现等信息）。"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "报考本科项目的申请人年龄一般不超过 25 周岁且具有高中或以上学历。"
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "身心健康，品学兼优，持有外国有效护照的非中国籍公民。"
+    },
+    "language": {
+      "notMeasured": true,
+      "evidence": "本科生项目： HSK 五级（ 180 分或以上）"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "CSCA * 文科中文及数学成绩"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Из стран Центральной Азии участвует только Казахстан.",
+      "evidence": "国别 仅限于越南、马来西亚 、 柬埔寨、 印度尼西亚 、 俄罗斯，缅甸，蒙古，韩国，泰国，哈萨克斯坦 1 0 国"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Выбери бакалавриат на китайском: финансы, международная экономика и торговля, страхование или актуарная математика. Цифровая экономика здесь относится к магистратуре.",
+      "evidence": "金融学院 金融学 本科 4 年 中文 国际经济与贸易学院 国际经济与贸易 保险学院 保险学 精算学 经济学院 数字经济* 硕士"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "Обычно вуз принимает в возрасте не старше 25 лет. До 18 лет нужен нотариальный документ об опекуне в Пекине.",
+      "evidence": "报考本科项目的申请人年龄一般不超过 25 周岁且具有高中或以上学历。未满 18 岁，需提供在中国北京的监护人公证材料。"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Нужен HSK 5 с результатом не ниже 180.",
+      "evidence": "本科生项目： HSK 五级（ 180 分或以上）"
+    },
+    {
+      "kind": "must",
+      "field": "exam",
+      "ru": "Для бакалавриата приложи CSCA: китайский для гуманитарных специальностей и математика.",
+      "evidence": "CSCA * 文科中文及数学成绩"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В форме CSC выбери Type B и укажи код CUFE 10034. Подай также заявку в университетский кабинет.",
+      "evidence": "项目类型为 B 类 ，中央财经大学机构代码为 10034 。 登录中央财经大学国际学生在线服务系统"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отправь заявки с 1 декабря 2026 до 20 апреля 2027.",
+      "evidence": "申请时间 2026 年 12 月 1 日 -2027 年 4 月 20 日"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Заплати 600 юаней через платёжную форму в университетском кабинете.",
+      "evidence": "缴纳 600 元报名费",
+      "fee": {
+        "amount": 600,
+        "currency": "CNY",
+        "evidence": "缴纳 600 元报名费"
+      }
+    },
+    {
+      "kind": "documents",
+      "field": "graduationYear",
+      "ru": "Если ещё учишься, приложи справку школы с ожидаемой датой выпуска.",
+      "evidence": "应届毕业生需由就读院校开具 预毕业 证明（包含预计毕业时间、在校表现等信息）。"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для бакалавриата попроси две рекомендации у директора или классного руководителя.",
+      "evidence": "两封推荐信 。 本科申请 （推荐人须为 校长 或 班主任 ）"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "После проверки документов вуз проводит онлайн-собеседование.",
+      "evidence": "通过材料审核的申请人须参加中央财经大学线上面试"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз называет стипендию полной. Размер ежемесячной выплаты в этом объявлении не указан.",
+      "evidence": "教育部向我校提供的全额奖学金"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-04-20",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://cufe.17gz.org/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://sice.cufe.edu.cn/info/1061/4359.htm",
+    "pages": [
+      {
+        "url": "https://sice.cufe.edu.cn/info/1061/4359.htm",
+        "contentHash": "sha256:2f5be86e42d7414c0671ef12e7eb5c453ae2021498e52c25b1d046048348bed0"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:31d8ab0febe5cb201f60411db35df85a869c89c7859cebec7a6e1cbb261c9f82"
+  }
+}

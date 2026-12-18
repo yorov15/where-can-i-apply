@@ -1,0 +1,89 @@
+{
+  "id": "tcu-chancellor",
+  "status": "published",
+  "name": {
+    "ru": "Texas Christian University: конкурс Chancellor’s Scholarship",
+    "orig": "Texas Christian University — Chancellor's Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Победителям из числа первокурсников оплачивают обучение восемь семестров."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Academic Scholarships for International First-Year University Students See first-year student scholarships for details"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "full tuition for eight semesters for first-year students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям из числа первокурсников оплачивают обучение восемь семестров.",
+      "evidence": "The scholarship covers full tuition for eight semesters for first-year students"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай в TCU по раннему плану к 1 ноября, затем в John V. Roach Honors College к 15 ноября. Проверь год конкурса.",
+      "evidence": "Complete their TCU application by the November 1 Early Action/Early Decision deadline and Complete the John V. Roach Honors College application by the November 15 deadline."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admissions.tcu.edu/chancellors-scholars.php",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Texas Christian University — Chancellor's Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admissions.tcu.edu/chancellors-scholars.php",
+    "pages": [
+      {
+        "url": "https://admissions.tcu.edu/chancellors-scholars.php",
+        "contentHash": "sha256:4f10e7e5598e98f27b33ff5eb14fd8573c2d959e10ca3a1ae167a2f2a6b30825"
+      },
+      {
+        "url": "https://admissions.tcu.edu/afford/scholarship-aid/international.php",
+        "contentHash": "sha256:89120237f14ec90e8ed8f3d3112198e173640667dbb4d562eaf328924033b885"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c16bc767521c003e2e41cddaeb5319b2cd23d4d02148e791f1f194ddafbf1f81",
+    "schoolYears": "sha256:c16bc767521c003e2e41cddaeb5319b2cd23d4d02148e791f1f194ddafbf1f81",
+    "age": "sha256:c16bc767521c003e2e41cddaeb5319b2cd23d4d02148e791f1f194ddafbf1f81",
+    "gpa": "sha256:c16bc767521c003e2e41cddaeb5319b2cd23d4d02148e791f1f194ddafbf1f81",
+    "language": "sha256:c16bc767521c003e2e41cddaeb5319b2cd23d4d02148e791f1f194ddafbf1f81"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "kangnam-guide-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Kangnam University: плата за первый семестр с TOPIK 6",
+    "orig": "Kangnam University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для нового студента с TOPIK 6 в первом семестре вуз снимает плату за обучение. С TOPIK 5 стипендия покрывает 60%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "고등학교 졸업한 자 또는 이와 동등한 학력을 소지한 자"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для нового студента с TOPIK 6 в первом семестре вуз снимает плату за обучение. С TOPIK 5 стипендия покрывает 60%.",
+      "evidence": "신·편입학자 (첫학기) 외국어 장학금 A급: 입학 당시 TOPIK 6급 취득자 - 수업료 전액 B급: 입학 당시 TOPIK 5급 취득자 - 수업료 60%"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Онлайн-заявку второго раунда принимают с 28 декабря по 6 января, до 19:00 по местному времени.",
+      "evidence": "2026.12.28.(월) 09:00 ~ 2027.01.06.(수) 19:00"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-28",
+    "closes": "2027-01-06",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=paper&file_seq=4307",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kangnam University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=paper&file_seq=4307",
+    "pages": [
+      {
+        "url": "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=paper&file_seq=4307",
+        "contentHash": "sha256:28e2d122cd9a06c2780c67f658f9a89240d4b7c0965d989b1faf02998c55dafa"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968",
+    "age": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968",
+    "gpa": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968",
+    "language": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968"
+  }
+}

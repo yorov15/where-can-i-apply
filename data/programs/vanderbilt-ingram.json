@@ -1,0 +1,89 @@
+{
+  "id": "vanderbilt-ingram",
+  "status": "published",
+  "name": {
+    "ru": "Vanderbilt: стипендия Ingram за общественную работу",
+    "orig": "Vanderbilt University — Ingram Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителю оплачивают обучение, обязательные сборы и стоимость жилья в кампусе. Есть выплата для летнего общественного проекта."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "international applicants are eligible to receive any of Vanderbilt's merit scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "entering first-year undergraduate students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителю оплачивают обучение, обязательные сборы и стоимость жилья в кампусе. Есть выплата для летнего общественного проекта.",
+      "evidence": "Ingram Scholars receive full-tuition, all required fees, and the value of on-campus housing each year plus a stipend"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для поступающих на первый курс срок был 1 декабря 2026 года через MyAppVU. Не путай его с конкурсом для уже зачисленных.",
+      "evidence": "applications for prospective first year students must be submitted electronically via your MyAppVU account by December 1, 2026"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.vanderbilt.edu/scholarships/ingram/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Vanderbilt University — Ingram Scholars Program"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.vanderbilt.edu/scholarships/ingram/",
+    "pages": [
+      {
+        "url": "https://www.vanderbilt.edu/scholarships/ingram/",
+        "contentHash": "sha256:07931129b0254944d582a71cc5403d16a9253d434a2030edeee2256ebb29f52a"
+      },
+      {
+        "url": "https://www.vanderbilt.edu/scholarships/faq/",
+        "contentHash": "sha256:76128b8b8a613f0a622274a7935181911cf6a4828ddb521a20254b7bf6fe9f76"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:bba7f09162e5869818ec55905c745efc67a45756672ac1f7f1058514cf5a7b6c",
+    "schoolYears": "sha256:bba7f09162e5869818ec55905c745efc67a45756672ac1f7f1058514cf5a7b6c",
+    "age": "sha256:bba7f09162e5869818ec55905c745efc67a45756672ac1f7f1058514cf5a7b6c",
+    "gpa": "sha256:bba7f09162e5869818ec55905c745efc67a45756672ac1f7f1058514cf5a7b6c",
+    "language": "sha256:bba7f09162e5869818ec55905c745efc67a45756672ac1f7f1058514cf5a7b6c"
+  }
+}

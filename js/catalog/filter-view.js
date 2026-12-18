@@ -10,7 +10,7 @@ import { countryName } from '../lib/countries.js';
 import { plural } from '../lib/format.js';
 import { matchesFilter, byDeadline, PAGE, pageLimit, bucketCounts, DEADLINE_FILTER } from './filter.js';
 
-const state = { query: '', bucket: 'all', country: '', kind: '', duolingo: false, noFee: false, deadline: '', sort: '' };
+const state = { query: '', bucket: 'all', country: '', kind: '', duolingo: false, noFee: false, studyLivingAid: false, deadline: '', sort: '' };
 let ui = null;
 // Сколько карточек открыто в каждой группе (по классу группы). Хранится вне
 // перерисовки: renderResults пересобирает список на каждое нажатие в анкете.
@@ -25,6 +25,7 @@ const itemOf = (card) => ({
   plan: card.dataset.plan === '1',
   duolingo: card.dataset.duolingo === '1',
   feeFree: card.dataset.feeFree === '1',
+  studyLivingAid: card.dataset.studyLivingAid === '1',
   open: card.dataset.open === '1',
   soon: card.dataset.soon === '1',
   closes: card.dataset.closes ?? '',
@@ -87,7 +88,7 @@ function apply() {
     if (option.value) option.textContent = `${DEADLINE_FILTER[option.value]} (${byWindow.filter((item) => item[option.value]).length})`;
   }
 
-  const searching = state.query.trim() !== '' || state.country !== '' || state.kind !== '' || state.duolingo || state.noFee || state.deadline !== '';
+  const searching = state.query.trim() !== '' || state.country !== '' || state.kind !== '' || state.duolingo || state.noFee || state.studyLivingAid || state.deadline !== '';
   const active = searching || state.bucket !== 'all';
 
   let shown = 0;
@@ -143,6 +144,7 @@ export function resetFilter() {
   state.kind = '';
   state.duolingo = false;
   state.noFee = false;
+  state.studyLivingAid = false;
   state.deadline = '';
   state.sort = '';
   if (ui) {
@@ -153,6 +155,7 @@ export function resetFilter() {
     ui.kind.value = '';
     ui.duolingo.checked = false;
     ui.noFee.checked = false;
+    ui.studyLivingAid.checked = false;
   }
   apply();
 }
@@ -230,6 +233,7 @@ export function setupCatalogFilter({ root, resultsNode }) {
     kind: root.querySelector('#catalog-kind'),
     duolingo: root.querySelector('#catalog-duolingo'),
     noFee: root.querySelector('#catalog-no-fee'),
+    studyLivingAid: root.querySelector('#catalog-study-living-aid'),
     deadline: root.querySelector('#catalog-deadline'),
     sort: root.querySelector('#catalog-sort'),
     status: root.querySelector('#catalog-status'),
@@ -240,6 +244,7 @@ export function setupCatalogFilter({ root, resultsNode }) {
   ui.kind.addEventListener('change', () => { state.kind = ui.kind.value; apply(); });
   ui.duolingo.addEventListener('change', () => { state.duolingo = ui.duolingo.checked; apply(); });
   ui.noFee.addEventListener('change', () => { state.noFee = ui.noFee.checked; apply(); });
+  ui.studyLivingAid.addEventListener('change', () => { state.studyLivingAid = ui.studyLivingAid.checked; apply(); });
   ui.deadline.addEventListener('change', () => { state.deadline = ui.deadline.value; apply(); });
   ui.sort.addEventListener('change', () => { state.sort = ui.sort.value; apply(); });
   for (const chip of ui.chips) chip.addEventListener('click', () => { state.bucket = chip.dataset.bucket; apply(); });

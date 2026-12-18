@@ -1,0 +1,89 @@
+{
+  "id": "richmond-scholars",
+  "status": "published",
+  "name": {
+    "ru": "University of Richmond: конкурс Richmond Scholars на обучение и проживание",
+    "orig": "University of Richmond — Richmond Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителям оплачивают учёбу, жильё и питание до восьми последовательных семестров при очном обучении."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students are eligible for all Richmond merit scholarships, except the Army ROTC scholarship program"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "these scholarships are given to 25 incoming students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям оплачивают учёбу, жильё и питание до восьми последовательных семестров при очном обучении.",
+      "evidence": "Full-tuition, housing, and food scholarship, renewable for up to eight consecutive semesters of full-time enrollment"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заявку к 1 декабря рассмотрят автоматически; сверь цикл на странице университета.",
+      "evidence": "All applicants for admission who apply by December 1 are automatically considered"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://scholars.richmond.edu/prospective-scholars/index.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Richmond — Richmond Scholars Program"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://scholars.richmond.edu/prospective-scholars/index.html",
+    "pages": [
+      {
+        "url": "https://scholars.richmond.edu/prospective-scholars/index.html",
+        "contentHash": "sha256:efcbdfd3f3c4ab3b51c4ae6199597cdd5674e2f97720b878f3e7761936c126a9"
+      },
+      {
+        "url": "https://financialaid.richmond.edu/undergraduate/apply/international.html",
+        "contentHash": "sha256:b3be7a5d69192f355f156444328806fd5ab98e368da25fecb0b5a5a9a914f727"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:2485b8393e983821314b4c9c3ca7d669257c28a1815e745c06b312f4c8aedc16",
+    "schoolYears": "sha256:2485b8393e983821314b4c9c3ca7d669257c28a1815e745c06b312f4c8aedc16",
+    "age": "sha256:2485b8393e983821314b4c9c3ca7d669257c28a1815e745c06b312f4c8aedc16",
+    "gpa": "sha256:2485b8393e983821314b4c9c3ca7d669257c28a1815e745c06b312f4c8aedc16",
+    "language": "sha256:2485b8393e983821314b4c9c3ca7d669257c28a1815e745c06b312f4c8aedc16"
+  }
+}

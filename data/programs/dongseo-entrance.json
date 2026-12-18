@@ -1,0 +1,105 @@
+{
+  "id": "dongseo-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Dongseo University: оплата первого семестра на корейском треке",
+    "orig": "Dongseo University — International Student Admission Scholarship (Korean Track)"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На корейском треке с TOPIK 5 или выше вуз отменяет плату за обучение в первом семестре. С TOPIK 4 скидка составляет 60%, с TOPIK 3 — 50%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Undergraduate Freshmen: Certificate of (expected) High School Graduation"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На корейском треке с TOPIK 5 или выше вуз отменяет плату за обучение в первом семестре. С TOPIK 4 скидка составляет 60%, с TOPIK 3 — 50%.",
+      "evidence": "(Scholarship S) TOPIK 5 or above 100% tuition waiver for the first semester of admission (Scholarship A) TOPIK 4 60% tuition waiver for the first semester of admission (Scholarship B) TOPIK 3 50% tuition waiver"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "На этой программе вуз не принимает заявки от лиц с двойным гражданством или без гражданства.",
+      "evidence": "Applicants with dual nationality or stateless status are not eligible to apply."
+    },
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "На весну 2027 второй раунд открыт 21 декабря — 3 января. Для третьего раунда указаны 25–29 января. Между раундами подача закрыта.",
+      "evidence": "2026. 12. 21.(Mon) ~ 2027. 1. 3.(Sun.) *By 18:00 2027. 1. 25.(Mon.) ~ 1. 29.(Fri.) *By 18:00"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-21",
+    "closes": "2027-01-03",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://uni.dongseo.ac.kr/eng/index.php?pCode=CostsNAid",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Dongseo University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://uni.dongseo.ac.kr/eng/index.php?pCode=CostsNAid",
+    "pages": [
+      {
+        "url": "https://uni.dongseo.ac.kr/eng/index.php?pCode=CostsNAid",
+        "contentHash": "sha256:3f255c945b43adcf6565d7933ec81e89bbcda34083d6e5ca99b37116f2f7a1d1"
+      },
+      {
+        "url": "https://uni.dongseo.ac.kr/eng/index.php?idx=534&mode=fdn&num=1&pCode=MN5000141&pg=2",
+        "contentHash": "sha256:6e2408be51c892031dfdcdc49d47f95f362cb881dd89b5218df12af5e24a335b"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:a69e84ec102feb3cabe7ea38257f59064bb67442d84c1a2efa2e65913eb3ee44",
+    "age": "sha256:a69e84ec102feb3cabe7ea38257f59064bb67442d84c1a2efa2e65913eb3ee44",
+    "gpa": "sha256:a69e84ec102feb3cabe7ea38257f59064bb67442d84c1a2efa2e65913eb3ee44",
+    "language": "sha256:a69e84ec102feb3cabe7ea38257f59064bb67442d84c1a2efa2e65913eb3ee44"
+  }
+}

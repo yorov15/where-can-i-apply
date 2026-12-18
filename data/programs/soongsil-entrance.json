@@ -1,0 +1,101 @@
+{
+  "id": "soongsil-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Soongsil University: вступительная стипендия за TOPIK",
+    "orig": "Soongsil University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В первом семестре с TOPIK 6 снимают всю плату за обучение, с TOPIK 5 — 80%, с TOPIK 4 — 60%, с TOPIK 3 — 40%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "New High school certificate of graduation (or expected)"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В первом семестре с TOPIK 6 снимают всю плату за обучение, с TOPIK 5 — 80%, с TOPIK 4 — 60%, с TOPIK 3 — 40%.",
+      "evidence": "TOPIK 6 Tuition 100% waived TOPIK 5 Tuition 80% waived TOPIK 4 Tuition 60% waived TOPIK 3 Tuition 40% waived"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Заявитель и оба родителя должны иметь иностранное гражданство.",
+      "evidence": "Both applicant and his or her parents must be foreign nationals"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Последний раунд онлайн-подачи: с 28 по 30 декабря 2026. Бумажным документам отведён отдельный срок.",
+      "evidence": "28.Dec.2026(Mon) 10:00 ~ 30.Dec.(Fri) 17:00"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-28",
+    "closes": "2026-12-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admission.ssu.ac.kr",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Soongsil University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admission.ssu.ac.kr/upload/SSU%281%29_26102292916.pdf",
+    "pages": [
+      {
+        "url": "https://admission.ssu.ac.kr/upload/SSU%281%29_26102292916.pdf",
+        "contentHash": "sha256:4b129bd58de70a4630071438818a62bacef0a6e0eeecac017f909d5818b75246"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b91e21292eabf71ea38a4b0b37f7b9196cfcf7d04024cc821edb062d659abd42",
+    "age": "sha256:b91e21292eabf71ea38a4b0b37f7b9196cfcf7d04024cc821edb062d659abd42",
+    "gpa": "sha256:b91e21292eabf71ea38a4b0b37f7b9196cfcf7d04024cc821edb062d659abd42",
+    "language": "sha256:b91e21292eabf71ea38a4b0b37f7b9196cfcf7d04024cc821edb062d659abd42"
+  }
+}

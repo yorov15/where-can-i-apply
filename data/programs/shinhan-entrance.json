@@ -1,0 +1,89 @@
+{
+  "id": "shinhan-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Shinhan University: стипендия для поступающих по иностранному конкурсу",
+    "orig": "Shinhan University — International Student Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для выпускника школы, который поступил по международному конкурсу, указана скидка 40% на обучение за соответствующий семестр. Она не распространяется автоматически на все четыре года."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "High school graduate"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для выпускника школы, который поступил по международному конкурсу, указана скидка 40% на обучение за соответствующий семестр. Она не распространяется автоматически на все четыре года.",
+      "evidence": "International students who were admitted via the international student admission process High school graduate 40% of tuition Relevant semester"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://en.shinhan.ac.kr/en/3895/subview.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Shinhan University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://en.shinhan.ac.kr/en/3895/subview.do",
+    "pages": [
+      {
+        "url": "https://en.shinhan.ac.kr/en/3895/subview.do",
+        "contentHash": "sha256:c1f562d7a2925a7b123fef9cd7e4c1be0f859aae418f17f9aacb8c4227e89ec8"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:5d4a3dc22e12f3001f665feb743a68f7e9a729e9139b043ddc73dbbcc54e911a",
+    "age": "sha256:5d4a3dc22e12f3001f665feb743a68f7e9a729e9139b043ddc73dbbcc54e911a",
+    "gpa": "sha256:5d4a3dc22e12f3001f665feb743a68f7e9a729e9139b043ddc73dbbcc54e911a",
+    "language": "sha256:5d4a3dc22e12f3001f665feb743a68f7e9a729e9139b043ddc73dbbcc54e911a"
+  }
+}

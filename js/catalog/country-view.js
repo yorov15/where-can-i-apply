@@ -76,25 +76,24 @@ const programs_ = (n) => plural(n, 'программа', 'программы', '
 const inPrograms = (n) => plural(n, 'программе', 'программах', 'программах');
 
 export function coverageText({ coverage: c, total }) {
-  const base = `Учёбу покрывают ${c.tuition} из ${total}, жильё — ${c.living}, перелёт — ${c.travel}.`;
-  return c.unknown ? `${base} У ${c.unknown} ${plural(c.unknown, 'программы', 'программ', 'программ')} что-то из этого не указано.` : base;
+  const base = `Учёба: ${c.tuition} из ${total}. Жильё: ${c.living}. Перелёт: ${c.travel}.`;
+  return c.unknown ? `${base} В ${c.unknown} ${inPrograms(c.unknown)} покрытие указано не полностью.` : base;
 }
 
 export function examText({ exams, noLanguage }) {
-  const named = exams.slice(0, 5).map(([name, count]) => `${name} — ${count}`);
-  const head = named.length ? `Условием называют: ${joinAnd(named)}.` : 'Экзамен условием не называет ни одна программа.';
+  const named = exams.slice(0, 5).map(([name, count]) => `${name} (${count} ${programs_(count)})`);
+  const head = named.length ? `Чаще всего в условиях: ${joinAnd(named)}.` : 'Ни одна программа не указала экзамен в условиях.';
   return noLanguage ? `${head} Сертификат по языку не нужен в ${noLanguage} ${inPrograms(noLanguage)}.` : head;
 }
 
 export function schoolText({ school }) {
   const parts = [
-    [school.free, 'число лет школы не ограничивают'],
+    [school.free, 'нет требований к числу лет в школе'],
     [school.eleven, 'хватит 11 лет'],
     [school.twelve, 'нужно 12 лет'],
-    [school.unclear, 'не сказано или решает вуз'],
-  ].filter(([count]) => count).map(([count, text]) => `${text} — ${count}`);
-  const line = `${parts.join('; ')}.`;
-  return line.charAt(0).toUpperCase() + line.slice(1);
+    [school.unclear, 'условие не указано или зависит от решения вуза'],
+  ].filter(([count]) => count).map(([count, text]) => `В ${count} ${inPrograms(count)} ${text}.`);
+  return parts.join(' ');
 }
 
 // Без анкеты вердиктов нет, порядок — по сроку: сначала те, где срок впереди,
@@ -137,13 +136,13 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
     root.append(heading('Страны', loading ? 'Загружаю программы…' : 'В каталоге пока нет программ из этой страны.'), catalogNav('countries'));
     return;
   }
-  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)} на сайте. Условия и сроки взяты с официальных страниц.`), catalogNav('countries'));
+  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)}. Сверь условия и сроки с официальными страницами, откуда Nerio их берёт.`), catalogNav('countries'));
   const facts = el('dl', 'facts');
   const { day, clock } = deadlineSchedule(stats.nearest?.deadline);
   const nearest = stats.nearest
-    ? `${formatDue(day, clock)} — ${stats.nearest.name?.ru ?? stats.nearest.id}`
-    : 'Открытых сроков сейчас нет';
-  for (const [name, value] of [['Срок впереди', `у ${stats.ahead} из ${stats.total}`], ['Ближайший срок', nearest], ['Всё покрывают', `${stats.list.filter((p) => p.coverage?.tuition && p.coverage?.living && p.coverage?.travel).length} из ${stats.total}`]]) {
+    ? `${formatDue(day, clock)} · ${stats.nearest.name?.ru ?? stats.nearest.id}`
+    : 'В каталоге нет предстоящих сроков';
+  for (const [name, value] of [['Срок ещё впереди', `у ${stats.ahead} из ${stats.total}`], ['Ближайший срок', nearest], ['Покрывают учёбу, жильё и перелёт', `${stats.list.filter((p) => p.coverage?.tuition && p.coverage?.living && p.coverage?.travel).length} из ${stats.total}`]]) {
     const cell = el('div');
     cell.append(el('dt', null, name), el('dd', null, value));
     facts.append(cell);
@@ -152,7 +151,7 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
   for (const [title, text] of [['Что покрывают стипендии', coverageText(stats)], ['Экзамены', examText(stats)], ['Годы школы', schoolText(stats)]]) {
     root.append(el('h3', 'program-section', title), el('p', null, text));
   }
-  root.append(el('p', 'empty', 'Визу, стоимость жизни и где сдавать экзамены из Таджикистана сайт пока не собрал. Их сверяй на сайтах посольства и программы.'));
+  root.append(el('p', 'empty', 'Проверь визу и стоимость жизни на сайтах посольства и программы. Если подаёшь из Таджикистана, уточни там же, где сдавать экзамены. В Nerio этих данных пока нет.'));
 
   const rows = stats.list.map((program) => ({
     program, verdict: evaluate(profile, program, today), deadline: deadlineState(program.deadline, today),
@@ -174,11 +173,11 @@ export function renderCountries(root, { programs, loading }) {
     root.append(heading('Страны', loading ? 'Загружаю программы…' : 'Программ пока нет.'), catalogNav('countries'));
     return;
   }
-  root.append(heading('Страны', `${countries.length} ${plural(countries.length, 'страна', 'страны', 'стран')}. Открой страну, чтобы увидеть все программы, стипендии и экзамены.`), catalogNav('countries'));
+  root.append(heading('Страны', `Выбери страну, чтобы увидеть программы, стипендии и экзамены. В каталоге ${countries.length} ${plural(countries.length, 'страна', 'страны', 'стран')}.`), catalogNav('countries'));
   const nav = el('nav', 'link-grid');
   nav.setAttribute('aria-label', 'Страны');
   for (const country of countries) {
-    const link = el('a', null, `${country.name} — ${country.total}`);
+    const link = el('a', null, `${country.name} · ${country.total} ${programs_(country.total)}`);
     link.href = countryHref(country.code);
     nav.append(link);
   }

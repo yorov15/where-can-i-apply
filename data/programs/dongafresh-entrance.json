@@ -1,0 +1,93 @@
+{
+  "id": "dongafresh-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Dong-A University: стипендия отличившимся поступающим на корейский трек",
+    "orig": "Dong-A University — Foreign Outstanding Freshman Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "При TOPIK от 5 университет снимает полную плату за обучение в первом семестре. Уровню 4 соответствует скидка 60%, уровню 3 — 50%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "High school graduates or individuals recognized as having education equivalent to or higher than high school according to the law"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При TOPIK от 5 университет снимает полную плату за обучение в первом семестре. Уровню 4 соответствует скидка 60%, уровню 3 — 50%.",
+      "evidence": "A Full tuition fee for the first semester. Holders of TOPIK Level 5 or higher. B 60% tuition fee for the first semester. Holders of TOPIK Level 4 or higher. C 50% tuition fee for the first semester. Holders of TOPIK Level 3 or higher."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://stu.donga.ac.kr/dongaoia/CMS/Contents/Contents.do?mCode=MN092",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Dong-A University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://dongatourism.donga.ac.kr/dongaoia/CMS/Contents/Contents.do?mCode=MN112",
+    "pages": [
+      {
+        "url": "https://dongatourism.donga.ac.kr/dongaoia/CMS/Contents/Contents.do?mCode=MN112",
+        "contentHash": "sha256:a9741ac9d4cc9e70e747ecb0279adea211675e84e03ecf3fb93f113a40c693c5"
+      },
+      {
+        "url": "https://stu.donga.ac.kr/dongaoia/CMS/Contents/Contents.do?mCode=MN092",
+        "contentHash": "sha256:e0700a56867a9ba16038b4f6fc0b70e4aa5935ed34b2c2b95d594a2869b47d41"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:6e94937d90bfc40334c1ceb04f29edc4a26b3f641cc4c87771b4afd8bb1140a2",
+    "age": "sha256:6e94937d90bfc40334c1ceb04f29edc4a26b3f641cc4c87771b4afd8bb1140a2",
+    "gpa": "sha256:6e94937d90bfc40334c1ceb04f29edc4a26b3f641cc4c87771b4afd8bb1140a2",
+    "language": "sha256:6e94937d90bfc40334c1ceb04f29edc4a26b3f641cc4c87771b4afd8bb1140a2"
+  }
+}

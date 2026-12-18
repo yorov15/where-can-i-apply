@@ -1,0 +1,95 @@
+{
+  "id": "wake-stamps",
+  "status": "published",
+  "name": {
+    "ru": "Wake Forest: конкурс Stamps на учёбу и проживание",
+    "orig": "Wake Forest University — Stamps Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Награда покрывает обучение, сборы, жильё и питание. Дополнительно предусмотрены средства на книги и личные расходы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students are eligible for most merit-based scholarships , including a number of our full-cost awards (Carswell, Gordon, Reynolds, and Stamps Scholarships)."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "awarded to about fifteen entering first-year students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Награда покрывает обучение, сборы, жильё и питание. Дополнительно предусмотрены средства на книги и личные расходы.",
+      "evidence": "this scholarship annually covers the cost of tuition, fees, room, and board, and includes a $3,400 allowance for books and personal expenses."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Отбор для первокурсников оценивает учёбу, лидерство, настойчивость и служение обществу.",
+      "evidence": "Stamps Scholars must exemplify leadership, perseverance, scholarship, service, and innovation."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельной формы нет. Кандидата рассматривают по заявке на поступление.",
+      "evidence": "The regular application also serves as a scholarship application, so there is no separate form to complete."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://financialaid.wfu.edu/types-of-aid/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Wake Forest University — Stamps Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://financialaid.wfu.edu/types-of-aid/scholarships/",
+    "pages": [
+      {
+        "url": "https://financialaid.wfu.edu/types-of-aid/scholarships/",
+        "contentHash": "sha256:fc5657da2f3453341ea938e44e83534ad5fac894d0ad22cea6eec5a7b21463c5"
+      },
+      {
+        "url": "https://admissions.wfu.edu/become-a-deacon/international/",
+        "contentHash": "sha256:72f80dc26f4d2de2c63f66664a50535d5f0a547da670acb5d106ab1c8ae99e69"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:9ecc7e4f96b8956688c7bfc0df6c1535106d8ab552eb478d66ee8ff9a5bbd3ca",
+    "schoolYears": "sha256:9ecc7e4f96b8956688c7bfc0df6c1535106d8ab552eb478d66ee8ff9a5bbd3ca",
+    "age": "sha256:9ecc7e4f96b8956688c7bfc0df6c1535106d8ab552eb478d66ee8ff9a5bbd3ca",
+    "gpa": "sha256:9ecc7e4f96b8956688c7bfc0df6c1535106d8ab552eb478d66ee8ff9a5bbd3ca",
+    "language": "sha256:9ecc7e4f96b8956688c7bfc0df6c1535106d8ab552eb478d66ee8ff9a5bbd3ca"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "hansung-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Hansung University: отмена платы за первый семестр с TOPIK 6",
+    "orig": "Hansung University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "С TOPIK 6 вуз отменяет 100% платы за обучение только в первом семестре. С TOPIK 5 скидка 80%, с TOPIK 4 — 50%, с TOPIK 3 — 30%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "If the student has the ability to enroll in a national university, he/she is granted an exceptional 10 or 11 year academic year."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Those who are graduated or expected to graduate from a regular high school"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "С TOPIK 6 вуз отменяет 100% платы за обучение только в первом семестре. С TOPIK 5 скидка 80%, с TOPIK 4 — 50%, с TOPIK 3 — 30%.",
+      "evidence": "TOPIK level 6 100% of tuition fee First semester only TOPIK level 5 80% of tuition fee TOPIK level 4 50% of tuition fee TOPIK level 3 30% of tuition fee"
+    },
+    {
+      "kind": "workaround",
+      "field": "schoolYears",
+      "ru": "После 10 или 11 лет школы возможна оговорка, если твой аттестат даёт право поступления в национальный вуз. При обучении в разных странах исключение не применяется; сверь свой случай с приёмной.",
+      "evidence": "he/she is granted an exceptional 10 or 11 year academic year. (Do not accept exceptions if mixed across the countries)"
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "К началу старшей школы у заявителя и обоих родителей уже должно быть некорейское гражданство.",
+      "evidence": "the applicant and both parents have acquired non-Korean citizenship before the applicant starts the equivalent of a Korean high school curriculum."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.hansung.ac.kr/global_en/885/subview.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Hansung University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.hansung.ac.kr/global_en/886/subview.do",
+    "pages": [
+      {
+        "url": "https://www.hansung.ac.kr/global_en/886/subview.do",
+        "contentHash": "sha256:ffcc6e9a5b2ce7b691af7a6d6a02b92e82451208bd5bbc60681826af6db70060"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      },
+      {
+        "url": "https://www.hansung.ac.kr/global_en/885/subview.do",
+        "contentHash": "sha256:6019b2d80b8f12220a0866942d5f222f35f3038fb58bc77873049ad3a37ae2d5"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:f1f5a02d414a05daf17a58f497bbb9065292b2e779247da269ec8b51ed3a8c0e",
+    "age": "sha256:f1f5a02d414a05daf17a58f497bbb9065292b2e779247da269ec8b51ed3a8c0e",
+    "gpa": "sha256:f1f5a02d414a05daf17a58f497bbb9065292b2e779247da269ec8b51ed3a8c0e",
+    "language": "sha256:f1f5a02d414a05daf17a58f497bbb9065292b2e779247da269ec8b51ed3a8c0e"
+  }
+}

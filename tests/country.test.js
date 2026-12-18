@@ -36,18 +36,18 @@ test('both TOEFL scales count as one exam, optional SAT is not a condition', () 
   const stats = countryStats(programs, 'KR', '2026-11-26');
   assert.deepEqual(stats.exams, [['IELTS', 2], ['TOEFL', 1]]);
   assert.equal(stats.noLanguage, 1);
-  assert.equal(examText(stats), 'Условием называют: IELTS — 2 и TOEFL — 1. Сертификат по языку не нужен в 1 программе.');
+  assert.equal(examText(stats), 'Чаще всего в условиях: IELTS (2 программы) и TOEFL (1 программа). Сертификат по языку не нужен в 1 программе.');
 });
 
 test('school years split into four plain groups', () => {
   const stats = countryStats(programs, 'KR', '2026-11-26');
   assert.deepEqual(stats.school, { free: 1, eleven: 1, twelve: 1, unclear: 0 });
-  assert.equal(schoolText(stats), 'Число лет школы не ограничивают — 1; хватит 11 лет — 1; нужно 12 лет — 1.');
+  assert.equal(schoolText(stats), 'В 1 программе нет требований к числу лет в школе. В 1 программе хватит 11 лет. В 1 программе нужно 12 лет.');
 });
 
 test('coverage text names unknowns instead of counting them as no', () => {
   const stats = countryStats(programs, 'KR', '2026-11-26');
-  assert.equal(coverageText(stats), 'Учёбу покрывают 2 из 3, жильё — 1, перелёт — 1. У 1 программы что-то из этого не указано.');
+  assert.equal(coverageText(stats), 'Учёба: 2 из 3. Жильё: 1. Перелёт: 1. В 1 программе покрытие указано не полностью.');
 });
 
 test('countryList sorts by number of programs', () => {

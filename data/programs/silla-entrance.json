@@ -1,0 +1,105 @@
+{
+  "id": "silla-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Silla University: стипендия за язык в первом семестре",
+    "orig": "Silla University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В правилах весеннего приёма 2027 на корейском треке TOPIK 5 или выше даёт полную оплату обучения в первом семестре. TOPIK 4 даёт скидку 70%, TOPIK 3 — 50%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "신입 고등학교 졸업자 또는 이와 동등 이상의 학력이 있다고 인정된 자"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В правилах весеннего приёма 2027 на корейском треке TOPIK 5 или выше даёт полную оплату обучения в первом семестре. TOPIK 4 даёт скидку 70%, TOPIK 3 — 50%.",
+      "evidence": "TOPIK 3급 첫 학기 수업료 50% 감면 TOPIK 4급 첫 학기 수업료 70% 감면 TOPIK 5급 이상 첫 학기 수업료 100% 감면"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Весенний раунд закрыт 30 ноября. Вуз проводит набор дважды в год; точные даты и стипендию осеннего набора проверь в новом руководстве.",
+      "evidence": "2026. 11. 02(월) ∼ 11. 30.(월)"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Вуз отдельно указывает два набора иностранных студентов в год.",
+      "evidence": "외국인학생 입학전형은 매년 1학기, 2학기 총 2회에 거져 학부 및 대학원 입학자를 선발하며"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-02",
+    "closes": "2026-11-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://global.silla.ac.kr/global/index.php?pCode=admission01",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Silla University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://global.silla.ac.kr/global/index.php?CgCode=0004&idx=738&mode=fdn&num=1&pCode=notice",
+    "pages": [
+      {
+        "url": "https://global.silla.ac.kr/global/index.php?CgCode=0004&idx=738&mode=fdn&num=1&pCode=notice",
+        "contentHash": "sha256:409948ef54f3a7ec98aaf410c0bf9b261f917342f61b1c1aa5b0e8f0b0a95a0b"
+      },
+      {
+        "url": "https://global.silla.ac.kr/global/index.php?pCode=admission01",
+        "contentHash": "sha256:e70172da19a0604f103f44bdc913413abe1e9281a4f9c254e0bed5650f76cb0a"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:788a03d0bfcc0f11a0253890cce88345b2ee59fb7ce61a569e13df72a58ee782",
+    "age": "sha256:788a03d0bfcc0f11a0253890cce88345b2ee59fb7ce61a569e13df72a58ee782",
+    "gpa": "sha256:788a03d0bfcc0f11a0253890cce88345b2ee59fb7ce61a569e13df72a58ee782",
+    "language": "sha256:788a03d0bfcc0f11a0253890cce88345b2ee59fb7ce61a569e13df72a58ee782"
+  }
+}

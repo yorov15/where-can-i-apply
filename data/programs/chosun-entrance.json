@@ -1,0 +1,105 @@
+{
+  "id": "chosun-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Chosun University: полная плата за первый семестр с TOPIK 4",
+    "orig": "Chosun University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для первокурсников с TOPIK 4 и выше вуз снимает всю плату за обучение в первом семестре. С TOPIK 3 скидка составляет 50%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Graduates (or expected graduates) of an educational program equivalent to elementary, middle, and high school in Korea or abroad."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для первокурсников с TOPIK 4 и выше вуз снимает всю плату за обучение в первом семестре. С TOPIK 3 скидка составляет 50%.",
+      "evidence": "Obtained TOPIK lv 4 or higher 등록금 전액 감면 Full Tuition Waiver TOPIK 3급 TOPIK lv 3 등록금 1/2 감면 50% Tuition Waiver"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Проверь гражданство обоих родителей: по иностранному конкурсу заявитель и оба родителя должны быть иностранцами.",
+      "evidence": "Applicants and both parents must hold foreign nationality."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Весенний набор 2027: онлайн-подача второго раунда закрывается 24 декабря 2026 в 17:00 по местному времени.",
+      "evidence": "7 Dec. 2026 (Mon) 10:00 ~ 24 Dec. 2026 (Thu) 17:00"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-07",
+    "closes": "2026-12-24",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://n.chosun.ac.kr/fr/app",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Chosun University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://global.chosun.ac.kr/global/2678/subview.do",
+    "pages": [
+      {
+        "url": "https://global.chosun.ac.kr/global/2678/subview.do",
+        "contentHash": "sha256:326f9ac3dbc1a2d5f14d29ade3d66338184f757f0c2f8ce7397bd8fcca9747a5"
+      },
+      {
+        "url": "https://eng.chosun.ac.kr/bbs/global/424/379008/download.do",
+        "contentHash": "sha256:c1e19c61c86e70ae1353d17228a93dc28fcde0753d8223d73ce43ce9a996dfcc"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:ba87efad61fd6b35cb440c685a9193648bc365168bd6f38ca2539e7e06f69f99",
+    "age": "sha256:ba87efad61fd6b35cb440c685a9193648bc365168bd6f38ca2539e7e06f69f99",
+    "gpa": "sha256:ba87efad61fd6b35cb440c685a9193648bc365168bd6f38ca2539e7e06f69f99",
+    "language": "sha256:ba87efad61fd6b35cb440c685a9193648bc365168bd6f38ca2539e7e06f69f99"
+  }
+}

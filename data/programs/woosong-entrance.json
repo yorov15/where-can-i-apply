@@ -1,0 +1,102 @@
+{
+  "id": "woosong-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Woosong University: полная оплата корейского трека с TOPIK 6",
+    "orig": "Woosong University — International Student Admission Excellence A"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Подай официальный результат TOPIK 6. Чтобы сохранить полную оплату обучения на четыре года, каждый семестр нужен GPA не ниже 3,75. Жильё и перелёт в этом условии не указаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOPIK",
+          "min": 6
+        }
+      ],
+      "evidence": "TOPIK Level 6"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Подай официальный результат TOPIK 6. Чтобы сохранить полную оплату обучения на четыре года, каждый семестр нужен GPA не ниже 3,75. Жильё и перелёт в этом условии не указаны.",
+      "evidence": "TOPIK Level 6 (Maintaining a GPA of 3.75 or higher each semester while enrolled results in a full 4-year scholarship) tuition fee 100% Submission of Official Language Proficiency Score Report"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Речь об обучении на корейском. Для англоязычных школ Woosong, включая SolBridge, вуз указывает отдельные правила.",
+      "evidence": "Korean Language Class Scholarships for International Students"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://engforeign.wsu.ac.kr/page/index.jsp?code=n_engforeign0204",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Woosong University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://engforeign.wsu.ac.kr/page/index.jsp?code=n_engforeign0204",
+    "pages": [
+      {
+        "url": "https://engforeign.wsu.ac.kr/page/index.jsp?code=n_engforeign0204",
+        "contentHash": "sha256:7d9f96eae9e002d875f2b16a6d07e84bf33b3065df4fdb4902eb2adc3302a120"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:d2fc74a5b8c41b76330dc2cd2bbc26cbf5f35b8a260f4d0d603a38aea9f04b1a",
+    "age": "sha256:d2fc74a5b8c41b76330dc2cd2bbc26cbf5f35b8a260f4d0d603a38aea9f04b1a",
+    "gpa": "sha256:d2fc74a5b8c41b76330dc2cd2bbc26cbf5f35b8a260f4d0d603a38aea9f04b1a"
+  }
+}

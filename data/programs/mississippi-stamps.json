@@ -1,0 +1,95 @@
+{
+  "id": "mississippi-stamps",
+  "status": "published",
+  "name": {
+    "ru": "University of Mississippi: конкурс Stamps на расходы по обучению и жизни",
+    "orig": "University of Mississippi — Stamps Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителям первого осеннего курса покрывают стоимость посещения университета с учётом других выплат."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students must complete the Freshman Scholarship Application"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "first-time freshmen entering in fall semester"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям первого осеннего курса покрывают стоимость посещения университета с учётом других выплат.",
+      "evidence": "first-time freshmen entering in fall semester covers the full cost of attendance"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны сильная учёба и лидерские достижения.",
+      "evidence": "Entering freshmen with exceptional academic and leadership records"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заполни отдельную Freshman Scholarship Application до 10 января; год сверь на сайте.",
+      "evidence": "International students must complete the Freshman Scholarship Application before the January 10 deadline"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://olemiss.edu/global/international-students-oge/scholarships-international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Mississippi — Stamps Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://olemiss.edu/global/international-students-oge/scholarships-international-students/",
+    "pages": [
+      {
+        "url": "https://olemiss.edu/global/international-students-oge/scholarships-international-students/",
+        "contentHash": "sha256:c3163d1573dfa29a23c82befd4a75a97cf953a7e5e14cda4e97e9d325eb441e7"
+      },
+      {
+        "url": "https://olemiss.edu/finaid/types-of-aid/scholarships/non-resident/entering-freshman/competitive-awards/nr-freshman-competitive/",
+        "contentHash": "sha256:181a6812e8375fbcb87129b0a0e954dec64e1f97b2595ec2557b4eb55fc2fe32"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:aa98b2c8cc651b5a6e471a9816de3a7c17ada063b5c230210ab3840415571d92",
+    "schoolYears": "sha256:aa98b2c8cc651b5a6e471a9816de3a7c17ada063b5c230210ab3840415571d92",
+    "age": "sha256:aa98b2c8cc651b5a6e471a9816de3a7c17ada063b5c230210ab3840415571d92",
+    "gpa": "sha256:aa98b2c8cc651b5a6e471a9816de3a7c17ada063b5c230210ab3840415571d92",
+    "language": "sha256:aa98b2c8cc651b5a6e471a9816de3a7c17ada063b5c230210ab3840415571d92"
+  }
+}

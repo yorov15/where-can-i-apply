@@ -22,6 +22,21 @@ test('no-fee filter excludes unknown and paid applications, including conditiona
     { all: 1, plan: 1, yes: 1, likely: 0, check: 0, no: 0 });
 });
 
+test('tuition and living assistance is marked separately from the fee', async () => {
+  const { hasStudyLivingAid } = await import('../js/catalog/filter.js');
+  for (const coverage of [null, {}, { tuition: true, living: false }, { tuition: true, living: null }, { tuition: 'yes', living: true }]) {
+    assert.equal(hasStudyLivingAid({ coverage }), false);
+  }
+  assert.equal(hasStudyLivingAid({ coverage: { tuition: true, living: true, travel: null } }), true);
+  const filter = { ...none, studyLivingAid: true, noFee: true, country: 'US' };
+  const funded = { ...harvard, studyLivingAid: true, feeFree: true };
+  assert.equal(matchesFilter(funded, filter), true);
+  assert.equal(matchesFilter({ ...funded, feeFree: false }, filter), false);
+  assert.equal(matchesFilter({ ...funded, studyLivingAid: false }, filter), false);
+  assert.equal(matchesFilter({ ...funded, studyLivingAid: null }, filter), false);
+  assert.equal(bucketCounts([funded, harvard], filter).all, 1);
+});
+
 test('Duolingo acceptance comes only from the named language alternatives', () => {
   assert.equal(acceptsDuolingo({ eligibility: { language: { anyOf: [{ test: 'DUOLINGO', min: 120 }] } } }), true);
   for (const program of [{}, { eligibility: { language: { notMeasured: true, evidence: 'Duolingo is not accepted' } } },

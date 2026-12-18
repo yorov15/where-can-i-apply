@@ -1,0 +1,89 @@
+{
+  "id": "hallym-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Hallym University: стипендия при поступлении по иностранному конкурсу",
+    "orig": "Hallym University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В первом семестре для корейского трека TOPIK 6 даёт скидку 80%, TOPIK 5 — 70%, TOPIK 4 — 60%, TOPIK 3 — 50%. На английском треке указана скидка 50%."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В первом семестре для корейского трека TOPIK 6 даёт скидку 80%, TOPIK 5 — 70%, TOPIK 4 — 60%, TOPIK 3 — 50%. На английском треке указана скидка 50%.",
+      "evidence": "TOPIK성적 6급 5급 4급 3급 2급, HU,TOPIK 수업료 80% 70% 60% 50% 40% 도서구입비 20만원 20만원 - - - 영어권 트랙 : 수업료 50% 감면"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admission.hallym.ac.kr/hallym/1111/subview.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Hallym University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admission.hallym.ac.kr/hallym/1111/subview.do",
+    "pages": [
+      {
+        "url": "https://admission.hallym.ac.kr/hallym/1111/subview.do",
+        "contentHash": "sha256:ec7c6a4e71f17365f395117db008f1499a6126f3f0ce10b0ef5bcd6a3347e1c1"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:5bbeac1febd728de82ee9040f9c8548301042adca8222390d9f7ffe9e972d36c",
+    "age": "sha256:5bbeac1febd728de82ee9040f9c8548301042adca8222390d9f7ffe9e972d36c",
+    "gpa": "sha256:5bbeac1febd728de82ee9040f9c8548301042adca8222390d9f7ffe9e972d36c",
+    "language": "sha256:5bbeac1febd728de82ee9040f9c8548301042adca8222390d9f7ffe9e972d36c"
+  }
+}

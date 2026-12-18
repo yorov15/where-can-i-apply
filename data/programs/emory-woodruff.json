@@ -1,0 +1,89 @@
+{
+  "id": "emory-woodruff",
+  "status": "published",
+  "name": {
+    "ru": "Emory College: стипендия Robert W. Woodruff на учёбу и проживание",
+    "orig": "Emory College — Robert W. Woodruff Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителям оплачивают обучение, обязательные сборы, жильё в кампусе и питание."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "First-year, homeschooled, and international applicants, regardless of citizenship, can apply"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "First-year, homeschooled, and international applicants, regardless of citizenship, can apply to be a Woodruff Scholar."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям оплачивают обучение, обязательные сборы, жильё в кампусе и питание.",
+      "evidence": "Woodruff Scholarship includes full tuition, required fees, on-campus room and meals"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отметь в заявке, что хочешь участвовать в конкурсе. У Emory разные сроки для Early Decision I и остальных планов.",
+      "evidence": "Step 2: Answer \"Yes\" to the Scholars Question"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://apply.emory.edu/financial-aid/scholar-program",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Emory College — Robert W. Woodruff Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://apply.emory.edu/financial-aid/scholar-program",
+    "pages": [
+      {
+        "url": "https://apply.emory.edu/financial-aid/scholar-program",
+        "contentHash": "sha256:507fe9f62c282992e0471358457f57a9f3846a4eabab884f7ba3992ecc7d0fc7"
+      },
+      {
+        "url": "https://oue.college.emory.edu/scholars/scholarships/woodruff-scholarships/",
+        "contentHash": "sha256:2ab49281a1fddf6ccf53b758d67ffc94cdfdf81f049fd2b5e53dcfbfd3e26fea"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:80d7ccc95b331103497f1c752c63b694289ab7fd13d38dc4bcf84c489c03a503",
+    "schoolYears": "sha256:80d7ccc95b331103497f1c752c63b694289ab7fd13d38dc4bcf84c489c03a503",
+    "age": "sha256:80d7ccc95b331103497f1c752c63b694289ab7fd13d38dc4bcf84c489c03a503",
+    "gpa": "sha256:80d7ccc95b331103497f1c752c63b694289ab7fd13d38dc4bcf84c489c03a503",
+    "language": "sha256:80d7ccc95b331103497f1c752c63b694289ab7fd13d38dc4bcf84c489c03a503"
+  }
+}

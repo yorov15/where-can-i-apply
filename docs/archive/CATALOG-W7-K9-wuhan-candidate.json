@@ -1,0 +1,136 @@
+{
+  "id": "cug-wuhan-csc-b",
+  "status": "draft",
+  "name": {
+    "ru": "China University of Geosciences (Wuhan): CSC Silk Road для бакалавров",
+    "orig": "China University of Geosciences (Wuhan) — CSC Silk Road Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия покрывает учёбу, место в кампусе и медицинскую страховку. На жизнь выплачивают 2 500 юаней в месяц."
+    }
+  },
+  "eligibility": {
+    "citizenship": null,
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "holder of high school diploma or its equivalent"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Recent high school graduates must provide pre-graduation certificates issued by their own school."
+    },
+    "age": {
+      "maxExclusive": 25,
+      "evidence": "under the age of 25 when applying for an undergraduate program"
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "academically excellent holder of high school diploma or its equivalent"
+    },
+    "language": null,
+    "exam": {
+      "notMeasured": true,
+      "evidence": "upload a valid score report when applying for bachelor programs"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "documents",
+      "field": "schoolYears",
+      "ru": "Нужен школьный аттестат или равноценный документ. Сколько школьных лет достаточно, вуз не уточняет.",
+      "evidence": "holder of high school diploma or its equivalent"
+    },
+    {
+      "kind": "must",
+      "field": "exam",
+      "ru": "Приложи результат CSCA. Для поступления на китайскоязычную программу нужны профильный китайский и математика.",
+      "evidence": "Professional Chinese and Mathematics are mandatory for all applicants to Chinese-taught undergraduate programs at CUG."
+    },
+    {
+      "kind": "note",
+      "field": "exam",
+      "ru": "При выборе дополнительных экзаменов сверь свою специальность: в ноябрьском объявлении вуз просит выбрать физику или химию.",
+      "evidence": "Applicants are required to choose at least one of the two subjects: Physics or Chemistry, according to their intended majors."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В системе CSC выбери Type B и введи код уханьского вуза: 10491.",
+      "evidence": "If you apply for CGS-CUP programs at CUG, you need to choose Type B , and the Agency Number of CUG is 10491"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Даты для стипендии вуз объявит отдельно. Не ориентируйся на окно платного приёма.",
+      "evidence": "application time will be notified later"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия оплачивает учёбу и даёт ежемесячную выплату 2 500 юаней.",
+      "evidence": "This program provides full scholarship, including tuition, living allowance of 2500"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Также включены общежитие в кампусе и медицинская страховка.",
+      "evidence": "on campus accommodation and comprehensive medical insurance."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://eniec.cug.edu.cn/info/1012/9141.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://eniec.cug.edu.cn/info/1012/9141.htm",
+    "pages": [
+      {
+        "url": "https://eniec.cug.edu.cn/info/1012/9141.htm",
+        "contentHash": "sha256:6b4aad6ed434c3efaeb36f65f5d40c4ce3a10943a70b64dd1ac41c4c205aae4a"
+      },
+      {
+        "url": "https://eniec.cug.edu.cn/gjjyen/Scholarships/Application_Notes.htm",
+        "contentHash": "sha256:d2ee96454b86c63debe436c225e0149b5b927f7763c4d8d0947925cbd4e78d35"
+      },
+      {
+        "url": "https://eniec.cug.edu.cn/Scholarships/Chinese_Government_Scholarships.htm",
+        "contentHash": "sha256:964b73afef3024fffafbd46ed9501fdce8a5b71dfb9142f40be5638c8b661e0c"
+      },
+      {
+        "url": "https://eniec.cug.edu.cn/info/1053/9541.htm",
+        "contentHash": "sha256:ebede8c62966e4323db7136f76c7780b4eccb9e47a46a97179baa2a04883fc9a"
+      },
+      {
+        "url": "https://www.mfa.gov.cn/eng/zy/gb/202405/t20240531_11367504.html",
+        "contentHash": "sha256:cb0cfa4a87af5dcfae1ef6d4e1b8b3742dab40762ffa250f22bb7f3c8cd477a3"
+      },
+      {
+        "url": "https://eniec.cug.edu.cn/__local/F/E2/78/C116171FCBDD8E6E6F53BCEA54E_34B8311A_EFE784.pdf",
+        "contentHash": "sha256:c1444e211796afd0d76b766f9f8705593e1cd2c87e8f89f90122456a17401c53"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:20989da581748704f397298723387a77942dd4ffbf69b1b58a968a516ee100ae"
+  }
+}

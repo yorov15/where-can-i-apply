@@ -1,0 +1,95 @@
+{
+  "id": "beloit-international-full-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Beloit College: конкурс с полной оплатой обучения для иностранцев",
+    "orig": "Beloit College — International full-tuition merit award"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Оплачивают только обучение. Жильё, питание, сборы, страховка, книги и дорога остаются за студентом."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "A limited number of full-tuition scholarships are awarded to international students each year."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "International students may apply as first-year or transfer applicants"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Оплачивают только обучение. Жильё, питание, сборы, страховка, книги и дорога остаются за студентом.",
+      "evidence": "A full-tuition scholarship covers tuition expenses only."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельно попросить полную стипендию на старте нельзя: при рассмотрении заявки комиссия выбирает, кого пригласить.",
+      "evidence": "Students will be selected by the admissions committee to apply for these scholarships."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для документа I-20 нужно подтвердить деньги на остальные расходы.",
+      "evidence": "demonstrate financial support for these remaining costs to obtain an I-20 document"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.beloit.edu/offices/financial-aid/apply-for-aid/international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Beloit College — International full-tuition merit award"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.beloit.edu/offices/financial-aid/apply-for-aid/international-students/",
+    "pages": [
+      {
+        "url": "https://www.beloit.edu/offices/financial-aid/apply-for-aid/international-students/",
+        "contentHash": "sha256:28a453dd8f62a29acd48428c7cca6a8ff7864b8843c2a9fdcae15e3cc767ff00"
+      },
+      {
+        "url": "https://www.beloit.edu/admission/apply/international-applicants/",
+        "contentHash": "sha256:313d31bcf489866b10ce3ba26ee03a131dea76171fdb645824ab56b05eb91f0f"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
+    "schoolYears": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
+    "age": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
+    "gpa": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
+    "language": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39"
+  }
+}

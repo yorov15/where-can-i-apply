@@ -1,0 +1,102 @@
+{
+  "id": "coe-global-leadership",
+  "status": "published",
+  "name": {
+    "ru": "Coe College: конкурс Global Leadership на оплату обучения",
+    "orig": "Coe College — Global Leadership Full-Tuition Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Полная оплата учёбы. Для поступления всё равно нужно показать минимум 25 тысяч долларов в год; жить нужно в кампусе."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "you must be a non-citizen or non-permanent resident of the United States and attend a foreign high school"
+    },
+    "schoolCountry": {
+      "allow": "*",
+      "deny": [
+        "US"
+      ],
+      "evidence": "you must be a non-citizen or non-permanent resident of the United States and attend a foreign high school"
+    },
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "You must be a first-year undergraduate degree-seeking student"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полная оплата учёбы. Для поступления всё равно нужно показать минимум 25 тысяч долларов в год; жить нужно в кампусе.",
+      "evidence": "Global Leadership Full-Tuition Scholarship"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Поступай после зарубежной школы на очный первый курс и планируй жить в кампусе.",
+      "evidence": "You must be a first-year undergraduate degree-seeking student and intend to enroll full-time, live in on-campus residential housing"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Подтверди возможность оплачивать не менее 25 тысяч долларов в год.",
+      "evidence": "the ability to fund a minimum of $25,000 USD for each year in attendance"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "До 15 февраля 2027 года подай заявку на поступление, форму Global Leadership, резюме и эссе. Укажи в резюме лидерские роли и награды.",
+      "evidence": "Complete the Global Leadership Full-Tuition Scholarship Form (below). Submit a resume (below). Submit an essay response (below)."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://apply.coe.edu/register/global-leadership-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Coe College — Global Leadership Full-Tuition Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://apply.coe.edu/register/global-leadership-scholarship",
+    "pages": [
+      {
+        "url": "https://apply.coe.edu/register/global-leadership-scholarship",
+        "contentHash": "sha256:8cd86b0f3cba4a66dcdfd24772e958bf1d5e029ff86c099d3bbb94930d48e5d5"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolYears": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423",
+    "age": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423",
+    "gpa": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423",
+    "language": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423"
+  }
+}

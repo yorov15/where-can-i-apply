@@ -1,0 +1,89 @@
+{
+  "id": "kwangwoon-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Kwangwoon University: скидка на оплату при поступлении",
+    "orig": "Kwangwoon University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В первом семестре с TOPIK от 4 на корейском треке вуз снимает 80% платы. На английском треке этому уровню стипендии соответствуют IELTS от 8,5 или другой названный вузом сертификат."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В первом семестре с TOPIK от 4 на корейском треке вуз снимает 80% платы. На английском треке этому уровню стипендии соответствуют IELTS от 8,5 или другой названный вузом сертификат.",
+      "evidence": "TOPIK 4급 이상 소지자 TOEFL iBT 117 / IELTS 8.5 / NEW TEPS 425 이상 소지자 등록금의 80%"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://oia.kw.ac.kr/campus/scholarship.php",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kwangwoon University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://oia.kw.ac.kr/campus/scholarship.php",
+    "pages": [
+      {
+        "url": "https://oia.kw.ac.kr/campus/scholarship.php",
+        "contentHash": "sha256:321b986699928f00acbaa43c4b190e39ca3dede8a1ebc945ec7ab4859d1f3498"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:d946cfcb1e741e18e7ffa777c15750b98123635b5bcf0338eea8bb2a329b1cb8",
+    "age": "sha256:d946cfcb1e741e18e7ffa777c15750b98123635b5bcf0338eea8bb2a329b1cb8",
+    "gpa": "sha256:d946cfcb1e741e18e7ffa777c15750b98123635b5bcf0338eea8bb2a329b1cb8",
+    "language": "sha256:d946cfcb1e741e18e7ffa777c15750b98123635b5bcf0338eea8bb2a329b1cb8"
+  }
+}

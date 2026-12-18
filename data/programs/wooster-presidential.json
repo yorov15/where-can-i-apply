@@ -1,0 +1,85 @@
+{
+  "id": "wooster-presidential",
+  "status": "published",
+  "name": {
+    "ru": "College of Wooster: конкурс Presidential Scholar на обучение",
+    "orig": "The College of Wooster — Presidential Scholar"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Победителям оплачивают всю стоимость обучения. Нужны сильная учёба и вклад в своё сообщество."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Eligible applicants are new entering domestic and international First-Year students."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Eligible applicants are new entering domestic and international First-Year students."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям оплачивают всю стоимость обучения. Нужны сильная учёба и вклад в своё сообщество.",
+      "evidence": "Our most prestigious scholarship awards full tuition to students with impeccable academic records, demonstrated commitment to their communities"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Осенний раунд 2026 закрыт. Страница указывает 1 ноября в общем описании и 7 ноября для Standard Round; не переноси эти даты на новый набор.",
+      "evidence": "For our Standard Round : Submit the application for admission by November 7, 2026."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://wooster.edu/scholarship-aid/merit-scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "The College of Wooster — Presidential Scholar"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://wooster.edu/scholarship-aid/merit-scholarships",
+    "pages": [
+      {
+        "url": "https://wooster.edu/scholarship-aid/merit-scholarships",
+        "contentHash": "sha256:4dff7a815764f3233f3d1f41c87ee0ad16791f39eec4908b2f15a6258f628dd2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c69bbb669c220d55a98d316bb28f90173d208303760f0e26854075fff5e175e4",
+    "schoolYears": "sha256:c69bbb669c220d55a98d316bb28f90173d208303760f0e26854075fff5e175e4",
+    "age": "sha256:c69bbb669c220d55a98d316bb28f90173d208303760f0e26854075fff5e175e4",
+    "gpa": "sha256:c69bbb669c220d55a98d316bb28f90173d208303760f0e26854075fff5e175e4",
+    "language": "sha256:c69bbb669c220d55a98d316bb28f90173d208303760f0e26854075fff5e175e4"
+  }
+}

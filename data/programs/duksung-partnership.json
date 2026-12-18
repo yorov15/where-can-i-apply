@@ -1,0 +1,108 @@
+{
+  "id": "duksung-partnership",
+  "status": "published",
+  "name": {
+    "ru": "Duksung Women's University: четыре года обучения по Global Partnership Scholarship",
+    "orig": "Duksung Women's University — Global Partnership Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "majors": [
+    "any"
+  ],
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Отобранным участницам вуз оплачивает обучение четыре года и половину стоимости общежития один год. Нужны TOPIK от 4 и рекомендация руководителя предыдущего учебного заведения, госоргана или международной организации."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "deny": [
+        "KR"
+      ],
+      "evidence": "you are not of a Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "High school (expected) graduates with 12 years of primary and secondary education either in or outside of Korea or equivalent"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOPIK",
+          "min": 4
+        }
+      ],
+      "evidence": "TOPIK level 4 or above"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Отобранным участницам вуз оплачивает обучение четыре года и половину стоимости общежития один год. Нужны TOPIK от 4 и рекомендация руководителя предыдущего учебного заведения, госоргана или международной организации.",
+      "evidence": "100% waive of tuition for 4 years 2. 50% of dormitory fee for 1 year"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Путь для девушек: у заявительницы и обоих родителей должно быть некорейское гражданство.",
+      "evidence": "Female students with a non-Korean nationality and both parents also holding a non-Korean nationality"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Приложи рекомендательное письмо. Отбор конкурсный.",
+      "evidence": "A recommendation from the head of a graduated institution or government, international organization"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.duksung.ac.kr/eng/contents/contents.do?ciIdx=2581&menuId=3763",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Duksung Women's University"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.duksung.ac.kr/eng/contents/contents.do?ciIdx=2581&menuId=3763",
+    "pages": [
+      {
+        "url": "https://www.duksung.ac.kr/eng/contents/contents.do?ciIdx=2581&menuId=3763",
+        "contentHash": "sha256:9473ceebc4e854f2011e37bec52d6c741ab7ef13415a93dc18645554b9c84700"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:eea5e4b6903b05b36af09a3414671b5ed8ba66ab0e4e75c6e5483a225d082453",
+    "age": "sha256:eea5e4b6903b05b36af09a3414671b5ed8ba66ab0e4e75c6e5483a225d082453",
+    "gpa": "sha256:eea5e4b6903b05b36af09a3414671b5ed8ba66ab0e4e75c6e5483a225d082453"
+  }
+}

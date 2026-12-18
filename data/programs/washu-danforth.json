@@ -1,0 +1,95 @@
+{
+  "id": "washu-danforth",
+  "status": "published",
+  "name": {
+    "ru": "WashU: конкурс Danforth, полная или частичная оплата обучения",
+    "orig": "Washington University in St. Louis — Danforth Scholars Program"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В верхнем варианте оплачивают всю учёбу и добавляют 2 500 долларов. Есть и частичные награды: полная ставка не гарантируется."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students are welcome to apply to the Danforth Scholars Program and the Annika Rodriguez Scholars Program."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "First-Year Scholarships Signature Scholars Programs Danforth Scholars Program"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В верхнем варианте оплачивают всю учёбу и добавляют 2 500 долларов. Есть и частичные награды: полная ставка не гарантируется.",
+      "evidence": "Danforth Scholars may receive full-tuition scholarships with a $2,500 stipend or partial-tuition scholarships."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "После заявки в WashU ответь на вопрос в WashU Pathway. Приоритетная дата была 16 декабря; заявки на стипендию принимают до 4 января 2027 года.",
+      "evidence": "Scholarship applications must be received by January 4, 2027."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Финалисту нужно участвовать в онлайн-интервью.",
+      "evidence": "Finalists must attend the interview to remain eligible."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-04",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admissions.washu.edu/danforth-scholars-program/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Washington University in St. Louis — Danforth Scholars Program"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admissions.washu.edu/danforth-scholars-program/",
+    "pages": [
+      {
+        "url": "https://admissions.washu.edu/danforth-scholars-program/",
+        "contentHash": "sha256:178d26be558e87824d851851e7de4b6b3f1e0fd9eb8b8176e8cd7396019b41bc"
+      },
+      {
+        "url": "https://scholars.washu.edu/about/scholar-program-faq/",
+        "contentHash": "sha256:f1021a82e79de5fc422b04d6a9412f638aa993ff515095b196cce38c79d4e73f"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:1d8596b3fac6d8b8d05a67025e3e78b6364caedd93dbd72167df84c59c52361a",
+    "schoolYears": "sha256:1d8596b3fac6d8b8d05a67025e3e78b6364caedd93dbd72167df84c59c52361a",
+    "age": "sha256:1d8596b3fac6d8b8d05a67025e3e78b6364caedd93dbd72167df84c59c52361a",
+    "gpa": "sha256:1d8596b3fac6d8b8d05a67025e3e78b6364caedd93dbd72167df84c59c52361a",
+    "language": "sha256:1d8596b3fac6d8b8d05a67025e3e78b6364caedd93dbd72167df84c59c52361a"
+  }
+}

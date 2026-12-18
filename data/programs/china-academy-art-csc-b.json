@@ -1,0 +1,158 @@
+{
+  "id": "china-academy-art-csc-b",
+  "status": "published",
+  "name": {
+    "ru": "China Academy of Art: стипендия CSC Silk Road",
+    "orig": "China Academy of Art — CSC Type B Silk Road"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Обучение, общежитие в кампусе, медицинская страховка и ежемесячная выплата бакалавру 2 500 CNY. Возврат взноса за заявку не предусмотрен."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Silk Road Program: Undergraduates, master's students and doctoral students (open only to citizens of Belt and Road co-partner countries"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Hold a high school diploma; under the age of 25."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Undergraduate program: Hold a high school diploma; under the age of 25."
+    },
+    "age": {
+      "maxExclusive": 25,
+      "evidence": "Undergraduate program: Hold a high school diploma; under the age of 25."
+    },
+    "gpa": {
+      "notMeasured": true,
+      "evidence": "Applicants shall have excellent academic records."
+    },
+    "language": {
+      "anyOf": [
+        {
+          "test": "HSK",
+          "min": 4,
+          "evidence": "Applicants for Chinese-taught undergraduate, master's and doctoral programs must achieve HSK Level 4."
+        }
+      ],
+      "evidence": "Applicants for Chinese-taught undergraduate, master's and doctoral programs must achieve HSK Level 4."
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "All undergraduate applicants must take the China Scholastic Competency Assessment (CSCA)"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Silk Road открыт бакалаврам из стран инициативы «Пояс и путь».",
+      "evidence": "Silk Road Program: Undergraduates, master's students and doctoral students (open only to citizens of Belt and Road co-partner countries"
+    },
+    {
+      "kind": "note",
+      "field": "citizenship",
+      "ru": "Среди стран-участниц: Казахстан, Кыргызстан, Таджикистан, Туркменистан и Узбекистан.",
+      "evidence": "The 25 neighboring countries that have signed Belt and Road cooperation documents with China are Afghanistan, Timor-Leste, Russia, the Philippines, the Republic of Korea, Kazakhstan, Laos, Cambodia, Kyrgyzstan, Mongolia, Malaysia, Myanmar, Brunei, Pakistan, Sri Lanka, Bangladesh, Nepal, Maldives, Singapore, Tajikistan, Thailand, Turkmenistan, Uzbekistan"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В Академии искусств не все специальности доступны по стипендии. Проверь выбранное направление до оплаты заявки.",
+      "evidence": "the Silk Road Program of the Chinese Government Scholarship has restrictions on eligible majors."
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для бакалавриата на китайском нужен HSK 4.",
+      "evidence": "Applicants for Chinese-taught undergraduate, master's and doctoral programs must achieve HSK Level 4."
+    },
+    {
+      "kind": "must",
+      "field": "exam",
+      "ru": "Сдай CSCA. Какими будут предметы экзамена, уточни в Академии по своей специальности.",
+      "evidence": "All undergraduate applicants must take the China Scholastic Competency Assessment (CSCA)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала подай документы в Академию. После проверки документов кандидата ждёт собеседование.",
+      "evidence": "Our university adopts a \"preliminary review+interview\" selection mechanism for international student admission assessment."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Номинированные кандидаты затем заполняют заявку в CSC. Код Академии: 10355.",
+      "evidence": "Receiving Agency Code:10355."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Срок Silk Road ещё не объявлен. Дату 31 декабря 2026 года для последипломной программы не используй.",
+      "evidence": "Deadline for High-Level Postgraduate Program: 31 December 2026. Deadline for Silk Road Program to be announced separately."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Бакалаврам покрывают учёбу, общежитие в кампусе и выплачивают 2 500 юаней в месяц.",
+      "evidence": "Full Scholarship 1. Tuition waiver; 2. Free on-campus accommodation; 3. Monthly stipend: l Undergraduates: 2500RMB/month"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нельзя одновременно получать другую стипендию.",
+      "evidence": "Applicants shall not receive other scholarships simultaneously."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admission.caa.edu.cn/en/info/1058/1041.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://admission.caa.edu.cn/en/info/1058/1041.htm",
+    "pages": [
+      {
+        "url": "https://admission.caa.edu.cn/en/info/1058/1041.htm",
+        "contentHash": "sha256:27b9e832dbe470cb501e4c590405a7d8350bfc389cae1e58b27f20d4c30a3579"
+      },
+      {
+        "url": "https://admission.caa.edu.cn/en/Admissions/Admission.htm",
+        "contentHash": "sha256:5ded26e7c53cfd4a197468b4a5796558f0a562e4d9511bb2dd5813ad3090f7d1"
+      },
+      {
+        "url": "https://www.mfa.gov.cn/eng/zy/gb/202405/t20240531_11367504.html",
+        "contentHash": "sha256:cb0cfa4a87af5dcfae1ef6d4e1b8b3742dab40762ffa250f22bb7f3c8cd477a3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:d9b0d5f164035441ee37446a91b9a72ef857681cd78f59d1f1878d27a2ccfa56"
+  }
+}

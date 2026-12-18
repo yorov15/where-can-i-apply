@@ -1,0 +1,95 @@
+{
+  "id": "lafayette-marquis-fellowship",
+  "status": "published",
+  "name": {
+    "ru": "Lafayette College: Marquis Fellowship на всю стоимость обучения",
+    "orig": "Lafayette College — Marquis Fellowship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Marquis Fellowship покрывает всю стоимость обучения; стипендия с похожим названием Marquis Scholarship покрывает только половину."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "International students are eligible to receive merit scholarships."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Only first-time applicants are considered for merit-based scholarships"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Marquis Fellowship покрывает всю стоимость обучения; стипендия с похожим названием Marquis Scholarship покрывает только половину.",
+      "evidence": "The Marquis Fellowship is a full-tuition scholarship."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Рассматривают только впервые поступающих; решение опирается на прежние академические результаты.",
+      "evidence": "Only first-time applicants are considered for merit-based scholarships"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельная форма не требуется; комиссия номинирует кандидатов при поступлении.",
+      "evidence": "Students are not required to apply for such merit awards."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://admissions.lafayette.edu/scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Lafayette College — Marquis Fellowship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admissions.lafayette.edu/scholarships/",
+    "pages": [
+      {
+        "url": "https://admissions.lafayette.edu/scholarships/",
+        "contentHash": "sha256:6efaae3cab011b64dae16fa42d6f7eb2a039a88de865142c50a1e11c88297f01"
+      },
+      {
+        "url": "https://admissions.lafayette.edu/apply/international-students/international-student-faq/",
+        "contentHash": "sha256:ec769fdc5d5eda634b7423e8be0f380f0254c7033359c59714cf4b5507bde2a4"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:d34d50308531afdbb0b1d6509939e9c57453e54c5b1bb07ae139bd1c28d801c9",
+    "schoolYears": "sha256:d34d50308531afdbb0b1d6509939e9c57453e54c5b1bb07ae139bd1c28d801c9",
+    "age": "sha256:d34d50308531afdbb0b1d6509939e9c57453e54c5b1bb07ae139bd1c28d801c9",
+    "gpa": "sha256:d34d50308531afdbb0b1d6509939e9c57453e54c5b1bb07ae139bd1c28d801c9",
+    "language": "sha256:d34d50308531afdbb0b1d6509939e9c57453e54c5b1bb07ae139bd1c28d801c9"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "vse-prague-international-relations",
+  "status": "published",
+  "name": {
+    "ru": "Пражский экономический университет: факультет международных отношений на чешском",
+    "orig": "Prague University of Economics and Business: Faculty of International Relations, Czech bachelor programmes"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Учёба на чешском без платы за обучение. Жильё, питание, дорога и возможные сборы за подачу не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "note": "На чешском плата в государственном вузе не зависит от гражданства. Приём и признание аттестата проверяются отдельно."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Úspěšně složit maturitní zkoušku z českého nebo slovenského jazyka, případně absolvovat vstupní test z češtiny pro cizince .",
+      "note": "Календарный порог по году выпуска для этого пути не подтверждён. Проверь требования факультета к школьному документу."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Úspěšně složit maturitní zkoušku z českého nebo slovenského jazyka, případně absolvovat vstupní test z češtiny pro cizince .",
+      "note": "Для учёбы на чешском проверь способ подтверждения языка в правилах программы."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай программу на чешском: в государственном вузе бесплатная учёба не зависит от гражданства.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Нужен выпускной экзамен по чешскому или словацкому либо вступительный тест по чешскому для иностранцев.",
+      "evidence": "Úspěšně složit maturitní zkoušku z českého nebo slovenského jazyka, případně absolvovat vstupní test z češtiny pro cizince .",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для набора 2027/28 подай заявку с 1 декабря 2026 по 30 апреля 2027. 9 июня указан как день вступительных экзаменов.",
+      "evidence": "1. 12. - 30. 4. 2026-2027 Podání přihlášky na akademický rok 2027/2028 9. 6. 2027 Přijímací zkoušky",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заявка стоит 1 050 чешских крон.",
+      "evidence": "Poplatek za přihlášku činí 1 050 Kč .",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://fmv.vse.cz/bakalarske-studium/prijimaci-rizeni/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://fmv.vse.cz/bakalarske-studium/prijimaci-rizeni/",
+    "pages": [
+      {
+        "url": "https://fmv.vse.cz/bakalarske-studium/prijimaci-rizeni/",
+        "contentHash": "sha256:9f308461ee5e04cc7ae42453f2e2b3635849154510d87ac5fc273ffa9c1ba72c"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:1c22a2979196062355f260a1305ff88b50acd0938cb79202ade834fd4a08fd59",
+    "schoolYears": "sha256:1c22a2979196062355f260a1305ff88b50acd0938cb79202ade834fd4a08fd59",
+    "age": "sha256:1c22a2979196062355f260a1305ff88b50acd0938cb79202ade834fd4a08fd59",
+    "gpa": "sha256:1c22a2979196062355f260a1305ff88b50acd0938cb79202ade834fd4a08fd59"
+  }
+}

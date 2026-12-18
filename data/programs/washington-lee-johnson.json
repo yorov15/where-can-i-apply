@@ -1,0 +1,99 @@
+{
+  "id": "washington-lee-johnson",
+  "status": "published",
+  "name": {
+    "ru": "Washington and Lee: стипендия Johnson на учёбу и проживание",
+    "orig": "Washington and Lee University — Johnson Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Победителям оплачивают обучение, сборы, жильё и питание. Предусмотрены средства для одного летнего проекта."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Scholarships and/or financial aid application ( international students are eligible for both at W&L"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "roughly 10% of the first-year class"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителям оплачивают обучение, сборы, жильё и питание. Предусмотрены средства для одного летнего проекта.",
+      "evidence": "Johnson Scholarships cover tuition and fees, housing and food, and $10,000 in funding for a summer experience"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Отбор оценивает успеваемость и проявленное лидерство.",
+      "evidence": "selected based on academic achievement and demonstrated leadership"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Добавь конкурсное эссе к заявке. Университет указывает 1 декабря; проверь год набора.",
+      "evidence": "application essay, no later than December 1"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.wlu.edu/admissions/the-johnson-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Washington and Lee University — Johnson Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.wlu.edu/admissions/the-johnson-scholarship",
+    "pages": [
+      {
+        "url": "https://www.wlu.edu/admissions/the-johnson-scholarship",
+        "contentHash": "sha256:18677f769a5bfceca468b7ff6627bbe77f99a8c5e468bc146dc1c24eb2c610f6"
+      },
+      {
+        "url": "https://www.wlu.edu/admissions/apply/for-international-applicants",
+        "contentHash": "sha256:675c940824307ede0f1f693503a710a70a86203e878ccf30e0a98d876b891de6"
+      },
+      {
+        "url": "https://www.wlu.edu/admissions/the-johnson-scholarship/application-instructions",
+        "contentHash": "sha256:7612127ed7631ffa1c9c2ea8d457bf85aac8f3233ab862757e35c6190435303c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
+    "schoolYears": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
+    "age": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
+    "gpa": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04",
+    "language": "sha256:1107ddacb265305b92530b83db159f4507400041df406dc03219ff880c9b7b04"
+  }
+}

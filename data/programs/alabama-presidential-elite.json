@@ -1,0 +1,111 @@
+{
+  "id": "alabama-presidential-elite",
+  "status": "published",
+  "name": {
+    "ru": "University of Alabama: Presidential Elite на обучение, жильё на первый год",
+    "orig": "The University of Alabama — Presidential Elite"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия покрывает учёбу до восьми семестров; жильё в кампусе оплачивают только на первом курсе."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "2027 Out-of-State and International Freshman Automatic Merit Scholarships"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "2027 Out-of-State and International Freshman Automatic Merit Scholarships"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": {
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": 1600,
+          "evidence": "1600 SAT"
+        },
+        {
+          "test": "ACT",
+          "min": 36,
+          "evidence": "36 ACT"
+        }
+      ],
+      "evidence": "a 4.0+ GPA and 36 ACT or 1600 SAT"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия покрывает учёбу до восьми семестров; жильё в кампусе оплачивают только на первом курсе.",
+      "evidence": "Value of tuition for up to four years or eight semesters for degree-seeking undergraduate and graduate or law studies First year of on-campus housing"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны GPA от 4,0 и либо ACT 36, либо SAT 1600. Баллы берут за одну дату сдачи.",
+      "evidence": "A student with a 4.0+ GPA and 36 ACT or 1600 SAT will be selected"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельной формы для этой автоматической стипендии нет.",
+      "evidence": "These scholarships are included in the UA Undergraduate App and do not require an additional application."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для начала учёбы летом или осенью 2027 приоритетный срок подачи заявки и официальных баллов был 4 декабря. После срока рассмотрение возможно только при наличии средств.",
+      "evidence": "Summer/Fall 2027 Application deadline and official score reports due by December 4. GPA considered through end of junior year. Students who did not meet the priority deadline may be considered for scholarships on a funds available basis."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://afford.ua.edu/scholarships/oos-international-freshman/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "The University of Alabama — Presidential Elite"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://afford.ua.edu/scholarships/oos-international-freshman/",
+    "pages": [
+      {
+        "url": "https://afford.ua.edu/scholarships/oos-international-freshman/",
+        "contentHash": "sha256:817379a4e63b1dd5d6b5e445905fcc8a3b6787d01a3fd1179a31f37be70a66f8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:100649095a665054980e4389b4fcd99a2641307135ad2034fcfa9665e2f57285",
+    "schoolYears": "sha256:100649095a665054980e4389b4fcd99a2641307135ad2034fcfa9665e2f57285",
+    "age": "sha256:100649095a665054980e4389b4fcd99a2641307135ad2034fcfa9665e2f57285",
+    "gpa": "sha256:100649095a665054980e4389b4fcd99a2641307135ad2034fcfa9665e2f57285",
+    "language": "sha256:100649095a665054980e4389b4fcd99a2641307135ad2034fcfa9665e2f57285"
+  }
+}

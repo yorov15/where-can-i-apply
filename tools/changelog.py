@@ -118,7 +118,7 @@ def feed_xml(entries, names, limit: int = FEED_LIMIT, today: str | None = None) 
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">',
         "  <title>Nerio: что изменилось в программах</title>",
-        "  <subtitle>Правки в правилах, сроках и условиях программ. Лента ничего не знает о своих читателях.</subtitle>",
+        "  <subtitle>Узнай, какие правила, сроки и условия программ изменились. Nerio не знает, кто читает ленту.</subtitle>",
         f'  <link href="{BASE}"/>',
         f'  <link rel="self" type="application/atom+xml" href="{BASE}feed.xml"/>',
         f"  <id>{FEED_ID}</id>",
@@ -133,7 +133,7 @@ def feed_xml(entries, names, limit: int = FEED_LIMIT, today: str | None = None) 
             f"    <id>tag:kuda-podat.vercel.app,{entry['date']}:{escape(entry['id'])}</id>",
             f'    <link href="{BASE}"/>',
             f"    <updated>{entry['date']}T00:00:00Z</updated>",
-            f"    <summary>{escape(f'Изменено в карточке «{name}»: {text}. Открой сайт и сверь условия.')}</summary>",
+            f"    <summary>{escape(f'В карточке «{name}» изменилось следующее: {text}. Сверь подробности на сайте программы.')}</summary>",
             "  </entry>",
         ]
     lines.append("</feed>")

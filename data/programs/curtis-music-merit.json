@@ -1,0 +1,105 @@
+{
+  "id": "curtis-music-merit",
+  "status": "published",
+  "name": {
+    "ru": "Curtis Institute of Music: бакалавриат музыки с оплатой обучения",
+    "orig": "Curtis Institute of Music — Bachelor of Music merit scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "arts"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Зачисленным по прослушиванию оплачивают обучение. Жильё эта стипендия не покрывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Do international students qualify for the full-tuition scholarship? Yes."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "All students who are accepted by audition into all degree programs receive a merit based full-tuition scholarship"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Зачисленным по прослушиванию оплачивают обучение. Жильё эта стипендия не покрывает.",
+      "evidence": "All students at Curtis Institute of Music receive merit-based, full-tuition scholarships regardless of their financial situation."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Пройди прослушивание для поступления на музыкальную программу.",
+      "evidence": "All students who are accepted by audition into all degree programs receive a merit based full-tuition scholarship"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Помощь на проживание рассматривают отдельно по финансовой нужде.",
+      "evidence": "Does the scholarship cover living expenses? No."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если английский не твой родной язык, результаты языкового теста попросят после зачисления для определения программы. Для самого решения о приёме Curtis результаты не требует.",
+      "evidence": "All international students, for whom English is not their first language, whether graduate or undergraduate, must submit scores from a current test of English as a foreign language upon acceptance."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.curtis.edu/apply/financial-aid/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Curtis Institute of Music — Bachelor of Music merit scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.curtis.edu/apply/financial-aid/",
+    "pages": [
+      {
+        "url": "https://www.curtis.edu/apply/financial-aid/",
+        "contentHash": "sha256:db0dee75b888bc49072845a7bbd0cb9ffa2b807c33c85bdd8438df261c6c1fc8"
+      },
+      {
+        "url": "https://www.curtis.edu/apply/faq/",
+        "contentHash": "sha256:48b675775db6fc441e5f905388af40c307b835653ea368fc7fa7c39a9899b15f"
+      },
+      {
+        "url": "https://www.curtis.edu/learn/degrees-diplomas/bachelor-of-music/",
+        "contentHash": "sha256:1a07908b6909566b575dbf5633371052b4b8b8283382c73301907d9633146a00"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:284e5881a2b7ebbeb6aca9b8d5988a7c9ed01d266e5aa08cc7a89e925f002c2a",
+    "schoolYears": "sha256:284e5881a2b7ebbeb6aca9b8d5988a7c9ed01d266e5aa08cc7a89e925f002c2a",
+    "age": "sha256:284e5881a2b7ebbeb6aca9b8d5988a7c9ed01d266e5aa08cc7a89e925f002c2a",
+    "gpa": "sha256:284e5881a2b7ebbeb6aca9b8d5988a7c9ed01d266e5aa08cc7a89e925f002c2a",
+    "language": "sha256:284e5881a2b7ebbeb6aca9b8d5988a7c9ed01d266e5aa08cc7a89e925f002c2a"
+  }
+}

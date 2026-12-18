@@ -20,7 +20,10 @@ const alias = (orig) => ALIASES.filter(([latin]) => orig.includes(latin)).map(([
 // Только явный список принимаемых экзаменов: упоминание в тексте может быть запретом.
 export const acceptsDuolingo = program => (program.eligibility?.language?.anyOf ?? []).some(option => option.test === 'DUOLINGO');
 
-export function matchesFilter(item, { query, bucket, country, kind, duolingo, noFee, deadline }) {
+// У обеих статей отмечена помощь. Полное покрытие это не обещает.
+export const hasStudyLivingAid = program => program.coverage?.tuition === true && program.coverage?.living === true;
+
+export function matchesFilter(item, { query, bucket, country, kind, duolingo, noFee, studyLivingAid, deadline }) {
   if (bucket === 'plan' ? !item.plan : bucket !== 'all' && item.bucket !== bucket) return false;
   if (deadline === 'open' && !item.open) return false;
   if (deadline === 'soon' && !item.soon) return false;
@@ -28,6 +31,7 @@ export function matchesFilter(item, { query, bucket, country, kind, duolingo, no
   if (kind && item.kind !== kind) return false;
   if (duolingo && item.duolingo !== true) return false;
   if (noFee && item.feeFree !== true) return false;
+  if (studyLivingAid && item.studyLivingAid !== true) return false;
   const words = norm(query).split(/\s+/).filter(Boolean);
   if (!words.length) return true;
   // Тип показан в карточке словами, поэтому его можно и набрать.

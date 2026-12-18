@@ -1,0 +1,120 @@
+{
+  "id": "trnava-social-work",
+  "status": "published",
+  "name": {
+    "ru": "Трнавский университет: социальная работа",
+    "orig": "Social Work"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На странице программы указана нулевая плата за стандартный срок очной учёбы на словацком. Жильё и дорогу этот путь не обещает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "If you are not a Union citizen, you will need to: Evidence of the highest level of educational attainment (recognition of a diploma/certificate is required).",
+      "note": "Если ты не гражданин ЕС, проверь признание школьного документа. Окончательный допуск определяет факультет."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education.",
+      "note": "Нужно полное среднее образование; с иностранным аттестатом проверь его признание."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education.",
+      "note": "Требуется документ об окончании школы. Отдельный порог по году выпуска в карточке программы не указан."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Applicants who have not passed the high school graduation exam in Slovak or Czech must also take a Slovak language test-level B1-prepared by the faculty as part of the admissions process.",
+      "note": "Без выпускного экзамена на словацком или чешском нужен тест факультета B1."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Платы за обучение нет при очной учёбе на словацком в пределах нормативного срока. Стипендия на жизнь и проезд не подтверждена.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата проверь процедуру признания; обычной копии может быть недостаточно.",
+      "evidence": "If you are not a Union citizen, you will need to: Evidence of the highest level of educational attainment (recognition of a diploma/certificate is required).",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Срок подачи на 2027/28: до 31.03.2027.",
+      "evidence": "Apply the application for study 31.03.2027",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Если выпускной экзамен был не на словацком или чешском, сдай тест факультета по словацкому B1. Для участия в отборе нужно минимум 60%.",
+      "evidence": "Applicants who have not passed the high school graduation exam in Slovak or Czech must also take a Slovak language test-level B1-prepared by the faculty as part of the admissions process. Only applicants who achieve a minimum score of 60% on the Slovak language test may be included in the selection process",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Электронная заявка стоит 51 евро.",
+      "evidence": "E-application form: 51 €",
+      "field": null,
+      "fee": {
+        "amount": 51,
+        "currency": "EUR",
+        "evidence": "E-application form: 51 €"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.portalvs.sk/en/studijny-program/socialna-praca5",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.portalvs.sk/en/studijny-program/socialna-praca5",
+    "pages": [
+      {
+        "url": "https://www.portalvs.sk/en/studijny-program/socialna-praca5",
+        "contentHash": "sha256:2b069cc2e5c1f2c7529e73371fc2170e00220841e6cd6fb350ed8780bff072ec"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:93e771a52e10f7c3f67b463768eca23fb6528b31c58b2099c4026b6ce5215613",
+    "age": "sha256:93e771a52e10f7c3f67b463768eca23fb6528b31c58b2099c4026b6ce5215613",
+    "gpa": "sha256:93e771a52e10f7c3f67b463768eca23fb6528b31c58b2099c4026b6ce5215613"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "depauw-rector",
+  "status": "published",
+  "name": {
+    "ru": "DePauw: конкурс Rector на всю стоимость обучения",
+    "orig": "DePauw University — Edward G. Rector Scholarship"
+  },
+  "hostCountry": "US",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия за академические достижения покрывает всю стоимость обучения."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Below a list of scholarship awards and need based aid grants available to international students."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "All students who submit admission applications are considered for merit-based scholarships"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия за академические достижения покрывает всю стоимость обучения.",
+      "evidence": "the Rector scholarship provides full tuition scholarship."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для отбора учитывают учёбу и лидерство; приглашённым кандидатам нужно эссе.",
+      "evidence": "Selection criteria include rigorous academic records, leadership abilities and a required essay"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.depauw.edu/admission-aid/apply/international-applicants/international-students/scholarships-and-financial-aid-for-international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "DePauw University — Edward G. Rector Scholarship"
+    }
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.depauw.edu/admission-aid/apply/international-applicants/international-students/scholarships-and-financial-aid-for-international-students/",
+    "pages": [
+      {
+        "url": "https://www.depauw.edu/admission-aid/apply/international-applicants/international-students/scholarships-and-financial-aid-for-international-students/",
+        "contentHash": "sha256:80f9c230a21ef8b544777b7f7f6149a5a81e8ef37aa5313d441182c049ab487b"
+      },
+      {
+        "url": "https://www.depauw.edu/admission-aid/scholarships-aid/types-of-aid/scholarships/",
+        "contentHash": "sha256:335d6f8c41a63ab5d1df5cd63dc0b95dafde876e90387ae5fb613f2e0ad18b27"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
+    "schoolYears": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
+    "age": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
+    "gpa": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
+    "language": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34"
+  }
+}

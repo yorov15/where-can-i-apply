@@ -10,7 +10,7 @@ import { agenda } from './agenda.js';
 import { timeLeft, formatDue, dateTile, plural } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { isStale, STALE_DAYS } from '../lib/dates.js';
-import { acceptsDuolingo } from './filter.js';
+import { acceptsDuolingo, hasStudyLivingAid } from './filter.js';
 import { refreshFilter } from './filter-view.js';
 import { countryName } from '../lib/countries.js';
 import { kindLabel } from '../lib/kinds.js';
@@ -467,6 +467,7 @@ function card(row, today, details, plan, guest = false, order = 0) {
   box.dataset.bucket = guest ? 'all' : model.bucket;
   box.dataset.duolingo = acceptsDuolingo(row.program) ? '1' : '0';
   box.dataset.feeFree = row.program.feeFree === true ? '1' : '0';
+  box.dataset.studyLivingAid = hasStudyLivingAid(row.program) ? '1' : '0';
   // Срок — для фильтра «идёт / скоро» и порядка «сначала ближайший».
   const term = deadlineWindow(row.program.deadline, today);
   box.dataset.open = term.open ? '1' : '0';
