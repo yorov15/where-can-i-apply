@@ -51,6 +51,13 @@ export function renderWeekRecovery(recovery, handlers) {
   if (recovery.items.length) {
     const details = el('details', 'route-more');
     details.append(el('summary', null, `Как изменились дела (${recovery.items.length})`));
+    details.open = true;
+    const count = outcome => recovery.items.filter(item => item.outcome === outcome).length;
+    const labels = [['today-week', 'На этой неделе'], ['later-week', 'Перенесено'],
+      ['verify', 'Сначала проверить'], ['drop', 'Не в новом плане']];
+    const counts = labels.map(([outcome, label]) => [count(outcome), label])
+      .filter(([n]) => n).map(([n, label]) => `${label}: ${n}`);
+    details.append(el('p', 'route-detail', counts.join(' · ')));
     const list = el('ul', 'route-gaps');
     for (const item of recovery.items) {
       const row = el('li');

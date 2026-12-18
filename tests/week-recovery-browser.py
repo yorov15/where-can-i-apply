@@ -78,8 +78,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(review.locator('[data-recovery-goal=verify]').filter(has_text='Smith')).to_contain_text('Ожидаемая дата')
         expect(review.get_by_role('link', name='Стипендия правительства Брунея')).to_be_visible()
         expect(review.get_by_text('15 февраля 2027', exact=False)).to_be_visible()
-        review.get_by_text('Как изменились дела', exact=False).click()
-        expect(review.locator('[data-recovery-task=drop]').filter(has_text='Прошлая тренировка')).to_contain_text('не добавляем')
+        expect(review.locator('details')).to_have_attribute('open', '')
+        expect(review.get_by_text('Не в новом плане:', exact=False)).to_be_visible()
+        dropped = review.locator('[data-recovery-task=drop]').filter(has_text='Прошлая тренировка')
+        expect(dropped).to_be_visible()
+        expect(dropped).to_contain_text('не добавляем')
         screenshots = os.getenv('NERIO_SCREENSHOTS')
         if screenshots:
             place = Path(screenshots)
