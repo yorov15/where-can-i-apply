@@ -1575,9 +1575,9 @@ loadIndex()
       // После его загрузки обновим снимок один раз с полными данными.
       bootWeek = null;
       routeData = null;
-      if (!detailsStarted) startInitialDetails();
       loadRouteData();
       if (onPlanScreen()) renderRouteView();
+      if (!detailsStarted) startInitialDetails();
       return;
     }
     loadRouteData().then(() => {
