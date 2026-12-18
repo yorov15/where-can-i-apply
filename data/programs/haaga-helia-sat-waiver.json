@@ -1,0 +1,90 @@
+{
+  "id": "haaga-helia-sat-waiver",
+  "name": {
+    "ru": "Haaga-Helia: скидка 30% для поступивших с высоким SAT",
+    "orig": "Haaga-Helia University of Applied Sciences — SAT tuition fee waiver"
+  },
+  "hostCountry": "FI",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business",
+    "cs",
+    "social"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В наборе с 2027 года высокий SAT даёт скидку 30% на обучение в пределах нормативных 3,5 лет; скидка не складывается с другими стипендиями."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "who are required to pay tuition fees and"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicants enrolling in a bachelor's degree program from 1 January 2027"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В наборе с 2027 года высокий SAT даёт скидку 30% на обучение в пределах нормативных 3,5 лет; скидка не складывается с другими стипендиями.",
+      "evidence": "a 30% scholarship in the form of tuition fee waiver for the entire degree"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужен результат SAT строго выше 1400. На августовский набор ежегодно предусмотрено шесть скидок.",
+      "evidence": "Ten of these waivers are awarded each year: 4 for the January intake and 6 for the August intake."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для старта в августе 2027 подай заявку через Rolling Admission до 12 мая. Проверь, какие программы принимают SAT.",
+      "evidence": "from 30 October 2026 to 12 May 2027 , you may apply for studies that start in August 2027."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-30",
+    "closes": "2027-05-12",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.haaga-helia.fi/en/rolling-admission",
+  "source": {
+    "url": "https://www.haaga-helia.fi/en/tuition-fees-and-scholarships?userLang=en",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://www.haaga-helia.fi/en/tuition-fees-and-scholarships?userLang=en",
+        "contentHash": "sha256:e510d15186cf8fcea7792a31d653524d814aa0a96289f4c6b0862a074556c36a"
+      },
+      {
+        "url": "https://www.haaga-helia.fi/en/rolling-admission",
+        "contentHash": "sha256:d63460ac93b12bfa5bf968d9c8cd91267da5710378af188720d7c41b1e6a2480"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:f269c27c338922274366e0302ab9c5c8fda133b7585de7126565144d855507f3",
+    "schoolYears": "sha256:f269c27c338922274366e0302ab9c5c8fda133b7585de7126565144d855507f3",
+    "age": "sha256:f269c27c338922274366e0302ab9c5c8fda133b7585de7126565144d855507f3",
+    "gpa": "sha256:f269c27c338922274366e0302ab9c5c8fda133b7585de7126565144d855507f3",
+    "language": "sha256:f269c27c338922274366e0302ab9c5c8fda133b7585de7126565144d855507f3"
+  },
+  "status": "published"
+}

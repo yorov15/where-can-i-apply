@@ -1,0 +1,102 @@
+{
+  "id": "istinye-international-merit",
+  "name": {
+    "ru": "Университет Истинье: скидки и конкурс Merit Scholarship",
+    "orig": "İstinye University — International Discounts and Merit Scholarship"
+  },
+  "hostCountry": "TR",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Merit Scholarship доступна только после полного учебного года. Размер зависит от среднего балла и места по успеваемости на кафедре; не рассчитывай на эту стипендию для оплаты первого курса."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Foreign nationals, provided that they have not studied at or graduated from secondary education (high school) institutions in Türkiye"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Provided that they are in the final year of high school or have already graduated from high school"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Merit Scholarship доступна только после полного учебного года. Размер зависит от среднего балла и места по успеваемости на кафедре; не рассчитывай на эту стипендию для оплаты первого курса.",
+      "evidence": "students who have completed one academic year may be awarded a merit scholarship in varying amounts."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "5% скидки на обучение могут получить одновременно обучающиеся братья и сёстры с активным статусом иностранных студентов; вуз требует продлённую регистрацию с оплатой.",
+      "evidence": "5% sibling discount is applied to each sibling who is simultaneously enrolled at our university as an active international student."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Приём на бакалавриат 2027/28 открыт до 31 октября 2027. Это срок поступления, не срок Merit Scholarship.",
+      "evidence": "Date of Application: 23 November 2026 - 31 October 2027"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для заявки нужны паспорт и аттестат или справка из выпускного класса. Подтверждение эквивалентности аттестата на этапе подачи не требуется.",
+      "evidence": "High school diploma or an official document confirming that you are currently in your final year of high school"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-23",
+    "closes": "2027-10-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://international.istinye.edu.tr/en/how-apply-isu",
+  "source": {
+    "url": "https://international.istinye.edu.tr/en/quotas-and-tuition-fees",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://international.istinye.edu.tr/en/quotas-and-tuition-fees",
+        "contentHash": "sha256:e08726acee4e24f72664e5c98e0215992f76a9d383d0c62ad102d3a5ab35c10a"
+      },
+      {
+        "url": "https://international.istinye.edu.tr/en/application-calendar",
+        "contentHash": "sha256:abcfe7c35aeee2d2bf41aa2f5ed25409c4d17e0c6424b5ca099d22c049ccf297"
+      },
+      {
+        "url": "https://international.istinye.edu.tr/en/application-criteria",
+        "contentHash": "sha256:1b314c730bbed6b64ee0074ed2056ddf56b5283e313d326501e8ae4be3e6946e"
+      },
+      {
+        "url": "https://international.istinye.edu.tr/en/how-apply-isu",
+        "contentHash": "sha256:9a7d1201b193494dbe910debc5bf3c09535bfd7dbfe4478b2fe8d376308e4078"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:94bf13fe898caa7474d182ada220fdf134b3c2e8d8d15fc401cd754b597ea67c",
+    "schoolYears": "sha256:94bf13fe898caa7474d182ada220fdf134b3c2e8d8d15fc401cd754b597ea67c",
+    "age": "sha256:94bf13fe898caa7474d182ada220fdf134b3c2e8d8d15fc401cd754b597ea67c",
+    "gpa": "sha256:94bf13fe898caa7474d182ada220fdf134b3c2e8d8d15fc401cd754b597ea67c",
+    "language": "sha256:94bf13fe898caa7474d182ada220fdf134b3c2e8d8d15fc401cd754b597ea67c"
+  },
+  "status": "published"
+}

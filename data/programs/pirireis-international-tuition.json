@@ -1,0 +1,102 @@
+{
+  "id": "pirireis-international-tuition",
+  "name": {
+    "ru": "Университет Пири Рейса: скидка на обучение для иностранцев",
+    "orig": "Piri Reis University — GPA-based tuition discount"
+  },
+  "hostCountry": "TR",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "any"
+  ],
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Средний балл выше 65 и ниже 80 даёт скидку 25%; при балле от 80 скидка 50%. Это скидка на плату за учёбу, а не полная стипендия."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Foreign nationals - provided you did NOT complete your entire high school in Türkiye."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "you must be a high-school final-year student or graduate"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Средний балл выше 65 и ниже 80 даёт скидку 25%; при балле от 80 скидка 50%. Это скидка на плату за учёбу, а не полная стипендия.",
+      "evidence": "25% tuition discount For students with a GPA above 65 and below 80. 50% tuition discount For students with a GPA of 80 or above."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "На бакалавриат можно подавать в выпускном классе или после окончания школы. Для иностранных граждан учитывают, где пройдена вся старшая школа.",
+      "evidence": "Foreign nationals - provided you did NOT complete your entire high school in Türkiye."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Следующий набор в сентябре 2027 года; заявки откроются в июне, точных дат вуз пока не назвал.",
+      "evidence": "Applications for the 2027-2028 academic year open in June 2027 . Exact dates will be announced on this page."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для регистрации нужны оригиналы документов и подтверждение эквивалентности аттестата.",
+      "evidence": "registration with your original documents, diploma equivalency certificate and payment receipt."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://international.pirireis.edu.tr/admissions/how-to-apply/",
+  "source": {
+    "url": "https://international.pirireis.edu.tr/admissions/scholarships/",
+    "approvedBy": "assistant",
+    "pages": [
+      {
+        "url": "https://international.pirireis.edu.tr/admissions/scholarships/",
+        "contentHash": "sha256:e8701aa919f50f04379687961220bf0188e220a083bb9afc81496d31dbc180a8"
+      },
+      {
+        "url": "https://international.pirireis.edu.tr/admissions/deadlines/",
+        "contentHash": "sha256:46ad859d1ddb93420458fb657212b3622867275bef415c707a9486e5a31ae475"
+      },
+      {
+        "url": "https://international.pirireis.edu.tr/admissions/eligibility/",
+        "contentHash": "sha256:00340514c84e344ea595b1c754e70026e73d7e2c3a8b6019886d813e76a59c3a"
+      },
+      {
+        "url": "https://international.pirireis.edu.tr/admissions/how-to-apply/",
+        "contentHash": "sha256:6d3682b824777aebd8e1d7c30aea43482b36cc57b77f626c14ceea17a98a0dff"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:b9c5d4d613fc130e37f3b8ad3bb6f45cae8a3dbb85adc1c0815deec269709ccb",
+    "schoolYears": "sha256:b9c5d4d613fc130e37f3b8ad3bb6f45cae8a3dbb85adc1c0815deec269709ccb",
+    "age": "sha256:b9c5d4d613fc130e37f3b8ad3bb6f45cae8a3dbb85adc1c0815deec269709ccb",
+    "gpa": "sha256:b9c5d4d613fc130e37f3b8ad3bb6f45cae8a3dbb85adc1c0815deec269709ccb",
+    "language": "sha256:b9c5d4d613fc130e37f3b8ad3bb6f45cae8a3dbb85adc1c0815deec269709ccb"
+  },
+  "status": "published"
+}
