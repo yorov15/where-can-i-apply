@@ -59,7 +59,7 @@ with TemporaryDirectory(prefix='nerio-week-') as data, \
         ctx = launch(p, directory, width, theme, zone)
         ctx.add_init_script("""if (!localStorage.getItem('fixture')) {
           localStorage.setItem('eligibility-route', JSON.stringify({version:2, goals:['brunei-bdgs'], done:{}, hoursPerWeek:4}));
-          localStorage.setItem('eligibility-profile', JSON.stringify({citizenship:'TJ', grade:11, schoolYears:11}));
+          localStorage.setItem('eligibility-profile', JSON.stringify({citizenship:'TJ', schoolCountry:'TJ', grade:11, schoolYears:11, graduationYear:2027}));
           localStorage.setItem('fixture','1');
         }""")
         page = ctx.pages[0]
