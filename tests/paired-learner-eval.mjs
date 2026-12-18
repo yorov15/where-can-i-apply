@@ -40,7 +40,7 @@ export const cases = pairs.flatMap(({ id, about, base, change }) => {
   }));
 });
 
-function build(c, after) {
+export function buildCase(c, after = true) {
   const { input, today } = c;
   const schoolYears = input.schoolYears ?? 11;
   const yearsLeft = schoolYears - input.grade;
@@ -235,7 +235,7 @@ function evaluateProjection(c, p, reacts) {
 }
 
 export function runEvaluation(mode = 'before') {
-  const built = cases.map((item) => build(item, mode === 'after'));
+  const built = cases.map((item) => buildCase(item, mode === 'after'));
   const rows = cases.map((c, i) => {
     const project = contrast[c.varied];
     const peer = built[i ^ 1];

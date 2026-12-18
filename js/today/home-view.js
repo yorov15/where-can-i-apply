@@ -7,6 +7,8 @@ import { renderOfferActions } from '../application/application-view.js';
 import { renderRecommenderToday } from '../application/recommenders-view.js';
 import { neroLink } from '../nero/mentor-view.js';
 import { planCopyHints } from '../nero/personal-copy.js';
+import { askWeekExplanation, readWeekExplanation } from '../nero/week-explanation.js';
+import { WEEK_EXPLANATION_ON, WEEK_EXPLANATION_PROVIDER } from '../lib/config.js';
 import { howBlock } from '../route/route-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine } from '../account/login-entry.js';
 import { savedWhen } from '../account/account-view.js';
@@ -281,6 +283,30 @@ function renderPlan(root, props) {
     card.append(el('p', 'today-tag', 'Следующее дело'), el('h3', 'today-now-title', view.finish.text));
     card.append(link(`Открыть программу ${view.finish.name}`, `#program/${encodeURIComponent(view.finish.id)}`, 'button'));
     main.append(card);
+  }
+  if (personal && WEEK_EXPLANATION_ON && typeof WEEK_EXPLANATION_PROVIDER === 'function') {
+    const fallback = readWeekExplanation(personal, null).text;
+    if (fallback) {
+      const explain = el('section', 'route-week');
+      const heading = el('h3', 'route-phase-title', 'Почему эти дела сейчас');
+      const copy = el('p', 'route-detail', fallback);
+      copy.setAttribute('role', 'status');
+      const button = el('button', 'button button-quiet', 'Спросить Nero про эту неделю');
+      button.type = 'button';
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        copy.textContent = 'Nero готовит объяснение…';
+        const result = await askWeekExplanation(personal, { enabled: WEEK_EXPLANATION_ON, generate: WEEK_EXPLANATION_PROVIDER });
+        if (!explain.isConnected) return;
+        copy.textContent = result.text;
+        if (result.accepted) {
+          button.hidden = true;
+          copy.tabIndex = -1; copy.focus();
+        } else button.disabled = false;
+      });
+      explain.append(heading, copy, button);
+      main.append(explain);
+    }
   }
   for (const part of [renderOfferActions(model.offerActions, props), renderRecommenderToday(props),
     props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);

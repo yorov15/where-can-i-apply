@@ -176,6 +176,13 @@ export function nowCard(model, props) {
   card.append(el('h3', 'today-now-title', weekTaskTitle(next, props)));
   if (next.minutes > 0) card.append(el('p', 'route-detail', `${next.minutes} мин из плана недели`));
   appendPrivateDue(card, next, props.today);
+  if (next.examBeforeApplyFor?.length) {
+    card.append(el('p', 'route-detail', 'Сначала выбери экзамен: принимаемый результат входит в комплект заявки.'));
+    if (next.priorityDate && next.priorityKind !== 'application-target') {
+      const note = next.priorityKind === 'booking' ? 'Записанная дата экзамена' : 'Ориентир для сдачи экзамена';
+      card.append(el('p', 'route-detail', `${note}: ${formatDate(next.priorityDate)}`));
+    }
+  }
   const ids=next.programIds;
   const names=ids?.length?props.route?.goals.filter(goal=>ids.includes(goal.id)).map(goal=>shortName(goal.name)):(step?.members??[]).map(member=>shortName(member.name));
   if(names?.length)card.append(el('p','route-detail',`Для: ${[...new Set(names)].join(', ')}`));

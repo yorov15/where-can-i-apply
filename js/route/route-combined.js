@@ -33,6 +33,7 @@ export function buildCombinedRoute({ contexts = [], profile, today, tracks = {},
       const member = { programId: program.id, name: program.name?.ru ?? program.id, detail: original.detail,
         requirement: original.conditionText ?? original.detail,
         advisory: program.eligibility?.[group === 'standard' ? 'exam' : 'language']?.advisory === true,
+        ...(original.examChoice ? { examChoice: original.examChoice } : {}),
         perPart: context.prepared?.perPart ?? {},
         options: original.options ?? program.eligibility?.[group === 'standard' ? 'exam' : 'language']?.anyOf ?? [] };
       if (original.kind === 'test') {

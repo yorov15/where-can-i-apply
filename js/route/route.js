@@ -184,6 +184,15 @@ function testSteps({ program, gaps, prepared, tracks, conditions }) {
   for (const condition of conditionsOf(conditions, 'documents')) {
     const requirement = condition.test;
     if (!requirement?.group || !requirement.title) continue;
+    const field = requirement.group === 'standard' ? 'exam' : 'language';
+    const rule = program.eligibility?.[field];
+    // Явно названный выбор одного результата в комплекте. Название трека,
+    // рекомендация, документы по запросу и экзамен после заявки не подходят.
+    const documentedChoice = /^Выбрать\s/u.test(requirement.title)
+      && /^(?:Официальный результат вступительного экзамена \(один из\):|Официальный сертификат по английскому языку \(один из\):|Официальный результат как минимум одного стандартизированного теста(?=[\s.,:;]|$)|Нужен минимум один официальный результат стандартизированного теста(?=[\s.,:;]|$))/u.test(condition.ru)
+      && !/(?:необязательн|при наличии|по желанию|после (?:подачи|оплаты|зачисления)|только для|если )/iu.test(condition.ru);
+    const alreadyMet = optionsOf(rule).length > 0 && rule?.advisory !== true && !gaps.some((item) => item.field === field);
+    const examChoice = documentedChoice && rule?.optional !== true && !alreadyMet ? requirement.title.replace(/^Выбрать/u, 'Выбери') : null;
     taggedGroups.add(requirement.group);
     const same = steps.find((step) => step.testGroup === requirement.group
       || (requirement.group === 'language' && languageGroup(step.testGroup)));
@@ -192,13 +201,14 @@ function testSteps({ program, gaps, prepared, tracks, conditions }) {
       // даже если уточняем его заголовок из проверенных условий.
       same.title = requirement.title;
       same.detail = [same.detail, condition.ru].filter(Boolean).join(' ');
+      if (examChoice) same.examChoice = examChoice;
       continue;
     }
     const code = (prepared?.tests ?? []).find((code) => groupOf(code) === requirement.group && tracks?.[code]);
     steps.push({ ...makeStep(program, {
       phase: 'tests', kind: 'test', title: requirement.title,
       detail: condition.ru, track: code ?? null,
-    }), testGroup: requirement.group });
+    }), testGroup: requirement.group, ...(examChoice ? { examChoice } : {}) });
   }
 
   // Трек, которого в правилах нет: программе он нужен (файл подготовки

@@ -107,3 +107,15 @@ test('старые id занятий, галочки и лимит 3 часов 
   assert.ok(buildStudyPlan({ ...options, state: roundtrip }).weeks[0].tasks.find(({ id }) => id === done).done);
   assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /<option value="3">3 часа<\/option>/);
 });
+
+test('явный выбор экзамена заменяет общую проверку, но не убирает упражнения из библиотеки', () => {
+  const exam = step('ACT', { members: [{ programId: 'target', examChoice: 'Выбрать вступительный экзамен' }] });
+  const personal = plan([exam]);
+  const tasks = personal.weeks.flatMap(({ tasks }) => tasks);
+  const choice = tasks.find(({ checkpointKind }) => checkpointKind === 'exam-choice');
+  const mock = tasks.find(({ kind }) => kind === 'mock');
+  assert.ok(choice);
+  assert.ok(mock && mock.dependsOn.includes(choice.taskId));
+  assert.ok(tasks.indexOf(choice) < tasks.indexOf(mock));
+  assert.ok(!tasks.some(({ title }) => title === 'Сверь формат и дату экзамена'));
+});
