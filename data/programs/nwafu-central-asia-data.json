@@ -1,0 +1,129 @@
+{
+  "id": "nwafu-central-asia-data",
+  "status": "published",
+  "name": {
+    "ru": "Northwest A&F University: наука о данных и большие данные, грант Сианя",
+    "orig": "Northwest A&F University — Data Science and Big Data Technology (Xi’an Five Central Asian Countries Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Грант Сианя для пяти стран покрывает учёбу, жильё, пособие, страховку, медосмотр и разрешение на проживание по правилам NWAFU. Перелёт в этом объявлении не указан. Подтверждение каждый год."
+    }
+  },
+  "majors": [
+    "cs"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "KZ",
+        "KG",
+        "TJ",
+        "TM",
+        "UZ"
+      ],
+      "deny": [],
+      "evidence": "拥有哈萨克斯坦、吉尔吉斯斯坦、塔吉克斯坦、土库曼斯坦、乌兹别克斯坦"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "高中毕业24周岁以下"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "高中毕业24周岁以下"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "高中毕业24周岁以下"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "申请者须达到汉语水平考试（HSK）四级及以上"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Направление: Data Science and Big Data Technology. У гранта подготовительный год перед бакалавриатом. Бакалавриат длится четыре года.",
+      "evidence": "Data Science and Big Data Technology"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Городской грант действует по правилам NWAFU: оплата учёбы и жилья, пособие, страховка, медосмотр и разрешение на проживание.",
+      "evidence": "奖学金包含学费、住宿费、生活补贴、保险费、居留许可费、体检费等费用"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "В правилах самого гранта для пути 1+4 нужен школьный аттестат и возраст до 24 лет, хотя общий каталог вуза называет другой предел.",
+      "evidence": "高中毕业24周岁以下"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для китайскоязычного маршрута требуется HSK 4. Проверь подтверждение уровня в приёмной, если учился на китайском.",
+      "evidence": "申请者须达到汉语水平考试（HSK）四级及以上"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "CSCA по каталогу: профильный китайский для естественных наук, математика, физика.",
+      "evidence": "Data Science and Big Data Technology"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай онлайн до 31 мая 2027. Нужны аттестат или справка о предстоящем выпуске, табель, языковой сертификат, личное заявление и две школьные рекомендации.",
+      "evidence": "2027年5月31日"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В общем гиде подача для этого набора стоит 400 CNY, взнос невозвратный.",
+      "evidence": "申请费：人民币400元，概不退还。",
+      "fee": {
+        "amount": 400,
+        "currency": "CNY",
+        "evidence": "申请费：人民币400元，概不退还。"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-01",
+    "closes": "2027-05-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://gjs.nwsuaf.edu.cn/pub/gjzs/sqzn/8f65fd5acf68446ab8e44d5b9c437655.htm",
+  "leftEmpty": {
+    "schoolCountry": "sha256:d3cb282cfe6e6c27a89ec1269ad8fde9e5f50529e5fd07aa2558087a8ea304b3",
+    "gpa": "sha256:d3cb282cfe6e6c27a89ec1269ad8fde9e5f50529e5fd07aa2558087a8ea304b3"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://gjs.nwsuaf.edu.cn/pub/gjzs/sqzn/8f65fd5acf68446ab8e44d5b9c437655.htm",
+    "pages": [
+      {
+        "url": "https://gjs.nwsuaf.edu.cn/pub/gjzs/sqzn/8f65fd5acf68446ab8e44d5b9c437655.htm",
+        "contentHash": "sha256:9f76284c66a0317c9396b599cd00b1f1c068562f1c20654d64fd4bd31a247f55"
+      },
+      {
+        "url": "https://gjs.nwafu.edu.cn/pub/gjzs/jxjxm/9b91797bd1024c4e8f2ab7177cd2313a.htm",
+        "contentHash": "sha256:84dc76f8e9e2104a01f1be22a79a47f873e61daec5879884622d70dd067a6d7d"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

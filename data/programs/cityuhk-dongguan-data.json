@@ -1,0 +1,115 @@
+{
+  "id": "cityuhk-dongguan-data",
+  "status": "published",
+  "name": {
+    "ru": "CityUHK Дунгуань: наука о данных с Entrance Scholarship",
+    "orig": "CityUHK (Dongguan) — Data Science with International Undergraduate Entrance Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Конкурс общий для пяти отдельных бакалавриатов. Полный пакет: учёба, общежитие и страховка на четыре года, плюс 2500 CNY в месяц. У другой ступени 50 000 CNY в год, это не полный пакет."
+    }
+  },
+  "majors": [
+    "cs"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Applicants must be foreign citizens who do not hold Chinese nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants must have completed 12 or 13 years of schooling",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "High School Graduation Certificate or Enrolment Certificate"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS: Overall band score of 6.5 or above (Academic Module)"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Выбери Data Science. Кампус в Дунгуане, материковый Китай, не Гонконг.",
+      "evidence": "Data Science"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полный пакет только для победителей конкурсного отбора: учёба, жильё, страховка и 2500 CNY в месяц.",
+      "evidence": "A living allowance of RMB 2,500 Yuan per month"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Раунды заканчиваются 31 декабря 2026, 31 марта и 31 мая 2027 по времени Пекина.",
+      "evidence": "Third Round Application Deadline: 31 May 2027 (Beijing Time)"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "В опубликованном гиде стандарт 12–13 лет, а аттестаты по странам оценивают индивидуально. Уточни 11-летний аттестат заранее.",
+      "evidence": "Applicants must have completed 12 or 13 years of schooling"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Академический IELTS от 6,5 или другой из списка (в том числе TOEFL iBT 4,5 по новой шкале, 79 по старой); онлайн-версии IELTS и TOEFL не принимают.",
+      "evidence": "IELTS: Overall band score of 6.5 or above (Academic Module)"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Гид 2027 привязывает возраст к 20 августа 2026 и одновременно указывает документы опекуна для несовершеннолетних. Уточни правило и дату в приёмной, если это твой случай.",
+      "evidence": "Applicants must be at least 18 years of age as of August 20, 2026"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "После проверки документов назначат онлайн-интервью.",
+      "evidence": "applicants will receive an invitation for an online interview"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://intladmissions.cityu-dg.edu.cn",
+  "leftEmpty": {
+    "schoolCountry": "sha256:09ae255ec14408615110069178550cebd92dbfcb7c585eb1433dd64570cc868a",
+    "age": "sha256:09ae255ec14408615110069178550cebd92dbfcb7c585eb1433dd64570cc868a",
+    "gpa": "sha256:09ae255ec14408615110069178550cebd92dbfcb7c585eb1433dd64570cc868a"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://intluga.cityu-dg.edu.cn/en/info/1002/5763.htm",
+    "pages": [
+      {
+        "url": "https://intluga.cityu-dg.edu.cn/en/info/1002/5763.htm",
+        "contentHash": "sha256:064b6c9e7c95007e875881e7d484844d12091ce2d2f0511530150dca685bed7a"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

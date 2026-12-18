@@ -25,7 +25,7 @@
       "deny": [
         "KR"
       ],
-      "evidence": "Korean citizens with dual or multiple citizenship are not eligible to apply."
+      "evidence": "Applicants who hold Korea citizenship(including dual citizenship) are not eligible to apply as international students."
     },
     "schoolCountry": {
       "noLimit": true,
@@ -40,8 +40,8 @@
       "askBelow": 12
     },
     "graduationYear": {
-      "maxRelative": "applicationYear",
-      "evidence": "Applicants who have graduated from high school by August 31st, 2026"
+      "max": 2027,
+      "evidence": "Applicants who have graduated from high school by July 31st, 2027."
     },
     "age": {
       "noLimit": true,
@@ -63,6 +63,12 @@
     }
   },
   "textConditions": [
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Нужен иностранный паспорт. Как правило, оба родителя не граждане Кореи; для заявителей корейского происхождения есть отдельный путь после всей школы за пределами Кореи. Двойное гражданство с Кореей закрывает иностранный путь.",
+      "evidence": "For an applicant of Korean origin, he or she must have completed elementary, middle, and high school outside of Korea"
+    },
     {
       "ru": "Плату за обучение отменяют всем иностранным бакалаврам без отдельной заявки и без условий, на 8 семестров.",
       "evidence": "Tuition fees are fully waived for 8 semesters, and there are monthly allowances, settlement subsidy and flight reimbursement.",
@@ -88,7 +94,7 @@
       "kind": "note"
     },
     {
-      "ru": "Сертификат по английскому обязателен для всех, кроме носителей языка, но минимального балла нет. Подходят TOEFL, IELTS, TEPS, TOEIC, Cambridge, PTE Academic и Duolingo, сданные не раньше чем за два года до срока подачи.",
+      "ru": "У GIST нет минимального балла английского. Нужен действующий сертификат (до двух лет на момент закрытия заявки); список тестов в гиде. Проверь исключения с приёмной.",
       "evidence": "Only tests taken within 2 years prior to the deadline of the online application are valid.",
       "field": "language",
       "kind": "must"
@@ -106,20 +112,20 @@
       "kind": "must"
     },
     {
-      "ru": "Все прошедшие отбор документов проходят интервью по математике и одному естественному предмету на выбор: физике, химии или биологии.",
-      "evidence": "All applicants who pass the document screening will be asked math and science subject during the interview.",
+      "ru": "GIST может запросить интервью или дополнительные документы. Следи за почтой и системой подачи.",
+      "evidence": "any requests for an interview or additional documents from GIST",
       "field": null,
       "kind": "must"
     },
     {
-      "ru": "Школу нужно окончить к 31 августа, а апостилированный аттестат прислать к сроку регистрации. Поэтому кто оканчивает школу позже начала июля, подать не может.",
-      "evidence": "Therefore, those whose graduation date is after early July can not apply.",
+      "ru": "Для осени 2027, по гиду, школу надо окончить к 31 июля. Для регистрации нужен апостилированный или заверенный консульством аттестат; в том же гиде предупреждают о выпуске после начала июля. Если выпускаешься в июле, сверь дату у GIST.",
+      "evidence": "Applicants who have graduated from high school by July 31st, 2027.",
       "field": "graduationYear",
       "kind": "must"
     },
     {
-      "ru": "Документы: анкета, одна рекомендация (её загружает сам рекомендатель через систему GIST), транскрипты за все годы старшей школы с описанием системы оценок, аттестат или справка о выпуске, сертификаты, паспорта твой и обоих родителей. Всё на английском или с нотариальным переводом.",
-      "evidence": "All documents must be submitted in English. Any document in different language should be accompanied by a notarized English translation.",
+      "ru": "Документы: анкета, одна рекомендация от учителя, транскрипты с системой оценок, аттестат или справка о выпуске, сертификаты и паспорта. Прикладывай перевод на английский. Выпускники школ Кореи могут подать школьные выписки на корейском.",
+      "evidence": "international applicants who completed high school in Korea may submit their academic records or school transcripts in Korean.",
       "field": null,
       "kind": "steps"
     },
@@ -142,8 +148,8 @@
       "kind": "note"
     },
     {
-      "ru": "Прошлый цикл: подача с 24 ноября 2025 по 23 января 2026, итоги 30 апреля, учёба с осени 2026. Даты нового цикла на сайте ещё не объявлены, поэтому срок в карточке по прошлому году и помечен неподтверждённым.",
-      "evidence": "Online Application Nov. 24(Mon), 2025 ~ Jan. 23(Fri), 2026",
+      "ru": "На осень 2027 заявка и документы принимаются с 1 декабря 2026 до 29 января 2027. Результаты ожидаются 30 апреля 2027.",
+      "evidence": "Online Application Dec 1st (Tue), 2026 ~ Jan 29th (Fri), 2027",
       "field": null,
       "kind": "steps"
     },
@@ -250,7 +256,7 @@
     },
     {
       "ru": "Награды и достижения за годы старшей школы (по желанию, до пяти).",
-      "evidence": "You may submit up to five honors and awards obtained during your high school years.",
+      "evidence": "You may submit up to five honors and awards obtained during high school years.",
       "field": null,
       "kind": "documents",
       "doc": "other-document",
@@ -274,10 +280,10 @@
     }
   ],
   "deadline": {
-    "opens": "2026-11-24",
-    "closes": "2027-01-23",
-    "recurring": "annual",
-    "confidence": "expected"
+    "opens": "2026-12-01",
+    "closes": "2027-01-29",
+    "recurring": null,
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.gist.ac.kr/iuadm/html/sub02/0201.html",
   "coversInstitutions": {
@@ -289,7 +295,7 @@
   },
   "source": {
     "url": "https://www.gist.ac.kr/iuadm/html/sub02/0201.html",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-19",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -314,16 +320,13 @@
         "contentHash": "sha256:d32a1827662f644e7bdf3969327bc05e23d234428026fc1191674a066d4efbdf"
       },
       {
-        "url": "https://www.gist.ac.kr/iuadm/img/main/2026_Undergraduate_Guide_for_Ebook_single.pdf",
-        "contentHash": "sha256:e622061b660c2bd28749f0a8471a5c7bebd5611e75bf2dfaf4177baa78621f04"
+        "url": "https://www.gist.ac.kr/bbs/?code=0401&file_id=83526&menu_dvs_cd=0401&mode=D&no=222779&site_dvs_cd=iuadm",
+        "contentHash": "sha256:607c0a9a3bd8b1778f1bafe469648d90a6bc23a6961b2f23c5ef75928e931917"
       },
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
         "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
       }
     ]
-  },
-  "leftEmpty": {
-    "schoolYears": "sha256:e6300ffd43ffac90ab9ccd1a946595e4aec77561a0ee69f3361be537fc3d6e79"
   }
 }

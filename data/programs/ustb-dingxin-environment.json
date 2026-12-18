@@ -1,0 +1,127 @@
+{
+  "id": "ustb-dingxin-environment",
+  "status": "published",
+  "name": {
+    "ru": "USTB: экологическая инженерия с Dingxin",
+    "orig": "University of Science and Technology Beijing — Environmental Engineering (Dingxin Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Полный четырёхлетний Dingxin покрывает учёбу, общежитие, пособие и страховку. Частичный вариант покрывает только часть расходов. Конкурс общий и результат не гарантирован."
+    }
+  },
+  "majors": [
+    "engineering"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Non-Chinese citizens in good health"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "high school graduation certificate"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "under 30 years old"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS 5.5/TOEFL 70/Official English Proficiency Letter"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Англоязычный бакалавриат Environmental Engineering, четыре года.",
+      "evidence": "Environmental Engineering"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В полном пакете Dingxin: плата за учёбу, общежитие, пособие и медстраховка. Размер пособия не назван.",
+      "evidence": "Covers tuition fees, on-campus accommodation, living allowance, and comprehensive medical insurance."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Подача на бакалавриат стоит 600 CNY по таблице вуза, возврата нет.",
+      "evidence": "Bachelor English 23300/Year 600",
+      "fee": {
+        "amount": 600,
+        "currency": "CNY",
+        "evidence": "Bachelor English 23300/Year 600"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "До 30 апреля 2027 выбери Dingxin Scholarship в системе вуза, загрузи документы и оплати подачу.",
+      "evidence": "November 1, 2026 - April 30, 2027"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "Для Dingxin нужен аттестат и возраст до 30 лет, строже общего возрастного ориентира в англоязычном гиде.",
+      "evidence": "high school graduation certificate and be under 30 years old"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для английского подходят IELTS 5,5, TOEFL 70 или официальное подтверждение английского. Для TOEFL проверь новую шкалу у вуза.",
+      "evidence": "IELTS 5.5/TOEFL 70/Official English Proficiency Letter"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Добавь результат CSCA и две рекомендации.",
+      "evidence": "Academic Proficiency Test for International Undergraduate Admissions in China"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-01",
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://onlineapply.ustb.edu.cn/",
+  "leftEmpty": {
+    "schoolCountry": "sha256:ff003bcda0c90243a13bcf12d1eed1e29c159344c7d6a6bfcb5ab836e63e6aab",
+    "schoolYears": "sha256:ff003bcda0c90243a13bcf12d1eed1e29c159344c7d6a6bfcb5ab836e63e6aab",
+    "gpa": "sha256:ff003bcda0c90243a13bcf12d1eed1e29c159344c7d6a6bfcb5ab836e63e6aab"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+    "pages": [
+      {
+        "url": "https://iscen.ustb.edu.cn/Admissions/d780f74ecee54776bbd398d023609f9a.htm",
+        "contentHash": "sha256:f0ee930886e9be4ba86dfaf2902f63b8dd6de34b77f38fab0861f9d5670a5193"
+      },
+      {
+        "url": "https://iscen.ustb.edu.cn/Scholarships/8e548298098940dd95cad29151025e8e.htm",
+        "contentHash": "sha256:ef6c69ca95d809dc14ef37cf7a6711748bf72464ba6d772aea25e9c70407d688"
+      },
+      {
+        "url": "https://iscen.ustb.edu.cn/Notices/0c28dfc7841a41c19cd975258f62efd0.htm",
+        "contentHash": "sha256:f08a0f04002c1ed053c8eddb017a9ca1b53e7e2b7117a38c5ea612b1e892dd1e"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

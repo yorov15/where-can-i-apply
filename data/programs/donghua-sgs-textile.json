@@ -1,0 +1,127 @@
+{
+  "id": "donghua-sgs-textile",
+  "status": "published",
+  "name": {
+    "ru": "Donghua University: текстильная инженерия с SGS",
+    "orig": "Donghua University — Textile Engineering (Shanghai Government Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "У полного SGS Type A покрыты учёба, общежитие, страховка и стипендия 2500 CNY в месяц. Type B покрывает только учёбу и страховку. Решение конкурсное."
+    }
+  },
+  "majors": [
+    "engineering"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Be a non-Chinese citizen"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Be a high school graduate"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "at least 16 years old and under the age of 25"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "HSK5 180"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Текстильная инженерия: четыре года на китайском в кампусе Сунцзян; каталог разрешает конкурс на грант.",
+      "evidence": "Textile Engineering / 纺织工程 Chinese Songjiang Yes"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "SGS A покрывает учёбу, общежитие, страховку и 2500 CNY в месяц. SGS B не покрывает жильё и жизнь.",
+      "evidence": "bachelor's students: 2500"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За рассмотрение заявки Donghua взимает 800 CNY.",
+      "evidence": "application fee online (CNY 800)",
+      "fee": {
+        "amount": 800,
+        "currency": "CNY",
+        "evidence": "application fee online (CNY 800)"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для бакалавриата портал открывается 1 марта, закрытие SGS 15 апреля 2027. Декабрьская дата из общего объявления не начало подачи на бакалавриат.",
+      "evidence": "Available from: March 1 , 202 7"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "Для SGS возраст от 16 до 25 не включительно. Совместить его с другой китайской стипендией нельзя.",
+      "evidence": "at least 16 years old and under the age of 25"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Нужен HSK 5 от 180 и результат HSKK. CSCA: профильный китайский, математика и физика на китайском.",
+      "evidence": "HSK5 180 理科中文 数学、物理 （中文试卷）"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Открой официальный гид: портал приёма указан там и начнёт принимать бакалавров 1 марта.",
+      "evidence": "Available from: March 1 , 202 7"
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-01",
+    "closes": "2027-04-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://english.dhu.edu.cn/2025/1121/c5365a369002/page.htm",
+  "leftEmpty": {
+    "schoolCountry": "sha256:69e61f8e2a6b8e3a3c92a5bcef6977e06863981e929a2a1d6d1d7e367f972df8",
+    "schoolYears": "sha256:69e61f8e2a6b8e3a3c92a5bcef6977e06863981e929a2a1d6d1d7e367f972df8",
+    "gpa": "sha256:69e61f8e2a6b8e3a3c92a5bcef6977e06863981e929a2a1d6d1d7e367f972df8"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://english.dhu.edu.cn/2025/1121/c5365a369002/page.htm",
+    "pages": [
+      {
+        "url": "https://english.dhu.edu.cn/2025/1121/c5365a369002/page.htm",
+        "contentHash": "sha256:ccf68d5f67d4e95583c1e609b315d93f55732681a084c0ccfe38e0056af569c4"
+      },
+      {
+        "url": "https://english.dhu.edu.cn/2019/0122/c5365a209182/page.psp",
+        "contentHash": "sha256:d25058ac8795b273dfcee028f56ebfa74c8672c7fbd88138340723b320a5078f"
+      },
+      {
+        "url": "https://english.dhu.edu.cn/_upload/article/files/d7/e2/b98c1f904a24819786c72668b6cb/f9ad20cd-b27c-49c9-af43-bf1493fda5a5.pdf",
+        "contentHash": "sha256:1adf67a1c9291a3c9a1f03fa9e48bf0977da74753ab91ea19abd95a6f8ecf115"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

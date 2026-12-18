@@ -1,0 +1,127 @@
+{
+  "id": "shanghai-maritime-sgs-navigation",
+  "status": "published",
+  "name": {
+    "ru": "Shanghai Maritime University: судовождение с SGS",
+    "orig": "Shanghai Maritime University — Marine Navigation (Shanghai Government Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Один конкурс SGS. Полная ступень A покрывает учёбу, общежитие, пособие и медстраховку. Ступень B покрывает учёбу и страховку, без жилья. Продление зависит от ежегодной оценки."
+    }
+  },
+  "majors": [
+    "engineering"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Applicants must be non-Chinese citizens"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicants must have obtained a high school diploma"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "be under 25 years old"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS 6.0/ TOEFL 80/ Cambridge English B2"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Направление в каталоге 2027: Marine Navigation, четыре года.",
+      "evidence": "Marine Navigation"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "SGS A покрывает учёбу, жильё, пособие и страховку. SGS B — только учёбу и страховку.",
+      "evidence": "Type A covers tuition, accommodation, living allowance, and comprehensive medical insurance"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Взнос за подачу 400 CNY, невозвратный.",
+      "evidence": "Application Fee: RMB 400.00",
+      "fee": {
+        "amount": 400,
+        "currency": "CNY",
+        "evidence": "Application Fee: RMB 400.00"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На SGS подай до 30 апреля 2027, приложи подписанное заявление на стипендию.",
+      "evidence": "December 1, 2026 - April 30, 2027"
+    },
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "На бакалаврскую SGS нужен школьный аттестат и возраст до 25 лет.",
+      "evidence": "high school diploma or above and be under 25 years old"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Выбери английский трек: IELTS 6,0, старый TOEFL 80 или Cambridge B2; есть оговорённые исключения.",
+      "evidence": "IELTS 6.0/ TOEFL 80/ Cambridge English B2"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "В каталоге для этого направления CSCA включает математику; для англоязычного трека профильный китайский не требуется.",
+      "evidence": "Marine Navigation"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://en.shmtu.edu.cn/UndergraduatePrograms/main.psp",
+  "leftEmpty": {
+    "schoolCountry": "sha256:d30683ba86371e72bbdae90de820dce7d7390ac66fc617bc08d8c880e585afb2",
+    "schoolYears": "sha256:d30683ba86371e72bbdae90de820dce7d7390ac66fc617bc08d8c880e585afb2",
+    "gpa": "sha256:d30683ba86371e72bbdae90de820dce7d7390ac66fc617bc08d8c880e585afb2"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://en.shmtu.edu.cn/2026/1023/c6282a333084/page.htm",
+    "pages": [
+      {
+        "url": "https://en.shmtu.edu.cn/2026/1023/c6282a333084/page.htm",
+        "contentHash": "sha256:db821db2686252191c75d683d53bbff707449d350c3e142cbce01beb69e8b36a"
+      },
+      {
+        "url": "https://en.shmtu.edu.cn/UndergraduatePrograms/main.psp",
+        "contentHash": "sha256:ec3da4878476d0766ee6a24da99faa84385eeaf948b76bdb678190620027cc2c"
+      },
+      {
+        "url": "https://en.shmtu.edu.cn/SGSScholarship/main.psp",
+        "contentHash": "sha256:95a0f3321a6cdee1b494f3b1c550d95593f6ca819dabc10508a4aedec15746b8"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

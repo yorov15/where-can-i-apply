@@ -1,0 +1,134 @@
+{
+  "id": "nwpu-presidential-business",
+  "status": "published",
+  "name": {
+    "ru": "Northwestern Polytechnical University: управление бизнесом",
+    "orig": "Northwestern Polytechnical University — Business Administration (Presidential Scholarship)"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Конкурсная Presidential Scholarship. Высшая ступень покрывает 100% обучения, жильё и 1500 CNY в месяц на 10 месяцев; первая ступень только учёбу, другие частичные. Продление по результатам года."
+    }
+  },
+  "majors": [
+    "business"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "申请人必须为持有效护照的非中华人民共和国公民"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "截至2027年9月1日，申请人须获得高中毕业证书"
+    },
+    "age": {
+      "notMeasured": true,
+      "evidence": "申请人小于23周岁"
+    },
+    "gpa": {
+      "min": 75,
+      "scale": "PERCENT",
+      "evidence": "本科项目申请人前一阶段申请成绩要求为75%"
+    },
+    "language": {
+      "notMeasured": true,
+      "evidence": "雅思（学术考试）6.0以上（各项分数不低于5.5）"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Бакалавриат: управление бизнесом, преподавание на английском.",
+      "evidence": "管理学院 工商管 理 英文"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "У Presidential Scholarship высшая ступень включает полную плату, общежитие и пособие 1500 CNY на 10 месяцев; первая ступень снимает только плату. Вуз ежегодно пересматривает грант.",
+      "evidence": "校长奖学金 特等奖 100%学费 校园住宿费 生活补助： 1500人 民币*10月"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Подача 600 CNY (или 90 USD), без возврата. Победители двух высших ступеней вносят 3000 CNY перед зачислением: возврат только после регистрации на месте по правилам вуза.",
+      "evidence": "申请完成后须支付报名费（600元/90美元），未支付报名费则视为申请无效。报名费一经支付，不予退还。",
+      "fee": {
+        "amount": 600,
+        "currency": "CNY",
+        "evidence": "申请完成后须支付报名费（600元/90美元），未支付报名费则视为申请无效。报名费一经支付，不予退还。"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Четыре раунда: до 31 декабря, 28 февраля, 15 апреля и 20 мая. По мере заполнения мест вуз закрывает специальность раньше.",
+      "evidence": "各专业报名人数达到录取上限时，系统将关闭申请通道"
+    },
+    {
+      "kind": "must",
+      "field": "gpa",
+      "ru": "Требуются аттестат, средний балл 75%, CSCA и возраст до 23 лет к 1 сентября 2027.",
+      "evidence": "本科项目申请人前一阶段申请成绩要求为75%"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для английского IELTS 6,0 (компоненты от 5,5), TOEFL 80 по старой шкале, DET 115 либо другой вариант из списка.",
+      "evidence": "雅思（学术考试）6.0以上（各项分数不低于5.5）"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для англоязычного бизнеса CSCA: математика.",
+      "evidence": "文商类 数学"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Вуз просит выписку за 6 месяцев: остаток не менее 5000 USD. Проверь заранее, даже если рассчитываешь на грант.",
+      "evidence": "本人或父母账户下 近6个月 银行流水（余额不少于5000美金）"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Открой официальный гид. Систему подачи вуз указывает в шаге онлайн-заявки. Если портал не открывается, проверь с приёмной.",
+      "evidence": "在线申请系统是唯一有效的申请平台"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-01",
+    "closes": "2027-05-20",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://npuinternationalcollege.nwpu.edu.cn/info/1141/2928.htm",
+  "leftEmpty": {
+    "schoolCountry": "sha256:9923aac397f55ffbfd192b7a8a3eb8d7bba07d708f55066ec0a53b9f33ae1f1e",
+    "schoolYears": "sha256:9923aac397f55ffbfd192b7a8a3eb8d7bba07d708f55066ec0a53b9f33ae1f1e"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1141/2928.htm",
+    "pages": [
+      {
+        "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1141/2928.htm",
+        "contentHash": "sha256:7654402a93cdb12e641f0ce93d7a0475824665dffaf3aa77782f316a8ba1cef1"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}

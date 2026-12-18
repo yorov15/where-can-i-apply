@@ -1,0 +1,111 @@
+{
+  "id": "shu-silc-international-business",
+  "status": "published",
+  "name": {
+    "ru": "Shanghai University SILC: международный бизнес",
+    "orig": "Shanghai University SILC — Business Administration (International Business) with SILC New International Student Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Одна конкурсная скидка SILC для четырёх учебных программ: 20%, 50% или 100% платы за четыре года. Отдельный городской SGS покрывает обучение и страховку, не жильё."
+    }
+  },
+  "majors": [
+    "business"
+  ],
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "CN"
+      ],
+      "evidence": "Non-Chinese citizens with a valid passport"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "High school graduation with GPA 3.0/4 or above or its equivalent"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Fresh graduates can provide a proof of pre-graduation"
+    },
+    "age": null,
+    "gpa": {
+      "min": 3,
+      "scale": "GPA_4",
+      "evidence": "High school graduation with GPA 3.0/4 or above or its equivalent"
+    },
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS 6.5 / TOEFL: 90 (iBT) / Duolingo 120"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Четырёхлетний англоязычный бакалавриат: Business Administration (International Business).",
+      "evidence": "Business Administration (International Business)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На скидку SILC отдельной заявки нет. Раунды отбора до 31 марта и 31 мая 2027, а на городской грант SGS срок 30 апреля.",
+      "evidence": "2nd Round: Students applying by May 31, 202"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "SILC даёт 20%, 50% или 100% от стоимости обучения на четыре года. Двойной диплом UTS — отдельная возможность, не условие скидки.",
+      "evidence": "20%, 50 % or 100% on tuition fees for four academic years"
+    },
+    {
+      "kind": "must",
+      "field": "gpa",
+      "ru": "Нужны школьный аттестат, средний балл от 3,0/4 или эквивалент и результаты по математике.",
+      "evidence": "High school graduation with GPA 3.0/4 or above or its equivalent"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для английского: IELTS 6,5, старый TOEFL iBT 90 или Duolingo 120. Уточни новую шкалу TOEFL, если сдавал после января 2026.",
+      "evidence": "IELTS 6.5 / TOEFL: 90 (iBT) / Duolingo 120"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Подготовь CSCA по математике, сканы аттестата и табеля и мотивационный текст на английском.",
+      "evidence": "CSCA Math Score Report"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-30",
+    "closes": "2027-05-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://apply.shu.edu.cn",
+  "leftEmpty": {
+    "schoolCountry": "sha256:0cb0b8d190d07e7c468aa3042d4fb7e67102733623abc18da5442cc91dda43c5",
+    "age": "sha256:0cb0b8d190d07e7c468aa3042d4fb7e67102733623abc18da5442cc91dda43c5"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://apply.shu.edu.cn/upload/shangda/5/8/3/SILC%20Undergraduate%20Programs%202027.pdf",
+    "pages": [
+      {
+        "url": "https://apply.shu.edu.cn/upload/shangda/5/8/3/SILC%20Undergraduate%20Programs%202027.pdf",
+        "contentHash": "sha256:dc58fa7e4bd834883efe0a22d8aec385b4a2aa7450a60bd04a3679182cde8674"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  }
+}
