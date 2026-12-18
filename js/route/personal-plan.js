@@ -255,7 +255,6 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         signal: intakeExamRisk(goal, today), scopedNote }]);
     }
   }
-  const lateTest = new Set([...risks].filter(([, items]) => items.some(urgentExamRisk)).map(([id]) => id));
 
   const choiceTasks = new Map();
   const examNeeded = new Set();
@@ -310,7 +309,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     }
     if (goal.blocked && !goal.sent && !risks.has(goal.id)) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
     for (const risk of risks.get(goal.id) ?? []) {
-      const other = active.find(candidate => candidate.id !== goal.id && candidate.role === 'backup' && !lateTest.has(candidate.id)
+      const other = active.find(candidate => candidate.id !== goal.id && candidate.role === 'backup' && !risks.has(candidate.id)
         && (budgetUsd !== 0 || candidate.budget === 'free'));
       const notice = examFallback({ ...risk, goal, page: pages[goal.id], other });
       warnings.push(notice);
@@ -338,7 +337,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     if (step?.done) continue;
     const week = weeks.find(({ start, end }) => start <= closes && closes <= end);
     const dependsOn = choicesFor([goal.id]).map(({ taskId }) => taskId);
-    const conditional = examNeeded.has(goal.id) || lateTest.has(goal.id) || goal.budget === 'over' || !official || applyWarnings.has(goal.id);
+    const conditional = examNeeded.has(goal.id) || risks.has(goal.id) || goal.budget === 'over' || !official || applyWarnings.has(goal.id);
     if (conditional) applyWarnings.add(goal.id);
     if (!week || !addTask(week, { taskId: `week:${week.key}:apply:${goal.id}`, routeId: `apply:${goal.id}`,
       title: conditional ? 'Сверь, получится ли подать заявку' : 'Проверь комплект и подай заявку',
