@@ -14,7 +14,7 @@ function start(hash, goals, local = {}) {
     'data/conditions/chosen.json': { textConditions: [{ doc: 'passport', docExtras: [{code: 'photo'}, {code: 'passport'}] }] },
   };
   const effects = {
-    URLSearchParams,
+    URLSearchParams, AbortController,
     fetch(path, options) {
       requested.push(path);
       optionsByPath.set(path,options);

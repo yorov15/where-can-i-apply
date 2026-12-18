@@ -55,6 +55,12 @@
         ids:plan.goals, packets:packets, hash:hash,
         profile:localStorage.getItem('eligibility-profile'), route:localStorage.getItem('eligibility-route'),
       };
+      // Общие материалы уже в очереди, пока браузер разбирает HTML.
+      // Проверку версии и выбор общего файла выполняет тот же загрузчик.
+      fast.packetController = new AbortController();
+      fast.packetData = import('./shell/week-data.js').then(function (module) {
+        return module.loadWeekPackets(fast.ids, {preloaded:fast.packets,signal:fast.packetController.signal});
+      }).catch(function () { return null; });
       // Только импорты первого дела. Без этого парсер раскрывает граф по слоям.
       [
         'app-entry.js',

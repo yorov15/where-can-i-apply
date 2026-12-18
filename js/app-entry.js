@@ -35,9 +35,9 @@ const afterPaint = () => new Promise(resolve => {
 
 async function start() {
   if (boot && stillGuestWeek()) {
-    const controller = new AbortController();
+    const controller = boot.packetController ?? new AbortController();
     const result = Promise.all([
-      loadWeekPackets(boot.ids, {preloaded:boot.packets,signal:controller.signal}),
+      boot.packetData ?? loadWeekPackets(boot.ids, {preloaded:boot.packets,signal:controller.signal}),
       globalThis.__nerioEarly?.[accountStatus]?.then(res=>res?.ok ? res.clone().json() : null),
       import('./today/week-start-view.js'),
     ]);
@@ -58,6 +58,7 @@ async function start() {
     } catch { /* Недоступный пакет не мешает полному приложению. */ }
     finally { clearTimeout(timer); controller.abort(); }
   }
+  boot?.packetController?.abort();
   return fullApp();
 }
 
