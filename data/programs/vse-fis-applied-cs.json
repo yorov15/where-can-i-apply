@@ -1,0 +1,128 @@
+{
+  "id": "vse-fis-applied-cs",
+  "name": {
+    "ru": "Пражский экономический университет: прикладная информатика",
+    "orig": "VŠE FIS — Aplikovaná informatika"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Стипендии здесь нет: очная программа на чешском без платы за учёбу. Сбор за подачу, чешский и проживание отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "nostrifikace/posouzení zahraničního vzdělání pro účely přijímacího řízení"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери в заявке основное направление «прикладная информатика».",
+      "evidence": "Aplikovaná informatika",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Заявки на 2027/28: 1 декабря 2026 – 30 апреля 2027; одна заявка, можно указать две альтернативы.",
+      "evidence": "1 přihláška = 1 hlavní program + 2 alternativní programy",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Взнос 1 050 CZK должен поступить к 30 апреля 2027.",
+      "evidence": "Platba 1 050 Kč za odeslání přihlášky musí být připsána na účet do 30. 4. 2027.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Самостоятельно зарегистрируйся на тест учебных способностей Scio OSP/VŠP.",
+      "evidence": "Na test se uchazeč hlásí sám na webových stránkách společnosti SCIO",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Часть кандидатов может получить освобождение от теста по правилам факультета. Для иностранного аттестата не переноси на себя исключение для выпускников чешских и словацких школ.",
+      "evidence": "Přijímací zkoušku podle bodu 1 lze prominout pouze uchazečům",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Согласуй признание иностранного аттестата и при необходимости индивидуальный срок зачисления.",
+      "evidence": "nostrifikace/posouzení zahraničního vzdělání pro účely přijímacího řízení",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Бесплатно учиться можно на чешском; подачу, проживание и языковую подготовку оплачивай отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://fis.vse.cz/bakalarske-studium/prijimaci-rizeni/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:59d88d2dfd4ab285e38bada5c3e427732ff1d8241e8414faf052e81f9ea9d7c9",
+    "age": "sha256:59d88d2dfd4ab285e38bada5c3e427732ff1d8241e8414faf052e81f9ea9d7c9",
+    "gpa": "sha256:59d88d2dfd4ab285e38bada5c3e427732ff1d8241e8414faf052e81f9ea9d7c9",
+    "language": "sha256:59d88d2dfd4ab285e38bada5c3e427732ff1d8241e8414faf052e81f9ea9d7c9"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://fis.vse.cz/bakalarske-studium/prijimaci-rizeni/",
+    "pages": [
+      {
+        "url": "https://fis.vse.cz/bakalarske-studium/prijimaci-rizeni/",
+        "contentHash": "sha256:26a7ca4b99f5d806aa1fc0284e49e1a4cc90ec06eef6c1f3b2f5c54d194fe1a1"
+      },
+      {
+        "url": "https://fis.vse.cz/wp-content/uploads/page/12263/Bc_podminky-prijimaciho-rizeni-2027.pdf",
+        "contentHash": "sha256:b91bc3fdbd8674f9aac28bf95efd1a80b632f4c05b7436c7a4cd5ac75cdb820e"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

@@ -1,0 +1,130 @@
+{
+  "id": "charles-czech-studies",
+  "name": {
+    "ru": "Карлов университет: чешский язык и литература",
+    "orig": "Charles University — Czech Language and Literature"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "humanities"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Стипендии здесь нет: очная программа на чешском без платы за учёбу. Сбор за подачу, чешский и проживание отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "completed secondary education confirmed by a school-leaving certificate"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "required proof of language competence in Czech or Slovak for study programmes taught in Czech"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Подай до 28 февраля 2027; программа очная и ведётся на чешском.",
+      "evidence": "Application submission date: 28.02.2027",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Даже если направление посвящено иностранному языку, сам бакалавриат ведётся на чешском.",
+      "evidence": "Language of instruction: Czech",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заплати 1 000 CZK за электронную подачу.",
+      "evidence": "Charge for an on-line application: 1000 CZK",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Подтверди завершённое среднее образование аттестатом.",
+      "evidence": "completed secondary education confirmed by a school-leaving certificate",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "Пройди вступительную проверку факультета; проверь формат и дату в карточке направления.",
+      "evidence": "Verification method: entrance exam",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Проверь требования факультета к подтверждению владения чешским или словацким.",
+      "evidence": "required proof of language competence in Czech or Slovak for study programmes taught in Czech",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Бесплатно учиться можно на чешском; подачу, проживание и языковую подготовку оплачивай отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-28",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://is.cuni.cz/studium/eng/prijimacky/index.php?do=detail_obor&id_obor=37268",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:c89207077e9245be1cac71ecadf48cfc951ec22c6a30a452d0f1182f39367876",
+    "age": "sha256:c89207077e9245be1cac71ecadf48cfc951ec22c6a30a452d0f1182f39367876",
+    "gpa": "sha256:c89207077e9245be1cac71ecadf48cfc951ec22c6a30a452d0f1182f39367876"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://is.cuni.cz/studium/eng/prijimacky/index.php?do=detail_obor&id_obor=37268",
+    "pages": [
+      {
+        "url": "https://is.cuni.cz/studium/eng/prijimacky/index.php?do=detail_obor&id_obor=37268",
+        "contentHash": "sha256:b38778fa5dbbcaed284f158efe0a759bb9fab9aef16f19f3c5548352d33be9d5"
+      },
+      {
+        "url": "https://is.cuni.cz/studium/eng/prijimacky/index.php?do=info_fakulta&fak=11210",
+        "contentHash": "sha256:fa0e9024275686871f787c92eb0b1e630b8320bf0b66ba0f5e0566ad42079e56"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

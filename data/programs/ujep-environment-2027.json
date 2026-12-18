@@ -1,0 +1,123 @@
+{
+  "id": "ujep-environment-2027",
+  "name": {
+    "ru": "Университет Яна Евангелисты Пуркине: защита окружающей среды",
+    "orig": "UJEP — Ochrana životního prostředí"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "natural",
+    "engineering"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Стипендии здесь нет: очная программа на чешском без платы за учёбу. Сбор за подачу, чешский и проживание отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "zkoušky z českého jazyka na úrovni alespoň A2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери очную программу «защита окружающей среды».",
+      "evidence": "Ochrana životního prostředí",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Отправь заявку через STAG до 30 апреля 2027.",
+      "evidence": "Fakulta přijímá přihlášky do 30. 4. 2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Взнос за приём 850 CZK.",
+      "evidence": "Poplatek za přijímací řízení 850 Kč",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подготовься к мотивационному собеседованию по выбранному направлению.",
+      "evidence": "Na základě ústní přijímací zkoušky (motivačního pohovoru)",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Если не подпадаешь под исключение, представь подтверждение чешского не ниже A2 к 10 июня 2027.",
+      "evidence": "zkoušky z českého jazyka na úrovni alespoň A2 a to nejpozději do 10. 6. 2027",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Бесплатно учиться можно на чешском; подачу, проживание и языковую подготовку оплачивай отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.fzp.ujep.cz/studijniprogramypr",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:7ca3be72b5b40b51933a92c4808c80d8277f986b33fc7ea7e9a3d65175bf5f98",
+    "schoolYears": "sha256:7ca3be72b5b40b51933a92c4808c80d8277f986b33fc7ea7e9a3d65175bf5f98",
+    "age": "sha256:7ca3be72b5b40b51933a92c4808c80d8277f986b33fc7ea7e9a3d65175bf5f98",
+    "gpa": "sha256:7ca3be72b5b40b51933a92c4808c80d8277f986b33fc7ea7e9a3d65175bf5f98"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.fzp.ujep.cz/studijniprogramypr",
+    "pages": [
+      {
+        "url": "https://www.fzp.ujep.cz/studijniprogramypr",
+        "contentHash": "sha256:0c6e5652685873aaebd943a7fcd5e330df7671849c931f70019d4984925aed7f"
+      },
+      {
+        "url": "https://www.fzp.ujep.cz/wp-content/uploads/2026/11/Podminky_PR_do_2027-28-BS-1.kolo_.pdf",
+        "contentHash": "sha256:8d895c093d878d1fec0d9fa74bd653ba8aac7fa4f5708ba11dd4e18f4acc7bf8"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

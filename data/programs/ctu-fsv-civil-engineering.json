@@ -1,0 +1,122 @@
+{
+  "id": "ctu-fsv-civil-engineering",
+  "name": {
+    "ru": "Чешский технический университет: строительная инженерия",
+    "orig": "CTU FSv — Stavební inženýrství"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "engineering"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Стипендии здесь нет: очная программа на чешском без платы за учёбу. Сбор за подачу, чешский и проживание отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Jazykový certifikát o vykonání úrovně B2 z českého jazyka"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Трёхлетний очный бакалавриат на чешском.",
+      "evidence": "Název programu: Stavební inženýrství Kód studijního programu: B0732A260020 Jazyk výuky: čeština Standardní doba studia: 3 roky Forma studia: prezenční",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай в первом туре 1 января – 31 марта 2027.",
+      "evidence": "Termín pro podání přihlášek 1. 1. - 31. 3. 2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заплати невозвратный сбор 1 050 CZK за каждую заявку.",
+      "evidence": "Poplatek 1050 Kč je nutné uhradit za každou podanou přihlášku. Uhrazený poplatek se nevrací.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Готовься к математике, если факультет не подтвердил освобождение.",
+      "evidence": "přijímací zkouška z matematiky",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Если ты иностранный кандидат и не подпадаешь под исключение, приложи сертификат чешского B2.",
+      "evidence": "Jazykový certifikát o vykonání úrovně B2 z českého jazyka",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "Бесплатно учиться можно на чешском; подачу, проживание и языковую подготовку оплачивай отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-01",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://prihlaska.cvut.cz",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:256626a377d935647d43fb30d11219113be7fe1b653cf6670fa7deeb31537e04",
+    "schoolYears": "sha256:256626a377d935647d43fb30d11219113be7fe1b653cf6670fa7deeb31537e04",
+    "age": "sha256:256626a377d935647d43fb30d11219113be7fe1b653cf6670fa7deeb31537e04",
+    "gpa": "sha256:256626a377d935647d43fb30d11219113be7fe1b653cf6670fa7deeb31537e04"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://portal.fsv.cvut.cz/legislat/fsv_sd_2026_13_v01.pdf",
+    "pages": [
+      {
+        "url": "https://portal.fsv.cvut.cz/legislat/fsv_sd_2026_13_v01.pdf",
+        "contentHash": "sha256:1cae83af27d537bd95145481e309b46be43aa17b7d6f2e96cb88343835098c46"
+      },
+      {
+        "url": "https://www.cvut.cz/prijimaci-rizeni",
+        "contentHash": "sha256:394669376795a70e0de7965a0f2ce3314c909ac48a4116f93c933c7d59ae3854"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

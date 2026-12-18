@@ -1,0 +1,120 @@
+{
+  "id": "ctu-fit-informatics",
+  "name": {
+    "ru": "Чешский технический университет: информатика (FIT)",
+    "orig": "CTU FIT — Informatika"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Стипендии здесь нет: очная программа на чешском без платы за учёбу. Сбор за подачу, чешский и проживание отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Nostrifikace zahraničního vzdělání"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Zkouška z českého jazyka (úroveň min. B2 podle SERR)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Заполни электронную заявку 1 января – 31 марта 2027.",
+      "evidence": "od 1. 1. do 31. 3. 2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Взнос за заявку 1 050 CZK к 31 марта.",
+      "evidence": "poplatek za přijímací řízení ve výši 1 050 Kč",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Готовься к письменному экзамену по математике 1 или 2 июня, если не получил освобождение.",
+      "evidence": "písemný test z matematiky , který se koná 1. 6. nebo 2. 6. 2027",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди чешский B2, если ты не гражданин Чехии или Словакии и не учился в школе или вузе на чешском или словацком.",
+      "evidence": "Zkouška z českého jazyka (úroveň min. B2 podle SERR)",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Для иностранного аттестата, кроме словацкого, нужно признание. Вуз предлагает собственное рассмотрение.",
+      "evidence": "Nostrifikace zahraničního vzdělání",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Бесплатно учиться можно на чешском; подачу, проживание и языковую подготовку оплачивай отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-01",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://fit.cvut.cz/cs/uchazeci/prijimaci-rizeni-2/bakalarsky-studijni-program",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:d2586ef9de008cf08d8acb667c06940704ecbd8e25627129311ff327949cbbc5",
+    "age": "sha256:d2586ef9de008cf08d8acb667c06940704ecbd8e25627129311ff327949cbbc5",
+    "gpa": "sha256:d2586ef9de008cf08d8acb667c06940704ecbd8e25627129311ff327949cbbc5"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://fit.cvut.cz/cs/uchazeci/prijimaci-rizeni-2/bakalarsky-studijni-program",
+    "pages": [
+      {
+        "url": "https://fit.cvut.cz/cs/uchazeci/prijimaci-rizeni-2/bakalarsky-studijni-program",
+        "contentHash": "sha256:0f5c82eb1766afe3141d564923a8f3b0dd74e7dc3494efe0c3ebbe6db7e293f8"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

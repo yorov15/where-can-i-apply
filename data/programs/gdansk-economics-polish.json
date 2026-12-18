@@ -1,0 +1,116 @@
+{
+  "id": "gdansk-economics-polish",
+  "name": {
+    "ru": "Гданьский университет: экономика на польском, освобождение по условиям",
+    "orig": "University of Gdańsk — Ekonomia (Polish first-cycle)"
+  },
+  "hostCountry": "PL",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "business"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Безусловного бесплатного обучения для иностранных абитуриентов нет. Заочное обучение и программы на иностранном языке платные. Для очной программы на польском действует освобождение только на подтверждённых основаниях."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "cudzoziemiec - każda osoba, która nie posiada obywatelstwa polskiego"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "upoważnia do przyjęcia na studia w kraju jego wydania"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "znajomość języka polskiego na poziomie biegłości językowej nie niższym niż B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "В правилах Сената 2027/28 опубликована очная экономика первого уровня.",
+      "evidence": "EKONOMIA studia stacjonarne pierwszego stopnia",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Проверь право на освобождение по ст. 324(2) или отдельному решению вуза, министерства либо NAWA. Для остальных абитуриентов учёба платная.",
+      "evidence": "nie pobiera się od cudzoziemców wymienionych w art. 324 ust. 2 ustawy.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для поступления на польском подтверждение не ниже B2. Уровень B2 сам по себе не даёт права учиться бесплатно.",
+      "evidence": "znajomość języka polskiego na poziomie biegłości językowej nie niższym niż B2",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Подай в IRK аттестат, дающий право поступать в стране выдачи; вуз проверит документы и при необходимости потребует вступительный экзамен.",
+      "evidence": "upoważnia do przyjęcia na studia w kraju jego wydania",
+      "field": "schoolYears"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://rekrutacja.ug.edu.pl/rekrutacja-2027-28/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:0b6dcbf1c7745f0794267de08d2ad6cd37b419624b1bba6d995af06a59f9eb34",
+    "age": "sha256:0b6dcbf1c7745f0794267de08d2ad6cd37b419624b1bba6d995af06a59f9eb34",
+    "gpa": "sha256:0b6dcbf1c7745f0794267de08d2ad6cd37b419624b1bba6d995af06a59f9eb34"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://bip.ug.edu.pl/akty_normatywne/120355/uchwala_nr_3026_senatu_uniwersytetu_gdanskiego_z_dnia_12_czerwca_2026_roku_w_sprawie_warunkow_i_trybu_rekrutacji_kandydatow_na_studia_stacjonarne_i",
+    "pages": [
+      {
+        "url": "https://bip.ug.edu.pl/akty_normatywne/120355/uchwala_nr_3026_senatu_uniwersytetu_gdanskiego_z_dnia_12_czerwca_2026_roku_w_sprawie_warunkow_i_trybu_rekrutacji_kandydatow_na_studia_stacjonarne_i",
+        "contentHash": "sha256:f4d8b54851eabc9af8ff627fa74ba896124d6bc857015e237067c61739c8590c"
+      },
+      {
+        "url": "https://bip.ug.edu.pl/sites/default/files/nodes/akty_normatywne/120355/files/zal_nr_1_zasady.pdf",
+        "contentHash": "sha256:025a842510ade3fb3aa5be3fef5381d535e9b55846410fa4759dff638d88bb93"
+      },
+      {
+        "url": "https://bip.ug.edu.pl/sites/default/files/nodes/akty_normatywne/120355/files/zal_nr_3c_dokumenty_potwierdzajace_znajomosc_jezyka.pdf",
+        "contentHash": "sha256:60d6518009707ebab5973811cec965fbc885e2d88dd9458382d6b385d5efaf01"
+      },
+      {
+        "url": "https://en.ug.edu.pl/incoming-students/candidates/bachelors-and-masters-courses/fees/tuition-fee-exemption",
+        "contentHash": "sha256:a02ef97d09712844fe17651b9dde8a7f3c498abbb9a23e45760d5ff7495243ee"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

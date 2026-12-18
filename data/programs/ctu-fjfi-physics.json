@@ -1,0 +1,113 @@
+{
+  "id": "ctu-fjfi-physics",
+  "name": {
+    "ru": "Чешский технический университет: бакалавриат ядерного и физико-инженерного факультета",
+    "orig": "CTU FJFI — Czech-language bachelor admissions"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "engineering",
+    "natural"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Стипендии здесь нет: очная программа на чешском без платы за учёбу. Сбор за подачу, чешский и проживание отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "doklad o rovnocennosti či nostrifikaci zahraničního vzdělání"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "znalost českého jazyka úrovně alespoň B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Выбери направление факультета и подай электронную заявку до 30 апреля 2027.",
+      "evidence": "ve zvoleném bakalářském studijním programu v termínu do 30. dubna 2027",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для иностранных кандидатов, к которым применяется языковое требование, вуз принимает подтверждение чешского B2; можно сдать тест FJFI.",
+      "evidence": "Přezkoušení z českého jazyka úrovně B2",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Подай документ о признании иностранного образования, затем заверенную копию аттестата в срок факультета.",
+      "evidence": "doklad o rovnocennosti či nostrifikaci zahraničního vzdělání",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Бесплатно учиться можно на чешском; подачу, проживание и языковую подготовку оплачивай отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://fjfi.cvut.cz/cz/uchazeci/bakalarske-studium/prijimaci-rizeni-do-bakalarskeho-navazujiciho-magisterskeho-studia",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:3ffd2634756507008547d44835d2b5fee129230af54137fb58acb698cb1310b6",
+    "age": "sha256:3ffd2634756507008547d44835d2b5fee129230af54137fb58acb698cb1310b6",
+    "gpa": "sha256:3ffd2634756507008547d44835d2b5fee129230af54137fb58acb698cb1310b6"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://fjfi.cvut.cz/cz/uchazeci/bakalarske-studium/prijimaci-rizeni-do-bakalarskeho-navazujiciho-magisterskeho-studia",
+    "pages": [
+      {
+        "url": "https://fjfi.cvut.cz/cz/uchazeci/bakalarske-studium/prijimaci-rizeni-do-bakalarskeho-navazujiciho-magisterskeho-studia",
+        "contentHash": "sha256:797fd9328837897c6ed16b1c72a0415c0016571fad8529c255cadcfa7e66ee0e"
+      },
+      {
+        "url": "https://edu.fjfi.cvut.cz/edu/Vyhlaseni_Smernice_Prijimaci_Rizeni/2027_2028/Vyhlaseni_BS_27_28_Prvni_kolo.pdf",
+        "contentHash": "sha256:e09a877da9be9ba5f203de6dc1ecf8c8609bf52591208b9a925ebe4e29a17bd4"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

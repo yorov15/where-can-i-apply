@@ -1,0 +1,134 @@
+{
+  "id": "tu-dresden-cs-tudias",
+  "name": {
+    "ru": "Технический университет Дрездена: информатика, при необходимости через TUDIAS",
+    "orig": "TU Dresden — Computer Science B.Sc. / TUDIAS T-course"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Первый бакалавриат на немецком: семестровый взнос; отдельная плата возможна за второе или затянувшееся высшее образование. Если нужен Studienkolleg, TUDIAS платный; жильё не покрывается."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Application period for non-EU applicants"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "must attend a Preparatory College (Studienkolleg) prior to studying"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Language of instruction German"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "В очном бакалавриате информатики шесть семестров, обучение на немецком.",
+      "evidence": "6 semesters (12 semesters) Language of instruction German",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для не-ЕС опубликовано окно бакалавриата с 1 апреля по 15 июля. Для зимней подготовки на сайте тоже стоит 1 апреля – 15 июля.",
+      "evidence": "Application period for non-EU applicants 1st April - 15th July",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Если твой аттестат не даёт прямого доступа, нужен Studienkolleg, для информатики это T-курс.",
+      "evidence": "This degree program relates to the following specialized course at the Studienkolleg: T-course",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для подготовки проверь немецкий B2 либо подтверждение B1 и обучения на курсе B2.",
+      "evidence": "Zertifikat Deutsch B2 oder Zertifikat B1 in Kombination mit einer Teilnahmebestätigung eines B2 Kurses",
+      "field": "language"
+    },
+    {
+      "kind": "steps",
+      "ru": "Приёмный тест TUDIAS на зимний набор 2027/28 — 2 сентября 2027.",
+      "evidence": "Aufnahmetest 04.03.2027 02.09.2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Весной 2027 TUDIAS стоил 250 EUR за регистрацию + 3 500 и 3 800 EUR за первый и второй семестры. Цены зимнего набора опубликуют в конце февраля 2027; весенние цены к нему не применяй.",
+      "evidence": "Anmeldegebühr 250,00 EUR 1. Semester 2. Semester 3.500,00 EUR 3.800,00 EUR Die Kursgebühren ab dem Wintersemester 2027/28 werden Ende Februar 2027 veröffentlicht.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для отдельных кандидатов, успешно сдавших тест ZfA дома, вуз допускает финансирование курса; не рассчитывай на него без подтверждения.",
+      "evidence": "besteht die Möglichkeit der Förderung (Übernahme der Kursgebühren)",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-04-01",
+    "closes": "2027-07-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?autoid=281&set_language=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:fe8a3bea57e7c001e7d03a484a8d96eeff005786f7af50bd0feb49d3d5241962",
+    "age": "sha256:fe8a3bea57e7c001e7d03a484a8d96eeff005786f7af50bd0feb49d3d5241962",
+    "gpa": "sha256:fe8a3bea57e7c001e7d03a484a8d96eeff005786f7af50bd0feb49d3d5241962"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?autoid=281&set_language=en",
+    "pages": [
+      {
+        "url": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?autoid=281&set_language=en",
+        "contentHash": "sha256:b02df2894df9958c37082272f922f8f63d04c8b861754ce771099ab00690752a"
+      },
+      {
+        "url": "https://tu-dresden.de/studium/vor-dem-studium/internationales/studienvorbereitung?set_language=de",
+        "contentHash": "sha256:f942928856532c4e3d9d9106f6d49c5d5abf1317505539cc149120ac98689b84"
+      },
+      {
+        "url": "https://www.sprachausbildung.tu-dresden.de/de/studienkolleg.html",
+        "contentHash": "sha256:43a8a544a5035d7a012cecfa14b1c0ab88f689ef5ed739f9dc750e97f38bc487"
+      },
+      {
+        "url": "https://www.sprachausbildung.tu-dresden.de/de/studienkolleg/kursgebuehren.html",
+        "contentHash": "sha256:99ea9ef71d6ffcb311f6e512283579e37c4ae4f8610a377db3f92466ad7c7589"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

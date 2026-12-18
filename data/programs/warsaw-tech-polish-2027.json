@@ -1,0 +1,107 @@
+{
+  "id": "warsaw-tech-polish-2027",
+  "name": {
+    "ru": "Варшавский политехнический университет: приём иностранцев на польском в 2027/28",
+    "orig": "Warsaw University of Technology — Polish-taught degree admissions 2027/28"
+  },
+  "hostCountry": "PL",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "engineering",
+    "cs"
+  ],
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Правила 2027/28 предусматривают платный путь и освобождение от платы на очном обучении на польском при официальном основании. Это не безусловная стипендия и не оплата проживания."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Cudzoziemcy mogą być przyjęci na studia"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "świadectwo dojrzałości lub równorzędny dokument upoważniający do podjęcia studiów"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Опубликованы правила 2027/28 для иностранных абитуриентов. Окно и перечень направлений проверь в приёмной системе.",
+      "evidence": "w Politechnice Warszawskiej w roku akademickim 2027/2028",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Проверь освобождение на основании закона, назначения стипендии NAWA или отдельного конкурсного решения. Кандидаты платного пути платят первый семестр.",
+      "evidence": "na podstawie decyzji NAWA lub decyzji właściwego Ministra związanej z przyznaniem stypendium",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Один из путей получить право на освобождение — официальный государственный сертификат польского уровня C1 и выше; не путай его с общим языковым допуском программы.",
+      "evidence": "co najmniej na poziomie biegłości językowej C1",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Подготовь аттестат или эквивалентный документ, дающий право поступать в стране, где его выдали.",
+      "evidence": "świadectwo dojrzałości lub równorzędny dokument upoważniający do podjęcia studiów",
+      "field": "schoolYears"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://irk.pw.edu.pl/pl/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:88fa114fc43a40ad62d63b81a1650ad12cf57caaa3c3715f7bf1458d757d413e",
+    "age": "sha256:88fa114fc43a40ad62d63b81a1650ad12cf57caaa3c3715f7bf1458d757d413e",
+    "gpa": "sha256:88fa114fc43a40ad62d63b81a1650ad12cf57caaa3c3715f7bf1458d757d413e",
+    "language": "sha256:88fa114fc43a40ad62d63b81a1650ad12cf57caaa3c3715f7bf1458d757d413e"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.bip.pw.edu.pl/var/pw/storage/original/application/b0fad735e912de66e079155eaa8e9c12.pdf",
+    "pages": [
+      {
+        "url": "https://www.bip.pw.edu.pl/var/pw/storage/original/application/b0fad735e912de66e079155eaa8e9c12.pdf",
+        "contentHash": "sha256:bae2e78343a85d0b46b1ca28478df5e06fa109a33d55e4781f5a18768bdda261"
+      },
+      {
+        "url": "https://www.cwm.pw.edu.pl/index.php/Studenci-miedzynarodowi/STUDIA-I-STOPNIA-licencjat-inzynierskie-i-jednolite-studia-magisterskie/Studia-bezplatne-z-mocy-Ustawy",
+        "contentHash": "sha256:94213d0b54126122983ff3f338608f46285336859446cddaca6e49480c7d5502"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}

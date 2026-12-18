@@ -1,0 +1,128 @@
+{
+  "id": "ctu-fel-robotics",
+  "name": {
+    "ru": "Чешский технический университет: кибернетика и робототехника",
+    "orig": "CTU FEL — Kybernetika a robotika"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "engineering"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Стипендии здесь нет: очная программа на чешском без платы за учёбу. Сбор за подачу, чешский и проживание отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Uznání zahraničního vzdělání"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-19",
+      "note": "Для первого поступления на проверенном пути не назван предельный год окончания школы. Требования к диплому или аттестату, вступительным испытаниям и признанию образования проверяй отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "prokázat znalost českého jazyka alespoň na úrovni B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "ru": "Выбери очный бакалавриат на чешском: «кибернетика и робототехника».",
+      "evidence": "Kybernetika a robotika",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай отдельную заявку и в тот же день оплати 1 050 CZK за выбранную программу; окно 5 января – 31 марта 2027.",
+      "evidence": "poplatek za přijímací řízení ve výši 1050 Kč v období od 5. ledna do 31. března 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Сдай вступительный экзамен, если декан его не отменил именно для тебя.",
+      "evidence": "úspěšně složit přijímací zkoušku nebo dosáhnout jejího prominutí děkanem",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Если на тебя не распространяется исключение, докажи чешский не ниже B2. Проверь, какие сертификаты и результаты принимает именно FEL.",
+      "evidence": "prokázat znalost českého jazyka alespoň na úrovni B2",
+      "field": "language"
+    },
+    {
+      "kind": "documents",
+      "ru": "Уточни признание иностранного аттестата в вузе.",
+      "evidence": "Uznání zahraničního vzdělání",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "money",
+      "ru": "Бесплатно учиться можно на чешском; подачу, проживание и языковую подготовку оплачивай отдельно.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-01-05",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://fel.cvut.cz/cs/uchazeci/prijimaci-rizeni/prijimaci-rizeni-krok-za-krokem/prijimaci-rizeni-do-bakalarskeho-studia",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:181c664826a34a51837ba778404fdaa3b6259e6bdbc8788535b910e4c65e8b0a",
+    "age": "sha256:181c664826a34a51837ba778404fdaa3b6259e6bdbc8788535b910e4c65e8b0a",
+    "gpa": "sha256:181c664826a34a51837ba778404fdaa3b6259e6bdbc8788535b910e4c65e8b0a"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://fel.cvut.cz/cs/uchazeci/prijimaci-rizeni/prijimaci-rizeni-krok-za-krokem/prijimaci-rizeni-do-bakalarskeho-studia",
+    "pages": [
+      {
+        "url": "https://fel.cvut.cz/cs/uchazeci/prijimaci-rizeni/prijimaci-rizeni-krok-za-krokem/prijimaci-rizeni-do-bakalarskeho-studia",
+        "contentHash": "sha256:7a845cca4eee169ee3071948d27d48f3a301514a085fc0530c8b5c17435f2726"
+      },
+      {
+        "url": "https://fel.cvut.cz/dokumenty/ke-stazeni/smernice-dekana-pro-prijimaci-rizeni-ke-studiu-v-bakalarskych-studijnich-programech-v-akademickem-roce-2027_2028.pdf",
+        "contentHash": "sha256:f9244d86cf6bd7252b5de97eaf3e7695d09b36e9748dc8b625ae3a7a61e5a1ca"
+      },
+      {
+        "url": "https://fel.cvut.cz/cs/uchazeci/prijimaci-rizeni/podminky-prijeti/podminky-prijeti-do-bakalarskeho-studia",
+        "contentHash": "sha256:526a672aaadf40f2e30bc199b0e621bbf536382d36160ee5d286640ce8803126"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "humanChecked": false
+  },
+  "status": "published"
+}
