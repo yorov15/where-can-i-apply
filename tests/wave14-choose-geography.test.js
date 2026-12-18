@@ -16,11 +16,13 @@ test('география отделяет точные совпадения от
   assert.deepEqual(before.preferences.countries.map(({ country }) => country), ['CN', 'JP']);
   assert.equal(before.preferences.yes, 1);
   assert.deepEqual(before.preferences.rows.map(({ id }) => id), ['duke-kunshan']);
+  assert.deepEqual(before.rows.map(({ id }) => id), ['duke-kunshan']);
   assert.equal(before.preferences.elsewhere.yes, 1);
   assert.deepEqual(before.preferences.elsewhere.rows.map(({ id }) => id), ['bowdoin-college']);
 
   const blocked = homeChoose({ ...profile, priorityCountries: ['CN'] }, candidates.filter(({ id }) => id !== 'duke-kunshan'), today);
   assert.equal(blocked.preferences.yes, 0);
+  assert.deepEqual(blocked.rows, []);
   assert.equal(blocked.preferences.countries[0].check, 1);
   assert.equal(blocked.preferences.elsewhere.yes, 1);
   assert.deepEqual(blocked.preferences.changes.map(({ id }) => id), ['bit']);

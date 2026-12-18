@@ -63,7 +63,7 @@ test('первое дело по Hult не говорит отправить з�
 });
 
 test('короткий заголовок документов не меняет точный формат, лимит и оригинал условия', () => {
-  const format = {kind:'document', title:'Загружают в PDF или JPG (до 1,5 МБ на файл).'};
+  const format = {kind:'document', title:'Загружают в PDF или JPG (до 1,5 МБ на файл): портретное фото, удостоверение личности или страницу паспорта с данными.'};
   const report = {kind:'document', title:'Запросить школьный табель с печатью или подписью'};
   assert.equal(planStepTitle(format), 'Проверь формат и размер файлов');
   assert.match(format.title, /PDF или JPG.+1,5 МБ/u);

@@ -201,7 +201,7 @@ function geographyIntro(view, today) {
       : row.expected ? 'срок примерный' : `${daysText(daysBetween(today, row.closes))} до срока${row.clock ? ` · до ${row.clock} по твоему времени` : ''}`}`,
   }));
   const parts = [head(title), box];
-  if (preferences.yes) parts.push(rows('Совпадения в выбранных странах', formatRows(preferences.rows)));
+  if (preferences.yes) parts.push(rows('Совпадения в выбранных странах', formatRows(view.rows)));
   else if (preferences.elsewhere.yes) {
     const outside = rows('Совпадения по условиям в других странах', formatRows(preferences.elsewhere.rows), link('Весь каталог', '#programs'));
     outside.dataset.chooseElsewhere = '';

@@ -114,5 +114,7 @@ export function homeChoose(profile, programs, today) {
   const preferences = byCountry.size ? { countries: [...byCountry].map(([country, counts]) => ({ country, ...counts })),
     yes: [...byCountry.values()].reduce((sum, item) => sum + item.yes, 0),
     rows: shortlist(preferredRows), changes: preferredChanges, elsewhere: { yes: elsewhereYes, rows: shortlist(elsewhereRows) } } : null;
-  return { ...count, checked, changes: count.yes ? [] : changes, rows: shortlist(rows), preferences };
+  // Выбранная география определяет главный список для любого представления.
+  // Совпадения из других стран доступны только в отдельной группе elsewhere.
+  return { ...count, checked, changes: count.yes ? [] : changes, rows: preferences?.rows ?? shortlist(rows), preferences };
 }
