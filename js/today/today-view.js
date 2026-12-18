@@ -12,7 +12,7 @@ import { howBlock } from '../route/step-help-view.js';
 import { countryName } from '../lib/countries.js';
 import { DAYS, weekDates } from '../nero/week-view.js';
 import { scopedHskProgress } from '../route/language-readiness.js';
-import { weekTaskWhy } from './week-why.js';
+import { explainWeekTask } from './week-why.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const shortName = (name) => String(name ?? '').split(' — ')[0];
@@ -161,10 +161,17 @@ export function checkpointDateText(goal, task, today) {
 }
 
 export function appendWeekWhy(node, task, props, week) {
-  const why = weekTaskWhy(task, props, week);
+  const why = explainWeekTask(task, props, week);
   if (!why) return;
-  const line = el('p', 'route-detail', why.text);
+  const line = el('p', 'route-detail', `Почему: ${why.text}${why.queueText ? ` ${why.queueText}` : ''}`);
   line.dataset.weekWhy = why.code;
+  line.dataset.queueRule = why.rule;
+  for (const basis of [why.source, why.ruleLink]) {
+    if (!basis) continue;
+    const source = el('a', null, basis.label);
+    source.href = basis.href;
+    line.append(' ', source);
+  }
   node.append(line);
 }
 

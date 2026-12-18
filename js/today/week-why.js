@@ -5,6 +5,8 @@ import { formatDate, formatDue } from '../lib/format.js';
 import { isSent, isTaskForGoal, needsTaskForGoal, statusOf } from '../lib/goal-status.js';
 import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
 import { testName } from '../catalog/wording.js';
+import { PLAN_RULE, queueRule } from '../route/week-priority.js';
+import { safeHttpUrl } from '../lib/url.js';
 
 const validDay = day => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))
   && new Date(day).toISOString().slice(0, 10) === day;
@@ -176,4 +178,35 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
     return result('chosen-day', `Ты выбрал день для этого дела: ${formatDate(task.day)}.`, { day: task.day, field: 'day' });
   }
   return result('scheduled', 'Это дело включено в план на эту неделю.', { week: week.key, field: 'tasks' });
+}
+
+const queueNotes = {
+  prerequisite: 'Это дело после шага, без которого дальше не пройти.',
+  'helps-deadline': 'Это дело идёт раньше, чтобы успеть с зависимым шагом к сроку.',
+  'fixed-date': 'Очередь учитывает точные даты прежде расчётных.',
+  'helps-plan': 'Это дело идёт раньше следующего шага с расчётной датой.',
+  'planned-date': 'В очереди стоит по расчётной дате подготовки.',
+  'chosen-day': 'При равных сроках очередь учитывает выбранный день.',
+  'week-order': 'Без срочной даты действует порядок плана подготовки.',
+};
+
+// Отдельно от факта для ученика: порядок ссылается на правила очереди,
+// а утверждение про вуз — на подписанный источник или карточку.
+export function decisionSource(decision, goalId, pages) {
+  if (!goalId || !decision?.field) return { href: PLAN_RULE, label: 'Правило плана' };
+  const signed = pages?.[goalId]?.source;
+  const official = signed?.approvedBy && signed.lastVerified ? safeHttpUrl(signed.url) : null;
+  return official ? { href: official, label: 'Источник условий' }
+    : { href: `#program/${encodeURIComponent(goalId)}`, label: 'Данные программы' };
+}
+
+export function explainWeekTask(task, props, week = props.weekly?.week) {
+  const why = weekTaskWhy(task, props, week);
+  if (!why) return null;
+  const rule = queueRule(task, week.tasks);
+  const id = why.basis.goalId ?? why.basis.goalIds?.[0];
+  const basisLink = decisionSource(id && { field: why.basis.field ?? why.code }, id, props.details?.programs ?? props.pages);
+  const source = id && !['submitted', 'previous-done'].includes(why.code) ? basisLink : null;
+  return { ...why, rule: rule ?? 'week-order', queueText: rule ? queueNotes[rule] : '',
+    ruleLink: { href: PLAN_RULE, label: 'Правило очереди' }, source };
 }

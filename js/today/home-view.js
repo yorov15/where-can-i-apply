@@ -16,6 +16,7 @@ import { renderWeekRecovery, renderWeekReview, renderGoalChange } from './weekly
 import { renderApplicationMoney } from './application-money-view.js';
 import { renderReadiness, renderFutureReadiness } from './filing-readiness-view.js';
 import { homeStage, homePlan, homeChoose, stepFor, daysText } from './home.js';
+import { decisionSource } from './week-why.js';
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -227,6 +228,14 @@ function upcomingWeeks(plan, props, previous) {
   return { box, restoreFocus, expand };
 }
 
+function appendDecision(node, { id, decision, reason }, props) {
+  const why = el('p', 'route-detail', `Почему: ${reason}`);
+  why.dataset.planDecision = decision?.rule ?? 'plan-rule';
+  const source = decisionSource(decision, id, props.details?.programs);
+  why.append(' ', link(source.label, source.href, null));
+  node.append(why);
+}
+
 function checkpoints(plan, props) {
   if (!plan.goals.length) return null;
   const box = el('section', 'home-block');
@@ -245,7 +254,7 @@ function checkpoints(plan, props) {
       const date = checkpointDateText(goal, task, props.today);
       if (date) row.append(el('p', point.privateDue && point.date < props.today ? 'route-warn' : 'route-detail', date));
     }
-    if (goal.reason) row.append(el('p', 'route-detail', goal.reason));
+    if (goal.reason) appendDecision(row, goal, props);
     rows.append(row);
   }
   box.append(rows);
@@ -257,7 +266,7 @@ function checkpoints(plan, props) {
       reserve.append(link(plan.backup.name, `#program/${encodeURIComponent(plan.backup.id)}`),
         el('p', 'route-detail', 'Предложение, не сохранённая цель.'));
     }
-    reserve.append(el('p', 'route-detail', plan.backup.reason));
+    appendDecision(reserve, plan.backup, props);
     box.append(reserve);
   }
   return box;
@@ -632,8 +641,9 @@ function renderPlan(root, props, model = todayModel(props)) {
     const rows = [];
     for (const node of card.children) {
       const kind = {'today-tag': 'tag', 'today-now-title': 'title', 'route-detail': 'detail'}[node.className];
-      if (!kind || node.hidden || node.childElementCount) break;
-      if (node.textContent) rows.push([kind, node.textContent]);
+      if (!kind || node.hidden || node.childElementCount && !node.hasAttribute('data-week-why')) break;
+      const content = node.hasAttribute('data-week-why') ? node.firstChild?.textContent : node.textContent;
+      if (content) rows.push([kind, content]);
     }
     preview = { heading: [view.title, view.line], rows, side: model.goals.length > 0 };
   }

@@ -7,7 +7,7 @@ import { loadProfile } from '../profile/profile.js';
 import { exportState, loadRouteState, reconcileProgress } from '../route/route-state-core.js';
 import { buildWeek } from './week-kernel.js';
 import { weekHeading } from './week-heading.js';
-import { weekTaskWhy } from './week-why.js';
+import { explainWeekTask } from './week-why.js';
 
 export function firstWeek(packets, ids, now = Date.now(), warmZone) {
   const profile = loadProfile(localStorage);
@@ -30,7 +30,7 @@ export function firstWeek(packets, ids, now = Date.now(), warmZone) {
   // У работы, оффера и приватных задач свои обязательные формы и подписи.
   // Не заменяем их упрощённой версией.
   if (!task || task.experienceId || task.dueOn || task.privateAction || task.checkpointKind === 'apply' || task.kind === 'application') return null;
-  return { ...result, task, today, timeZone, now, profile, programs, contexts };
+  return { ...result, task, today, timeZone, now, profile, programs, contexts, packets };
 }
 
 const el = (tag, className, text) => {
@@ -39,7 +39,7 @@ const el = (tag, className, text) => {
   if (text) node.textContent = text;
   return node;
 };
-export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,task,today,profile}) {
+export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,task,today,profile,packets}) {
   const step = route.steps.find(item=>item.id === task.routeId);
   const title = task.checkpointKind
     ? planStepTitle({kind:task.checkpointKind === 'exam' ? 'test' : null,title:task.title})
@@ -54,10 +54,17 @@ export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,t
   card.dataset.weekFirstPaint = '';
   card.append(el('p','today-tag',step?.kind === 'document' ? 'Следующее дело · документ' : 'Следующее дело'));
   card.append(el('h3','today-now-title',title));
-  const reason = weekTaskWhy(task,{route,routeState:weekly.state,study,today,profile},weekly.week);
-  if(reason) {
-    const why=el('p','route-detail',reason.text);
-    why.dataset.weekWhy=reason.code;
+  const reason = explainWeekTask(task, { route, routeState: weekly.state, study, today, profile, pages: packets?.details }, weekly.week);
+  if (reason) {
+    const why = el('p', 'route-detail', `Почему: ${reason.text}${reason.queueText ? ` ${reason.queueText}` : ''}`);
+    why.dataset.weekWhy = reason.code;
+    why.dataset.queueRule = reason.rule;
+    for (const basis of [reason.source, reason.ruleLink]) {
+      if (!basis) continue;
+      const source = el('a', null, basis.label);
+      source.href = basis.href;
+      why.append(' ', source);
+    }
     card.append(why);
   }
   if(task.minutes>0) card.append(el('p','route-detail',`${task.minutes} мин из плана недели`));

@@ -72,11 +72,11 @@ function identifyGoals({ route, programs, profile, today, routeState, budgetUsd,
     const verdict = program && profile ? evaluate(profile, program, today, { includePassed:true }) : null;
     const { status } = statusOf(routeState, goal.id);
     const sent = isSent(status);
-    const block = verdict?.reasons.some(({ field, status }) => status === 'fail' && BLOCKS.has(field));
+    const block = verdict?.reasons.find(({ field, status }) => status === 'fail' && BLOCKS.has(field));
     const fee = feeOf({ textConditions: conditions[goal.id], feeWaiver: pages[goal.id]?.feeWaiver });
     const blocked = goal.deadline.state === 'closed' || Boolean(goal.deadline.closes && goal.deadline.closes < today) || block;
     return { ...goal, program, index, status, sent, blocked, verdict, fee,
-      profileBlocked: Boolean(block), budget: budgetUsd != null && !fee && program?.feeFree === true ? 'free' : feeStatus(fee, budgetUsd), role: null,
+      profileBlocked: Boolean(block), blockedByField: block?.field, budget: budgetUsd != null && !fee && program?.feeFree === true ? 'free' : feeStatus(fee, budgetUsd), role: null,
       reason: sent ? 'Заявка уже отправлена.' : blocked ? 'На этот цикл не планируем подачу. Сверь причину в карточке программы.' : '' };
   });
   return goals;
@@ -874,7 +874,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     week.tasks = orderWeekTasks(week.tasks);
   }
   const allTasks = weeks.flatMap((week) => week.tasks.map((task) => ({ ...task, weekEnd: week.end })));
-  const plannedGoals = goals.map(({ program, fee, verdict, index, profileBlocked, ...goal }) => ({ ...goal, checkpoint: checkpoint(goal, allTasks, today) }));
+  const plannedGoals = goals.map(({ program, fee, verdict, index, profileBlocked, blockedByField, ...goal }) => ({ ...goal, checkpoint: checkpoint(goal, allTasks, today) }));
   for (const course of courses.values()) {
     const next = allTasks.find((task) => !task.done && task.courseId === course.id);
     course.checkpointId = next?.taskId ?? null;

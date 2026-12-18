@@ -170,14 +170,18 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
   const ready = [];
   for (const goal of goals) {
     if (goal.sent) {
+      goal.decision = { rule: 'saved-status' };
       goal.reason = goal.status === 'answered' ? 'Вуз уже ответил. Проверь сохранённое решение и следующие шаги.'
         : 'Заявка уже отправлена. Проверь ответ в кабинете, не готовь её повторно.';
       continue;
     }
     const reasons = orderReasons(goal.verdict?.reasons ?? []);
     if (goal.blocked) {
-      const reason = reasons.find(r => r.status === 'fail');
-      goal.reason = goal.deadline.state === 'closed' || goal.deadline.closes && goal.deadline.closes < today
+      const reason = reasons.find(r => r.field === goal.blockedByField && r.status === 'fail');
+      const closed = goal.deadline.state === 'closed' || goal.deadline.closes && goal.deadline.closes < today;
+      goal.decision = closed ? { rule: 'cycle-closed', field: goal.deadline.confidence === 'confirmed' ? 'deadline.closes' : 'deadline.confidence' }
+        : { rule: 'admission-block', ...(reason ? { field: reason.field } : {}) };
+      goal.reason = closed
         ? goal.deadline.confidence === 'confirmed' ? 'Приём на этот набор закрыт. Проверь, объявлен ли следующий.'
           : 'Ожидаемая дата прошла. Сверь официальный срок, не считай приём открытым.'
         : reason ? `${reasonFor(reason)} Пока это условие не выполнено, на этот набор не подавай.`
@@ -200,6 +204,10 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
     const competitive = selectionNote(conditions[goal.id]);
     if (failure || critical || proof || issue || notConfirmed || cost || competitive || reasons.length || goal.verdict?.status !== 'yes') {
       goal.role = 'dream';
+      const field = failure?.field ?? critical?.field ?? (proof ? 'exam-proof' : issue ? 'preparation' : notConfirmed ? 'deadline.confidence'
+        : goal.budget === 'over' || goal.budget === 'unknown' || goal.budget === 'conditional' ? 'applicationFee'
+          : cost ? 'coverage' : competitive ? 'selection' : reasons[0]?.field);
+      goal.decision = { rule: 'needs-check', ...(field ? { field } : {}) };
       goal.reason = [failure ? `${reasonFor(failure)} Пока не отмечай заявку готовой.`
         : critical ? reasonFor(critical) : !proof && (issue || (reasons[0] && reasonFor(reasons[0]))),
         proof,
@@ -208,6 +216,7 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
         .filter(Boolean).join(' ') || 'Сверь требования к аттестату и допуск в этом наборе.';
     } else {
       goal.role = 'realistic';
+      goal.decision = { rule: 'verified-admission', field: 'eligibility' };
       const housing = goal.program?.coverage?.living === true ? ''
         : ' Проверь расходы на проживание отдельно от взноса за подачу.';
       goal.reason = `${formalNote(goal, profile)} ${timing}${housing} ${noPromise}`;
@@ -233,17 +242,18 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
     && eligibleMajor(goal.program, majors));
   if (alreadyChosen) {
     alreadyChosen.role = 'backup';
+    alreadyChosen.decision = { rule: 'separate-backup', field: 'coverage' };
     alreadyChosen.reason += ' Это отдельная программа, а не второй путь в ту же заявку.';
     return null;
   }
 
-  if (cataloguePending) return { status:'pending', reason:'Проверяю независимые варианты в каталоге.' };
+  if (cataloguePending) return { status:'pending', decision: { rule: 'catalogue-pending' }, reason:'Проверяю независимые варианты в каталоге.' };
 
   const selected = new Set([...goals.map(goal => goal.id), ...(routeState?.goals ?? [])]);
   const candidate = programs.filter(program => !selected.has(program.id) && !isSent(statusOf(routeState,program.id).status))
     .map(program => certifiedCandidate({ program, selected:goals, pages, conditions, profile, today, budgetUsd, majors, requireLivingCoverage }))
     .filter(Boolean).sort((a,b) => Number(a.conditional)-Number(b.conditional) || compare(a.program,b.program))[0];
-  if (!candidate) return { status:'unavailable',
+  if (!candidate) return { status:'unavailable', decision: { rule: 'no-verified-backup' },
     reason: `Сейчас подходящий независимый запас не найден. Сверь условия и даты или пересмотри страны и направления.${requireLivingCoverage ? ' Нужна подтверждённая оплата проживания.' : ''}${budgetUsd === 0 ? ' При бюджете 0 не считай неподтверждённую плату нулевой.' : ''}` };
-  return { status:candidate.conditional ? 'conditional' : 'suggested', id:candidate.target.id, name:shortGoal(candidate.target), role:'backup', reason:candidate.reason };
+  return { status:candidate.conditional ? 'conditional' : 'suggested', id:candidate.target.id, name:shortGoal(candidate.target), role:'backup', decision: { rule: 'separate-backup', field: 'eligibility' }, reason:candidate.reason };
 }

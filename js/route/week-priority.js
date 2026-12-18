@@ -3,6 +3,8 @@
 const validDay = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const last = '9999-12-31';
+const queueBasis = new WeakMap();
+export const PLAN_RULE = 'faq.html#plan-order';
 const dateOf = (task) => [task.dueOn, task.priorityDate].find(validDay) ?? last;
 const hardDateOf = (task) => [task.dueOn, task.actionDue].find(validDay) ?? last;
 
@@ -39,7 +41,25 @@ export function orderWeekTasks(tasks) {
     ordered.push(next);
     remaining.delete(next.taskId);
   }
-  return [...done, ...ordered, ...queue.filter((task) => remaining.has(task.taskId))];
+  const result = [...done, ...ordered, ...queue.filter((task) => remaining.has(task.taskId))];
+  queueBasis.set(result, { hardDates, dates });
+  return result;
+}
+
+// Берём именно те сроки, по которым очередь уже отсортирована. Они
+// не записываются в журнал и не становятся новым сроком подачи.
+export function queueRule(task, tasks) {
+  const ranks = queueBasis.get(tasks);
+  if (!ranks) return null;
+  if (task.dependsOn?.some(id => tasks.some(row => row.taskId === id && !row.done && !row.archived))) return 'prerequisite';
+  const hard = ranks.hardDates.get(task.taskId) ?? last;
+  const soft = ranks.dates.get(task.taskId) ?? last;
+  if (hard < hardDateOf(task)) return 'helps-deadline';
+  if (hard !== last) return 'fixed-date';
+  if (soft < dateOf(task)) return 'helps-plan';
+  if (soft !== last) return 'planned-date';
+  if (validDay(task.day)) return 'chosen-day';
+  return 'week-order';
 }
 
 export const applicationForm = (step) => step.documentCode === 'application'

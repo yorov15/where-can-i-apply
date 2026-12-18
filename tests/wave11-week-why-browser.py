@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
+import re
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -68,8 +69,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         for item in pending.all():
             line = item.locator('[data-week-why]')
             expect(line).to_have_count(1)
+            expect(line).to_have_attribute('data-queue-rule', re.compile(r'.+'))
+            expect(line.get_by_role('link', name='Правило очереди')).to_have_attribute('href', 'faq.html#plan-order')
             assert line.inner_text().strip() and not any(bad in line.inner_text() for bad in ('undefined', 'NaN', '\n'))
         expect(pending.first.locator('[data-week-why]')).to_have_text(now.inner_text())
+        decisions = page.locator('[data-plan-checkpoints] [data-plan-decision]')
+        assert decisions.count() >= 2
+        for item in decisions.all():
+            assert item.inner_text().startswith('Почему: ')
+            assert item.locator('a').get_attribute('href')
         future = page.locator('#upcoming-weeks details').first
         expect(future.locator('[data-week-why]')).to_have_count(0)
         page.locator('[data-next-week-link]').click()
