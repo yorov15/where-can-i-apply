@@ -12,6 +12,7 @@ import { howBlock } from '../route/step-help-view.js';
 import { countryName } from '../lib/countries.js';
 import { DAYS, weekDates } from '../nero/week-view.js';
 import { scopedHskProgress } from '../route/language-readiness.js';
+import { weekTaskWhy } from './week-why.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const shortName = (name) => String(name ?? '').split(' — ')[0];
@@ -158,6 +159,14 @@ export function checkpointDateText(goal, task, today) {
   return `${label}: ${formatDue(point.date, official ? goal.deadline.clock : null)}`;
 }
 
+export function appendWeekWhy(node, task, props, week) {
+  const why = weekTaskWhy(task, props, week);
+  if (!why) return;
+  const line = el('p', 'route-detail', why.text);
+  line.dataset.weekWhy = why.code;
+  node.append(line);
+}
+
 function appendPrivateDue(node, task, today) {
   const text = privateDueText(task.dueOn, today, task.done);
   if (text) node.append(el('p', !task.done && task.dueOn < today ? 'route-warn' : 'route-detail', text));
@@ -186,6 +195,7 @@ export function nowCard(model, props) {
   const step=next.routeId?props.route?.steps.find(item=>item.id===next.routeId):null;
   card.append(el('p', 'today-tag', step?.kind === 'document' ? 'Следующее дело · документ' : 'Следующее дело'));
   card.append(el('h3', 'today-now-title', weekTaskTitle(next, props)));
+  appendWeekWhy(card, next, props, week);
   if (next.minutes > 0) card.append(el('p', 'route-detail', `${next.minutes} мин из плана недели`));
   appendPrivateDue(card, next, props.today);
   if (next.checkpointKind === 'apply' && next.officialDue && next.actionDue) {
@@ -261,6 +271,7 @@ export function weekList(model, props) {
     const label = el('label', 'route-step-title', `${weekTaskTitle(task,props)} · ${task.minutes>0?`${task.minutes} мин`:'время не указано'}`);
     label.htmlFor = check.id;
     body.append(label, task.archived ? el('p', 'route-detail', 'Сделано для прежнего набора целей.') : dayPicker(week, task, handlers));
+    appendWeekWhy(body, task, props, week);
     if (task.programIds?.length > 1) {
       const names = props.route?.goals.filter(goal => task.programIds.includes(goal.id)).map(goal => shortName(goal.name));
       if (names?.length > 1) body.append(el('p', 'route-detail', `Для: ${[...new Set(names)].join(', ')}`));

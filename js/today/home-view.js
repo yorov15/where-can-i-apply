@@ -11,7 +11,7 @@ import { planCopyHints } from '../nero/personal-copy.js';
 import { howBlock } from '../route/step-help-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine } from '../account/login-entry.js';
 import { savedWhen } from '../account/account-view.js';
-import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText } from './today-view.js';
+import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText, appendWeekWhy } from './today-view.js';
 import { renderWeekRecovery, renderWeekReview, renderGoalChange } from './weekly-view.js';
 import { renderApplicationMoney } from './application-money-view.js';
 import { renderReadiness, renderFutureReadiness } from './filing-readiness-view.js';
@@ -191,6 +191,16 @@ function upcomingWeeks(plan, props, previous) {
     for (const task of week.tasks) {
       const due = privateDueText(task.dueOn, props.today, task.done);
       tasks.append(el('li', null, `${weekTaskTitle(task, props)} · ${task.minutes} мин${due ? ` · ${due}` : ''}`));
+    }
+    if (week.tasks.length) {
+      // Не вычисляем причины для закрытых недель на пути первого дела.
+      const explain = () => {
+        if (!item.open) return;
+        week.tasks.forEach((task, index) => appendWeekWhy(tasks.children[index], task, props, week));
+        item.removeEventListener('toggle', explain);
+      };
+      if (item.open) explain();
+      else item.addEventListener('toggle', explain);
     }
     item.append(week.tasks.length ? tasks : el('p', 'route-detail', 'Пока нет запланированных дел.'));
     box.append(item);
