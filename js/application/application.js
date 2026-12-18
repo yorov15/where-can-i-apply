@@ -1,6 +1,7 @@
 // Личные материалы и ответы. Версия хранит снимок текста и выбранного
 // опыта; редактирование библиотеки не переписывает прежнюю заявку.
 import { safeHttpUrl } from '../lib/url.js';
+import { isSent, statusOf } from '../lib/goal-status.js';
 import { portfolioOf } from '../portfolio/portfolio.js';
 
 export const MATERIAL_KINDS=[['essay','Эссе / мотивационное письмо'],['short-answer','Короткий ответ'],['cv','CV'],['portfolio','Подборка работ'],['other','Другой материал']];
@@ -16,6 +17,9 @@ const unique=list=>new Set(list).size===list.length;
 const date=v=>v==null||v===''?null:day(v)?v:undefined;
 function url(value){const raw=text(value,2000);if(raw===''||raw===null)return raw;const safe=safeHttpUrl(raw);if(!safe)return null;const parsed=new URL(safe);return parsed.username||parsed.password?null:safe;}
 const blank=()=>({version:1,materials:[],decisions:[]});
+const positiveOffer=kind=>kind==='offer'||kind==='conditional';
+const AFTER_TASKS=new Set(['interview','deposit','visa','documents','travel','housing']);
+const scopeOf=value=>typeof value==='string'&&/^[a-z0-9]{1,12}$/.test(value);
 
 function reference(value){
   if(!object(value)||!key(value.experienceId)||!Array.isArray(value.outcomes)||value.outcomes.length>4)return null;
@@ -56,9 +60,12 @@ function material(value){
 function decision(value){
   if(!object(value)||!key(value.goalId)||!allowed(DECISION_KINDS,value.kind)||!day(value.receivedOn)||!day(value.updatedOn)
     ||!allowed(FUNDING_STATES,value.funding)||!allowed(OFFER_CHOICES,value.choice)||!Array.isArray(value.conditions)||value.conditions.length>8)return null;
-  if(!['offer','conditional'].includes(value.kind)&&value.choice!=='undecided')return null;
+  const positive=positiveOffer(value.kind);
+  if(!positive&&value.choice!=='undecided')return null;
   const responseBy=date(value.responseBy),financeNote=text(value.financeNote,2000),note=text(value.note,2000),sourceUrl=url(value.sourceUrl);
-  if(responseBy===undefined||financeNote===null||note===null||sourceUrl===null)return null;
+  const depositRequired=positive&&value.depositRequired===true;
+  const depositBy=depositRequired?date(value.depositBy):null, documentsBy=positive?date(value.documentsBy):null;
+  if(responseBy===undefined||depositBy===undefined||documentsBy===undefined||financeNote===null||note===null||sourceUrl===null)return null;
   const conditions=value.conditions.map(item=>{
     if(!object(item)||!key(item.id))return null;
     const body=text(item.text,500),dueOn=date(item.dueOn);
@@ -66,7 +73,17 @@ function decision(value){
     return {id:item.id,text:body,dueOn,done:item.done===true,...(item.done===true&&item.doneOn?{doneOn:item.doneOn}:{})};
   });
   if(conditions.includes(null)||!unique(conditions.map(item=>item.id)))return null;
-  return {goalId:value.goalId,kind:value.kind,receivedOn:value.receivedOn,responseBy,funding:value.funding,financeNote,choice:value.choice,note,sourceUrl,conditions,updatedOn:value.updatedOn};
+  return {goalId:value.goalId,kind:value.kind,receivedOn:value.receivedOn,responseBy,funding:value.funding,financeNote,choice:value.choice,note,sourceUrl,conditions,updatedOn:value.updatedOn,
+    ...(depositRequired?{depositRequired,depositBy}:{}),...(documentsBy?{documentsBy}:{})};
+}
+
+function followup(value){
+  if(!object(value)||!key(value.goalId)||!object(value.completed??{}))return null;
+  const interviewInvited=value.interviewInvited===true, interviewOn=interviewInvited?date(value.interviewOn):null;
+  if(interviewOn===undefined)return null;
+  const completed=Object.fromEntries(Object.entries(value.completed??{}).filter(([action,scope])=>AFTER_TASKS.has(action)&&scopeOf(scope)));
+  return {goalId:value.goalId,interviewInvited,interviewOn,completed,
+    ...(interviewInvited&&day(value.interviewFor)?{interviewFor:value.interviewFor}:{})};
 }
 
 export function normalizeApplications(value){
@@ -74,7 +91,11 @@ export function normalizeApplications(value){
   const materials=value.materials.map(material),decisions=value.decisions.map(decision);
   if(materials.includes(null)||decisions.includes(null)||!unique(materials.map(item=>item.id))||!unique(decisions.map(item=>item.goalId)))return null;
   if(!unique(materials.filter(item=>item.sourceKey).map(item=>JSON.stringify([item.goalId,item.sourceKey]))))return null;
-  const next={version:1,materials,decisions};
+  const followups=value.followups??[];
+  if(!Array.isArray(followups)||followups.length>20)return null;
+  const checked=followups.map(followup);
+  if(checked.includes(null)||!unique(checked.map(item=>item.goalId)))return null;
+  const next={version:1,materials,decisions,...(checked.length?{followups:checked}:{})};
   return new TextEncoder().encode(JSON.stringify(next)).length<=200000?next:null;
 }
 export const applicationsOf=state=>normalizeApplications(state?.applications)??blank();
@@ -131,10 +152,51 @@ export function toggleOfferCondition(state,goalId,id,today){
 export function removeDecision(state,goalId){
   const applications=applicationsOf(state);applications.decisions=applications.decisions.filter(item=>item.goalId!==goalId);return commit(state,applications);
 }
+const emptyFollowup=goalId=>({goalId,interviewInvited:false,interviewOn:null,completed:{}});
+function withFollowup(state,goalId,update){
+  if(!key(goalId)||!state.goals?.includes(goalId)||!isSent(statusOf(state,goalId).status))return null;
+  const app=applicationsOf(state),rows=app.followups??[];
+  const entry=rows.find(row=>row.goalId===goalId)??emptyFollowup(goalId);
+  const next=followup(update(entry,app));
+  if(!next)return null;
+  app.followups=rows.filter(row=>row.goalId!==goalId);
+  if(next.interviewInvited||Object.keys(next.completed).length)app.followups.push(next);
+  return commit(state,app);
+}
+
+export function saveAfterSubmission(state,input,today){
+  if(!object(input)||!day(today))return null;
+  return withFollowup(state,input.goalId,old=>{
+    const interviewInvited=input.interviewInvited===true,interviewOn=interviewInvited?date(input.interviewOn):null;
+    if(interviewOn===undefined)return null;
+    const completed={...old.completed};
+    const interviewFor=interviewInvited?statusOf(state,input.goalId).since:null;
+    if(interviewInvited!==old.interviewInvited||interviewOn!==old.interviewOn||interviewFor!==old.interviewFor)delete completed.interview;
+    return {...old,interviewInvited,interviewOn,interviewFor,completed};
+  });
+}
+
+export function setAfterSubmissionDone(state,goalId,action,scope,done){
+  if(!AFTER_TASKS.has(action)||!scopeOf(scope)||typeof done!=='boolean')return null;
+  return withFollowup(state,goalId,(old,app)=>{
+    const status=statusOf(state,goalId);
+    const decision=app.decisions.find(item=>item.goalId===goalId
+      &&(status.status!=='submitted'||!status.since||status.since<=item.receivedOn));
+    if(action==='interview'&&(!old.interviewInvited||decision||status.status!=='submitted'||old.interviewFor&&old.interviewFor!==status.since)||action!=='interview'
+      &&(!positiveOffer(decision?.kind)||decision.choice==='declined'||action==='deposit'&&!decision.depositRequired))return null;
+    const completed={...old.completed};
+    if(done)completed[action]=scope;
+    else if(completed[action]===scope)delete completed[action];
+    return {...old,completed};
+  });
+}
+
 export function applicationActions(state,today){
   if(!day(today))return [];
   return applicationsOf(state).decisions.flatMap(entry=>{
     if(!state.goals?.includes(entry.goalId)||entry.choice==='declined'||entry.kind==='rejected')return [];
+    const status=statusOf(state,entry.goalId);
+    if(status.status==='submitted'&&status.since&&status.since>entry.receivedOn)return [];
     const items=entry.conditions.filter(item=>!item.done).map(item=>({id:item.id,goalId:entry.goalId,title:item.text,dueOn:item.dueOn,type:'condition'}));
     const positive=['offer','conditional'].includes(entry.kind);
     if(entry.choice==='undecided'&&(positive||entry.responseBy))items.push({id:'reply',goalId:entry.goalId,title:positive?'Ответить на предложение':'Ответить программе',dueOn:entry.responseBy,type:'reply'});

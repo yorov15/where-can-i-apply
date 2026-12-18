@@ -5,6 +5,8 @@ import { applicationCourse, examCourse, learningContext, mockAdvice } from '../e
 import { isSent, statusOf, isTask, needsTaskForGoal, hasActionTitle } from '../lib/goal-status.js';
 import { applicationMoneyCourse } from '../application/application-money.js';
 import { applicationActions } from '../application/application.js';
+import { afterSubmissionActions } from '../application/after-submission.js';
+import { visaGuide } from '../application/visa-guides.js';
 import { essayCourseStages, essayOutline, essayRequirement, essayScope } from '../application/essay.js';
 import { askByDate, leadWeeksOf, recommendationCourse } from '../application/recommenders.js';
 import { getInterviewTrack, interviewCourse } from '../application/interview.js';
@@ -208,7 +210,7 @@ function createCourse(courses, { id, kind, title, goalIds, library }) {
 function checkpoint(goal, tasks, today) {
   const next = tasks.find((task) => !task.done && task.programIds?.includes(goal.id));
   if (next) return { id: `checkpoint:${goal.id}:${next.taskId}`, kind: next.checkpointKind ?? next.kind, title: next.title,
-    date: next.dueOn ?? next.day ?? next.plannedBy ?? pickLater(today, next.weekEnd),
+    date: next.dueOn ?? next.day ?? (next.privateAction || next.checkpointKind === 'response' ? null : next.plannedBy ?? pickLater(today, next.weekEnd)),
     estimated: !next.dueOn && next.officialDue !== true, ...(next.dueOn ? { privateDue: true } : {}), taskId: next.taskId };
   return { id: `checkpoint:${goal.id}`, kind: 'review', title: goal.sent ? 'Запиши ответ вуза' : 'Сверь условия следующего набора',
     date: null, estimated: false };
@@ -255,20 +257,40 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     warnings.push({ code: 'budget-plan-over', text: 'Известные взносы вместе превышают твой бюджет. Сравни цели прежде, чем платить.' });
     knownFees.forEach(({ id }) => applyWarnings.add(id));
   }
-  // Сроки из уже полученного ответа приватны. Бронируем время в порядке
-  // этих сроков до других действий, не передавая сам текст ответа в очередь.
+  const after = afterSubmissionActions({ state: routeState, goals, profile, today, visaGuide });
+  function addAfterAction(candidate, dueOn, buffer) {
+    const before = dueOn ? pickLater(today, shift(dueOn, -buffer)) : null;
+    const noSchoolTime = before && before < current.end && current.schoolWeek
+      && !current.availableDays.some(day => day >= today && day <= before);
+    const bound = noSchoolTime ? pickLater(today, dueOn) : before;
+    const urgent = dueOn && dueOn >= today && bound >= dueOn;
+    const hint = urgent ? `${candidate.hint} Предварительного запаса уже нет; сначала сверь дату.` : candidate.hint;
+    const task = { ...candidate, hint, privateAction: true, ...(dueOn ? { dueOn, plannedBy: bound } : {}) };
+    const placed = addTask(current, task, old, bound ?? current.end);
+    if (!placed) warnings.push({ code: 'offer-capacity', goalId: task.programIds[0], dueOn, privateAction: true,
+      text: 'Дело после подачи не помещается в эту неделю. Сверь ближайшие даты в «Заявках» и освободи время под срочное.' });
+  }
+  const reserveAfter = ({ action, buffer, dueOn, goalId, title, hint, minutes, scope, url }) => addAfterAction({
+    taskId: `plan:${current.key}:offer:${goalId}:after-${action}:${scope}`,
+    title, hint, minutes, kind: 'followup', checkpointKind: `after-${action}`, done: false, programIds: [goalId], url,
+    afterAction: action, afterScope: scope,
+  }, dueOn, buffer);
+
+  // Сроки из писем и приглашений приватны; сводим сроки в одну очередь,
+  // прежде чем расходовать бюджет. Сам текст ответа в задачу не копируем.
+  const isTimely = action => action.dueOn || ['interview', 'deposit'].includes(action.action);
+  const quick = after.filter(isTimely).map(action => ({ dueOn: action.dueOn, reserve: () => reserveAfter(action) }));
   for (const action of applicationActions(routeState, today)) {
     if (!byId.get(action.goalId)?.sent) continue;
     const hint = action.state === 'overdue' ? 'Сверь, можно ли ещё выполнить условие. Дата из ответа уже прошла.'
       : 'Открой сохранённый ответ, проверь условие и запиши результат в «Заявках».';
-    const plannedBy = action.dueOn ? pickLater(today, action.dueOn) : null;
-    const placed = addTask(current, { taskId: `plan:${current.key}:offer:${action.goalId}:${action.id}`,
-      title: action.type === 'reply' ? 'Проверь, как ответить на оффер' : 'Сверь условие оффера',
+    quick.push({ dueOn: action.dueOn, reserve: () => addAfterAction({
+      taskId: `plan:${current.key}:offer:${action.goalId}:${action.id}`,
+      title: action.type === 'reply' ? 'Проверь, как ответить программе' : 'Сверь условие из ответа',
       kind: 'followup', checkpointKind: 'offer', minutes: 15, done: false, programIds: [action.goalId], hint,
-      ...(action.dueOn ? { dueOn: action.dueOn, plannedBy } : {}), privateAction: true }, old, plannedBy ?? current.end);
-    if (!placed) warnings.push({ code: 'offer-capacity', goalId: action.goalId, dueOn: action.dueOn,
-      privateAction: true, text: 'Дело по офферу не помещается в очередь. Сверь дату и условие в «Заявках».' });
+    }, action.dueOn, 2) });
   }
+  quick.sort((a, b) => compareDate(a.dueOn, b.dueOn)).forEach(item => item.reserve());
   const exams = (study?.active ?? []).map((entry) => ({ ...entry, programIds: active
     .filter(({ id }) => needsTaskForGoal(entry.step, id)).map(({ id }) => id) })).filter((entry) => entry.programIds.length);
   const risks = new Map();
@@ -409,6 +431,10 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         text: 'Не хватило времени на проверку заявки. Открой условия подачи сейчас и проверь, что можно отправить вовремя.' });
     }
   }
+
+  // Ближайшие сроки других заявок уже получили место; проверка дороги
+  // и жилья без даты не вытесняет саму подачу.
+  for (const action of after.filter(action => !isTimely(action))) reserveAfter(action);
 
   for (const { goal, risk, notice } of nextActions) {
     const closes = goal.deadline.closes;

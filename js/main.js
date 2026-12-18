@@ -34,7 +34,7 @@ import { renderHome } from './today/home-view.js';
 import { HOME_KEY } from './today/home.js';
 import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
   togglePortfolioWorkStep, savePortfolioBrief, savePortfolioReview, updatePortfolioLearning } from './portfolio/portfolio.js';
-import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf } from './application/application.js';
+import { saveMaterialVersion,markMaterialSubmitted,removeMaterialVersion,removeMaterial,saveDecision,toggleOfferCondition,removeDecision,applicationsOf,saveAfterSubmission,setAfterSubmissionDone } from './application/application.js';
 import { saveReadinessCheck } from './route/filing-readiness.js';
 import { clearPortfolioForm } from './portfolio/form-view.js';
 import { clearEssayDrafts } from './application/essay.js';
@@ -878,6 +878,7 @@ function renderRouteView() {
       onRemoveMaterialVersion(id,versionId) { return persistApplication(removeMaterialVersion(routeState,id,versionId),'Версия удалена.'); },
       onRemoveMaterial(id) { return persistApplication(removeMaterial(routeState,id),'Материал и версии удалены.'); },
       onSaveDecision(input) { const response=persistApplication(saveDecision(routeState,input,today),'Ответ и условия сохранены.');if(response.ok)rebuildRoute();return response; },
+      onSaveAfterSubmission(input) { const response=persistApplication(saveAfterSubmission(routeState,input,today),'Приглашение сохранено.');if(response.ok)rebuildRoute();return response; },
       onDecisionSaved(goalId,message) { routeStatus=message;applicationFocus=goalId;renderRouteView(); },
       onOfferCondition(goalId,id) { return persistApplication(toggleOfferCondition(routeState,goalId,id,today),'Отметка условия обновлена.'); },
       onSaveRecommenders(next,message) { return persistWork(next,message); },
@@ -953,6 +954,11 @@ function renderRouteView() {
       onWeeklyToggle(week,taskId) {
         const task=routeState.weekPlan[week]?.find(item=>item.taskId===taskId);
         if(!task||task.archived)return;
+        if (task.afterAction) {
+          const next=setAfterSubmissionDone(routeState,task.programIds?.[0],task.afterAction,task.afterScope,!task.done);
+          if (!next) { renderRouteView();return; }
+          routeState=next;
+        }
         if(task.kind==='portfolio'){
           const next=togglePortfolioWorkStep(routeState,task.experienceId,task.workStepId,today);
           if(!next){

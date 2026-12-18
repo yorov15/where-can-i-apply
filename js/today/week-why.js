@@ -89,6 +89,16 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
   const kind = task.checkpointKind ?? task.kind;
   // Из ответа можно показать факт действия, но не повторять его текст, дату
   // или приватный идентификатор: они уже имеют отдельный локальный экран.
+  if (task.afterAction === 'interview') return result('interview-invite',
+    'Ты записал приглашение; этот шаг помогает подготовиться до встречи.', { field: 'afterAction' });
+  if (task.afterAction === 'visa') return result('offer-visa',
+    'После сохранённого оффера нужно сверить официальный порядок въезда, прежде чем планировать поездку.', { field: 'afterAction' });
+  if (task.afterAction === 'travel' || task.afterAction === 'housing') return result('offer-logistics',
+    'Оффер записан; можно сравнить варианты, не принимая обязательств.', { field: 'afterAction' });
+  if (task.afterAction === 'deposit') return result('offer-deposit',
+    'Депозит указан в твоей записи об оффере; проверь условия до оплаты.', { field: 'afterAction' });
+  if (task.afterAction === 'documents') return result('offer-documents',
+    'Оффер записан; проверь, какие документы понадобятся для зачисления.', { field: 'afterAction' });
   if (task.privateAction === true) return result('offer', 'В сохранённом ответе есть действие, которое стоит проверить в «Заявках».', { field: 'privateAction' });
   const sent = related.find(goal => statusOf(routeState, goal.id).status === 'submitted');
   if (kind === 'response' && sent) {

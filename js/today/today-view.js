@@ -145,15 +145,16 @@ export function weekTaskTitle(task, props) {
   return planTaskLabel(step);
 }
 
-export function privateDueText(dueOn, today, done = false) {
+export function privateDueText(dueOn, today, done = false, kind) {
   if (!dueOn) return null;
-  return `Срок из ответа: ${formatDate(dueOn)}${!done && dueOn < today ? ' · прошёл' : ''}`;
+  const interview = kind === 'after-interview';
+  return `${interview ? 'Дата из приглашения' : 'Срок из ответа'}: ${formatDate(dueOn)}${!done && dueOn < today ? interview ? ' · прошла' : ' · прошёл' : ''}`;
 }
 
 export function checkpointDateText(goal, task, today) {
   const point = goal.checkpoint;
   if (!point?.date) return null;
-  if (point.privateDue) return privateDueText(point.date, today, task?.done);
+  if (point.privateDue) return privateDueText(point.date, today, task?.done, point.kind);
   const official = !point.estimated && goal.deadline?.confidence === 'confirmed' && point.date === goal.deadline?.closes;
   const label = official ? 'Срок подачи' : task?.day === point.date ? 'Выбранный день' : 'Ориентир';
   return `${label}: ${formatDue(point.date, official ? goal.deadline.clock : null)}`;
@@ -168,7 +169,7 @@ export function appendWeekWhy(node, task, props, week) {
 }
 
 function appendPrivateDue(node, task, today) {
-  const text = privateDueText(task.dueOn, today, task.done);
+  const text = privateDueText(task.dueOn, today, task.done, task.checkpointKind);
   if (text) node.append(el('p', !task.done && task.dueOn < today ? 'route-warn' : 'route-detail', text));
 }
 
@@ -231,7 +232,7 @@ export function nowCard(model, props) {
   prerequisite.hidden=!practice&&!needsResult;
   // Шаг работы закрывается одной кнопкой в форме результата, как в самой работе.
   const finish=next.kind==='portfolio'&&Boolean(next.workStepId&&next.experienceId);
-  const open = openLink(next.url, 'Открыть материал');
+  const open = openLink(next.url, next.afterAction === 'visa' ? 'Официальный источник о визе' : 'Открыть материал');
   // Одна главная кнопка: если есть материал, «Готово» становится тихой.
   const done = el('button', open ? 'button button-quiet' : 'button', 'Готово');
   done.disabled=practice||needsResult;
@@ -280,6 +281,10 @@ export function weekList(model, props) {
     const how=step?howBlock(step):null;
     if(how)body.append(how);
     if(task.hint)body.append(el('p','route-detail',task.hint));
+    if (task.afterAction === 'visa') {
+      const source = openLink(task.url, 'Официальный источник о визе');
+      if (source) body.append(source);
+    }
     if(display.context)body.append(el('p','route-detail',`Работа: ${display.context}`));
     if(task.expected)body.append(el('p','route-detail',`Результат шага: ${task.expected}`));
     if(!task.archived&&task.taskId!==model.next?.taskId)body.append(renderTaskOutcome(week.key, task, props));

@@ -45,7 +45,7 @@ const weeklyTask = task => ({ taskId:task.taskId, ...(day(task.day)?{day:task.da
   ...(typeof task.title==='string'?{title:task.title.slice(0,200)}:{}),
   ...(Number.isInteger(task.minutes)&&task.minutes>=0&&task.minutes<=600?{minutes:task.minutes}:{}),
   ...(Number.isInteger(task.workMinutes)&&task.workMinutes>=15&&task.workMinutes<=120?{workMinutes:task.workMinutes}:{}),
-  ...Object.fromEntries(['kind','code','routeId','url','experienceId','workStepId','expected','checkpointKind'].filter(key=>typeof task[key]==='string'&&task[key].length<=2000).map(key=>[key,task[key]])) });
+  ...Object.fromEntries(['kind','code','routeId','url','experienceId','workStepId','expected','checkpointKind','afterAction','afterScope'].filter(key=>typeof task[key]==='string'&&task[key].length<=2000).map(key=>[key,task[key]])) });
 
 // Храним только список затронутых целей и короткие названия дел, не тексты
 // материалов. Старый чек-лист и архив заявок остаются на своих местах.

@@ -190,7 +190,7 @@ function upcomingWeeks(plan, props, previous) {
     item.append(label);
     const tasks = el('ul', 'route-gaps');
     for (const task of week.tasks) {
-      const due = privateDueText(task.dueOn, props.today, task.done);
+      const due = privateDueText(task.dueOn, props.today, task.done, task.checkpointKind);
       tasks.append(el('li', null, `${weekTaskTitle(task, props)} · ${task.minutes} мин${due ? ` · ${due}` : ''}`));
     }
     if (week.tasks.length) {

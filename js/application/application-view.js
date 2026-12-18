@@ -2,6 +2,7 @@ import { applicationsOf,MATERIAL_KINDS,DECISION_KINDS,FUNDING_STATES,OFFER_CHOIC
 import { portfolioOf } from '../portfolio/portfolio.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { formatDate,plural } from '../lib/format.js';
+import { statusOf } from '../lib/goal-status.js';
 const drafts=new Map(),opened=new Map(),selected=new Map();
 export function clearApplicationDrafts(){drafts.clear();opened.clear();selected.clear();}
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
@@ -99,15 +100,29 @@ function decisionForm(goalId,existing,props,redraw){
   select(form,'Что известно о финансировании?','funding',FUNDING_STATES,value.funding);
   field(form,'Финансирование и расходы · свои записи','financeNote',value.financeNote);
   const choice=select(form,'Твоё решение по предложению','choice',OFFER_CHOICES,value.choice);
-  const sync=()=>{const positive=['offer','conditional'].includes(kind.value);choice.parentElement.hidden=!positive;if(!positive)choice.value='undecided';};kind.addEventListener('change',sync);sync();
+  const deposit=select(form,'В письме указан депозит?','depositRequired',[['no','Не указан'],['yes','Да, в оффере указан']],value.depositRequired?'yes':'no');
+  const depositBy=field(form,'Срок депозита из письма · если есть','depositBy',value.depositBy,{type:'date'});
+  const documentsBy=field(form,'Срок справок для зачисления из письма · если есть','documentsBy',value.documentsBy,{type:'date'});
+  const sync=()=>{
+    const positive=['offer','conditional'].includes(kind.value);
+    for(const control of [choice,deposit,documentsBy])control.parentElement.hidden=!positive;
+    depositBy.parentElement.hidden=!positive||deposit.value!=='yes';
+    if(!positive)choice.value='undecided';
+  };
+  kind.addEventListener('change',sync);deposit.addEventListener('change',sync);sync();
   field(form,'Ссылка на письмо или условия · необязательно','sourceUrl',value.sourceUrl,{type:'url'});
   field(form,'Заметка · необязательно','note',value.note);
   const conditions=el('fieldset');conditions.append(el('legend',null,'Что ещё нужно выполнить'));form.append(conditions);
   const rows=[];
-  const read=()=>({...Object.fromEntries(new FormData(form)),conditions:rows.map(row=>{
+  const read=()=>{
+    const data=Object.fromEntries(new FormData(form));
+    const positive=['offer','conditional'].includes(kind.value), depositRequired=positive&&deposit.value==='yes';
+    return {...data,depositRequired,depositBy:depositRequired?(depositBy.value||null):null,
+      documentsBy:positive?(documentsBy.value||null):null,conditions:rows.map(row=>{
     const actual=applicationsOf(props.handlers.getRouteState()).decisions.find(item=>item.goalId===goalId)?.conditions.find(item=>item.id===row.id);
     return {id:row.id,text:row.text.value,dueOn:row.date.value||null,done:actual?.done??false,...(actual?.doneOn?{doneOn:actual.doneOn}:{})};
-  })});
+    })};
+  };
   const remember=()=>drafts.set(key,read());
   const add=(value={})=>{
     if(rows.length>=8)return;const row=el('div','journey-reference'),id=value.id??crypto.randomUUID();
@@ -128,6 +143,8 @@ function decisionCard(entry,props,redraw){
   if(entry.financeNote)box.append(el('p','journey-copy',entry.financeNote));
   if(['offer','conditional'].includes(entry.kind))box.append(el('p','journey-copy',`Твоё решение: ${labelOf(OFFER_CHOICES,entry.choice).toLowerCase()}`));
   if(entry.responseBy)box.append(el('p','journey-meta',`Срок ответа: ${formatDate(entry.responseBy)}`));
+  if(entry.depositRequired)box.append(el('p','journey-meta',entry.depositBy?`Депозит из оффера: до ${formatDate(entry.depositBy)}`:'Депозит есть в оффере; срок не указан.'));
+  if(entry.documentsBy)box.append(el('p','journey-meta',`Справки для зачисления: до ${formatDate(entry.documentsBy)}`));
   if(entry.kind==='conditional'&&!entry.conditions.length)box.append(el('p','journey-meta','Условия пока не записаны. Сверь полученное письмо.'));
   const say=status();
   for(const condition of entry.conditions){const row=el('label','journey-check'),check=el('input');check.type='checkbox';check.checked=condition.done;check.dataset.offerCondition=condition.id;
@@ -135,6 +152,20 @@ function decisionCard(entry,props,redraw){
     check.addEventListener('change',()=>{const result=props.handlers.onOfferCondition(entry.goalId,condition.id);if(result.ok)redraw(entry.goalId,result.message,`[data-offer-condition="${CSS.escape(condition.id)}"]`);else{check.checked=condition.done;say.textContent=result.message;}});row.append(check,body);box.append(row);
   }
   if(entry.note)box.append(el('p','journey-copy',entry.note));link(box,entry.sourceUrl,'Письмо или условия из твоей записи');box.append(say);return box;
+}
+
+function interviewForm(goalId,existing,props,redraw){
+  const key=`invite:${goalId}`,form=el('form','journey-form'),box=details(key,'Приглашение на собеседование');
+  form.dataset.interviewInvite=goalId;
+  const value=drafts.get(key)??existing??{};
+  const invited=select(form,'Вуз прислал приглашение?','interviewInvited',[['no','Пока нет'],['yes','Да, приглашение получено']],value.interviewInvited?'yes':'no');
+  const on=field(form,'Дата из приглашения · если указана','interviewOn',value.interviewOn,{type:'date'});
+  const sync=()=>{on.parentElement.hidden=invited.value!=='yes';};invited.addEventListener('change',sync);sync();
+  form.append(el('p','journey-meta','Записывай только то, что уже известно из кабинета или письма вуза.'));
+  const save=el('button','button','Сохранить приглашение');save.type='submit';form.append(save);
+  const read=()=>({goalId,interviewInvited:invited.value==='yes',interviewOn:invited.value==='yes'?on.value||null:null});
+  bind(form,key,read,data=>props.handlers.onSaveAfterSubmission(data),result=>{redraw(goalId,result.message);props.handlers.onDecisionSaved?.(goalId,result.message);});
+  box.append(form);return box;
 }
 
 export function renderApplications(props){
@@ -153,8 +184,13 @@ export function renderApplications(props){
       if(!materials.length)goal.append(el('p','journey-empty','Пока нет материалов. Можно начать с собственного ответа, CV или ссылки на работу.'));
       for(const item of materials)goal.append(materialCard(item,props,draw));
       goal.append(materialForm(id,null,props,result=>draw(id,result.message,`[data-material="${CSS.escape(result.id)}"] > summary`)));
+      const applicationStatus=statusOf(state,id);
+      const pastAnswer=answer&&applicationStatus.status==='submitted'&&applicationStatus.since&&applicationStatus.since>answer.receivedOn;
+      if(pastAnswer)goal.append(el('p','journey-meta','Ответ ниже относится к прежней отправке.'));
       if(answer)goal.append(decisionCard(answer,props,draw));
-      goal.append(decisionForm(id,answer,props,draw));
+      if(active&&(!answer||pastAnswer)&&applicationStatus.status==='submitted'&&props.handlers.onSaveAfterSubmission)
+        goal.append(interviewForm(id,data.followups?.find(row=>row.goalId===id&&(!row.interviewFor||row.interviewFor===applicationStatus.since)),props,draw));
+      goal.append(decisionForm(id,pastAnswer?null:answer,props,draw));
       if(answer){const remove=details(`remove-decision:${id}`,'Удалить запись об ответе');remove.append(el('p','journey-meta','Условия и заметки об ответе будут удалены. Общий статус цели можно изменить в её карточке.'),button('Удалить запись об ответе',()=>{const result=props.handlers.onRemoveDecision(id);if(result.ok){drafts.delete(`decision:${id}`);draw(id,result.message);}}));goal.append(remove);}
       box.append(goal);
     }
