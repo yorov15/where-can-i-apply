@@ -514,9 +514,13 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     if (mode) course.mode = mode;
     if (routeStep?.done && routeStage === 'status') return { complete: true };
     const closes = goal.deadline.confidence === 'confirmed' && !waiting && kind !== 'interview' ? goal.deadline.closes : null;
-    // Для добровольной репетиции не нужен выдуманный срок собеседования.
-    // Четыре учебные недели — горизонт планирования, не обещание приглашения.
-    const limit = closes ?? (kind === 'interview' ? (weeks.find(week => week.start === practiceUntil)?.end ?? current.end) : current.end);
+    // Четыре недели — обычный горизонт репетиции, а не дата от вуза.
+    // Если подтверждённая подача позже, можно разнести подготовку по
+    // свободным неделям до подачи, не вытесняя срочные документы.
+    const practiceEnd = weeks.find(week => week.start === practiceUntil)?.end ?? current.end;
+    const laterFiling = kind === 'interview' && !waiting && goal.deadline.confidence === 'confirmed'
+      && goal.deadline.closes > practiceEnd ? goal.deadline.closes : null;
+    const limit = closes ?? (kind === 'interview' ? (laterFiling ?? practiceEnd) : current.end);
     const available = weeks.filter(week => week.start <= limit);
     let previous = null, previousWeek = -1;
     for (const module of modules) {

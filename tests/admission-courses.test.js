@@ -134,3 +134,24 @@ test('P9.1: contact-only and school-linked references explain optional brief and
   assert.match(recommendationCourse([email], {}, id).modules[1].hint, /только по запросу.*два примера/iu);
   assert.match(recommendationCourse([ucas], {}, id).modules[0].hint, /два примера.*подтверд/iu);
 });
+
+test('подготовка ICU Type B распределяется после срочных документов, не блокируя подачу', () => {
+  const goalId = 'icu-japan', filing = '2027-03-01';
+  const conditions = [{ kind: 'steps', ru: 'Только Type B.', interviewTrack: 'B',
+    interviewEvidence: 'Type B applicants must be interviewed online in addition to the documentary screening.' }];
+  const urgent = Array.from({ length: 16 }, (_, i) => ({
+    id: `doc:example-${i}`, title: `Запросить справку ${i}`, kind: 'document', phase: 'docs',
+    programIds: [goalId], due: '2027-01-17',
+  }));
+  const apply = { id: `apply:${goalId}`, kind: 'apply', phase: 'apply', title: 'Подать заявку', programIds: [goalId], due: filing };
+  const result = plan(conditions, { goalId, deadline: filing,
+    state: { ...setInterviewTrack({}, goalId, 'B'), hoursPerWeek: 3 }, steps: [...urgent, apply] });
+  const tasks = rows(result, 'interview');
+  assert.deepEqual(tasks.map(task => task.moduleId), ['check', 'practice', 'rehearse']);
+  assert.ok(new Set(tasks.map(task => task.week)).size > 1);
+  assert.ok(tasks.every(task => task.plannedBy <= filing && !task.officialDue && !task.actionDue));
+  assert.ok(result.weeks.every(week => week.minutes <= week.budget));
+  const filingTask = result.weeks.flatMap(week => week.tasks).find(task => task.checkpointKind === 'apply');
+  assert.ok(filingTask);
+  assert.ok(!filingTask.dependsOn?.some(id => id.includes(':interview-prep:')));
+});
