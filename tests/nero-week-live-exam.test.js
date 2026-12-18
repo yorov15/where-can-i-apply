@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { DEFAULT_PROFILES, configuredModel, judgeReply, prepareProfiles, runCli, runExam } from '../tools/nero-week-live-exam.mjs';
 
 const fixture = JSON.parse(readFileSync(DEFAULT_PROFILES, 'utf8'));
@@ -15,14 +16,14 @@ const inputOf = (init) => JSON.parse(JSON.parse(init.body).messages[1].content);
 
 test('команда --dry-run проверяет 50 профилей, не читает ключи и не вызывает модель', async () => {
   const cli = new URL('../tools/nero-week-live-exam.mjs', import.meta.url);
-  const entry = spawnSync(process.execPath, [cli.pathname, '--dry-run'], { encoding: 'utf8' });
+  const entry = spawnSync(process.execPath, [fileURLToPath(cli), '--dry-run'], { encoding: 'utf8' });
   assert.equal(entry.status, 0);
   const { inputSha256, ...report } = JSON.parse(entry.stdout);
   assert.match(inputSha256, /^[a-f0-9]{64}$/);
   assert.deepEqual(report, { mode: 'dry-run', profiles: 50, withAction: 45, requests: 0 });
   const unreadable = new Proxy({}, { get() { assert.fail('не читать переменные с ключами'); } });
   assert.equal(await runCli(['--dry-run'], { siteEnv: unreadable, write: () => {}, fetchImpl: () => assert.fail('без сети') }), 0);
-  const wrong = spawnSync(process.execPath, [cli.pathname, '--live', '--url', 'https://t.example/private-secret'], { encoding: 'utf8' });
+  const wrong = spawnSync(process.execPath, [fileURLToPath(cli), '--live', '--url', 'https://t.example/private-secret'], { encoding: 'utf8' });
   assert.equal(wrong.status, 2);
   assert.doesNotMatch(wrong.stderr + wrong.stdout, /t\.example|private-secret/);
 });
