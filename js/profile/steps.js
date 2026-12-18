@@ -117,6 +117,14 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
 
   return {
     start() { step = 0; setActive(true); },
+    show(target) {
+      const at = steps.findIndex(node => node.contains(target));
+      if (at < 0) return;
+      step = at;
+      setActive(true);
+      target.tabIndex = -1;
+      target.focus();
+    },
     end() { setActive(false); },
     // На последнем шаге человек мог вернуться назад и стереть обязательное,
     // поэтому «Показать» проверяет всё ещё раз и при пропуске возвращает

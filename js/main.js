@@ -165,6 +165,7 @@ function showScreen(name) {
     document.getElementById('profile-back').hidden = !fromMe;
     document.getElementById('profile-box').open = true;
     if (wizard && !wizard.active) wizard.start();
+    showProfileCountries();
     requestAnimationFrame(updatePreview);
   }
   if (name === 'answer') buildCards();
@@ -216,7 +217,7 @@ function screenFromHash() {
   if (isAuth(location.hash)) return 'auth';
   if (isLanding(location.hash, { ...owned(), signedIn: awaiting() || Boolean(account.state().user) })) return 'landing';
   if (location.hash === '#route' || location.hash.startsWith('#route/')) return 'route';
-  if (location.hash === '#profile' || location.hash === '#me/profile') return 'profile';
+  if (['#profile', '#profile/countries', '#me/profile'].includes(location.hash)) return 'profile';
   if (location.hash === '#today' || location.hash.startsWith('#today/work/')) return 'today';
   // Страны живут на экране программы: это тоже страница каталога с кнопкой «назад» в браузере.
   if (location.hash.startsWith(PROGRAM_PREFIX) || location.hash === '#countries' || location.hash.startsWith('#country/')) return 'program';
@@ -1246,6 +1247,12 @@ form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
 const box = document.getElementById('profile-box');
 const finishButton = document.getElementById('show-results');
 let priority, profileBox, wizard, previewModel, profileUiRequest;
+function showProfileCountries() {
+  if (!wizard || location.hash !== '#profile/countries') return;
+  requestAnimationFrame(() => {
+    if (location.hash === '#profile/countries') wizard.show(document.getElementById('priority-countries'));
+  });
+}
 function openProfileUI() {
   if (wizard) { showPriorityCounts(); return; }
   const status = document.getElementById('profile-load-status');
@@ -1272,6 +1279,7 @@ function openProfileUI() {
     status.hidden = true;
     status.textContent = '';
     showPriorityCounts();
+    showProfileCountries();
     updatePreview();
   }, () => {
     profileUiRequest = null;

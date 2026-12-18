@@ -5,6 +5,8 @@
 // storage передаётся аргументом, а не берётся из глобального localStorage:
 // так файл проверяется тестом без браузера.
 
+import { birthDateProblem, graduationYearProblem } from '../lib/limits.js';
+
 export const STORAGE_KEY = 'eligibility-profile';
 
 export function emptyProfile() {
@@ -95,8 +97,19 @@ export function profileSummary(profile) {
 
 // Сверяем только явное противоречие. Гражданство и страна школы могут
 // различаться; уже прошедший год выпуска сам по себе не ошибка.
-export function profileConflict(profile) {
+const profileProblems = new WeakMap();
+
+export function rememberProfileProblem(profile, message) {
+  if (message) profileProblems.set(profile, message);
+}
+
+export function profileConflict(profile, today) {
+  const remembered = profileProblems.get(profile);
+  if (remembered) return remembered;
   const { birthDate, graduationYear, schoolYears } = profile;
+  const invalid = graduationYearProblem(graduationYear)
+    ?? (today && typeof birthDate === 'string' ? birthDateProblem(birthDate, today) : null);
+  if (invalid) return invalid;
   const birthYear = /^\d{4}-\d{2}-\d{2}$/.test(birthDate) ? Number(birthDate.slice(0, 4)) : null;
   if (!birthYear || !Number.isInteger(graduationYear) || !Number.isInteger(schoolYears) || schoolYears <= 0) return null;
   return graduationYear - birthYear < schoolYears

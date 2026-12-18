@@ -1,5 +1,6 @@
 // Экран «Главная»: пустой адрес, #today и логотип. Отвечает на два вопроса:
 // где я и что дальше. Что показать, решает home.js; здесь только разметка.
+import { countryName } from '../lib/countries.js';
 import { formatDate, formatDue, dateTile, daysBetween, plural } from '../lib/format.js';
 import { shiftSchoolDay } from '../route/school-week.js';
 import { WEEK_HOURS } from '../route/route-state-core.js';
@@ -159,9 +160,68 @@ function noFitHelp(view) {
   return box;
 }
 
+function geographyIntro(view, today) {
+  const { preferences } = view;
+  const names = preferences.countries.map(({ country }) => countryName(country));
+  const countries = preferences.countries.filter(({ yes }) => yes);
+  const box = el('section', 'home-start');
+  box.dataset.chooseGeography = preferences.yes ? 'matches' : 'no-exact-match';
+  box.append(el('p', 'home-note', `Твой выбор: ${names.join(', ')}.`));
+  const title = preferences.yes
+    ? `В выбранных странах есть ${preferences.yes} ${plural(preferences.yes, 'совпадение', 'совпадения', 'совпадений')} по условиям`
+    : 'В выбранных странах пока нет точных совпадений';
+  if (!preferences.yes) {
+    const near = preferences.countries.reduce((sum, row) => sum + row.likely + row.check, 0);
+    box.append(el('p', null, near ? 'В выбранных странах есть варианты, где нужно уточнить условия или подтвердить результат.'
+      : 'Добавь страну, которую готов рассмотреть. Сроки и правила можно сравнить до выбора цели.'));
+    box.append(link('Измени страны поиска', '#profile/countries', 'button'));
+    if (near) for (const { country, likely, check } of preferences.countries) {
+      if (likely || check) box.append(link(`Проверить условия: ${countryName(country)}`, `#country/${country}`));
+    }
+  } else {
+    box.append(el('p', null, 'Сравни сроки и расходы, затем добавь одну программу в план. Совпадение условий не означает, что приём открыт или тебя зачислят.'));
+    if (countries.length === 1) box.append(link('Сравни программы в выбранных странах', `#country/${countries[0].country}`, 'button'));
+    else {
+      const picker = el('details', 'fold');
+      picker.append(el('summary', null, 'Сравни программы в выбранных странах'));
+      const options = el('ul', 'route-gaps');
+      for (const { country, yes } of countries) {
+        const row = el('li');
+        row.append(link(`${countryName(country)} · ${yes} по условиям`, `#country/${country}`));
+        options.append(row);
+      }
+      picker.append(options);
+      box.append(picker);
+    }
+    box.append(link('Измени страны поиска', '#profile/countries'));
+  }
+  const formatRows = (matches) => matches.map(row => dateRow({
+    date: row.closes, title: row.name, href: `#program/${encodeURIComponent(row.id)}`,
+    note: `${countryName(row.country)} · ${!row.closes ? 'срок не назван'
+      : row.expected ? 'срок примерный' : `${daysText(daysBetween(today, row.closes))} до срока${row.clock ? ` · до ${row.clock} по твоему времени` : ''}`}`,
+  }));
+  const parts = [head(title), box];
+  if (preferences.yes) parts.push(rows('Совпадения в выбранных странах', formatRows(preferences.rows)));
+  else if (preferences.elsewhere.yes) {
+    const outside = rows('Совпадения по условиям в других странах', formatRows(preferences.elsewhere.rows), link('Весь каталог', '#programs'));
+    outside.dataset.chooseElsewhere = '';
+    outside.append(el('p', 'home-note', 'Это не выбранные тобой страны. Открой карточку, чтобы сверить срок и стоимость; совпадение условий не гарантирует приём.'));
+    parts.push(outside);
+  }
+  return parts;
+}
+
 function renderChoose(root, props) {
   const { profile, programs, today, handlers } = props;
   const view = homeChoose(profile, programs, today);
+  if (view.preferences) {
+    const parts = geographyIntro(view, today);
+    if (!view.preferences.yes && view.preferences.changes.length) parts.push(noFitHelp({ changes: view.preferences.changes }));
+    const changed = renderGoalChange(props.goalChange, props);
+    if (changed) parts.push(changed);
+    root.replaceChildren(...parts, savedLine(props.account, { choosing: true }));
+    return;
+  }
   const box = el('section', 'home-start');
   const title = view.yes
     ? `По условиям подходишь к ${view.yes} ${plural(view.yes, 'программе', 'программам', 'программам')}`
@@ -774,7 +834,7 @@ export function renderHome(root, props) {
     globalThis.__nerioWeekPreview?.discard();
     root.replaceChildren(head('Главная', 'Не получилось загрузить данные. Проверь интернет.'), button('Попробовать ещё раз', props.handlers.onRetryHome));
   } else {
-    const conflict = props.profile && profileConflict(props.profile);
+    const conflict = props.profile && profileConflict(props.profile, props.today);
     const savedApplications = props.routeState?.goals?.some(id => isSent(statusOf(props.routeState, id).status));
     if (!props.todayFocus && (conflict || props.hasGoals && !props.profileDone && props.profile)) {
       if (savedApplications && stage === 'plan') {

@@ -46,12 +46,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         ('closed-cycle', profile,
          ['tohoku-gateway-college', 'auca'], '2027-07-01T07:00:00Z'),
         ('no-fit', profile, [], '2026-12-19T07:00:00Z'),
+        ('geo-none', {**profile, 'priorityCountries': ['DE', 'JP']}, [], '2026-12-19T07:00:00Z'),
+        ('geo-match', {**profile, 'priorityCountries': ['CN']}, [], '2026-12-19T07:00:00Z'),
+        ('invalid-birth', {**profile, 'birthDate': '2018-07-01', 'priorityCountries': ['CN']}, [], '2026-12-19T07:00:00Z'),
         ('grant-supplements', {**profile, 'languageTests': [{'test': 'IELTS', 'score': 7.5}]},
          ['hult-boston-scholar-grant'], '2027-02-02T07:00:00Z'),
     ]
     for width, theme in [(375, 'light'), (375, 'dark'), (1280, 'light'), (1280, 'dark')]:
         for case, answers, goals, instant in cases:
-            if os.environ.get('NERIO_CASE', case) != case:
+            if case not in os.environ.get('NERIO_CASE', case).split(','):
                 continue
             ctx = browser.new_context(viewport={'width': width, 'height': 812}, color_scheme=theme,
                                       timezone_id='Asia/Dushanbe', service_workers='block')
@@ -78,9 +81,29 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             page.goto(origin + '/#week')
             expect(page.locator('html')).to_have_attribute('data-theme', theme)
             panel = page.locator(f'#today [data-plan-edge="{case}"]')
-            if case != 'grant-supplements':
+            if case not in ('grant-supplements', 'geo-none', 'geo-match', 'invalid-birth'):
                 expect(panel).to_be_visible()
-            if case in ('empty', 'conflict'):
+            if case == 'geo-none':
+                intro = page.locator('[data-choose-geography="no-exact-match"]')
+                expect(intro).to_contain_text('Германия, Япония')
+                expect(page.locator('#today h2')).to_contain_text('нет точных совпадений')
+                outside = page.locator('[data-choose-elsewhere]')
+                expect(outside).to_be_visible()
+                expect(outside).to_contain_text('в других странах')
+                intro.get_by_role('link', name='Измени страны поиска').click()
+                expect(page.locator('#priority-countries')).to_be_focused()
+                expect(page.locator('#priority-countries [data-value="DE"]')).to_have_attribute('aria-pressed', 'true')
+            elif case == 'geo-match':
+                intro = page.locator('[data-choose-geography="matches"]')
+                expect(intro).to_contain_text('Китай')
+                expect(page.get_by_role('link', name=re.compile('Duke Kunshan')).first).to_be_visible()
+                expect(page.locator('[data-choose-elsewhere]')).to_have_count(0)
+                intro.get_by_role('link', name='Сравни программы в выбранных странах').click()
+                expect(page.locator('#program-body h2')).to_have_text('Китай')
+            elif case == 'invalid-birth':
+                expect(page.locator('[data-plan-edge="conflict"]')).to_contain_text('Проверь дату рождения: год от')
+                expect(page.locator('[data-choose-geography]')).to_have_count(0)
+            elif case in ('empty', 'conflict'):
                 expect(page.locator('#today .today-now')).to_have_count(0)
                 expect(page.locator('#today [data-week-first-paint]')).to_have_count(0)
                 expect(panel.get_by_role('link', name='Открыть анкету')).to_have_attribute('href', '#profile')

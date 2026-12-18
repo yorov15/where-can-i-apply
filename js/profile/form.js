@@ -1,6 +1,6 @@
 // Единственный файл, который знает про поля формы. Читает и пишет
 // профиль в той же форме, что описана в js/profile/profile.js.
-import { emptyProfile, profileSummary, profileReady, profileConflict } from './profile.js';
+import { emptyProfile, profileSummary, profileReady, profileConflict, rememberProfileProblem } from './profile.js';
 import { SCORE_LIMITS, GPA_LIMITS, scoreProblem, gpaProblem, graduationYearProblem, birthDateProblem } from '../lib/limits.js';
 
 // TOEFL_IBT — старая шкала 0–120 (сдан до 21 января 2026), TOEFL_IBT_2026 —
@@ -67,7 +67,9 @@ export function readForm(root) {
   const profile = emptyProfile();
   // Для сводки сохраняем обе части противоречия: иначе они выглядят
   // как незаполненное поле и непонятно, что поправить.
-  const bad = new Set(formProblems(root).filter(p => !p.relational).map(p => p.name));
+  const problems = formProblems(root);
+  rememberProfileProblem(profile, problems.find(({ name }) => name === 'birthDate' || name === 'graduationYear')?.message);
+  const bad = new Set(problems.filter(p => !p.relational).map(p => p.name));
   const clean = (name, value) => (bad.has(name) ? null : value);
 
   profile.citizenship = f.citizenship.value || null;

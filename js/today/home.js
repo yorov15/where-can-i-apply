@@ -78,6 +78,11 @@ const CHANGES = {
 export function homeChoose(profile, programs, today) {
   const count = { yes: 0, likely: 0, check: 0 };
   const rows = [];
+  const byCountry = new Map((Array.isArray(profile.priorityCountries) ? profile.priorityCountries : [])
+    .filter(code => typeof code === 'string' && /^[A-Z]{2}$/.test(code))
+    .map(code => [code, { yes: 0, likely: 0, check: 0 }]));
+  const preferredRows = [], elsewhereRows = [], preferredChanges = [];
+  let elsewhereYes = 0;
   const changes = [];
   let checked = 0;
   for (const program of programs) {
@@ -86,12 +91,28 @@ export function homeChoose(profile, programs, today) {
     const verdict = evaluate(profile, program, today);
     const bucket = bucketOf(verdict);
     const reason = verdict.reasons.length === 1 ? verdict.reasons[0] : null;
-    if (!count.yes && changes.length < 3 && reason && !reason.params?.advisory && CHANGES[reason.code]) {
-      changes.push({ id: program.id, name: program.name?.ru ?? program.id, reason: reasonText(reason).detail, action: CHANGES[reason.code] });
+    const local = byCountry.get(program.hostCountry);
+    if (reason && !reason.params?.advisory && CHANGES[reason.code]
+      && (!count.yes && changes.length < 3 || local && preferredChanges.length < 3)) {
+      const change = { id: program.id, name: program.name?.ru ?? program.id, reason: reasonText(reason).detail, action: CHANGES[reason.code] };
+      if (!count.yes && changes.length < 3) changes.push(change);
+      if (local && preferredChanges.length < 3) preferredChanges.push(change);
     }
     if (bucket in count) count[bucket] += 1;
+    if (local && bucket in local) local[bucket] += 1;
+    if (bucket !== 'yes') continue;
     const { day, clock } = deadlineSchedule(program.deadline);
-    if (bucket === 'yes' && day) rows.push({ id: program.id, name: program.name?.ru ?? program.id, closes: day, ...(clock ? { clock } : {}) });
+    const row = { id: program.id, name: program.name?.ru ?? program.id, closes: day, ...(clock ? { clock } : {}) };
+    if (day) rows.push(row);
+    if (!byCountry.size) continue;
+    const entry = { ...row, country: program.hostCountry, expected: Boolean(day && program.deadline?.confidence !== 'confirmed') };
+    if (local) preferredRows.push(entry);
+    else if (/^[A-Z]{2}$/.test(entry.country)) { elsewhereRows.push(entry); elsewhereYes += 1; }
   }
-  return { ...count, checked, changes: count.yes ? [] : changes, rows: rows.sort((a, b) => a.closes.localeCompare(b.closes)).slice(0, 3) };
+  const latest = row => row.closes ?? '9999-12-31';
+  const shortlist = list => list.sort((a, b) => latest(a).localeCompare(latest(b))).slice(0, 3);
+  const preferences = byCountry.size ? { countries: [...byCountry].map(([country, counts]) => ({ country, ...counts })),
+    yes: [...byCountry.values()].reduce((sum, item) => sum + item.yes, 0),
+    rows: shortlist(preferredRows), changes: preferredChanges, elsewhere: { yes: elsewhereYes, rows: shortlist(elsewhereRows) } } : null;
+  return { ...count, checked, changes: count.yes ? [] : changes, rows: shortlist(rows), preferences };
 }

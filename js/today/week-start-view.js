@@ -11,11 +11,11 @@ import { explainWeekTask } from './week-why.js';
 
 export function firstWeek(packets, ids, now = Date.now(), warmZone) {
   const profile = loadProfile(localStorage);
-  if (!profileReady(profile) || profileConflict(profile)) return null;
+  const today = localDay(now);
+  if (!profileReady(profile) || profileConflict(profile, today)) return null;
   const saved = loadRouteState(localStorage);
   if (saved.goals.join(',') !== ids.join(',') || saved.migrationNotice
     || saved.goals.some(id => isSent(statusOf(saved,id).status))) return null;
-  const today = localDay(now);
   const timeZone = warmZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const programs = withDeadlineTiming(packets.programs,{now,timeZone});
   const prepared = new Map(packets.route.prepared.map(entry=>[entry.id,entry]));
