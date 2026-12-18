@@ -159,3 +159,16 @@ test('новая отправка не повторяет оффер или пр
   assert.ok(tasks(asked(prepareInterview('2026-12-26'))).every(task=>task.afterAction!=='interview'));
   assert.ok(tasks(asked(offer())).some(task=>task.checkpointKind==='response'));
 });
+
+test('личные условия оффера различимы и сохраняют собственные даты', () => {
+  const plan=ask(offer({kind:'conditional',conditions:[
+    {id:'verify-record',text:'Личная справка',dueOn:'2026-12-27'},
+    {id:'other-record',text:'Личный документ',dueOn:'2026-12-23'}
+  ]}));
+  const conditions=tasks(plan).filter(task=>task.title==='Сверь условие оффера');
+  assert.deepEqual(conditions.map(task=>[task.taskId.split(':').at(-1),task.dueOn]),[
+    ['other-record','2026-12-23'],['verify-record','2026-12-27']
+  ]);
+  assert.ok(conditions.every(task=>task.privateAction));
+  assert.doesNotMatch(JSON.stringify(chatRequest({question:'План?',screen:'today',week:plan.week})),/2026-12-23|2026-12-27|Личный документ/u);
+});

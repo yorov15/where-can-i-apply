@@ -286,7 +286,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       : 'Открой сохранённый ответ, проверь условие и запиши результат в «Заявках».';
     quick.push({ dueOn: action.dueOn, reserve: () => addAfterAction({
       taskId: `plan:${current.key}:offer:${action.goalId}:${action.id}`,
-      title: action.type === 'reply' ? 'Проверь, как ответить программе' : 'Сверь условие из ответа',
+      title: action.type === 'reply' ? 'Проверь, как ответить программе' : 'Сверь условие оффера',
       kind: 'followup', checkpointKind: 'offer', minutes: 15, done: false, programIds: [action.goalId], hint,
     }, action.dueOn, 2) });
   }
