@@ -90,10 +90,19 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             review.screenshot(path=str(place / f'week-recovery-{width}-{theme}.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         review.get_by_role('button', name='Понятно').click()
-        expect(review).to_have_count(0)
+        expect(review).to_have_attribute('data-week-recovery', 'reviewed')
+        expect(review.get_by_role('button', name='Понятно')).to_have_count(0)
         page.reload()
         expect(page.locator('#today [data-current-week]')).to_be_visible()
-        expect(review).to_have_count(0)
+        expect(review).to_have_attribute('data-week-recovery', 'reviewed')
+        expect(review).to_contain_text('Прошлые дела сверены 19 января 2027')
+        expect(review).to_contain_text('Сверка не меняет сроки программ')
+        expect(review.get_by_text('Нет в текущем плане:', exact=False)).to_be_visible()
+        review.get_by_text('Что видно в журнале и плане').click()
+        expect(review.locator('[data-recovery-task=completed]')).to_contain_text('Сделанный черновик')
+        expect(review.locator('[data-recovery-task=outside]').filter(has_text='Прошлая тренировка')).to_be_visible()
+        expect(review.get_by_role('button', name='Понятно')).to_have_count(0)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert page.evaluate("""() => {
           const state=JSON.parse(localStorage.getItem('eligibility-route'));
           return state.lastReview === '2027-01-19' && state.weekPlan['2027-W01']

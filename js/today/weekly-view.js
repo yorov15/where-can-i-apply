@@ -15,8 +15,45 @@ const GOAL_OUTCOME = { continue: 'Оставить в плане', closed: 'Эт
   verify: 'Сначала проверить', sent: 'Уже отправлено' };
 const TASK_OUTCOME = { 'today-week': 'В очереди этой недели', 'later-week': 'Перенесено', verify: 'Сначала проверить', drop: 'Убрано из очереди' };
 
+const REVIEWED_OUTCOME = { completed: 'Отмечено сделанным', queued: 'В текущем плане',
+  held: 'В списке переноса, без нового дня', outside: 'Нет в текущем плане' };
+
+function savedWeekReview(recovery) {
+  const box = el('section', 'route-week');
+  box.dataset.weekRecovery = 'reviewed';
+  const heading = el('h3', 'route-phase-title', 'План после паузы');
+  heading.id = 'week-recovery-heading';
+  box.setAttribute('aria-labelledby', heading.id);
+  box.append(heading,
+    el('p', 'route-detail', `Прошлые дела сверены ${formatDate(recovery.reviewedOn)}. Сверка не меняет сроки программ и не переносит прежние дни автоматически.`));
+  if (!recovery.items.length) {
+    box.append(el('p', 'route-detail', 'Подробностей о прежних делах в журнале нет. Ориентируйся на текущую очередь.'));
+    return box;
+  }
+  const summary = Object.entries(REVIEWED_OUTCOME).flatMap(([outcome, label]) => {
+    const count = recovery.items.filter(item => item.outcome === outcome).length;
+    return count ? [`${label}: ${count}`] : [];
+  });
+  box.append(el('p', 'route-detail', summary.join(' · ')));
+  const details = el('details', 'route-more');
+  details.append(el('summary', null, 'Что видно в журнале и плане'));
+  const list = el('ul', 'route-gaps');
+  for (const item of recovery.items) {
+    const row = el('li');
+    row.dataset.recoveryTask = item.outcome;
+    row.append(el('p', 'route-step-title', item.title), el('p', 'route-detail', REVIEWED_OUTCOME[item.outcome]));
+    if (item.chosenDay) row.append(el('p', 'route-detail', `Прежний выбранный день: ${formatDate(item.chosenDay)}`));
+    if (item.actionDue) row.append(el('p', 'route-detail', `Ранее записанный срок: ${formatDate(item.actionDue)}`));
+    list.append(row);
+  }
+  details.append(list);
+  box.append(details);
+  return box;
+}
+
 export function renderWeekRecovery(recovery, handlers) {
   if (!recovery) return null;
+  if (recovery.reviewedOn) return savedWeekReview(recovery);
   const box = el('section', 'route-week');
   box.dataset.weekRecovery = '';
   const heading = el('h3', 'route-phase-title', 'План после паузы');

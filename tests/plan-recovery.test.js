@@ -5,6 +5,7 @@ import { loadRouteState, exportState, importState, setSchoolWeek, setGoalStatus 
 import { homePlan } from '../js/today/home.js';
 import { todayModel } from '../js/today/today-view.js';
 import { weekKey } from '../js/exams/study-plan.js';
+import { recoverPlan } from '../js/route/plan-recovery.js';
 
 const today = '2027-01-19';
 const goal = (id, closes, confidence = 'confirmed', state = 'open', extra = {}) =>
@@ -67,7 +68,13 @@ test('a past chosen weekday is released, not a fabricated cutoff; it remains exp
   assert.equal(result.recovery.items[0].outcome, 'today-week');
   const repeat = make([g],[s],{[k]:result.week.tasks});
   assert.equal(repeat.recovery.items[0].outcome, 'today-week');
-  assert.equal(make([g],[s],{[k]:result.week.tasks},{lastReview:today}).recovery,null);
+  const reviewed = make([g],[s],{[k]:result.week.tasks},{lastReview:today});
+  assert.equal(reviewed.recovery.reviewedOn,today);
+  const item = reviewed.recovery.items.find(item => item.chosenDay === '2027-01-18');
+  assert.equal(item.outcome,'queued');
+  assert.equal(reviewed.week.tasks.find(t => t.routeId === s.id).day,undefined);
+  assert.equal(reviewed.weeks.find(w => w.tasks.some(t => t.applicationGoalId === 'open'))
+    .tasks.find(t => t.applicationGoalId === 'open').actionDue,'2027-01-24');
 });
 
 test('an earlier confirmed date removed from the catalogue is still visible as last recorded', () => {
@@ -127,4 +134,36 @@ test('a dated missed task removed while recalculating the same week remains in t
   const rebuilt = prepareCurrentWeek(importState(exportState(first.state)),route,null,today,{});
   assert.ok(rebuilt.personalPlan.recovery.items.some(x=>x.routeId===oldId));
   assert.ok(!rebuilt.week.tasks.some(x=>x.routeId===oldId));
+});
+
+
+test('a saved review compares only real history, active schedule and carry queue, without implying a fresh review', () => {
+  const past = '2027-W01', current = weekKey(today);
+  const old = [task(past,'doc:done',{done:true}), task(past,'doc:in',{day:'2027-01-05',programIds:['a']}),
+    task(past,'doc:carry',{programIds:['a']}), task(past,'doc:out',{actionDue:'2027-01-08'}),
+    { taskId:`study:${past}:ielts:L`,kind:'practice',title:'Проба',done:false }];
+  const routeState = { lastReview: '2027-01-18', weekPlan:{ [past]:old }, carryTasks:[
+    task(past,'doc:carry',{programIds:['a']}), task(past,'doc:other-carry'),
+  ] };
+  const tasks = [task(current,'doc:in',{programIds:['a']}),
+    { taskId:`study:${current}:ielts:L`,kind:'practice',title:'Другая проба',done:false }];
+  const base = { history:{weeks:[],pending:[]}, goals:[], weeks:[{ key:current, tasks }], routeState, routeSteps:[], warnings:[], today };
+  const saved = recoverPlan(base);
+  assert.equal(saved.reviewedOn,'2027-01-18');
+  assert.equal(saved.done,1);
+  assert.deepEqual(saved.items.map(item => item.outcome), ['completed','queued','held','outside','outside','held']);
+  assert.equal(saved.items[1].chosenDay,'2027-01-05');
+  assert.equal(saved.items[3].actionDue,'2027-01-08');
+  assert.equal(tasks[0].day,undefined);
+  assert.equal(recoverPlan({ ...base, routeState:{...routeState,lastReview:undefined} }),null);
+  assert.equal(recoverPlan({ ...base, routeState:{...routeState,lastReview:'2027-01-20'} }),null);
+  assert.deepEqual(recoverPlan({ ...base, routeState:{lastReview:today} }).items,[]);
+  const scoped = recoverPlan({ ...base, weeks:[{key:current,tasks:[task(current,'doc:in',{programIds:['b']})]}] });
+  assert.equal(scoped.items[1].outcome,'outside');
+  const newCycle = recoverPlan({ ...base, weeks:[{ key:current,
+    tasks:[task(current,'doc:out',{actionDue:'2027-02-05'})] }] });
+  assert.equal(newCycle.items[3].outcome,'outside');
+  assert.equal(newCycle.items[3].actionDue,'2027-01-08');
+  const live = recoverPlan({ ...base, history:{ weeks:[past], pending:[] } });
+  assert.equal(live.reviewedOn,undefined);
 });

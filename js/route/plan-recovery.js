@@ -1,3 +1,4 @@
+import { weekKey } from '../exams/study-plan.js';
 import { shortGoal } from './week-task-copy.js';
 
 const taskPrefix = /^(week|plan|study):\d{4}-W\d{2}:/u;
@@ -36,11 +37,64 @@ function goalDecision(goal, tasks, warnings, today) {
   return decide('verify', 'Подачи нет в очереди. Проверь, отправлена ли заявка и что ещё можно сделать до срока.');
 }
 
+// lastReview хранит дату, но не список решений. Показываем срез журнала
+// и фактической очереди, не выдаём его за список снятых на сверке задач.
+function reviewedPlan({ routeState, weeks, today }) {
+  const reviewedOn = routeState.lastReview;
+  if (!reviewedOn || reviewedOn > today) return null;
+  const reviewWeek = weekKey(reviewedOn);
+  const archived = mapTasks(routeState.weekPlan ?? {}).flatMap(([week, tasks]) =>
+    tasks.filter(task => task.title?.trim() && (week < reviewWeek
+      || week === reviewWeek && (task.missedDay ?? task.day) < reviewedOn))
+      .map(task => ({ task, week })));
+  const scheduled = weeks.flatMap(week => week.tasks);
+  const carried = routeState.carryTasks ?? [];
+  const current = [...scheduled, ...carried];
+  const key = task => practice(task) ? task.taskId : stableKey(task);
+  const active = new Map();
+  for (const task of current) {
+    const id = key(task);
+    if (!active.has(id)) active.set(id, []);
+    active.get(id).push(task);
+  }
+  const covers = (a, b) => !a.programIds?.length
+    || a.programIds.every(id => b.programIds?.includes(id));
+  const matches = task => (active.get(key(task)) ?? []).filter(item =>
+    covers(task, item) && (!hardDate(task) || hardDate(task) === hardDate(item)));
+  const scheduledTasks = new Set(scheduled);
+  const scopeKey = task => JSON.stringify([key(task), [...(task.programIds ?? [])].sort()]);
+  const latest = new Map();
+  for (const { task, week } of archived) latest.set(scopeKey(task), { task, week });
+  const stateOf = task => {
+    const same = matches(task);
+    const routeId = routeKey(task);
+    const doneOnRoute = !task.programIds?.length && routeId && Object.hasOwn(routeState.done ?? {}, routeId);
+    if (task.done || same.some(item => item.done) || doneOnRoute) return 'completed';
+    if (same.some(item => scheduledTasks.has(item))) return 'queued';
+    return same.length ? 'held' : 'outside';
+  };
+  const items = [...latest.values()].map(({ task, week }) => {
+    const chosenDay = task.missedDay ?? task.day;
+    const actionDue = hardDate(task);
+    const outcome = stateOf(task);
+    return { taskId: task.taskId, title: task.title, week, outcome,
+      ...(chosenDay ? { chosenDay } : {}), ...(actionDue ? { actionDue } : {}) };
+  });
+  // Сохранившиеся в отдельном списке отметки могут не иметь старой записи.
+  for (const task of carried) {
+    if (!task.title?.trim() || latest.has(scopeKey(task))) continue;
+    latest.set(scopeKey(task), true);
+    items.push({ taskId: task.taskId, title: task.title, outcome: stateOf(task) });
+  }
+  const done = items.filter(item => item.outcome === 'completed').length;
+  return { reviewedOn, weeks: [...new Set(archived.map(row => row.week))], done, items, goals: [], backup: null };
+}
+
 // Старые недели остаются журналом, а не вторым списком для выполнения.
 // Сопоставляем их с пересчитанной очередью и отдельно около каждой цели
 // сохраняем полный статус срока, в том числе если дела больше не нужны.
 export function recoverPlan({ history, goals, weeks, routeState, routeSteps, warnings, backup, today }) {
-  if (!history.weeks.length && !history.pending.length) return null;
+  if (!history.weeks.length && !history.pending.length) return reviewedPlan({ routeState, weeks, today });
   const current = weeks[0].key;
   const scheduled = weeks.flatMap(week => week.tasks.map(task => ({ task, week })));
   const currentTasks = scheduled.map(({ task }) => task);
