@@ -1,21 +1,25 @@
 // Общий маршрут: разделяем один экзамен только там, где есть общий
 // принимаемый вариант. TOEFL по разным шкалам не сравниваем как числа.
 import { buildRoute, weekOf } from './route-core.js';
-import { doneStepGoals, isStepDone } from './route-state.js';
-import { taskKey } from '../lib/task-key.js';
+import { doneStepGoals, isStepDone } from './route-state-core.js';
+import { taskHash } from '../lib/task-key.js';
 import { testName } from '../catalog/wording.js';
 import { isSent, isTask, statusOf } from '../lib/goal-status.js';
 
 const TRACK = { IELTS: 'ielts', TOEFL_IBT: 'toefl', TOEFL_IBT_2026: 'toefl', SAT: 'sat', ACT: 'act', DUOLINGO: 'duolingo', HSK: 'hsk', TOPIK: 'topik' };
 const TEST = { ielts: 'IELTS', toefl: 'TOEFL_IBT_2026', sat: 'SAT', act: 'ACT', duolingo: 'DUOLINGO', hsk: 'HSK', topik: 'TOPIK' };
 const GROUP = { ielts: 'english', toefl: 'english', duolingo: 'english', sat: 'standard', act: 'standard', nuet: 'standard', 'uca-test': 'standard', eju: 'standard', hsk: 'chinese', topik: 'korean' };
-const hash = text => taskKey('', text).slice(1);
 const uniq = values => [...new Set(values)];
 const phaseOrder = ['tests', 'inquiry', 'docs', 'money', 'apply', 'after'];
 
 export function buildCombinedRoute({ contexts = [], profile, today, timing, tracks = {}, documents = {}, state }) {
   const routes = contexts.map(context => ({ context, route: buildRoute({ ...context, profile, today, timing, tracks, documents, state }) }));
   const shared = new Map();
+  const hashes = new Map();
+  const hash = text => {
+    if (!hashes.has(text)) hashes.set(text, taskHash(text));
+    return hashes.get(text);
+  };
   const exams = [];
   for (const { context, route } of routes) {
     const { program, conditions } = context;
@@ -24,12 +28,15 @@ export function buildCombinedRoute({ contexts = [], profile, today, timing, trac
       const sourceConditions = (conditions ?? []).filter(condition => original.kind === 'test'
         ? condition.test?.group === group || (condition.test?.group === 'language' && group === 'english')
         : (original.mergedTexts ?? [original.conditionText ?? original.sourceTitle ?? original.title]).includes(condition.ru));
-      const legacyIds = [original.id, ...(original.legacyIds ?? []), ...sourceConditions.flatMap(condition => [
-        `${program.id}:${condition.kind === 'documents' ? 'document' : original.kind}:${hash(condition.ru)}`,
-        taskKey(program.id, condition.ru),
-        `${original.kind}:${program.id}:${hash(condition.ru)}`,
-        ...(condition.kind === 'documents' && !condition.test ? [`doc:text-${hash(condition.ru)}`] : []),
-      ])];
+      const legacyIds = [original.id, ...(original.legacyIds ?? []), ...sourceConditions.flatMap(condition => {
+        const key = hash(condition.ru);
+        return [
+          `${program.id}:${condition.kind === 'documents' ? 'document' : original.kind}:${key}`,
+          `${program.id}#${key}`,
+          `${original.kind}:${program.id}:${key}`,
+          ...(condition.kind === 'documents' && !condition.test ? [`doc:text-${key}`] : []),
+        ];
+      })];
       const member = { programId: program.id, name: program.name?.ru ?? program.id, detail: original.detail,
         requirement: original.conditionText ?? original.detail,
         advisory: program.eligibility?.[group === 'standard' ? 'exam' : 'language']?.advisory === true,

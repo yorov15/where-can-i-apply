@@ -26,8 +26,10 @@ const normalRoute = route => route ? importState(JSON.stringify(route)) : null;
 // перезагружается: старый экран больше ничего не запишет.
 // busy() — человек печатает: подменять экран под рукой нельзя.
 // fresh — страница открыта сразу после входа через Google.
-export function createAccount({ storage, fetcher = (...args) => fetch(...args), apply = () => {}, busy = () => false, fresh = false }) {
-  let status = { enabled: false, user: null };
+export function createAccount({ storage, fetcher = (...args) => fetch(...args), apply = () => {}, busy = () => false, fresh = false, guestEnabled = false }) {
+  // Отдельный вход уже получил свежий ответ о госте. Следующий start()
+  // заберёт этот же ответ; профиль и сессия по-прежнему проверяются.
+  let status = { enabled: guestEnabled === true, user: null };
   let ready = false;   // можно отправлять: копию видели, вопросов нет
   let stale = false;   // соседняя вкладка записала новое, экран ещё старый
   let ask = null;

@@ -1,10 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const early = readFileSync(new URL('../js/early.js', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+const early = html.match(/<script id="early-data">([\s\S]*?)<\/script>/)[1];
+
+test('ранний загрузчик разрешён лишь с точным хешем CSP', () => {
+  const hash = createHash('sha256').update(early).digest('base64');
+  const policy = html.match(/script-src ([^;]+)/)[1];
+  assert.ok(policy.split(' ').includes(`'sha256-${hash}'`));
+  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval|\*/);
+});
 
 function start(hash, goals, local = {}) {
   const requested = [];
@@ -14,7 +23,7 @@ function start(hash, goals, local = {}) {
     'data/conditions/chosen.json': { textConditions: [{ doc: 'passport', docExtras: [{code: 'photo'}, {code: 'passport'}] }] },
   };
   const effects = {
-    URLSearchParams, AbortController,
+    URLSearchParams, AbortController, setTimeout,
     fetch(path, options) {
       requested.push(path);
       optionsByPath.set(path,options);
@@ -53,7 +62,7 @@ test('стили первого экрана обнаруживаются ран
 
 test('гостевой снимок обнаруживается до скриптов, блокирующих разбор страницы', () => {
   const preload = html.indexOf('rel="preload" href="js/home-early.js" as="script" fetchpriority="high"');
-  assert.ok(preload > 0 && preload < html.indexOf('src="js/early.js"'));
+  assert.ok(preload > 0 && preload < html.indexOf('id="early-data"'));
 });
 
 test('отдельный вход на Неделю запрашивает публичный пакет и проверяет гостя до каталога', () => {
@@ -69,6 +78,11 @@ test('отдельный вход на Неделю запрашивает пу�
   const signed = start('#week',['chosen'],{...local,'nerio-sync':'{"on":true}'});
   assert.ok(signed.requested.includes('data/index.json'));
   assert.ok(!signed.requested.includes(packet));
+  const sent = start('#week',['chosen'],{...local,'eligibility-route': JSON.stringify({
+    version:2,goals:['chosen'],statuses:{chosen:{status:'submitted'}},
+  })});
+  assert.ok(sent.requested.includes('data/index.json'));
+  assert.ok(!sent.requested.includes(packet));
   assert.match(html, /<template id="app-module-preloads">[\s\S]*href="js\/main\.js"[\s\S]*<\/template>/);
   assert.match(html, /src="js\/app-entry\.js"/);
   assert.doesNotMatch(html, /unsafe-inline/);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NVmaoqim+vu6+WtLH+2ovZop/38bOVebaDfjMon0DgI='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://where-can-i-apply.vercel.app https://nerio-app.vercel.app https://nerio.study; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NVmaoqim+vu6+WtLH+2ovZop/38bOVebaDfjMon0DgI=' 'sha256-fzq92gcivQ9toPloDXb8wLK3PnO2nZvGSAZJiieU1zU='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://where-can-i-apply.vercel.app https://nerio-app.vercel.app https://nerio.study; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#c93d1c">
@@ -16,13 +16,199 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <link rel="preload" href="css/style.css" as="style" fetchpriority="high">
-<link rel="preload" href="css/landing.css" as="style" fetchpriority="high">
+<link rel="preload" href="css/landing.css" as="style" fetchpriority="low">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="js/home-early.js" as="script" fetchpriority="high">
-<script src="js/early.js"></script>
+<script id="early-data">
+// Этот маленький сценарий выполняется в <head> без ещё одного сетевого запроса.
+// SHA-256 в CSP покрывает ровно этот блок. Данные забирает takeEarly.
+(function () {
+  var early = globalThis.__nerioEarly = {};
+  var requested = new Set();
+  function ask(path, init) {
+    if (requested.has(path)) return null;
+    requested.add(path);
+    return early[path] = fetch(path, init || { cache: 'no-cache' }).catch(function () { return null; });
+  }
+  // Берём копию, чтобы app и ранний поиск зависимостей не делили один body.
+  function inspect(request, use) {
+    if (request) request.then(function (res) { if (res && res.ok) return res.clone().json(); })
+      .then(function (value) { if (value) use(value); }).catch(function () {});
+  }
+  function prep(folder, code) {
+    if (typeof code === 'string' && /^[a-z0-9-]+$/.test(code)) ask('data/prep/' + folder + code + '.json');
+  }
+  function read(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
+  // На прямой ссылке качаем именно нужный экран до разбора всего приложения.
+  function hint(path) {
+    var link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = path;
+    document.head.append(link);
+  }
+  var hash = location.hash;
+  if (/^#(?:plan|route)(?:\/|$)/.test(hash) || hash === '#nero' || (hash !== '#me/profile' && /^#me(?:\/|$)/.test(hash))) {
+    hint('js/route/route-view.js');
+    hint('js/guide/glossary-view.js');
+  } else if (hash.indexOf('#program/') === 0) {
+    hint('js/catalog/program-view.js');
+    hint('js/guide/glossary-view.js');
+  }
+
+  var plan = read('eligibility-route');
+  var form = read('eligibility-profile');
+  var goals = Array.isArray(plan.goals) ? plan.goals.slice(0, 5).filter(function (id) { return typeof id === 'string'; }) : [];
+  var week = ['', '#today', '#week', '#welcome', '#start'].indexOf(hash) >= 0;
+  var fast = null;
+  try {
+    var meta = JSON.parse(localStorage.getItem('nerio-sync') || '{}');
+    if (['', '#today', '#week'].indexOf(hash) >= 0 && !new URLSearchParams(location.search).has('login')
+      && meta && typeof meta === 'object' && !Array.isArray(meta) && Object.keys(meta).length === 0
+      && plan.version === 2 && !plan.migrationNotice && form.citizenship
+      && Array.isArray(plan.goals) && plan.goals.length > 0 && plan.goals.length <= 8
+      && new Set(plan.goals).size === plan.goals.length
+      && plan.goals.every(function (id) { return typeof id === 'string' && /^[a-z0-9-]+$/.test(id)
+        && ['submitted', 'answered'].indexOf(plan.statuses?.[id]?.status) < 0; })) {
+      var packets = Object.fromEntries(plan.goals.map(function (id) {
+        return [id, ask('data/week/v1/' + id + '.json?fresh=1', {cache:'no-store', credentials:'omit', redirect:'error', priority:'high'})];
+      }));
+      fast = globalThis.__nerioFastWeek = {
+        ids:plan.goals, packets:packets, hash:hash,
+        profile:localStorage.getItem('eligibility-profile'), route:localStorage.getItem('eligibility-route'),
+      };
+      // Общие материалы уже в очереди, пока браузер разбирает HTML.
+      // Проверку версии и выбор общего файла выполняет тот же загрузчик.
+      fast.packetController = new AbortController();
+      fast.packetData = import('./js/shell/week-data.js').then(function (module) {
+        return module.loadWeekPackets(fast.ids, {preloaded:fast.packets,signal:fast.packetController.signal});
+      }).catch(function () { return null; });
+      // Только импорты первого дела. Без этого парсер раскрывает граф по слоям.
+      [
+        'app-entry.js',
+        'shell/week-data.js',
+        'today/week-start-view.js',
+        'lib/dates.js',
+        'lib/deadline.js',
+        'lib/format.js',
+        'lib/url.js',
+        'lib/goal-status.js',
+        'profile/profile.js',
+        'route/route-state-core.js',
+        'lib/limits.js',
+        'route/school-week.js',
+        'exams/study-plan.js',
+        'exams/course-library.js',
+        'route/filing-readiness.js',
+        'application/application-plan.js',
+        'application/recommenders-plan.js',
+        'portfolio/portfolio-state.js',
+        'portfolio/portfolio-work-state.js',
+        'portfolio/portfolio-learning-state.js',
+        'application/interview-plan.js',
+        'portfolio/spotlight.js',
+        'application/application-notes.js',
+        'today/week-kernel.js',
+        'catalog/agenda-schedule.js',
+        'exams/exam-plan.js',
+        'route/route-combined.js',
+        'route/route-core.js',
+        'catalog/verdict.js',
+        'catalog/rules.js',
+        'lib/scales.js',
+        'catalog/wording.js',
+        'catalog/cost.js',
+        'catalog/card-extra.js',
+        'application/document-course.js',
+        'lib/countries.js',
+        'route/personal-plan-core.js',
+        'application/essay-plan.js',
+        'route/week-priority.js',
+        'route/goal-roles.js',
+        'lib/majors.js',
+        'lib/priority.js',
+        'route/week-task-copy.js',
+        'route/plan-history.js',
+        'route/language-readiness.js',
+        'route/document-queue.js',
+        'route/plan-constraints.js',
+        'lib/task-key.js',
+        'today/weekly-core.js',
+        'today/week-heading.js',
+        'today/week-why.js',
+      ].forEach(function (path) { hint('js/' + path); });
+      // Первый раз браузеру нужно поднять правила часовых поясов.
+      // Готовим их пока сеть несёт модули, а не перед вычислением недели.
+      setTimeout(function () { fast.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; }, 0);
+    }
+  } catch (e) { /* Нет проверенного локального маршрута. */ }
+  function legacyData() {
+    ask('data/index.json', {cache:'no-cache', priority:'high'});
+    var needPrep = week || hash.indexOf('#today/work/') === 0;
+    if (goals.length) {
+      var route = ask('data/route.json');
+      if (needPrep) inspect(route, function (data) {
+        var prepared = Array.isArray(data.prepared) ? data.prepared : [];
+        var essayIds = Array.isArray(data.essayPrograms) ? data.essayPrograms : [];
+        goals.forEach(function (id) {
+          var goal = prepared.find(function (entry) { return entry && entry.id === id; });
+          if (goal && Array.isArray(goal.tests)) goal.tests.forEach(function (code) { prep('exams/', code); });
+          if ((goal && goal.hasEssays) || essayIds.indexOf(id) >= 0) prep('', id);
+        });
+      });
+      goals.forEach(function (id) {
+        var conditions = ask('data/conditions/' + encodeURIComponent(id) + '.json');
+        if (needPrep) inspect(conditions, function (data) {
+          if (!Array.isArray(data.textConditions)) return;
+          data.textConditions.forEach(function (condition) {
+            if (!condition) return;
+            prep('docs/', condition.doc);
+            if (Array.isArray(condition.docExtras)) condition.docExtras.forEach(function (extra) {
+              if (extra) prep('docs/', extra.code);
+            });
+          });
+        });
+      });
+    }
+  }
+  if (fast) fast.legacyData = legacyData;
+  else {
+    legacyData();
+    document.addEventListener('DOMContentLoaded', function () {
+      var preloads = document.getElementById('app-module-preloads');
+      if (preloads && !preloads.dataset.active) {
+        preloads.dataset.active = 'true';
+        document.head.append(preloads.content.cloneNode(true));
+      }
+    }, {once:true});
+  }
+  // Кто вошёл: ответ нужен сразу, от него зависит, что показать.
+  var login = /[?&]login=ok\b/.test(location.search);
+  var signed = read('nerio-sync').on === true || login;
+  if (signed) {
+    document.documentElement.setAttribute('data-signed', '');
+  }
+
+  // Лендинг лежит в HTML и виден сразу. Кто пришёл по ссылке на раздел или уже
+  // бывал здесь, видеть его не должен: прячем, пока экран не выберет main.js.
+  var works = plan.portfolio && plan.portfolio.experiences && plan.portfolio.experiences.length;
+  var mine = goals.length || works || form.citizenship;
+  var html = document.documentElement;
+  if (location.hash !== '' || mine || signed) html.setAttribute('data-known', '');
+
+  // Главная: заголовок и заготовка видны до модулей (js/home-early.js).
+  var from = '';
+  try { from = sessionStorage.getItem('nerio-login-from') || ''; } catch (e) { /* приватный режим */ }
+  var home = week || (login && /^#(login|signup)$/.test(from));
+  if (home && signed) html.setAttribute('data-home', 'wait');
+  else if (home && mine) html.setAttribute('data-home', 'mine');
+  var preview = false;
+  try { preview = home && mine && localStorage.getItem('nerio-home') !== null; } catch (e) { /* нет копии */ }
+  if (fast || signed || preview) ask('/api/account?do=status', { credentials: 'same-origin', cache: 'no-store', priority:'high' });
+}());
+</script>
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/landing.css" fetchpriority="low">
 <template id="app-module-preloads">
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/today/week-kernel.js">
@@ -43,8 +229,6 @@
 <link rel="modulepreload" href="js/lib/count.js">
 <link rel="modulepreload" href="js/shell/screen-tips.js">
 <link rel="modulepreload" href="js/nero/mentor.js">
-<link rel="modulepreload" href="js/nero/mentor-step.js">
-<link rel="modulepreload" href="js/profile/steps.js">
 <link rel="modulepreload" href="js/lib/countries.js">
 <link rel="modulepreload" href="js/shell/tabbar.js">
 <link rel="modulepreload" href="js/lib/nero-chat.js">
@@ -56,7 +240,6 @@
 <link rel="modulepreload" href="js/nero/personal-copy.js">
 <link rel="modulepreload" href="js/today/today-view.js">
 <link rel="modulepreload" href="js/today/week-why.js">
-<link rel="modulepreload" href="js/catalog/priority.js">
 <link rel="modulepreload" href="js/lib/majors.js">
 <link rel="modulepreload" href="js/shell/data.js">
 <link rel="modulepreload" href="js/catalog/verdict.js">
@@ -65,18 +248,16 @@
 <link rel="modulepreload" href="js/today/offline-week-view.js">
 <link rel="modulepreload" href="js/lib/scales.js">
 <link rel="modulepreload" href="js/lib/deadline.js">
-<link rel="modulepreload" href="js/catalog/summary.js">
 <link rel="modulepreload" href="js/lib/format.js">
 <link rel="modulepreload" href="js/catalog/wording.js">
 <link rel="modulepreload" href="js/catalog/card-extra.js">
-<link rel="modulepreload" href="js/catalog/agenda.js">
 <link rel="modulepreload" href="js/lib/url.js">
 <link rel="modulepreload" href="js/lib/config.js">
 <link rel="modulepreload" href="js/lib/site.js">
 <link rel="modulepreload" href="js/lib/beacon.js">
 <link rel="modulepreload" href="js/catalog/plan.js">
-<link rel="modulepreload" href="js/route/route.js">
 <link rel="modulepreload" href="js/route/route-core.js">
+<link rel="modulepreload" href="js/route/route.js">
 <link rel="modulepreload" href="js/route/goal-roles.js">
 <link rel="modulepreload" href="js/route/personal-plan.js">
 <link rel="modulepreload" href="js/route/personal-plan-core.js">
@@ -90,6 +271,7 @@
 <link rel="modulepreload" href="js/route/language-readiness.js">
 <link rel="modulepreload" href="js/route/week-priority.js">
 <link rel="modulepreload" href="js/route/week-task-copy.js">
+<link rel="modulepreload" href="js/route/route-state-core.js">
 <link rel="modulepreload" href="js/route/route-state.js">
 <link rel="modulepreload" href="js/account/account.js">
 <link rel="modulepreload" href="js/account/account-view.js">
@@ -112,9 +294,6 @@
 <link rel="modulepreload" href="js/application/application.js">
 <link rel="modulepreload" href="js/application/after-submission.js">
 <link rel="modulepreload" href="js/application/visa-guides.js">
-<link rel="modulepreload" href="js/application/recommenders.js">
-<link rel="modulepreload" href="js/application/recommenders-view.js">
-<link rel="modulepreload" href="js/application/brag-sheet.js">
 <link rel="modulepreload" href="js/portfolio/spotlight.js">
 <link rel="modulepreload" href="js/catalog/cost.js">
 <link rel="modulepreload" href="js/lib/priority.js">
@@ -247,7 +426,8 @@
     <p>Обязательны только первые два шага. Баллы и экзамены не знаешь — пропусти. <span data-login-note>Без аккаунта ответы остаются только на этом устройстве.</span></p>
     <a id="profile-back" class="link-button" href="#me" hidden>К аккаунту и настройкам</a>
   </header>
-  <details id="profile-box" class="profile-box" open hidden>
+  <p id="profile-load-status" class="route-detail" role="status" hidden></p>
+<details id="profile-box" class="profile-box" open hidden>
     <summary>
       <span class="profile-box-label">Анкета</span>
       <span id="profile-summary-text" class="profile-box-text">Заполни анкету</span>

@@ -50,6 +50,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         page.clock.set_fixed_time(freeze)
         if held:
             page.route('**/js/main.js', lambda route: route.abort())
+            # Здесь проверяется запасная копия, а не свежий независимый вход.
+            page.route('**/data/week/v1/**', lambda route: route.abort())
         if status_failure == 'pending':
             page.route('**/api/account?do=status', lambda route: held_statuses.append(route))
         elif status_failure == 'failed':
@@ -117,6 +119,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
     page.clock.set_fixed_time(clock)
     waiting = []
     page.route('**/js/main.js', lambda route: waiting.append(route))
+    page.route('**/data/week/v1/**', lambda route: route.abort())
     page.goto(site + '/#week', wait_until='commit')
     title = page.locator('[data-week-preview] .today-now-title')
     expect(title).to_have_text(original)

@@ -143,3 +143,5 @@ export function answerParts(text) {
   if (last < source.length) parts.push({ text: source.slice(last) });
   return parts;
 }
+
+export const STEP_KEY = 'nerio-mentor-step';

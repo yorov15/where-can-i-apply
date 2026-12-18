@@ -6,21 +6,17 @@ import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } fro
 import { readForm, writeForm, onProfileChange, setupProfileBox } from './profile/form.js';
 import { SITE_ORIGIN, SITE_HOST, showMoveNotice, loginHref } from './lib/site.js';
 import { isEmptyLocal } from './account/sync-merge.js';
-import { setupWizard } from './profile/steps.js';
 import { setupTabbar } from './shell/tabbar.js';
-import { programOf } from './lib/nero-chat.js';
+import { programOf, STEP_KEY } from './lib/nero-chat.js';
 import { NERO_HASH } from './nero/week-view.js';
-import { setupPriority } from './catalog/priority.js';
 import { takeEarly, loadIndex, loadDetails, loadConditions, loadRuleNotes, loadRoute, loadTrack, loadDocument, loadEssaySpec, forgetConditions } from './shell/data.js';
 import { countStep, countReturn, addCounter, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
 import { createBeacon } from './lib/beacon.js';
 import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
 import { MENTOR_KEY, MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, savedMentorPlan } from './nero/mentor.js';
-import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequest, savedStepAnswer } from './nero/mentor-step.js';
 import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
-import { routeCalendarEvents } from './catalog/agenda.js';
 import { loadRouteState, saveRouteState, setGoals, replaceGoal, acknowledgeGoalChange, goalChangeSummary, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget, setSchoolWeek } from './route/route-state.js';
-import { buildPersonalPlan } from './route/route.js';
+import { buildPersonalPlan, completePersonalPlan } from './route/route.js';
 import { buildWeek, examForRouteStep } from './today/week-kernel.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
@@ -37,14 +33,16 @@ import { clearPortfolioForm } from './portfolio/form-view.js';
 import { clearEssayDrafts } from './application/essay.js';
 import { saveSpotlight } from './portfolio/spotlight.js';
 import { isStepDoneForGoal } from './lib/goal-status.js';
-import { previewCount, previewLine, hasAnswers } from './catalog/summary.js';
 import { firstPathStep, routeHeading, toInternal } from './shell/routes.js';
 
 // Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
 // но запись плана или анкеты после входа уходит и в аккаунт.
 // Первый ответ «кто вошёл» уже запрошен в early.js.
 const justLogged = new URLSearchParams(location.search).get('login') === 'ok';
-const account = createAccount({ storage: localStorage, apply: showAccountData, busy: typing, fresh: justLogged,
+const initialWeek = globalThis.__nerioWeekSeed;
+delete globalThis.__nerioWeekSeed;
+const guestEnabled = initialWeek?.matches() ? initialWeek.guestEnabled : undefined;
+const account = createAccount({ storage: localStorage, apply: showAccountData, busy: typing, fresh: justLogged, guestEnabled,
   fetcher: async (url, init = {}) => (!init.method && await takeEarly(url)) || fetch(url, init) });
 const store = account.storage;
 let accountNote = loginNote(location.search);
@@ -56,7 +54,7 @@ const session = {
 // Раньше здесь входили: пока сервер не ответил, не предлагаем войти снова.
 const signedBefore = () => { try { return JSON.parse(localStorage.getItem(SYNC_META_KEY) ?? 'null')?.on === true; } catch { return false; } };
 const FIRST_PATH_KEY = 'nerio-first-goal';
-let accountKnown = false;
+let accountKnown = typeof guestEnabled === 'boolean';
 let authNote = null;
 // Вход начат с экрана аккаунта: пока план не приехал, человек ждёт на Главной.
 let loginFrom = null;
@@ -142,6 +140,8 @@ function setTitle(name) {
 function showScreen(name) {
   setTitle(name);
   const previous=document.body.dataset.screen;
+  if (name !== 'today' && bootWeek) loadCatalogue();
+  if (name !== 'profile') document.getElementById('profile-load-status').hidden = true;
   document.body.dataset.screen = name;
   landingScreen.hidden = name !== 'landing';
   authScreen.hidden = name !== 'auth';
@@ -159,12 +159,12 @@ function showScreen(name) {
   document.getElementById('profile-box').hidden = name !== 'profile';
   document.getElementById('profile-intro').hidden = name !== 'profile';
   if (name === 'profile') {
-    showPriorityCounts();
+    openProfileUI();
     const fromMe = location.hash === '#me/profile';
     document.getElementById('profile-kicker').textContent = fromMe ? 'Я' : 'Программы';
     document.getElementById('profile-back').hidden = !fromMe;
     document.getElementById('profile-box').open = true;
-    if (!wizard.active) wizard.start();
+    if (wizard && !wizard.active) wizard.start();
     requestAnimationFrame(updatePreview);
   }
   if (name === 'answer') buildCards();
@@ -181,7 +181,7 @@ function showScreen(name) {
     document.getElementById('route-intro').textContent = intro;
   }
   if (name === 'route' || name === 'today') {
-    if (indexLoading || indexFailed) renderRouteView();
+    if ((bootWeek && name === 'today') || indexLoading || indexFailed) renderRouteView();
     else openRoute();
   }
   tabbar.show(name !== 'landing' && name !== 'auth');
@@ -501,6 +501,7 @@ document.getElementById('show-results').addEventListener('click', () => {
 let programs = [];
 let sourcePrograms = [];
 let indexLoading = true;
+let catalogueRequest;
 let priorityCountsReady = false;
 let indexFailed = false;
 
@@ -604,7 +605,7 @@ async function showAccountData({ reset }) {
   plan.ids = [...routeState.goals];
   const profile = loadProfile(localStorage);
   writeForm(form, profile);
-  priority.set(profile);
+  priority?.set(profile);
   form.elements.hoursPerWeek.value = routeState.hoursPerWeek;
   if (onPlanScreen()) await openRoute(); else await refreshRoute();
   refresh();
@@ -731,6 +732,7 @@ function rebuildRoute() {
     contexts:routeCtx.map(context=>({...context,page:details.programs[context.program.id]??null})),
     profile,today,tracks:routeTracks,documents:routeDocuments,state:routeState,programs,
     pages:details.programs,conditions:details.conditions,essaySpecs:routeEssays,planner:buildPersonalPlan,
+    cataloguePending:Boolean(bootWeek),
   }));
   if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
 }
@@ -767,30 +769,29 @@ function rememberHome(view) {
 }
 
 // Снимок с отдельного входа не пересчитываем при подключении общего кода.
-const initialWeek = globalThis.__nerioWeekSeed;
-delete globalThis.__nerioWeekSeed;
+const deadlineInstants = program => [programDeadlineInstant(program.deadline), programDeadlineInstant(program.deadline?.supporting)]
+  .filter(point => point !== null);
 let bootWeek = initialWeek?.matches() && initialWeek.today === today && initialWeek.timeZone === calendarZone
-  && !initialWeek.programs.some(program => {
-    const point = programDeadlineInstant(program.deadline);
-    return point !== null && initialWeek.now < point && calendarInstant >= point;
-  }) ? initialWeek : null;
+  && !initialWeek.programs.flatMap(deadlineInstants).some(point => initialWeek.now < point && calendarInstant >= point)
+  ? initialWeek : null;
 if (bootWeek) {
   route = bootWeek.route;
   routeCtx = bootWeek.contexts;
   currentStudy = bootWeek.currentStudy;
-  weeklySnapshot = bootWeek.weeklySnapshot;
+  weeklySnapshot = { ...bootWeek.weeklySnapshot,
+    personalPlan: completePersonalPlan(bootWeek.weeklySnapshot.personalPlan) };
   routeState = weeklySnapshot.state;
   routeData = bootWeek.packets.route;
   routeTracks = bootWeek.packets.tracks;
   routeDocuments = bootWeek.packets.documents;
   routeEssays = bootWeek.packets.essays;
   programs = bootWeek.programs;
+  sourcePrograms = bootWeek.packets.programs;
   details.programs = bootWeek.packets.details;
   Object.assign(details.conditions, bootWeek.packets.conditions);
 }
 
 function renderRouteView() {
-  if (bootWeek && !todayScreen.hidden && indexLoading && !account.state().user) return;
   if (todayScreen.hidden && !fullPlanView) {
     if (!routeScreen.hidden && !planViewRequest) {
       screenStatus(routeBody, 'Загружаю план.');
@@ -802,9 +803,13 @@ function renderRouteView() {
         import('./portfolio/portfolio-view.js'),
         import('./portfolio/portfolio-learning-view.js'),
         import('./application/application-view.js'),
-      ]).then(([planModule, glossary, interview, notes, portfolio, learning, application]) => {
+        import('./nero/mentor-step.js'),
+        import('./catalog/agenda.js'),
+      ]).then(([planModule, glossary, interview, notes, portfolio, learning, application, stepMentorView, agenda]) => {
         fullPlanView = {
           render: planModule.renderRoute,
+          stepMentor: stepMentorView,
+          routeCalendarEvents: agenda.routeCalendarEvents,
           annotateTerms: glossary.annotateTerms,
           interviewLive: interview.interviewLive,
           clearNotesDrafts: notes.clearApplicationNotesDrafts,
@@ -832,6 +837,7 @@ function renderRouteView() {
   const typing=document.activeElement?.matches?.('#route-body [data-nero-chat] textarea')?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
   parkTip();
   const profile = readForm(form);
+  const stepMentor = fullPlanView?.stepMentor;
   const homeView = (todayScreen.hidden ? fullPlanView.render : renderHome)(todayScreen.hidden ? routeBody : todayBody, {
     // Первая работа — короткая форма с примером, дальше полная.
     guidedStart: !routeState.portfolio?.experiences?.length,
@@ -856,9 +862,9 @@ function renderRouteView() {
     planIds: plan.ids,
     tracks: routeTracks,
     status: routeStatus,
-    loading: routeLoading || indexLoading || (Boolean(knownGoals().length) && !route && routeTried !== routeKey()),
+    loading: routeLoading || (!bootWeek || todayScreen.hidden) && indexLoading || (Boolean(knownGoals().length) && !route && routeTried !== routeKey()),
     waiting: awaiting() || (Boolean(account.state().user) && !account.state().ready && !account.state().error && !account.state().ask),
-    failed: indexFailed || (Boolean(knownGoals().length) && !route && !routeLoading && routeTried === routeKey()),
+    failed: (!bootWeek || todayScreen.hidden) && indexFailed || (Boolean(knownGoals().length) && !route && !routeLoading && routeTried === routeKey()),
     hasGoals: indexLoading || indexFailed ? routeState.goals.length > 0 : knownGoals().length > 0,
     handlers: {
       getRouteState: () => routeState,
@@ -937,16 +943,16 @@ function renderRouteView() {
         if (step) activeBody().querySelector(`[data-step="${CSS.escape(step)}"]`)?.focus();
       },
       getExamPlan: examForStep,
-      stepMentor:MENTOR_STEP_ON&&EXPLAIN_URL?{
-        busyId:stepAsk.busyId,errors:stepAsk.errors,left:STEP_PER_DAY-stepUsage(localStorage,today),
-        answerFor:step=>savedStepAnswer(localStorage,step.id,stepRequest({step,programs:stepProgramsOf(step),profile:readForm(form),deviceId:''})),
+      stepMentor:stepMentor&&MENTOR_STEP_ON&&EXPLAIN_URL?{
+        busyId:stepAsk.busyId,errors:stepAsk.errors,left:stepMentor.STEP_PER_DAY-stepMentor.stepUsage(localStorage,today),
+        answerFor:step=>stepMentor.savedStepAnswer(localStorage,step.id,stepMentor.stepRequest({step,programs:stepProgramsOf(step),profile:readForm(form),deviceId:''})),
         async onAsk(step){
           if(stepAsk.busyId)return;
           stepAsk={busyId:step.id,errors:{}};renderRouteView();
           try{
-            await askStepMentor({step,programs:stepProgramsOf(step),profile:readForm(form),today},{url:EXPLAIN_URL});
+            await stepMentor.askStepMentor({step,programs:stepProgramsOf(step),profile:readForm(form),today},{url:EXPLAIN_URL});
             stepAsk={busyId:null,errors:{}};countStep('mentor-step');
-          }catch(error){stepAsk={busyId:null,errors:{[step.id]:STEP_ERRORS[error.kind]??STEP_ERRORS.model}};}
+          }catch(error){stepAsk={busyId:null,errors:{[step.id]:stepMentor.STEP_ERRORS[error.kind]??stepMentor.STEP_ERRORS.model}};}
           renderRouteView();
           const box=activeBody().querySelector(`[data-step-mentor="${CSS.escape(step.id)}"]`);
           (box?.querySelector('button')??box?.querySelector('[tabindex="-1"]'))?.focus();
@@ -1116,7 +1122,7 @@ function renderRouteView() {
         const urls = Object.fromEntries(routeCtx.map(context => [context.program.id, details.programs?.[context.program.id]?.applyUrl]));
         const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
         const plans=Object.fromEntries(route.steps.filter(step=>routeTracks[step.track]).map(step=>[step.id,examForStep(step)]));
-        const { text, events } = buildEventsIcs([...routeCalendarEvents(route,plans,routeTracks,urls,today),...studyCalendarEvents(routeState,today)], today, stamp);
+        const { text, events } = buildEventsIcs([...fullPlanView.routeCalendarEvents(route,plans,routeTracks,urls,today),...studyCalendarEvents(routeState,today)], today, stamp);
         if (!events) return 'Подтверждённых или запланированных дат пока нет.';
         try {
           const link = document.createElement('a');
@@ -1151,8 +1157,8 @@ function renderRouteView() {
           routeState = imported;
           if (withAnswers) {
             writeForm(form, answers);
-            priority.set(answers);
-            if (profileReady(answers)) wizard.end();
+            priority?.set(answers);
+            if (profileReady(answers)) wizard?.end();
           }
           form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
           persistRoute();
@@ -1245,43 +1251,44 @@ const saved = loadProfile(localStorage);
 writeForm(form, saved);
 form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
 
-// Приоритеты: кнопки стран строятся по данным, а не по списку в коде —
-// незачем показывать страну, программ которой на сайте нет. До загрузки
-// данных в блоке пусто, и это честно: выбирать пока не из чего.
-const priority = setupPriority({
-  form,
-  countriesNode: document.getElementById('priority-countries'),
-  majorsNode: document.getElementById('priority-majors'),
-  countries: [],
-  onPick: () => refresh(),
-});
-priority.set(saved);
+// Экран анкеты поднимается по переходу, а не за счёт Недели.
 const box = document.getElementById('profile-box');
 const finishButton = document.getElementById('show-results');
-const profileBox = setupProfileBox(
-  {
-    box,
-    summary: document.getElementById('profile-summary-text'),
-    button: finishButton,
-    target: nodes.summaryNode,
-  },
-  saved,
-);
+let priority, profileBox, wizard, previewModel, profileUiRequest;
+function openProfileUI() {
+  if (wizard) { showPriorityCounts(); return; }
+  const status = document.getElementById('profile-load-status');
+  status.hidden = false;
+  if (profileUiRequest) return;
+  box.inert = true;
+  status.textContent = 'Загружаю анкету.';
+  profileUiRequest = Promise.all([
+    import('./catalog/priority.js'), import('./profile/steps.js'), import('./catalog/summary.js'),
+  ]).then(([{setupPriority}, {setupWizard}, preview]) => {
+    const profile = readForm(form);
+    priority = setupPriority({ form, countriesNode: document.getElementById('priority-countries'),
+      majorsNode: document.getElementById('priority-majors'), countries: [], onPick: () => refresh() });
+    priority.set(profile);
+    profileBox = setupProfileBox({ box, summary: document.getElementById('profile-summary-text'),
+      button: finishButton, target: nodes.summaryNode }, profile);
+    wizard = setupWizard({ box, form, progress: document.getElementById('wizard-progress'),
+      progressLabel: document.getElementById('wizard-progress-label'), back: document.getElementById('wizard-back'),
+      next: document.getElementById('wizard-next'), finish: finishButton, error: document.getElementById('wizard-error') });
+    previewModel = preview;
+    wizard.start();
+    if (document.body.dataset.screen === 'profile') box.open = true;
+    box.inert = false;
+    status.hidden = true;
+    status.textContent = '';
+    showPriorityCounts();
+    updatePreview();
+  }, () => {
+    profileUiRequest = null;
+    status.textContent = 'Анкета не загрузилась. Открой вкладку ещё раз или обнови страницу.';
+  });
+}
 
-const wizard = setupWizard({
-  box,
-  form,
-  progress: document.getElementById('wizard-progress'),
-  progressLabel: document.getElementById('wizard-progress-label'),
-  back: document.getElementById('wizard-back'),
-  next: document.getElementById('wizard-next'),
-  finish: finishButton,
-  error: document.getElementById('wizard-error'),
-});
-
-// Вернувшегося человека с готовой анкетой мастер не встречает: он сразу
-// видит ответ. Новичок идёт по шагам.
-if (profileReady(saved)) wizard.end(); else wizard.start();
+if (bootWeek) persistRoute();
 syncScreen();
 document.documentElement.removeAttribute('data-known');
 document.documentElement.removeAttribute('data-home');
@@ -1290,7 +1297,7 @@ document.documentElement.removeAttribute('data-signed');
 // Слушатель на захвате, потому что обработчик из setupProfileBox сворачивает
 // анкету безусловно, а при пропущенном обязательном она должна остаться.
 finishButton.addEventListener('click', (event) => {
-  if (wizard.active && !wizard.canFinish()) {
+  if (!wizard || wizard.active && !wizard.canFinish()) {
     event.stopImmediatePropagation();
     return;
   }
@@ -1321,7 +1328,7 @@ function refresh(profile = readForm(form)) {
   const hours=Number(form.elements.hoursPerWeek.value);
   if (hours!==routeState.hoursPerWeek) { routeState=setStudyHours(routeState,hours);persistRoute(); }
   saveProfile(profile, store);
-  profileBox.update(profile);
+  profileBox?.update(profile);
   // Краткая сводка каталога тоже проверяет все программы. На Неделе она
   // невидима; пересчитаем, когда откроют каталог или встроенные сроки Плана.
   if (!answerScreen.hidden || !routeScreen.hidden) refreshCatalog(profile);
@@ -1373,10 +1380,10 @@ onProfileChange(form, (profile) => refresh(profile));
 function updatePreview() {
   const preview = document.getElementById('wizard-preview');
   const profile = readForm(form);
-  const show = document.body.dataset.screen === 'profile' && wizard.active && programs.length > 0 && hasAnswers(profile);
+  const show = document.body.dataset.screen === 'profile' && wizard?.active && programs.length > 0 && previewModel.hasAnswers(profile);
   preview.hidden = !show;
   if (!show) return;
-  document.getElementById('wizard-preview-text').textContent = previewLine(previewCount(profile, programs, today), programs.length);
+  document.getElementById('wizard-preview-text').textContent = previewModel.previewLine(previewModel.previewCount(profile, programs, today), programs.length);
   document.getElementById('wizard-preview-open').hidden = wizard.last || !profileReady(profile);
 }
 let previewTimer = 0;
@@ -1429,7 +1436,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   routeStatus = '';
   box.open = true;
   location.hash = 'today';
-  wizard.start();
+  wizard?.start();
   updatePreview();
   syncScreen();
   document.getElementById('clear-status').textContent = 'Анкета стёрта с этого устройства.';
@@ -1484,6 +1491,12 @@ for (const link of document.querySelectorAll('a[data-google]')) link.setAttribut
 let essayAccount = null;
 function onAccount() {
   const state = account.state();
+  if (bootWeek && state.user) {
+    // Учётная запись появилась после проверки гостя в отдельном входе.
+    bootWeek = null;
+    route = routeCtx = currentStudy = weeklySnapshot = routeData = null;
+    loadCatalogue();
+  }
   const nextEssayAccount = state.user?.id ?? null;
   if (essayAccount !== nextEssayAccount) {
     clearEssayDrafts();
@@ -1499,8 +1512,9 @@ function onAccount() {
   if (!authScreen.hidden) renderAuth();
   leaveAuth(state);
   // Ответ сервера меняет и Главную: что ждать, кого звать войти.
-  if (location.hash === '') syncScreen();
-  if (!todayScreen.hidden && !typing()) renderRouteView();
+  const unchangedGuest = bootWeek && !state.user && state.enabled === guestEnabled;
+  if (location.hash === '' && !unchangedGuest) syncScreen();
+  if (!todayScreen.hidden && !unchangedGuest && !typing()) renderRouteView();
 }
 account.subscribe(onAccount);
 document.addEventListener('click', ({ target }) => {
@@ -1534,7 +1548,7 @@ if ('serviceWorker' in navigator) {
 }
 
 function showPriorityCounts() {
-  if (indexLoading || indexFailed || priorityCountsReady) return;
+  if (!priority || indexLoading || indexFailed || priorityCountsReady) return;
   priorityCountsReady = true;
   priority.setCountries(
     [...new Set(programs.map((program) => program.hostCountry).filter(Boolean))].sort(),
@@ -1552,38 +1566,30 @@ function showPriorityCounts() {
 }
 
 const onPlanScreen = () => !routeScreen.hidden || !todayScreen.hidden;
-loadIndex()
-  .then((index) => {
+// Пакетов хватает для полной Недели с её формами. Каталог и его общий
+// файл деталей не занимают сеть до кадра со всеми делами.
+function loadCatalogue() {
+  if (catalogueRequest) return catalogueRequest;
+  const fromPacket = Boolean(bootWeek);
+  if (!fromPacket) globalThis.__nerioFastWeek?.legacyData();
+  catalogueRequest = loadIndex().then((index) => {
     indexLoading = false;
     sourcePrograms = index.programs ?? [];
     programs = withDeadlineTiming(sourcePrograms, { now: calendarInstant, timeZone: calendarZone });
+    if (bootWeek) {
+      bootWeek = null;
+      routeData = null;
+      for (const id of routeState.goals) delete details.conditions[id];
+    }
     refreshCalendar();
     updatePreview();
     if (!landingScreen.hidden) renderLanding();
     if (document.body.dataset.screen === 'profile') showPriorityCounts();
-    // Большой общий файл деталей не должен занимать сеть и CPU до того,
-    // как ученик увидит первое дело. Другие экраны по-прежнему берут его сразу.
     const firstWeek = !todayScreen.hidden;
-    if (!firstWeek || document.hidden) startInitialDetails();
-    // Не ждём бесконечно, если связь оборвалась после индекса.
+    if (!firstWeek || document.hidden || fromPacket) startInitialDetails();
     const detailsFallback = firstWeek && !detailsStarted ? setTimeout(startInitialDetails, 1600) : null;
-    // Маршрут — отдельный маленький файл: если человек пришёл сразу на
-    // #route, к моменту нажатия он уже приехал.
-    if (bootWeek) {
-      // Полный каталог нужен остальным вкладкам, но не первому делу.
-      // После его загрузки обновим снимок один раз с полными данными.
-      bootWeek = null;
-      routeData = null;
-      loadRouteData();
-      if (onPlanScreen()) renderRouteView();
-      if (!detailsStarted) startInitialDetails();
-      return;
-    }
-    loadRouteData().then(() => {
-      // И для разделов пути (#route/preparation и т. п.): прямая ссылка туда
-      // могла открыться раньше списка программ и показать «не загрузился».
-      // Смотрим на экран, а не на адрес: у Главной адрес бывает пустым.
-      if (firstWeek) {
+    return loadRouteData().then(() => {
+      if (firstWeek && !fromPacket) {
         const startDetails = () => {
           if (document.hidden) return;
           requestAnimationFrame(() => {
@@ -1591,23 +1597,37 @@ loadIndex()
             setTimeout(startInitialDetails, 0);
           });
         };
-        if (onPlanScreen()) openRoute().finally(startDetails);
-        else startDetails();
+        if (onPlanScreen()) return openRoute().finally(startDetails);
+        startDetails();
       } else if (onPlanScreen()) openRoute();
     });
-  })
-  .catch(() => {
+  }).catch(() => {
     indexLoading = false;
     indexFailed = true;
-    showLoadError();
-    if (onPlanScreen()) renderRouteView();
+    if (bootWeek && !todayScreen.hidden) {
+      const backup = weeklySnapshot?.personalPlan?.backup;
+      if (backup?.status === 'pending') {
+        weeklySnapshot.personalPlan.backup = { status:'unavailable', reason:'Каталог не открылся. Сверь запасные программы, когда появится связь.' };
+        if (!typing()) renderRouteView();
+      }
+    } else {
+      showLoadError();
+      if (onPlanScreen()) renderRouteView();
+    }
   });
+  return catalogueRequest;
+}
+
+if (bootWeek && !document.hidden) {
+  const soon = setTimeout(loadCatalogue, 300);
+  requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(soon); loadCatalogue(); }));
+} else loadCatalogue();
 
 // Открытая вкладка пересчитывает неделю и статус срока после смены дня,
 // возвращения с фона или наступления точного объявленного момента.
 function refreshCalendar() {
   const now = Date.now(), next = localDay(now), zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const moments = sourcePrograms.map(program => programDeadlineInstant(program.deadline)).filter(stamp => stamp !== null);
+  const moments = sourcePrograms.flatMap(deadlineInstants);
   const crossed = moments.some(stamp => (calendarInstant >= stamp) !== (now >= stamp));
   const future = Math.min(...moments.filter(stamp => stamp > now));
   clearTimeout(deadlineTimer);

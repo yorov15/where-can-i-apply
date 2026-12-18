@@ -15,7 +15,7 @@ export function examForRouteStep(step, route, tracks, state, profile, today) {
   return examPlan({ step, track: tracks[step.track], state, profile, today, deadline });
 }
 
-export function buildWeek({contexts,profile,today,tracks,documents,state,programs,pages,conditions,essaySpecs,planner}) {
+export function buildWeek({contexts,profile,today,tracks,documents,state,programs,pages,conditions,essaySpecs,planner,cataloguePending=false}) {
   let route = buildCombinedRoute({contexts,profile,today,tracks,documents,state});
   const plans = Object.fromEntries(route.steps.filter(step=>tracks[step.track])
     .map(step=>[step.id,examForRouteStep(step,route,tracks,state,profile,today)]));
@@ -24,6 +24,6 @@ export function buildWeek({contexts,profile,today,tracks,documents,state,program
   const routine = hasPreparationGoals(route,state) ? route : {...route,steps:[],week:[]};
   const currentStudy = buildStudyPlan({steps:routine.steps,tracks,plans,state,today});
   const weeklySnapshot = prepareCurrentWeek(state,routine,currentStudy,today,
-    {profile,programs,documents,pages,conditions,examPlans:plans,examTracks:tracks,essaySpecs},planner);
+    {profile,programs,documents,pages,conditions,examPlans:plans,examTracks:tracks,essaySpecs,cataloguePending},planner);
   return {route,currentStudy,weeklySnapshot};
 }

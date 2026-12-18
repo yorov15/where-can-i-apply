@@ -10,7 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = """() => {
-  const RealDate=Date, fixed=RealDate.parse('2026-12-18T18:00:00Z');
+  const RealDate=Date, fixed=RealDate.parse('2026-12-19T12:00:00Z');
   function FixedDate(...args) {
     return new.target ? Reflect.construct(RealDate,args.length?args:[fixed],new.target) : new RealDate(fixed).toString();
   }
@@ -21,7 +21,7 @@ FIXTURE = """() => {
   if (localStorage.getItem('packet-test')) return;
   localStorage.setItem('packet-test','1');
   localStorage.setItem('eligibility-profile', JSON.stringify({
-    citizenship:'TJ',schoolCountry:'TJ',schoolYears:11,graduationYear:2027}));
+    citizenship:'TJ',schoolCountry:'TJ',schoolYears:11,graduationYear:2027,priorityCountries:['JP','KG']}));
   localStorage.setItem('eligibility-route', JSON.stringify({
     version:2,goals:['tohoku-gateway-college','auca'],done:{},hoursPerWeek:4}));
 }"""
@@ -91,7 +91,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as ser
                 assert len(packets) == 4 and all(r['end'] <= first[0]['at'] for r in packets), packets
                 assert len({r['name'] for r in packets}) == 4, packets
             page.get_by_role('link', name='Программы', exact=True).click()
-            expect(page.locator('#answer')).to_be_visible()
+            expect(page.locator('#answer .card').first).to_be_visible()
+            page.goto(base + '/#me/profile')
+            expect(page.locator('#profile-box')).to_be_visible()
+            expect(page.locator('#profile-box')).to_have_js_property('inert', False)
+            expect(page.locator('#profile-box')).to_have_js_property('open', True)
+            assert page.locator('[name=priorityCountry]').evaluate_all('(items) => items.map(item => item.value)') == ['JP', 'KG']
             assert not errors, errors
             ctx.close()
         ctx = browser.new_context(service_workers='block')
@@ -103,6 +108,32 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as ser
         expect(page.locator('#today [data-current-week]')).to_be_visible()
         assert not page.evaluate('window.firstPacketPaint')
         assert page.locator('.today-now-title').text_content()
+        expected = page.locator('[data-current-week] [data-week-task]').evaluate_all(
+            '(rows) => rows.map(row => row.dataset.weekTask)')
+        assert expected
+        ctx.close()
+
+        # Контроль: вся интерактивная Неделя на том же состоянии работает до
+        # любых ответов каталога. Совпадают id, отметка переживает перезапуск.
+        ctx = browser.new_context(service_workers='block')
+        ctx.add_init_script(f'({FIXTURE})()')
+        ctx.add_init_script(f'({OBSERVE})()')
+        page = ctx.new_page()
+        page.route('**/data/index.json', lambda route: route.abort())
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(base + '/#today', wait_until='commit')
+        expect(page.locator('#today [data-current-week]')).to_be_visible()
+        rows = page.locator('[data-current-week] [data-week-task]')
+        assert rows.evaluate_all('(rows) => rows.map(row => row.dataset.weekTask)') == expected
+        first = rows.first.locator('input[type=checkbox]')
+        first.check()
+        expect(first).to_be_checked()
+        local = page.evaluate("JSON.parse(localStorage.getItem('eligibility-route'))")
+        assert any(task['done'] for week in local['weekPlan'].values() for task in week)
+        page.reload(wait_until='commit')
+        expect(page.locator('[data-current-week] input[type=checkbox]:checked').first).to_be_visible()
+        assert not errors, errors
         ctx.close()
         browser.close()
 print('Обычный и повторный вход: дело до каталога в четырёх раскладках; переход в каталог; отказ пакета не ломает Неделю.')

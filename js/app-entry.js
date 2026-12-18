@@ -12,8 +12,8 @@ const stillGuestWeek = () => {
       && localStorage.getItem('eligibility-route') === boot.route;
   } catch { return false; }
 };
-const fullApp = () => {
-  boot?.legacyData();
+const fullApp = seeded => {
+  if (!seeded) boot?.legacyData();
   const preloads = document.getElementById('app-module-preloads');
   if (preloads && !preloads.dataset.active) {
     preloads.dataset.active = 'true';
@@ -26,14 +26,8 @@ const fullApp = () => {
   document.head.append(insight);
   return main;
 };
-const afterPaint = () => new Promise(resolve => {
-  // В скрытой вкладке rAF не придёт; не блокируем обычное приложение.
-  if (document.hidden) { resolve(); return; }
-  const timer = setTimeout(resolve, 250);
-  requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(timer); resolve(); }));
-});
-
 async function start() {
+  let seeded = false;
   if (boot && stillGuestWeek()) {
     const controller = boot.packetController ?? new AbortController();
     const result = Promise.all([
@@ -48,18 +42,18 @@ async function start() {
         new Promise(resolve=>{ timer=setTimeout(()=>resolve([]),2200); }),
       ]);
       if (packets && account?.user === null && typeof account.enabled === 'boolean' && stillGuestWeek()) {
-        const seed = view.firstWeek(packets, boot.ids);
+        const seed = view.firstWeek(packets, boot.ids, Date.now(), boot.timeZone);
         if (seed && stillGuestWeek()) {
           view.paintFirstWeek(seed);
-          globalThis.__nerioWeekSeed = { ...seed, packets, matches:stillGuestWeek };
-          await afterPaint();
+          globalThis.__nerioWeekSeed = { ...seed, packets, guestEnabled:account.enabled, matches:stillGuestWeek };
+          seeded = true;
         }
       }
     } catch { /* Недоступный пакет не мешает полному приложению. */ }
     finally { clearTimeout(timer); controller.abort(); }
   }
   boot?.packetController?.abort();
-  return fullApp();
+  return fullApp(seeded);
 }
 
 start().catch(() => {

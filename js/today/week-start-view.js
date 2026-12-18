@@ -2,29 +2,30 @@ import { localDay } from '../lib/dates.js';
 import { withDeadlineTiming } from '../lib/deadline.js';
 import { formatDate, planStepTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { planTaskLabel } from '../lib/goal-status.js';
+import { isSent, planTaskLabel, statusOf } from '../lib/goal-status.js';
 import { loadProfile } from '../profile/profile.js';
-import { exportState, loadRouteState, reconcileProgress } from '../route/route-state.js';
+import { exportState, loadRouteState, reconcileProgress } from '../route/route-state-core.js';
 import { buildWeek } from './week-kernel.js';
 import { weekHeading } from './week-heading.js';
 import { weekTaskWhy } from './week-why.js';
 
-export function firstWeek(packets, ids, now = Date.now()) {
+export function firstWeek(packets, ids, now = Date.now(), warmZone) {
   const profile = loadProfile(localStorage);
   const saved = loadRouteState(localStorage);
-  if (saved.goals.join(',') !== ids.join(',') || saved.migrationNotice) return null;
+  if (saved.goals.join(',') !== ids.join(',') || saved.migrationNotice
+    || saved.goals.some(id => isSent(statusOf(saved,id).status))) return null;
   const today = localDay(now);
-  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const timeZone = warmZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const programs = withDeadlineTiming(packets.programs,{now,timeZone});
   const prepared = new Map(packets.route.prepared.map(entry=>[entry.id,entry]));
   const contexts = programs.map(program=>({program,prepared:prepared.get(program.id)??null,
     page:packets.details[program.id],conditions:packets.conditions[program.id]}));
   const state = saved.studyStarted ? saved : {...saved,studyStarted:today};
   const result = buildWeek({contexts,profile,today,programs,state,pages:packets.details,
-    conditions:packets.conditions,tracks:packets.tracks,documents:packets.documents,essaySpecs:packets.essays});
+    conditions:packets.conditions,tracks:packets.tracks,documents:packets.documents,essaySpecs:packets.essays,cataloguePending:true});
   // Старые отметки нормализует полный загрузчик. Не показываем до этого
   // дело, которое уже выполнено, даже если пакет содержит подходящую цель.
-  if (exportState(reconcileProgress(state,result.route.steps)) !== exportState(state)) return null;
+  if (Object.keys(state.done).length && exportState(reconcileProgress(state,result.route.steps)) !== exportState(state)) return null;
   const task = result.weeklySnapshot.week.tasks.find(item=>!item.done);
   // У работы, оффера и приватных задач свои обязательные формы и подписи.
   // Не заменяем их упрощённой версией.
@@ -84,6 +85,7 @@ export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,t
   cols.append(main,el('div','home-side'));
   const body = document.getElementById('today-body');
   body.dataset.stage = 'plan';
+  globalThis.__nerioWeekPreview?.hydrate(head,card);
   body.replaceChildren(head,cols);
   document.documentElement.removeAttribute('data-week-preview-layout');
   document.documentElement.removeAttribute('data-home');

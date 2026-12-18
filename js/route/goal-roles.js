@@ -166,7 +166,7 @@ function optionalPlanIssue(goal, risks, notices) {
   return null;
 }
 
-export function goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices, routeState, requireLivingCoverage }) {
+export function goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices, routeState, requireLivingCoverage, cataloguePending = false }) {
   const ready = [];
   for (const goal of goals) {
     if (goal.sent) {
@@ -236,6 +236,8 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
     alreadyChosen.reason += ' Это отдельная программа, а не второй путь в ту же заявку.';
     return null;
   }
+
+  if (cataloguePending) return { status:'pending', reason:'Проверяю независимые варианты в каталоге.' };
 
   const selected = new Set([...goals.map(goal => goal.id), ...(routeState?.goals ?? [])]);
   const candidate = programs.filter(program => !selected.has(program.id) && !isSent(statusOf(routeState,program.id).status))

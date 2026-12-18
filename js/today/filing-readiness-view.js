@@ -1,5 +1,5 @@
 import { formatDate, formatDue, plural } from '../lib/format.js';
-import { countLine, RECOMMENDER_STATUSES } from '../application/recommenders.js';
+import { countLine, RECOMMENDER_STATUSES } from '../application/recommenders-plan.js';
 import { readinessProgress, READINESS_NOTE_LIMIT } from '../route/filing-readiness.js';
 
 const el = (tag, cls, text) => {

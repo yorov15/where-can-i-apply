@@ -1,7 +1,11 @@
-function hash(text) {
+export function taskHash(text) {
   let h = 5381;
-  for (const ch of text) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;
+  for (let index = 0; index < text.length; index += 1) {
+    const code = text.codePointAt(index);
+    h = ((h * 33) ^ code) >>> 0;
+    if (code >= 0x10000) index += 1;
+  }
   return h.toString(36);
 }
 
-export const taskKey = (id, text) => `${id}#${hash(text)}`;
+export const taskKey = (id, text) => `${id}#${taskHash(text)}`;

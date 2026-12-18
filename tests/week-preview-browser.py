@@ -75,7 +75,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         page.evaluate("dispatchEvent(new Event('focus'))")
         expect(page.locator('#today [data-current-week]')).to_have_attribute('data-current-week', '2026-W52')
         expect(parent).to_have_js_property('open', False)
-        expect(heading).not_to_be_focused()
+        expect(first).to_have_count(0)  # Закрытая новая неделя ещё не строит строки.
         print('PASS: поздние подробности сохраняют раскрытие и фокус, новая неделя их сбрасывает')
     finally:
         release.set()

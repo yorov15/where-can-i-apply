@@ -1,5 +1,5 @@
 import { mondayOf,weekKey } from '../exams/study-plan.js';
-import { importState,exportState } from '../route/route-state.js';
+import { importState,exportState } from '../route/route-state-core.js';
 import { nextPortfolioTasks } from '../portfolio/portfolio-state.js';
 import { buildPersonalPlan } from '../route/personal-plan-core.js';
 import { rememberPlanDeadlines } from '../route/plan-history.js';

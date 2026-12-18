@@ -74,7 +74,7 @@ test('выбор программы: только открытые, сроки �
 });
 
 test('заготовка Главной рисуется до модулей: ключи и адреса те же', () => {
-  const early = read('js/early.js');
+  const early = read('index.html').match(/<script id="early-data">([\s\S]*?)<\/script>/)[1];
   const paint = read('js/home-early.js');
   const html = read('index.html');
   for (const text of ['data/index.json', 'data/route.json', 'data/conditions/', '/api/account?do=status']) assert.ok(early.includes(text), text);
@@ -82,7 +82,7 @@ test('заготовка Главной рисуется до модулей: к
   assert.ok(html.indexOf('src="js/home-early.js"') > html.indexOf('id="today-body"'));
   // Скрипты, которых ждёт разбор страницы, идут раньше сотни модулей: иначе первый экран ждёт их все.
   const modules = html.indexOf('rel="modulepreload"');
-  for (const part of ['src="js/early.js"', 'src="js/theme.js"', 'rel="preload" href="js/home-early.js"']) assert.ok(html.indexOf(part) > 0 && html.indexOf(part) < modules, part);
+  for (const part of ['id="early-data"', 'src="js/theme.js"', 'rel="preload" href="js/home-early.js"']) assert.ok(html.indexOf(part) > 0 && html.indexOf(part) < modules, part);
   assert.doesNotMatch(paint, /innerHTML/);
   assert.match(paint, /account\.user !== null/);
   assert.match(paint, /shot\.state === state\(\)/);

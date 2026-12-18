@@ -7,8 +7,6 @@ import { applicationActions } from '../application/application-plan.js';
 import { essayCourseStages, essayOutline, essayRequirement, essayScope } from '../application/essay-plan.js';
 import { askByDate, leadWeeksOf, recommendationCourse } from '../application/recommenders-plan.js';
 import { getInterviewTrack, interviewCourse } from '../application/interview-plan.js';
-import { afterSubmissionActions } from '../application/after-submission.js';
-import { visaGuide } from '../application/visa-guides.js';
 import { evaluate } from '../catalog/verdict.js';
 import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
@@ -216,7 +214,7 @@ function checkpoint(goal, tasks, today) {
 }
 
 export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, routeState, weekly, study, programs = [],
-  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {}, examTracks = {}, essaySpecs = {}, requireLivingCoverage = false, summaries = null }) {
+  today, budgetUsd = routeState?.planBudgetUsd ?? null, conditions = {}, pages = {}, examPlans = {}, examTracks = {}, essaySpecs = {}, requireLivingCoverage = false, cataloguePending = false, afterSubmission = () => [] }) {
   const goals = identifyGoals({ route, programs, profile, today, routeState, budgetUsd, conditions, pages });
   const active = goals.filter(({ sent, blocked }) => !sent && !blocked);
   const byId = new Map(goals.map((goal) => [goal.id, goal]));
@@ -256,7 +254,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     warnings.push({ code: 'budget-plan-over', text: 'Известные взносы вместе превышают твой бюджет. Сравни цели прежде, чем платить.' });
     knownFees.forEach(({ id }) => applyWarnings.add(id));
   }
-  const after = afterSubmissionActions({ state: routeState, goals, profile, today, visaGuide });
+  const after = afterSubmission({ state: routeState, goals, profile, today });
   function addAfterAction(candidate, dueOn, buffer) {
     const before = dueOn ? pickLater(today, shift(dueOn, -buffer)) : null;
     const noSchoolTime = before && before < current.end && current.schoolWeek
@@ -353,7 +351,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
   const choicesFor = (ids) => [...choiceTasks.values()].filter(({ goalIds }) => ids.some((id) => goalIds.includes(id)));
 
-  const backup = goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices:warnings, routeState, requireLivingCoverage:requireLivingCoverage === true });
+  const backup = goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices:warnings, routeState, requireLivingCoverage:requireLivingCoverage === true, cataloguePending });
   const filing = [...goals].sort((a, b) => compareDate(a.deadline.confidence === 'confirmed' && !a.blocked && !a.sent ? a.deadline.closes : null,
     b.deadline.confidence === 'confirmed' && !b.blocked && !b.sent ? b.deadline.closes : null));
   const nextActions = [];
@@ -881,24 +879,29 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const next = allTasks.find((task) => !task.done && task.courseId === course.id);
     course.checkpointId = next?.taskId ?? null;
   }
-  const moneyExams = summaries ? route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step)
-    && !examPlans[step.id]?.certifiedTargetMet).flatMap(step => {
-    const needed = active.filter(goal => needsTaskForGoal(step, goal.id)
-      && filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]));
-    if (!needed.length) return [];
-    const choice = (step.candidates?.length ?? 0) > 1 && !examPlans[step.id]?.booked;
-    const labels = choice ? step.candidates.map(code => code === 'TOEFL_IBT_2026' || code === 'TOEFL_IBT' ? 'TOEFL iBT' : code)
-      : [examTracks[step.track]?.name ?? step.target?.test ?? step.title];
-    return [{ id: step.id, goalIds: needed.map(goal => goal.id),
-      labels: [...new Set(labels)], track: step.track, choice, booked: examPlans[step.id]?.booked,
-      conditional: needed.every(goal => filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]) === 'certificate-if-needed') }];
-  }) : [];
-  const moneyCourse = summaries?.money({ goals: active, conditions, pages, exams: moneyExams, examTracks,
-    today, budgetUsd, backup });
-  if (moneyCourse) courses.set(moneyCourse.id, moneyCourse);
+  // Расходы и разбор пропущенного берут тот же расчёт. Не повторяем
+  // расписание при подключении полной оболочки Недели.
+  function completePlan({money, recovery}) {
+    const moneyExams = route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step)
+      && !examPlans[step.id]?.certifiedTargetMet).flatMap(step => {
+      const needed = active.filter(goal => needsTaskForGoal(step, goal.id)
+        && filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]));
+      if (!needed.length) return [];
+      const choice = (step.candidates?.length ?? 0) > 1 && !examPlans[step.id]?.booked;
+      const labels = choice ? step.candidates.map(code => code === 'TOEFL_IBT_2026' || code === 'TOEFL_IBT' ? 'TOEFL iBT' : code)
+        : [examTracks[step.track]?.name ?? step.target?.test ?? step.title];
+      return [{ id: step.id, goalIds: needed.map(goal => goal.id),
+        labels: [...new Set(labels)], track: step.track, choice, booked: examPlans[step.id]?.booked,
+        conditional: needed.every(goal => filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]) === 'certificate-if-needed') }];
+    });
+    const moneyCourse = money({ goals: active, conditions, pages, exams: moneyExams, examTracks,
+      today, budgetUsd, backup });
+    const catchup = recovery({ history, goals, weeks, routeState, routeSteps: route.steps, warnings, backup, today });
+    return { courses: [...courses.values(), ...(moneyCourse ? [moneyCourse] : [])], recovery: catchup };
+  }
   const week = current;
   week.capacity = capacityForPlan(weeks, refused, byId, pages);
   const readiness = readinessSchedule({ goals, today, routeState, conditions, pages });
-  const recovery = summaries?.recovery({ history, goals, weeks, routeState, routeSteps: route.steps, warnings, backup, today }) ?? null;
-  return { today, week, weeks, goals: plannedGoals, courses: [...courses.values()], warnings, backup, recovery, readiness, facts: plainFacts(goals) };
+  const plan = { today, week, weeks, goals: plannedGoals, courses: [...courses.values()], warnings, backup, recovery: null, readiness, facts: plainFacts(goals) };
+  return Object.defineProperty(plan, 'completePlan', { value: completePlan });
 }

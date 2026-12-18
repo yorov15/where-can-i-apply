@@ -127,6 +127,21 @@ export function paintProblems(root) {
   return problems;
 }
 
+
+// Ответы о приоритетах нужны маршруту даже до загрузки кнопок анкеты.
+function writePriority(root, field, name, values) {
+  const target = root.querySelector(field);
+  if (!target) return;
+  for (const input of target.querySelectorAll(`input[type="hidden"][name="${name}"]`)) input.remove();
+  for (const value of new Set(values ?? [])) {
+    const input = root.ownerDocument.createElement('input');
+    input.type = 'hidden';
+    input.name = name;
+    input.value = value;
+    target.append(input);
+  }
+}
+
 export function writeForm(root, profile) {
   const f = root.elements;
 
@@ -137,6 +152,8 @@ export function writeForm(root, profile) {
   f.birthDate.value = profile.birthDate ?? '';
   f.gpaValue.value = profile.gpa?.value ?? '';
   f.gpaScale.value = profile.gpa?.scale ?? 'TJ_5';
+  writePriority(root, '#priority-countries', 'priorityCountry', profile.priorityCountries);
+  writePriority(root, '#priority-majors', 'priorityMajor', profile.priorityMajors);
 
   for (const t of [...LANG_TESTS, ...EXAM_TESTS]) {
     const got = [...(profile.languageTests ?? []), ...(profile.exams ?? [])].find((x) => x.test === t);

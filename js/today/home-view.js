@@ -2,11 +2,10 @@
 // где я и что дальше. Что показать, решает home.js; здесь только разметка.
 import { formatDate, formatDue, dateTile, daysBetween, plural } from '../lib/format.js';
 import { shiftSchoolDay } from '../route/school-week.js';
-import { WEEK_HOURS } from '../route/route-state.js';
+import { WEEK_HOURS } from '../route/route-state-core.js';
 import { planTaskLabel } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderOfferActions } from '../application/offer-actions-view.js';
-import { renderRecommenderToday } from '../application/recommenders-view.js';
 import { neroLink } from '../nero/week-view.js';
 import { planCopyHints } from '../nero/personal-copy.js';
 import { howBlock } from '../route/step-help-view.js';
@@ -80,6 +79,20 @@ function rows(title, items, all = null) {
   list.append(...items);
   box.append(line, list);
   return box;
+}
+
+let recommendationView;
+let recommendationRequest;
+function recommendationPart(props) {
+  // У большинства ещё нет сохранённых рекомендателей. Формы, тексты
+  // писем и памятки не нужны, чтобы открыть список дел.
+  if (!props.routeState.recommenders?.people?.length) return null;
+  if (recommendationView) return recommendationView.renderRecommenderToday(props);
+  recommendationRequest ??= import('../application/recommenders-view.js').then(module => {
+    recommendationView = module;
+    if (!document.getElementById('today').hidden) props.handlers.onRedraw?.();
+  }, () => { recommendationRequest = null; });
+  return null;
 }
 
 function skeleton() {
@@ -180,33 +193,38 @@ function upcomingWeeks(plan, props, previous) {
   const heading = el('summary', null, 'Следующие недели');
   let restoreFocus = previous?.firstElementChild === active ? heading : null;
   box.append(heading, el('p', 'route-detail', 'План обновляется раз в неделю. Точные сроки проверь на сайте вуза.'));
-  for (const week of weeks) {
-    const prior = before.get(week.start);
-    const item = el('details', 'route-more');
-    item.dataset.weekStart = week.start;
-    item.open = prior?.open ?? false;
-    const label = el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.minutes} мин`);
-    if (prior?.firstElementChild === active) restoreFocus = label;
-    item.append(label);
-    const tasks = el('ul', 'route-gaps');
-    for (const task of week.tasks) {
-      const due = privateDueText(task.dueOn, props.today, task.done, task.checkpointKind);
-      tasks.append(el('li', null, `${weekTaskTitle(task, props)} · ${task.minutes} мин${due ? ` · ${due}` : ''}`));
+  const expand = () => {
+    if (box.querySelector('details')) return;
+    for (const week of weeks) {
+      const prior = before.get(week.start);
+      const item = el('details', 'route-more');
+      item.dataset.weekStart = week.start;
+      item.open = prior?.open ?? false;
+      const label = el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.minutes} мин`);
+      if (prior?.firstElementChild === active) restoreFocus = label;
+      item.append(label);
+      const tasks = el('ul', 'route-gaps');
+      for (const task of week.tasks) {
+        const due = privateDueText(task.dueOn, props.today, task.done, task.checkpointKind);
+        tasks.append(el('li', null, `${weekTaskTitle(task, props)} · ${task.minutes} мин${due ? ` · ${due}` : ''}`));
+      }
+      if (week.tasks.length) {
+        // Не вычисляем причины для закрытых недель на пути первого дела.
+        const explain = () => {
+          if (!item.open) return;
+          week.tasks.forEach((task, index) => appendWeekWhy(tasks.children[index], task, props, week));
+          item.removeEventListener('toggle', explain);
+        };
+        if (item.open) explain();
+        else item.addEventListener('toggle', explain);
+      }
+      item.append(week.tasks.length ? tasks : el('p', 'route-detail', 'Пока нет запланированных дел.'));
+      box.append(item);
     }
-    if (week.tasks.length) {
-      // Не вычисляем причины для закрытых недель на пути первого дела.
-      const explain = () => {
-        if (!item.open) return;
-        week.tasks.forEach((task, index) => appendWeekWhy(tasks.children[index], task, props, week));
-        item.removeEventListener('toggle', explain);
-      };
-      if (item.open) explain();
-      else item.addEventListener('toggle', explain);
-    }
-    item.append(week.tasks.length ? tasks : el('p', 'route-detail', 'Пока нет запланированных дел.'));
-    box.append(item);
-  }
-  return { box, restoreFocus };
+  };
+  if (box.open) expand();
+  else box.addEventListener('toggle', () => { if (box.open) expand(); });
+  return { box, restoreFocus, expand };
 }
 
 function checkpoints(plan, props) {
@@ -245,6 +263,7 @@ function checkpoints(plan, props) {
   return box;
 }
 
+let courseHours;
 function courseList(plan, props) {
   if (!plan.courses.length) return null;
   const box = el('details', 'fold');
@@ -279,7 +298,8 @@ function courseList(plan, props) {
       line.append(a, document.createTextNode(` · ${source.access}`));
       return line;
     };
-    const asHours = (minutes) => `${(minutes / 60).toLocaleString('ru', { maximumFractionDigits: 2 })} ч`;
+    courseHours ??= new Intl.NumberFormat('ru', { maximumFractionDigits: 2 });
+    const asHours = (minutes) => `${courseHours.format(minutes / 60)} ч`;
     const modules = el('ol', 'route-gaps');
     const resources = new Map();
     for (const module of course.modules ?? []) {
@@ -303,6 +323,24 @@ function courseList(plan, props) {
     box.append(item);
   }
   return box;
+}
+
+// Каталог уточняет запасные варианты уже после первого показа. Не
+// закрываем раздел, который ученик успел открыть за это время.
+function keepCourseDetails(previous, next) {
+  if (!previous || !next) return null;
+  const summary = row => row.querySelector(':scope > summary');
+  const key = row => summary(row)?.textContent;
+  const before = new Map([previous, ...previous.querySelectorAll('details')]
+    .map(row => [key(row), row]));
+  let restore = null;
+  for (const row of [next, ...next.querySelectorAll('details')]) {
+    const old = before.get(key(row));
+    if (!old) continue;
+    row.open = old.open;
+    if (summary(old) === document.activeElement) restore = summary(row);
+  }
+  return restore;
 }
 
 function budgetPicker(routeState, handlers) {
@@ -447,6 +485,8 @@ function schoolWeekPicker(routeState, week, handlers) {
 function renderPlan(root, props, model = todayModel(props)) {
   const { handlers, route, routeState, today } = props;
   const personal = props.weekly?.personalPlan;
+  const previousCourses = root.querySelector('[data-plan-courses]');
+  let courseFocus;
   if (personal) props = { ...props, copyHints: planCopyHints(personal, props.personalCopy, { offline: globalThis.navigator?.onLine === false }).hints };
   const view = homePlan(model, { route, routeState, today });
   const main = el('div', 'home-main');
@@ -475,6 +515,7 @@ function renderPlan(root, props, model = todayModel(props)) {
   if (weeks) {
     const preview = button('Посмотреть следующую неделю', () => {
       weeks.box.open = true;
+      weeks.expand();
       const next = weeks.box.querySelector('details');
       next.open = true;
       const summary = next.querySelector('summary');
@@ -485,7 +526,7 @@ function renderPlan(root, props, model = todayModel(props)) {
     preview.dataset.nextWeekLink = '';
     main.append(preview);
   }
-  for (const part of [renderOfferActions(model.offerActions, props), renderRecommenderToday(props),
+  for (const part of [renderOfferActions(model.offerActions, props), recommendationPart(props),
     personal ? renderWeekRecovery(personal.recovery, handlers) : props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
   if (!personal && view.next.length) main.append(rows('Дальше', view.next.map((step) => dateRow({
     date: step.due ?? null, title: planTaskLabel(step), note: [step.kind === 'document' ? 'Документ' : '', stepFor(step)].filter(Boolean).join(' · ') || 'без срока', run: () => handlers.onOpenStep(step.id),
@@ -568,7 +609,9 @@ function renderPlan(root, props, model = todayModel(props)) {
       if (free) row.append(' ', link(warning.freeLabel, free));
       main.append(row);
     }
-    for (const part of [checkpoints(personal, props), courseList(personal, props), weeks?.box, renderFutureReadiness(personal.readiness, today), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
+    const courses = courseList(personal, props);
+    courseFocus = keepCourseDetails(previousCourses, courses);
+    for (const part of [checkpoints(personal, props), courses, weeks?.box, renderFutureReadiness(personal.readiness, today), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
       if (part) main.append(part);
     }
   }
@@ -594,9 +637,16 @@ function renderPlan(root, props, model = todayModel(props)) {
     }
     preview = { heading: [view.title, view.line], rows, side: model.goals.length > 0 };
   }
+  const earlyLink = document.activeElement?.closest('[data-week-first-paint] a')?.getAttribute('href');
   globalThis.__nerioWeekPreview?.hydrate(heading, card);
   root.replaceChildren(heading, cols, more, savedLine(props.account));
-  weeks?.restoreFocus?.focus({ preventScroll: true });
+  if (earlyLink) {
+    const nextCard = main.querySelector('.today-now');
+    const oldAction = Array.from(nextCard?.querySelectorAll('a') ?? []).find(link => link.getAttribute('href') === earlyLink);
+    const target = oldAction ?? nextCard?.querySelector('h3');
+    if (target && !oldAction) target.tabIndex = -1;
+    target?.focus({ preventScroll:true });
+  } else (weeks?.restoreFocus ?? courseFocus)?.focus({ preventScroll: true });
   return { ...view, preview };
 }
 

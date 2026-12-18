@@ -14,23 +14,13 @@ import { documentCourseStep, serviceTiming } from '../application/document-cours
 import { hasActionTitle, isTask, needsTaskForGoal } from '../lib/goal-status.js';
 
 export { isTask } from '../lib/goal-status.js';
-export { ROUTE_STATE_KEY, ROUTE_VERSION, loadRouteState, saveRouteState, setGoal, setGoals,
-  toggleStep, clearProgress, exportState, importState, isDone } from './route-state.js';
-import { isDone } from './route-state.js';
+import { isDone } from './route-state-core.js';
+import { taskHash as hash } from '../lib/task-key.js';
 const WEEK_MAX = 5;
 const SOON_DAYS = 30;
 const TEXT_MAX = 1200;
 const PHASES = ['tests', 'inquiry', 'docs', 'money', 'apply', 'after'];
 // ——— шаги ———
-
-// djb2 — тот же, что в js/catalog/plan.js: отметка привязана к тексту, а не к
-// номеру шага. Перепишут условия — старая галочка пропадёт, но не встанет
-// на чужое дело. Своя копия, потому что plan.js хеш не экспортирует.
-function hash(text) {
-  let h = 5381;
-  for (const ch of text) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;
-  return h.toString(36);
-}
 
 // Короткий заголовок из самого условия: первая часть до знака препинания,
 // а если её нет — начало до границы слова с «…». Раньше длинное условие

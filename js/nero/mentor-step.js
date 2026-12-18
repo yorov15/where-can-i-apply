@@ -4,7 +4,8 @@
 // школе и какие экзамены сданы («сдан» или «не сдан», без баллов). Имя, дата
 // рождения, баллы и анкета целиком не уходят. Ответ хранится на устройстве,
 // пока не поменяется сам шаг или то, что о нём ушло.
-export const STEP_KEY = 'nerio-mentor-step';
+export { STEP_KEY } from '../lib/nero-chat.js';
+import { STEP_KEY } from '../lib/nero-chat.js';
 export const STEP_PER_DAY = 8;
 export const STEP_ERRORS = {
   rate: 'На сегодня вопросы к Nero закончились. Завтра можно снова.',
