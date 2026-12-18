@@ -1,0 +1,86 @@
+{
+  "id": "siit-need-undergraduates",
+  "status": "published",
+  "name": {
+    "ru": "Институт Сириндхорн: помощь студентам с финансовыми трудностями",
+    "orig": "SIIT Scholarships for Students with Financial Needs"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Помощь предоставляется студентам SIIT: скидка 25% или 50% на обучение и учебные сборы. Это отдельный конкурс, не грант до зачисления и не кредит."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "SIIT undergraduate students both Thai and international students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "SIIT undergraduate students"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Часть стоимости и расходы на проживание остаются за студентом.",
+      "evidence": "50% and 25% waiving of education and tuition fees",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В отборе учитывают нуждаемость, поведение и успеваемость уже обучающегося студента.",
+      "evidence": "based on students' financial needs, conduct and academic record",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://cet.siit.tu.ac.th/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Институт Сириндхорн"
+    }
+  },
+  "source": {
+    "url": "https://cet.siit.tu.ac.th/scholarships",
+    "pages": [
+      {
+        "url": "https://cet.siit.tu.ac.th/scholarships",
+        "contentHash": "sha256:34e390fa33de7d6614841c1a4776a9595467f799d9d02d29a7e40f424be4a680"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e08bc6f7ec94b50406e06c7679c4762d666dbb402a4859475058b0182e3b96c9",
+    "schoolYears": "sha256:e08bc6f7ec94b50406e06c7679c4762d666dbb402a4859475058b0182e3b96c9",
+    "age": "sha256:e08bc6f7ec94b50406e06c7679c4762d666dbb402a4859475058b0182e3b96c9",
+    "gpa": "sha256:e08bc6f7ec94b50406e06c7679c4762d666dbb402a4859475058b0182e3b96c9",
+    "language": "sha256:e08bc6f7ec94b50406e06c7679c4762d666dbb402a4859475058b0182e3b96c9"
+  }
+}

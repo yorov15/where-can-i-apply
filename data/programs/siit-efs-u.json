@@ -1,0 +1,93 @@
+{
+  "id": "siit-efs-u",
+  "status": "published",
+  "name": {
+    "ru": "Институт Сириндхорн: конкурс EFS-U для иностранцев",
+    "orig": "Sirindhorn International Institute of Technology: EFS-U"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В первом туре 2026 EFS-U предлагал 100%, 50% или 25% платы за обучение и учебную поддержку. Это отдельная программа SIIT, не конкурс университета TISR. Новый набор не подтверждён."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "TH"
+      ],
+      "evidence": "Non-Thai nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Earn a high school diploma"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Доля стипендии зависела от результата отбора. Покрытие 100% не гарантировали.",
+      "evidence": "waiving 100% of SIIT tuition and educational support fees",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Конкурс на январь 2027 закрылся 23 сентября 2026; для осени жди новое объявление.",
+      "evidence": "14 - 23 September 2026 Application Period for Semester 2/2026",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-09-14",
+    "closes": "2026-09-23",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admissions.siit.tu.ac.th/wp-content/uploads/2026/02/EFS-U_1_2026.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Институт Сириндхорн"
+    }
+  },
+  "source": {
+    "url": "https://admissions.siit.tu.ac.th/wp-content/uploads/2026/02/EFS-U_1_2026.pdf",
+    "pages": [
+      {
+        "url": "https://admissions.siit.tu.ac.th/wp-content/uploads/2026/02/EFS-U_1_2026.pdf",
+        "contentHash": "sha256:b4a6af297882ea375a608848a09ca4b002f771b8baf97f1d9ac83eedc3f4ec25"
+      },
+      {
+        "url": "https://admissions.siit.tu.ac.th/wp-content/uploads/2026/10/Interview-Announcement-of-EFS-U-2_2026.pdf",
+        "contentHash": "sha256:aa8ce84bd4208b0849f0668770abc407bebd347cb0d45379029879626e0cd6dc"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a15dbb33b1c4ba2f516455652b90bbeb7cd98e103debc0a4f6c3f3f19b24958f",
+    "schoolYears": "sha256:a15dbb33b1c4ba2f516455652b90bbeb7cd98e103debc0a4f6c3f3f19b24958f",
+    "age": "sha256:a15dbb33b1c4ba2f516455652b90bbeb7cd98e103debc0a4f6c3f3f19b24958f",
+    "gpa": "sha256:a15dbb33b1c4ba2f516455652b90bbeb7cd98e103debc0a4f6c3f3f19b24958f",
+    "language": "sha256:a15dbb33b1c4ba2f516455652b90bbeb7cd98e103debc0a4f6c3f3f19b24958f"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "thammasat-tisr-international",
+  "status": "published",
+  "name": {
+    "ru": "Таммасат: международный конкурс TISR",
+    "orig": "Thammasat International Student Recruitment (TISR)"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Первый тур на 2027 закрылся 16 декабря 2026. Номинация даёт право участвовать в конкурсе, а не гарантированный грант. Предлагали 25%, 50% или всю плату за обучение; надбавка была только у одного варианта."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "TH"
+      ],
+      "evidence": "international applicants to study in undergraduate and postgraduate levels"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "undergraduate and post-graduate levels"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Высший пакет включал обучение и 7 500 бат в месяц.",
+      "evidence": "Waiver of tuition fees and monthly stipend of 7,500 Baht",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В первом туре разрешалось выбрать одну программу. Срок оплаты не был сроком подачи.",
+      "evidence": "The applicant is permitted to apply to only ONE program.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Срок первого тура указан отдельно; не считай его сроком дальнейших туров.",
+      "evidence": "Open for submission from 16 November - 16 December 2026",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-16",
+    "closes": "2026-12-16",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://oia.tu.ac.th/wp-content/uploads/2026/11/AnnouncementRd1_2027-1.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Таммасат"
+    }
+  },
+  "source": {
+    "url": "https://oia.tu.ac.th/wp-content/uploads/2026/11/AnnouncementRd1_2027-1.pdf",
+    "pages": [
+      {
+        "url": "https://oia.tu.ac.th/wp-content/uploads/2026/11/AnnouncementRd1_2027-1.pdf",
+        "contentHash": "sha256:4aad2ab97b15090554358c03edbff4755f271a80b6b4572feb06bc09b28383ab"
+      },
+      {
+        "url": "https://oia.tu.ac.th/categories-of-scholarships/",
+        "contentHash": "sha256:cced8223953f2af325c6109eb3ec892647de2de3c2217a3258af6c110ac3926d"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e6cc6b3955dec5a3c523aeffe38c4769159a4391e015822d559ce4fd9c0c616e",
+    "schoolYears": "sha256:e6cc6b3955dec5a3c523aeffe38c4769159a4391e015822d559ce4fd9c0c616e",
+    "age": "sha256:e6cc6b3955dec5a3c523aeffe38c4769159a4391e015822d559ce4fd9c0c616e",
+    "gpa": "sha256:e6cc6b3955dec5a3c523aeffe38c4769159a4391e015822d559ce4fd9c0c616e",
+    "language": "sha256:e6cc6b3955dec5a3c523aeffe38c4769159a4391e015822d559ce4fd9c0c616e"
+  }
+}

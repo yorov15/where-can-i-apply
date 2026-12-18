@@ -1,0 +1,106 @@
+{
+  "id": "taibah-external",
+  "status": "published",
+  "name": {
+    "ru": "Университет Тайба: внешний бакалаврский конкурс в Медине",
+    "orig": "Taibah University — external undergraduate scholarship"
+  },
+  "hostCountry": "SA",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Подтверждён внешний конкурс. Университет отдельно описывает платный медицинский путь; текущий список бесплатных мест и размер выплат не объявлены. Не выбирай Paid Study как бесплатную замену."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The applicant must not reside inside the Kingdom of Saudi Arabia.",
+      "note": "Внешний отбор для тех, кто живёт вне Саудовской Аравии; проверь список специальностей."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The high school diploma must not be older than five years",
+      "note": "Пять лет по условиям вуза; для точной даты отсчёта проверь ближайший набор."
+    },
+    "age": {
+      "min": 17,
+      "max": 24,
+      "evidence": "The applicant's age must be no less than 17 years and no more than 24 years for undergraduate studies."
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "На Study in Saudi найди Taibah University и проверь, что программа относится к внешнему полному гранту, а не к платному медицинскому пути.",
+      "evidence": "Additional Conditions for Paid External Scholarships:",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для внешнего бакалавриата вуз указывает возраст 17–24 года, проживание вне страны и аттестат не старше пяти лет.",
+      "evidence": "The high school diploma must not be older than five years The applicant must not have received another scholarship from any educational institution inside the Kingdom. The applicant must not reside inside the Kingdom of Saudi Arabia. The applicant's age must be no less than 17 years and no more than 24 years for undergraduate studies.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подготовь иностранный аттестат и заверенный перевод. Документы проверяют до выдачи студенческого номера.",
+      "evidence": "The applicant must hold a high school diploma or its equivalent from outside the Kingdom. Documents must be uploaded during electronic application with certified translation, and certificates and official documents must meet authentication requirements according to the applicable regulations.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Требования SAT, IELTS и административный сбор 250 SAR на этой странице относятся к платным медицинским программам; не переносим их на внешний грант.",
+      "evidence": "Additional Conditions for Paid External Scholarships: In addition to the general conditions, the following are required for paid external scholarships: Health and Medical Specializations. a. Obtaining a high school certificate or its equivalent with a grade not less than. (90%) b. Achieving a score of not less than (1350) in the SAT 1 test. c. Achieving a score of not less than (6) in the IELTS test or its equivalent. Demonstrating the financial ability to cover tuition and living expenses by providing a financial guarantee. Providing a valid medical insurance document for the visa holder and their dependents. Committing to pay tuition fees before the start of each semester. Paying the administrative fees before issuing the university number, which amounts to (250) riyals, excluding VAT.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.taibahu.edu.sa/en/admission-and-study/admission/international-student-admissions",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.taibahu.edu.sa/en/admission-and-study/admission/international-student-admissions",
+    "pages": [
+      {
+        "url": "https://www.taibahu.edu.sa/en/admission-and-study/admission/international-student-admissions",
+        "contentHash": "sha256:95a34bcf261d82f5306ed4a41537b7970a638fb3dab806823f1ddf8601415e3b"
+      },
+      {
+        "url": "https://www.moe.gov.sa/en/education/admission-and-registration/publicuniversitiesscholarships",
+        "contentHash": "sha256:e16a57771283b67e458492214e529154f379d157cbbcd06fe22b160e790a31fd"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a12f89af7e1216a713a0b8468e23401002bb0cc06ff345160fe6ea6099fdc665",
+    "schoolYears": "sha256:a12f89af7e1216a713a0b8468e23401002bb0cc06ff345160fe6ea6099fdc665",
+    "gpa": "sha256:a12f89af7e1216a713a0b8468e23401002bb0cc06ff345160fe6ea6099fdc665",
+    "language": "sha256:a12f89af7e1216a713a0b8468e23401002bb0cc06ff345160fe6ea6099fdc665"
+  }
+}

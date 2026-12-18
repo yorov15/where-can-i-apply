@@ -16,7 +16,7 @@
     "living": true,
     "travel": true,
     "note": {
-      "ru": "Освобождают от платы за обучение и всех сборов, дают авиабилет эконом-класса туда перед учёбой и обратно после, 500 брунейских долларов в месяц на личные расходы и 150 на питание, 600 в год на книги, место в общежитии вуза, страховку и до 500 брунейских долларов на отправку вещей домой"
+      "ru": "На 2027/28: освобождение от платы за учёбу, зачисление, экзамены, регистрацию и ориентацию, место в общежитии, выплаты и билеты на начало и конец учёбы. Медицинскую справку и страховку перед выездом оплачивает стипендиат; МИД рекомендует иметь деньги на первый месяц."
     }
   },
   "eligibility": {
@@ -25,28 +25,14 @@
       "deny": [
         "BN"
       ],
-      "evidence": "Bruneians, Brunei Permanent Residents and international students studying/who have studied in Brunei tertiary institutions are NOT eligible."
+      "evidence": "The Scholarship is intended primarily for international students"
     },
-    "schoolCountry": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-11",
-      "note": "страну школы объявление не ограничивает; не могут подать только те, кто учится или учился в вузах Брунея"
-    },
-    "schoolYears": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-11",
-      "note": "числа лет школы объявление не называет; требования к аттестату — у каждого вуза в описании программ"
-    },
+    "schoolCountry": null,
+    "schoolYears": null,
     "graduationYear": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-11",
-      "note": "года выпуска объявление не называет"
+      "notMeasured": true,
+      "evidence": "Academic Qualification Certificates including transcripts",
+      "note": "Министерство требует документы об образовании; окно года выпуска не указано. Требования вуза отдельно."
     },
     "age": {
       "max": 25,
@@ -54,201 +40,155 @@
         "relativeTo": "applicationYear",
         "monthDay": "07-01"
       },
-      "evidence": "Not exceed the age of 25, for Undergraduate and Diploma programmes, and the age of 35, for Postgraduate Master's Degree programmes, on the first day of July on the year when the course/programme starts."
+      "evidence": "Applicants must be 25 years of age or below for Undergraduate and Diploma programmes"
     },
-    "gpa": {
-      "definedBy": "institution",
-      "evidence": "Please read all information regarding the courses/programmes that you are applying thoroughly, before submitting your application form."
-    },
+    "gpa": null,
     "language": {
-      "anyOf": [
-        {
-          "test": "IELTS",
-          "min": 6.0
-        }
-      ],
-      "evidence": "an IELTS score of 6.0 or a TOEFL minimum score of 550"
+      "notMeasured": true,
+      "evidence": "An IELTS score of at least 6.0; or  A minimum TOEFL score of 550",
+      "note": "Кроме IELTS есть результаты школьных экзаменов и TOEFL без указанной шкалы. Сверь подтверждение; не считай IELTS единственным вариантом."
     }
   },
   "textConditions": [
     {
-      "ru": "Учиться можно в одном из пяти вузов Брунея: Universiti Brunei Darussalam (UBD), UNISSA, Universiti Teknologi Brunei (UTB), KUPU SB или Politeknik Brunei.",
-      "evidence": "Universiti Brunei Darussalam (UBD), Universiti Islam Sultan Sharif Ali (UNISSA), Universiti Teknologi Brunei (UTB), Kolej Universiti Perguruan Ugama Seri Begawan (KUPU SB) and Politeknik Brunei (PB)",
+      "kind": "steps",
+      "ru": "Подай заявку в системе МИД Брунея и отдельную заявку выбранному вузу. UBD использует портал UBD, UTB — Apply@UTB. У вузов свои требования и сроки.",
+      "evidence": "Applicants are required to submit their applications through the BDGS online application portal and apply separately to their chosen university or higher education institution.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Заявка BDGS на 2027/28: с 15 декабря 2026 до 15 февраля 2027, 23:59 по Брунею.",
+      "evidence": "The closing date to submit applications for the Scholarship is Monday, 15 February 2027@23:59",
+      "field": null
+    },
+    {
+      "kind": "note",
       "field": null,
-      "kind": "note"
+      "ru": "Время закрытия указано по Брунею (UTC+08:00).",
+      "evidence": "For the 2027/2028 academic year, the BDGS application period is from 15 December 2026 to 15 February 2027 (Brunei Darussalam Time)."
     },
     {
-      "ru": "Стипендия — для тех, кто едет учиться в Бруней впервые. Не могут подать граждане и постоянные жители Брунея, а также те, кто уже учится или учился в вузе Брунея.",
-      "evidence": "Bruneians, Brunei Permanent Residents and international students studying/who have studied in Brunei tertiary institutions are NOT eligible.",
-      "field": "citizenship",
-      "kind": "must"
+      "kind": "note",
+      "ru": "В списке шесть учебных заведений, включая UBD, UTB и JPMC College of Health Sciences. Убедись, что выбранная степень предлагается в рамках BDGS.",
+      "evidence": "Universiti Brunei Darussalam (UBD)  Universiti Islam Sultan Sharif Ali (UNISSA)  Universiti Teknologi Brunei (UTB)  Kolej Universiti Perguruan Ugama Seri Begawan (KUPU SB)  Politeknik Brunei (PB)  JPMC College of Health Sciences (JCHS)",
+      "field": null
     },
     {
-      "ru": "На бакалавриат берут, если на 1 июля года начала учёбы тебе не больше 25.",
-      "evidence": "Not exceed the age of 25, for Undergraduate and Diploma programmes, and the age of 35, for Postgraduate Master's Degree programmes, on the first day of July on the year when the course/programme starts.",
-      "field": "age",
-      "kind": "note"
+      "kind": "note",
+      "ru": "В первую очередь это стипендия для тех, кто едет учиться в Бруней впервые. Постоянные резиденты Брунея не допускаются. Если уже учился в стране, проверь свой случай у МИД.",
+      "evidence": "The Scholarship is intended primarily for international students studying for the first time in Brunei Darussalam. Brunei Darussalam Permanent Residents are not eligible.",
+      "field": null
     },
     {
-      "ru": "Английский: IELTS от 6.0 или TOEFL от 550 — какую версию TOEFL имеют в виду, объявление не уточняет. Подходят и английский в O Level на Credit 6, и IGCSE на C. Заявки без нужного уровня отклоняют.",
-      "evidence": "Be proficient in English with a Credit 6 at GCE 'O' Level Examination",
-      "field": "language",
-      "kind": "must"
+      "kind": "must",
+      "ru": "К 1 июля 2027 для бакалавриата должно быть не более 25 лет.",
+      "evidence": "Applicants must be 25 years of age or below for Undergraduate and Diploma programmes",
+      "field": "age"
     },
     {
-      "ru": "Могут вызвать на собеседование и на письменный экзамен по английскому, малайскому или арабскому — смотря по программе.",
-      "evidence": "An applicant may be required to appear for an interview at such place(s) as may be determined by the institutions offering the programmes",
-      "field": null,
-      "kind": "must"
+      "kind": "must",
+      "ru": "Подтверди английский одним из вариантов: GCE O Level (Credit 6), IGCSE English as a Second Language (B), IELTS от 6,0 или TOEFL от 550. Тип TOEFL уточни. Для KUPU SB отдельно нужен зачёт по малайскому.",
+      "evidence": "A Credit 6 in English at the GCE 'O' Level Examination; or  A Grade B in IGCSE English as a Second Language; or  An IELTS score of at least 6.0; or  A minimum TOEFL score of 550; and  At least a Credit in Malay Language in the GCE 'O' Level Examination or its equivalent (For KUPUSB only)",
+      "field": "language"
     },
     {
-      "ru": "Требования к оценкам у каждого вуза свои — читай описание своей программы до подачи.",
-      "evidence": "Please read all information regarding the courses/programmes that you are applying thoroughly, before submitting your application form.",
-      "field": "gpa",
-      "kind": "note"
+      "kind": "steps",
+      "ru": "Укажи в заявке email рекомендателя. Не загружай письмо: при необходимости МИД сам даст референту инструкции.",
+      "evidence": "Applicants are only required to provide their referee's email address in the online application form. There is no need to upload or submit the recommendation letter themselves at the application stage.",
+      "field": null
     },
     {
-      "ru": "Документы: удостоверение личности, заверенные копии аттестата, оценок и грамот, заверенные копии свидетельства о рождении и паспорта, две рекомендации (формы C1 и C2). Всё, что не на английском, — с заверенным переводом на английский.",
-      "evidence": "Certified English translations of supporting documents must be submitted for documents that are not in English.",
-      "field": null,
-      "kind": "steps"
+      "kind": "steps",
+      "ru": "Подготовь заверенные копии паспорта или других допустимых документов, аттестата, оценок и подтверждения языка. Для документов не на английском приложи заверенные переводы.",
+      "evidence": "Certified true copies of Passport and/ or Birth Certificate/ National Identification Card/ Document.  Certified true copies of academic qualifications and other supporting documents (i.e., certificates, testimonials, transcripts).  Certified English translations of academic qualifications and supporting documents must be submitted for documents that are not in English.  Certified true copies of English Language Proficiency Certification.",
+      "field": null
     },
     {
-      "ru": "Подают через онлайн-форму BDGS на сайте МИД Брунея. Для UBD и UTB нужна ещё отдельная заявка на сайте самого вуза.",
-      "evidence": "Applicants applying to Universiti Brunei Darussalam (UBD) must also complete an online application through",
-      "field": null,
-      "kind": "steps"
+      "kind": "note",
+      "ru": "Вуз может назначить собеседование и письменный языковой экзамен.",
+      "evidence": "An applicant may be required to appear for an interview at such place(s) as may be determined by the institutions offering the programmes, and to sit a written examination to assess the applicant's proficiency in the English/ Malay/ Arabic Language (where applicable).",
+      "field": null
     },
     {
-      "ru": "Каждый месяц платят 500 брунейских долларов на личные расходы и 150 на питание, на книги — 600 в год.",
-      "evidence": "a monthly personal allowance of BND$500.00; a monthly meals allowance of BND$150.00; an annual book allowance of BND$600.00",
-      "field": null,
-      "kind": "money"
+      "kind": "money",
+      "ru": "BDGS покрывает обучение и перечисленные вузовские сборы. Но до поездки самому нужно оплатить страховку и получение медицинской справки; запланируй расходы на первый месяц.",
+      "evidence": "You are to furnish yourself with travel insurance coverage prior to your travel to Brunei at your own expense. iv. You are advised to be financially covered to provide yourselves with living expenses in the first month of your arrival in Brunei.",
+      "field": null
     },
     {
-      "ru": "Совмещать с другой стипендией, грантом или кредитом без письменного разрешения МИД нельзя — иначе стипендию отзовут сразу.",
-      "evidence": "This scholarship may be terminated or revoked immediately should the scholarship recipient be found holding another scholarship, fellowship, grant or loan without prior written approval of the Ministry.",
-      "field": null,
-      "kind": "must"
+      "kind": "note",
+      "ru": "По итогам конкурса ориентир — 1 июня 2027 или позже. Это предварительный срок, не крайний срок подачи.",
+      "evidence": "Both successful and unsuccessful applicants will be notified tentatively on or after 1 June 2027.",
+      "field": null
     },
     {
-      "ru": "Работать за деньги во время учёбы нельзя.",
-      "evidence": "A scholarship recipient is not permitted to undertake any paid employment",
-      "field": null,
-      "kind": "must"
-    },
-    {
-      "ru": "Семью брать не советуют: доплат на супруга и детей нет, и жильё им не дают.",
-      "evidence": "No marriage allowance nor child allowance is payable to the scholarship recipient",
-      "field": null,
-      "kind": "money"
-    },
-    {
-      "ru": "Нужно уважать обычаи, культуру и официальную религию Брунея и не заниматься политикой.",
-      "evidence": "respect the customs, culture and official religion of Brunei Darussalam",
-      "field": null,
-      "kind": "must"
-    },
-    {
-      "ru": "После окончания учёбы нужно сразу уехать из Брунея.",
+      "kind": "note",
+      "ru": "После окончания программы нужно покинуть Бруней. Перед получением гранта ознакомься с полным договором.",
       "evidence": "Upon completion of the programme, the scholarship recipient will be required to leave Brunei Darussalam with immediate effect.",
-      "field": null,
-      "kind": "must"
+      "field": null
     },
     {
-      "ru": "Решение об отборе окончательное: споры и вопросы о нём не рассматривают.",
-      "evidence": "Any disputes or enquiries pertaining to the decision made will not be entertained.",
-      "field": null,
-      "kind": "note"
-    },
-    {
-      "ru": "Полные условия стипендии присылают только после одобрения; принимая её, подписываешь согласие с ними.",
-      "evidence": "The full listing of the terms and conditions of the scholarship will be provided to the applicant once the application is successful and a scholarship is offered.",
-      "field": null,
-      "kind": "note"
-    },
-    {
-      "ru": "На сессию 2026/2027 приём открылся 15 декабря 2025.",
-      "evidence": "for the academic session 2026 / 2027 will open on 15 December 2025",
-      "field": null,
-      "kind": "steps"
-    },
-    {
-      "ru": "Закрылся он 15 февраля 2026. Объявления на 2027/2028 ещё нет, поэтому срок в карточке — по прошлому году и помечен неподтверждённым.",
-      "evidence": "The closing date for application of the Scholarship is 15 February 2026.",
-      "field": null,
-      "kind": "steps"
-    },
-    {
-      "ru": "Приложить к заявке удостоверение личности (identification card).",
-      "evidence": "Identification Cards",
-      "field": null,
       "kind": "documents",
-      "doc": "passport",
-      "docVariant": "brunei-bdgs-18",
-      "docTitle": "Подготовить подтверждение личности и гражданства"
-    },
-    {
-      "ru": "Приложить заверенные копии документов об образовании и других подтверждающих документов: сертификатов, характеристик, табелей (транскриптов).",
-      "evidence": "Certified true copies of academic qualifications and other supporting documents (i.e. certificates, testimonials, transcripts).",
-      "field": null,
-      "kind": "documents",
-      "doc": "diploma",
-      "docVariant": "brunei-bdgs-19",
-      "docTitle": "Подготовить заверенные документы об образовании"
-    },
-    {
-      "ru": "Если документы не на английском, приложить их заверенный перевод на английский.",
-      "evidence": "Certified English translations of supporting documents must be submitted for documents that are not in English.",
-      "field": null,
-      "kind": "documents",
+      "ru": "Для документов не на английском приложи заверенный перевод на английский.",
+      "evidence": "Certified English translations of academic qualifications and supporting documents must be submitted for documents that are not in English.",
       "doc": "translation",
-      "docVariant": "brunei-bdgs-20",
-      "docTitle": "Проверить, нужны ли переводы на английский"
-    },
-    {
-      "ru": "Приложить заверенные копии свидетельства о рождении и паспорта.",
-      "evidence": "Certified true copies of Birth Certificate and Passport.",
-      "field": null,
-      "kind": "documents",
-      "doc": "other-document",
-      "docVariant": "brunei-bdgs-21",
-      "docTitle": "Подготовить копии свидетельства о рождении и паспорта"
-    },
-    {
-      "ru": "Приложить рекомендации от поручителей по формам C1 и C2.",
-      "evidence": "References and recommendations from referees. ( C1 and C2 )",
-      "field": null,
-      "kind": "documents",
-      "doc": "recommendation",
-      "docVariant": "brunei-bdgs-22",
-      "docTitle": "Попросить рекомендательное письмо"
+      "docTitle": "Подготовить заверенные переводы на английский",
+      "field": null
     }
   ],
   "deadline": {
     "opens": "2026-12-15",
     "closes": "2027-02-15",
-    "recurring": "annual",
-    "confidence": "expected"
+    "recurring": null,
+    "confidence": "confirmed",
+    "closesAt": "2027-02-15T23:59:00+08:00",
+    "closesEvidence": "The closing date to submit applications for the Scholarship is Monday, 15 February 2027@23:59",
+    "closesSource": "https://grad.kau.ac.kr/upfile/2026/12/20261217100220-5435.pdf"
   },
-  "applyUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+  "applyUrl": "https://apps.katalyst.gov.bn/mfa/BDGS-V3/loginApplicant",
   "coversInstitutions": {
     "kind": "list",
-    "approxCount": 5,
+    "approxCount": 6,
     "note": {
       "ru": "Пять вузов Брунея: UBD, UNISSA, UTB, KUPU SB и Politeknik Brunei; вуз и программу выбираешь в заявке"
     }
   },
   "source": {
-    "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-    "lastVerified": "2026-12-16",
+    "url": "https://www.mfa.gov.bn/Pages/Scholarship.aspx",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
-        "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-        "contentHash": "sha256:9effa12dad8fa067ba496d655338872ee974b37a84b7d24fd5ba55260705b005"
+        "url": "https://www.mfa.gov.bn/Pages/Scholarship.aspx",
+        "contentHash": "sha256:c38e26677dcf6cf35a63ff975c9ca5027e754ce13b81e5df0449c85911ef8f06"
+      },
+      {
+        "url": "https://apps.katalyst.gov.bn/mfa/BDGS-V3/loginApplicant",
+        "contentHash": "sha256:74e21dd6136475b9a11677526418202a5e04a5b788aa21f2aa8a33eb8fb8b327"
+      },
+      {
+        "url": "https://grad.kau.ac.kr/upfile/2026/12/20261217100220-5435.pdf",
+        "contentHash": "sha256:04cc8391ef75bb135f43f228898146885f95a7aab481a5a470aeaf228aa06059"
+      },
+      {
+        "url": "https://ubd.edu.bn/undergraduate-fees-funding/",
+        "contentHash": "sha256:b7ee7df33395120b98f7daee2e58ea7246f232b1c79f193b3bb7e44fbf5e96b8"
+      },
+      {
+        "url": "https://apply.ubd.edu.bn/orbeon/uis-welcome/",
+        "contentHash": "sha256:fcf8a9c9c2e304e7062c5f4e4dd75126a670c8099950922083faa7735378a244"
+      },
+      {
+        "url": "https://utb.edu.bn/external-and-industry-relations-eir/corporate-communications-office-cco/frequently-asked-questions/",
+        "contentHash": "sha256:a3824789a27414767468acd5d5e8f4657c3e1a848db2b24d53a82d26e166599d"
       }
     ]
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:9cca17d33f70652ade6596f1c99e788fcfa2427e197100e236b3b5a78450d228",
+    "schoolYears": "sha256:9cca17d33f70652ade6596f1c99e788fcfa2427e197100e236b3b5a78450d228",
+    "gpa": "sha256:9cca17d33f70652ade6596f1c99e788fcfa2427e197100e236b3b5a78450d228"
   }
 }

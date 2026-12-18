@@ -1,0 +1,125 @@
+{
+  "id": "uniza-computer-design",
+  "status": "published",
+  "name": {
+    "ru": "Жилинский университет: компьютерное проектирование и моделирование",
+    "orig": "University of Žilina: Computer Design and Simulation"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Дневная программа на словацком в пределах нормативного срока: плата за обучение не взимается. Это не стипендия на проживание. Сбор за подачу и языковая подготовка отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Foreign students who study in the Slovak language do not have to pay the tuition fee."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Applicants who do not actively speak Slovak or Czech are required to successfully complete their language training"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай дневную форму на словацком и проверь стандартный срок программы.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Если ты не владеешь словацким или чешским, пройди языковую подготовку. Занятия доступны в UNIZA.",
+      "evidence": "Applicants who do not actively speak Slovak or Czech are required to successfully complete their language training",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В правилах факультета ищи программу «Computer Design and Simulation».",
+      "evidence": "Computer Design and Simulation",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Факультет берёт 20 евро за заявку.",
+      "evidence": "Admission fee: Send € 20",
+      "field": null,
+      "fee": {
+        "amount": 20,
+        "currency": "EUR",
+        "evidence": "Admission fee: Send € 20"
+      }
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявку в основной набор бакалавриата до 31 марта 2027.",
+      "evidence": "until 31 March 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для каждого направления машиностроительного факультета подают отдельную заявку.",
+      "evidence": "it is necessary to submit individual application forms for each study programme separately",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SjF/SjF-BC-2027-2028-en.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SjF/SjF-BC-2027-2028-en.pdf",
+    "pages": [
+      {
+        "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SjF/SjF-BC-2027-2028-en.pdf",
+        "contentHash": "sha256:6e4a98db0323cecaa84c2412e98623492381eb4016775299633429dee4e5a8dd"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:b330fae3f811767c123be37cce33cbfaa82e7ed2eb65a02292f8b84d9d734692",
+    "age": "sha256:b330fae3f811767c123be37cce33cbfaa82e7ed2eb65a02292f8b84d9d734692",
+    "gpa": "sha256:b330fae3f811767c123be37cce33cbfaa82e7ed2eb65a02292f8b84d9d734692"
+  }
+}

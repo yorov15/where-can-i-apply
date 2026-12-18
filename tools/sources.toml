@@ -644,13 +644,15 @@ approvedAt = "2026-09-11"
 [brunei-bdgs]
 name = "Government of Brunei Darussalam Scholarship for Foreign Students (BDGS)"
 urls = [
-  "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+  "https://www.mfa.gov.bn/Pages/Scholarship.aspx",
+  "https://apps.katalyst.gov.bn/mfa/BDGS-V3/loginApplicant",
+  "https://grad.kau.ac.kr/upfile/2026/12/20261217100220-5435.pdf",
+  "https://ubd.edu.bn/undergraduate-fees-funding/",
+  "https://apply.ubd.edu.bn/orbeon/uis-welcome/",
+  "https://utb.edu.bn/external-and-industry-relations-eir/corporate-communications-office-cco/frequently-asked-questions/",
 ]
-# Наверху каждой страницы МИД — лента объявлений с датами, она меняется
-# с каждой новостью и к стипендии отношения не имеет.
-volatile = ['Announcement [\s\S]*?(?=online-bdgs Home)']
-approvedBy = "human"
-approvedAt = "2026-09-11"
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
 
 # Стипендия Правительства Словакии для граждан стран-партнёров помощи.
 # Домены vladnestipendia.sk (официальная платформа подачи) и minedu.sk
@@ -2393,7 +2395,7 @@ approvedAt = "2026-09-26"
 [vanderbilt-university]
 name = "Vanderbilt University (США): помощь иностранцам, need-aware"
 urls = [
-  "https://admissions.vanderbilt.edu/apply/international.php",
+  "https://admissions.vanderbilt.edu/apply",
   "https://admissions.vanderbilt.edu/affordability/international-costs-and-finances/",
   "https://www.vanderbilt.edu/financialaid/undergraduate/international/",
   "https://admissions.vanderbilt.edu/apply/first-year-process/",
@@ -8464,6 +8466,539 @@ urls = [
   "https://www.adsuteramo.it/archivio10_notizie-e-comunicati_0_493_12_9.html",
   "https://www.adsuteramo.it/moduli/downloadFile.php?file=oggetto_notizie/261951408400O__OBandoBorseStudio_2026_2027.pdf",
   "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[iccr-ayush-non-bimstec]
+name = "ICCR AYUSH Scholarship — Non-BIMSTEC undergraduate route"
+urls = [
+  "https://www.indianembassywarsaw.gov.in/page/ayush-scholarship-scheme-2026-2027/",
+  "https://www.a2ascholarships.iccr.gov.in/home/scheme",
+  "https://a2ascholarships.iccr.gov.in/home/register",
+  "https://a2ascholarships.iccr.gov.in/assets/site/docs/Policy_Guidelines.pdf",
+  "https://www.indiaingreece.gov.in/content/ICCR-AYUSH-Scholarshipa-2026-27.pdf",
+  "https://gov.uz/oz/mfa/news/view/212565",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[iccr-lata-mangeshkar-arts]
+name = "Lata Mangeshkar Dance & Music Scholarship Scheme (ICCR A1209)"
+urls = [
+  "https://www.a2ascholarships.iccr.gov.in/home/scheme",
+  "https://www.eoivilnius.gov.in/pdf/Updated%20ICCR%20Guidelines.doc-03-03-2026.pdf",
+  "https://a2ascholarships.iccr.gov.in/home/register",
+  "https://a2ascholarships.iccr.gov.in/assets/site/docs/Policy_Guidelines.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[princess-nourah-external]
+name = "Princess Nourah bint Abdulrahman University — International Undergraduate Scholarship"
+urls = [
+  "https://studyinsaudi.sa/en/Programs/Details/99779bc6-f26a-467b-affe-68197218c9ce",
+  "https://studyinsaudi.sa/en/Programs/Details/46393e75-0d32-422b-bc81-74b700d6b548",
+  "https://studyinsaudi.sa/en/Programs?degree=Bachelor&institutionId=4ae8117c-b2d9-4b52-a746-6aea83d38fb6&page=1&scholarshipType=full",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[king-saud-distinguished-computing]
+name = "King Saud University — Academically Distinguished Computing (external scholarship)"
+urls = [
+  "https://studyinsaudi.sa/en/Programs/Details/b0320f2e-a54f-420e-a1e9-e1855d6b819a",
+  "https://studyinsaudi.sa/en/Programs/Details/ce07f57d-b3be-4eb7-9f7b-d3619c568cda",
+  "https://dar.ksu.edu.sa/en/overseas",
+  "https://dar.ksu.edu.sa/ar/overseas",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[prince-mugrin-excellence]
+name = "University of Prince Mugrin — Excellence A scholarship"
+urls = [
+  "https://upm.edu.sa/en/scholarships",
+  "https://upm.edu.sa/en/international-students",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[imam-mohammad-external]
+name = "Imam Mohammad Ibn Saud Islamic University — external undergraduate scholarship"
+urls = [
+  "https://units.imamu.edu.sa/administrations/en/sustainable/Goals/NoPoverty/Pages/1-3-3.aspx",
+  "https://units.imamu.edu.sa/administrations/en/International_Cooperation/news/Pages/Imam-Mohammad-ibn-Saud-Islamic-University-signs-a-cooperation-agreement-with-Saleh-Abdulaziz-Babaker-Sons-Company.aspx",
+  "https://www.moe.gov.sa/en/education/admission-and-registration/publicuniversitiesscholarships",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[taibah-external]
+name = "Taibah University — external undergraduate scholarship"
+urls = [
+  "https://www.taibahu.edu.sa/en/admission-and-study/admission/international-student-admissions",
+  "https://www.moe.gov.sa/en/education/admission-and-registration/publicuniversitiesscholarships",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[west-bohemia-czech]
+name = "University of West Bohemia: Czech-taught technical faculties"
+urls = [
+  "https://www.ujp.zcu.cz/en/Public/preparatory_courses/index.html",
+  "https://studyin.gov.cz/plan-your-studies/universities/university-of-west-bohemia/strojirenstvi",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[brno-technology-czech]
+name = "Brno University of Technology: Czech-language route"
+urls = [
+  "https://uj.fme.vutbr.cz/czech/czechcourse",
+  "https://studyin.gov.cz/en/plan-your-studies/universities/brno-university-of-technology/zaklady-strojniho-inzenyrstvi",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[tomas-bata-zlin-czech]
+name = "Tomas Bata University in Zlín: Czech-language route"
+urls = [
+  "https://fhs.utb.cz/en/about-the-faculty/international/language-courses/",
+  "https://studyin.gov.cz/plan-your-studies/universities/tomas-bata-university-in-zlin/ekonomika-a-management-1",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[vsb-ostrava-czech]
+name = "VSB – Technical University of Ostrava: study in Czech"
+urls = [
+  "https://www.vsb.cz/en/study/czech-courses-for-foreigners/",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ctu-prague-czech]
+name = "Czech Technical University in Prague: MIAS preparatory route"
+urls = [
+  "https://www.muvs.cvut.cz/en/study/study-options/preparatory-programmes/czech-preparatory-course",
+  "https://studyin.gov.cz/plan-your-studies/universities/czech-technical-university-in-prague/ekonomika-a-management",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[technical-liberec-czech]
+name = "Technical University of Liberec: degrees in Czech"
+urls = [
+  "https://www.tul.cz/en/admissions/admissions-to-programmes-taught-in-the-czech-language/",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mendel-brno-czech]
+name = "Mendel University in Brno: Czech-taught programmes"
+urls = [
+  "https://mendelu.cz/en/admissions/degree-programmes/",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uct-prague-chemical-engineering]
+name = "University of Chemistry and Technology Prague: Faculty of Chemical Engineering"
+urls = [
+  "https://fchi.vscht.cz/studies/prospective?jazyk=en&lang=en",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ostrava-czech-foreigners]
+name = "University of Ostrava: Czech for Foreigners"
+urls = [
+  "https://www.osu.eu/degree-programmes/?specializaceid=3507",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hradec-kralove-czech]
+name = "University of Hradec Králové: Czech-language route"
+urls = [
+  "https://www.uhk.cz/en/university-of-hradec-kralove/applicant/admission-process/foundation-programmes",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[czu-prague-economics]
+name = "Czech University of Life Sciences Prague: Ekonomika a management"
+urls = [
+  "https://studuj.czu.cz/programmes/ekonomika-a-management/",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[pardubice-transport-czech]
+name = "University of Pardubice: Faculty of Transport Engineering"
+urls = [
+  "https://dfjp.upce.cz/en/jptf/study/stud-czech.html",
+  "https://dfjp.upce.cz/upce-otevira-prihlasky-nabizi-nove-obory",
+  "https://www.upce.cz/en/study/ects-information/ects-inform/general-admision/study-cz.html",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[pardubice-biomaterials]
+name = "University of Pardubice: Analysis of Biological Materials"
+urls = [
+  "https://fcht.upce.cz/en/fcht/study/bacherol-study.html",
+  "https://fcht.upce.cz/sites/default/files/global/2026-11/7151/EN-Smernice%20c.%206_2026%20Prijimaci%20rizeni%20pro%20AR%202027-2028_143744.pdf",
+  "https://www.upce.cz/en/study/ects-information/ects-inform/general-admision/study-cz.html",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ujep-usti-czech]
+name = "Jan Evangelista Purkyně University: degrees in Czech"
+urls = [
+  "https://welcome.ujep.cz/study-programmes/",
+  "https://welcome.ujep.cz/czech-language-courses-degree-students/",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[south-bohemia-czech]
+name = "University of South Bohemia: Czech-language admission"
+urls = [
+  "https://www.jcu.cz/en/admissions/admission-procedure",
+  "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+  "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uniza-rail-transport]
+name = "University of Žilina: Railway Transport"
+urls = [
+  "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/FPEDAS/FPEDAS-BC-2027-2028-en.pdf",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uniza-computer-design]
+name = "University of Žilina: Computer Design and Simulation"
+urls = [
+  "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SjF/SjF-BC-2027-2028-en.pdf",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uniza-biomedical-engineering]
+name = "University of Žilina: Biomedical Engineering"
+urls = [
+  "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/FEIT/FEIT-BC-2027-2028-en.pdf",
+  "https://feit.uniza.sk/dokumenty/Prijimacie%20konanie/Zasady%20a%20pravidla%20prijatia%20pre%20Bc%202027_2028.pdf",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uniza-geodesy]
+name = "University of Žilina: Geodesy and Cartography"
+urls = [
+  "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SvF/SvF-BC-2027-2028-en.pdf",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uniza-crisis-management]
+name = "University of Žilina: Crisis Management"
+urls = [
+  "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/FBI/FBI-BC-2027-2028-en.pdf",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uniza-informatics]
+name = "University of Žilina: Informatics"
+urls = [
+  "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/FRI/FRI-BC-2027-2028-en.pdf",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[uniza-cultural-heritage]
+name = "University of Žilina: Mediamatics and Cultural Heritage"
+urls = [
+  "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/UMKD/UMKD-BC-2027-2028-en.pdf",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[sua-nitra-agriculture]
+name = "Slovak University of Agriculture in Nitra: General Agriculture"
+urls = [
+  "https://www.fapz.uniag.sk/sk/bakalarsky-stupen",
+  "https://www.uniag.sk/en/language-preparation-4506",
+  "https://www.portalvs.sk/en/studijny-program/vseobecne-polnohospodarstvo",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[tuke-civil-construction]
+name = "Technical University of Košice: Civil Structures and Transport Infrastructure"
+urls = [
+  "https://api.prod.tuke.sk/smb/medias/2026/12/Podmienky_prijatia_2027-2028_Bc.pdf?workSpaceId=13",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ucm-trnava-ethnology]
+name = "University of Ss. Cyril and Methodius in Trnava: Ethnology and Non-European Studies"
+urls = [
+  "https://ff.ucm.sk/files/sk/studuj-ff/bakalarske-magisterske-studium/podmienky_pk_ff_ucm_2027c.pdf",
+  "https://www.portalvs.sk/en/studijny-program/ucm-etnologia-a-mimoeuropske-studia",
+  "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kazakhstan-azerbaijan-bilateral]
+name = "Kazakhstan–Azerbaijan bilateral education grant"
+urls = [
+  "https://www.gov.kz/memleket/entities/sci/press/news/details/813311?lang=ru",
+  "https://oq.gov.kz/ru/b-grants",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[belarus-kazakhstan-exchange]
+name = "Kazakhstan–Belarus bilateral undergraduate grant"
+urls = [
+  "https://www.gov.kz/org/mfa-minsk/activities/2189?lang=en",
+  "https://www.gov.kz/org/edu/press/news/details/46528?lang=kk",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[belarus-presidential-grants-kg]
+name = "Belarus presidential education grants: Kyrgyzstan selection"
+urls = [
+  "https://edu.gov.kg/announcements/501/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mongolia-num-kyrgyz-grants]
+name = "National University of Mongolia: Kyrgyz government nomination"
+urls = [
+  "https://edu.gov.kg/posts/4104/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mongolia-kazakhstan-bilateral]
+name = "Mongolia–Kazakhstan bilateral education grants"
+urls = [
+  "https://www.gov.kz/org/edu/press/news/details/46528?lang=kk",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ubon-undergraduate-international]
+name = "Ubon Ratchathani University undergraduate scholarships"
+urls = [
+  "https://www.ubu.ac.th/web/ubuenglish/content/Undergraduate%20Scholarships%20-%20Academic%20Year%202027/",
+  "https://www.ubu.ac.th/web/ubuenglish/news/28059/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[chula-semi-tuition]
+name = "Chulalongkorn University SEMI Tuition Scholarship"
+urls = [
+  "https://ee.eng.chula.ac.th/semi-scholarship-for-international-students/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kmutt-international-kisp]
+name = "KMUTT International Scholarship Program (KISP)"
+urls = [
+  "https://www.kmutt.ac.th/sfa/scholarships/kmutt-international-scholarship-program-kisp/?lang=en",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kmutt-pisp-architecture]
+name = "KMUTT Presidential International Scholarship Program: architecture and design"
+urls = [
+  "https://soad.kmutt.ac.th/pisp-scholarships-are-now-open-for-international-applicants-for-the-august-2027-intake-undergraduate-and-graduate-programs/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[thammasat-tisr-international]
+name = "Thammasat International Student Recruitment (TISR)"
+urls = [
+  "https://oia.tu.ac.th/wp-content/uploads/2026/11/AnnouncementRd1_2027-1.pdf",
+  "https://oia.tu.ac.th/categories-of-scholarships/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[siit-efs-u]
+name = "Sirindhorn International Institute of Technology: EFS-U"
+urls = [
+  "https://admissions.siit.tu.ac.th/wp-content/uploads/2026/02/EFS-U_1_2026.pdf",
+  "https://admissions.siit.tu.ac.th/wp-content/uploads/2026/10/Interview-Announcement-of-EFS-U-2_2026.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-super-bba]
+name = "Bangkok University Super BBA Talent Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/113",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-creative]
+name = "Bangkok University BU Creative Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/96",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-buca-talent]
+name = "Bangkok University BUCA Talent Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/94",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-digital-cinema-dna]
+name = "Bangkok University BUDC DNA Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/117",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-professional-excellence]
+name = "Bangkok University Professional Excellence Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/93",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-digital-gen-z]
+name = "Bangkok University Digital Gen Z National Influencer Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/105",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-esports]
+name = "Bangkok University E-sports and New Sports Talent Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/104",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-societal-environmental]
+name = "Bangkok University Societal and Environmental Leader Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/100",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bangkok-global-talent]
+name = "Bangkok University Global Talent Scholarship"
+urls = [
+  "https://www.bu.ac.th/en/scholarship/95",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mongolia-glu-presidential]
+name = "Global Leadership University Presidential/Honors Scholarship"
+urls = [
+  "https://glu.edu.mn/en/scholarships-and-financial-aid/",
+  "https://glu.edu.mn/en/admission-requirements/",
+  "https://glu.edu.mn/en/admission-process/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mongolia-citi-international]
+name = "CITI University Scholarship Program for International Students"
+urls = [
+  "https://www.citi.edu.mn/en/news/ed2c9cf0b2e8b09827a7842a",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[siit-need-undergraduates]
+name = "SIIT Scholarships for Students with Financial Needs"
+urls = [
+  "https://cet.siit.tu.ac.th/scholarships",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kmutnb-ciep-international]
+name = "KMUTNB Faculty of Engineering: international tuition fee waiver"
+urls = [
+  "https://www.eng.kmutnb.ac.th/ciep/academic-programs/scholarships/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[walailak-wuic-excellence]
+name = "Walailak University International College Undergraduate Excellence Scholarships"
+urls = [
+  "https://wu.ac.th/en/news/21035/index.html",
 ]
 approvedBy = "assistant"
 approvedAt = "2026-12-18"

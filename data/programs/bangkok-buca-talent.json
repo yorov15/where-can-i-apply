@@ -1,0 +1,95 @@
+{
+  "id": "bangkok-buca-talent",
+  "status": "published",
+  "name": {
+    "ru": "Бангкокский университет: конкурс на программы коммуникаций BUCA",
+    "orig": "Bangkok University BUCA Talent Scholarship"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Возможна скидка 50% или 100% на обучение; остальные сборы не покрываются. Грант только для программ коммуникаций на тайском, не на английском."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Open to Thai nationals, non-Thai nationals, or stateless persons"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "completed upper secondary education"
+    },
+    "age": null,
+    "gpa": {
+      "min": 2.5,
+      "scale": "GPA_4",
+      "evidence": "minimum cumulative GPA of 2.50"
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Возможна скидка 50% или 100% на обучение; остальные сборы не покрываются.",
+      "evidence": "50% coverage of tuition, but required to pay other fees",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери программу коммуникаций на тайском. Точную дату конкурса проверь у школы.",
+      "evidence": "All Communication Arts Programs (Thai programs only)",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Для поступления нужен язык обучения выбранной программы.",
+      "evidence": "Applicants must meet the proficiency requirement for the language of instruction",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.bu.ac.th/en/scholarship/94",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Бангкокский университет"
+    }
+  },
+  "source": {
+    "url": "https://www.bu.ac.th/en/scholarship/94",
+    "pages": [
+      {
+        "url": "https://www.bu.ac.th/en/scholarship/94",
+        "contentHash": "sha256:8acda7dc99c60882f201f92a473e2bbc766681033a7538069e377801860ae5ec"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "arts",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:7e7a59a7e38cc581587f86760557b46a57e23dbac390362a4aad89fe21755a93",
+    "schoolYears": "sha256:7e7a59a7e38cc581587f86760557b46a57e23dbac390362a4aad89fe21755a93",
+    "age": "sha256:7e7a59a7e38cc581587f86760557b46a57e23dbac390362a4aad89fe21755a93",
+    "language": "sha256:7e7a59a7e38cc581587f86760557b46a57e23dbac390362a4aad89fe21755a93"
+  }
+}

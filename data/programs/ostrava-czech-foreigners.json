@@ -1,0 +1,112 @@
+{
+  "id": "ostrava-czech-foreigners",
+  "status": "published",
+  "name": {
+    "ru": "Остравский университет: чешский для иностранцев, бакалавриат",
+    "orig": "University of Ostrava: Czech for Foreigners"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "input knowledge of Czech is at the beginners' level (min. A1 according to the CEFR)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Это трёхлетняя программа филфака, а не подготовительный год. Нужен начальный чешский, не ниже A1.",
+      "evidence": "input knowledge of Czech is at the beginners' level (min. A1 according to the CEFR)",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявление на очную программу факультета искусств с 15 ноября 2026 по 15 марта 2027.",
+      "evidence": "Application from-to 15. 11. 2026 - 15. 03. 2027",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-15",
+    "closes": "2027-03-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.osu.eu/degree-programmes/?specializaceid=3507",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.osu.eu/degree-programmes/?specializaceid=3507",
+    "pages": [
+      {
+        "url": "https://www.osu.eu/degree-programmes/?specializaceid=3507",
+        "contentHash": "sha256:a095b6d444f587f1d677090617d92385d1b9fa9a3689f4b177763e46bf149dcc"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:9b7a3cd6342f56bb773977f917f589bbb07d21b6df32f19a020fe4f926251667",
+    "age": "sha256:9b7a3cd6342f56bb773977f917f589bbb07d21b6df32f19a020fe4f926251667",
+    "gpa": "sha256:9b7a3cd6342f56bb773977f917f589bbb07d21b6df32f19a020fe4f926251667"
+  }
+}

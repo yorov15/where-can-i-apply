@@ -1,0 +1,112 @@
+{
+  "id": "mendel-brno-czech",
+  "status": "published",
+  "name": {
+    "ru": "Университет Менделя в Брно: бакалавриат на чешском",
+    "orig": "Mendel University in Brno: Czech-taught programmes"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "The only condition is passing the entrance exam in the Czech language."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Сдай вступительный экзамен на чешском. Подготовительный курс для иностранцев предлагает Институт непрерывного образования MENDELU.",
+      "evidence": "The only condition is passing the entrance exam in the Czech language.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "За обучение на чешском не берут плату в пределах стандартного срока программы.",
+      "evidence": "All degree programmes taught in Czech and completed within the standard length of study are free of charge for all accepted students.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://mendelu.cz/en/admissions/degree-programmes/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://mendelu.cz/en/admissions/degree-programmes/",
+    "pages": [
+      {
+        "url": "https://mendelu.cz/en/admissions/degree-programmes/",
+        "contentHash": "sha256:5958440d66e9e6bf625e2cdfe171f3ff368a9a83afdd45eed6c99062c7fc44ee"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3521261234d8d1afaf8aeb11d3f62ee00088f0e5a5ddf400fe708f8f6e243db6",
+    "age": "sha256:3521261234d8d1afaf8aeb11d3f62ee00088f0e5a5ddf400fe708f8f6e243db6",
+    "gpa": "sha256:3521261234d8d1afaf8aeb11d3f62ee00088f0e5a5ddf400fe708f8f6e243db6"
+  }
+}

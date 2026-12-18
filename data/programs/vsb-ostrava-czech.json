@@ -1,0 +1,112 @@
+{
+  "id": "vsb-ostrava-czech",
+  "status": "published",
+  "name": {
+    "ru": "Технический университет Остравы VŠB: бакалавриат на чешском",
+    "orig": "VSB – Technical University of Ostrava: study in Czech"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Depending on the programme, a good command of Czech - typically around B2 level"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Уточни требуемый уровень на своём факультете. Вуз называет B2 обычным ориентиром.",
+      "evidence": "Depending on the programme, a good command of Czech - typically around B2 level",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Институт языков VŠB предлагает чешский для иностранцев; языковые курсы платные.",
+      "evidence": "Please note that Czech language courses themselves are subject to course fees.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.vsb.cz/en/study/czech-courses-for-foreigners/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.vsb.cz/en/study/czech-courses-for-foreigners/",
+    "pages": [
+      {
+        "url": "https://www.vsb.cz/en/study/czech-courses-for-foreigners/",
+        "contentHash": "sha256:89a0cf638ece1357e94c170ea72740f03db32ef469f3e009d402898182429b8a"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f04f5312686c0826bbbf7d48686cb29be94b86365606796a9c1b11ef668c863e",
+    "age": "sha256:f04f5312686c0826bbbf7d48686cb29be94b86365606796a9c1b11ef668c863e",
+    "gpa": "sha256:f04f5312686c0826bbbf7d48686cb29be94b86365606796a9c1b11ef668c863e"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "pardubice-transport-czech",
+  "status": "published",
+  "name": {
+    "ru": "Пардубицкий университет: эксплуатация и производство автотранспорта",
+    "orig": "University of Pardubice: Faculty of Transport Engineering"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "One required condition for study admission is the certificate of passing the CZ language exam - minimally at the B2 CEFR level."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подготовь сертификат о сдаче экзамена по чешскому не ниже B2 для факультета транспортной инженерии.",
+      "evidence": "One required condition for study admission is the certificate of passing the CZ language exam - minimally at the B2 CEFR level.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для бакалавриата нужно полное среднее образование. Опубликованная на англоязычной странице дата относится к приёму 2025 года.",
+      "evidence": "A pre-requisite for admission to a Bachelor study programme is a complete secondary education",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "В наборе 2027/28 у транспортного факультета есть трёхлетний профессиональный бакалавриат Provoz a výroba silničních vozidel.",
+      "evidence": "Provoz a výroba silničních vozidel",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://dfjp.upce.cz/en/jptf/study/stud-czech.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://dfjp.upce.cz/en/jptf/study/stud-czech.html",
+    "pages": [
+      {
+        "url": "https://dfjp.upce.cz/en/jptf/study/stud-czech.html",
+        "contentHash": "sha256:aa13d8f82f0724a217dd51ebbf1275122e502a0351c35fa1f6646704a5435bf7"
+      },
+      {
+        "url": "https://dfjp.upce.cz/upce-otevira-prihlasky-nabizi-nove-obory",
+        "contentHash": "sha256:d823a11eccd92241086e8b76b8c8d8fd300bb1469bdb15cc23416b58f7df4709"
+      },
+      {
+        "url": "https://www.upce.cz/en/study/ects-information/ects-inform/general-admision/study-cz.html",
+        "contentHash": "sha256:c24a406c91ed7514cb32a74f45c97f172e1cee8fc43195b96f53e0ad116f1aeb"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:fc53c72ed51b0f1a32a7307932c45a58a5780839eda43b822d0664694866b948",
+    "age": "sha256:fc53c72ed51b0f1a32a7307932c45a58a5780839eda43b822d0664694866b948",
+    "gpa": "sha256:fc53c72ed51b0f1a32a7307932c45a58a5780839eda43b822d0664694866b948"
+  }
+}

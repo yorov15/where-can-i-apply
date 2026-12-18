@@ -1,0 +1,117 @@
+{
+  "id": "ucm-trnava-ethnology",
+  "status": "published",
+  "name": {
+    "ru": "Университет Кирилла и Мефодия в Трнаве: этнология и неевропейские исследования",
+    "orig": "University of Ss. Cyril and Methodius in Trnava: Ethnology and Non-European Studies"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Дневная программа на словацком в пределах нормативного срока: плата за обучение не взимается. Это не стипендия на проживание. Сбор за подачу и языковая подготовка отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Táto povinnosť sa netýka uchádzačov s občianstvom Českej republiky."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "certifikát o ovládaní slovenského jazyka minimálne na úrovni A2 najneskôr do 30. 04. 2027."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай дневную форму на словацком и проверь стандартный срок программы.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для учёбы на словацком нужен сертификат не ниже A2: отправь его почтой до 30 апреля 2027. Исключение касается граждан Чехии.",
+      "evidence": "certifikát o ovládaní slovenského jazyka minimálne na úrovni A2 najneskôr do 30. 04. 2027.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В правилах факультета ищи программу «Etnológia a mimoeurópske štúdiá D / E Bc.».",
+      "evidence": "Etnológia a mimoeurópske štúdiá D / E Bc.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заявка на бакалавриат стоит 40 евро.",
+      "evidence": "Bakalárske, magisterské a doktorandské štúdium 40 €",
+      "field": null,
+      "fee": {
+        "amount": 40,
+        "currency": "EUR",
+        "evidence": "Bakalárske, magisterské a doktorandské štúdium 40 €"
+      }
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://ff.ucm.sk/files/sk/studuj-ff/bakalarske-magisterske-studium/podmienky_pk_ff_ucm_2027c.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://ff.ucm.sk/files/sk/studuj-ff/bakalarske-magisterske-studium/podmienky_pk_ff_ucm_2027c.pdf",
+    "pages": [
+      {
+        "url": "https://ff.ucm.sk/files/sk/studuj-ff/bakalarske-magisterske-studium/podmienky_pk_ff_ucm_2027c.pdf",
+        "contentHash": "sha256:efde8e6add81dbf5c680f12cec11ab9de2fd7e6b3e91d584737777a49cc6abff"
+      },
+      {
+        "url": "https://www.portalvs.sk/en/studijny-program/ucm-etnologia-a-mimoeuropske-studia",
+        "contentHash": "sha256:75d66536bea3442a519207c787765f445e30e856dd1f8b31d62485175d198c29"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:0dd1e3c8f39381c1d996dbc82183b4279432dd9b2a9b1ae97b943a380082884e",
+    "age": "sha256:0dd1e3c8f39381c1d996dbc82183b4279432dd9b2a9b1ae97b943a380082884e",
+    "gpa": "sha256:0dd1e3c8f39381c1d996dbc82183b4279432dd9b2a9b1ae97b943a380082884e"
+  }
+}

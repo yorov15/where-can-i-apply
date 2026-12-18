@@ -1,0 +1,112 @@
+{
+  "id": "south-bohemia-czech",
+  "status": "published",
+  "name": {
+    "ru": "Южночешский университет: бакалавриат на чешском",
+    "orig": "University of South Bohemia: Czech-language admission"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "their knowledge of the Czech language at the B1/B2 level"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подготовь аттестат и подтверди чешский: университет указывает B1/B2, а точные условия задаёт факультет.",
+      "evidence": "their knowledge of the Czech language at the B1/B2 level",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Если текущего чешского недостаточно, факультет искусств предлагает годовой интенсив для поступающих.",
+      "evidence": "one-year Intensive Czech Language Course for Foreigners offered by the USB Faculty of Arts",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.jcu.cz/en/admissions/admission-procedure",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.jcu.cz/en/admissions/admission-procedure",
+    "pages": [
+      {
+        "url": "https://www.jcu.cz/en/admissions/admission-procedure",
+        "contentHash": "sha256:e79501afbfe0f3d930ce332389bcc724b08f18defa01dae024d86544432a8a95"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:13fda60c332a10ba7611bb72cb974c5d6d0fd057366fc2a54465b3030aef6a38",
+    "age": "sha256:13fda60c332a10ba7611bb72cb974c5d6d0fd057366fc2a54465b3030aef6a38",
+    "gpa": "sha256:13fda60c332a10ba7611bb72cb974c5d6d0fd057366fc2a54465b3030aef6a38"
+  }
+}

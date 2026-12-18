@@ -1,0 +1,88 @@
+{
+  "id": "bangkok-creative",
+  "status": "published",
+  "name": {
+    "ru": "Бангкокский университет: грант на творческий проект",
+    "orig": "Bangkok University BU Creative Scholarship"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Стипендия покрывает обучение полностью. Семестровый и прочие сборы остаются за студентом."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Open to Thai nationals, non-Thai nationals, or stateless persons"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "completed upper secondary education"
+    },
+    "age": null,
+    "gpa": {
+      "min": 2.5,
+      "scale": "GPA_4",
+      "evidence": "minimum cumulative GPA of 2.50"
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Стипендия покрывает обучение полностью.",
+      "evidence": "100% coverage of tuition, but required to pay a semester fee and other fees",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Положи в портфолио свой проект и покажи, в чём твоя идея.",
+      "evidence": "a portfolio or project that reflects exceptional creativity and originality",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-02",
+    "closes": "2027-03-14",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.bu.ac.th/en/scholarship/96",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Бангкокский университет"
+    }
+  },
+  "source": {
+    "url": "https://www.bu.ac.th/en/scholarship/96",
+    "pages": [
+      {
+        "url": "https://www.bu.ac.th/en/scholarship/96",
+        "contentHash": "sha256:55b06b3a8130ef56386a9a4adcc1250f00ab0896636e64c33ebb2a619fabd3bf"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3df12dc6a56d7cb921061f592bf332242de0951c8dfb0746f4cd09e204f41959",
+    "schoolYears": "sha256:3df12dc6a56d7cb921061f592bf332242de0951c8dfb0746f4cd09e204f41959",
+    "age": "sha256:3df12dc6a56d7cb921061f592bf332242de0951c8dfb0746f4cd09e204f41959",
+    "language": "sha256:3df12dc6a56d7cb921061f592bf332242de0951c8dfb0746f4cd09e204f41959"
+  }
+}

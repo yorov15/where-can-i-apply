@@ -1,0 +1,120 @@
+{
+  "id": "king-saud-distinguished-computing",
+  "status": "published",
+  "name": {
+    "ru": "Университет короля Сауда: конкурс для сильных абитуриентов по информатике",
+    "orig": "King Saud University — Academically Distinguished Computing (external scholarship)"
+  },
+  "hostCountry": "SA",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Для проверенных бакалаврских вариантов компьютерного трека: оплата учёбы, стипендия, жильё, медицинская страховка и перелёты. Не платный медицинский трек."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Student Type : International",
+      "note": "Внешний набор в Эр-Рияде. На проверенных двух направлениях разные правила по полу."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "No more than five years must have elapsed since obtaining the high school diploma",
+      "note": "Портал говорит «не более пяти лет после аттестата», но не называет дату отсчёта."
+    },
+    "age": {
+      "min": 17,
+      "max": 25,
+      "evidence": "The applicant must be between 17 and 25 years of age"
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Найди в Study in Saudi программу с пометкой Academically Distinguished Students. Проверенные варианты: Computer Science для девушек, Information Systems для юношей. Это не все программы KSU.",
+      "evidence": "Program Details Bachelor City : Riyadh Language : Arabic | English Duration : 4 years Student Type : International Gender : Female",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "По обеим проверенным карточкам портал указывает SAT минимум 1010. Проверь условия твоей программы и ближайший набор перед оплатой теста.",
+      "evidence": "The applicant must obtain a valid SAT (Scholastic Assessment Test) score of no less than 1010",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Портал указывает возраст от 17 до 25 и аттестат давностью не более пяти лет. Нужны заверенные документы.",
+      "evidence": "The applicant must be between 17 and 25 years of age 4 No more than five years must have elapsed since obtaining the high school diploma",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Университет устанавливает отдельное условие для продолжения специального трека: CGPA 4,00 из 5 за общий первый год. Это не балл аттестата.",
+      "evidence": "الحصول على معدل تراكمي لا يقل عن (4.00 من 5) في مقررات السنة الأولى المشتركة",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Обе проверенные карточки перечисляют оплату учёбы, стипендию, жильё, страховку и перелёты. Номинал в каталоге не является платой студента по полной стипендии.",
+      "evidence": "Included Benefits Tuition Waiver Monthly Stipend Accommodation Medical Insurance Travel Tickets",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://dar.ksu.edu.sa/en/overseas",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://studyinsaudi.sa/en/Programs/Details/b0320f2e-a54f-420e-a1e9-e1855d6b819a",
+    "pages": [
+      {
+        "url": "https://studyinsaudi.sa/en/Programs/Details/b0320f2e-a54f-420e-a1e9-e1855d6b819a",
+        "contentHash": "sha256:54beef9e036da1505cf1c2c78a92f0467ecd27990e6d73cb44f7bcf99b70b485"
+      },
+      {
+        "url": "https://studyinsaudi.sa/en/Programs/Details/ce07f57d-b3be-4eb7-9f7b-d3619c568cda",
+        "contentHash": "sha256:6677580a995227a6e2e936d8065914d1acdf6338825d0f9d68eec933d35d3b54"
+      },
+      {
+        "url": "https://dar.ksu.edu.sa/en/overseas",
+        "contentHash": "sha256:7183ceb590bdbbeaf67aea82e3d00b3922b48deed24916ff1e35eac1a92be305"
+      },
+      {
+        "url": "https://dar.ksu.edu.sa/ar/overseas",
+        "contentHash": "sha256:e1a0fedd0f6c7cdf403b633d2418376c521d9f16c561a2f8e06dc024b823bd99"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:0d6c36db332ae4cfd0a7361d7208dc745b61ffb82ba6df588278ecf3ca37c532",
+    "schoolYears": "sha256:0d6c36db332ae4cfd0a7361d7208dc745b61ffb82ba6df588278ecf3ca37c532",
+    "gpa": "sha256:0d6c36db332ae4cfd0a7361d7208dc745b61ffb82ba6df588278ecf3ca37c532",
+    "language": "sha256:0d6c36db332ae4cfd0a7361d7208dc745b61ffb82ba6df588278ecf3ca37c532"
+  }
+}

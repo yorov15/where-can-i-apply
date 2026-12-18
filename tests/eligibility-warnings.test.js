@@ -14,7 +14,7 @@ const me = {
   gpa: { value: 4.7, scale: 'TJ_5' }, languageTests: [{ test: 'IELTS', score: 6.5 }], exams: [{ test: 'SAT', score: 1400 }],
 };
 const today = '2026-12-07';
-const WOMEN = ['barnard-college', 'bryn-mawr-college', 'ewha', 'mount-holyoke-college', 'smith-college', 'sookmyung', 'wellesley-college'];
+const WOMEN = ['barnard-college', 'bryn-mawr-college', 'ewha', 'mount-holyoke-college', 'princess-nourah-external', 'smith-college', 'sookmyung', 'wellesley-college'];
 
 test('женский вуз никогда не «Подходишь», и это сказано в заголовке', () => {
   for (const id of WOMEN) {

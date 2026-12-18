@@ -1,0 +1,122 @@
+{
+  "id": "west-bohemia-czech",
+  "status": "published",
+  "name": {
+    "ru": "Западночешский университет: машиностроение",
+    "orig": "University of West Bohemia: Czech-taught technical faculties"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "The minimum level of Czech required by the Faculty of Mechanical Engineering is B1"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для факультета машиностроения нужен чешский B1. Вуз предлагает годовую подготовку, в том числе для начинающих.",
+      "evidence": "The minimum level of Czech required by the Faculty of Mechanical Engineering is B1",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Годовой подготовительный курс 2027/28 стоит 130 000 крон. Для кандидатов не из ЕС приём на курс закрывается 31 марта 2027. Это не срок подачи на бакалавриат.",
+      "evidence": "Tuition Fee: 130,000 CZK / ~ 5,200 EUR Duration: September 1, 2027 - June 15, 2028 Application deadline: July 31, 2027 (EU applicants); March 31, 2027 (non-EU applicants)",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "У программы Strojírenství в Пльзене очная форма и обучение на чешском.",
+      "evidence": "Study language: CZ Study programme code: B0715P270003 Typ programu: bachelor study programme",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyin.gov.cz/plan-your-studies/universities/university-of-west-bohemia/strojirenstvi",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.ujp.zcu.cz/en/Public/preparatory_courses/index.html",
+    "pages": [
+      {
+        "url": "https://www.ujp.zcu.cz/en/Public/preparatory_courses/index.html",
+        "contentHash": "sha256:12d6922255438465f9d7d982e4a01f55c0ccd94ffbf05084b2d26dded92e1da3"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/universities/university-of-west-bohemia/strojirenstvi",
+        "contentHash": "sha256:eb81a617aceede30b4ebdbad3c4f8f8f5fb0ac3048de6d79c4411e325ad45a20"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:12a6bac0f0756c3a3ce43dd136cabd8c03ef6a1a9ef02a1b775ce15232ae8146",
+    "age": "sha256:12a6bac0f0756c3a3ce43dd136cabd8c03ef6a1a9ef02a1b775ce15232ae8146",
+    "gpa": "sha256:12a6bac0f0756c3a3ce43dd136cabd8c03ef6a1a9ef02a1b775ce15232ae8146"
+  }
+}

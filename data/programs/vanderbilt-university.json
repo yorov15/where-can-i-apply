@@ -220,6 +220,18 @@
       "evidence": "International applicants requesting consideration for need-based financial aid are required to submit the CSS Profile showing their sources of financial support or the ISFAA (International Student Financial Aid Application).",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Для иностранцев, подающих на Early Decision II, страница о финансовой помощи указывает 1 января 2027 для CSS Profile или ISFAA. Если подаёшь ISFAA, ориентируйся на 1 января: перенос для неё не объявлен.",
+      "kind": "note",
+      "field": null,
+      "evidence": "January 1, 2027, if applying through Early Decision II"
+    },
+    {
+      "ru": "На общей странице для Early Decision II перенесён приоритетный срок CSS Profile и FAFSA на 15 января 2027. Международная инструкция всё ещё указывает 1 января. Если нужна помощь, безопаснее отправить CSS Profile к 1 января или заранее уточнить срок в приёмной.",
+      "kind": "note",
+      "field": null,
+      "evidence": "January 15, 2027 - Priority filing deadline for submitting CSS Profile and FAFSA (extended from January 1)"
     }
   ],
   "deadline": {
@@ -238,11 +250,11 @@
   },
   "source": {
     "approvedBy": "assistant",
-    "url": "https://admissions.vanderbilt.edu/apply/international.php",
+    "url": "https://admissions.vanderbilt.edu/apply",
     "pages": [
       {
-        "url": "https://admissions.vanderbilt.edu/apply/international.php",
-        "contentHash": "sha256:7addbfe0c8a319adee042f5a5f462229a3bf5a64787ded5f7975cbe5d9bcc051"
+        "url": "https://admissions.vanderbilt.edu/apply",
+        "contentHash": "sha256:c20aa0968237614fd9ea3382555848c33ec94a6ebf52355b2adffbf20f836272"
       },
       {
         "url": "https://admissions.vanderbilt.edu/affordability/international-costs-and-finances/",
@@ -257,7 +269,7 @@
         "contentHash": "sha256:3012fb6210b9694624a1581651d9c1c82c348bbb458cb2ac9e9ce00dc45eeae7"
       }
     ],
-    "lastVerified": "2026-11-25",
+    "lastVerified": "2026-12-18",
     "humanChecked": false
   }
 }

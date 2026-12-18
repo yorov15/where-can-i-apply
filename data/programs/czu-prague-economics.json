@@ -1,0 +1,112 @@
+{
+  "id": "czu-prague-economics",
+  "status": "published",
+  "name": {
+    "ru": "Чешский аграрный университет в Праге: экономика и управление",
+    "orig": "Czech University of Life Sciences Prague: Ekonomika a management"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Jazyk studia Čeština"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери очную программу на чешском и подготовься к экзамену по математике и английскому.",
+      "evidence": "Přijímací zkouška je z matematiky a angličtiny.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Заявки принимают с 20 ноября 2026 по 31 марта 2027.",
+      "evidence": "Příjem přihlášek od 20. listopadu 2026 Příjem přihlášek do 31. března 2027",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-20",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://studuj.czu.cz/programmes/ekonomika-a-management/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://studuj.czu.cz/programmes/ekonomika-a-management/",
+    "pages": [
+      {
+        "url": "https://studuj.czu.cz/programmes/ekonomika-a-management/",
+        "contentHash": "sha256:f565049cd558f98c80989d3b8a11b32db5f903bcf9adbdfcce1972efb668f7d4"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:614aa3ff0defca00eed6eadf0b1c98a03225aee64743e574f5962ea6f10aac92",
+    "age": "sha256:614aa3ff0defca00eed6eadf0b1c98a03225aee64743e574f5962ea6f10aac92",
+    "gpa": "sha256:614aa3ff0defca00eed6eadf0b1c98a03225aee64743e574f5962ea6f10aac92"
+  }
+}

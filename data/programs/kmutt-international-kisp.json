@@ -1,0 +1,92 @@
+{
+  "id": "kmutt-international-kisp",
+  "status": "published",
+  "name": {
+    "ru": "Технологический университет Тхонбури: международная стипендия KISP",
+    "orig": "KMUTT International Scholarship Program (KISP)"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На странице KISP указаны плата за учёбу, 8 000 бат в месяц бакалавру, средства на оборудование и страховку. Сколько месяцев платят пособие, размер покрытия платы за учёбу и даты нового набора не указаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "TH",
+        "VN",
+        "LA",
+        "MM",
+        "KH"
+      ],
+      "evidence": "from international countries except Vietnam, Lao PDR., Myanmar, and Cambodia."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "students pursuing Bachelor's and Master's degree"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Для бакалавриата указана выплата 8 000 бат в месяц. Это не ставка для магистратуры.",
+      "evidence": "Monthly living expenses Bachelor degree 8,000 THB/Month",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Проверь новое объявление о подаче: эта страница описывает пакет, но не сроки.",
+      "evidence": "KISP grant for students pursuing Bachelor's and Master's degree",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.kmutt.ac.th/sfa/scholarships/kmutt-international-scholarship-program-kisp/?lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Технологический университет Тхонбури"
+    }
+  },
+  "source": {
+    "url": "https://www.kmutt.ac.th/sfa/scholarships/kmutt-international-scholarship-program-kisp/?lang=en",
+    "pages": [
+      {
+        "url": "https://www.kmutt.ac.th/sfa/scholarships/kmutt-international-scholarship-program-kisp/?lang=en",
+        "contentHash": "sha256:fd5898b9f18db4e834de00ccfc4adfcbcfe0e6e29eb90f72fe5fd27461e7a40c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:cff62173676689895bb07575fa0c7f6d9d9423fae40918d037d653d2b738a0fd",
+    "schoolYears": "sha256:cff62173676689895bb07575fa0c7f6d9d9423fae40918d037d653d2b738a0fd",
+    "age": "sha256:cff62173676689895bb07575fa0c7f6d9d9423fae40918d037d653d2b738a0fd",
+    "gpa": "sha256:cff62173676689895bb07575fa0c7f6d9d9423fae40918d037d653d2b738a0fd",
+    "language": "sha256:cff62173676689895bb07575fa0c7f6d9d9423fae40918d037d653d2b738a0fd"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "bangkok-global-talent",
+  "status": "published",
+  "name": {
+    "ru": "Бангкокский университет: языковая стипендия Global Talent",
+    "orig": "Bangkok University Global Talent Scholarship"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Грант оплачивает обучение и семестровый сбор. Прочие сборы остаются за студентом."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Open to Thai nationals, non-Thai nationals, or stateless persons"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "completed a High School Diploma"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Грант оплачивает обучение и семестровый сбор.",
+      "evidence": "100% coverage of tuition and a semester fee, but required to pay other fees",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Приложи языковой результат за последние два года; на странице перечислены допустимые тесты и эквиваленты.",
+      "evidence": "English proficiency test scores (taken within the last two years of the application date)",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для IELTS нужно 6,0 в каждой части. Этот вариант не единственный: вуз перечисляет и другие экзамены.",
+      "evidence": "IELTS = 6.0 (all bands)",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-02",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.bu.ac.th/en/scholarship/95",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Бангкокский университет"
+    }
+  },
+  "source": {
+    "url": "https://www.bu.ac.th/en/scholarship/95",
+    "pages": [
+      {
+        "url": "https://www.bu.ac.th/en/scholarship/95",
+        "contentHash": "sha256:af764d3fc50d2b65e710ed533d93dc155cdd7409e6ac9d98c2b673035d64c382"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f506ef95ca1ab54bab67e0b48625b2101b932f2bc46b24f3e372b682c759ee21",
+    "schoolYears": "sha256:f506ef95ca1ab54bab67e0b48625b2101b932f2bc46b24f3e372b682c759ee21",
+    "age": "sha256:f506ef95ca1ab54bab67e0b48625b2101b932f2bc46b24f3e372b682c759ee21",
+    "gpa": "sha256:f506ef95ca1ab54bab67e0b48625b2101b932f2bc46b24f3e372b682c759ee21",
+    "language": "sha256:f506ef95ca1ab54bab67e0b48625b2101b932f2bc46b24f3e372b682c759ee21"
+  }
+}

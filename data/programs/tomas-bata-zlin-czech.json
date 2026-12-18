@@ -1,0 +1,122 @@
+{
+  "id": "tomas-bata-zlin-czech",
+  "status": "published",
+  "name": {
+    "ru": "Университет Томаша Бати в Злине: экономика и управление",
+    "orig": "Tomas Bata University in Zlín: Czech-language route"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "The language and professional preparation is intended for beginners (year-long intensive course) and intermediate (summer semester intensive course)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери курс по начальному уровню: годовая подготовка для начинающих или летний семестр для тех, кто уже немного знает язык.",
+      "evidence": "The language and professional preparation is intended for beginners (year-long intensive course) and intermediate (summer semester intensive course)",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Сверь направление подготовки с факультетом: на курсе есть язык науки и основы экономики или технологии.",
+      "evidence": "general language of science + basics in economics, or general language of science + basics in technology",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для программы Ekonomika a management выбирай бакалавриат на чешском.",
+      "evidence": "Study language: CZ Study programme code: B0413A050024 Typ programu: bachelor study programme",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyin.gov.cz/plan-your-studies/universities/tomas-bata-university-in-zlin/ekonomika-a-management-1",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://fhs.utb.cz/en/about-the-faculty/international/language-courses/",
+    "pages": [
+      {
+        "url": "https://fhs.utb.cz/en/about-the-faculty/international/language-courses/",
+        "contentHash": "sha256:8eab5555057187cc31677c179206176fadb3956bec00d4aba9ba67a54574f88a"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/universities/tomas-bata-university-in-zlin/ekonomika-a-management-1",
+        "contentHash": "sha256:953e3037f87f018cfa8f953fbd0e40da0fb57886157f28f8c5517efd452fa6ae"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:de52c60afa503eeafd843b7204edf9d45cd257b9441406dd9fbfbd9582545fa2",
+    "age": "sha256:de52c60afa503eeafd843b7204edf9d45cd257b9441406dd9fbfbd9582545fa2",
+    "gpa": "sha256:de52c60afa503eeafd843b7204edf9d45cd257b9441406dd9fbfbd9582545fa2"
+  }
+}

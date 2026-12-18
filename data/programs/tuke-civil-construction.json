@@ -1,0 +1,119 @@
+{
+  "id": "tuke-civil-construction",
+  "status": "published",
+  "name": {
+    "ru": "Технический университет в Кошице: строительные конструкции и транспортные сооружения",
+    "orig": "Technical University of Košice: Civil Structures and Transport Infrastructure"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Дневная программа на словацком в пределах нормативного срока: плата за обучение не взимается. Это не стипендия на проживание. Сбор за подачу и языковая подготовка отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "zahraničných uchádzačov uchádzajúcich sa o štúdium v slovenskom jazyku"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "A1 (výsledky z online testu min. 51%)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай дневную форму на словацком и проверь стандартный срок программы.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подтверди словацкий минимум на A1 к зачислению. Вариант онлайн-теста предполагает результат не ниже 51%.",
+      "evidence": "A1 (výsledky z online testu min. 51%)",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В правилах факультета ищи программу «Inžinierske konštrukcie a dopravné stavby».",
+      "evidence": "Inžinierske konštrukcie a dopravné stavby",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Электронная заявка на обучение на словацком стоит 20 евро.",
+      "evidence": "20 € štúdium v slovenskom jazyku",
+      "field": null,
+      "fee": {
+        "amount": 20,
+        "currency": "EUR",
+        "evidence": "20 € štúdium v slovenskom jazyku"
+      }
+    },
+    {
+      "kind": "steps",
+      "ru": "Факультет принимает заявки на бакалавриат до 30 апреля 2027.",
+      "evidence": "Termín podania prihlášky: 30. apríl 2027",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://api.prod.tuke.sk/smb/medias/2026/12/Podmienky_prijatia_2027-2028_Bc.pdf?workSpaceId=13",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://api.prod.tuke.sk/smb/medias/2026/12/Podmienky_prijatia_2027-2028_Bc.pdf?workSpaceId=13",
+    "pages": [
+      {
+        "url": "https://api.prod.tuke.sk/smb/medias/2026/12/Podmienky_prijatia_2027-2028_Bc.pdf?workSpaceId=13",
+        "contentHash": "sha256:23ab09b536d5ebeab7856bc13288604368553e4f6b92b384ac4cb8972a4a0d2e"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:32a59487957faac294e7dc1b73d308fac230452882aa5197980a4430bc0e5795",
+    "age": "sha256:32a59487957faac294e7dc1b73d308fac230452882aa5197980a4430bc0e5795",
+    "gpa": "sha256:32a59487957faac294e7dc1b73d308fac230452882aa5197980a4430bc0e5795"
+  }
+}

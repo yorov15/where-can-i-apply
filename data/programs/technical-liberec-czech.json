@@ -1,0 +1,112 @@
+{
+  "id": "technical-liberec-czech",
+  "status": "published",
+  "name": {
+    "ru": "Технический университет в Либерце: бакалавриат на чешском",
+    "orig": "Technical University of Liberec: degrees in Czech"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "international applicants are recommended to have completed at least the B2 level of Czech"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Вуз рекомендует владеть чешским как минимум на B2. Найди требования своего факультета, даже если у тебя уже есть сертификат.",
+      "evidence": "international applicants are recommended to have completed at least the B2 level of Czech",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для собственного интенсивного курса в Либерце нужен славянский родной язык и аттестат. Вуз также указывает партнёрский центр в Праге.",
+      "evidence": "whose mother tongue is one of the Slavic languages and who have completed secondary education with a secondary school leaving certificate",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.tul.cz/en/admissions/admissions-to-programmes-taught-in-the-czech-language/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.tul.cz/en/admissions/admissions-to-programmes-taught-in-the-czech-language/",
+    "pages": [
+      {
+        "url": "https://www.tul.cz/en/admissions/admissions-to-programmes-taught-in-the-czech-language/",
+        "contentHash": "sha256:c371fdcb62df2739e54c6cfe8965bc6f22651df0cf0f4e016d9fe9a7d3ffa4ba"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:9547d7b041ac3ec6a68f27931e16b2d90c69422a8ecd3e0b1e1bb888141f9db6",
+    "age": "sha256:9547d7b041ac3ec6a68f27931e16b2d90c69422a8ecd3e0b1e1bb888141f9db6",
+    "gpa": "sha256:9547d7b041ac3ec6a68f27931e16b2d90c69422a8ecd3e0b1e1bb888141f9db6"
+  }
+}

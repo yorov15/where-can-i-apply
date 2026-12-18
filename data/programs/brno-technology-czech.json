@@ -1,0 +1,128 @@
+{
+  "id": "brno-technology-czech",
+  "status": "published",
+  "name": {
+    "ru": "Брненский технический университет: основы машиностроения",
+    "orig": "Brno University of Technology: Czech-language route"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Within one year, participants progress from complete beginner level to B2, or B1."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Если начинаешь с нуля, годовой курс ведёт к B1 или B2. Затем проверь требования конкретной программы: окончание курса не означает зачисления.",
+      "evidence": "Within one year, participants progress from complete beginner level to B2, or B1.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Курс стоит 2700 евро, обработка заявки оплачивается отдельно: 200 евро.",
+      "evidence": "In addition to the course price, an administration fee of EUR 200 will be added",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "В стоимость занятий входят 560 уроков, материалы и выпускной экзамен.",
+      "evidence": "The course fee of EUR 2 700 includes: 560 lessons",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Ищи Základy strojního inženýrství: это очный трёхлетний бакалавриат на чешском.",
+      "evidence": "Study language: CZ Study programme code: B0715A270016 Typ programu: bachelor study programme",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyin.gov.cz/en/plan-your-studies/universities/brno-university-of-technology/zaklady-strojniho-inzenyrstvi",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://uj.fme.vutbr.cz/czech/czechcourse",
+    "pages": [
+      {
+        "url": "https://uj.fme.vutbr.cz/czech/czechcourse",
+        "contentHash": "sha256:d1af340483b14d431d09a2de1e1cc572e6347621c73b56c9fa06220f4b894574"
+      },
+      {
+        "url": "https://studyin.gov.cz/en/plan-your-studies/universities/brno-university-of-technology/zaklady-strojniho-inzenyrstvi",
+        "contentHash": "sha256:1e63de36efa0560fd36e8124bad3e496dc5ea0073289dfee5b2d270665b194bf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f409e204803409fa12c738b63c6dc7022647db46a0701e0f0f98a26194316947",
+    "age": "sha256:f409e204803409fa12c738b63c6dc7022647db46a0701e0f0f98a26194316947",
+    "gpa": "sha256:f409e204803409fa12c738b63c6dc7022647db46a0701e0f0f98a26194316947"
+  }
+}

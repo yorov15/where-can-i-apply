@@ -1,0 +1,128 @@
+{
+  "id": "ctu-prague-czech",
+  "status": "published",
+  "name": {
+    "ru": "Чешский технический университет в Праге: экономика и управление",
+    "orig": "Czech Technical University in Prague: MIAS preparatory route"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "The programme aims to help participants reach level B1 or B2 within one academic year."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Годовой курс MIAS готовит к вступительным экзаменам; цель курса по чешскому B1 или B2. На бакалавриат подаётся отдельная заявка.",
+      "evidence": "The programme aims to help participants reach level B1 or B2 within one academic year.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "В 2027/28 курс стоит 4150 евро (99 000 крон); сбор за поступление на курс ещё 150 евро.",
+      "evidence": "Tuition fee EUR 4,150 / CZK 99,000 per academic year Admission fee EUR 150",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Обычный срок подачи на курс: 30 апреля 2027. До 30 августа могут подать только те, кому не нужна виза или у кого уже есть действующий ВНЖ. Это не дата подачи на бакалавриат.",
+      "evidence": "Application deadline 30 April 2027 Extended application deadline for applicants who do not require a visa or already hold a valid residence permit 30 August 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Экономика и управление в Праге: выбирай трёхлетнюю очную программу на чешском.",
+      "evidence": "Study language: CZ Study programme code: B0413P050061 Typ programu: bachelor study programme",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyin.gov.cz/plan-your-studies/universities/czech-technical-university-in-prague/ekonomika-a-management",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.muvs.cvut.cz/en/study/study-options/preparatory-programmes/czech-preparatory-course",
+    "pages": [
+      {
+        "url": "https://www.muvs.cvut.cz/en/study/study-options/preparatory-programmes/czech-preparatory-course",
+        "contentHash": "sha256:a11411ebec015d208653493e10443dff47fe038f2c4f0d2f12593f388302ce04"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/universities/czech-technical-university-in-prague/ekonomika-a-management",
+        "contentHash": "sha256:e9c891e587bc2761c24d0dbc6aedadfc9c34c37e111e1f317c9cd834500bdf6c"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:7e921f0c000154aec04ca7afa7e8fa4fd90af74b008b9f42b9bae43078081ebb",
+    "age": "sha256:7e921f0c000154aec04ca7afa7e8fa4fd90af74b008b9f42b9bae43078081ebb",
+    "gpa": "sha256:7e921f0c000154aec04ca7afa7e8fa4fd90af74b008b9f42b9bae43078081ebb"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "mongolia-citi-international",
+  "status": "published",
+  "name": {
+    "ru": "Монголия: международная стипендия университета CITI",
+    "orig": "CITI University Scholarship Program for International Students"
+  },
+  "hostCountry": "MN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Набор на осень 2026 закрыт. Победителям оплачивали обучение на четыре года и общежитие. Были английский для преподавателей, управление бизнесом и маркетинг. Нового конкурса пока нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "MN"
+      ],
+      "evidence": "CITI University announces a scholarship programme for international students."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "secondary school transcripts"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Четыре года учёбы и общежитие относились к набору 2026/27.",
+      "evidence": "Four years of tuition fees - Student dormitory accommodation",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Указанный срок уже прошёл. Не отправляй документы по нему.",
+      "evidence": "1 November 2025 to 31 March 2026",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2025-11-01",
+    "closes": "2026-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.citi.edu.mn/en/news/ed2c9cf0b2e8b09827a7842a",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Монголия"
+    }
+  },
+  "source": {
+    "url": "https://www.citi.edu.mn/en/news/ed2c9cf0b2e8b09827a7842a",
+    "pages": [
+      {
+        "url": "https://www.citi.edu.mn/en/news/ed2c9cf0b2e8b09827a7842a",
+        "contentHash": "sha256:3f2c7ab35cc4c8a3738d3ba7d800a1c22a9b135bb620abfcdda310e73010f86c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business",
+    "humanities"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:8367f57cb710909528660384e5e1fd5176b4c4e0676efb4214098cb1b5ac1756",
+    "schoolYears": "sha256:8367f57cb710909528660384e5e1fd5176b4c4e0676efb4214098cb1b5ac1756",
+    "age": "sha256:8367f57cb710909528660384e5e1fd5176b4c4e0676efb4214098cb1b5ac1756",
+    "gpa": "sha256:8367f57cb710909528660384e5e1fd5176b4c4e0676efb4214098cb1b5ac1756",
+    "language": "sha256:8367f57cb710909528660384e5e1fd5176b4c4e0676efb4214098cb1b5ac1756"
+  }
+}

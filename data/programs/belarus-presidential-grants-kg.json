@@ -1,0 +1,87 @@
+{
+  "id": "belarus-presidential-grants-kg",
+  "status": "published",
+  "name": {
+    "ru": "Беларусь: президентские гранты для граждан Кыргызстана",
+    "orig": "Belarus presidential education grants: Kyrgyzstan selection"
+  },
+  "hostCountry": "BY",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В 2025/26 набор за счёт гранта включал информатику, лечебное дело и преподавание английского. Набор на 2027 и условия проживания не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "KG"
+      ],
+      "evidence": "для граждан Кыргызской Республики выделено пять мест"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "общее высшее образование, бакалавриат"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "ru": "Список специальностей и пяти мест относится к прошлому конкурсу. Проверь новое объявление посольства перед подачей.",
+      "evidence": "В плане приема на 2025/2026 учебный год",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Прошлый конкурс давал бесплатное образование; оплата проживания не подтверждена.",
+      "evidence": "в целях получения бесплатного образования в белорусских учреждениях образования",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://edu.gov.kg/announcements/501/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Список вузов нужно сверить в новом конкурсе."
+    }
+  },
+  "source": {
+    "url": "https://edu.gov.kg/announcements/501/",
+    "pages": [
+      {
+        "url": "https://edu.gov.kg/announcements/501/",
+        "contentHash": "sha256:b8970af20aa283dfce8e836e84ad952c864827d7dea58c7dc92e2604cf6addf5"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:83ed811f2a8a6262b29674aa8c16eb393966f3e30b93e4a6d4a87dedd0874c02",
+    "schoolYears": "sha256:83ed811f2a8a6262b29674aa8c16eb393966f3e30b93e4a6d4a87dedd0874c02",
+    "age": "sha256:83ed811f2a8a6262b29674aa8c16eb393966f3e30b93e4a6d4a87dedd0874c02",
+    "gpa": "sha256:83ed811f2a8a6262b29674aa8c16eb393966f3e30b93e4a6d4a87dedd0874c02",
+    "language": "sha256:83ed811f2a8a6262b29674aa8c16eb393966f3e30b93e4a6d4a87dedd0874c02"
+  }
+}

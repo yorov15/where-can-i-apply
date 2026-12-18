@@ -1,0 +1,129 @@
+{
+  "id": "uniza-biomedical-engineering",
+  "status": "published",
+  "name": {
+    "ru": "Жилинский университет: биомедицинская инженерия",
+    "orig": "University of Žilina: Biomedical Engineering"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Дневная программа на словацком в пределах нормативного срока: плата за обучение не взимается. Это не стипендия на проживание. Сбор за подачу и языковая подготовка отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The basic and other terms and conditions of admission are applicable for applicants from abroad as well as for applicants from Slovakia."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "doklad o úrovni znalostí zo slovenského jazyka minimálne na úrovni B1"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай дневную форму на словацком и проверь стандартный срок программы.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Представь подтверждение словацкого не ниже B1. Точный уровень указан в словацком положении факультета о приёме на 2027/28.",
+      "evidence": "doklad o úrovni znalostí zo slovenského jazyka minimálne na úrovni B1",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В правилах факультета ищи программу «Biomedical Engineering».",
+      "evidence": "Biomedical Engineering",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Подача заявки стоит 25 евро.",
+      "evidence": "Admission fee: Send € 25",
+      "field": null,
+      "fee": {
+        "amount": 25,
+        "currency": "EUR",
+        "evidence": "Admission fee: Send € 25"
+      }
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявку в основной набор бакалавриата до 31 марта 2027.",
+      "evidence": "until 31 March 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Заявку на Biomedical Engineering подай на конкретную программу факультета электротехники.",
+      "evidence": "Application forms shall be submitted for the individual study programmes",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/FEIT/FEIT-BC-2027-2028-en.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/FEIT/FEIT-BC-2027-2028-en.pdf",
+    "pages": [
+      {
+        "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/FEIT/FEIT-BC-2027-2028-en.pdf",
+        "contentHash": "sha256:eed92a620b586e3f41109e19de8cf457e6b89f18eec38456e7b4b3f3068d22df"
+      },
+      {
+        "url": "https://feit.uniza.sk/dokumenty/Prijimacie%20konanie/Zasady%20a%20pravidla%20prijatia%20pre%20Bc%202027_2028.pdf",
+        "contentHash": "sha256:0d2b92af99615ecca1e40250a1bbf17445e2713b058030b02e2c0ff7226419d6"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5b3df56a097526f1be4415eb44aaeb44256618cc7ec901e9333c512ba00072d6",
+    "age": "sha256:5b3df56a097526f1be4415eb44aaeb44256618cc7ec901e9333c512ba00072d6",
+    "gpa": "sha256:5b3df56a097526f1be4415eb44aaeb44256618cc7ec901e9333c512ba00072d6"
+  }
+}

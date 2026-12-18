@@ -1,0 +1,91 @@
+{
+  "id": "belarus-kazakhstan-exchange",
+  "status": "published",
+  "name": {
+    "ru": "Беларусь: межгосударственный обмен для граждан Казахстана",
+    "orig": "Kazakhstan–Belarus bilateral undergraduate grant"
+  },
+  "hostCountry": "BY",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Соглашение предусматривает три места на бакалавриате в год. Стоимость проживания, порядок выплат и срок подачи для нового набора не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "KZ"
+      ],
+      "evidence": "201 citizens of Kazakhstan studied at universities in Belarus"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "bachelor's degree (3 places)"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "ru": "Три места относятся к бакалавриату, а не ко всем уровням вместе. Дату подачи посольство здесь не указывает.",
+      "evidence": "annual equivalent exchange of students in bachelor's degree (3 places)",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Минобразования Казахстана называет места грантами; размера выплат в описании нет.",
+      "evidence": "предоставляют до 6 грантов (бакалавриат - 3",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.gov.kz/org/mfa-minsk/activities/2189?lang=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Список вузов нужно сверить в новом конкурсе."
+    }
+  },
+  "source": {
+    "url": "https://www.gov.kz/org/mfa-minsk/activities/2189?lang=en",
+    "pages": [
+      {
+        "url": "https://www.gov.kz/org/mfa-minsk/activities/2189?lang=en",
+        "contentHash": "sha256:ca845353087cbf3d6649839813a25e1ef348f84242692f93c525df5cd389847b"
+      },
+      {
+        "url": "https://www.gov.kz/org/edu/press/news/details/46528?lang=kk",
+        "contentHash": "sha256:4f052f20a8aad6afd8271db3e0702c7c726740ceb27db76798da3e90224626fd"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:1c62ae2ff8491e9e68b1bc3f3a5ca0de1e23bade3a524e1d2cbda5949f9babc2",
+    "schoolYears": "sha256:1c62ae2ff8491e9e68b1bc3f3a5ca0de1e23bade3a524e1d2cbda5949f9babc2",
+    "age": "sha256:1c62ae2ff8491e9e68b1bc3f3a5ca0de1e23bade3a524e1d2cbda5949f9babc2",
+    "gpa": "sha256:1c62ae2ff8491e9e68b1bc3f3a5ca0de1e23bade3a524e1d2cbda5949f9babc2",
+    "language": "sha256:1c62ae2ff8491e9e68b1bc3f3a5ca0de1e23bade3a524e1d2cbda5949f9babc2"
+  }
+}

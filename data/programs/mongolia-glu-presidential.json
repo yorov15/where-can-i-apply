@@ -1,0 +1,99 @@
+{
+  "id": "mongolia-glu-presidential",
+  "status": "published",
+  "name": {
+    "ru": "Монголия: стипендия отличникам Global Leadership University",
+    "orig": "Global Leadership University Presidential/Honors Scholarship"
+  },
+  "hostCountry": "MN",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Это помощь после зачисления, а не бесплатное поступление. Сначала нужно оплатить обучение; после зачисления можно претендовать на скидку 25–100%. Жильё и будущая скидка не гарантированы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Both domestic and international students are welcome to apply for admission"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Have completed secondary school for undergraduate admission"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Для получения визы после разрешения министерства сначала нужно оплатить учёбу.",
+      "evidence": "the applicant must pay his tuition fee and request a student visa",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "На конкурс допускают после зачисления; пакет зависит от отбора.",
+      "evidence": "After enrolling at GLU, students can apply for the Presidential/Honors Scholarship Program.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Размер скидки определяет конкурс; она может быть частичной.",
+      "evidence": "will cover 25-100 percent of the tuition fees",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://glu.edu.mn/en/scholarships-and-financial-aid/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Монголия"
+    }
+  },
+  "source": {
+    "url": "https://glu.edu.mn/en/scholarships-and-financial-aid/",
+    "pages": [
+      {
+        "url": "https://glu.edu.mn/en/scholarships-and-financial-aid/",
+        "contentHash": "sha256:27b4d54fecacf336a8e78ae4073cbc753f96e0d32f30b00a0ac2820f9f189b39"
+      },
+      {
+        "url": "https://glu.edu.mn/en/admission-requirements/",
+        "contentHash": "sha256:08069a814701317c02246347ea361b639076333e6b6d02265ad30d6e4ff3c4dd"
+      },
+      {
+        "url": "https://glu.edu.mn/en/admission-process/",
+        "contentHash": "sha256:ee155aa4f88734cd00e671a6037275131102b108ec96495ece5db4e849b95928"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:87b9fb1fc9eaec11b4378f0d9140e99b9a1202e3729b5216a018bb8cc3c59087",
+    "schoolYears": "sha256:87b9fb1fc9eaec11b4378f0d9140e99b9a1202e3729b5216a018bb8cc3c59087",
+    "age": "sha256:87b9fb1fc9eaec11b4378f0d9140e99b9a1202e3729b5216a018bb8cc3c59087",
+    "gpa": "sha256:87b9fb1fc9eaec11b4378f0d9140e99b9a1202e3729b5216a018bb8cc3c59087",
+    "language": "sha256:87b9fb1fc9eaec11b4378f0d9140e99b9a1202e3729b5216a018bb8cc3c59087"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "sua-nitra-agriculture",
+  "status": "published",
+  "name": {
+    "ru": "Словацкий аграрный университет в Нитре: сельское хозяйство",
+    "orig": "Slovak University of Agriculture in Nitra: General Agriculture"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Дневная программа на словацком в пределах нормативного срока: плата за обучение не взимается. Это не стипендия на проживание. Сбор за подачу и языковая подготовка отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Termín pre podávanie prihlášok pre zahraničných uchádzačov s vízovou povinnosťou"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "the international student needs to be able to follow the lectures in Slovak language"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай дневную форму на словацком и проверь стандартный срок программы.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Проверь, можешь ли ты слушать занятия на словацком. Университет указывает годичный подготовительный курс для иностранных студентов.",
+      "evidence": "the international student needs to be able to follow the lectures in Slovak language",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В правилах факультета ищи программу «Všeobecné poľnohospodárstvo».",
+      "evidence": "Všeobecné poľnohospodárstvo",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Если нужна виза, подай заявку до 30 марта 2027. Не ориентируйся на более поздний общий срок 30 апреля.",
+      "evidence": "Termín pre podávanie prihlášok pre zahraničných uchádzačov s vízovou povinnosťou: do 30. marca 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Общий первый набор: до 30 апреля 2027. Проверь более раннюю дату для иностранцев, которым нужна виза.",
+      "evidence": "Termíny podania prihlášky na akademický rok 2027/2028* kolo: do 30. apríla 2027",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.fapz.uniag.sk/sk/bakalarsky-stupen",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.fapz.uniag.sk/sk/bakalarsky-stupen",
+    "pages": [
+      {
+        "url": "https://www.fapz.uniag.sk/sk/bakalarsky-stupen",
+        "contentHash": "sha256:79c214ec4ccea34da2d849c3bd7b4ae98cbfd4c323153157eb9094b14e8368c0"
+      },
+      {
+        "url": "https://www.uniag.sk/en/language-preparation-4506",
+        "contentHash": "sha256:0f31ac7397e03fe80ba9038c464503ade76646e48e82800c58f556b91df8bfd7"
+      },
+      {
+        "url": "https://www.portalvs.sk/en/studijny-program/vseobecne-polnohospodarstvo",
+        "contentHash": "sha256:3d7ad9fcc4f5fe198c0024ed9488b975107b98bac50db5cea3f9b379254fab49"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a7673331d427877bbf264b684e7054627220db46acfebad605cd2770abd5a070",
+    "age": "sha256:a7673331d427877bbf264b684e7054627220db46acfebad605cd2770abd5a070",
+    "gpa": "sha256:a7673331d427877bbf264b684e7054627220db46acfebad605cd2770abd5a070"
+  }
+}

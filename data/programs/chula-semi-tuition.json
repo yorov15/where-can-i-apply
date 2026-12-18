@@ -1,0 +1,99 @@
+{
+  "id": "chula-semi-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Университет Чулалонгкорна: стипендия SEMI по полупроводникам",
+    "orig": "Chulalongkorn University SEMI Tuition Scholarship"
+  },
+  "hostCountry": "TH",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": false,
+    "note": {
+      "ru": "Один грант в год оплачивает обучение, сбор программы и медицинскую страховку на четыре года. Пакет ISE с перелётом и жильём для SEMI не предоставляют."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "TH"
+      ],
+      "evidence": "must be non-Thai nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": {
+      "max": 25,
+      "evidence": "Applicants must not be over 25 years old"
+    },
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Укажи стипендию при подаче на SEMI. Для получения гранта нужно поступить.",
+      "evidence": "must apply for the scholarship when they apply for the program",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Стипендия включает страховку, но не деньги на жильё или перелёт.",
+      "evidence": "program fees (138,000 Baht/semester), and health insurance for four years of study.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Получателям нужно работать по заданиям программы не менее 80 часов в семестр.",
+      "evidence": "work at least 80 hours per semester",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ee.eng.chula.ac.th/semi-scholarship-for-international-students/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Университет Чулалонгкорна"
+    }
+  },
+  "source": {
+    "url": "https://ee.eng.chula.ac.th/semi-scholarship-for-international-students/",
+    "pages": [
+      {
+        "url": "https://ee.eng.chula.ac.th/semi-scholarship-for-international-students/",
+        "contentHash": "sha256:ee9a466149bb8a3eae603298edd887f72fcc06cd8a424cbc17cfd00004fc96bf"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:757a3d8fe4bff4ece217703df29818c56629304faa4e5e3e3858388661343e24",
+    "schoolYears": "sha256:757a3d8fe4bff4ece217703df29818c56629304faa4e5e3e3858388661343e24",
+    "gpa": "sha256:757a3d8fe4bff4ece217703df29818c56629304faa4e5e3e3858388661343e24",
+    "language": "sha256:757a3d8fe4bff4ece217703df29818c56629304faa4e5e3e3858388661343e24"
+  }
+}

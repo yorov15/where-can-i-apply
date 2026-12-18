@@ -1,0 +1,117 @@
+{
+  "id": "princess-nourah-external",
+  "status": "published",
+  "name": {
+    "ru": "Университет принцессы Нуры: полный грант для иностранных абитуриенток",
+    "orig": "Princess Nourah bint Abdulrahman University — International Undergraduate Scholarship"
+  },
+  "hostCountry": "SA",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "На портале для проверенных программ: оплата учёбы, ежемесячная выплата, жильё, медицинская страховка и билеты. Размеры и дата следующего набора не указаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Student Type : International Gender : Female",
+      "note": "В карточках этого отбора указан статус International; условия конкретной специальности решают."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "The applicant must hold a high school diploma or its equivalent from their home country",
+      "note": "Проверь признание и срок действия аттестата по выбранной специальности."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Выбери бакалавриат на Study in Saudi с метками International и Full Scholarship. Этот конкурс предназначен для девушек.",
+      "evidence": "Student Type : International Gender : Female",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для проверенных Accounting и Applied Linguistics опубликованы оплата учёбы, выплата, жильё, страховка и билеты. У остальных направлений проверь свою карточку.",
+      "evidence": "Included Benefits Tuition Waiver Monthly Stipend Accommodation Medical Insurance Travel Tickets",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Applied Linguistics: портал указывает средний балл аттестата минимум 95%. Для других специальностей порог свой.",
+      "evidence": "with a minimum average of 95%",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Accounting: портал указывает аттестат от 98%, SAT от 1330 или ACT от 29, отдельную математику и английский. До оплаты тестов уточни, какой именно результат по математике и формат TOEFL примут.",
+      "evidence": "with a minimum average of 98%,recognized for admission to the intended program. 2 General Aptitude Tests: SAT: 1330/1600 OR ACT: 29/36 3 Scientific Tests: ACT Subject Tests: Mathematics 1: 29/36 OR AP Tests: AP Calculus AB: 4/5 4 English Language Proficiency: IELTS: 5 OR TOEFL: IPT: 35-45 PBT: 466",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подготовь аттестат из страны, где учился, и проверь, признают ли его для выбранного бакалавриата.",
+      "evidence": "The applicant must hold a high school diploma or its equivalent from their home country",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://studyinsaudi.sa/en/Programs?degree=Bachelor&institutionId=4ae8117c-b2d9-4b52-a746-6aea83d38fb6&page=1&scholarshipType=full",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://studyinsaudi.sa/en/Programs/Details/99779bc6-f26a-467b-affe-68197218c9ce",
+    "pages": [
+      {
+        "url": "https://studyinsaudi.sa/en/Programs/Details/99779bc6-f26a-467b-affe-68197218c9ce",
+        "contentHash": "sha256:a81ab91028f650d6847d7dfa8fd81deeea1b877ff313c4d8ba9ee8471193b519"
+      },
+      {
+        "url": "https://studyinsaudi.sa/en/Programs/Details/46393e75-0d32-422b-bc81-74b700d6b548",
+        "contentHash": "sha256:717e89c48dbd52baa731846e795476ec1be07795c99e79abb5a29995224974f9"
+      },
+      {
+        "url": "https://studyinsaudi.sa/en/Programs?degree=Bachelor&institutionId=4ae8117c-b2d9-4b52-a746-6aea83d38fb6&page=1&scholarshipType=full",
+        "contentHash": "sha256:de7181be55ba7ed0ef0765f5b8968e01542c5ef2ed31ab452c87503bc3a569c8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business",
+    "humanities"
+  ],
+  "womenOnly": {
+    "evidence": "Student Type : International Gender : Female"
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:0966af5e4eb53e8c948fdb71c2ccc590b63d991e69575da1fa80e6d629272819",
+    "schoolYears": "sha256:0966af5e4eb53e8c948fdb71c2ccc590b63d991e69575da1fa80e6d629272819",
+    "age": "sha256:0966af5e4eb53e8c948fdb71c2ccc590b63d991e69575da1fa80e6d629272819",
+    "gpa": "sha256:0966af5e4eb53e8c948fdb71c2ccc590b63d991e69575da1fa80e6d629272819",
+    "language": "sha256:0966af5e4eb53e8c948fdb71c2ccc590b63d991e69575da1fa80e6d629272819"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "pardubice-biomaterials",
+  "status": "published",
+  "name": {
+    "ru": "Пардубицкий университет: анализ биологических материалов",
+    "orig": "University of Pardubice: Analysis of Biological Materials"
+  },
+  "hostCountry": "CZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение после зачисления на программу вуза на чешском. Подготовка, подача, жильё и поездка в это покрытие не входят."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "require completed secondary education"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "we require at least CEFR B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Проверь язык выбранной программы: бесплатное обучение относится к программам на чешском.",
+      "evidence": "Public and state higher education institutions in Czechia offer tuition-free degree programmes taught in Czech, regardless of nationality.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Факультет химической технологии требует чешский не ниже B2 и указывает интенсивную подготовку.",
+      "evidence": "we require at least CEFR B2",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Заложи отдельно расходы на жизнь, возможный сбор за подачу и подготовительный курс.",
+      "evidence": "You still need to cover other costs, such as application fees, living expenses or the cost of a preparatory Czech course.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "На эту специальность принимают по результатам средней школы; отдельный экзамен на сайте указан для другой программы, Chemistry for Science.",
+      "evidence": "Candidates are admitted without entrance examinations (except for the \"Chemistry for Science\") based on the results of a secondary school.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Распоряжение факультета на 2027/28 указывает точный срок для очного бакалавриата: 31 марта 2027.",
+      "evidence": "for bachelor's study programmes in the full-time form of study by 31st March 2027",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Сбор за подачу на программу на чешском: 650 крон.",
+      "evidence": "Amount: CZK 650",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://fcht.upce.cz/en/fcht/study/bacherol-study.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://fcht.upce.cz/en/fcht/study/bacherol-study.html",
+    "pages": [
+      {
+        "url": "https://fcht.upce.cz/en/fcht/study/bacherol-study.html",
+        "contentHash": "sha256:b30b4e9720c40e4d42f8ff83ba079f31ff9a6d83b02a35676955e0ebe1b2d0b1"
+      },
+      {
+        "url": "https://fcht.upce.cz/sites/default/files/global/2026-11/7151/EN-Smernice%20c.%206_2026%20Prijimaci%20rizeni%20pro%20AR%202027-2028_143744.pdf",
+        "contentHash": "sha256:50f563d1fc294fec2f90fa6ea6a94869706c30d33c90e408d08259fc96bc25cf"
+      },
+      {
+        "url": "https://www.upce.cz/en/study/ects-information/ects-inform/general-admision/study-cz.html",
+        "contentHash": "sha256:c24a406c91ed7514cb32a74f45c97f172e1cee8fc43195b96f53e0ad116f1aeb"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free/",
+        "contentHash": "sha256:dd1327ff5e74345cf63cf61955f0342c0dd2a73462a5c8627be6b72fb718aecf"
+      },
+      {
+        "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
+        "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:b915e8edbb6988e26bd4c6743294c45cd2859215f8a5926ad184b7ee7ef998c0",
+    "age": "sha256:b915e8edbb6988e26bd4c6743294c45cd2859215f8a5926ad184b7ee7ef998c0",
+    "gpa": "sha256:b915e8edbb6988e26bd4c6743294c45cd2859215f8a5926ad184b7ee7ef998c0"
+  }
+}

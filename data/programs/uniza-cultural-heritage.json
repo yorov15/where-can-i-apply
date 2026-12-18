@@ -1,0 +1,125 @@
+{
+  "id": "uniza-cultural-heritage",
+  "status": "published",
+  "name": {
+    "ru": "Жилинский университет: медиаматика и культурное наследие",
+    "orig": "University of Žilina: Mediamatics and Cultural Heritage"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Дневная программа на словацком в пределах нормативного срока: плата за обучение не взимается. Это не стипендия на проживание. Сбор за подачу и языковая подготовка отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Admission requirements are the same for both foreign applicants and applicants from Slovakia."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "written and verbal proficiency of either Slovak or Czech language (equivalent to at least level B1)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай дневную форму на словацком и проверь стандартный срок программы.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подтверди письменный и устный словацкий или чешский минимум B1; если документа нет, институт проверит язык тестом.",
+      "evidence": "written and verbal proficiency of either Slovak or Czech language (equivalent to at least level B1)",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В правилах факультета ищи программу «Mediamatics and Cultural Heritage».",
+      "evidence": "Mediamatics and Cultural Heritage",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Сбор за заявку составляет 20 евро.",
+      "evidence": "Admission fee: Send € 20",
+      "field": null,
+      "fee": {
+        "amount": 20,
+        "currency": "EUR",
+        "evidence": "Admission fee: Send € 20"
+      }
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявку в основной набор бакалавриата до 31 марта 2027.",
+      "evidence": "until 31 March 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Заявки института медиаматики подают и оплачивают по отдельности для каждой программы.",
+      "evidence": "it is necessary to apply for each one individually, including payment of the respective admission procedure fees.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/UMKD/UMKD-BC-2027-2028-en.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/UMKD/UMKD-BC-2027-2028-en.pdf",
+    "pages": [
+      {
+        "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/UMKD/UMKD-BC-2027-2028-en.pdf",
+        "contentHash": "sha256:93ef95ca3f1171be5fc7f9d3a96028d5b5d7d7ac9d687017fee266cd6909982b"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:d9c4aed7afd207d0957cc101423117eab85b95016cea0b3f6119e010b295c2be",
+    "age": "sha256:d9c4aed7afd207d0957cc101423117eab85b95016cea0b3f6119e010b295c2be",
+    "gpa": "sha256:d9c4aed7afd207d0957cc101423117eab85b95016cea0b3f6119e010b295c2be"
+  }
+}

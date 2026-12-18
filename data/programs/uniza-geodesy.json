@@ -1,0 +1,125 @@
+{
+  "id": "uniza-geodesy",
+  "status": "published",
+  "name": {
+    "ru": "Жилинский университет: геодезия и картография",
+    "orig": "University of Žilina: Geodesy and Cartography"
+  },
+  "hostCountry": "SK",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Дневная программа на словацком в пределах нормативного срока: плата за обучение не взимается. Это не стипендия на проживание. Сбор за подачу и языковая подготовка отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The basic and other terms and conditions of admission are applicable for applicants from abroad as well as for applicants from Slovakia."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The basic criterion for admission to a bachelor programme is attainment of complete secondary education or complete secondary vocational education."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Slovak language or Czech language is required at least at the B1 level."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Выбирай дневную форму на словацком и проверь стандартный срок программы.",
+      "evidence": "Full-time study programmes at public and state higher education institutions in the Slovak language are free of charge during the standard length of study.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подтверди словацкий или чешский на уровне B1 либо пройди проверку в рамках вступительного отбора.",
+      "evidence": "Slovak language or Czech language is required at least at the B1 level.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В правилах факультета ищи программу «Geodesy and Cartography».",
+      "evidence": "Geodesy and Cartography",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Сбор за подачу на программу на словацком составляет 35 евро.",
+      "evidence": "Admission fee: €35 (for applications to a study programme accredited in the Slovak language)",
+      "field": null,
+      "fee": {
+        "amount": 35,
+        "currency": "EUR",
+        "evidence": "Admission fee: €35 (for applications to a study programme accredited in the Slovak language)"
+      }
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявку в основной набор бакалавриата до 31 марта 2027.",
+      "evidence": "until 31 March 2027",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Если выбираешь несколько программ строительного факультета, укажи их в порядке предпочтения в одной заявке.",
+      "evidence": "one application form where applicants indicate the study programmes in order of their preference is sufficient.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SvF/SvF-BC-2027-2028-en.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SvF/SvF-BC-2027-2028-en.pdf",
+    "pages": [
+      {
+        "url": "https://uniza.sk/images/pdf/INFOLETAKY-akreditovanych-studijnych-programov/programy-2027-2028/SvF/SvF-BC-2027-2028-en.pdf",
+        "contentHash": "sha256:ec80a3230562e9578fd3e68e1b66573669458128f604643e3b391aa0818649fb"
+      },
+      {
+        "url": "https://www.slovensko.sk/en/life-situation/life-situation/_what-do-i-need-to-do-if-i-want/",
+        "contentHash": "sha256:fc45d3709eaf79388129e025f9106a42757602e1efc3a56f515c244bc4d7ffb8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:4ad9e179bf1e37deff4986f4dfce24ef6b435aaf24c9c9ceeb5ff8e6047a8212",
+    "age": "sha256:4ad9e179bf1e37deff4986f4dfce24ef6b435aaf24c9c9ceeb5ff8e6047a8212",
+    "gpa": "sha256:4ad9e179bf1e37deff4986f4dfce24ef6b435aaf24c9c9ceeb5ff8e6047a8212"
+  }
+}

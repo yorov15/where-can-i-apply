@@ -1,0 +1,93 @@
+{
+  "id": "mongolia-num-kyrgyz-grants",
+  "status": "published",
+  "name": {
+    "ru": "Монголия: конкурс Кыргызстана в Монгольский национальный университет",
+    "orig": "National University of Mongolia: Kyrgyz government nomination"
+  },
+  "hostCountry": "MN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В 2025/26 Монголия предлагала два места, год монгольского языка и бакалавриат. Ежемесячная выплата предназначалась для общежития. Следующий набор не объявлен."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "KG"
+      ],
+      "evidence": "Монголиянын Улуттук университетине эки кыргызстандык студентти"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Бакалавриат программасында"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "ru": "Проверь новый набор на сайте кыргызского министерства. Объявление описывает 2025/26.",
+      "evidence": "2025-2026-окуу жылына",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "В прошлом конкурсе стипендия включала бакалавриат после языковой подготовки.",
+      "evidence": "Бакалавриат программасында 3,5-4 жыл окуу",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Жилищная выплата прошлого набора не подтверждает оплату еды или проезда.",
+      "evidence": "Жатаканада жашоо чыгымдарын жабуу үчүн ай сайын төлөнүүчү жөлөкпул.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://edu.gov.kg/posts/4104/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Монголия"
+    }
+  },
+  "source": {
+    "url": "https://edu.gov.kg/posts/4104/",
+    "pages": [
+      {
+        "url": "https://edu.gov.kg/posts/4104/",
+        "contentHash": "sha256:5dbce00d163284380193c1abc900cb1f040fd58683da737fba59f3e1edfd3f5c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:440bdbabb48667eaad6eb4d2bcd160275202fcf2868c6ad331d3b2bf3afe8076",
+    "schoolYears": "sha256:440bdbabb48667eaad6eb4d2bcd160275202fcf2868c6ad331d3b2bf3afe8076",
+    "age": "sha256:440bdbabb48667eaad6eb4d2bcd160275202fcf2868c6ad331d3b2bf3afe8076",
+    "gpa": "sha256:440bdbabb48667eaad6eb4d2bcd160275202fcf2868c6ad331d3b2bf3afe8076",
+    "language": "sha256:440bdbabb48667eaad6eb4d2bcd160275202fcf2868c6ad331d3b2bf3afe8076"
+  }
+}
