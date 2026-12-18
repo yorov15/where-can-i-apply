@@ -1,0 +1,179 @@
+{
+  "id": "aristotle-informatics-gr",
+  "status": "published",
+  "name": {
+    "ru": "Университет Аристотеля — информатика на греческом",
+    "orig": "Aristotle University of Thessaloniki — Informatics"
+  },
+  "hostCountry": "GR",
+  "kind": "university",
+  "level": "bachelor",
+  "majors": [
+    "cs"
+  ],
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Учёба на программе бесплатна. Греческий и его сертификация, переводы, отправка документов, жильё и поездка оплачиваются отдельно, если нужны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "aliens / foreign nationals of non-Greek origin (graduates of high schools outside the EU)"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Secondary education qualification from a foreign school establishing the right to be admitted to universities in the issuing country."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Secondary education qualification from a foreign school establishing the right to be admitted to universities in the issuing country."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "a certificate of B2 level (or higher, e.g. C1, C2) issued by the Greek Language Centre of Thessaloniki"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "note",
+      "ru": "Салоники, очная информатика; отдельно от англоязычных программ.",
+      "evidence": "Informatics",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "На этой грекоязычной программе нет платы за обучение; это не стипендия на жизнь.",
+      "evidence": "Tuition Fee Free",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для иностранного набора 2027/28 Study in Greece объявил открытие в начале июля. Точные даты подачи ещё не опубликованы.",
+      "evidence": "for the academic year 2027-2028 will open at the beginning of July.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Выбери категорию выпускников иностранных школ. При школе за пределами Греции как минимум один родитель должен быть негреческого происхождения.",
+      "evidence": "At least one of the candidates' parents is not of Greek origin.",
+      "field": "citizenship"
+    },
+    {
+      "kind": "documents",
+      "ru": "Приложи аттестат с правом поступления в стране выдачи и официальный перевод на греческий. Подтверди соответствие аттестата по правилам министерства.",
+      "evidence": "Secondary education qualification from a foreign school establishing the right to be admitted to universities in the issuing country.",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "must",
+      "ru": "Для иностранного аттестата два последних класса должны быть пройдены очно за пределами Греции.",
+      "evidence": "Having attended at least the last 2 years of high school or equivalent school in a foreign country, on a full-time basis.",
+      "field": "schoolYears"
+    },
+    {
+      "kind": "steps",
+      "ru": "После онлайн-подачи распечатай и подпиши документы и отправь пакет курьером в министерство. Проверяй срок бумажной подачи отдельно.",
+      "evidence": "send them by courier to the Greek Ministry of Education, Religious Affairs and Sports by the specified deadline",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "К зачислению подтверди знание греческого (например, сертификатом B2 Центра греческого языка).",
+      "evidence": "a certificate of B2 level (or higher, e.g. C1, C2) issued by the Greek Language Centre of Thessaloniki",
+      "field": "language"
+    },
+    {
+      "kind": "workaround",
+      "ru": "Если тебя примут без нужного сертификата, вуз допускает зачисление в следующем учебном году после получения сертификата.",
+      "evidence": "Candidates who do not hold any of those language certificates, can only enroll in the next academic year of their admission to a Greek University",
+      "field": "language"
+    },
+    {
+      "kind": "money",
+      "ru": "У языкового центра Афинского университета курсы оплачиваются при записи. Подготовку не включают в бесплатный бакалавриат.",
+      "evidence": "The fees must be paid upon registration.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Государственная процедура подачи бесплатна; это не отменяет расходов на пересылку, переводы и языковую подготовку.",
+      "evidence": "Provided without cost",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://en.mitos.gov.gr/index.php/%CE%94%CE%94%3AComputerised_form_for_aliens_/_foreign_nationals_of_non-Greek_origin",
+  "applyChannel": {
+    "routes": [
+      {
+        "type": "government",
+        "name": "Портал Минобразования Греции",
+        "url": "https://exams-foreigner.it.minedu.gov.gr",
+        "note": "Портал открывается в период конкурса; после электронной подачи отправь документы курьером по инструкции.",
+        "evidence": "Electronic application",
+        "source": {
+          "url": "https://en.mitos.gov.gr/index.php/%CE%94%CE%94%3AComputerised_form_for_aliens_/_foreign_nationals_of_non-Greek_origin",
+          "lastVerified": "2026-12-18",
+          "contentHash": "sha256:a16665a19098b9c0e525677c5bc90752208741be1b4b701ec2fce853296ee0df"
+        }
+      }
+    ]
+  },
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Aristotle University of Thessaloniki"
+    }
+  },
+  "source": {
+    "url": "https://studies.minedu.gov.gr/program/1762/bachelor/informatics/",
+    "pages": [
+      {
+        "url": "https://studies.minedu.gov.gr/program/1762/bachelor/informatics/",
+        "contentHash": "sha256:4ac91dcf3a3b5387b735e3739b5bda54d1d087ef19c05fa05300b57832e5d4c4"
+      },
+      {
+        "url": "https://helpdesk.studyingreece.edu.gr/kb/faq.php?id=4",
+        "contentHash": "sha256:ba69500d9ea0deaf8cbe0a3d2d19620828df4f1a514bfb74e49005b87269e884"
+      },
+      {
+        "url": "https://en.mitos.gov.gr/index.php/%CE%94%CE%94%3AComputerised_form_for_aliens_/_foreign_nationals_of_non-Greek_origin",
+        "contentHash": "sha256:a16665a19098b9c0e525677c5bc90752208741be1b4b701ec2fce853296ee0df"
+      },
+      {
+        "url": "https://www.minedu.gov.gr/anotati-ekpaidefsi",
+        "contentHash": "sha256:68ed21478a182b51a6d64451ed66087edb8baa4f8f2aa3893f196a9b81fb8801"
+      },
+      {
+        "url": "https://studyingreece.edu.gr/learn-greek/",
+        "contentHash": "sha256:949dc3d56432a8d4b76b19706237ab5f983282d4c11dbbc48bd7a67547d25f7d"
+      },
+      {
+        "url": "https://en.greekcourses.uoa.gr/faq/fees",
+        "contentHash": "sha256:2af0c34c454dd1103795696223212939a6abc823f962475e9360015f3aeea02d"
+      }
+    ],
+    "approvedBy": "assistant",
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "leftEmpty": {
+    "schoolCountry": "sha256:a73cc223253dd7ae8fdee222d2528ac32c044500bba5dd3a38be9908df7bf937",
+    "age": "sha256:a73cc223253dd7ae8fdee222d2528ac32c044500bba5dd3a38be9908df7bf937",
+    "gpa": "sha256:a73cc223253dd7ae8fdee222d2528ac32c044500bba5dd3a38be9908df7bf937"
+  }
+}
