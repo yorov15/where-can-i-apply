@@ -1,0 +1,102 @@
+{
+  "id": "hucm-henan-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Henan University of Chinese Medicine: конкурс провинции Хэнань",
+    "orig": "Henan University of Chinese Medicine — Henan Provincial Government Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В бакалаврском наборе 2026 грант снимал плату за учёбу и подачу заявки. Новый набор, покрытие и условия пока не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "be a citizen of a country other than the PRC"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "high school diploma or above"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Найди новое объявление Henan University of Chinese Medicine. Проверь, доступен ли грант провинции в форме, что покрывает и какие условия установлены сейчас.",
+      "evidence": "Mathematics is a compulsory subject, and the test scores must be submitted before the application deadline"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "В 2026 грант снимал плату за учёбу и подачу; содержание не было подтверждено.",
+      "evidence": "Both scholarships cover the full amount of tuition fees and application fees."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "В 2026 в анкете можно было выбрать грант провинции или стипендию вуза, не обе. Срок закончился 20 июня 2026.",
+      "evidence": "either the \"Henan Provincial Government Scholarship\" or the \"Zhongjing International Scholarship of Henan University of Chinese Medicine\""
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "В наборе 2026 нужен был аттестат и возраст до 30 лет; для китайской медицины было возможным послабление. HSK 4 относился к тому же набору.",
+      "evidence": "high school diploma or above, under the age of 30, and for Chinese medicine majors, the age limit may be appropriately relaxed according to the actual situation"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "В 2026 на CSCA была обязательна математика; результаты подавались до старого дедлайна.",
+      "evidence": "Mathematics is a compulsory subject, and the test scores must be submitted before the application deadline"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://sie.hactcm.edu.cn/info/1524/7625.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://sie.hactcm.edu.cn/info/1524/7625.htm",
+    "pages": [
+      {
+        "url": "https://sie.hactcm.edu.cn/info/1524/7625.htm",
+        "contentHash": "sha256:424abd72f0346a8c7dc1d5ab3af79a2ca0ec0fa03867e9d53301961addeedfae"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "medicine"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:d7363d3295a80a764a3bd366728b588672f864abc9b5c0e1efb053b0daf72630",
+    "schoolYears": "sha256:d7363d3295a80a764a3bd366728b588672f864abc9b5c0e1efb053b0daf72630",
+    "age": "sha256:d7363d3295a80a764a3bd366728b588672f864abc9b5c0e1efb053b0daf72630",
+    "gpa": "sha256:d7363d3295a80a764a3bd366728b588672f864abc9b5c0e1efb053b0daf72630"
+  }
+}

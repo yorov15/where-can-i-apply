@@ -1,0 +1,145 @@
+{
+  "id": "manchester-humanitarian",
+  "status": "published",
+  "name": {
+    "ru": "Манчестер: стипендия для вынужденно перемещённых с оффером",
+    "orig": "The University of Manchester Humanitarian Scholarships"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "В наборе 2027 оплачивают учёбу, расходы на жизнь, включая жильё и питание, и визу. Сбор UCAS платит сам абитуриент; перелёт в перечне покрытия не назван."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "AF",
+        "CM",
+        "MM",
+        "SD"
+      ],
+      "evidence": "you're a national of Afghanistan, Cameroon, Myanmar or Sudan"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "you hold an unconditional offer for an eligible three-year undergraduate course"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "your tuition fees; living expenses, including accommodation and food; visa costs.",
+      "ru": "У победителей вуз оплачивает учёбу, проживание, питание и визу. В конкурсе на 2027 год две стипендии."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "you're at serious risk because of war or conflict; you've had to leave your home country, or move within it, in the last three years because of conflict",
+      "ru": "Нужны серьёзный риск из-за войны или конфликта и вынужденный переезд за последние три года: внутри страны или за рубеж. Один небольшой доход не даёт права подать."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "you've been unable to start or complete a university degree; you've never studied in the UK or EU",
+      "ru": "Подай, только если не смог начать или закончить вуз и раньше не учился в Британии или Евросоюзе."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "you're currently living in the UK or the EU; or you're a national of Afghanistan, Cameroon, Myanmar or Sudan",
+      "ru": "Конкурс недоступен тем, кто сейчас живёт в Британии или ЕС, и гражданам Афганистана, Камеруна, Мьянмы и Судана."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "you hold an unconditional offer for an eligible three-year undergraduate course",
+      "ru": "До подачи на стипендию получи безусловный оффер подходящего трёхлетнего бакалавриата с началом в сентябре 2027 и выполни языковые требования своего курса."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "medicine, dentistry, nursing or architecture degrees; courses with a Foundation Year",
+      "ru": "Не подходят медицина, стоматология, сестринское дело, архитектура и программы с подготовительным годом."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "some courses may not accept applications after the UCAS equal consideration date (13 January 2027)",
+      "ru": "Не жди июня, чтобы подать в вуз. Обычная дата равного рассмотрения UCAS: 13 января 2027. Позже проверь у выбранного курса, принимает ли он заявки."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "Apply for the scholarship From 3 June 2027 Scholarship application deadline 30 June 2027 at 5pm (BST)",
+      "ru": "Окно 3–30 июня относится только к форме стипендии с готовым оффером. Отправь форму до 17:00 BST 30 июня 2027."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "the University cannot cover the cost of the UCAS fee",
+      "ru": "Учти сбор UCAS: университет его не оплачивает."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "The University does not accept the Duolingo English Test",
+      "ru": "Уточни допустимый экзамен и балл в требованиях своей программы. Duolingo English Test вуз не принимает."
+    }
+  ],
+  "deadline": {
+    "opens": "2027-06-03",
+    "closes": "2027-06-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/humanitarian-scholarship/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "The University of Manchester"
+    }
+  },
+  "source": {
+    "url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/humanitarian-scholarship/",
+    "pages": [
+      {
+        "url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/humanitarian-scholarship/",
+        "contentHash": "sha256:fee653fc5ab8ae7775884c1d98de6ab924a3146faa6062125a422ee3e095bcea"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "cs",
+    "engineering",
+    "natural",
+    "business",
+    "social",
+    "humanities",
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:d4fc5c9ac845b27ca2502c9a87cc1f8daa6065e75df206ca387ef39f3ea2d6b3",
+    "schoolYears": "sha256:d4fc5c9ac845b27ca2502c9a87cc1f8daa6065e75df206ca387ef39f3ea2d6b3",
+    "age": "sha256:d4fc5c9ac845b27ca2502c9a87cc1f8daa6065e75df206ca387ef39f3ea2d6b3",
+    "gpa": "sha256:d4fc5c9ac845b27ca2502c9a87cc1f8daa6065e75df206ca387ef39f3ea2d6b3",
+    "language": "sha256:d4fc5c9ac845b27ca2502c9a87cc1f8daa6065e75df206ca387ef39f3ea2d6b3"
+  }
+}

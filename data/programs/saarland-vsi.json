@@ -1,0 +1,113 @@
+{
+  "id": "saarland-vsi",
+  "status": "published",
+  "name": {
+    "ru": "Саарский университет: международный подготовительный курс VSI",
+    "orig": "Universität des Saarlandes — Vorbereitungsstudium International (VSI)"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В VSI нет платы за подготовку, но есть семестровый взнос. На большинстве программ вуза платят только взнос. Допуск ограничен перечнем бакалавриатов, на произвольное направление после VSI перейти нельзя."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "international foundation programmes (VSI) offer you a path to studying at Saarland University"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "meet the requirements for indirect access"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "German (not required)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Семестровый взнос обязателен, сама подготовительная программа бесплатна.",
+      "evidence": "You do not have to pay tuition fees during the international foundation programme - only the small semester fee",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Закажи VPD в uni-assist для подтверждения непрямого допуска. Вторым шагом подайся на выбранный профиль VSI.",
+      "evidence": "The first step is to request preliminary review documentation (VPD) from uni-assist",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Выбери профиль до подачи: STEM, бизнес/экономика или гуманитарные науки. Не каждый бакалавриат доступен после VSI.",
+      "evidence": "students on a VSI international foundation programme only have access to a limited number of Bachelor's degree programmes.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Немецкий до подачи не обязателен. На бизнес/экономику нужен английский минимум B1; у гуманитарных программ есть свои языковые требования.",
+      "evidence": "VSI Business Science and Economics: Proof of proficiency in English (at least B1)",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Перед выбором степени проверь её условия: на большинстве программ вуза только семестровый взнос.",
+      "evidence": "For most degree programmes, students only need to pay the semester fee.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-saarland.de/en/international-foundation-programmes.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-saarland.de/en/international-foundation-programmes.html",
+    "pages": [
+      {
+        "url": "https://www.uni-saarland.de/en/international-foundation-programmes.html",
+        "contentHash": "sha256:cbdecd52a815e05c790d54c638998967e7b2650b49f80808f4026b7dab94adac"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "natural",
+    "business",
+    "humanities"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:20fbc0dba5a85f1f5cbe8d75c15d0363238c239faa32902313fd2af3cc6b0045",
+    "age": "sha256:20fbc0dba5a85f1f5cbe8d75c15d0363238c239faa32902313fd2af3cc6b0045",
+    "gpa": "sha256:20fbc0dba5a85f1f5cbe8d75c15d0363238c239faa32902313fd2af3cc6b0045"
+  }
+}

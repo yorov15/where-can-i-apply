@@ -1,0 +1,114 @@
+{
+  "id": "ilmenau-nordhausen-path",
+  "status": "published",
+  "name": {
+    "ru": "Технический университет Ильменау: подготовка в Нордхаузене",
+    "orig": "TU Ilmenau — bachelor via Thüringer Staatliches Studienkolleg"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Университет не берёт плату за учёбу, но взимает семестровый взнос. При условном приёме в Studienkolleg подготовка в Нордхаузене длится год. Расходы на жизнь остаются."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Valid for all non-EU/non-EEA countries"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "School-leaving certificates from some countries are not equivalent to the German Abitur."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "B1 (Bachelor's application)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Учти обязательный семестровый взнос.",
+      "evidence": "there are no tuition fees apart from the semester contribution.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Отправь документы об образовании через uni-assist: служба проверяет, нужен ли подготовительный год.",
+      "evidence": "All applications to TU Ilmenau with international certificates will be submitted through uni-assist",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для подачи на бакалавриат нужен немецкий B1. Это не уровень прямого зачисления.",
+      "evidence": "The minimum language levels required for application are B1 (Bachelor's application)",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "При условном допуске занимайся в Нордхаузене, а не на обычном языковом курсе.",
+      "evidence": "You will then attend the Thuringian State Studienkolleg in Nordhausen and prepare for your studies in Ilmenau within a year",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Для аттестатов не из ЕС/ЕЭЗ на бакалавриат принимают на зиму. Обычное окно: 16 января – 30 сентября, не летний набор.",
+      "evidence": "Bachelor studies Winter semester: January 16 to September 30 Summer semester: No application for summer semester for all bachelor programs",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.tu-ilmenau.de/en/international/come-in/degree-seeking-students/bachelor-master/application-with-foreign-certificates",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.tu-ilmenau.de/en/international/come-in/degree-seeking-students/bachelor-master/application-with-foreign-certificates",
+    "pages": [
+      {
+        "url": "https://www.tu-ilmenau.de/en/international/come-in/degree-seeking-students/bachelor-master/application-with-foreign-certificates",
+        "contentHash": "sha256:486bfdffdbe7a0f9c58555db6c346aa3deb479487565cc17d1ce215386e241fe"
+      },
+      {
+        "url": "https://www.tu-ilmenau.de/en/international/campus-international/we4you/funding",
+        "contentHash": "sha256:46c4bab1150844f70f0b0071a2673aba5520e34ee19816ae7f817fcf23461d22"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:acb345bb7c7c1f746c8f180064afd8a8dc809b7015852fb4917af5519ab1ff07",
+    "age": "sha256:acb345bb7c7c1f746c8f180064afd8a8dc809b7015852fb4917af5519ab1ff07",
+    "gpa": "sha256:acb345bb7c7c1f746c8f180064afd8a8dc809b7015852fb4917af5519ab1ff07"
+  }
+}

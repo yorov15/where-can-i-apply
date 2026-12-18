@@ -1,0 +1,118 @@
+{
+  "id": "htwk-leipzig-zittau",
+  "status": "published",
+  "name": {
+    "ru": "HTWK Лейпцига: прикладной бакалавриат через Циттау",
+    "orig": "HTWK Leipzig — first degree via Studienkolleg Zittau"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На первом бакалавриате платы за учёбу нет, но есть семестровый взнос. Перед ним подготовительный курс TI/WW в Циттау стоит €2 100 за семестр; FSP до €300. Эти расходы не покрыты."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants with a foreign university entrance qualification that is not equivalent to the German \"Abitur\""
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants with a foreign university entrance qualification that is not equivalent to the German \"Abitur\""
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "With B1/B2: April 1 - June 15"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "На первом бакалавриате HTWK нет платы за учёбу. Это правило не отменяет семестрового взноса.",
+      "evidence": "there are no tuition fees for first degree programmes (Bachelor) at HTWK Leipzig.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Проверь эквивалентность аттестата. Если нужен FSP, подавай заявку через uni-assist и готовься к вступительному испытанию в Циттау.",
+      "evidence": "Preparations for the exam take place at the Studienkolleg and require getting a good grade in the placement test.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "С B1/B2 срок подачи через uni-assist раньше, чем при прямом входе с C1: обычные периоды 1 апреля – 15 июня и 1 ноября – 15 декабря.",
+      "evidence": "Deadlines With B1/B2: April 1 - June 15 and November 1 - December 15",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "По тарифу самого колледжа в Циттау, профильный курс TI/WW стоит €2 100 за семестр; отдельно за экзамен FSP до €300. Не перепутай с языковым курсом DSH.",
+      "evidence": "FSP: 2.100,00 €/Semester für die Vorbereitung auf die Feststellungsprüfung im TI- oder WW-Kurs",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.htwk-leipzig.de/studies/before-your-studies/how-to-apply/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.htwk-leipzig.de/studies/before-your-studies/how-to-apply/",
+    "pages": [
+      {
+        "url": "https://www.htwk-leipzig.de/studies/before-your-studies/how-to-apply/",
+        "contentHash": "sha256:39499d166906a9ef20bc7e7d27f4ad1ca26020bc6c7a84a8ee326d1d093bc372"
+      },
+      {
+        "url": "https://www.htwk-leipzig.de/studies/before-your-studies/financing-your-studies/",
+        "contentHash": "sha256:62ad36a4dabf469d66c8e6a609ff5741e69f663a7e9717f96a45827016ad2c80"
+      },
+      {
+        "url": "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+        "contentHash": "sha256:13687968244317624245b00bbf75aa9cc5574c3119be11b3f74d78e016457e4c"
+      },
+      {
+        "url": "https://studienkolleg.hszg.de/leben-lernen",
+        "contentHash": "sha256:99676aa335beee7b2550cfe9546a4a381901b4f339377ca2cd98be825e47d959"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:38889a41b1c9a42c3b146dc35d2e1346c2f28e45d0a635877aa6955af7f7a428",
+    "age": "sha256:38889a41b1c9a42c3b146dc35d2e1346c2f28e45d0a635877aa6955af7f7a428",
+    "gpa": "sha256:38889a41b1c9a42c3b146dc35d2e1346c2f28e45d0a635877aa6955af7f7a428"
+  }
+}

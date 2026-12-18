@@ -1,0 +1,97 @@
+{
+  "id": "molise-esu",
+  "status": "published",
+  "name": {
+    "ru": "Молизе: региональная стипендия ESU",
+    "orig": "Ente per il Diritto allo Studio Universitario del Molise"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В правилах 2026/27 первокурсники могли подать на региональную помощь. Будущие суммы не объявлены. Поступление в университет и конкурс на помощь оформляются отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "gli studenti stranieri"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для работы с объявлением выбери раздел matricola, если впервые зачисляешься на первый курс.",
+      "evidence": "lo studente che si iscrive per la prima volta ad un primo anno"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Если доходы и имущество семьи только за границей, подготовь сведения о составе семьи и доходах её членов.",
+      "evidence": "redditi e/o patrimonio esclusivamente all’estero"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "В опубликованных правилах предусмотрен отдельный порядок для беженцев и лиц без гражданства.",
+      "evidence": "gli studenti apolidi"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.esu.molise.it/attachments/article/133/BANDO.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Молизе: региональная стипендия ESU"
+    }
+  },
+  "source": {
+    "url": "https://www.esu.molise.it/attachments/article/133/BANDO.pdf",
+    "pages": [
+      {
+        "url": "https://www.esu.molise.it/attachments/article/133/BANDO.pdf",
+        "contentHash": "sha256:3be1033c09fdb66175f133e9b9976f4667e2dd7f6447e20ac18d59499f1fd719"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:417549cb49de5a7d635d96faa5ddc9ecdf2581f640c219cd2c67e5b6636f511d",
+    "age": "sha256:417549cb49de5a7d635d96faa5ddc9ecdf2581f640c219cd2c67e5b6636f511d",
+    "gpa": "sha256:417549cb49de5a7d635d96faa5ddc9ecdf2581f640c219cd2c67e5b6636f511d",
+    "language": "sha256:417549cb49de5a7d635d96faa5ddc9ecdf2581f640c219cd2c67e5b6636f511d"
+  }
+}

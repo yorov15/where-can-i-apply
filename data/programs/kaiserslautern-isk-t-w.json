@@ -1,0 +1,127 @@
+{
+  "id": "kaiserslautern-isk-t-w",
+  "status": "published",
+  "name": {
+    "ru": "Высшая школа Кайзерслаутерна: подготовка по технике и экономике",
+    "orig": "Hochschule Kaiserslautern — Internationales Studienkolleg T/W"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Без платы за обучение в государственном вузе Рейнланд-Пфальца. Подготовка к профильному экзамену T/TI или W/WW; семестровый взнос, жильё и дорога отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "prospective students with foreign educational certificates"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "who have an indirect university entrance qualification"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Sprachzertifikat auf dem Niveau B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Учти семестровый сбор отдельно от обучения: вуз не берёт плату за учёбу.",
+      "evidence": "You do not have to pay any tuition fees in Rheinland-Pfalz. Social contribution",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери технический или экономический курс, если аттестат даёт непрямой доступ.",
+      "evidence": "Technology (T/TI) Economics (W/WW)",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "На зиму 2027/28 отправь онлайн-заявку до 15 апреля, 23:59 по летнему времени Германии. Дополнительные документы по почте должны поступить до 15 мая.",
+      "evidence": "April 2027 (23.59 Uhr MESZ) möglich - Ihre ergänzenden Bewerbungsunterlagen erwarten wir per Post bis zum 15. Mai 2027",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Это профильная подготовка, а не отдельный языковой курс.",
+      "evidence": "We do NOT offer German or integration courses for international prospective students.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подай сертификат немецкого минимум B2 для международного Studienkolleg.",
+      "evidence": "mindestens ein Sprachzertifikat auf dem Niveau B2",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Колледж сообщил 16 ноября, что портал для зимы 2027/28 открыт. Сам день начала приёма из этого сообщения не следует.",
+      "evidence": "16.11.2026: Bewerbung zum Wintersemester 2027/28 Das Online-Bewerbungsportal ist geöffnet",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://hs-kl.de/en/international/internationales-studienkolleg",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://hs-kl.de/en/international/internationales-studienkolleg",
+    "pages": [
+      {
+        "url": "https://hs-kl.de/en/international/internationales-studienkolleg",
+        "contentHash": "sha256:0a9a9a6a7ad760afc2e6d52a086c48951988a167819c1ae76960437e4f76a298"
+      },
+      {
+        "url": "https://www.hs-kl.de/en/international/from-abroad/costs",
+        "contentHash": "sha256:8ebe2ea3e50ff7d0ef52e74531d77b9fa0601198a921bda8adee606782d9c886"
+      },
+      {
+        "url": "https://www.hs-kl.de/international/internationales-studienkolleg/bewerbung",
+        "contentHash": "sha256:f34f6e32ac5cfe6e4318b27b8fff2debf8009510f5fad5d886da113fc22e0a0a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "natural",
+    "cs",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:062c072506110c912034f6b6bd605d812b1fc7b51f4b402cdc6367704e1b047e",
+    "age": "sha256:062c072506110c912034f6b6bd605d812b1fc7b51f4b402cdc6367704e1b047e",
+    "gpa": "sha256:062c072506110c912034f6b6bd605d812b1fc7b51f4b402cdc6367704e1b047e"
+  }
+}

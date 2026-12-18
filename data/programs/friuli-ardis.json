@@ -1,0 +1,101 @@
+{
+  "id": "friuli-ardis",
+  "status": "published",
+  "name": {
+    "ru": "Фриули — Венеция-Джулия: региональная стипендия ARDiS",
+    "orig": "ARDiS Friuli Venezia Giulia"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Размер денежной помощи зависит от положения студента. У ARDiS также есть питание, места в резиденциях и помощь с арендой; это не обещание всех услуг сразу."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "capable and deserving students lacking financial resources"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Проверь условия зачисления, успеваемости, дохода и имущества: служба Удине перечисляет все четыре критерия.",
+      "evidence": "a particular status of registration, merit, income and wealth"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Поскольку сумма зависит от положения студента, не закладывай в бюджет одинаковую выплату для всех.",
+      "evidence": "It consists of a sum of money"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Смотри объявление ARDiS и правила отдельной услуги, если тебе нужно жильё.",
+      "evidence": "housing in the university residences, contributions to rental agreements"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://web.units.it/page/en/dsdi/gen/node/163",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Фриули — Венеция-Джулия: региональная стипендия ARDiS"
+    }
+  },
+  "source": {
+    "url": "https://web.units.it/page/en/dsdi/gen/node/163",
+    "pages": [
+      {
+        "url": "https://web.units.it/page/en/dsdi/gen/node/163",
+        "contentHash": "sha256:41c7c8784e9063b554939b26e78e7616e5042f745b02421c7864540d9c4783e7"
+      },
+      {
+        "url": "https://www.uniud.it/en/uniud-international/International_Students/contenuti-linkati/attach/UNIUDoperatinginstructions.pdf",
+        "contentHash": "sha256:dcd3bd62584a060eb27d846185ea65171c15b2115ccd4b161d5de5854674e7f2"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3bc065daaf9cde996cff572fe61460b9b935e937f7da45061fed9145abb7cd74",
+    "age": "sha256:3bc065daaf9cde996cff572fe61460b9b935e937f7da45061fed9145abb7cd74",
+    "gpa": "sha256:3bc065daaf9cde996cff572fe61460b9b935e937f7da45061fed9145abb7cd74",
+    "language": "sha256:3bc065daaf9cde996cff572fe61460b9b935e937f7da45061fed9145abb7cd74"
+  }
+}

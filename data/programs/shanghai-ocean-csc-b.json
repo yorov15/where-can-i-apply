@@ -1,0 +1,100 @@
+{
+  "id": "shanghai-ocean-csc-b",
+  "status": "published",
+  "name": {
+    "ru": "Shanghai Ocean University: CSC Type B, бакалавриат",
+    "orig": "Shanghai Ocean University — CSC Type B bachelor track"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Не городской SGS и не посольский Type A. Пакет CSC для бакалавров: полная плата, двухместное общежитие, страховка, 2 500 CNY в месяц. 30 мая 2027 — общий срок подачи бакалавров, не отдельно подтверждённый предел для CSC B."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Non-Chinese citizens"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай университетскую анкету и заявку CSC Type B, код 10264; вуз делает предварительную рекомендацию, окончательное решение принимает CSC.",
+      "evidence": "The CSC council will review the application materials and issue the final scholarship result. SHOU Agency Code: 10264"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Пакет CSC покрывает полную плату, двухместное общежитие, страховку и 2 500 CNY в месяц для бакалавра.",
+      "evidence": "Full tuition waiver Free International Student Apartment Double room accommodation covered Monthly living allowance (Bachelor 2500RMB) Medical Insurance Covered"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Сдай CSCA и сверь язык и предметы своей специальности в перечне SHOU до подачи.",
+      "evidence": "Students are required to take the China Scholastic Competency Assessment (CSCA)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Общий дедлайн бакалавриата 30 мая 2027. Срок CSC B может отличаться; уточни его до оплаты.",
+      "evidence": "Application Deadline M ay 30th ,2027."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ieo.shou.edu.cn/_t1955/2026/1105/c18223a357154/page.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://ieo.shou.edu.cn/_t1955/2026/1105/c18223a357154/page.htm",
+    "pages": [
+      {
+        "url": "https://ieo.shou.edu.cn/_t1955/2026/1105/c18223a357154/page.htm",
+        "contentHash": "sha256:3577c109d0484c837b646eb480f286e88aae9cca9ceb30028c9465e372359934"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:6a1d9bcb9f75bd4ef1778ec2a4edad4d5ed7873e744e23c594dc2bc6ed3123f4",
+    "schoolYears": "sha256:6a1d9bcb9f75bd4ef1778ec2a4edad4d5ed7873e744e23c594dc2bc6ed3123f4",
+    "age": "sha256:6a1d9bcb9f75bd4ef1778ec2a4edad4d5ed7873e744e23c594dc2bc6ed3123f4",
+    "gpa": "sha256:6a1d9bcb9f75bd4ef1778ec2a4edad4d5ed7873e744e23c594dc2bc6ed3123f4",
+    "language": "sha256:6a1d9bcb9f75bd4ef1778ec2a4edad4d5ed7873e744e23c594dc2bc6ed3123f4"
+  }
+}

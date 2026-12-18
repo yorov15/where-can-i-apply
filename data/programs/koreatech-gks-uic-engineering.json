@@ -1,0 +1,110 @@
+{
+  "id": "koreatech-gks-uic-engineering",
+  "status": "published",
+  "name": {
+    "ru": "KOREATECH: GKS-UIC, инженерия на английском",
+    "orig": "KOREATECH — GKS-UIC English engineering"
+  },
+  "hostCountry": "KR",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Прямой конкурс на Mechanical Engineering и Computer Engineering. В 2027 — сразу степень на английском, без отдельного года корейского. Номинация университета не гарантирует окончательное решение NIIED."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The applicant and both parents must hold foreign citizenship."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "maxRelative": "applicationYear",
+      "evidence": "Expected graduates must be able to fulfill all graduation requirements by December 31, 2026"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS: 5.5 or above CEFR: B2 or above"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Доступны только Mechanical Engineering и Computer Engineering.",
+      "evidence": "University Track UIC Mechanical Engineering 5 English University Track UIC Computer Engineering 5 English"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подтверди английский: например, IELTS от 5,5 или CEFR B2. Сверь пересчитанную шкалу TOEFL с правилами нового набора.",
+      "evidence": "TOEFL iBT: 59 or above IELTS: 5.5 or above CEFR: B2 or above"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "По официальным правилам GKS-U: плата за степень покрывается NIIED и вузом, предусмотрены перелёт экономклассом и пособие.",
+      "evidence": "Economy class flight ticket (Actual expense)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Набор 2027 закрылся 23 октября 2026 в 18:00 KST. В этом раунде документы отправляли в университет одним PDF, кроме рекомендации.",
+      "evidence": "Application Deadline October 23, 2026 (Fri.), 18:00 KST"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужно школьное образование, с которым допускают на бакалавриат. Для выпускников 2026 условия должны были быть выполнены до 31 декабря 2026.",
+      "evidence": "Expected graduates must be able to fulfill all graduation requirements by December 31, 2026"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-10-23",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.koreatech.ac.kr/menu.es?mid=a20301030000",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.koreatech.ac.kr/menu.es?mid=a20301030000",
+    "pages": [
+      {
+        "url": "https://www.koreatech.ac.kr/menu.es?mid=a20301030000",
+        "contentHash": "sha256:badaf6d5eefec57ae14401ad16b1ae6e286ea082e98aa732d3fbf1ef40dd57fe"
+      },
+      {
+        "url": "https://oia.ewha.ac.kr/sites/oisa/contents/images/2026/09/20260910_114730397_72854.pdf",
+        "contentHash": "sha256:739343988edd4fd937df27ef43288bb11f81368a7de4ef91f64f4a642fc9557a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:6c854a90c27b749bb63f5a9eebda2d6189bf6f5b5b6986f4c71c9e1a3bc83175",
+    "schoolYears": "sha256:6c854a90c27b749bb63f5a9eebda2d6189bf6f5b5b6986f4c71c9e1a3bc83175",
+    "age": "sha256:6c854a90c27b749bb63f5a9eebda2d6189bf6f5b5b6986f4c71c9e1a3bc83175",
+    "gpa": "sha256:6c854a90c27b749bb63f5a9eebda2d6189bf6f5b5b6986f4c71c9e1a3bc83175"
+  }
+}

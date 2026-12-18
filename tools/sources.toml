@@ -591,20 +591,11 @@ approvedAt = "2026-09-11"
 [durakshondagon]
 name = "Durakhshandagon — International Scholarship of the President of Tajikistan"
 urls = [
-  "https://asiaplus.news/tg/2026/08/06/tahsili-rojgon-dar-horija-hujjatsupory-baroi-daryofti-stipendiya-i-durahshandagon-oghoz-shud/",
-  "https://khovar.tj/rus/2026/02/priyom-dokumentov-dlya-uchastiya-v-mezhdunarodnoj-stipendii-durahshandagon-prodlitsya-do-1-aprelya/",
-  "https://khovar.tj/2025/10/abuli-u-at-o-baroi-ishtirok-dar-stipendiyai-bajnalmilalii-durahshandagon-o-oz-gardid/",
-  "https://base.spinform.ru/show_doc.fwx?rgn=84092",
+  "https://maorif.tj/news/education/qabuli-uato-baroi-istirok-dar-stipendiiai-bainalmilalii-prezidenti-toikiston-duraxsandagon-ogoz-eft",
 ]
 # Новостные сайты окружают статью лентами, которые меняются каждый день,
 # а база законов — счётчиком обновлений. Без этих вырезок слежение
 # кричало бы об изменении ежедневно.
-volatile = [
-  'Мавод ба ин забонҳо дастрас аст[\s\S]*',
-  'Другие новости этой рубрики[\s\S]*',
-  'Хабарҳои дигари ин бахш[\s\S]*',
-  'Дата обновления БД:[\s\S]*?Подробная статистика',
-]
 approvedBy = "human"
 approvedAt = "2026-09-11"
 
@@ -807,9 +798,8 @@ approvedAt = "2026-09-12"
 [qatar-university]
 name = "Qatar University — International Students Scholarship"
 urls = [
-  "https://www.qu.edu.qa/students/admission/scholarships/types",
-  "https://www.qu.edu.qa/students/admission/scholarships/scholarships-timeline",
-  "https://www.qu.edu.qa/students/admission/undergraduate/admission-requirements/high-school-applicants",
+  "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+  "https://www.qu.edu.qa/en-us/students/admission/undergraduate/admission-requirements",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-12"
@@ -1258,6 +1248,7 @@ approvedAt = "2026-12-18"
 name = "Barry University \u2014 Stamps Scholars Program"
 urls = [
   "https://www.barry.edu/en/stamps-scholars-program/",
+  "https://www.barry.edu/en/calendar/admissions/barry-stamps-scholarship-webinar--09457060926",
 ]
 approvedBy = "assistant"
 approvedAt = "2026-12-18"
@@ -1573,7 +1564,6 @@ approvedAt = "2026-12-18"
 [navarra-alumni]
 name = "Programa Becas Alumni Universidad de Navarra"
 urls = [
-  "https://www.unav.edu/admision-y-ayudas/becas-alumni",
   "https://www.unav.edu/documents/10162/36127911/Normativa-Beca-Alumni.pdf",
   "https://www.unav.edu/noticias/-/contents/2026/09/29/becarios-alumni/content/lovPblW1fC70/200719916",
 ]
@@ -2352,10 +2342,8 @@ urls = [
   "https://www.pomona.edu/admissions/apply/international-applicants/international-applicant-faqs",
   "https://www.pomona.edu/financial-aid/applying-for-aid/international-aid",
   "https://www.pomona.edu/financial-aid/applying-aid/application-materials-and-deadlines",
-  # 26.11.2026, DS-1 партия 3A: требования заявки (рекомендации, эссе Pomona)
-  # и дополнительные материалы (портфолио, résumé, видео). Тот же домен.
-  "https://www.pomona.edu/admissions/apply/first-year-applicants",
-  "https://www.pomona.edu/admissions/apply/application-overview/supplements",
+  "https://www.pomona.edu/admissions/paths-apply",
+  "https://www.pomona.edu/admissions/apply/arts-supplements",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-26"
@@ -2519,8 +2507,8 @@ urls = [
   "https://admissions.northwestern.edu/faqs/standardized-testing-policy/",
   "https://admissions.northwestern.edu/apply/requirements.html",
   "https://admissions.northwestern.edu/apply/application-deadlines.html",
-  "https://admissions.northwestern.edu/tuition-aid/international-student-aid/",
-  "https://admissions.northwestern.edu/tuition-aid/international-student-aid/international-aid-application-instructions.html",
+  "https://undergradaid.northwestern.edu/help-support/international-students/",
+  "https://undergradaid.northwestern.edu/apply-for-aid/prospective-international-undocumented-students/",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-26"
@@ -3650,6 +3638,7 @@ urls = [
   "https://admissions.hse.ru/en/undergraduate-apply/fees",
   "https://admissions.hse.ru/en/undergraduate-apply/faq_bac",
   "https://admissions.hse.ru/en/undergraduate-apply/qualifyingevents",
+  "https://admissions.hse.ru/en/recognition",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
@@ -4006,6 +3995,8 @@ urls = [
   "https://www.stuba.sk/en/applicants/how-to-start-to-study/admission-process",
   "https://www.fiit.stuba.sk/en/applicants/how-to-start-studying/admission-to-study/admission-for-bachelors-studies/admission-procedure-for-bachelor-studies-in-english-language",
   "https://www.fchpt.stuba.sk/sk/uchadzaci/bakalarske-studium1",
+  "https://www.fiit.stuba.sk/en/applicants/how-to-start-studying/admission-to-study/admission-for-bachelors-studies/important-dates-of-admission-to-bachelor-studies",
+  "https://www.svf.stuba.sk/en/applicants/important-dates-deadlines",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-28"
@@ -5051,16 +5042,18 @@ approvedAt = "2026-09-30"
 # python.exe не в сети (McAfee 30.09.2026) — снято curl, origin=manual.
 [copenhagen]
 name = "University of Copenhagen (Дания): приём иностранцев на бакалавриат"
-files = [
-  { path = "manual/copenhagen/00-admission-requirements.html", url = "https://www.ku.dk/studies/admission/bachelor" },
-  { path = "manual/copenhagen/01-non-eu-eea.html", url = "https://www.ku.dk/studies/admission/bachelor/non-eu-eea-and-non-nordic-countries" },
-  { path = "manual/copenhagen/02-quota-1-2.html", url = "https://www.ku.dk/studies/bachelor/quota-1-and-quota-2" },
-  { path = "manual/copenhagen/03-quota-2.html", url = "https://www.ku.dk/studies/admission/bachelor/quota-2" },
-  { path = "manual/copenhagen/04-tuition-fees.html", url = "https://www.ku.dk/studies/admission/application-deposit-fee-and-tuition-fees" },
-  { path = "manual/copenhagen/05-ib-diplomas.html", url = "https://www.ku.dk/studies/admission/bachelor/ib-and-other-international-diplomas" },
-  { path = "manual/copenhagen/06-preliminary-assessment.html", url = "https://www.ku.dk/studies/admission/bachelor/preliminary-assessment" },
-  { path = "manual/copenhagen/07-bachelor.html", url = "https://www.ku.dk/studies/bachelor" },
-  { path = "manual/copenhagen/08-all-programmes.html", url = "https://www.ku.dk/studies/bachelor/all-programmes" },
+urls = [
+  "https://www.ku.dk/studies/admission/bachelor",
+  "https://www.ku.dk/studies/admission/bachelor/non-eu-eea-and-non-nordic-countries",
+  "https://www.ku.dk/studies/bachelor/quota-1-and-quota-2",
+  "https://www.ku.dk/studies/admission/bachelor/quota-2",
+  "https://www.ku.dk/studies/admission/application-deposit-fee-and-tuition-fees",
+  "https://www.ku.dk/studies/admission/bachelor/ib-and-other-international-diplomas",
+  "https://www.ku.dk/studies/admission/bachelor/preliminary-assessment",
+  "https://www.ku.dk/studies/bachelor",
+  "https://www.ku.dk/studies/bachelor/all-programmes",
+  "https://www.ku.dk/studier/optagelse/bachelor-frister-og-vigtige-datoer",
+  "https://www.ku.dk/studier/optagelse/bachelor/individuelle-forhold/ansoeg-med-en-ikke-dansk-eksamen",
 ]
 approvedBy = "human"
 approvedAt = "2026-09-30"
@@ -5179,7 +5172,7 @@ files = [
   { path = "manual/melbourne/02-english-language-requirements.html", url = "https://study.unimelb.edu.au/how-to-apply/english-language-requirements" },
   { path = "manual/melbourne/03-undergraduate-english-language-requirements.html", url = "https://study.unimelb.edu.au/how-to-apply/english-language-requirements/undergraduate-english-language-requirements" },
   { path = "manual/melbourne/04-fees-and-payments.html", url = "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/fees-and-payments" },
-  { path = "manual/melbourne/05-international-fee-tables-2027.pdf", url = "https://study.unimelb.edu.au/__data/assets/pdf_file/0034/462949/2027InternationalFeeTables.pdf" },
+  { path = "manual/melbourne/05-international-fee-tables-2027-nov.pdf", url = "https://study.unimelb.edu.au/__data/assets/pdf_file/0034/462949/2027-International-Fee-Tables.pdf" },
   { path = "manual/melbourne/06-offers-and-enrolment.html", url = "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/offers-and-enrolments" },
   { path = "manual/melbourne/07-student-definitions.html", url = "https://study.unimelb.edu.au/how-to-apply/domestic-and-international-student-definitions" },
   { path = "manual/melbourne/08-recognised-qualifications.html", url = "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/recognised-vce-equivalent-qualifications" },
@@ -7764,6 +7757,712 @@ name = "Zhejiang Provincial Government Scholarship B at Zhejiang Sci-Tech Univer
 urls = [
   "https://admission.zstu.edu.cn/En/ApplicationInfo/261?classid=39",
   "https://admission.zstu.edu.cn/en/ApplicationCon?classId=38",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cambridge-trust-global-impact]
+name = "Cambridge Trust Global Impact Scholarship"
+urls = [
+  "https://www.cambridgetrust.org/scholarship/cambridge-trust-global-impact-scholarship/",
+  "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cambridge-trust-big]
+name = "Cambridge Trust – BIG Global Talent Award"
+urls = [
+  "https://www.cambridgetrust.org/scholarship/cambridge-trust-big-global-talent-award/",
+  "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[manchester-humanitarian]
+name = "The University of Manchester Humanitarian Scholarships"
+urls = [
+  "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/humanitarian-scholarship/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[changan-csc-b]
+name = "Chang'an University \u2014 CSC Type B University Program"
+urls = [
+  "https://ies.chd.edu.cn/en/2026/1109/c8889a263520/page.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ecnu-silk-road-b]
+name = "East China Normal University \u2014 CSC Silk Road Type B"
+urls = [
+  "https://lxs.ecnu.edu.cn/en_scholarship_graduate_chinese_government_scholarship_type_bw_silk_road_program/list.htm",
+  "https://lxs.ecnu.edu.cn/en_scholarship_graduate_chinese_government_scholarship_type_b/list.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[bfsu-silk-road-b]
+name = "Beijing Foreign Studies University \u2014 CSC Silk Road university track"
+urls = [
+  "https://osao.bfsu.edu.cn/info/2462/6802.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[liaoning-univ-silk-road]
+name = "Liaoning University \u2014 CSC Silk Road Type B, International Economy and Trade"
+urls = [
+  "https://ie.lnu.edu.cn/info/13192/2270.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[heihe-eurasia-joint]
+name = "Heihe University \u2014 MOE and Heilongjiang Eurasian joint undergraduate scholarship"
+urls = [
+  "https://gjjyxy.hhxy.edu.cn/info/1049/2482.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[honghe-yunnan-scholarship]
+name = "Honghe University \u2014 Yunnan Provincial Government Scholarship"
+urls = [
+  "https://oips.uoh.edu.cn/info/1321/11271.htm",
+  "https://oips.uoh.edu.cn/info/1321/11261.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[sufe-shanghai-government]
+name = "Shanghai University of Finance and Economics \u2014 Shanghai Government Scholarship"
+urls = [
+  "https://intlstu.sufe.edu.cn/31/cf/c12473a274895/page.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[shandong-weihai-csc-b]
+name = "Shandong University, Weihai \u2014 CSC Type B"
+urls = [
+  "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2253.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hucm-henan-tuition]
+name = "Henan University of Chinese Medicine \u2014 Henan Provincial Government Scholarship"
+urls = [
+  "https://sie.hactcm.edu.cn/info/1524/7625.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[anhui-government-ahtcm]
+name = "Anhui University of Chinese Medicine \u2014 Anhui Government Scholarship"
+urls = [
+  "https://gjjl.ahtcm.edu.cn/__local/3/4F/73/0E5F535FAB2B4C1DF3865BEFB02_F66CCFA7_13283.pdf?e=.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hebei-normal-government]
+name = "Hebei Normal University \u2014 Hebei Provincial Government Scholarship"
+urls = [
+  "https://cice.hebtu.edu.cn/a/en/SPrograms/HBGScholarship/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[jiangxi-normal-government]
+name = "Jiangxi Normal University \u2014 Jiangxi Provincial Government Scholarship"
+urls = [
+  "https://laihua.jxnu.edu.cn/_upload/article/files/4f/af/ae658be34238bec2163de9b7c532/2b39e094-f6d5-4c3c-b55a-09bff63af5fd.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[shanghai-ocean-csc-b]
+name = "Shanghai Ocean University \u2014 CSC Type B bachelor track"
+urls = [
+  "https://ieo.shou.edu.cn/_t1955/2026/1105/c18223a357154/page.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ajou-gks-uic-ai]
+name = "Ajou University \u2014 GKS-UIC, AI and Computer Engineering"
+urls = [
+  "https://ajou.ac.kr/iadmissions_en/gks/gks02.do",
+  "https://oia.ewha.ac.kr/sites/oisa/contents/images/2026/09/20260910_114730397_72854.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[koreatech-gks-uic-engineering]
+name = "KOREATECH \u2014 GKS-UIC English engineering"
+urls = [
+  "https://www.koreatech.ac.kr/menu.es?mid=a20301030000",
+  "https://oia.ewha.ac.kr/sites/oisa/contents/images/2026/09/20260910_114730397_72854.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kookmin-gks-uic-software]
+name = "Kookmin University \u2014 GKS-UIC School of Software"
+urls = [
+  "https://iat.kookmin.ac.kr/admission/community/notice/667?pn=20",
+  "https://oia.ewha.ac.kr/sites/oisa/contents/images/2026/09/20260910_114730397_72854.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hiroshima-igs-mext]
+name = "Hiroshima University \u2014 IGS Route A, MEXT University Recommendation"
+urls = [
+  "https://www.hiroshima-u.ac.jp/system/files/287620/Application%20Guide%20for%20Admissions%20in%202027_A_0.pdf",
+  "https://www.hiroshima-u.ac.jp/en/international/admissions/mext",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[temple-japan-diamond]
+name = "Temple University Japan \u2014 Diamond Scholarship"
+urls = [
+  "https://www.tuj.ac.jp/ug/cost-financial-aid/scholarships/for-incoming-students",
+  "https://www.tuj.ac.jp/ug/admissions/how-to-apply",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kyoto-seika-eju]
+name = "Kyoto Seika University \u2014 EJU merit tuition reduction"
+urls = [
+  "https://kyoto-seika.ac.jp/about/scholarship/international.html",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[nankai-silk-road-b]
+name = "Nankai University \u2014 CSC Silk Road Type B, economics and business"
+urls = [
+  "https://ensie.nankai.edu.cn/SCHOLARSHIP/CHINESE_GOVERNMENT_SCHOLARSHIP/Silk_Road_Program.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[zjut-silk-road-b]
+name = "Zhejiang University of Technology \u2014 CSC Silk Road Type B"
+urls = [
+  "https://www.gjxy.zjut.edu.cn/index.php/en/scholarship/chinese-government-scholarship",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[southwest-forestry-yunnan]
+name = "Southwest Forestry University \u2014 Yunnan Government Scholarship"
+urls = [
+  "https://www.swfu.edu.cn/info/1057/192392.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[south-china-tech-guangdong]
+name = "South China University of Technology \u2014 Guangdong Government Scholarship"
+urls = [
+  "https://www2.scut.edu.cn/_upload/article/files/23/b3/db5603534216ae3c6bf379584efb/62374e3d-8a6e-4cbb-8c01-0d6d0d58162b.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[rikkyo-peace-future]
+name = "Rikkyo University \u2014 PEACE Promising Future Scholarship"
+urls = [
+  "https://en.admission.rikkyo.ac.jp/wp-content/uploads/2026/07/AY2027_Application_Guidelines_for_RPFS_General-Entrance-Examination.pdf",
+  "https://en.admission.rikkyo.ac.jp/explore/scholarships-int-students/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[juntendo-liberal-arts-tuition]
+name = "Juntendo University \u2014 International Liberal Arts first-year merit waiver"
+urls = [
+  "https://en.juntendo.ac.jp/admissions/faculty_of_international_liberal_arts_undergraduate_program.html",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hamburg-studienkolleg]
+name = "Universität Hamburg — Hamburg Studienkolleg and first degree"
+urls = [
+  "https://www.uni-hamburg.de/en/campuscenter/studienangebot/international/studienkolleg-hamburg.html",
+  "https://www.uni-hamburg.de/en/studium/campus-leben/finanzen",
+  "https://studienkolleg-hamburg.de/bewerbung/uebersicht-termine/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[jena-nordhausen-preparation]
+name = "Friedrich Schiller University Jena — public Studienkolleg in Nordhausen"
+urls = [
+  "https://www.uni-jena.de/en/24350/preparatory-college-studienkolleg",
+  "https://www.uni-jena.de/en/2070/financing-your-studies",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ilmenau-nordhausen-path]
+name = "TU Ilmenau — bachelor via Thüringer Staatliches Studienkolleg"
+urls = [
+  "https://www.tu-ilmenau.de/en/international/come-in/degree-seeking-students/bachelor-master/application-with-foreign-certificates",
+  "https://www.tu-ilmenau.de/en/international/campus-international/we4you/funding",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[weimar-bauhaus-preparatory]
+name = "Bauhaus-Universität Weimar — undergraduate admission via Nordhausen"
+urls = [
+  "https://www.uni-weimar.de/en/studies/application/",
+  "https://www.uni-weimar.de/en/university/international/to-weimar/exchange-studies/semester-contribution/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[erfurt-preparatory-g-w]
+name = "Universität Erfurt — bachelor via Studienkolleg G or W"
+urls = [
+  "https://www.uni-erfurt.de/en/international/incoming/degree-seeking-students/study-at-the-university-of-erfurt/language-and-admission-requirements",
+  "https://www.uni-erfurt.de/en/international/incoming/degree-seeking-students/study-at-the-university-of-erfurt/application",
+  "https://www.uni-erfurt.de/en/studies/before-studies/student-orientation-days/information-for-first-semester-students",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[mainz-issk-first-degree]
+name = "Johannes Gutenberg-Universität Mainz — ISSK preparatory course"
+urls = [
+  "https://www.issk.uni-mainz.de/en/studienkolleg/",
+  "https://www.studium.uni-mainz.de/en/starting-your-studies/starting-your-studies-as-an-international-student/degree-seeking/",
+  "https://issk-en.uni-mainz.de/preparatory-college-studienkolleg/",
+  "https://www.studium.uni-mainz.de/meine-bewerbung/bewerbung-international/anerkennung/laenderhinweise/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kaiserslautern-isk-t-w]
+name = "Hochschule Kaiserslautern — Internationales Studienkolleg T/W"
+urls = [
+  "https://hs-kl.de/en/international/internationales-studienkolleg",
+  "https://www.hs-kl.de/en/international/from-abroad/costs",
+  "https://www.hs-kl.de/international/internationales-studienkolleg/bewerbung",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[wuerzburg-munich-studienkolleg]
+name = "Julius-Maximilians-Universität Würzburg — Studienkolleg application"
+urls = [
+  "https://www.uni-wuerzburg.de/studium/studienangelegenheiten/bewerbung-und-einschreibung/internationale-vollstudierende/bewerbung/studienkolleg/",
+  "https://www.uni-wuerzburg.de/studium/studienangelegenheiten/bewerbung-und-einschreibung/internationale-vollstudierende/einschreibung-semesterbeitrag/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[marburg-mittelhessen-path]
+name = "Philipps-Universität Marburg — Studienkolleg Mittelhessen"
+urls = [
+  "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules",
+  "https://www.uni-marburg.de/en/fb19/studies/information-for-international-students-incomings-1",
+  "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/application-process",
+  "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/copy_of_german-language-qualification",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[halle-landesstudienkolleg]
+name = "Martin-Luther-Universität Halle-Wittenberg — Landesstudienkolleg Halle"
+urls = [
+  "https://www.uni-halle.de/ssc/bewerbungsinformationen/studienkolleg/",
+  "https://www.wiwi.uni-halle.de/studienangebot/bachelor_busecon/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[izu-international-full]
+name = "Istanbul Sabahattin Zaim University — International Full Scholarship"
+urls = [
+  "https://www.izu.edu.tr/en/international/international-prospective-students/admission-process",
+  "https://www.izu.edu.tr/en/international/prospective-student/tuition-fees",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[haw-kiel-preparatory]
+name = "HAW Kiel — Studienkolleg Schleswig-Holstein and first degree"
+urls = [
+  "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/preparatory-college-schleswig-holstein/",
+  "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/preparatory-college-schleswig-holstein/costs-charges-expenses-fees/",
+  "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/application-international-application-admission/enrolment-information-for-new-students/fees/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[htw-dresden-zittau]
+name = "HTW Dresden — German-taught first degree via Zittau"
+urls = [
+  "https://www.htw-dresden.de/en/international/coming-to-htw-dresden/degree-studies-at-htw-dresden",
+  "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+  "https://studienkolleg.hszg.de/leben-lernen",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[htwk-leipzig-zittau]
+name = "HTWK Leipzig — first degree via Studienkolleg Zittau"
+urls = [
+  "https://www.htwk-leipzig.de/studies/before-your-studies/how-to-apply/",
+  "https://www.htwk-leipzig.de/studies/before-your-studies/financing-your-studies/",
+  "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+  "https://studienkolleg.hszg.de/leben-lernen",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[freiberg-technical-preparation]
+name = "TU Bergakademie Freiberg — T-course and first degree"
+urls = [
+  "https://tu-freiberg.de/en/iuz/university-preparatory-program",
+  "https://tu-freiberg.de/en/studies/before-you-start-your-studies/central-student-advice-service/frequently-asked-questions",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[saarland-vsi]
+name = "Universität des Saarlandes — Vorbereitungsstudium International (VSI)"
+urls = [
+  "https://www.uni-saarland.de/en/international-foundation-programmes.html",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[goettingen-hannover-stk]
+name = "Georg-August-Universität Göttingen — bachelor via Hannover Studienkolleg"
+urls = [
+  "https://www2.uni-goettingen.de/en/639711.html",
+  "https://www.uni-goettingen.de/en/614479.html",
+  "https://www.uni-hannover.de/en/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/studienkolleg",
+  "https://www.stk.uni-hannover.de/beratung-hilfe/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[braunschweig-hannover-stk]
+name = "Technische Universität Braunschweig — Studienkolleg Hannover pathway"
+urls = [
+  "https://www.tu-braunschweig.de/en/international-students/application",
+  "https://www.tu-braunschweig.de/en/international-students/courses/",
+  "https://www.stk.uni-hannover.de/beratung-hilfe/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[darmstadt-studienkolleg-t-g]
+name = "Technische Universität Darmstadt — Studienkolleg T/G"
+urls = [
+  "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/tkurs_stk/bewerbung_tkurs_stk/index.en.jsp",
+  "https://www.stk.tu-darmstadt.de/studienkollegstart/kosten_stk/index.en.jsp",
+  "https://www.etit.tu-darmstadt.de/studieren/faq_etit/index.en.jsp",
+  "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/gkurs_stk/aufnahmeverfahren_gkurs_stk/index.en.jsp",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[rostock-studienkolleg-path]
+name = "Universität Rostock — undergraduate studies after external Studienkolleg"
+urls = [
+  "https://www.uni-rostock.de/en/study/international-students/degree-students",
+  "https://www.uni-rostock.de/studium/lebensraum-hochschule/finanzierung/bafoeg/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[passau-munich-preparatory]
+name = "Universität Passau — undergraduate admission via Studienkolleg München"
+urls = [
+  "https://www.uni-passau.de/en/apply/requirements-for-study/requirements-for-intl-applicants/",
+  "https://www.uni-passau.de/en/applicants-from-united-states/studienkolleg",
+  "https://www.uni-passau.de/en/study/faqs/",
+  "https://www.uni-passau.de/bewerbung-einschreibung/bewerbung-ueber-uni-assist",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[giessen-mittelhessen-path]
+name = "Justus-Liebig-Universität Gießen — bachelor via Studienkolleg"
+urls = [
+  "https://www.uni-giessen.de/en/international-pages/study/application/ug/application?set_language=en",
+  "https://www.uni-giessen.de/en/study/courses/fees",
+  "https://www.uni-giessen.de/en/international-pages/study/language-proficiency/application?set_language=en",
+  "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/application-process",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[fsmvu-international-tuition]
+name = "Fatih Sultan Mehmet Vakıf University — international undergraduate tuition scholarship"
+urls = [
+  "https://iso.fsm.edu.tr/International-Relations-Office-Admissions-Undergraduate--Conditions-and-Procedures",
+  "https://iro.fsm.edu.tr/International-Office-New-Students--Scholarships",
+  "https://iso.fsm.edu.tr/International-Relations-Office--Fees",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hannover-studienkolleg-bachelor]
+name = "Leibniz Universität Hannover — bachelor via Niedersächsisches Studienkolleg"
+urls = [
+  "https://www.uni-hannover.de/en/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/studienkolleg",
+  "https://www.stk.uni-hannover.de/beratung-hilfe/",
+  "https://www.mwk.niedersachsen.de/startseite/hochschulen/studium/studieren_ohne_studienbeitrage/studieren-in-niedersachsen-ohne-studienbeitrage-178839.html",
+  "https://www.uni-hannover.de/en/studium/finanzierung-foerderung/studienkosten",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[zittau-goerlitz-fsp]
+name = "Hochschule Zittau/Görlitz — TI/WW Studienkolleg pathway"
+urls = [
+  "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+  "https://studienkolleg.hszg.de/leben-lernen",
+  "https://studienkolleg.hszg.de/en/studienkolleg-kopie/service-kontakt/faq-haeufig-gestellte-fragen-1",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[miskolc-freshmen]
+name = "University of Miskolc — International Freshmen Scholarship Programme"
+urls = [
+  "https://www.uni-miskolc.hu/en/admission/scholarship-for-fee-paying-students/scholarship-for-freshmen/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[pecs-business-freshmen]
+name = "University of Pécs — Scholarship for the Most Promising Self-Funded Freshmen"
+urls = [
+  "https://ktk.pte.hu/en/scholarship-for-the-most-promising-self-funded-freshmen",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[ibs-starter]
+name = "International Business School Budapest — Starter Scholarship"
+urls = [
+  "https://www.ibs-b.hu/en/how-to-apply/scholarships/starter-scholarship/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[szeged-start]
+name = "University of Szeged — SZTE Start Scholarship"
+urls = [
+  "https://u-szeged.hu/startscholarship",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[vistula-merit]
+name = "Vistula University — Merit Scholarship"
+urls = [
+  "https://vistula.edu.pl/en/candidate/how-to-reduce-tuition-fees",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[lazarski-merit]
+name = "Lazarski University — Merit Scholarship"
+urls = [
+  "https://www.lazarski.pl/en/offer/admission/higher-education/scholarships/lazarski-merit-scholarship",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[silesian-tech-first-semester]
+name = "Silesian University of Technology — Scholarship for the Best International Students"
+urls = [
+  "https://www.polsl.pl/rn3-dwz/en/pro-quality-scholaarship/",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kozminski-best-undergraduate]
+name = "Kozminski University — Scholarship for The Best Students"
+urls = [
+  "https://www.kozminski.edu.pl/en/scholarships-and-discounts",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[kozminski-sustainability-leaders]
+name = "Kozminski University — Sustainability Leaders Scholarship"
+urls = [
+  "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/sustainable-business-major-bachelor-management-program",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[hungarian-diaspora-degree]
+name = "Hungarian Diaspora Scholarship — full degree"
+urls = [
+  "https://apply.diasporascholarship.hu/",
+  "https://diasporascholarship.hu/wp-content/uploads/call_for_application.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[pannonia-start]
+name = "University of Pannonia — Pannon START Scholarship"
+urls = [
+  "https://felveteli.uni-pannon.hu/en/osztondijak-2/",
+  "https://zek.uni-pannon.hu/images/2026/Pannons_Start.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[swps-international-candidate]
+name = "SWPS University — Scholarship for International Candidates (School of Form)"
+urls = [
+  "https://sof.edu.pl/en/tuition-fees-and-scholarships",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[umcs-best-applicant-contest]
+name = "Maria Curie-Skłodowska University — Best Applicant Contest"
+urls = [
+  "https://www.umcs.pl/en/details%2C33918.htm",
+  "https://www.umcs.pl/en/international-relations-at-umcs%2C33972.htm",
+  "https://www.umcs.pl/en/application-form%2C33920.htm",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[puglia-adisu]
+name = "ADiSU Puglia"
+urls = [
+  "https://www.adisupuglia.it/pagina22130_faq.html",
+  "https://www.uniba.it/it/studenti/segreterie-studenti/studenti-stranieri/brochure-uniba-2026-2027.pdf",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[cagliari-ersu]
+name = "ERSU Cagliari"
+urls = [
+  "https://www.ersucagliari.it/servizio/borsa-di-studio/",
+  "https://www.ersucagliari.it/domande-frequenti/",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[sassari-ersu]
+name = "ERSU Sassari – scholarship and accommodation competition"
+urls = [
+  "https://ersusassari.it/it/novita/notizia/Pubblicazione-Bando-Borse-di-Studio-e-Servizi-Abitativi-a.a.-2026-2027/",
+  "https://ersusassari.it/.galleries/doc-notizie/ScholarshipAndAccomodationServicesCallForApplicationsAcademicYear2026_27_ENGLISH.pdf",
+  "https://ersusassari.it/it/servizi/servizio/Borse-di-studio/",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[molise-esu]
+name = "Ente per il Diritto allo Studio Universitario del Molise"
+urls = [
+  "https://www.esu.molise.it/attachments/article/133/BANDO.pdf",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[aquila-adsu]
+name = "ADSU L’Aquila – bando borse di studio"
+urls = [
+  "https://adsuaq.org/2026/07/16/bando-borse-di-studio-a-a-2026-2027/?cat=102",
+  "https://adsuaq.org/wp-content/uploads/2026/07/BANDO-BORSE-DI-STUDIO-2026-2027-1.pdf",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[friuli-ardis]
+name = "ARDiS Friuli Venezia Giulia"
+urls = [
+  "https://web.units.it/page/en/dsdi/gen/node/163",
+  "https://www.uniud.it/en/uniud-international/International_Students/contenuti-linkati/attach/UNIUDoperatinginstructions.pdf",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[messina-ersu]
+name = "ERSU Messina – scholarship"
+urls = [
+  "https://international.unime.it/study-us/fees-and-fundings/scholarships",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[catania-ersu]
+name = "ERSU Catania – regional scholarship"
+urls = [
+  "https://www.unict.it/en/node/5151",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[pecs-business-springboard]
+name = "University of Pécs — Faculty of Business and Economics: Springboard Scholarship"
+urls = [
+  "https://ktk.pte.hu/en/springboard-scholarship",
+  "https://ktk.pte.hu/en/scholarship-for-the-most-promising-self-funded-freshmen",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[zawacka-kz-uz-first-cycle]
+name = "NAWA Zawacka — incoming first-cycle bilateral places for Kazakhstan and Uzbekistan"
+urls = [
+  "https://www.nawa.gov.pl/en/international-cooperation-and-exchange/zawacka-nawa/incoming",
+  "https://nawa.gov.pl/images/ZAWACKA-NAWA/2026/ENG_Appendix-1.-The-incoming-offer-for-the-academic-year-2026-2027---List-of-countries-with-the-bilateral-exchange.pdf",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[basilicata-ardsu]
+name = "ARDSU Basilicata – borsa regionale per il diritto allo studio"
+urls = [
+  "https://www.regione.basilicata.it/ardsu-borse-di-studio-da-oggi-il-via-alle-domande/",
+  "https://www.regione.basilicata.it/wp-content/uploads/giunta/docs/DOCUMENT_FILE_242745.pdf",
+  "https://www.universitaly.it/en/first-steps",
+]
+approvedBy = "assistant"
+approvedAt = "2026-12-18"
+
+[teramo-adsu]
+name = "ADSU Teramo – bando borse di studio"
+urls = [
+  "https://www.adsuteramo.it/archivio10_notizie-e-comunicati_0_493_12_9.html",
+  "https://www.adsuteramo.it/moduli/downloadFile.php?file=oggetto_notizie/261951408400O__OBandoBorseStudio_2026_2027.pdf",
+  "https://www.universitaly.it/en/first-steps",
 ]
 approvedBy = "assistant"
 approvedAt = "2026-12-18"

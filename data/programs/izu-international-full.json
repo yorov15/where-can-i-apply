@@ -1,0 +1,128 @@
+{
+  "id": "izu-international-full",
+  "status": "published",
+  "name": {
+    "ru": "Стамбульский университет Сабахаттина Заима: конкурс полного освобождения от платы",
+    "orig": "Istanbul Sabahattin Zaim University — International Full Scholarship"
+  },
+  "hostCountry": "TR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "В последнем объявленном конкурсе 100%-ный грант отменял плату за учёбу и депозит, но не покрывал проживание. Срок был 1 сентября 2026. Квота, покрытие и дата следующего набора не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "full scholarship quotas for international candidates educated abroad"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "ru": "Проверь на странице приёма, опубликованы ли правила следующего конкурса. На ней указан срок прошлого: 1 сентября 2026 года.",
+      "evidence": "Calendar Date Application Deadline 1 September 2026",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В конкурсе 2026/27 обладатели полного гранта не платили депозит.",
+      "evidence": "No deposit is charged to candidates admitted with a 100% scholarship.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В конкурсе 2026/27 вуз принимал результаты SAT или YÖS либо своего стипендиального экзамена.",
+      "evidence": "A 100% scholarship quota is offered for students who have a SAT or YÖS score or who succeed in the scholarship exam",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В конкурсе 2026/27 для Islamic Sciences вместо SAT или YÖS действовало исключение: вуз просил свидетельство хафиза.",
+      "evidence": "Candidates applying to the Islamic Sciences programme are asked for a Qur'an hafiz certificate instead of SAT/YÖS.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В опубликованных условиях вузовская стипендия покрывала только учёбу, а не жильё или другие личные расходы.",
+      "evidence": "Scholarships and discounts granted by the University cover only the tuition fee.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В конкурсе 2026/27 на полный грант требовался школьный средний балл не ниже 80%. Порог следующего набора не объявлен.",
+      "evidence": "Having a high school grade point average of at least 80%.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В конкурсе 2026/27 вуз просил мотивационное письмо и хотя бы одну рекомендацию. Список на следующий набор не объявлен.",
+      "evidence": "Statement of purpose (motivation letter). At least one letter of reference.",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "В конкурсе 2026/27 к участию допускались окончившие всю старшую школу вне Турции и рождённые в 2001 году или позже.",
+      "evidence": "Having completed all of high school education outside Turkey. Being born in 2001 or later",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.izu.edu.tr/en/international/international-prospective-students/admission-process",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.izu.edu.tr/en/international/international-prospective-students/admission-process",
+    "pages": [
+      {
+        "url": "https://www.izu.edu.tr/en/international/international-prospective-students/admission-process",
+        "contentHash": "sha256:c0c703bd6b6875a99af06732be0829b59729eadb80e53b67f3f4f27af03902d9"
+      },
+      {
+        "url": "https://www.izu.edu.tr/en/international/prospective-student/tuition-fees",
+        "contentHash": "sha256:07b3733b7e9d1be3808b828c3e99f79cbc66c6b17218ff3f60efa080b2a11732"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:58bbc7669cf19a4add4378ef4ff0a55d0bc73fb5449913532c262f1f3bb97b0e",
+    "schoolYears": "sha256:58bbc7669cf19a4add4378ef4ff0a55d0bc73fb5449913532c262f1f3bb97b0e",
+    "age": "sha256:58bbc7669cf19a4add4378ef4ff0a55d0bc73fb5449913532c262f1f3bb97b0e",
+    "gpa": "sha256:58bbc7669cf19a4add4378ef4ff0a55d0bc73fb5449913532c262f1f3bb97b0e",
+    "language": "sha256:58bbc7669cf19a4add4378ef4ff0a55d0bc73fb5449913532c262f1f3bb97b0e"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "kookmin-gks-uic-software",
+  "status": "published",
+  "name": {
+    "ru": "Kookmin: GKS-UIC, разработка ПО",
+    "orig": "Kookmin University — GKS-UIC School of Software"
+  },
+  "hostCountry": "KR",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Отдельная университетская заявка GKS-UIC на School of Software. На 2027 официально 7 мест; приём закончился. Не общее место GKS через посольство."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "All countries worldwide"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "maxRelative": "applicationYear",
+      "evidence": "Only those who have already graduated or are expected to graduate by December 31, 2026, are eligible to apply for the program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "На 2027 — только School of Software, 7 мест. Прочитай общие правила GKS и приложенный университетский путеводитель.",
+      "evidence": "Available Department / Quota: School of Software / 7 people"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "По официальным правилам GKS-U: плата за степень покрывается NIIED и вузом, предусмотрены перелёт экономклассом и пособие.",
+      "evidence": "GKS Scholars in Degree program"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для набора 2027 школу надо окончить и передать подтверждённый документ не позже 31 декабря 2026.",
+      "evidence": "must submit a graduation certificate (or a degree certificate) and a transcript by December 31, 2026."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для этого раунда анкета Google Form и бумажный оригинал пакета. Сканы по электронной почте не заменяют подачу.",
+      "evidence": "Send your one set of original documents"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Документы должны были поступить до 18:00 30 октября 2026 по времени Кореи; этот набор закрыт.",
+      "evidence": "should arrive at our office by 18:00, October 30, 2026 (KST)"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-01",
+    "closes": "2026-10-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://iat.kookmin.ac.kr/admission/community/notice/667?pn=20",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://iat.kookmin.ac.kr/admission/community/notice/667?pn=20",
+    "pages": [
+      {
+        "url": "https://iat.kookmin.ac.kr/admission/community/notice/667?pn=20",
+        "contentHash": "sha256:7df6c7ac72ec74ec8342dc5964107ca29f6b86b9d2f9052f1911b557233960df"
+      },
+      {
+        "url": "https://oia.ewha.ac.kr/sites/oisa/contents/images/2026/09/20260910_114730397_72854.pdf",
+        "contentHash": "sha256:739343988edd4fd937df27ef43288bb11f81368a7de4ef91f64f4a642fc9557a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:77f8ad0ea94946fee36a4a96fd524c71dc9f7a7dea5edf54f240d2de66201fda",
+    "schoolYears": "sha256:77f8ad0ea94946fee36a4a96fd524c71dc9f7a7dea5edf54f240d2de66201fda",
+    "age": "sha256:77f8ad0ea94946fee36a4a96fd524c71dc9f7a7dea5edf54f240d2de66201fda",
+    "gpa": "sha256:77f8ad0ea94946fee36a4a96fd524c71dc9f7a7dea5edf54f240d2de66201fda",
+    "language": "sha256:77f8ad0ea94946fee36a4a96fd524c71dc9f7a7dea5edf54f240d2de66201fda"
+  }
+}

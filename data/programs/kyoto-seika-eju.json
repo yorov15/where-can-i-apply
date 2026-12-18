@@ -1,0 +1,96 @@
+{
+  "id": "kyoto-seika-eju",
+  "status": "published",
+  "name": {
+    "ru": "Kyoto Seika: скидка 25% на первый год по EJU",
+    "orig": "Kyoto Seika University — EJU merit tuition reduction"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка 25% платы только в год поступления. Конкурс для иностранных студентов, японский EJU от 300 (письмо от 35). Нужно финансирование оставшихся расходов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "私費外国人留学生EJU成績優秀特待生"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Льгота — четверть платы за год поступления, не скидка на всю степень.",
+      "evidence": "年間授業料の1/4の額 （入学年度の授業料を減免）"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужен японский EJU от 300 суммарно, включая от 35 за письменную часть. Подтверждение не старше допустимых двух лет.",
+      "evidence": "「記述（35点以上あること）」の合計が300点以上の者"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Приложи результаты EJU и заявление на грант к документам поступления. Для отдельных уже подающих с поздним результатом указано получение по почте к 5 января; это не универсальная дата поступления.",
+      "evidence": "※「外国⼈留学⽣⼊試2期」を受験する⼈は、かならず⼊試の出願書類に同封してください"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://kyoto-seika.ac.jp/about/scholarship/international.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://kyoto-seika.ac.jp/about/scholarship/international.html",
+    "pages": [
+      {
+        "url": "https://kyoto-seika.ac.jp/about/scholarship/international.html",
+        "contentHash": "sha256:f2805c8097aaff79e362aec46fda3f7336db8233aeb514e482a443720ae06e79"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities",
+    "arts",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:c7472a675042c21a322a9260c7175419c08ec8ac33c667b3bda9ae32174e4f6f",
+    "schoolYears": "sha256:c7472a675042c21a322a9260c7175419c08ec8ac33c667b3bda9ae32174e4f6f",
+    "age": "sha256:c7472a675042c21a322a9260c7175419c08ec8ac33c667b3bda9ae32174e4f6f",
+    "gpa": "sha256:c7472a675042c21a322a9260c7175419c08ec8ac33c667b3bda9ae32174e4f6f",
+    "language": "sha256:c7472a675042c21a322a9260c7175419c08ec8ac33c667b3bda9ae32174e4f6f"
+  }
+}

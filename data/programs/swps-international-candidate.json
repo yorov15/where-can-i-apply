@@ -1,0 +1,91 @@
+{
+  "id": "swps-international-candidate",
+  "status": "published",
+  "name": {
+    "ru": "SWPS: стипендия на первый год для иностранных кандидатов",
+    "orig": "SWPS University — Scholarship for International Candidates (School of Form)"
+  },
+  "hostCountry": "PL",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Последние опубликованные правила SWPS предусматривали оплату первого года для победителей. Для 2027/28 точные условия и дата стипендии пока не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Scholarship for international candidates"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "your entire first-year tuition fee for a full-time, English-language program"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Расскажи о достижениях в учёбе и об участии в проектах, искусстве или спорте.",
+      "evidence": "Are you actively involved in community projects, artistic initiatives, or sports?"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В описанной схеме для продления нужен средний балл как минимум на 0,1 выше среднего в группе. Это не обещание продления в новом наборе.",
+      "evidence": "at least 0.1 higher than your class average"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Количество стипендий ограничено; проживание не входит в указанное покрытие платы за учёбу.",
+      "evidence": "one of ten scholarships that cover your entire first-year tuition fee"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://sof.edu.pl/en/tuition-fees-and-scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "SWPS: стипендия на первый год для иностранных кандидатов"
+    }
+  },
+  "source": {
+    "url": "https://sof.edu.pl/en/tuition-fees-and-scholarships",
+    "pages": [
+      {
+        "url": "https://sof.edu.pl/en/tuition-fees-and-scholarships",
+        "contentHash": "sha256:8b391f230b5abc6558732dd18aba66f9d2483ac5e2055c975c0b7f57f7b43738"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:06042fa205d6d3fc53a53124065a327713550b35b577e08c4be456e1140aa35c",
+    "schoolYears": "sha256:06042fa205d6d3fc53a53124065a327713550b35b577e08c4be456e1140aa35c",
+    "age": "sha256:06042fa205d6d3fc53a53124065a327713550b35b577e08c4be456e1140aa35c",
+    "gpa": "sha256:06042fa205d6d3fc53a53124065a327713550b35b577e08c4be456e1140aa35c",
+    "language": "sha256:06042fa205d6d3fc53a53124065a327713550b35b577e08c4be456e1140aa35c"
+  }
+}

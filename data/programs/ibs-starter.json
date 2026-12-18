@@ -1,0 +1,96 @@
+{
+  "id": "ibs-starter",
+  "status": "published",
+  "name": {
+    "ru": "IBS в Будапеште: скидка Starter на первый семестр",
+    "orig": "International Business School Budapest — Starter Scholarship"
+  },
+  "hostCountry": "HU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка 25% с платы за первый семестр. Оставшаяся плата невозвратна. Ставка 35% в юбилейном объявлении только для венгерских студентов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Central Asia Scholarship fund"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "It is available for applicants of any Bachelor's programmes"
+    },
+    "age": {
+      "min": 18,
+      "max": 25,
+      "evidence": "Age limit: 18-25 (at the time of the scholarship application)"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS (Academic or General) overall band score 6.5 (with at least 6.0 in each component) or TOEFL 79 iBT"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": "age",
+      "ru": "На момент подачи тебе должно быть от 18 до 25 лет. Для зарубежной квалификации указаны три A level не ниже AAB либо IB от 35.",
+      "evidence": "Age limit: 18-25 (at the time of the scholarship application) 3 A level exams in any subjects with at least AAB grades or at least 35 points in the IB diploma"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для иностранного сертификата указаны IELTS 6,5 с каждой частью от 6,0 либо TOEFL iBT 79. Для другого сертификата запроси подтверждение у IBS.",
+      "evidence": "IELTS (Academic or General) overall band score 6.5 (with at least 6.0 in each component) or TOEFL 79 iBT"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на бакалавриат и одновременно сообщи IBS, что просишь стипендию. На сентябрь 2027 её принимают до 1 августа.",
+      "evidence": "September 2027 intake - 1 August 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-08-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ibs-b.hu/en/how-to-apply/scholarships/starter-scholarship/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "IBS в Будапеште: скидка Starter на первый семестр"
+    }
+  },
+  "source": {
+    "url": "https://www.ibs-b.hu/en/how-to-apply/scholarships/starter-scholarship/",
+    "pages": [
+      {
+        "url": "https://www.ibs-b.hu/en/how-to-apply/scholarships/starter-scholarship/",
+        "contentHash": "sha256:16836a3a4123e4a1a27d63c0a2f1bd493e4cc0285ead894ffd3947b82c054f29"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:36295e7114ad91b7d9f32ac32409c5ebba504c7fe41b4e6ecde20ac705738839",
+    "schoolYears": "sha256:36295e7114ad91b7d9f32ac32409c5ebba504c7fe41b4e6ecde20ac705738839",
+    "gpa": "sha256:36295e7114ad91b7d9f32ac32409c5ebba504c7fe41b4e6ecde20ac705738839"
+  }
+}

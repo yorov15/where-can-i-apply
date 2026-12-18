@@ -1,0 +1,113 @@
+{
+  "id": "ajou-gks-uic-ai",
+  "status": "published",
+  "name": {
+    "ru": "Ajou: GKS-UIC, ИИ и компьютерная инженерия",
+    "orig": "Ajou University — GKS-UIC, AI and Computer Engineering"
+  },
+  "hostCountry": "KR",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Напрямую через Ajou, не через посольство. Один год корейского и четырёхлетний бакалавриат. В наборе 2027 оплачиваются учёба, язык, перелёт и 1,2 млн KRW в месяц."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants and both their parents should have non-Korean nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "maxRelative": "applicationYear",
+      "evidence": "Only those who have already graduated or are expected to graduate by December 31, 2026, are eligible to apply for the program."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подтверди полное школьное образование в своей стране. Ajou прямо допускает её полный цикл из менее чем 12 лет.",
+      "evidence": "In case the country of the applicant has a school system of less than 12 years, applicant who completed overall courses of elementary, middle and highschool can apply"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Программа бакалавриата только в School of AI and Computer Engineering, с годом корейского перед ней.",
+      "evidence": "Scholarship Period: 5 years (Korean Language 1 year + Undergraduate Program, 4 years) Undergraduate Major in GKS-UIC Scholarship : School of AI and Computer Engineering"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Срок 2027 прошёл: онлайн-заявка и бумажные оригиналы с апостилем или консульским подтверждением до 30 октября 2026. Не ориентируйся на старую дату для следующего набора.",
+      "evidence": "must be submitted by October 30, 2026 (Friday)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для набора 2027 до 25 лет; нужен высокий средний балл или место среди 20% лучших. Проверь шкалу и дату рождения в объявлении следующего набора.",
+      "evidence": "Score percentile should be 80% or above on a 100-point scale or be ranked within the top 20% within one's class"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для набора 2027 школу надо окончить и передать подтверждённый документ не позже 31 декабря 2026.",
+      "evidence": "must submit a graduation certificate (or a degree certificate) and a transcript by December 31, 2026."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В этом наборе — перелёт экономклассом туда и обратно, 1 200 000 KRW в месяц, языковой курс и учёба.",
+      "evidence": "Round-trip economy class airfare Monthly Stipend (1,200,000 won) Repatriation Allowance Korean Language Program Fee Tuition"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-01",
+    "closes": "2026-10-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://ajou.ac.kr/iadmissions_en/gks/gks02.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://ajou.ac.kr/iadmissions_en/gks/gks02.do",
+    "pages": [
+      {
+        "url": "https://ajou.ac.kr/iadmissions_en/gks/gks02.do",
+        "contentHash": "sha256:b4c5aedc7333d90b5191df2b76cb10fc18b8d1eb36ceda67a41f83de198915ea"
+      },
+      {
+        "url": "https://oia.ewha.ac.kr/sites/oisa/contents/images/2026/09/20260910_114730397_72854.pdf",
+        "contentHash": "sha256:739343988edd4fd937df27ef43288bb11f81368a7de4ef91f64f4a642fc9557a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:474c9e444e3f685f71ca3115f0eaf02760de00434168ed033e3544b18526b826",
+    "schoolYears": "sha256:474c9e444e3f685f71ca3115f0eaf02760de00434168ed033e3544b18526b826",
+    "age": "sha256:474c9e444e3f685f71ca3115f0eaf02760de00434168ed033e3544b18526b826",
+    "gpa": "sha256:474c9e444e3f685f71ca3115f0eaf02760de00434168ed033e3544b18526b826",
+    "language": "sha256:474c9e444e3f685f71ca3115f0eaf02760de00434168ed033e3544b18526b826"
+  }
+}

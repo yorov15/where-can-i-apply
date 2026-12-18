@@ -1,0 +1,116 @@
+{
+  "id": "giessen-mittelhessen-path",
+  "status": "published",
+  "name": {
+    "ru": "Гиссенский университет: направление в Studienkolleg через uni-assist",
+    "orig": "Justus-Liebig-Universität Gießen — bachelor via Studienkolleg"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На бакалавриате JLU нет платы за обучение, но семестровый взнос остаётся. После проверки аттестата uni-assist определит, нужна ли подготовка; её сроки раньше обычных."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "You have a foreign high school diploma or school-leaving certificate"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Some applicants are required to attend a preparatory college"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Goethe certificate B2 (adults or young learners)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Заложи семестровый взнос. Указанное университетом исключение из бесплатного обучения относится к магистратуре, а не к бакалавриату.",
+      "evidence": "JLU Giessen does not charge tuition fees (except for the Master's course in Global Change",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подайся в JLU на будущую специальность через uni-assist. Если для твоего аттестата нужен подготовительный курс, тебя направят на него.",
+      "evidence": "Uni-assist will automatically assign you to a preparatory course if this is required in your case.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Проверь срок именно подготовительного курса: он раньше срока обычной заявки.",
+      "evidence": "The preparatory college has earlier application deadlines than regular study programmes.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Приложи сертификат из отдельного списка для Studienkolleg: например Goethe B2, telc Deutsch B2 или TestDaF 4 × TDN 3. Не путай с языковым минимумом прямого поступления.",
+      "evidence": "telc Deutsch B2 Goethe certificate B2 (adults or young learners) TestDaF (4 x TDN 3)",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-giessen.de/en/international-pages/study/application/ug/application?set_language=en",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-giessen.de/en/international-pages/study/application/ug/application?set_language=en",
+    "pages": [
+      {
+        "url": "https://www.uni-giessen.de/en/international-pages/study/application/ug/application?set_language=en",
+        "contentHash": "sha256:ee5f894ee111b8a5ba7b2e101eb8d2f3fa87b188505c3b32bce8bf8e1035f75b"
+      },
+      {
+        "url": "https://www.uni-giessen.de/en/study/courses/fees",
+        "contentHash": "sha256:9cd621aa22bd9d1fe694ce7be0c437ef539ae4ae77b682857d644442126f2154"
+      },
+      {
+        "url": "https://www.uni-giessen.de/en/international-pages/study/language-proficiency/application?set_language=en",
+        "contentHash": "sha256:7dd073170c0fe4983d2f64a972d2ff193cd709b587530454fa7b4beb6fede55f"
+      },
+      {
+        "url": "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/application-process",
+        "contentHash": "sha256:cd41d11df151960e387e2c0acd0640355e115ffe84636e53bd7908115b91252a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:31f85e1b607e6ae13589359ecf8430b00ed4068329aaa93b15eae90f999616b4",
+    "age": "sha256:31f85e1b607e6ae13589359ecf8430b00ed4068329aaa93b15eae90f999616b4",
+    "gpa": "sha256:31f85e1b607e6ae13589359ecf8430b00ed4068329aaa93b15eae90f999616b4"
+  }
+}

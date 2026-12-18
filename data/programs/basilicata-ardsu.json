@@ -1,0 +1,101 @@
+{
+  "id": "basilicata-ardsu",
+  "status": "published",
+  "name": {
+    "ru": "Базиликата: региональная стипендия ARDSU",
+    "orig": "ARDSU Basilicata – borsa regionale per il diritto allo studio"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Конкурс учитывает доход и место проживания. Место в общежитии и помощь с арендой не одно и то же; в последнем конкурсе количество мест было ограничено."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Gli studenti stranieri non appartenenti all’Unione Europea accedono"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для статуса fuori sede в опубликованном конкурсе действовали условия по аренде и регистрации договора; одного адреса за рубежом недостаточно для расчёта выплаты.",
+      "evidence": "la registrazione del contratto entro il 31 ottobre 2026"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В правилах 2026/27 для получателя места в резиденции расходы на жильё уже входили в стипендию. Не прибавляй к ней ещё компенсацию аренды.",
+      "evidence": "chi ottiene il posto ARDSU usufruisce dell'alloggio già coperto dalla borsa di studio"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Региональный сбор касался и первокурсников. Не считай обучение полностью бесплатным по одной этой странице.",
+      "evidence": "versamento della tassa regionale DSU riguarda la totalità degli studenti iscritti"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.regione.basilicata.it/ardsu-borse-di-studio-da-oggi-il-via-alle-domande/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Базиликата: региональная стипендия ARDSU"
+    }
+  },
+  "source": {
+    "url": "https://www.regione.basilicata.it/ardsu-borse-di-studio-da-oggi-il-via-alle-domande/",
+    "pages": [
+      {
+        "url": "https://www.regione.basilicata.it/ardsu-borse-di-studio-da-oggi-il-via-alle-domande/",
+        "contentHash": "sha256:a9e51a39ef10feecd4f240b045048407f655a3e8f83f6087f23d06c0c54d5024"
+      },
+      {
+        "url": "https://www.regione.basilicata.it/wp-content/uploads/giunta/docs/DOCUMENT_FILE_242745.pdf",
+        "contentHash": "sha256:f3e931b4702ab38fe16fbc5870f39180a0cddac8011a6b18c3de31880976d194"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3888943bc5c9c4d3b150120f0ac93a63e58849f72111a4844cbc3d50d440df43",
+    "age": "sha256:3888943bc5c9c4d3b150120f0ac93a63e58849f72111a4844cbc3d50d440df43",
+    "gpa": "sha256:3888943bc5c9c4d3b150120f0ac93a63e58849f72111a4844cbc3d50d440df43",
+    "language": "sha256:3888943bc5c9c4d3b150120f0ac93a63e58849f72111a4844cbc3d50d440df43"
+  }
+}

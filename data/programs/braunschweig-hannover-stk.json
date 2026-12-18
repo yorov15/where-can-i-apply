@@ -1,0 +1,123 @@
+{
+  "id": "braunschweig-hannover-stk",
+  "status": "published",
+  "name": {
+    "ru": "Брауншвейгский технический университет: поступление через Ганновер",
+    "orig": "Technische Universität Braunschweig — Studienkolleg Hannover pathway"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В TU Braunschweig нет платы за обучение, но есть семестровый взнос. Проверка иностранных документов стоит €75. Отдельно платят за подготовку в Ганновере, это не полная стипендия."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "If your certificates are formally not sufficient to study directly in Germany"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "If your certificates are formally not sufficient to study directly in Germany"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "at least level B1 of German language proficiency"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Запланируй €75 за проверку иностранных документов при подаче.",
+      "evidence": "TU Braunschweig charges a fee of 75 Euro for the assessment of foreign qualifications which you have to pay when applying.",
+      "field": null,
+      "fee": {
+        "amount": 75,
+        "currency": "EUR",
+        "evidence": "TU Braunschweig charges a fee of 75 Euro for the assessment of foreign qualifications which you have to pay when applying."
+      }
+    },
+    {
+      "kind": "steps",
+      "ru": "Через университет зарегистрируйся на вступительное испытание в Ганновере. Понадобится немецкий B1 или выше; вуз рекомендует выше минимума.",
+      "evidence": "TU Braunschweig can only register you for the admission procedure at the Lower Saxony Studienkolleg in Hannover.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Покажи не меньше B1 по немецкому уже при подаче в колледж.",
+      "evidence": "at least level B1 of German language proficiency at the time of application.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "В бакалавриате семестровый взнос остаётся, даже когда за обучение не платят.",
+      "evidence": "For your studies at TU Braunschweig you do not pay tuition fees",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "По немецкой странице самого колледжа: €50 за вступительный тест и €350 за семестр подготовительного курса, плюс семестровый взнос.",
+      "evidence": "Aufnahmetest: 50 Euro Studienbeitrag Studienkolleg: 350 EUR (pro Semester)",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.tu-braunschweig.de/en/international-students/application",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.tu-braunschweig.de/en/international-students/application",
+    "pages": [
+      {
+        "url": "https://www.tu-braunschweig.de/en/international-students/application",
+        "contentHash": "sha256:c0a2f15a1fb7e5415358503ca3f5bf888ec6ece33f1c94a20f8bd6e46e529919"
+      },
+      {
+        "url": "https://www.tu-braunschweig.de/en/international-students/courses/",
+        "contentHash": "sha256:0bf4029f306e85f84dcb7f0ce94fec6ccc5ec0bdf4b248d95b6bbaaf5217b853"
+      },
+      {
+        "url": "https://www.stk.uni-hannover.de/beratung-hilfe/",
+        "contentHash": "sha256:b204c02566574756fa8e0a4f2b8d70bb5ad35d7e0675b920ab050e1807cb96bc"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5384a73f5ca755ee11a2d3dc2adf85b21aaac45bcfa7595b48bdec9974cc5b0b",
+    "age": "sha256:5384a73f5ca755ee11a2d3dc2adf85b21aaac45bcfa7595b48bdec9974cc5b0b",
+    "gpa": "sha256:5384a73f5ca755ee11a2d3dc2adf85b21aaac45bcfa7595b48bdec9974cc5b0b"
+  }
+}

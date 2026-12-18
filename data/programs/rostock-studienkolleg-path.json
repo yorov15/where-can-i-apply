@@ -1,0 +1,100 @@
+{
+  "id": "rostock-studienkolleg-path",
+  "status": "published",
+  "name": {
+    "ru": "Ростокский университет: бакалавриат после внешнего Studienkolleg",
+    "orig": "Universität Rostock — undergraduate studies after external Studienkolleg"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "За учёбу в Ростоке платы нет. Собственного Studienkolleg у вуза нет: он указывает соседние колледжи в Висмаре и Гамбурге. Расходы на внешнюю подготовку проверяй у выбранного колледжа."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International prospective students whose school or other previous education does not equal a German higher education entrance qualification"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "whose school or other previous education does not equal a German higher education entrance qualification"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Плата за обучение в Ростоке не взимается, но семестровый взнос остаётся.",
+      "evidence": "An der Universität Rostock fallen keine Studiengebühren an.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери внешний Studienkolleg под свой профиль. Висмар предлагает W и T; Росток также указывает колледж в Гамбурге.",
+      "evidence": "There is no Studienkolleg at the University of Rostock; the nearest Studienkollegs are:",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Сдай языковую и предметную части Feststellungsprüfung. Успешный экзамен заменяет отдельное подтверждение языка.",
+      "evidence": "Those who pass the assessment test no longer have to provide separate proof of language proficiency.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-rostock.de/en/study/international-students/degree-students",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-rostock.de/en/study/international-students/degree-students",
+    "pages": [
+      {
+        "url": "https://www.uni-rostock.de/en/study/international-students/degree-students",
+        "contentHash": "sha256:b88f5cf8adfbdedcffdd502f7c21181cf1fc15c0554e600bbd439d4d5def36f5"
+      },
+      {
+        "url": "https://www.uni-rostock.de/studium/lebensraum-hochschule/finanzierung/bafoeg/",
+        "contentHash": "sha256:f50c6896252798d9a2ce6eadf87af864e5af746c3c2eb6f75172748cf08ff612"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a69b4b5b2f6aacecf4c452c1ae5e3283f9d33aaef717ff41eb3fbd76955d6b42",
+    "age": "sha256:a69b4b5b2f6aacecf4c452c1ae5e3283f9d33aaef717ff41eb3fbd76955d6b42",
+    "gpa": "sha256:a69b4b5b2f6aacecf4c452c1ae5e3283f9d33aaef717ff41eb3fbd76955d6b42",
+    "language": "sha256:a69b4b5b2f6aacecf4c452c1ae5e3283f9d33aaef717ff41eb3fbd76955d6b42"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "jiangxi-normal-government",
+  "status": "published",
+  "name": {
+    "ru": "Jiangxi Normal University: грант после поступления",
+    "orig": "Jiangxi Normal University — Jiangxi Provincial Government Scholarship"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В опубликованных условиях бакалаврам 20 000 CNY в год, но конкурс после поступления: заявитель сначала полностью платит за учёбу и сборы. Не безопасный маршрут с нулевым бюджетом."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants must hold foreign nationality, possess a valid foreign passport"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Составь бюджет заранее: все платежи за учёбу и прочие сборы нужно внести до заявки на стипендию.",
+      "evidence": "all tuition and miscellaneous fees before applying"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Уровень B для бакалавров: 20 000 CNY в год.",
+      "evidence": "B 20000 本科 Undergraduate"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Конкурс проводится в октябре после зачисления, выплата в декабре; это не срок подачи на степень.",
+      "evidence": "Applications are accepted every October after enrollment; successful candidates receive the funds in December."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для нового бакалавра учитывают CSCA и результат вступительного собеседования.",
+      "evidence": "New undergraduate applicants: scholarship decisions are based on the China Scholastic Challenge Assessment (CSCA) results"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://laihua.jxnu.edu.cn/_upload/article/files/4f/af/ae658be34238bec2163de9b7c532/2b39e094-f6d5-4c3c-b55a-09bff63af5fd.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://laihua.jxnu.edu.cn/_upload/article/files/4f/af/ae658be34238bec2163de9b7c532/2b39e094-f6d5-4c3c-b55a-09bff63af5fd.pdf",
+    "pages": [
+      {
+        "url": "https://laihua.jxnu.edu.cn/_upload/article/files/4f/af/ae658be34238bec2163de9b7c532/2b39e094-f6d5-4c3c-b55a-09bff63af5fd.pdf",
+        "contentHash": "sha256:f1142189396143ce82dd2d325a975458761280ad3d8f11cf15082b5ded85cac0"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3f96b29775ef171eb9040b402151703630b97f75c2386c42e3c21538f4f8d4b1",
+    "schoolYears": "sha256:3f96b29775ef171eb9040b402151703630b97f75c2386c42e3c21538f4f8d4b1",
+    "age": "sha256:3f96b29775ef171eb9040b402151703630b97f75c2386c42e3c21538f4f8d4b1",
+    "gpa": "sha256:3f96b29775ef171eb9040b402151703630b97f75c2386c42e3c21538f4f8d4b1",
+    "language": "sha256:3f96b29775ef171eb9040b402151703630b97f75c2386c42e3c21538f4f8d4b1"
+  }
+}

@@ -112,10 +112,10 @@
       "kind": "must"
     },
     {
-      "ru": "Сроки прошлого цикла: подача на стипендию для иностранцев шла с 1 по 25 марта 2026 года, через ту же онлайн-заявку на поступление. Даты нового цикла ещё не объявлены, поэтому срок в карточке помечен неподтверждённым.",
-      "evidence": "International Students Scholarship and Talents scholarship March 1, 2026",
+      "ru": "Календарь на странице относится к весне 2027 и перечисленным в нём категориям. Срок осеннего конкурса 2027 для иностранцев из-за рубежа здесь не указан. Не переноси на него календарь других стипендий.",
+      "evidence": "Timeline to apply for scholarship in Spring 2027 semester",
       "field": null,
-      "kind": "steps"
+      "kind": "note"
     },
     {
       "ru": "Комиссия может посмотреть на результаты по английскому (IELTS или TOEFL) и по математике (SAT, ACT), но минимальных баллов по ним не называет.",
@@ -186,12 +186,12 @@
     }
   ],
   "deadline": {
-    "opens": "2027-03-01",
-    "closes": "2027-03-25",
-    "recurring": "annual",
+    "opens": null,
+    "closes": null,
+    "recurring": null,
     "confidence": "expected"
   },
-  "applyUrl": "https://www.qu.edu.qa/students/admission/scholarships/types",
+  "applyUrl": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -200,22 +200,18 @@
     }
   },
   "source": {
-    "url": "https://www.qu.edu.qa/students/admission/scholarships/types",
-    "lastVerified": "2026-10-05",
+    "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
-        "url": "https://www.qu.edu.qa/students/admission/scholarships/types",
-        "contentHash": "sha256:8916c6ac1c68e1f479f5c11f934022e12ca036d1d2f0226391ec0eb83277fa44"
+        "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+        "contentHash": "sha256:23f6060466d9ed28f2822a4dc97456d06dca74c3e442aa78e3b29f2b4b570943"
       },
       {
-        "url": "https://www.qu.edu.qa/students/admission/scholarships/scholarships-timeline",
-        "contentHash": "sha256:4a280f17d9e008058faaac3333bff459d9683ab31dc8c5ce70c8e1474d7b77c1"
-      },
-      {
-        "url": "https://www.qu.edu.qa/students/admission/undergraduate/admission-requirements/high-school-applicants",
-        "contentHash": "sha256:b0ca0285783b9048a9be0416dd77aaea72571295cd8245ad755dbab20b791633"
+        "url": "https://www.qu.edu.qa/en-us/students/admission/undergraduate/admission-requirements",
+        "contentHash": "sha256:555ec3733bd4affb22f8dcfd33e590663b86fed990cd3acf92893579395fa709"
       }
     ]
   }

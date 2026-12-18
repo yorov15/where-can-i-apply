@@ -1,0 +1,131 @@
+{
+  "id": "cambridge-trust-big",
+  "status": "published",
+  "name": {
+    "ru": "Кембридж: BIG для призёров международных олимпиад",
+    "orig": "Cambridge Trust – BIG Global Talent Award"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Покрывает зарубежный тариф обучения, колледжский сбор, содержание одного человека, студенческую визу и иммиграционный медицинский сбор. Оплату дороги фонд не указывает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "undergraduate applicants with overseas fee status"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "International applicants who are offered a place by a Cambridge College"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "University tuition fee (International rate). College fee. Annual maintenance (sufficient for a single person).",
+      "ru": "Пакет оплачивает учёбу в университете и колледже, а также содержание одного студента."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "Student visa. Student Immigration Health Surcharge.",
+      "ru": "В полный пакет входят студенческая виза и иммиграционный медицинский сбор."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "a high level of financial need who have overcome significant challenges in gaining admission to Cambridge",
+      "ru": "Подтверди высокую финансовую потребность и препятствия, которые пришлось преодолеть при поступлении. Оффер сам по себе не гарантирует денег."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "15 October 2026 Deadline to submit your UCAS application (6pm UK time).",
+      "ru": "Для обычного поступления после школы на осень 2027 заявка UCAS требовалась до 15 октября 2026, 18:00 по Британии."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "If you're a mature student (21+) you can apply to one of the mature Colleges for some courses in January",
+      "ru": "Отдельное январское окно касается только некоторых курсов колледжей для абитуриентов от 21 года."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "offered a place by a Cambridge College will be sent an application form",
+      "ru": "Сначала нужен оффер колледжа. После оффера колледж присылает общую форму Cambridge Trust: фонд рассмотрит подходящие награды. Отдельный дедлайн этой стипендии не указан."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "medal from one of the following Olympiads: International Mathematical Olympiad International Physics Olympiad International Olympiad in Informatics Romanian Master of Mathematics",
+      "ru": "Для IMO, IPhO, IOI или Romanian Master of Mathematics подходит медаль любого достоинства."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "a gold or silver medal from one of the following Olympiads: European Girls' Mathematical Olympiad International Biology Olympiad International Chemistry Olympiad",
+      "ru": "Для EGMO, IBO или IChO подходит только золото или серебро; бронза не подходит."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "any College of the University of Cambridge and in any subject",
+      "ru": "Можно выбрать любой колледж и любую специальность Кембриджа. Это не конкурс St John’s в Оксфорде."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-10-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.cambridgetrust.org/scholarship/cambridge-trust-big-global-talent-award/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Cambridge"
+    }
+  },
+  "source": {
+    "url": "https://www.cambridgetrust.org/scholarship/cambridge-trust-big-global-talent-award/",
+    "pages": [
+      {
+        "url": "https://www.cambridgetrust.org/scholarship/cambridge-trust-big-global-talent-award/",
+        "contentHash": "sha256:a8aea4eae392623508ee44c9ee1d9cf101ec16e3ef691f0fda3f644f5ad6a913"
+      },
+      {
+        "url": "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+        "contentHash": "sha256:0f7f9a89d41381d718abbbf7b7a5997a8a51f54c05cc6bc4ff74385608537fbf"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:54e1d00b333c3236698fc58855a1b712c264f8f25ffac29ac05d40be8ab76c0f",
+    "schoolYears": "sha256:54e1d00b333c3236698fc58855a1b712c264f8f25ffac29ac05d40be8ab76c0f",
+    "age": "sha256:54e1d00b333c3236698fc58855a1b712c264f8f25ffac29ac05d40be8ab76c0f",
+    "gpa": "sha256:54e1d00b333c3236698fc58855a1b712c264f8f25ffac29ac05d40be8ab76c0f",
+    "language": "sha256:54e1d00b333c3236698fc58855a1b712c264f8f25ffac29ac05d40be8ab76c0f"
+  }
+}

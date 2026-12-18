@@ -1,0 +1,94 @@
+{
+  "id": "miskolc-freshmen",
+  "status": "published",
+  "name": {
+    "ru": "Мишкольц: возврат части платы иностранным первокурсникам",
+    "orig": "University of Miskolc — International Freshmen Scholarship Programme"
+  },
+  "hostCountry": "HU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Сначала оплати обучение. Стипендия возвращает 30% уже внесённой платы. Она не заменяет первый платёж."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "HU"
+      ],
+      "evidence": "applicants must hold citizenship other than Hungarian"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "one of the UM study programmes (BSc, MSc, PhD)"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Выплата приходит на личный счёт в венгерском финансовом учреждении, а не вычитается из счёта за учёбу.",
+      "evidence": "has a bank account opened under his/her name at a financial institution based in Hungary"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Приложи аттестат, выписку оценок и отдельное мотивационное письмо IFSP к заявке в DreamApply.",
+      "evidence": "school leaving exam certificate/degree and transcripts of records, IFSP Motivation Letter"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для конкурса нужно не менее 80 из 100 баллов отбора.",
+      "evidence": "A minimum of 80 points are obligatory out of the maximum of 100"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-miskolc.hu/en/admission/scholarship-for-fee-paying-students/scholarship-for-freshmen/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Мишкольц: возврат части платы иностранным первокурсникам"
+    }
+  },
+  "source": {
+    "url": "https://www.uni-miskolc.hu/en/admission/scholarship-for-fee-paying-students/scholarship-for-freshmen/",
+    "pages": [
+      {
+        "url": "https://www.uni-miskolc.hu/en/admission/scholarship-for-fee-paying-students/scholarship-for-freshmen/",
+        "contentHash": "sha256:cc9afbf83c89d14764ea2ab38e565d662d1b6972f40165dd862980d6ed19af0d"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:32bd82a59e992bb382e7620a09b84b1c11a0a84b17a3a497f3da1a2ce567969d",
+    "schoolYears": "sha256:32bd82a59e992bb382e7620a09b84b1c11a0a84b17a3a497f3da1a2ce567969d",
+    "age": "sha256:32bd82a59e992bb382e7620a09b84b1c11a0a84b17a3a497f3da1a2ce567969d",
+    "gpa": "sha256:32bd82a59e992bb382e7620a09b84b1c11a0a84b17a3a497f3da1a2ce567969d",
+    "language": "sha256:32bd82a59e992bb382e7620a09b84b1c11a0a84b17a3a497f3da1a2ce567969d"
+  }
+}

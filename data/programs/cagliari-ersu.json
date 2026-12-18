@@ -1,0 +1,101 @@
+{
+  "id": "cagliari-ersu",
+  "status": "published",
+  "name": {
+    "ru": "Кальяри: региональная помощь ERSU",
+    "orig": "ERSU Cagliari"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Деньги и услуги. Первокурсников сначала сравнивают по доходам и имуществу семьи; для сохранения помощи дальше нужны учебные кредиты."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "studenti stranieri non in possesso di un documento di identità italiano valido"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подать можно перед зачислением на программу в Кальяри. Проверь в конкурсе, входит ли она в список учреждений ERSU.",
+      "evidence": "iscritti o che intendono iscriversi ai corsi di laurea"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если нет действительного итальянского удостоверения для электронной идентификации, пройди регистрацию в Portale dello Studente.",
+      "evidence": "dovranno effettuare l'accreditamento al Portale dello Studente"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "При первой подаче на бакалавриат не требуют уже заработанных кредитов: начальный рейтинг составляют по ISEE и ISPE.",
+      "evidence": "determinato esclusivamente sulla base dei requisiti economici e patrimoniali (ISEE/ISPE)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ersucagliari.it/servizio/borsa-di-studio/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Кальяри: региональная помощь ERSU"
+    }
+  },
+  "source": {
+    "url": "https://www.ersucagliari.it/servizio/borsa-di-studio/",
+    "pages": [
+      {
+        "url": "https://www.ersucagliari.it/servizio/borsa-di-studio/",
+        "contentHash": "sha256:efb8a8476f433198df1458caca0f1e24c519a37962f55dc748db41d5fd9ad78d"
+      },
+      {
+        "url": "https://www.ersucagliari.it/domande-frequenti/",
+        "contentHash": "sha256:9c4411fe6249b148d33d65c1fe76f76938081f73746c227d4f3d4e6b9cf210ff"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e071b85fb36a4f55d9666f1f825d96b4f9d5c110995fd196407c75926b6b8871",
+    "age": "sha256:e071b85fb36a4f55d9666f1f825d96b4f9d5c110995fd196407c75926b6b8871",
+    "gpa": "sha256:e071b85fb36a4f55d9666f1f825d96b4f9d5c110995fd196407c75926b6b8871",
+    "language": "sha256:e071b85fb36a4f55d9666f1f825d96b4f9d5c110995fd196407c75926b6b8871"
+  }
+}

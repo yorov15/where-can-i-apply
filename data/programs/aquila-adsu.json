@@ -1,0 +1,101 @@
+{
+  "id": "aquila-adsu",
+  "status": "published",
+  "name": {
+    "ru": "Л’Акуила: региональная стипендия ADSU",
+    "orig": "ADSU L’Aquila – bando borse di studio"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Последний конкурс 2026/27 относился к университету, академии искусств и консерватории Л’Акуилы. Срока для 2027/28 ещё нет."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Studenti stranieri cittadini di paesi non appartenenti alla UE"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "По правилам конкурса иностранцы могут войти в личный кабинет через login, а не только через SPID или CIE.",
+      "evidence": "tramite SPID, CIE o, se stranieri, tramite login"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для иностранцев без проживания в Италии есть отдельный раздел о подтверждении доходов семьи.",
+      "evidence": "Gli studenti stranieri non residenti in Italia"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "У последнего набора дата была в августе 2026. Не принимай её за срок новой заявки.",
+      "evidence": "La domanda online di partecipazione al concorso scade il giorno 31 agosto 2026."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://adsuaq.org/2026/07/16/bando-borse-di-studio-a-a-2026-2027/?cat=102",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Л’Акуила: региональная стипендия ADSU"
+    }
+  },
+  "source": {
+    "url": "https://adsuaq.org/2026/07/16/bando-borse-di-studio-a-a-2026-2027/?cat=102",
+    "pages": [
+      {
+        "url": "https://adsuaq.org/2026/07/16/bando-borse-di-studio-a-a-2026-2027/?cat=102",
+        "contentHash": "sha256:68a1906f4c91094de9df6de61892b7af742038a8a099020066c244ea0cb6613e"
+      },
+      {
+        "url": "https://adsuaq.org/wp-content/uploads/2026/07/BANDO-BORSE-DI-STUDIO-2026-2027-1.pdf",
+        "contentHash": "sha256:26df721befdcdabaee4b8ea60dddf3b97b3565f2307fe656401cc115e2bcb83b"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3b1cca2c77a535f01b1e4baf178da1f26976baef06da577973d748b6f3ef83e2",
+    "age": "sha256:3b1cca2c77a535f01b1e4baf178da1f26976baef06da577973d748b6f3ef83e2",
+    "gpa": "sha256:3b1cca2c77a535f01b1e4baf178da1f26976baef06da577973d748b6f3ef83e2",
+    "language": "sha256:3b1cca2c77a535f01b1e4baf178da1f26976baef06da577973d748b6f3ef83e2"
+  }
+}

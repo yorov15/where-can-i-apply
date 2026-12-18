@@ -1,0 +1,114 @@
+{
+  "id": "htw-dresden-zittau",
+  "status": "published",
+  "name": {
+    "ru": "Высшая школа Дрездена (HTWD): подготовка в Циттау",
+    "orig": "HTW Dresden — German-taught first degree via Zittau"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На первом бакалавриате платы за учёбу нет, но есть семестровый взнос. Перед ним подготовительный курс TI/WW в Циттау стоит €2 100 за семестр; FSP до €300. Эти расходы не покрыты."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International applicants with an international university entrance qualification can apply to HTWD"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants with a foreign higher education entrance qualification (HZB), which is not equivalent to the German one"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "German Certificate B1"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Учти семестровый взнос в Дрездене.",
+      "evidence": "There is no tuition fee at HTWD, but a semester fee is charged.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подайся на место в HTWD через uni-assist; на вступительное испытание в Циттау тебя регистрирует HTWD.",
+      "evidence": "The registration for the entrance examination at the Studienkolleg Zittau/Görlitz is made by the HTWD",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "На немецкоязычный бакалавриат через FSP нужен сертификат B1.",
+      "evidence": "The applicant must present the German Certificate B1",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "По тарифу самого колледжа в Циттау, профильный курс TI/WW стоит €2 100 за семестр; отдельно за экзамен FSP до €300. Не перепутай с языковым курсом DSH.",
+      "evidence": "FSP: 2.100,00 €/Semester für die Vorbereitung auf die Feststellungsprüfung im TI- oder WW-Kurs",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.htw-dresden.de/en/international/coming-to-htw-dresden/degree-studies-at-htw-dresden",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.htw-dresden.de/en/international/coming-to-htw-dresden/degree-studies-at-htw-dresden",
+    "pages": [
+      {
+        "url": "https://www.htw-dresden.de/en/international/coming-to-htw-dresden/degree-studies-at-htw-dresden",
+        "contentHash": "sha256:746c445096e144569d429b770dc1bc1da42c2cefb81deaa443b1c1278de3cf7d"
+      },
+      {
+        "url": "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+        "contentHash": "sha256:13687968244317624245b00bbf75aa9cc5574c3119be11b3f74d78e016457e4c"
+      },
+      {
+        "url": "https://studienkolleg.hszg.de/leben-lernen",
+        "contentHash": "sha256:99676aa335beee7b2550cfe9546a4a381901b4f339377ca2cd98be825e47d959"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:c033b2e868312585effc8fa822b1866793597ca4c0857bd3293b3e3d35958a80",
+    "age": "sha256:c033b2e868312585effc8fa822b1866793597ca4c0857bd3293b3e3d35958a80",
+    "gpa": "sha256:c033b2e868312585effc8fa822b1866793597ca4c0857bd3293b3e3d35958a80"
+  }
+}

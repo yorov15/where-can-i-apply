@@ -1,0 +1,108 @@
+{
+  "id": "halle-landesstudienkolleg",
+  "status": "published",
+  "name": {
+    "ru": "Университет Галле-Виттенберг: государственный Studienkolleg в Галле",
+    "orig": "Martin-Luther-Universität Halle-Wittenberg — Landesstudienkolleg Halle"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Вуз не берёт плату за обучение, но взимает семестровый сбор. В государственный подготовительный колледж подают через uni-assist; одного аттестата без языкового подтверждения недостаточно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "a public preparatory college for prospective students from abroad"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "whose high school diploma does not directly qualify them to study in Germany."
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "For the application a German B2 certificate is required."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Оплачивай семестровый взнос: он остаётся и при бесплатном обучении.",
+      "evidence": "MLU Halle-Wittenberg does not charge tuition fees but only a small administration fee per semester.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявление на Studienkolleg только через uni-assist. Приложи аттестат, оценки и требуемые переводы.",
+      "evidence": "Applications for Landesstudienkolleg Halle must be submitted exclusively through uni-assist",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди B2 по всем четырём языковым навыкам. Справка о посещении курса не подходит.",
+      "evidence": "Any B2 certificate can be accepted with result B2 (acc. to CEFR) in all four testing parts",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Обычные сроки: 15 июля на зиму, 15 января на лето. На обработку в uni-assist вуз отводит около 4–6 недель.",
+      "evidence": "Application Deadlines Winter semester Summer semester 15 July 15 January",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-halle.de/ssc/bewerbungsinformationen/studienkolleg/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-halle.de/ssc/bewerbungsinformationen/studienkolleg/",
+    "pages": [
+      {
+        "url": "https://www.uni-halle.de/ssc/bewerbungsinformationen/studienkolleg/",
+        "contentHash": "sha256:d691feae2567df87af5002f7a888adfff4cf690a4645fb9240d44d942a49ac2e"
+      },
+      {
+        "url": "https://www.wiwi.uni-halle.de/studienangebot/bachelor_busecon/",
+        "contentHash": "sha256:c9b654b39c184938a632ad01780b5b09a8a7262e55cacb69f3ba38dd4c79b74d"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:173da4443c79420fa03a263004b678fab40af2801c63dc4c56450db8df4adadb",
+    "age": "sha256:173da4443c79420fa03a263004b678fab40af2801c63dc4c56450db8df4adadb",
+    "gpa": "sha256:173da4443c79420fa03a263004b678fab40af2801c63dc4c56450db8df4adadb"
+  }
+}

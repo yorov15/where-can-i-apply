@@ -1,0 +1,108 @@
+{
+  "id": "fsmvu-international-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Университет Фатиха Султана Мехмеда: полный грант на обучение, условия отбора уточняются",
+    "orig": "Fatih Sultan Mehmet Vakıf University — international undergraduate tuition scholarship"
+  },
+  "hostCountry": "TR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Вуз описывает полное освобождение от платы за обучение. Оно не покрывает жильё или курс турецкого TÜMER. Условия нового конкурса обновляются: срок, квота и доступность для конкретного кандидата не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Must be a foreign national or must have completed their entire high school level outside of Turkey"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Не включай общежитие или расходы на жизнь в ожидаемое покрытие.",
+      "evidence": "100% Scholarships only cover tuition costs and do not provide for living or dormitory costs.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Перед подачей проверь обновлённые правила именно для бакалавров: пока здесь нет критериев 100%-го конкурса. Не ориентируйся на опубликованный ниже порог для магистрантов.",
+      "evidence": "UNDERGRADUATE SCHOLARSHIP CONDITIONS 100% SCHOLARSHIP CONDITIONS This section is being updated.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Даже при гранте вуз не оплачивает подготовительный курс турецкого TÜMER.",
+      "evidence": "The scholarship does not cover the costs of the Turkish Language preparatory courses (TÜMER).",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Для подачи на бакалавриат нужно окончить школу или учиться в выпускном классе. Проверь также правила гражданства в условиях приёма.",
+      "evidence": "Must be a senior student or graduate of a high school",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://iso.fsm.edu.tr/International-Relations-Office-Admissions-Undergraduate--Conditions-and-Procedures",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://iso.fsm.edu.tr/International-Relations-Office-Admissions-Undergraduate--Conditions-and-Procedures",
+    "pages": [
+      {
+        "url": "https://iso.fsm.edu.tr/International-Relations-Office-Admissions-Undergraduate--Conditions-and-Procedures",
+        "contentHash": "sha256:0ffee3429b6d4f5a1a4bad1cdb213fae07cd10f640011586918ece78533696b0"
+      },
+      {
+        "url": "https://iro.fsm.edu.tr/International-Office-New-Students--Scholarships",
+        "contentHash": "sha256:682eba32fe3e507b3a08ff3069500acd560f52553500e4662518ef30557fc136"
+      },
+      {
+        "url": "https://iso.fsm.edu.tr/International-Relations-Office--Fees",
+        "contentHash": "sha256:7c9ca60297e710ae8de45b7d326a70c23ece7a926819d3a9880027a47c67f39c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:d5ecbd8f2258f2f38e741c948117c90a11ade03a430812cd29d1bdd9b3d30f95",
+    "schoolYears": "sha256:d5ecbd8f2258f2f38e741c948117c90a11ade03a430812cd29d1bdd9b3d30f95",
+    "age": "sha256:d5ecbd8f2258f2f38e741c948117c90a11ade03a430812cd29d1bdd9b3d30f95",
+    "gpa": "sha256:d5ecbd8f2258f2f38e741c948117c90a11ade03a430812cd29d1bdd9b3d30f95",
+    "language": "sha256:d5ecbd8f2258f2f38e741c948117c90a11ade03a430812cd29d1bdd9b3d30f95"
+  }
+}

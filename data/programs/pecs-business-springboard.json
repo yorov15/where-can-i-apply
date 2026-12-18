@@ -1,0 +1,95 @@
+{
+  "id": "pecs-business-springboard",
+  "status": "published",
+  "name": {
+    "ru": "Печ: запасная стипендия Springboard после отказа по Stipendium",
+    "orig": "University of Pécs — Faculty of Business and Economics: Springboard Scholarship"
+  },
+  "hostCountry": "HU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Факультет принял на международную программу, но фонд Tempus не дал Stipendium Hungaricum? Можно просить выплату, равную половине семестровой платы. Остальное нужно оплачивать."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "who have been offered admission by the Faculty, but were not granted the scholarship by the Tempus Public Foundation"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "one of the international bachelor's and master's programmes of the Faculty"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Это не прямой конкурс для всех: нужны заявка на Stipendium, предложение места факультетом и отказ в государственной стипендии.",
+      "evidence": "were not granted the scholarship by the Tempus Public Foundation may apply for a Springboard scholarship"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужно не меньше 60 баллов при поступлении. В последующие семестры учитывают полученные кредиты по справочнику программы.",
+      "evidence": "at least 60 points with the admission and the minimum number of credits"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В первом активном семестре выплата приходит до пятой учебной недели, а не до подачи заявки.",
+      "evidence": "paid until the 5th week of the academic term in the first active semester"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ktk.pte.hu/en/springboard-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Печ: запасная стипендия Springboard после отказа по Stipendium"
+    }
+  },
+  "source": {
+    "url": "https://ktk.pte.hu/en/springboard-scholarship",
+    "pages": [
+      {
+        "url": "https://ktk.pte.hu/en/springboard-scholarship",
+        "contentHash": "sha256:a30a64be273e417aa24db0efa0c54358ed276987b760764927ef50ecec1a539c"
+      },
+      {
+        "url": "https://ktk.pte.hu/en/scholarship-for-the-most-promising-self-funded-freshmen",
+        "contentHash": "sha256:eaefb1399f32fdcdebf161977f95be1aee356a93b5e343302c0ee11838ce0251"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:33f0055a989905ebfd65460582c36d5f9006cf07bd443465e82cc2e7b44b0f35",
+    "schoolYears": "sha256:33f0055a989905ebfd65460582c36d5f9006cf07bd443465e82cc2e7b44b0f35",
+    "age": "sha256:33f0055a989905ebfd65460582c36d5f9006cf07bd443465e82cc2e7b44b0f35",
+    "gpa": "sha256:33f0055a989905ebfd65460582c36d5f9006cf07bd443465e82cc2e7b44b0f35",
+    "language": "sha256:33f0055a989905ebfd65460582c36d5f9006cf07bd443465e82cc2e7b44b0f35"
+  }
+}

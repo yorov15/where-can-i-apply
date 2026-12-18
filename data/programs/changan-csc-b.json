@@ -1,0 +1,115 @@
+{
+  "id": "changan-csc-b",
+  "status": "published",
+  "name": {
+    "ru": "Chang’an: CSC Type B, бакалавриат во втором раунде",
+    "orig": "Chang'an University — CSC Type B University Program"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Для бакалавров второго раунда в 2027 году: снятие платы за обучение и жильё, медицинская страховка и 2 500 CNY в месяц. Первый раунд только для магистров и докторантов. Перечень пяти специальностей предварительный."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants must be non-Chinese nationals friendly towards China"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "must have high school degree and be under the age of 25."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подайся в отдельный технический раунд с 1 по 31 марта 2027. Не используй первый раунд для бакалавриата.",
+      "evidence": "the eligible degree levels for application are limited to master's and doctoral students. Ø FIVE ELIGIBLE MAJORS of SECOND batch"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В предварительном списке: управление транспортом, информатика, машиностроение, гражданское строительство и автомобилестроение. Сверь финальный список перед подачей.",
+      "evidence": "Communication and Transportation Engineering , Computer Science and Technology , Mechanical Engineering , Civil Engineering, Vehicle Engineering."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вступительный сбор составляет 600 CNY, не возвращается.",
+      "evidence": "Pay RMB 600 yuan for the application fee",
+      "fee": {
+        "amount": 600,
+        "currency": "CNY",
+        "evidence": "Pay RMB 600 yuan for the application fee"
+      }
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "До подачи нужны аттестат, возраст менее 25 и для китайского пути HSK 3 от 180; если назначат языковой год, сверяй оговорку в объявлении.",
+      "evidence": "Undergraduate applicants must have attained a minimum score of 180 in HSK 3 at the time of application"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай материалы в университет и заявочную систему CSC, выбрав Type B; рекомендация университета ещё не финальная стипендия.",
+      "evidence": "Candidates will be recommended to China Scholarship Council for a nationwide review."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Указаны освобождение от платы за учёбу и жильё, 2 500 CNY в месяц бакалавру и медицинская страховка.",
+      "evidence": "from the standard t uition and fee for accommodation ； 2.Monthly Living allowance: (1) Bachelor ' s degree students: RMB2,500."
+    }
+  ],
+  "deadline": {
+    "opens": "2027-03-01",
+    "closes": "2027-03-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://ies.chd.edu.cn/en/2026/1109/c8889a263520/page.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://ies.chd.edu.cn/en/2026/1109/c8889a263520/page.htm",
+    "pages": [
+      {
+        "url": "https://ies.chd.edu.cn/en/2026/1109/c8889a263520/page.htm",
+        "contentHash": "sha256:9b5cbb949e827bcf73b9b6539348cbc5d9e19beb1487ac019d64036affa9a5b6"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:4a349363d97aa0336ecceb72caaed102f885acab87a48fc000a258a9a5b22ebc",
+    "schoolYears": "sha256:4a349363d97aa0336ecceb72caaed102f885acab87a48fc000a258a9a5b22ebc",
+    "age": "sha256:4a349363d97aa0336ecceb72caaed102f885acab87a48fc000a258a9a5b22ebc",
+    "gpa": "sha256:4a349363d97aa0336ecceb72caaed102f885acab87a48fc000a258a9a5b22ebc",
+    "language": "sha256:4a349363d97aa0336ecceb72caaed102f885acab87a48fc000a258a9a5b22ebc"
+  }
+}

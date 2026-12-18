@@ -1,0 +1,119 @@
+{
+  "id": "freiberg-technical-preparation",
+  "status": "published",
+  "name": {
+    "ru": "Фрайбергская горная академия: платная подготовка T перед бесплатным бакалавриатом",
+    "orig": "TU Bergakademie Freiberg — T-course and first degree"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Плата на ступени бакалавриата не взимается. Но с летнего семестра 2027 за обязательный подготовительный путь платят: €800 за семестр курса и €200 за FSP. Подача стоит €100, сумму засчитывают при зачислении. Эта карточка про зимний T-курс."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "prepares international applicants for the Assessment test"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Proof of German language proficiency at B1 level"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Не рассчитывай на бесплатную подготовку. С лета 2027 заявка €100, курс €800 за семестр, экзамен €200 во втором семестре. Сбор за заявку зачтут в плату за первый семестр при зачислении.",
+      "evidence": "€100 application fee €800 course fee per semester €200 examination fee for the FSP",
+      "field": null,
+      "fee": {
+        "amount": 100,
+        "currency": "EUR",
+        "evidence": "€100 application fee €800 course fee per semester €200 examination fee for the FSP"
+      }
+    },
+    {
+      "kind": "steps",
+      "ru": "На зимний T-курс 2027/28 сначала обратись через uni-assist с 1 апреля до 15 июня. Получив условный допуск, подай заявку в колледж до 25 августа.",
+      "evidence": "Application deadline via uni assist: 01.04. - 15.06. 2027, once you have received your conditional admission, application Studienkolleg until 25.08.2027 is possible",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "На самой университетской программе платы за учёбу нет; семестровый взнос остаётся.",
+      "evidence": "There are no tuition fees at our university",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "T-курс идёт на немецком и ведёт к математическим, естественно-научным и инженерным направлениям.",
+      "evidence": "a degree programme in a mathematics, natural sciences or engineering subject",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Перед вступительным тестом подтверди немецкий B1, подготовь немецкий и математику.",
+      "evidence": "Proof of German language proficiency at B1 level (Goethe, telc, DTZ, ÖSD, DSD)",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": "2027-04-01",
+    "closes": "2027-06-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://tu-freiberg.de/en/iuz/university-preparatory-program",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://tu-freiberg.de/en/iuz/university-preparatory-program",
+    "pages": [
+      {
+        "url": "https://tu-freiberg.de/en/iuz/university-preparatory-program",
+        "contentHash": "sha256:c4210046ef1c2640edf0d32a61a72aa755f9d5f66ee8089735dedac555ad9b82"
+      },
+      {
+        "url": "https://tu-freiberg.de/en/studies/before-you-start-your-studies/central-student-advice-service/frequently-asked-questions",
+        "contentHash": "sha256:658b9a3cbfaf5ae2bec2e12483385c567912259d2aa7e6fa3cffe0bcd5ab02a7"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "natural",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f9650b1d6da329043412e8cb3597839921666b6695f598f27d799bf4d9422197",
+    "schoolYears": "sha256:f9650b1d6da329043412e8cb3597839921666b6695f598f27d799bf4d9422197",
+    "age": "sha256:f9650b1d6da329043412e8cb3597839921666b6695f598f27d799bf4d9422197",
+    "gpa": "sha256:f9650b1d6da329043412e8cb3597839921666b6695f598f27d799bf4d9422197"
+  }
+}

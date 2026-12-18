@@ -1,0 +1,105 @@
+{
+  "id": "sassari-ersu",
+  "status": "published",
+  "name": {
+    "ru": "Сассари: конкурс ERSU на стипендию и жильё",
+    "orig": "ERSU Sassari – scholarship and accommodation competition"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Самостоятельный конкурс ERSU Сассари, а не ERSU Кальяри. Стипендия включает деньги и услуги; в правилах 2026/27 у первокурсников выплаты зависели в том числе от полученных кредитов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "foreign students whose family unit is resident abroad"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Конкурс для тех, кто учится на первый диплом соответствующей ступени.",
+      "evidence": "per il conseguimento del primo titolo di studio"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если объективно невозможно получить SPID или CIE, правила описывают отдельную регистрацию иностранца на сайте ERSU Sassari.",
+      "evidence": "Foreign students who for objective reasons"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия может объединять денежную часть, питание и жильё. Одобрение на конкретную услугу проверяй по результатам конкурса.",
+      "evidence": "un importo in denaro e da un insieme di servizi"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ersusassari.it/it/novita/notizia/Pubblicazione-Bando-Borse-di-Studio-e-Servizi-Abitativi-a.a.-2026-2027/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Сассари: конкурс ERSU на стипендию и жильё"
+    }
+  },
+  "source": {
+    "url": "https://ersusassari.it/it/novita/notizia/Pubblicazione-Bando-Borse-di-Studio-e-Servizi-Abitativi-a.a.-2026-2027/",
+    "pages": [
+      {
+        "url": "https://ersusassari.it/it/novita/notizia/Pubblicazione-Bando-Borse-di-Studio-e-Servizi-Abitativi-a.a.-2026-2027/",
+        "contentHash": "sha256:2c23981940ed85a3410c7706be38c50060df16ff3be813eb08dbd35b6f34695f"
+      },
+      {
+        "url": "https://ersusassari.it/.galleries/doc-notizie/ScholarshipAndAccomodationServicesCallForApplicationsAcademicYear2026_27_ENGLISH.pdf",
+        "contentHash": "sha256:835d76e866c8529b4bfcc97103cabd9da11b7f8c306ee0f9c2a127283878dd25"
+      },
+      {
+        "url": "https://ersusassari.it/it/servizi/servizio/Borse-di-studio/",
+        "contentHash": "sha256:7c1704999facb094b0b0dc9cbd7fbc47b308c5e2de0685c6f3dbd1aebd94aa02"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:b52ac7590c783d2d8d3a317986003853c802b2b3e244fcd07b869b9744e820bc",
+    "age": "sha256:b52ac7590c783d2d8d3a317986003853c802b2b3e244fcd07b869b9744e820bc",
+    "gpa": "sha256:b52ac7590c783d2d8d3a317986003853c802b2b3e244fcd07b869b9744e820bc",
+    "language": "sha256:b52ac7590c783d2d8d3a317986003853c802b2b3e244fcd07b869b9744e820bc"
+  }
+}

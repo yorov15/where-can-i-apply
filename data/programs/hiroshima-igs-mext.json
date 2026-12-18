@@ -1,0 +1,106 @@
+{
+  "id": "hiroshima-igs-mext",
+  "status": "published",
+  "name": {
+    "ru": "Hiroshima: номинация MEXT на IGS через отбор A",
+    "orig": "Hiroshima University — IGS Route A, MEXT University Recommendation"
+  },
+  "hostCountry": "JP",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Университет выбирает сильных абитуриентов англоязычного IGS и рекомендует в MEXT. Покрытие 4 года: плата за учёбу и зачисление, содержание, перелёт. Указанная ежемесячная сумма относится к 2026 финансовому году."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "offered to students who do not have Japanese nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужно поступить на апрель 2027 в IGS; кандидат не живёт и не учится в Японии и ему меньше 24 лет на момент зачисления.",
+      "evidence": "Not living/studying in Japan - Success in IGS admissions for April 2027 intake - High academic performance in the previous education institution - Under 24 years old at the time of enrollment"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Набор покрывает полную плату за учёбу и зачисление, перелёт туда и обратно и пособие. 117 000 JPY в месяц указаны для FY2026.",
+      "evidence": "Monthly allowance of JPY 117,000 (The amount is valid as of FY2026) - Full waiver of enrollment and tuition fees - Airline ticket to and from Japan"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для отбора A на апрель заявка закрыта: пакет должен был поступить 26 июня 2026 к 17:00 JST в первом раунде. Если открыли другой раунд, сверь его право на MEXT отдельно.",
+      "evidence": "From June 12, 2026 at 0:00 to June 26, 2026 at 17:00"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельной публичной заявки в MEXT нет; IGS сам связывается с кандидатами.",
+      "evidence": "Candidates will be contacted by the IGS Office in December."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-06-12",
+    "closes": "2026-06-26",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.hiroshima-u.ac.jp/system/files/287620/Application%20Guide%20for%20Admissions%20in%202027_A_0.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.hiroshima-u.ac.jp/system/files/287620/Application%20Guide%20for%20Admissions%20in%202027_A_0.pdf",
+    "pages": [
+      {
+        "url": "https://www.hiroshima-u.ac.jp/system/files/287620/Application%20Guide%20for%20Admissions%20in%202027_A_0.pdf",
+        "contentHash": "sha256:0927a6807140fc0351e7e6353f1e325d214fe4b8a3be23de5b02acf956024880"
+      },
+      {
+        "url": "https://www.hiroshima-u.ac.jp/en/international/admissions/mext",
+        "contentHash": "sha256:017e12cf08a3916877b870b904fff83b2baf85d3ac812f47db4bd13b62bccec1"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "social",
+    "humanities",
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ecd82a4fb4b1b75ac142cfe3650b0e58cf73bd393106081f85c4f2d5db876753",
+    "schoolYears": "sha256:ecd82a4fb4b1b75ac142cfe3650b0e58cf73bd393106081f85c4f2d5db876753",
+    "age": "sha256:ecd82a4fb4b1b75ac142cfe3650b0e58cf73bd393106081f85c4f2d5db876753",
+    "gpa": "sha256:ecd82a4fb4b1b75ac142cfe3650b0e58cf73bd393106081f85c4f2d5db876753",
+    "language": "sha256:ecd82a4fb4b1b75ac142cfe3650b0e58cf73bd393106081f85c4f2d5db876753"
+  }
+}

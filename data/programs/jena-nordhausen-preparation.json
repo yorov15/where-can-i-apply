@@ -1,0 +1,114 @@
+{
+  "id": "jena-nordhausen-preparation",
+  "status": "published",
+  "name": {
+    "ru": "Йенский университет: через государственный Studienkolleg в Нордхаузене",
+    "orig": "Friedrich Schiller University Jena — public Studienkolleg in Nordhausen"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Первое образование в Йене без платы за обучение при обычной продолжительности. Проживание не оплачено. Выбирай государственный Studienkolleg в Нордхаузене, а не частную альтернативу."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "foreign educational qualifications are valid in Germany"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "If you are eligible for direct admission to university, you do not have to attend a Studienkolleg"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Applicants for the Studienkolleg must provide evidence of a B2 level"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Заложи расходы на проживание отдельно; вуз не берёт обычную плату за учёбу. При очень долгом обучении действуют исключения.",
+      "evidence": "there are no tuition fees (unless students have studied for a very long time in Germany already).",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери государственный курс в Нордхаузене в заявке через Йену.",
+      "evidence": "Public Studienkolleg Thüringen External link in Nordhausen.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Приложи подтверждение немецкого B2, например сертификат Goethe, telc или ÖSD.",
+      "evidence": "Certificate B2 (Goethe Institute, telc, ÖSD",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подайся с 1 апреля по 31 мая на зимний семестр либо с 1 октября по 30 ноября на летний.",
+      "evidence": "Application period for the summer semester: 1 October to 30 November Application period for the winter semester: 1 April to 31 May",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Государственный подготовительный курс в Нордхаузене бесплатен. У частного центра в Йене отдельная плата.",
+      "evidence": "Public Studienkolleg Thüringen External link in Nordhausen. Participation is free.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-jena.de/en/24350/preparatory-college-studienkolleg",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-jena.de/en/24350/preparatory-college-studienkolleg",
+    "pages": [
+      {
+        "url": "https://www.uni-jena.de/en/24350/preparatory-college-studienkolleg",
+        "contentHash": "sha256:b55fd70ef1bf3c53cee9b7c8dafa3bd679217fc8f9c6349a21e7c4ba31c139fb"
+      },
+      {
+        "url": "https://www.uni-jena.de/en/2070/financing-your-studies",
+        "contentHash": "sha256:6b99ba6c647ea34fcbf444de2dfa7a73294729cb59b75fa2ed21813f13598041"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a8f9d7859643252202b43b2d69494a4d8db0abd9d694046aa767a34efd906b9e",
+    "age": "sha256:a8f9d7859643252202b43b2d69494a4d8db0abd9d694046aa767a34efd906b9e",
+    "gpa": "sha256:a8f9d7859643252202b43b2d69494a4d8db0abd9d694046aa767a34efd906b9e"
+  }
+}

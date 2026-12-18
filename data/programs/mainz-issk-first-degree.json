@@ -1,0 +1,120 @@
+{
+  "id": "mainz-issk-first-degree",
+  "status": "published",
+  "name": {
+    "ru": "Майнцский университет: подготовительный курс ISSK",
+    "orig": "Johannes Gutenberg-Universität Mainz — ISSK preparatory course"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Первое высшее образование в Майнце без платы за учёбу. На бакалавриате остаётся семестровый взнос; ISSK также не берёт плату за подготовительные занятия. Жильё не оплачено."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "secondary education in a country other than Germany"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "If your school-leaving certificate only qualifies as indirect higher education entrance qualification"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Учти семестровый сбор: первое высшее бесплатно, зачисление без взноса не оформят.",
+      "evidence": "Your first degree is tuition-free. To be enrolled at JGU, you must pay a fee each semester.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Проверь, даёт ли твой аттестат непрямой доступ. В этом случае подготовься к Feststellungsprüfung на профильном курсе ISSK.",
+      "evidence": "To prepare for the assessment test, ISSK offers preparatory courses, the so-called focus courses.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай на осенний поток до 15 мая или на весенний до 15 ноября. Подача на степень после экзамена отдельная.",
+      "evidence": "Fall semester: Application until May 15",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "У ISSK нет платы за профильный курс; это не освобождение от семестрового сбора и расходов на жизнь.",
+      "evidence": "No tuition fees Courses in key qualifications",
+      "field": null
+    },
+    {
+      "kind": "documents",
+      "ru": "Если для признания аттестата в Майнце потребуются периоды учёбы в Таджикистане, их учитывают в государственном или признанном частном вузе этой страны. Это не означает, что университет нужен каждому выпускнику.",
+      "evidence": "Die nachzuweisenden Studienzeiten müssen an einer staatlichen oder einer staatlich anerkannten privaten Hochschule in Tadschikistan erbracht worden sein.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.issk.uni-mainz.de/en/studienkolleg/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.issk.uni-mainz.de/en/studienkolleg/",
+    "pages": [
+      {
+        "url": "https://www.issk.uni-mainz.de/en/studienkolleg/",
+        "contentHash": "sha256:e77804fa33c04538b2a6e7b9e88d9d394d73af6205bb7fb1ed38e4bd122acd73"
+      },
+      {
+        "url": "https://www.studium.uni-mainz.de/en/starting-your-studies/starting-your-studies-as-an-international-student/degree-seeking/",
+        "contentHash": "sha256:b33ab5331f9e92001d8faf432a00bed53c234820a756491ef0d996c6bbe215ee"
+      },
+      {
+        "url": "https://issk-en.uni-mainz.de/preparatory-college-studienkolleg/",
+        "contentHash": "sha256:44ac11b523f2facf673a809838c791adf82b2a9210c99ae1e75c61463e103872"
+      },
+      {
+        "url": "https://www.studium.uni-mainz.de/meine-bewerbung/bewerbung-international/anerkennung/laenderhinweise/",
+        "contentHash": "sha256:858d43673a08982ad9ae8ea680a495052b881d7c64d332bdd9c1bee99fb734e2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:548bf7a190ba20fb7751502c8c4e14675a8c48c84e406948995e5cd666ae11a9",
+    "age": "sha256:548bf7a190ba20fb7751502c8c4e14675a8c48c84e406948995e5cd666ae11a9",
+    "gpa": "sha256:548bf7a190ba20fb7751502c8c4e14675a8c48c84e406948995e5cd666ae11a9",
+    "language": "sha256:548bf7a190ba20fb7751502c8c4e14675a8c48c84e406948995e5cd666ae11a9"
+  }
+}

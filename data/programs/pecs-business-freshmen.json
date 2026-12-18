@@ -1,0 +1,91 @@
+{
+  "id": "pecs-business-freshmen",
+  "status": "published",
+  "name": {
+    "ru": "Печ: скидка для поступающих за свой счёт на факультет бизнеса",
+    "orig": "University of Pécs — Scholarship for the Most Promising Self-Funded Freshmen"
+  },
+  "hostCountry": "HU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка на первый семестр: 20%, а первому по баллам на программе — 50%. Это не Stipendium Hungaricum."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Available only to first-semester self-funded students"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Application Deadlines: BSc: March 15"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Среди условий конкурса есть сбор за подачу. Перед оплатой проверь, открыт ли набор на выбранную программу.",
+      "evidence": "Must have applied by the deadline and paid the application fee."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Набери не меньше 60 из 100 вступительных баллов.",
+      "evidence": "Minimum of 60 out of 100 admission points."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Обычный срок бакалавриата — 15 марта. Если тебя не номинировали на Stipendium Hungaricum, для тебя указан другой срок: десятый рабочий день после окончания номинаций.",
+      "evidence": "BSc: March 15 (or the 10th working day after the nomination deadline for Stipendium Hungaricum applicants who were not nominated)"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ktk.pte.hu/en/scholarship-for-the-most-promising-self-funded-freshmen",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Печ: скидка для поступающих за свой счёт на факультет бизнеса"
+    }
+  },
+  "source": {
+    "url": "https://ktk.pte.hu/en/scholarship-for-the-most-promising-self-funded-freshmen",
+    "pages": [
+      {
+        "url": "https://ktk.pte.hu/en/scholarship-for-the-most-promising-self-funded-freshmen",
+        "contentHash": "sha256:eaefb1399f32fdcdebf161977f95be1aee356a93b5e343302c0ee11838ce0251"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e9c70770ceaced3f315ede179623070149f848169e30f8436c1c0f66920018fc",
+    "schoolYears": "sha256:e9c70770ceaced3f315ede179623070149f848169e30f8436c1c0f66920018fc",
+    "age": "sha256:e9c70770ceaced3f315ede179623070149f848169e30f8436c1c0f66920018fc",
+    "gpa": "sha256:e9c70770ceaced3f315ede179623070149f848169e30f8436c1c0f66920018fc",
+    "language": "sha256:e9c70770ceaced3f315ede179623070149f848169e30f8436c1c0f66920018fc"
+  }
+}

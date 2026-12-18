@@ -1,0 +1,104 @@
+{
+  "id": "temple-japan-diamond",
+  "status": "published",
+  "name": {
+    "ru": "Temple University Japan: Diamond Scholarship",
+    "orig": "Temple University Japan — Diamond Scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Первые два семестра — 50% платы. Затем до шести осенних/весенних семестров — 100% при 3,2 GPA и полной нагрузке. Жильё и личные расходы не входят; это не бесплатное обучение с первого дня."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "For all applicants: Diamond Scholarship"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Первые два семестра грант покрывает 50% платы при 12–18 кредитах.",
+      "evidence": "50% of full-time (12-18 credits) tuition for the first two consecutive semesters"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Далее до шести семестров (осень и весна) при сохранении 3,2 GPA — до 100% платы.",
+      "evidence": "at 100% of full-time (12-18 credits) tuition for up to six additional full-time consecutive semesters (fall and spring only) contingent on maintaining a 3.2 GPA at TUJ."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Первый вход только летом или осенью. Дедлайн Diamond — 15 октября предыдущего года; на лето/осень 2027 он уже прошёл.",
+      "evidence": "Diamond Scholarship for Summer or Fall Entry Students: October 15 of the year prior to entry."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "К дедлайну нужна анкета TUJ и минимум один подтверждающий документ.",
+      "evidence": "Complete an admissions application by the relevant scholarship eligibility deadline and have at least one supporting document submitted"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-10-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.tuj.ac.jp/ug/cost-financial-aid/scholarships/for-incoming-students",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.tuj.ac.jp/ug/cost-financial-aid/scholarships/for-incoming-students",
+    "pages": [
+      {
+        "url": "https://www.tuj.ac.jp/ug/cost-financial-aid/scholarships/for-incoming-students",
+        "contentHash": "sha256:2a6d4f29cb6e5a83da8682a000a55871fd4b652d453492669703e68935d31450"
+      },
+      {
+        "url": "https://www.tuj.ac.jp/ug/admissions/how-to-apply",
+        "contentHash": "sha256:8804a5b8e4354600759b1fc234888168c41f2548110a26d22b06f6998d796ec3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:cc687a9e9f21d94dc2e322a44472cb5954daac543f6ed1da2827112e063b6d53",
+    "schoolYears": "sha256:cc687a9e9f21d94dc2e322a44472cb5954daac543f6ed1da2827112e063b6d53",
+    "age": "sha256:cc687a9e9f21d94dc2e322a44472cb5954daac543f6ed1da2827112e063b6d53",
+    "gpa": "sha256:cc687a9e9f21d94dc2e322a44472cb5954daac543f6ed1da2827112e063b6d53",
+    "language": "sha256:cc687a9e9f21d94dc2e322a44472cb5954daac543f6ed1da2827112e063b6d53"
+  }
+}

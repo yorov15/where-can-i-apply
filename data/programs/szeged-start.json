@@ -1,0 +1,91 @@
+{
+  "id": "szeged-start",
+  "status": "published",
+  "name": {
+    "ru": "Сегед: разовая выплата Start перед началом учёбы",
+    "orig": "University of Szeged — SZTE Start Scholarship"
+  },
+  "hostCountry": "HU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Единовременно 900 евро при начале учёбы. На этой странице нет обещания оплатить обучение или жильё."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Students who submit their complete application dossier through the DreamApply platform"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "900 EUR contribution to the start of your studies"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "До 30 апреля 2027 загрузи в DreamApply резюме на страницу и рекомендацию на страницу.",
+      "evidence": "A one-page CV. A one-page reference letter"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "К 30 июня 2027 нужно получить Place reserved: поступить и оплатить выставленный счёт за учёбу.",
+      "evidence": "the applicant has been accepted to the programme and has paid the tuition fee indicated in the payment notification"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Зарегистрируйся очно до 5 сентября 2027.",
+      "evidence": "They complete their in-person enrolment at the University by 5th September 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-04-30",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://u-szeged.hu/startscholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Сегед: разовая выплата Start перед началом учёбы"
+    }
+  },
+  "source": {
+    "url": "https://u-szeged.hu/startscholarship",
+    "pages": [
+      {
+        "url": "https://u-szeged.hu/startscholarship",
+        "contentHash": "sha256:23bb43dcece0899d1a1f8e067f979eec130807ba48a67ca0ed9f5ee6a7e81639"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:7426d4abb7e4756f1036e801d341ef488a031205cc626a294278191abbb9a756",
+    "schoolYears": "sha256:7426d4abb7e4756f1036e801d341ef488a031205cc626a294278191abbb9a756",
+    "age": "sha256:7426d4abb7e4756f1036e801d341ef488a031205cc626a294278191abbb9a756",
+    "gpa": "sha256:7426d4abb7e4756f1036e801d341ef488a031205cc626a294278191abbb9a756",
+    "language": "sha256:7426d4abb7e4756f1036e801d341ef488a031205cc626a294278191abbb9a756"
+  }
+}

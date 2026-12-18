@@ -1,0 +1,97 @@
+{
+  "id": "catania-ersu",
+  "status": "published",
+  "name": {
+    "ru": "Катания: региональная стипендия ERSU",
+    "orig": "ERSU Catania – regional scholarship"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Среди льгот конкурса есть освобождение от платы за обучение, питание в столовых и жильё в учебный период. Не считай жильё гарантированным на весь год."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International students at the University of Catania can access various financial aid options"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Отбор ERSU учитывает одновременно результаты учёбы и экономическое положение семьи.",
+      "evidence": "awarded on the basis of merit and family economic situation"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На странице университета для жилищной льготы указан период с октября до конца июля, а не круглый год.",
+      "evidence": "accommodation from 1st October to end of July"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Ищи отдельный конкурс ERSU. Университетская выплата на англоязычной магистратуре — другая программа.",
+      "evidence": "The call for application is usually announced at the beginning of July on Ersu website."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.unict.it/en/node/5151",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Катания: региональная стипендия ERSU"
+    }
+  },
+  "source": {
+    "url": "https://www.unict.it/en/node/5151",
+    "pages": [
+      {
+        "url": "https://www.unict.it/en/node/5151",
+        "contentHash": "sha256:9469d1c7a5eeb21378189bc1af40a219c81796897efe71f68798033d459a98af"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:eabbfc58f0ecd490d2ed41ffbd1e764ac517219039aee45287edc8c30160058b",
+    "age": "sha256:eabbfc58f0ecd490d2ed41ffbd1e764ac517219039aee45287edc8c30160058b",
+    "gpa": "sha256:eabbfc58f0ecd490d2ed41ffbd1e764ac517219039aee45287edc8c30160058b",
+    "language": "sha256:eabbfc58f0ecd490d2ed41ffbd1e764ac517219039aee45287edc8c30160058b"
+  }
+}

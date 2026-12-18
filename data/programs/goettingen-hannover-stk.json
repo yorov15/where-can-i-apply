@@ -1,0 +1,128 @@
+{
+  "id": "goettingen-hannover-stk",
+  "status": "published",
+  "name": {
+    "ru": "Гёттингенский университет: подготовка в Ганновере",
+    "orig": "Georg-August-Universität Göttingen — bachelor via Hannover Studienkolleg"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Платы за обычное обучение в государственном вузе нет. Подготовительный колледж в Ганновере платный; расходы на поступление и жизнь не покрыты. Заявка идёт через Гёттинген. Отдельно: €65 за проверку аттестата в семестре подачи, если нет освобождения."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "guide for applicants from Non-EU/EEA countries"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you do not yet have a direct university entrance qualification"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "A German language certificate at least at level B1"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Не путай бесплатное обучение в университете с расходами на подготовку и жизнь.",
+      "evidence": "there are no tuition fees at public universities in Germany.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подайся в Гёттинген на одну желаемую специальность; по ней тебя регистрируют на испытание в Ганновере.",
+      "evidence": "you must first apply a regular application for the subject you would like to study later",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Для колледжа обычные окна — 1 марта – 30 апреля и 1 сентября – 31 октября. Летом курс G не предлагается.",
+      "evidence": "the G-course will not be offered by the Studienkolleg Hannover in the summer semester",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "По немецкой странице самого колледжа: €50 за вступительный тест и €350 за семестр подготовительного курса, плюс семестровый взнос.",
+      "evidence": "Aufnahmetest: 50 Euro Studienbeitrag Studienkolleg: 350 EUR (pro Semester)",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "В колледж Ганновера нужен минимум B1 по немецкому для участия во вступительном испытании.",
+      "evidence": "A German language certificate at least at level B1 is required for participation.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Гёттинген берёт €65 за проверку иностранного аттестата один раз за семестр подачи, если у тебя нет освобождения. Если сбор нужен, перечисли его до срока подачи; это отдельно от €50 за тест и €350 за семестр в колледже Ганновера.",
+      "evidence": "The University of Göttingen charges once per each semester of application a fee of 65 euros for the evaluation of foreign higher education entrance qualifications. Unless you are exempt from this fee, please pay by bank transfer by the application deadline at the latest.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www2.uni-goettingen.de/en/639711.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www2.uni-goettingen.de/en/639711.html",
+    "pages": [
+      {
+        "url": "https://www2.uni-goettingen.de/en/639711.html",
+        "contentHash": "sha256:c96e0874a7246fd7f7a5538b091f1e76528f2291fae336cf1ec3ad8295e39cab"
+      },
+      {
+        "url": "https://www.uni-goettingen.de/en/614479.html",
+        "contentHash": "sha256:24652314c0a23e49f1d0c46d995187f991b2799f5c6ee94a30dc78f0315185f7"
+      },
+      {
+        "url": "https://www.uni-hannover.de/en/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/studienkolleg",
+        "contentHash": "sha256:078fb8dd48c6a7ae395ab2ca556531049c823d1c92c359b47a3f446c4f79de2f"
+      },
+      {
+        "url": "https://www.stk.uni-hannover.de/beratung-hilfe/",
+        "contentHash": "sha256:b204c02566574756fa8e0a4f2b8d70bb5ad35d7e0675b920ab050e1807cb96bc"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:5daa176ee5b49a7234b7756c567f8551894f0c346dec9269769d17a1e862c3e7",
+    "age": "sha256:5daa176ee5b49a7234b7756c567f8551894f0c346dec9269769d17a1e862c3e7",
+    "gpa": "sha256:5daa176ee5b49a7234b7756c567f8551894f0c346dec9269769d17a1e862c3e7"
+  }
+}

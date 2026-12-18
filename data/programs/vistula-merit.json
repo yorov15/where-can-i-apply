@@ -1,0 +1,117 @@
+{
+  "id": "vistula-merit",
+  "status": "published",
+  "name": {
+    "ru": "Варшава: конкурс Vistula на оплату первого года",
+    "orig": "Vistula University — Merit Scholarship"
+  },
+  "hostCountry": "PL",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Первый год: 100%, 50% или меньше. На каждый следующий год подают новую заявку. Для 100% при продлении нужны средний балл от 4,75 и внеучебная активность."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "PL"
+      ],
+      "evidence": "a citizen of a country other than Poland"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "wish to begin a bachelor's or master's degree taught in English"
+    },
+    "age": null,
+    "gpa": {
+      "min": 90,
+      "scale": "PERCENT",
+      "evidence": "an overall average of at least 90%, or an equivalent qualification or grade recognised by the University"
+    },
+    "language": {
+      "notMeasured": true,
+      "evidence": "an IELTS score of at least 7.0 or an equivalent internationally recognised English language certificate"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для конкурса нужны высокий средний балл (не ниже 90% или эквивалент), IELTS от 7,0 или признанный эквивалент и внеучебные достижения.",
+      "evidence": "You have an IELTS score of at least 7.0 or an equivalent internationally recognised English language certificate."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Считай расходы по присуждённой ставке первого года. Дальше скидку нужно подтверждать.",
+      "evidence": "100%, 50% or a partial award below 50% of tuition fees"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За подачу заявки берут невозвратный регистрационный сбор. Сумма указана в счёте в личном кабинете.",
+      "evidence": "Pay the non-refundable registration fee"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Подай письменную заявку на продление как минимум за месяц до начала следующего учебного года.",
+      "evidence": "at least one month before the start of the next academic year"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для 100% при продлении нужны средний балл от 4,75 и участие в программах Mentorship и Ambassador. Для других ставок пороги ниже, но активность тоже проверяют.",
+      "evidence": "100% 4.75 50% 4.50 Partial award below 50% 4.30 All three award levels require active extracurricular involvement"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для весеннего и осеннего наборов разные ежегодные окна: весенний закрывается 15 января, осенний — 15 августа.",
+      "evidence": "Spring intake deadline 15 January Fall intake deadline 15 August"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-03-01",
+    "closes": "2027-01-15",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://vistula.edu.pl/en/candidate/how-to-reduce-tuition-fees",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Варшава: конкурс Vistula на оплату первого года"
+    }
+  },
+  "source": {
+    "url": "https://vistula.edu.pl/en/candidate/how-to-reduce-tuition-fees",
+    "pages": [
+      {
+        "url": "https://vistula.edu.pl/en/candidate/how-to-reduce-tuition-fees",
+        "contentHash": "sha256:21a4b5dd9d5bb65a857b59130698ccca6235671c599ff2399f48f6b9b74899b2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:2b9482553c3961d02a3515cb9fa49240f9af4ef6cea9730b41eda2161ac3d7a8",
+    "schoolYears": "sha256:2b9482553c3961d02a3515cb9fa49240f9af4ef6cea9730b41eda2161ac3d7a8",
+    "age": "sha256:2b9482553c3961d02a3515cb9fa49240f9af4ef6cea9730b41eda2161ac3d7a8"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "hannover-studienkolleg-bachelor",
+  "status": "published",
+  "name": {
+    "ru": "Ганноверский университет имени Лейбница: профильный год в Studienkolleg",
+    "orig": "Leibniz Universität Hannover — bachelor via Niedersächsisches Studienkolleg"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На обычном первом бакалавриате платы за учёбу нет, но есть семестровый взнос. До этого профильный год платный: вступительный экзамен €50, обучение в Studienkolleg €350 в семестр. Жильё отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "with your non-European educational qualification"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "If you do not have a direct university entrance qualification for an undergraduate degree"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "A German language certificate at least at level B1"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Для подготовительного года рассчитай €50 за вступительный тест и €350 за семестр курса, помимо семестрового взноса.",
+      "evidence": "Aufnahmetest: 50 Euro Studienbeitrag Studienkolleg: 350 EUR (pro Semester)",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери нужный бакалавриат и подайся в университет. Напрямую в государственный Studienkolleg подать нельзя.",
+      "evidence": "It is not possible to apply directly to the preparatory college.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Подтверди немецкий минимум B1, чтобы получить допуск к вступительному испытанию.",
+      "evidence": "A German language certificate at least at level B1 is required for participation.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Нижняя Саксония отменила обычную плату за учёбу в вузе. Это не отменяет отдельный тариф колледжа.",
+      "evidence": "Mit der Abschaffung der Studienbeiträge zum Wintersemester 2014/15 wurden finanzielle Zugangshürden abgeschafft",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-hannover.de/en/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/studienkolleg",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-hannover.de/en/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/studienkolleg",
+    "pages": [
+      {
+        "url": "https://www.uni-hannover.de/en/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/studienkolleg",
+        "contentHash": "sha256:078fb8dd48c6a7ae395ab2ca556531049c823d1c92c359b47a3f446c4f79de2f"
+      },
+      {
+        "url": "https://www.stk.uni-hannover.de/beratung-hilfe/",
+        "contentHash": "sha256:b204c02566574756fa8e0a4f2b8d70bb5ad35d7e0675b920ab050e1807cb96bc"
+      },
+      {
+        "url": "https://www.mwk.niedersachsen.de/startseite/hochschulen/studium/studieren_ohne_studienbeitrage/studieren-in-niedersachsen-ohne-studienbeitrage-178839.html",
+        "contentHash": "sha256:440ec738b198a3ca71c83b5805c8a1000aa389723e003d3a3c5201171cc05821"
+      },
+      {
+        "url": "https://www.uni-hannover.de/en/studium/finanzierung-foerderung/studienkosten",
+        "contentHash": "sha256:f67ce453f84839efa81d6a3add84c3b07fa427e0c3a23823bf9d4c3dc0b9a8d1"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:364ed9fa972a5660df6bfd0984d19fc5dea84d933fef3c5fe835a62a2e966c54",
+    "age": "sha256:364ed9fa972a5660df6bfd0984d19fc5dea84d933fef3c5fe835a62a2e966c54",
+    "gpa": "sha256:364ed9fa972a5660df6bfd0984d19fc5dea84d933fef3c5fe835a62a2e966c54"
+  }
+}

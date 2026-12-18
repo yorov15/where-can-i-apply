@@ -1,0 +1,98 @@
+{
+  "id": "zawacka-kz-uz-first-cycle",
+  "status": "published",
+  "name": {
+    "ru": "Польша: двусторонние места Zawacka для Казахстана и Узбекистана",
+    "orig": "NAWA Zawacka — incoming first-cycle bilateral places for Kazakhstan and Uzbekistan"
+  },
+  "hostCountry": "PL",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В списке 2026/27 бакалаврам из Казахстана и Узбекистана стипендии платила направляющая сторона. Размер и оплата проживания здесь не подтверждены. Новый перечень мест для приезжающих пока не установлен."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "KZ",
+        "UZ"
+      ],
+      "evidence": "List of countries and territories from which participants may come under the Programme in the academic year 2026/2027"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "3 places for first-cycle studies"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Казахстан: в наборе 2026/27 было три места на первой ступени, с оплатой стипендии казахстанской стороной. Четыре места польской стороны относились к докторантуре, а не к бакалавриату.",
+      "evidence": "Kazakhstan. Scholarships are paid by the Kazakh side."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "Узбекистан: в перечне 2026/27 было до пяти мест на первую и вторую ступень вместе, с выплатой узбекской стороной. Это не пять мест только для бакалавров.",
+      "evidence": "up to 5 places for first and second cycle studies"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Ищи предложение Incoming для учёбы в Польше и условия своей направляющей организации. Не используй сроки выезда польских студентов в другую страну.",
+      "evidence": "institutions from countries covered by the agreements, hereinafter referred to as partner institutions"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.nawa.gov.pl/en/international-cooperation-and-exchange/zawacka-nawa/incoming",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Польша: двусторонние места Zawacka для Казахстана и Узбекистана"
+    }
+  },
+  "source": {
+    "url": "https://www.nawa.gov.pl/en/international-cooperation-and-exchange/zawacka-nawa/incoming",
+    "pages": [
+      {
+        "url": "https://www.nawa.gov.pl/en/international-cooperation-and-exchange/zawacka-nawa/incoming",
+        "contentHash": "sha256:cd1eef54fb54e3c4418abd53b08d66a04829a5adaf49ec696ccfc2a62a70f4a6"
+      },
+      {
+        "url": "https://nawa.gov.pl/images/ZAWACKA-NAWA/2026/ENG_Appendix-1.-The-incoming-offer-for-the-academic-year-2026-2027---List-of-countries-with-the-bilateral-exchange.pdf",
+        "contentHash": "sha256:8c23bcec38a514e1c44b4cc2ff53d999cbb011a1048718655896a64c39accc63"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e17d8023f130eb95a6776a00c51f61d08575faced30821a747e03feaea32e728",
+    "schoolYears": "sha256:e17d8023f130eb95a6776a00c51f61d08575faced30821a747e03feaea32e728",
+    "age": "sha256:e17d8023f130eb95a6776a00c51f61d08575faced30821a747e03feaea32e728",
+    "gpa": "sha256:e17d8023f130eb95a6776a00c51f61d08575faced30821a747e03feaea32e728",
+    "language": "sha256:e17d8023f130eb95a6776a00c51f61d08575faced30821a747e03feaea32e728"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "juntendo-liberal-arts-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Juntendo: скидка на первый год International Liberal Arts",
+    "orig": "Juntendo University — International Liberal Arts first-year merit waiver"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На бакалавриате International Liberal Arts даётся полное или частичное освобождение от платы первого года: до 1 млн JPY. Вступительный и учебный сборы, последующие годы и содержание планируй отдельно. Набор на апрель 2027 закрыт."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants must be foreign nationals."
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Have completed, or be expected to complete by March 31, 2027"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "English Proficiency Test Minimum Score Eiken 2300 IELTS Academic 5.5"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На апрель 2027 поздний раунд закрылся 7 декабря. До срока должна быть регистрация, плата за вступительный экзамен и доставлены документы.",
+      "evidence": "Schedule II Application Period November 20, 2026 - December 7, 2026"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Уровень A снимает 1 млн JPY платы первого года, B — 500 000. Вступительный и учебный сборы отдельно.",
+      "evidence": "a full waiver of the first-year tuition fee of JPY 1,000,000"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны 12-летнее образование или признанный эквивалент, а также статус Student. Не считай школу из 11 классов автоматическим отказом: проверяй эквивалентность.",
+      "evidence": "equivalent to 12 years of school education in Japan, or have an equivalent qualification designated"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Предоставь одну из официальных шкал английского: например, экзамен IELTS Academic от 5,5 или другой перечисленный эквивалент.",
+      "evidence": "English Proficiency Test Minimum Score Eiken 2300 IELTS Academic 5.5"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-20",
+    "closes": "2026-12-07",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://en.juntendo.ac.jp/admissions/faculty_of_international_liberal_arts_undergraduate_program.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://en.juntendo.ac.jp/admissions/faculty_of_international_liberal_arts_undergraduate_program.html",
+    "pages": [
+      {
+        "url": "https://en.juntendo.ac.jp/admissions/faculty_of_international_liberal_arts_undergraduate_program.html",
+        "contentHash": "sha256:bcd442857f953d3630cb240f4990e5f00a6b178b6c24efa26c7400bbf68f3ad3"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ddf224f3df530d80b53578b18258165b59d74558d15fe0a1cde6f8036cc7bdd5",
+    "schoolYears": "sha256:ddf224f3df530d80b53578b18258165b59d74558d15fe0a1cde6f8036cc7bdd5",
+    "age": "sha256:ddf224f3df530d80b53578b18258165b59d74558d15fe0a1cde6f8036cc7bdd5",
+    "gpa": "sha256:ddf224f3df530d80b53578b18258165b59d74558d15fe0a1cde6f8036cc7bdd5"
+  }
+}

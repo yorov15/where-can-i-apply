@@ -9,17 +9,17 @@
   "kind": "university",
   "level": "bachelor",
   "coverage": {
-    "tuition": false,
-    "living": false,
+    "tuition": null,
+    "living": null,
     "travel": null,
     "note": {
-      "ru": "Полное покрытие дают три трека: квота Правительства РФ (Россотрудничество), олимпиады (Международная олимпиада HSE, Open Doors и другие признанные) и победа на вступительных экзаменах HSE. Платно — от 200 000 рублей в год (в Москве дороже, до 1 000 000 за двойные программы). Общежитие на весь срок учёбы дают только поступившим по квоте. Дорога и проживание вне общежития не покрываются; медицинскую страховку покупает студент сам"
+      "ru": "Конкурсный бюджетный маршрут может покрывать обучение. Платные программы начинаются от 200 000 рублей в год. Место в общежитии для зачисленных по квоте не означает бесплатное проживание. Страховка обязательна; оплата проезда не подтверждена."
     }
   },
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Foreign applicants may apply for a state-funded place under the Government of the Russian Federation quota at HSE if they:"
+      "evidence": "International applicants can apply for a state-funded place under the Russian Government quota at HSE if they:"
     },
     "schoolCountry": {
       "noLimit": true,
@@ -40,8 +40,8 @@
       "noLimit": true,
       "evidence": null,
       "checkedBy": "assistant",
-      "checkedAt": "2026-09-28",
-      "note": "возрастных ограничений нет: вуз прямо пишет «There are no age restrictions»"
+      "checkedAt": "2026-12-18",
+      "note": "В актуальном FAQ для бакалавриата «There are no age limits.»"
     },
     "gpa": {
       "noLimit": true,
@@ -52,16 +52,17 @@
     },
     "language": {
       "notMeasured": true,
-      "evidence": "Pass HSE entrance examinations in person or remotely as part of a separate competition for foreign citizens"
+      "evidence": "On such programmes, classes are taught in Russian, but some subjects are taught in English.",
+      "note": "Язык зависит от программы; в программах с двумя языками часть предметов могут преподавать на английском."
     },
     "exam": null
   },
   "textConditions": [
     {
-      "ru": "Бесплатное обучение дают три трека, в том числе олимпиада HSE, международная олимпиада МОМ, квота через Россотрудничество и Open Doors.",
-      "evidence": "Tuition-Free Studies 3 admission tracks available: Based on qualifying events: HSE University International Olympiad International Olympiad MOM Rossotrudnichestvo Open Doors Russian Scholarship",
+      "ru": "Выбери свой конкурс: ВШЭ перечисляет Международную олимпиаду ВШЭ и МОМ, линию Россотрудничества и Open Doors. У этих маршрутов нет общего опубликованного дня окончания подачи.",
+      "evidence": "Free Education 3 admission tracks available: Based on the results of selection events: HSE University International Olympiad International Youth Olympiad (MOM) Rossotrudnichestvo Line Open Doors Olympiad",
       "field": null,
-      "kind": "money"
+      "kind": "steps"
     },
     {
       "ru": "Платное обучение — от 200 000 рублей в год; программы есть и на русском, и на английском.",
@@ -70,53 +71,71 @@
       "kind": "money"
     },
     {
-      "ru": "На набор 2027/28 регистрация на олимпиады трека полных стипендий идёт с 1 ноября 2026 по 2 февраля 2027; испытания — 25 января–12 февраля 2027, результаты — 15–18 февраля, документы победителей — 19 февраля–23 марта 2027, учёба с 1 сентября 2027.",
-      "evidence": "Olympiad Registration November 1, 2026 - February 2, 2027 Completing tasks (testing) January 25 - February 12, 2027 Results Announcement February 15-18, 2027 Document Collection for Winners February 19 - March 23, 2027 Pre-arrival Preparation Webinar Late August 2027 Start of Studies September 1, 2027",
+      "ru": "Только для Международной олимпиады ВШЭ: регистрация 1 ноября 2026 – 2 февраля 2027, задания 25 января – 12 февраля, результаты 15–18 февраля. До 23 марта 2027 победители подают согласие и документы для квоты.",
+      "evidence": "Olympiad Registration November 1, 2026 - February 2, 2027 Completion of Tasks (Testing) January 25 - February 12, 2027 Results Announcement February 15-18, 2027 Collection of Winners' Documents February 19 - March 23, 2027",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Заявку подают онлайн через платформу «Содружество»; дальше вступительные экзамены очно или онлайн и признание документа об образовании.",
-      "evidence": "Submit your application via the \"Sodruzhestvo\" platform.",
+      "ru": "Для Международной олимпиады зарегистрируйся в «Содружестве», затем выбери программу на сайте олимпиады. Для нескольких программ вуз просит повторить заполнение для каждой.",
+      "evidence": "Register on the \"Sodruzhestvo\" platform. 3 Go to the HSE International Olympiad website. 4 In the Stages section, under the Registration block, select the degree program of interest and go to the relevant page. 5 Click the Next button in the \"Stages\" section. 6 Fill out the application form by February 2, 2027. Important! Those wishing to participate in multiple degree programs must repeat steps 4-6.",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Возрастных ограничений для поступления нет.",
-      "evidence": "There are no age restrictions.",
+      "ru": "У бакалавриата нет возрастного ограничения.",
+      "evidence": "There are no age limits.",
       "field": "age",
       "kind": "note"
     },
     {
-      "ru": "Общежитие на весь срок учёбы дают поступившим по квоте Правительства РФ.",
-      "evidence": "Dormitory places are provided for the entire duration of study to students admitted under the Government of the Russian Federation State Scholarship (quota).",
-      "field": null,
-      "kind": "money"
-    },
-    {
-      "ru": "Всем иностранным студентам нужно оформить добровольное медицинское страхование (ДМС) до приезда или в первые дни в России.",
-      "evidence": "All foreign citizens (students) are required to purchase voluntary health insurance (VHI/DMS)",
+      "ru": "При зачислении по квоте Правительства РФ дают место в общежитии на весь срок учёбы. Цены опубликованы отдельно; это не обещание бесплатного проживания.",
+      "evidence": "Students admitted under the Russian Government Scholarship (quota) are provided with a dormitory place for the whole period of study. Accommodation costs and dormitory addresses are listed on this page",
       "field": null,
       "kind": "note"
     },
     {
-      "ru": "Оригиналы документов об образовании",
-      "evidence": "You must provide original educational documents to the Admissions Support Centre.",
+      "ru": "Иностранным студентам нужна медстраховка ДМС на весь период пребывания. Её можно приобрести до приезда в Россию или по прибытии.",
+      "evidence": "All international students must buy a VHI policy, either on arrival in Russia or before arrival, for the entire period of their stay.",
+      "field": null,
+      "kind": "money"
+    },
+    {
+      "ru": "До зачисления пройди признание документа об образовании. Оригиналы передай в учебный офис своей программы уже после зачисления.",
+      "evidence": "You will need to hand in the originals of your education documents to the Academic Office of your programme after you are enrolled. Before that, all applicants must go through the recognition of their education document.",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Нотариальный перевод документов на русский язык (если документы на иностранном языке)",
-      "evidence": "If the documents are in a foreign language, notarised translations into Russian must also be submitted.",
+      "ru": "Для признания иностранного документа подготовь оригинал документа об образовании, приложение с оценками и их нотариальный перевод. Для процедуры загрузки сверяйся со страницей признания ВШЭ.",
+      "evidence": "Original of official transcripts (supplement with marks); Notarized translation of above mentioned documents.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Дистанционные вступительные испытания проходят по московскому времени.",
+      "evidence": "Remote entrance tests are held on Moscow time.",
+      "kind": "note",
+      "field": null
+    },
+    {
+      "ru": "При подаче через Россотрудничество испытания ВШЭ рекомендованы, но не обязательны.",
+      "evidence": "If I apply through Rossotrudnichestvo, do I need to take the HSE entrance tests? Expand answer Taking the HSE entrance tests is not compulsory but is recommended.",
+      "kind": "note",
+      "field": null
+    },
+    {
+      "ru": "Участвовать в отборе по квоте на ту же ступень нельзя, если уже учишься или раньше учился на ней по российской квоте.",
+      "evidence": "Are not currently studying (and have not previously studied) under a quota at the same level of education they are applying for",
+      "kind": "note",
+      "field": null
     }
   ],
   "deadline": {
-    "opens": "2026-11-01",
-    "closes": "2027-02-02",
-    "recurring": "annual",
-    "confidence": "confirmed"
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
   },
   "applyUrl": "https://admissions.hse.ru/en/undergraduate-apply/",
   "coversInstitutions": {
@@ -131,27 +150,31 @@
     "pages": [
       {
         "url": "https://admissions.hse.ru/en/undergraduate-apply/",
-        "contentHash": "sha256:229325e87452df99713e614070ff1bc8dbf706c756b9b28487332822d4a6fcf6"
+        "contentHash": "sha256:6767a88edeb80753d4a25ac85ab6b5de44a19314decaf7fba0a0a457b7681298"
       },
       {
         "url": "https://admissions.hse.ru/en/undergraduate-apply/fees",
-        "contentHash": "sha256:cd38f7916dd5bcc7e5b3e1a7c94ae6b80aae4c45bab29dd046f17db0b3008ac8"
+        "contentHash": "sha256:e9cafc5e83499844ac6a1a9ed031ad0b1d2d6e151cd05d68fcfef93c16f36f38"
       },
       {
         "url": "https://admissions.hse.ru/en/undergraduate-apply/faq_bac",
-        "contentHash": "sha256:58c9e198d9ed31c5b803dbb2106a46bd77cf85327d8b38938679b48ec6217430"
+        "contentHash": "sha256:d6fdb19b1a961ab69c273b39106655c2d8d50cc9d305c6888b875ed2e6d7b33a"
       },
       {
         "url": "https://admissions.hse.ru/en/undergraduate-apply/qualifyingevents",
-        "contentHash": "sha256:494a28391d1a9f2116acbce3523cdf0db3eabe3c754063d65aee2846f982fc16"
+        "contentHash": "sha256:bda7fa4805333ab5cd00df85f2d8c1d20d10c62bef1d5a06976738a0ad2ca457"
+      },
+      {
+        "url": "https://admissions.hse.ru/en/recognition",
+        "contentHash": "sha256:4b060b858f9cd98672fd05c1af64ac2e054087d5c5cac8cf52b90c65408eee46"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
   "leftEmpty": {
-    "schoolYears": "sha256:25f32d1495f7abdaa7ceb0b6bc44888c0a0597740640dfa1d84d35358eff3961"
+    "schoolYears": "sha256:30057ab3dd6a6c377c0ca6242d2305ea282f2628650244b59cb2ce296408eaf1"
   },
   "majors": [
     "any"

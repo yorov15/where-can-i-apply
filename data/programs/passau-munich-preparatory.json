@@ -1,0 +1,116 @@
+{
+  "id": "passau-munich-preparatory",
+  "status": "published",
+  "name": {
+    "ru": "Университет Пассау: номинация в мюнхенский Studienkolleg",
+    "orig": "Universität Passau — undergraduate admission via Studienkolleg München"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В Пассау нет обычной платы за учёбу, но взимают семестровый взнос. Для непрямого допуска могут направить в Мюнхен; сначала нужно обратиться в Пассау."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "If you have a foreign school leaving qualification"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "If you have a foreign school leaving qualification"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "German language proficiency at a minimum level of B2"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Учти семестровый взнос и возможные небольшие сборы за отдельные услуги.",
+      "evidence": "There are no tuition fees in the conventional sense.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подайся в Пассау на бакалавриат. С письмом о направлении зарегистрируйся на вступительное испытание мюнхенского Studienkolleg.",
+      "evidence": "With the nomination letter, you can register for the entrance exam (Aufnahmeprüfung) of the Studienkolleg.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Нужен немецкий как минимум B2 до начала колледжа.",
+      "evidence": "The Studienkolleg in Munich requires German language proficiency at a minimum level of B2",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Университет подтверждает для иностранных документов: заявитель не подаётся в Studienkolleg самостоятельно, а получает направление в Мюнхен от университета.",
+      "evidence": "Sie erhalten dann eine Einladung zum Aufnahmetest am Studienkolleg München",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-passau.de/bewerbung-einschreibung/bewerbung-ueber-uni-assist",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-passau.de/en/apply/requirements-for-study/requirements-for-intl-applicants/",
+    "pages": [
+      {
+        "url": "https://www.uni-passau.de/en/apply/requirements-for-study/requirements-for-intl-applicants/",
+        "contentHash": "sha256:8efee36f781e19582d976f36ed1dd4ce066e3f87bbae007b99d84f6b84699d11"
+      },
+      {
+        "url": "https://www.uni-passau.de/en/applicants-from-united-states/studienkolleg",
+        "contentHash": "sha256:bd11f15a504e170ab45b4015a15e2940f881da59c6c0c785d6f5a1ffe100f56a"
+      },
+      {
+        "url": "https://www.uni-passau.de/en/study/faqs/",
+        "contentHash": "sha256:a50e006771972c77ae09cef58d4f561151d1245eeff6c23462ffdcceb25e5a54"
+      },
+      {
+        "url": "https://www.uni-passau.de/bewerbung-einschreibung/bewerbung-ueber-uni-assist",
+        "contentHash": "sha256:6785390574914964f5d92e5c802f4ceda5084f1739cc033308a5210e5d74c4ab"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3576aed6ebc0c7a4e3d1f03ab6d0d19fbce274709b3a6da8ab4ceb55b1f62e6b",
+    "age": "sha256:3576aed6ebc0c7a4e3d1f03ab6d0d19fbce274709b3a6da8ab4ceb55b1f62e6b",
+    "gpa": "sha256:3576aed6ebc0c7a4e3d1f03ab6d0d19fbce274709b3a6da8ab4ceb55b1f62e6b"
+  }
+}

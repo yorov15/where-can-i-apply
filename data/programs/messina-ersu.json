@@ -1,0 +1,97 @@
+{
+  "id": "messina-ersu",
+  "status": "published",
+  "name": {
+    "ru": "Мессина: региональная стипендия ERSU",
+    "orig": "ERSU Messina – scholarship"
+  },
+  "hostCountry": "IT",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "У ERSU Мессины свой ежегодный конкурс по доходу студента или семьи. Жильё и питание входят в перечень возможных услуг, но место не гарантировано."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International students can be awarded the scholarship"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "definedBy": "institution",
+      "evidence": "evaluation of your application and foreign qualifications submitted for enrolment to Italian higher education programs is of exclusive jurisdiction of higher education institutions"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "If you have just completed high school, you can enrol in a 1st cycle programme"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Проверь требования к личному или семейному доходу. Не путай эту помощь с университетской скидкой за оценки.",
+      "evidence": "personal / family income of the applicant"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Если документов ещё не хватает, результат иностранного студента может быть условным. Это не окончательное назначение стипендии.",
+      "evidence": "They will be listed in the ranking list as conditionally accepted"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "После прибытия догрузи в портал ERSU недостающие документы, например визу или подтверждение доходов.",
+      "evidence": "uploading of missing documents (ex. visa, family/personal income, etc) on the ERSU portal"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://international.unime.it/study-us/fees-and-fundings/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Мессина: региональная стипендия ERSU"
+    }
+  },
+  "source": {
+    "url": "https://international.unime.it/study-us/fees-and-fundings/scholarships",
+    "pages": [
+      {
+        "url": "https://international.unime.it/study-us/fees-and-fundings/scholarships",
+        "contentHash": "sha256:a9dd3bdf833f9710d5534c50263de281293d89cd92318db5dbf8ebe9ac148dc4"
+      },
+      {
+        "url": "https://www.universitaly.it/en/first-steps",
+        "contentHash": "sha256:e1e734bd8a4847216c869ff696fea0ff686ec9917dc839ee91e5a57af2888c4e"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:81dd9627417d41bdfb7ff8f777f0e911a9958ab5614a5d82d8b25dcbf7a68ddf",
+    "age": "sha256:81dd9627417d41bdfb7ff8f777f0e911a9958ab5614a5d82d8b25dcbf7a68ddf",
+    "gpa": "sha256:81dd9627417d41bdfb7ff8f777f0e911a9958ab5614a5d82d8b25dcbf7a68ddf",
+    "language": "sha256:81dd9627417d41bdfb7ff8f777f0e911a9958ab5614a5d82d8b25dcbf7a68ddf"
+  }
+}

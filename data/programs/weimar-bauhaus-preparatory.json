@@ -1,0 +1,108 @@
+{
+  "id": "weimar-bauhaus-preparatory",
+  "status": "published",
+  "name": {
+    "ru": "Баухаус-Университет Ваймара: бакалавриат через Нордхаузен",
+    "orig": "Bauhaus-Universität Weimar — undergraduate admission via Nordhausen"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Ваймар не берёт плату за учёбу; все студенты платят семестровый взнос. Для непрямого допуска вуз указывает Нордхаузен. По творческим специальностям учитывай отдельное испытание."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants from certain countries must attend a Studienkolleg"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicants from certain countries must attend a Studienkolleg"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "you will need to demonstrate proficiency in German."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Оплачивай семестровый взнос; он не является платой за обучение.",
+      "evidence": "There are no tuition fees at Bauhaus-Universität Weimar. However, all students pay a \"semester contribution\".",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Проверь право на прямое зачисление. Если нужен Studienkolleg, за поступающих в Ваймар отвечает Нордхаузен.",
+      "evidence": "The STUDIENKOLLEG NORDHAUSEN 🡢 is responsible for applicants to the Bauhaus-Universität.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "На творческих направлениях из перечня на странице отдельно пройди испытание.",
+      "evidence": "you must first pass the artistic aptitude test.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "На большинстве направлений нужно подтвердить немецкий; проверь требования именно своей программы.",
+      "evidence": "For the majority of degree programmes at the Bauhaus-Universität Weimar, you will need to demonstrate proficiency in German.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-weimar.de/en/studies/application/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-weimar.de/en/studies/application/",
+    "pages": [
+      {
+        "url": "https://www.uni-weimar.de/en/studies/application/",
+        "contentHash": "sha256:c998b85551d89e7d900c5752983fa05958d0569de91fba1ece5dd1f2b22dd156"
+      },
+      {
+        "url": "https://www.uni-weimar.de/en/university/international/to-weimar/exchange-studies/semester-contribution/",
+        "contentHash": "sha256:4e92f20bde6f1f4d59def3d537fef84db29427388ac3eea9a2a2219ee3551e68"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:4e25f2e2c72168d5edf96b9fbc650593295f3f2b9851fc95a0dca22982f817e8",
+    "age": "sha256:4e25f2e2c72168d5edf96b9fbc650593295f3f2b9851fc95a0dca22982f817e8",
+    "gpa": "sha256:4e25f2e2c72168d5edf96b9fbc650593295f3f2b9851fc95a0dca22982f817e8"
+  }
+}

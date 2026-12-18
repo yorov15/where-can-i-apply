@@ -1,0 +1,124 @@
+{
+  "id": "haw-kiel-preparatory",
+  "status": "published",
+  "name": {
+    "ru": "Высшая школа Киля: Studienkolleg земли Шлезвиг-Гольштейн",
+    "orig": "HAW Kiel — Studienkolleg Schleswig-Holstein and first degree"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Профильная подготовка и её экзамены бесплатны, семестровый взнос обязателен. Экзамен даёт доступ по профилю именно в вузы прикладных наук. У отдельных платных форматов свои условия. За зачисление берут €100; медицинская страховка обязательна."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "a school education that allows you to attend a university in your home country"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "a school education that allows you to attend a university in your home country"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "German language skills (at least \"Certificate German\" B1 )"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "За занятия и экзамены самого Studienkolleg платы нет; семестровый взнос остаётся.",
+      "evidence": "The teaching and tests at the Preparatory College Schleswig-Holstein are free of charge.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Проверь право на высшее образование в стране школы, подготовь немецкий B1 и сдай вступительный экзамен по немецкому и математике.",
+      "evidence": "German language skills (at least \"Certificate German\" B1 ) passing an entrance exam in the subjects German and Mathematics",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "На обычной программе высшей школы нет платы за учёбу; проверь дополнительные сборы своего формата.",
+      "evidence": "There are no tuition fees at Kiel University of Applied Sciences.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "После двух семестров сдай FSP. Она допускает на выбранный профиль в вуз прикладных наук, но не на любой факультет любого университета.",
+      "evidence": "This degree enables you to study in the chosen focus area at a university of applied sciences in Germany.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "При зачислении в Киль взимается €100, отдельно от семестрового взноса. За обучение и экзамены в подготовительном колледже платы нет.",
+      "evidence": "The charge for the enrolment process at the Kiel University of Applied Sciences amounts 100 Euro.",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Для подготовительного колледжа нужна действующая медицинская страховка; её оплачивает студент.",
+      "evidence": "Valid health insurance is required for study at the preparatory college.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/preparatory-college-schleswig-holstein/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/preparatory-college-schleswig-holstein/",
+    "pages": [
+      {
+        "url": "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/preparatory-college-schleswig-holstein/",
+        "contentHash": "sha256:427538422646ed68ffe1c4db82e6be93ec4e6b56373cb34ba7447b728f21d851"
+      },
+      {
+        "url": "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/preparatory-college-schleswig-holstein/costs-charges-expenses-fees/",
+        "contentHash": "sha256:1ff352de8faeb081424088db65cee64a5f057a31a404846252b4d0199dd28e38"
+      },
+      {
+        "url": "https://www.haw-kiel.de/en/degree-courses/information-for-prospective-students/application-international-application-admission/enrolment-information-for-new-students/fees/",
+        "contentHash": "sha256:501e66c6fb01248696df0891293127249861fa62d1bd3b6fabd03135dfce9f81"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:21a9fea4f8d8525f5b47790fff8485d8241d9e001d0a2562696f4f1683f23f7b",
+    "age": "sha256:21a9fea4f8d8525f5b47790fff8485d8241d9e001d0a2562696f4f1683f23f7b",
+    "gpa": "sha256:21a9fea4f8d8525f5b47790fff8485d8241d9e001d0a2562696f4f1683f23f7b"
+  }
+}

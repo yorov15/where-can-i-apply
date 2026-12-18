@@ -1,0 +1,101 @@
+{
+  "id": "hungarian-diaspora-degree",
+  "status": "published",
+  "name": {
+    "ru": "Венгрия: бакалавриат для венгерской диаспоры",
+    "orig": "Hungarian Diaspora Scholarship — full degree"
+  },
+  "hostCountry": "HU",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Плату за обучение отменяют. Помощь на жизнь и жильё не означает полного покрытия расходов. Нужны венгерские корни, а не просто гражданство подходящей страны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicant is a citizen of one of the eligible countries"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Applicant obtained their secondary school leaving certificate"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подтверди венгерские корни и идентичность письмом о диаспоре. Нужна рекомендация диаспорной организации, диппредставительства или почётного консула.",
+      "evidence": "Applicant has Hungarian roots and maintains a Hungarian identity"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны школьный аттестат из-за пределов Венгрии и в сумме не менее пяти лет проживания за рубежом. Для набора 2027/28 дата рождения не позже 31 августа 2009.",
+      "evidence": "Applicant was born on or before 31 August 2009."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для полного диплома есть обязательство два года участвовать в работе местной венгерской диаспоры после выпуска.",
+      "evidence": "community work for a 2-year long period after obtaining their degree."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подача на 2027/28 завершается 1 февраля в 14:00 по центральноевропейскому времени.",
+      "evidence": "Application deadline: 01 February 2027 - 14:00 ( CET )."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-30",
+    "closes": "2027-02-01",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://apply.diasporascholarship.hu/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": null,
+    "note": {
+      "ru": "Венгрия: бакалавриат для венгерской диаспоры"
+    }
+  },
+  "source": {
+    "url": "https://apply.diasporascholarship.hu/",
+    "pages": [
+      {
+        "url": "https://apply.diasporascholarship.hu/",
+        "contentHash": "sha256:e2436ed8ea93f1b2a2c15081a3e9e4c8874f1ad8cd3c51a60a0f560085b017da"
+      },
+      {
+        "url": "https://diasporascholarship.hu/wp-content/uploads/call_for_application.pdf",
+        "contentHash": "sha256:6a45b91c1800a47ddf8efaed28e582410fa7eee0842e96cee5756c1154ae0929"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
+    "schoolYears": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
+    "age": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
+    "gpa": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
+    "language": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "shandong-weihai-csc-b",
+  "status": "published",
+  "name": {
+    "ru": "Shandong University Weihai: CSC Type B на китайском",
+    "orig": "Shandong University, Weihai — CSC Type B"
+  },
+  "hostCountry": "CN",
+  "kind": "government",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Грант покрывает плату, общежитие или выплату на жильё, пособие и страховку. Бакалавриат по этому пути только на китайском. Позднюю заявку не принимают."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "regular foreign passport"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "a high school diploma or an equivalent qualification"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Undergraduates (Chinese-taught Programs only)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Оплачивают учёбу, общежитие или жилищное пособие, содержание и медицинскую страховку.",
+      "evidence": "Tuition fees; (2) Free accommodation or housing allowance provided; (3) Living allowance; (4) Comprehensive medical insurance."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай в системе CSC с Type B и кодом 10422 и отдельно в системе кампуса Weihai.",
+      "evidence": "and enter the agency number (10422)."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Крайний срок 6 февраля 2027; после него дополнительные документы не принимают.",
+      "evidence": "From November to February 6, 2027"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "400 CNY за заявку платят после предварительного решения по электронной почте, деньги не возвращаются.",
+      "evidence": "Pay the application fee of 400 RMB upon receiving a pre - admission email"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "На бакалавриат нужен аттестат, сильные оценки и возраст до 25 лет. Проверь язык и предметы выбранной специальности.",
+      "evidence": "hold a high school diploma or an equivalent qualification, have excellent academic performance, and be under the age of 25 when applying for Bachelor programs"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-02-06",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2253.htm",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2253.htm",
+    "pages": [
+      {
+        "url": "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2253.htm",
+        "contentHash": "sha256:d2156d9a4ed92160eafaf076490af4c42da92cedecb0ac201215d3a5a768e014"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:b6b8d305146bf692f8f33d4198c6286fbb0c5fd3373671e68f60d9ea98ca385e",
+    "schoolYears": "sha256:b6b8d305146bf692f8f33d4198c6286fbb0c5fd3373671e68f60d9ea98ca385e",
+    "age": "sha256:b6b8d305146bf692f8f33d4198c6286fbb0c5fd3373671e68f60d9ea98ca385e",
+    "gpa": "sha256:b6b8d305146bf692f8f33d4198c6286fbb0c5fd3373671e68f60d9ea98ca385e"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "marburg-mittelhessen-path",
+  "status": "published",
+  "name": {
+    "ru": "Марбургский университет: подготовка в Studienkolleg Mittelhessen",
+    "orig": "Philipps-Universität Marburg — Studienkolleg Mittelhessen"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Обучение в Марбурге без платы за учёбу, но с семестровым взносом. В Studienkolleg после вступительного испытания распределяют по профильному курсу."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "You have a foreign high school diploma or school-leaving certificate"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "are required to attend a specialization module at the Studienkolleg"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Goethe Certificate B2 (young people and adults)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Заложи семестровый взнос отдельно: платы за учёбу в Марбурге нет.",
+      "evidence": "At Philipps-Universität Marburg , there are no tuition fees for students.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Пройди вступительное испытание и выбери профиль G, M, T или W в соответствии с будущей специальностью.",
+      "evidence": "start in your specialized module (labeled \"G,\" \"M,\" \"T,\" or \"W\") depending on what program you want to pursue",
+      "field": null
+    },
+    {
+      "kind": "note",
+      "ru": "Обычная продолжительность профильных занятий — два семестра.",
+      "evidence": "Tuition in specialized modules at the Studienkolleg generally takes one year (= two semesters).",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Выбери специальность Марбургского университета в uni-assist; оттуда передают заявку на вступительное испытание колледжа.",
+      "evidence": "You have to apply via uni-assist for a study program at either the Philipps University of Marburg",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Приложи подтверждение немецкого из списка колледжа: например Goethe B2, telc Deutsch B2 или TestDaF 4 × TDN 3.",
+      "evidence": "Goethe Certificate B2 (young people and adults) TestDaF 4 x TDN 3 telc Deutsch B2",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/application-process",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules",
+    "pages": [
+      {
+        "url": "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules",
+        "contentHash": "sha256:15cf6b6f143a6836711145fcfdcc6a209bfbe1c7dfe5b850bc5a3e56cbb086d9"
+      },
+      {
+        "url": "https://www.uni-marburg.de/en/fb19/studies/information-for-international-students-incomings-1",
+        "contentHash": "sha256:a5cb843b1f9db5c9488593cd8ed4b992603671e2549248b4e4887adf6f9cf377"
+      },
+      {
+        "url": "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/application-process",
+        "contentHash": "sha256:cd41d11df151960e387e2c0acd0640355e115ffe84636e53bd7908115b91252a"
+      },
+      {
+        "url": "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/copy_of_german-language-qualification",
+        "contentHash": "sha256:ddd37141e4dadd0143bd580ed28850b9897aa4919b77dc4e9f0381319ce65c78"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:75df86f668c018a5eed2b86b651be9ae819f27c9331f430a1c33f177bf1e4ded",
+    "age": "sha256:75df86f668c018a5eed2b86b651be9ae819f27c9331f430a1c33f177bf1e4ded",
+    "gpa": "sha256:75df86f668c018a5eed2b86b651be9ae819f27c9331f430a1c33f177bf1e4ded"
+  }
+}

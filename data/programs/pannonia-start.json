@@ -1,0 +1,95 @@
+{
+  "id": "pannonia-start",
+  "status": "published",
+  "name": {
+    "ru": "Паннония: конкурс Start по вступительным баллам",
+    "orig": "University of Pannonia — Pannon START Scholarship"
+  },
+  "hostCountry": "HU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В наборе 2026 через венгерскую систему приёма победителям назначали 1 млн форинтов за первый год, по 500 тысяч за семестр. Это выплата, не отмена платы за обучение."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Undergraduate students who are enrolling in a full-time undergraduate programme at the University of Pannonia for the first time"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "first year of study"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В опубликованном конкурсе учитывали венгерскую процедуру приёма 2026A/2026P. Уточни, допускают ли твой аттестат по этому пути; обычная международная заявка не равна участию.",
+      "evidence": "2026A és 2026P felsőoktatási felvételi eljárásban"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Проверь таблицу проходных вступительных баллов своего факультета в новом объявлении. Это не процент среднего школьного балла.",
+      "evidence": "Gazdaságtudományi Kar 400 pont"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Опубликованный конкурс относится к сентябрю 2026. Новый срок пока не подтверждён.",
+      "evidence": "2026 szeptemberében első alkalommal"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://felveteli.uni-pannon.hu/en/osztondijak-2/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Паннония: конкурс Start по вступительным баллам"
+    }
+  },
+  "source": {
+    "url": "https://felveteli.uni-pannon.hu/en/osztondijak-2/",
+    "pages": [
+      {
+        "url": "https://felveteli.uni-pannon.hu/en/osztondijak-2/",
+        "contentHash": "sha256:96ed1904a6fec3dada1f7fac181db529cd297c782f8d0db1ac2ccafb15fc5ff4"
+      },
+      {
+        "url": "https://zek.uni-pannon.hu/images/2026/Pannons_Start.pdf",
+        "contentHash": "sha256:bd822f7a22df47be4fea578d03f0093d25b6ae814d19ccdc23789534b2fe9d96"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:066c7bdb92641abbe0cd867a4c75847cf2cc1414936007ef246b7170818cefa4",
+    "schoolYears": "sha256:066c7bdb92641abbe0cd867a4c75847cf2cc1414936007ef246b7170818cefa4",
+    "age": "sha256:066c7bdb92641abbe0cd867a4c75847cf2cc1414936007ef246b7170818cefa4",
+    "gpa": "sha256:066c7bdb92641abbe0cd867a4c75847cf2cc1414936007ef246b7170818cefa4",
+    "language": "sha256:066c7bdb92641abbe0cd867a4c75847cf2cc1414936007ef246b7170818cefa4"
+  }
+}

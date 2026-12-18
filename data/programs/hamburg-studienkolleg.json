@@ -1,0 +1,112 @@
+{
+  "id": "hamburg-studienkolleg",
+  "status": "published",
+  "name": {
+    "ru": "Университет Гамбурга: год подготовки перед бакалавриатом",
+    "orig": "Universität Hamburg — Hamburg Studienkolleg and first degree"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Обучение в вузе без платы за учёбу, но семестровый взнос остаётся. Маршрут начинается не с автоматического зачисления в вуз, а с годовой подготовки на немецком. Стипендия на жизнь не подтверждена."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "applicants with foreign secondary school leaving degrees"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "foreign secondary school leaving degrees"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "language of instruction: German"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Учти обязательный семестровый взнос даже при отсутствии платы за учёбу.",
+      "evidence": "the University of Hamburg abolished tuition fees. Thus, students only have to cover a semester contribution.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подай заявление в Studienkolleg Hamburg. После итогового экзамена подай отдельную заявку на своё направление в университете.",
+      "evidence": "If you pass the assessment test, you can apply for your subject of choice at Universität Hamburg.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Курс длится год и идёт на немецком.",
+      "evidence": "year-long courses (language of instruction: German) to prepare for the assessment test.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Обычное окно подачи в колледж: 1 января – 1 марта на зимний семестр и 1 июля – 1 сентября на летний. Отдельно соблюдай срок для бакалавриата после FSP.",
+      "evidence": "vom 1. Januar bis zum 1. März für das Wintersemester",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.uni-hamburg.de/en/campuscenter/studienangebot/international/studienkolleg-hamburg.html",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.uni-hamburg.de/en/campuscenter/studienangebot/international/studienkolleg-hamburg.html",
+    "pages": [
+      {
+        "url": "https://www.uni-hamburg.de/en/campuscenter/studienangebot/international/studienkolleg-hamburg.html",
+        "contentHash": "sha256:d2b0c004c1e3b77b4cb2835348b8e12d99df62dcea9da2d701c8aa4c02caa34a"
+      },
+      {
+        "url": "https://www.uni-hamburg.de/en/studium/campus-leben/finanzen",
+        "contentHash": "sha256:e69108cb2e36a5241d98859cc88be34a66d23356a5501e98f3f552d17bdb7b92"
+      },
+      {
+        "url": "https://studienkolleg-hamburg.de/bewerbung/uebersicht-termine/",
+        "contentHash": "sha256:98571ad0d764ab68b61c52900185340923756610c1e2f746da286f94f18563ac"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a9de8f2d41ceb24c3cbf84e960a443b4fa829760ada6db25afc8a82509ffbfe9",
+    "age": "sha256:a9de8f2d41ceb24c3cbf84e960a443b4fa829760ada6db25afc8a82509ffbfe9",
+    "gpa": "sha256:a9de8f2d41ceb24c3cbf84e960a443b4fa829760ada6db25afc8a82509ffbfe9"
+  }
+}

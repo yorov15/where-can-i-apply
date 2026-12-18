@@ -1,0 +1,94 @@
+{
+  "id": "lazarski-merit",
+  "status": "published",
+  "name": {
+    "ru": "Лазарский: конкурс за успеваемость для иностранных абитуриентов",
+    "orig": "Lazarski University — Merit Scholarship"
+  },
+  "hostCountry": "PL",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Последнее объявление относилось к октябрю 2026: скидка 30% на первый год. Ставка и сроки для 2027 здесь не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "deny": [
+        "PL"
+      ],
+      "evidence": "Non-Polish citizens, new applicants for BA and MA programmes"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "new applicants for BA and MA programmes"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В опубликованном конкурсе до рассмотрения заявки требовали регистрационный сбор и не менее платы за один семестр.",
+      "evidence": "pay the registration fee and a minimum 1-semester tuition fee"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В наборе 2026/27 требовали средний балл от 80%, языковой сертификат не ниже B2+ или эквивалент и собеседование.",
+      "evidence": "Have an international certificate of foreign language knowledge at the minimum level of B2+ or equivalent."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Объявление для октября 2026 не устанавливает дату следующего конкурса.",
+      "evidence": "Applicable to programmes starting: October 2026"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": "annual",
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.lazarski.pl/en/offer/admission/higher-education/scholarships/lazarski-merit-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Лазарский: конкурс за успеваемость для иностранных абитуриентов"
+    }
+  },
+  "source": {
+    "url": "https://www.lazarski.pl/en/offer/admission/higher-education/scholarships/lazarski-merit-scholarship",
+    "pages": [
+      {
+        "url": "https://www.lazarski.pl/en/offer/admission/higher-education/scholarships/lazarski-merit-scholarship",
+        "contentHash": "sha256:48a1537223927588c12ed293351b7023f9f432d0b26bc72807e744de17b96325"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:6fcf47897a3fb15a8bd0ef3e3884a1edd36f7e08de05dc13e0d485735190451b",
+    "schoolYears": "sha256:6fcf47897a3fb15a8bd0ef3e3884a1edd36f7e08de05dc13e0d485735190451b",
+    "age": "sha256:6fcf47897a3fb15a8bd0ef3e3884a1edd36f7e08de05dc13e0d485735190451b",
+    "gpa": "sha256:6fcf47897a3fb15a8bd0ef3e3884a1edd36f7e08de05dc13e0d485735190451b",
+    "language": "sha256:6fcf47897a3fb15a8bd0ef3e3884a1edd36f7e08de05dc13e0d485735190451b"
+  }
+}

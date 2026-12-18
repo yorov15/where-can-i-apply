@@ -1,0 +1,120 @@
+{
+  "id": "zittau-goerlitz-fsp",
+  "status": "published",
+  "name": {
+    "ru": "Высшая школа Циттау/Гёрлица: платный курс TI/WW перед бесплатным бакалавриатом",
+    "orig": "Hochschule Zittau/Görlitz — TI/WW Studienkolleg pathway"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На бакалавриате оплачивается только семестровый взнос. Подготовка к FSP на TI/WW стоит €2 100 за семестр, экзамен до €300. Тариф за отдельный языковой DSH не заменяет стоимость FSP."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "the admission of international applicants"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "does not receive direct recognition in Germany"
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "German language skills at the B1 level"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Запланируй €2 100 за семестр TI/WW до бакалавриата. Это профильная подготовка, не DSH за €800.",
+      "evidence": "FSP: 2.100,00 €/Semester für die Vorbereitung auf die Feststellungsprüfung im TI- oder WW-Kurs",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подавайся именно в сроки подготовки: на зиму 1 марта – 30 апреля, на лето 1 сентября – 31 октября. Вуз отдельно указывает даты получения полного комплекта.",
+      "evidence": "For the winter semester: March 1 - April 30 For the summer semester: September 1 - October 31",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "За экзамен FSP отдельно берут до €300. На самой программе высшего образования остаётся семестровый взнос.",
+      "evidence": "Prüfungsgebühren: FSP: bis zu 300,00 €",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "Не переноси тариф колледжа на бакалавриат.",
+      "evidence": "During your degree program, you'll only be required to pay the applicable semester fee.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "На вступительное испытание нужен немецкий B1.",
+      "evidence": "To take the entrance exam, you must have German language skills at the B1 level.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+    "pages": [
+      {
+        "url": "https://www.hszg.de/en/international/wege-an-die-hszg/internationale-studierende/vollzeitstudium",
+        "contentHash": "sha256:13687968244317624245b00bbf75aa9cc5574c3119be11b3f74d78e016457e4c"
+      },
+      {
+        "url": "https://studienkolleg.hszg.de/leben-lernen",
+        "contentHash": "sha256:99676aa335beee7b2550cfe9546a4a381901b4f339377ca2cd98be825e47d959"
+      },
+      {
+        "url": "https://studienkolleg.hszg.de/en/studienkolleg-kopie/service-kontakt/faq-haeufig-gestellte-fragen-1",
+        "contentHash": "sha256:818ea773cd3cdbd4d240c64343ee51421eeda673145e9f3e995174df6396c2d4"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs",
+    "business"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e94df5f459a779e7f6eef16290738531dc6fcaf273d0ab39667735a9b14e4550",
+    "age": "sha256:e94df5f459a779e7f6eef16290738531dc6fcaf273d0ab39667735a9b14e4550",
+    "gpa": "sha256:e94df5f459a779e7f6eef16290738531dc6fcaf273d0ab39667735a9b14e4550"
+  }
+}

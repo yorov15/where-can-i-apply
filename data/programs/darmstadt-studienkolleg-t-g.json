@@ -1,0 +1,123 @@
+{
+  "id": "darmstadt-studienkolleg-t-g",
+  "status": "published",
+  "name": {
+    "ru": "Технический университет Дармштадта: подготовительные курсы T/G",
+    "orig": "Technische Universität Darmstadt — Studienkolleg T/G"
+  },
+  "hostCountry": "DE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "На обычном бакалавриате TU Darmstadt платы за обучение нет. Обязательный профильный курс T/G без платы за занятия, но за итоговый экзамен берут €100; семестровый взнос и жизнь отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Students must apply directly to the university or college they wish to study at"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах этого пути допустимый календарный год окончания школы не ограничен явно. Право на подготовку или приём определяется документами и условиями, перечисленными в карточке."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "German entrance examination"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "ru": "Обязательный T/G-курс бесплатен, экзамен FSP стоит €100. Не путай этот курс с другими платными языковыми программами.",
+      "evidence": "no fee, but €100 examination entry fee for the Feststellungsprüfung",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Подайся напрямую на специальность в TU Darmstadt, не в Studienkolleg. На летний семестр вуз указывает 15 октября, на зимний 15 апреля.",
+      "evidence": "Closing dates for the TU Darmstadt are October 15 (for the summer semester) or April 15 (for the winter semester).",
+      "field": null
+    },
+    {
+      "kind": "money",
+      "ru": "После перехода на бакалавриат семестровый взнос сохраняется.",
+      "evidence": "There are no tuition fees at TU Darmstadt. However, students have to pay a semester fee each semester.",
+      "field": null
+    },
+    {
+      "kind": "steps",
+      "ru": "Дождись приглашения университета на вступительное испытание.",
+      "evidence": "The university will invite applicants who are accepted to the entrance examination at the Studienkolleg.",
+      "field": null
+    },
+    {
+      "kind": "must",
+      "ru": "Сдай вступительный тест по немецкому. Для курса T дополнительно сдают математику.",
+      "evidence": "Applicants for T-course are required to take an additional test in mathematics, in addition to the German entrance examination.",
+      "field": null
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/tkurs_stk/bewerbung_tkurs_stk/index.en.jsp",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/tkurs_stk/bewerbung_tkurs_stk/index.en.jsp",
+    "pages": [
+      {
+        "url": "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/tkurs_stk/bewerbung_tkurs_stk/index.en.jsp",
+        "contentHash": "sha256:9b8b5376e661cd8cc24b8225f13e82effeec6b4db4624189bb9b691e1e665666"
+      },
+      {
+        "url": "https://www.stk.tu-darmstadt.de/studienkollegstart/kosten_stk/index.en.jsp",
+        "contentHash": "sha256:e12042d3804438d1227396198e127254ef0bda09cd0fa77eb60d0d3f23a63e49"
+      },
+      {
+        "url": "https://www.etit.tu-darmstadt.de/studieren/faq_etit/index.en.jsp",
+        "contentHash": "sha256:d3bca9cb202d4096ec4583e61af412d9d3b6221fbf5aea149a69fa5189ed4876"
+      },
+      {
+        "url": "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/gkurs_stk/aufnahmeverfahren_gkurs_stk/index.en.jsp",
+        "contentHash": "sha256:2b3ef31d41365fe3be52c05fb1346827c138f5981f0d6e6e607d3d8cde9d9908"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs",
+    "natural",
+    "humanities"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42",
+    "schoolYears": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42",
+    "age": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42",
+    "gpa": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42"
+  }
+}

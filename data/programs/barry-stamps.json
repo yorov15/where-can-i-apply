@@ -13,7 +13,7 @@
     "living": true,
     "travel": null,
     "note": {
-      "ru": "Год окон не указан: в инструкции 15 сентября – 15 декабря; проверь цикл в кабинете. Стипендия победителям на четыре года при продлении: учёба, жильё, питание и другие названные расходы."
+      "ru": "Стипендия победителям на четыре года при продлении: учёба, жильё, питание и другие названные расходы."
     }
   },
   "eligibility": {
@@ -57,15 +57,21 @@
     {
       "field": null,
       "kind": "steps",
-      "ru": "Сезон на странице начинается 15 сентября. Заявку принимают до 15 декабря, 23:59 EST. Год не указан. До отправки отдельной формы MyBarry получи решение о приёме в Barry.",
-      "evidence": "The Barry Stamps Scholarship application season begins September 15th for students planning to enroll beginning fall. Completed applications will be received until December 15, at 11:59 PM (EST)."
+      "ru": "Завершённый конкурс 2026: крайний срок заявки Stamps был 15 декабря в 23:59 EST. Новый срок не объявлен.",
+      "evidence": "The Barry Stamps Scholarship application deadline is December 15 at 11:59 p.m. (EST)."
+    },
+    {
+      "field": null,
+      "kind": "steps",
+      "ru": "Дождись зачисления в Barry, затем подавай отдельную заявку в MyBarry.",
+      "evidence": "If you are accepted to Barry University and meet the scholarship's minimum GPA requirement"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
-    "recurring": "annual",
-    "confidence": "expected"
+    "opens": "2026-09-15",
+    "closes": "2026-12-15",
+    "recurring": null,
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.barry.edu/en/stamps-scholars-program/",
   "coversInstitutions": {
@@ -81,6 +87,10 @@
       {
         "url": "https://www.barry.edu/en/stamps-scholars-program/",
         "contentHash": "sha256:550805df4adad4e7454cade4edf78aadf856ba2f84e1222c6833562012bcd8d2"
+      },
+      {
+        "url": "https://www.barry.edu/en/calendar/admissions/barry-stamps-scholarship-webinar--09457060926",
+        "contentHash": "sha256:c28de5cb19eb4c8de0e354d1c47a523c2d6a422cce3128b6de8f1301248c7e2d"
       }
     ],
     "lastVerified": "2026-12-18",
@@ -91,10 +101,10 @@
     "any"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
-    "schoolYears": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
-    "age": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
-    "gpa": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4",
-    "language": "sha256:73b63ca4f0513cf114bce450664f75bd8491e03925e2c590b5be75302467e1e4"
+    "schoolCountry": "sha256:405326e552b22eb3f6fde672d2ba1ea3dbcc29f2831031bc670f984f54d2d5dd",
+    "schoolYears": "sha256:405326e552b22eb3f6fde672d2ba1ea3dbcc29f2831031bc670f984f54d2d5dd",
+    "age": "sha256:405326e552b22eb3f6fde672d2ba1ea3dbcc29f2831031bc670f984f54d2d5dd",
+    "gpa": "sha256:405326e552b22eb3f6fde672d2ba1ea3dbcc29f2831031bc670f984f54d2d5dd",
+    "language": "sha256:405326e552b22eb3f6fde672d2ba1ea3dbcc29f2831031bc670f984f54d2d5dd"
   }
 }
