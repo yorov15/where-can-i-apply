@@ -18,7 +18,7 @@ import { languageNotice, scopedHskProgress } from './language-readiness.js';
 import { schoolWindow, weekCapacity } from './school-week.js';
 import { readinessSchedule } from './filing-readiness.js';
 import { placeDocumentCourse } from './document-queue.js';
-import { examFallback, examRiskName, goalExamRisk, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
+import { examFallback, examRiskName, goalExamRisk, grantSupplementCheck, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
 import { distinguishWeekTitles, documentTitle, schoolTranscriptRequest, shortGoal } from './week-task-copy.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -356,6 +356,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     b.deadline.confidence === 'confirmed' && !b.blocked && !b.sent ? b.deadline.closes : null));
   const nextActions = [];
   const decisionHints = new Map();
+  const grantChecks = new Map();
   for (const goal of filing) {
     if (goal.budget) {
       const zero = budgetUsd === 0 && !goal.sent && !goal.blocked;
@@ -413,17 +414,20 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     if (step?.done) continue;
     const week = weeks.find(({ start, end }) => start <= closes && closes <= end);
     const dependsOn = choicesFor([goal.id]).map(({ taskId }) => taskId);
+    const grant = official ? grantSupplementCheck(conditions[goal.id], pages[goal.id]) : null;
+    if (grant) grantChecks.set(goal.id, grant);
     const conditional = examNeeded.has(goal.id) || risks.has(goal.id) || goal.budget === 'over' || !official || applyWarnings.has(goal.id);
     if (conditional) applyWarnings.add(goal.id);
-    if (!week || !addTask(week, { taskId: `week:${week.key}:apply:${goal.id}`, routeId: `apply:${goal.id}`,
-      title: conditional ? 'Сверь, получится ли подать заявку' : 'Проверь комплект и подай заявку',
+    if (!week || !addTask(week, { taskId: `week:${week.key}:apply:${goal.id}`,
+      ...(grant ? { filingMode: 'grant-supplements' } : { routeId: `apply:${goal.id}` }),
+      title: grant?.title ?? (conditional ? 'Сверь, получится ли подать заявку' : 'Проверь комплект и подай заявку'),
       applicationGoalId: goal.id,
       kind: 'action', checkpointKind: 'apply', minutes: 20, done: false, programIds: [goal.id], plannedBy: closes, priorityDate: closes,
       ...(official ? { actionDue: closes } : {}),
       ...(dependsOn.length ? { dependsOn } : {}),
-      officialDue: official, hint: conditional ? 'Сверь цикл, комплект и ограничения. Не отправляй, пока они не прояснились.'
-        : 'Открой официальный канал, проверь обязательные материалы и сохрани подтверждение отправки.',
-      url: safeHttpUrl(step?.links?.[0]?.url) }, week === current ? old : [], closes)) {
+      officialDue: official, hint: grant?.text ?? (conditional ? 'Сверь цикл, комплект и ограничения. Не отправляй, пока они не прояснились.'
+        : 'Открой официальный канал, проверь обязательные материалы и сохрани подтверждение отправки.'),
+      url: grant?.url ?? safeHttpUrl(step?.links?.[0]?.url) }, week === current ? old : [], closes)) {
       warnings.push({ code: 'application-capacity', goalId: goal.id, ...(official ? { actionDue: closes } : {}),
         text: 'Не хватило времени на проверку заявки. Открой условия подачи сейчас и проверь, что можно отправить вовремя.' });
     }
@@ -860,7 +864,11 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const week of weeks) {
     for (const task of week.tasks) {
       if (task.done || task.checkpointKind !== 'apply') continue;
-      if (task.programIds.some((id) => applyWarnings.has(id))) {
+      const grant = grantChecks.get(task.applicationGoalId);
+      if (grant) {
+        const constraint = decisionHints.get(task.applicationGoalId);
+        if (constraint?.text) task.hint = `${grant.text} ${constraint.text}`;
+      } else if (task.programIds.some((id) => applyWarnings.has(id))) {
         task.title = 'Сверь, получится ли подать заявку';
         delete task.routeId;
         const constraint = decisionHints.get(task.applicationGoalId);

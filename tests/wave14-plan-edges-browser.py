@@ -46,9 +46,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         ('closed-cycle', profile,
          ['tohoku-gateway-college', 'auca'], '2027-07-01T07:00:00Z'),
         ('no-fit', profile, [], '2026-12-19T07:00:00Z'),
+        ('grant-supplements', {**profile, 'languageTests': [{'test': 'IELTS', 'score': 7.5}]},
+         ['hult-boston-scholar-grant'], '2027-02-02T07:00:00Z'),
     ]
     for width, theme in [(375, 'light'), (375, 'dark'), (1280, 'light'), (1280, 'dark')]:
         for case, answers, goals, instant in cases:
+            if os.environ.get('NERIO_CASE', case) != case:
+                continue
             ctx = browser.new_context(viewport={'width': width, 'height': 812}, color_scheme=theme,
                                       timezone_id='Asia/Dushanbe', service_workers='block')
             state = json.dumps({'version': 2, 'goals': goals, 'done': {}, 'hoursPerWeek': 6})
@@ -74,7 +78,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             page.goto(origin + '/#week')
             expect(page.locator('html')).to_have_attribute('data-theme', theme)
             panel = page.locator(f'#today [data-plan-edge="{case}"]')
-            expect(panel).to_be_visible()
+            if case != 'grant-supplements':
+                expect(panel).to_be_visible()
             if case in ('empty', 'conflict'):
                 expect(page.locator('#today .today-now')).to_have_count(0)
                 expect(page.locator('#today [data-week-first-paint]')).to_have_count(0)
@@ -91,6 +96,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
                 expect(page.locator('#today .today-now')).to_have_count(0)
                 expect(panel.get_by_role('link', name=re.compile('Официальные условия')).first).to_have_attribute('href', re.compile(r'^https://'))
                 expect(page.locator('#today [data-week-first-paint]')).to_have_count(0)
+            elif case == 'grant-supplements':
+                card = page.locator('#today .today-now')
+                expect(card).to_contain_text('Сверь обязательный комплект гранта')
+                expect(card).to_contain_text('эссе, рекомендацию и CSS Profile')
+                expect(card.locator('[data-week-why="grant-supplements"]')).to_contain_text('не заменяет')
+                expect(card.get_by_role('link', name='Источник условий')).to_have_attribute(
+                    'href', 'https://www.hult.edu/undergraduate/admissions/hult-scholar-grant/')
+                assert 'подай заявку' not in card.locator('.today-now-title').inner_text()
             else:
                 expect(panel).to_contain_text('IELTS от 6')
                 expect(panel).to_contain_text('не гарантия')

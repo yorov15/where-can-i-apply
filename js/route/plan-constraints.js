@@ -6,6 +6,20 @@ import { daysBetween } from '../lib/format.js';
 import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
 import { shortGoal } from './week-task-copy.js';
 
+// У отдельного гранта обычная заявка не подтверждает сдачу его комплекта.
+const SEPARATE_GRANT_BUNDLE = /applications for the [^.]+ grant are completed separately from regular admissions and require supplemental application materials including an essay, letter of recommendation, and a css \(college scholarship service\) profile\./iu;
+export function grantSupplementCheck(conditions, page) {
+  const source = page?.source;
+  const url = source?.approvedBy && source.lastVerified ? safeHttpUrl(source.url) : null;
+  if (!url || !(conditions ?? []).some(row => row.kind === 'documents' && typeof row.recommendationEvidence === 'string'
+    && SEPARATE_GRANT_BUNDLE.test(row.recommendationEvidence))) return null;
+  return {
+    title: 'Сверь обязательный комплект гранта',
+    text: 'Грант оформляется отдельно от обычной заявки: подготовь эссе, рекомендацию и CSS Profile. Сверь комплект и порядок отправки у вуза. Отметка этого дела не означает, что материалы отправлены.',
+    url,
+  };
+}
+
 export const urgentExamRisk = ({ signal }) => signal === 'missed' || signal === 'late';
 
 function acceptedOptions(step, goal) {

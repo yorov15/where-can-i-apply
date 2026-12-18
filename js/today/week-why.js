@@ -118,6 +118,10 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
     return result('essay-scope', 'Подготовка эссе зависит от способа подачи. Сверь требования своей формы, прежде чем писать.',
       { goalId: related[0].id, field: 'checkpointKind' });
   }
+  if (task.filingMode === 'grant-supplements' && related.length) {
+    return result('grant-supplements', 'Обычная заявка не заменяет отдельный комплект для гранта.',
+      { goalId: related[0].id, field: 'filingMode' });
+  }
   const previous = priorTask(task, routeState, week);
   if (previous) return result('previous-done', 'Предыдущая подготовка отмечена в плане; это следующий шаг.', { previousTaskIds: previous });
   const exam = ['exam', 'mock', 'practice', 'review', 'lesson'].includes(kind) || step?.kind === 'test'
