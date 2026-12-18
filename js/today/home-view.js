@@ -1,6 +1,6 @@
 // Экран «Главная»: пустой адрес, #today и логотип. Отвечает на два вопроса:
 // где я и что дальше. Что показать, решает home.js; здесь только разметка.
-import { formatDate, dateTile, daysBetween, plural } from '../lib/format.js';
+import { formatDate, formatDue, dateTile, daysBetween, plural } from '../lib/format.js';
 import { shiftSchoolDay } from '../route/school-week.js';
 import { planTaskLabel } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
@@ -121,7 +121,7 @@ function renderChoose(root, props) {
   const parts = [head(title), box];
   if (view.rows.length) parts.push(rows('Ближайшие сроки', view.rows.map((row) => dateRow({
     date: row.closes, title: row.name, href: `#program/${encodeURIComponent(row.id)}`,
-    note: `${daysText(daysBetween(today, row.closes))} до срока`,
+    note: `${daysText(daysBetween(today, row.closes))} до срока${row.clock ? ` · до ${row.clock} по твоему времени` : ''}`,
   }))));
   const links = el('p', 'home-links');
   links.append(link('Изменить ответы', '#check'), link('Добавить экзамен или балл', '#check'));
@@ -153,7 +153,7 @@ function pastCard(goal, handlers) {
 function goalRow(goal, today, handlers, past) {
   if (past) return dateRow({ date: past.closes, title: goal.name, note: 'срок прошёл', run: () => handlers.onOpenApplication(goal.id) });
   const left = goal.sent ? goal.line : `осталось ${goal.left} ${plural(goal.left, 'дело', 'дела', 'дел')}`;
-  const when = goal.sent ? '' : goal.closes ? `${goal.days === 0 ? 'сегодня' : daysText(goal.days)}${goal.expected ? ' (ожидаемо)' : ''} · ` : 'срок не назван · ';
+  const when = goal.sent ? '' : goal.closes ? `${goal.days === 0 ? 'сегодня' : daysText(goal.days)}${goal.expected ? ' (ожидаемо)' : ''}${goal.clock ? ` · до ${goal.clock} по твоему времени` : ''} · ` : 'срок не назван · ';
   return dateRow({ date: goal.sent ? null : goal.closes, title: goal.name, note: when + left, run: () => handlers.onOpenApplication(goal.id) });
 }
 
@@ -384,8 +384,10 @@ function renderPlan(root, props) {
   if (personal) {
     const urgent = personal.warnings.filter(({ code, actionDue }) => code === 'application-capacity' && actionDue && actionDue <= personal.week.end);
     for (const warning of urgent) {
-      const name = personal.goals.find(({ id }) => id === warning.goalId)?.name.split(' — ')[0];
-      const row = el('p', 'route-warn', `Срок подачи${name ? ` в ${name}` : ''}: ${formatDate(warning.actionDue)}. ${warning.text}`);
+      const goal = personal.goals.find(({ id }) => id === warning.goalId);
+      const name = goal?.name.split(' — ')[0];
+      const clock = goal?.deadline?.closes === warning.actionDue ? goal.deadline.clock : null;
+      const row = el('p', 'route-warn', `Срок подачи${name ? ` в ${name}` : ''}: ${formatDue(warning.actionDue, clock)}. ${warning.text}`);
       if (warning.goalId) row.append(' ', link('Открыть условия подачи', `#program/${encodeURIComponent(warning.goalId)}`));
       main.append(row);
     }

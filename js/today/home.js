@@ -1,9 +1,9 @@
 // Главная: что показать человеку на пустом адресе. Ничего не считается заново:
 // дни, дела и вердикты приходят из todayModel и evaluate. Здесь только выбор.
 // DOM — в home-view.js.
-import { formatDate, plural } from '../lib/format.js';
+import { formatDue, plural } from '../lib/format.js';
 import { statusOf, isSent, planTaskLabel } from '../lib/goal-status.js';
-import { deadlineState } from '../lib/deadline.js';
+import { deadlineSchedule, deadlineState } from '../lib/deadline.js';
 import { evaluate } from '../catalog/verdict.js';
 import { bucketOf } from '../catalog/wording.js';
 
@@ -33,7 +33,7 @@ export function homePlan(model, { route, routeState, today }) {
   const past = waiting.filter((goal) => goal.deadline?.closes && (goal.deadline.state === 'closed' || goal.deadline.closes < today))
     .map((goal) => ({ id: goal.id, name: shortName(goal.name), closes: goal.deadline.closes }));
   const near = model.nearest;
-  const date = near ? formatDate(near.deadline.closes) : '';
+  const date = near ? formatDue(near.deadline.closes, near.deadline.clock) : '';
 
   let title = 'Мой план';
   let line = '';
@@ -55,6 +55,7 @@ export function homePlan(model, { route, routeState, today }) {
   return {
     title, line, past, now,
     closes: near?.deadline.closes ?? null,
+    closeClock: near?.deadline.clock ?? null,
     next: open.filter((step) => step !== now).slice(0, 3),
     finish: left ? { id: near.id, name: shortName(near.name), text: `Все дела отмечены. Осталось подать заявку до ${date}.` } : null,
   };
@@ -68,13 +69,14 @@ export function homeChoose(profile, programs, today) {
     if (deadlineState(program.deadline, today) === 'closed') continue;
     const bucket = bucketOf(evaluate(profile, program, today));
     if (bucket in count) count[bucket] += 1;
-    if (bucket === 'yes' && program.deadline?.closes) rows.push({ id: program.id, name: program.name?.ru ?? program.id, closes: program.deadline.closes });
+    const { day, clock } = deadlineSchedule(program.deadline);
+    if (bucket === 'yes' && day) rows.push({ id: program.id, name: program.name?.ru ?? program.id, closes: day, ...(clock ? { clock } : {}) });
   }
   return { ...count, rows: rows.sort((a, b) => a.closes.localeCompare(b.closes)).slice(0, 3) };
 }
 
 // Последний вид Главной: js/home-early.js рисует его, пока грузятся модули.
 export function homeSnapshot(view, goals) {
-  if (!goals.length || !view.closes || !view.now) return null;
+  if (!goals.length || !view.closes || !view.now || view.closeClock) return null;
   return { v: 1, goals: [...goals], closes: view.closes, line: view.line, title: planTaskLabel(view.now), for: stepFor(view.now) };
 }

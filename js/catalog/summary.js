@@ -1,6 +1,6 @@
 // Сводка над карточками: сколько можно прямо сейчас и что поменять, чтобы
 // стало больше. Считает только программы с незакрытым приёмом.
-import { deadlineState } from '../lib/deadline.js';
+import { compareDeadlines, deadlineDay, deadlineSchedule, deadlineState } from '../lib/deadline.js';
 import { formatDate, plural } from '../lib/format.js';
 import { SCALES } from '../lib/scales.js';
 import { evaluate, FIELDS } from './verdict.js';
@@ -87,11 +87,11 @@ export function readySummary(profile, programs, today) {
   const open = programs.filter((p) => deadlineState(p.deadline, today) !== 'closed');
   const ready = open.filter((program) => evaluate(profile, program, today).status === 'yes');
   const next = ready
-    .filter((program) => program.deadline?.closes)
-    .sort((a, b) => (a.deadline.closes < b.deadline.closes ? -1 : 1))[0];
+    .filter((program) => deadlineDay(program.deadline))
+    .sort((a, b) => compareDeadlines(a.deadline, b.deadline))[0];
   return {
     count: ready.length,
-    next: next ? { date: next.deadline.closes, name: next.name?.ru ?? next.id } : null,
+    next: next ? { date: deadlineDay(next.deadline), name: next.name?.ru ?? next.id, ...(deadlineSchedule(next.deadline).clock ? { clock: deadlineSchedule(next.deadline).clock } : {}) } : null,
   };
 }
 

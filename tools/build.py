@@ -137,6 +137,10 @@ def _condition_for_site(condition: dict) -> dict:
 
 def index_entry(program: dict) -> dict:
     coverage = program.get("coverage") or {}
+    deadline = program.get("deadline")
+    if deadline is not None:
+        deadline = {key: value for key, value in deadline.items()
+                    if key not in {"closesEvidence", "closesSource"}}
     fee = next((c["fee"] for c in program.get("textConditions") or [] if c.get("fee")), None)
     free = bool(fee and type(fee.get("amount")) in (int, float) and fee["amount"] == 0
                 and fee.get("evidence") and fee.get("unconditional") is True and not fee.get("waivedForAid"))
@@ -159,7 +163,7 @@ def index_entry(program: dict) -> dict:
             field: _rule_without_evidence((program.get("eligibility") or {}).get(field))
             for field in FIELDS
         },
-        "deadline": program.get("deadline"),
+        "deadline": deadline,
         # Тексты условий уехали в details.json. Здесь остаётся только то,
         # что нужно свёрнутой карточке и сводке.
         "workaroundFields": workaround_fields(program),

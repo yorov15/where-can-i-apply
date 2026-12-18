@@ -23,14 +23,14 @@ export function parentReport({route,state,weekly,cost,today}) {
   }
   const done=[...completed.values()];
   const next=(weekly?.week.tasks??route.week).filter(task=>!task.done);
-  const nearest=route.goals.filter(goal=>day(goal.deadline?.closes)&&goal.deadline.closes>=today)
+  const nearest=route.goals.filter(goal=>day(goal.deadline?.closes)&&goal.deadline.state!=='closed'&&goal.deadline.closes>=today)
     .sort((a,b)=>a.deadline.closes.localeCompare(b.deadline.closes))[0];
   const lines=[`Nerio · ${date(start)}–${date(end)} · на ${date(today)}`,
     `Цели: ${clip(route.goals.map(goal=>goal.name.split(' — ')[0]).join('; '),110)}.`,
     `План на неделю: ${state.hoursPerWeek} ч.`,
     done.length?`Отмечено за неделю: ${done.length}. ${titles(done)}.`:'За эту неделю нет дел с датой выполнения.',
     next.length?`Дальше: ${titles(next)}.`:'Дальше: сверить требования и сроки целей.',
-    nearest?`Ближайшая подача: ${date(nearest.deadline.closes)}${nearest.deadline.confidence==='confirmed'?'':' (ожидаемая дата)'} · ${clip(nearest.name.split(' — ')[0],65)}.`:'Нет известной даты предстоящей подачи; сверь сайты целей.',
+    nearest?`Ближайшая подача: ${date(nearest.deadline.closes)}${nearest.deadline.clock?` в ${nearest.deadline.clock} по твоему времени`:''}${nearest.deadline.confidence==='confirmed'?'':' (ожидаемая дата)'} · ${clip(nearest.name.split(' — ')[0],65)}.`:'Нет известной даты предстоящей подачи; сверь сайты целей.',
   ];
   if(cost.totals.length) lines.push(`Плата за подачу по целям: ${clip(cost.totals.map(item=>money(item.amount,item.currency)).join(' + '),150)}.`);
   if(cost.free.length) lines.push(`Без платы за подачу: ${cost.free.length}.`);

@@ -88,7 +88,7 @@ test('официальный момент пересекает день учен
   const timeZone = 'Asia/Dushanbe', now = Date.parse(value.closesAt);
   assert.deepEqual(deadlineLocalTime(value.closesAt, timeZone), { day: '2027-01-11', clock: '04:59' });
   assert.equal(deadlineState(value, '2027-01-11', { now: now - 1, timeZone }), 'due');
-  assert.equal(deadlineState(value, '2027-01-11', { now, timeZone }), 'due');
+  assert.equal(deadlineState(value, '2027-01-11', { now, timeZone }), 'closed');
   assert.equal(deadlineState(value, '2027-01-11', { now: now + 1, timeZone }), 'closed');
   assert.equal(value.closes, '2027-01-10');
   for (const closesAt of [undefined, '2027-01-10T23:59', '2027-02-31T23:59:00Z', '2027-01-10T24:00:00Z']) {

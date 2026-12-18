@@ -3,8 +3,8 @@
 // сдачи экзаменов в Таджикистане в данных пока нет
 // (docs/archive/PLAN-DATA-AND-SITE-2026-11-26.md, 2.4–2.5), и страница так и пишет.
 import { evaluate } from './verdict.js';
-import { deadlineState } from '../lib/deadline.js';
-import { formatDate, dateTile, plural, timeLeft, joinAnd } from '../lib/format.js';
+import { compareDeadlines, deadlineSchedule, deadlineState } from '../lib/deadline.js';
+import { formatDue, dateTile, plural, timeLeft, joinAnd } from '../lib/format.js';
 import { countryName } from '../lib/countries.js';
 import { testName } from './wording.js';
 import { groupRows, makeNode as el } from './render.js';
@@ -53,7 +53,7 @@ export function countryStats(programs, code, today) {
     const state = deadlineState(program.deadline, today);
     if (state !== 'closed' && state !== 'unknown') {
       ahead += 1;
-      if (!nearest || program.deadline.closes < nearest.deadline.closes) nearest = program;
+      if (!nearest || compareDeadlines(program.deadline, nearest.deadline) < 0) nearest = program;
     }
     const language = program.eligibility?.language;
     const exam = program.eligibility?.exam;
@@ -101,11 +101,11 @@ export function schoolText({ school }) {
 // потом без даты, в конце закрытые.
 const RANK = { closed: 2, unknown: 1 };
 export const byDate = (a, b) => (RANK[a.deadline] ?? 0) - (RANK[b.deadline] ?? 0)
-  || (a.program.deadline?.closes ?? '').localeCompare(b.program.deadline?.closes ?? '');
+  || compareDeadlines(a.program.deadline, b.program.deadline);
 
 function programLine(row, today) {
   const { program } = row;
-  const closes = program.deadline?.closes ?? null;
+  const { day: closes, clock } = deadlineSchedule(program.deadline);
   const item = el('li');
   const line = el('a', 'agenda-item');
   line.href = `#program/${encodeURIComponent(program.id)}`;
@@ -115,7 +115,7 @@ function programLine(row, today) {
   date.append(el('span', 'agenda-day', tile.day), el('span', 'agenda-month', tile.month));
   const meta = el('span', 'agenda-meta');
   const state = row.deadline;
-  meta.append(el('span', 'agenda-when', state === 'unknown' ? 'дату не назвали' : state === 'closed' ? 'приём закрыт' : `до ${formatDate(closes)}`));
+  meta.append(el('span', 'agenda-when', state === 'unknown' ? 'дату не назвали' : state === 'closed' ? 'приём закрыт' : `до ${formatDue(closes, clock)}`));
   const left = state === 'closed' || state === 'unknown' ? null : timeLeft(today, closes);
   if (left) meta.append(el('span', 'agenda-left', left));
   line.append(date, el('span', 'agenda-name', program.name?.ru ?? program.id), meta);
@@ -139,8 +139,9 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
   }
   root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)} на сайте. Условия и сроки — с официальных страниц.`), catalogNav('countries'));
   const facts = el('dl', 'facts');
+  const { day, clock } = deadlineSchedule(stats.nearest?.deadline);
   const nearest = stats.nearest
-    ? `${formatDate(stats.nearest.deadline.closes)} — ${stats.nearest.name?.ru ?? stats.nearest.id}`
+    ? `${formatDue(day, clock)} — ${stats.nearest.name?.ru ?? stats.nearest.id}`
     : 'Открытых сроков сейчас нет';
   for (const [name, value] of [['Срок впереди', `у ${stats.ahead} из ${stats.total}`], ['Ближайший срок', nearest], ['Всё покрывают', `${stats.list.filter((p) => p.coverage?.tuition && p.coverage?.living && p.coverage?.travel).length} из ${stats.total}`]]) {
     const cell = el('div');

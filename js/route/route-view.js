@@ -8,7 +8,7 @@
 // Разделы справочника — раскрывающиеся: иначе экран превращается в стену
 // текста, и «что делать» теряется среди «что вообще бывает».
 import { reasonText } from '../catalog/wording.js';
-import { formatDate, plural, splitTitle, displayTitle } from '../lib/format.js';
+import { formatDate, formatDue, plural, splitTitle, displayTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderStudyPlan } from '../exams/study-view.js';
 import { renderEssays } from '../application/essay-view.js';
@@ -99,14 +99,14 @@ function deadlineLine(goal) {
   const deadline = goal.deadline ?? {};
   if (!deadline.closes) return 'Срок подачи не объявлен — следи за страницей приёма.';
   if (deadline.state === 'closed') {
-    return deadline.next ? `Приём закрыт. ${deadline.next}.` : `Приём закрыт ${formatDate(deadline.closes)}.`;
+    return deadline.next ? `Приём закрыт. ${deadline.next}.` : `Приём закрыт ${formatDue(deadline.closes, deadline.clock)}.`;
   }
   const expected = deadline.confidence === 'confirmed' ? '' : ' (дата ожидаемая)';
   const soon = deadline.state === 'upcoming' ? 'Приём ещё не открыт. ' : '';
   const left = typeof deadline.daysLeft === 'number' && deadline.daysLeft >= 0
     ? ` · осталось ${deadline.daysLeft} ${plural(deadline.daysLeft, 'день', 'дня', 'дней')}`
     : '';
-  return `${soon}Срок подачи — ${formatDate(deadline.closes)}${expected}${left}.`;
+  return `${soon}Срок подачи — ${formatDue(deadline.closes, deadline.clock)}${expected}${left}.`;
 }
 
 const clip = (text, max) => {

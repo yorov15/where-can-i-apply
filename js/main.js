@@ -1,5 +1,5 @@
 import { localDay } from './lib/dates.js';
-import { officialInstant } from './lib/deadline.js';
+import { programDeadlineInstant, withDeadlineTiming } from './lib/deadline.js';
 import { saveOfflineWeek, clearOfflineWeek } from './today/offline-week-view.js';
 import { weekTaskTitle } from './today/today-view.js';
 import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile/profile.js';
@@ -84,6 +84,8 @@ if (new URLSearchParams(location.search).has('login')) {
 const form = document.getElementById('profile');
 let calendarInstant = Date.now();
 let today = localDay(calendarInstant);
+let calendarZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+let deadlineTimer;
 
 // Два экрана в одном файле: сайт статичный, второй HTML тянул бы за собой
 // вторую шапку и второй разбор анкеты. Адрес всё равно настоящий — назад
@@ -427,6 +429,7 @@ document.getElementById('show-results').addEventListener('click', () => {
 });
 
 let programs = [];
+let sourcePrograms = [];
 let indexLoading = true;
 let indexFailed = false;
 
@@ -646,7 +649,6 @@ function rebuildRoute() {
     contexts: routeCtx,
     profile: readForm(form),
     today,
-    timing: { now: calendarInstant },
     tracks: routeTracks,
     documents: routeDocuments,
     state: routeState,
@@ -1315,7 +1317,9 @@ const onPlanScreen = () => !routeScreen.hidden || !todayScreen.hidden;
 loadIndex()
   .then((index) => {
     indexLoading = false;
-    programs = index.programs ?? [];
+    sourcePrograms = index.programs ?? [];
+    programs = withDeadlineTiming(sourcePrograms, { now: calendarInstant, timeZone: calendarZone });
+    refreshCalendar();
     updatePreview();
     if (!landingScreen.hidden) renderLanding();
     priority.setCountries(
@@ -1351,14 +1355,18 @@ loadIndex()
 // Открытая вкладка пересчитывает неделю и статус срока после смены дня,
 // возвращения с фона или наступления точного объявленного момента.
 function refreshCalendar() {
-  const now = Date.now(), next = localDay(now);
-  const crossed = programs.some(program => {
-    const stamp = program.deadline?.confidence === 'confirmed' ? officialInstant(program.deadline.closesAt) : null;
-    return stamp !== null && (calendarInstant > stamp) !== (now > stamp);
-  });
+  const now = Date.now(), next = localDay(now), zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const moments = sourcePrograms.map(program => programDeadlineInstant(program.deadline)).filter(stamp => stamp !== null);
+  const crossed = moments.some(stamp => (calendarInstant >= stamp) !== (now >= stamp));
+  const future = Math.min(...moments.filter(stamp => stamp > now));
+  clearTimeout(deadlineTimer);
+  if (Number.isFinite(future) && future - now <= 2147483647) deadlineTimer = setTimeout(refreshCalendar, future - now);
   calendarInstant = now;
-  if (next === today && !crossed) return;
+  if (next === today && zone === calendarZone && !crossed) return;
   today = next;
+  calendarZone = zone;
+  programs = withDeadlineTiming(sourcePrograms, { now, timeZone: zone });
+  if (routeCtx) routeCtx = routeCtx.map(context => ({ ...context, program: programById(context.program.id) ?? context.program }));
   rebuildRoute();
   cardsStale = true;
   if (!todayScreen.hidden || !routeScreen.hidden) renderRouteView();

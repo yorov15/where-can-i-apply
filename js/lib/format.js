@@ -1,6 +1,6 @@
 // Даты и числа так, как их говорит человек. Даты приходят строками
 // YYYY-MM-DD и так и считаются: Date в браузере тянет часовой пояс.
-import { deadlineState, nextIntake } from './deadline.js';
+import { deadlineSchedule, deadlineState, nextIntake } from './deadline.js';
 
 const MONTHS = [
   'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
@@ -68,20 +68,26 @@ export function nextIntakeLine(deadline, today) {
   return next ? `Следующий набор ≈ ${formatMonth(next)} — по прошлому году, сверь на сайте программы` : null;
 }
 
+export function formatDue(day, clock) {
+  return `${formatDate(day)}${clock ? ` в ${clock} по твоему времени` : ''}`;
+}
+
 export function deadlineLine(deadline, today) {
   const state = deadlineState(deadline, today);
   if (state === 'unknown') return 'Сроки программа не объявила';
+  const { day, clock } = deadlineSchedule(deadline);
+  const due = formatDue(day, clock);
   if (state === 'closed') {
     // Старая дата сама по себе ничего не говорит: человеку нужен следующий
     // набор. Он известен только оценкой, и строка так и говорит.
     const next = nextIntakeLine(deadline, today);
-    return next ? `Приём закрыт. ${next}` : `Приём закрыт ${formatDate(deadline.closes)}`;
+    return next && !clock ? `Приём закрыт. ${next}` : `Приём закрыт ${due}${next ? `. ${next}` : ''}`;
   }
   const tail = deadline.confidence !== 'confirmed' ? ' (ожидаемая дата)' : '';
   if (state === 'upcoming') {
-    return `Приём с ${formatDate(deadline.opens)}, до ${formatDate(deadline.closes)}${tail}`;
+    return `Приём с ${formatDate(deadline.opens)}, до ${due}${tail}`;
   }
-  return `Подать до ${formatDate(deadline.closes)} · ${timeLeft(today, deadline.closes)}${tail}`;
+  return `Подать до ${due} · ${timeLeft(today, day)}${tail}`;
 }
 
 const PARTS = [['tuition', 'учёбу'], ['living', 'жильё'], ['travel', 'перелёт']];

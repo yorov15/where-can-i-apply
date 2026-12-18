@@ -7,8 +7,8 @@
 // Если данных нет, шаг не появляется, а не заполняется догадкой.
 import { evaluate } from '../catalog/verdict.js';
 import { testName } from '../catalog/wording.js';
-import { formatDate, daysBetween, nextIntakeLine, displayTitle } from '../lib/format.js';
-import { deadlineSchedule, deadlineState } from '../lib/deadline.js';
+import { formatDate, formatDue, daysBetween, nextIntakeLine, displayTitle } from '../lib/format.js';
+import { deadlineSchedule, deadlineState, programDeadlineInstant } from '../lib/deadline.js';
 import { money } from '../catalog/cost.js';
 import { hasActionTitle, isTask, isTaskForGoal } from '../lib/goal-status.js';
 
@@ -366,7 +366,7 @@ function applyStep(context) {
 function applyStepBase({ program, today, timing }) {
   const deadline = program.deadline ?? null;
   const { day, clock } = deadlineSchedule(deadline, timing);
-  const displayed = day ? `${formatDate(day)}${clock ? ` в ${clock} по твоему времени` : ''}` : '';
+  const displayed = day ? formatDue(day, clock) : '';
   const state = today ? deadlineState(deadline, today, timing) : null;
   if (day && state !== 'closed') {
     const expected = deadline.confidence !== 'confirmed';
@@ -380,6 +380,7 @@ function applyStepBase({ program, today, timing }) {
           ? 'дата ожидаемая: вуз ещё не объявил её на этот цикл'
           : 'дата подтверждена',
       due: day,
+      ...(programDeadlineInstant(deadline) !== null ? { dueAt: deadline.closesAt } : {}),
     });
   }
   if (day) {
@@ -538,11 +539,11 @@ const clip = (text, max) => {
 function deadlineText(deadline) {
   if (!deadline?.closes) return 'не объявлен';
   if (deadline.state === 'closed') {
-    const closed = `приём закрыт ${formatDate(deadline.closes)}`;
+    const closed = `приём закрыт ${formatDue(deadline.closes, deadline.clock)}`;
     return deadline.next ? `${closed}. ${deadline.next}` : closed;
   }
   const tail = deadline.confidence === 'confirmed' ? '' : ' (ожидаемая дата)';
-  return `до ${formatDate(deadline.closes)}${tail}`;
+  return `до ${formatDue(deadline.closes, deadline.clock)}${tail}`;
 }
 
 // Текст для мессенджера: цель, срок, чего не хватает, первые дела недели и

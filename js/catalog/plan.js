@@ -2,8 +2,8 @@
 // Хранятся только id, в браузере, отдельно от анкеты. Из плана делаются
 // две вещи, ради которых он нужен: файл календаря с напоминаниями и текст
 // для родителей или учителя.
-import { formatDate, plural } from '../lib/format.js';
-import { deadlineState } from '../lib/deadline.js';
+import { formatDue, plural } from '../lib/format.js';
+import { compareDeadlines, deadlineSchedule, deadlineState, officialInstant, programDeadlineInstant } from '../lib/deadline.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { SITE_HOST } from '../lib/site.js';
 
@@ -38,9 +38,7 @@ const nameOf = (program) => program.name?.ru ?? program.id;
 
 // Сначала ближайший срок, без даты — в конце: торопить нечем.
 function byDeadline(a, b) {
-  const left = a.deadline?.closes ?? '9999-12-31';
-  const right = b.deadline?.closes ?? '9999-12-31';
-  return left < right ? -1 : left > right ? 1 : 0;
+  return compareDeadlines(a.deadline, b.deadline);
 }
 
 // Текст для мессенджера. Ожидаемые даты помечены: на них нельзя
@@ -54,10 +52,11 @@ export function planText(programs, today, urls = {}) {
   rows.forEach((program, i) => {
     const d = program.deadline;
     let when = 'срок не объявлен';
-    if (d?.closes) {
+    const { day, clock } = deadlineSchedule(d);
+    if (day) {
       when = deadlineState(d, today) === 'closed'
-        ? `приём закрыт ${formatDate(d.closes)}`
-        : `до ${formatDate(d.closes)}${d.confidence === 'confirmed' ? '' : ' (ожидаемая дата)'}`;
+        ? `приём закрыт ${formatDue(day, clock)}`
+        : `до ${formatDue(day, clock)}${d.confidence === 'confirmed' ? '' : ' (ожидаемая дата)'}`;
     }
     lines.push(`${i + 1}. ${nameOf(program)} — ${when}`);
     const url = safeHttpUrl(urls[program.id] ?? program.applyUrl);
@@ -129,8 +128,7 @@ export function buildIcs(programs, today, stamp, urls = {}) {
       'BEGIN:VEVENT',
       `UID:${program.id}-${d.closes}@kuda-podat`,
       `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${compact(d.closes)}`,
-      `DTEND;VALUE=DATE:${compact(nextDay(d.closes))}`,
+      ...eventDates(d.closes, programDeadlineInstant(d)),
       `SUMMARY:${escapeText(`Дедлайн${expected ? ' (ожидаемый)' : ''}: ${nameOf(program)}`)}`,
       `DESCRIPTION:${escapeText(note)}`,
     );
@@ -153,6 +151,11 @@ export function buildIcs(programs, today, stamp, urls = {}) {
 
 // Shared RFC 5545 writer for route steps, bookings and chosen study days.
 // Stable logical UIDs keep an event's identity when its date changes.
+function eventDates(day, instant) {
+  if (instant === null) return [`DTSTART;VALUE=DATE:${compact(day)}`, `DTEND;VALUE=DATE:${compact(nextDay(day))}`];
+  return [`DTSTART:${new Date(instant).toISOString().replace(/[-:]|\.\d{3}/g, '')}`];
+}
+
 export function buildEventsIcs(items, today, stamp) {
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//nerio//route-v2//RU','CALSCALE:GREGORIAN','X-WR-CALNAME:Маршрут Nerio'];
   const seen=new Set();let events=0;
@@ -161,7 +164,7 @@ export function buildEventsIcs(items, today, stamp) {
     seen.add(item.id);
     const url=safeHttpUrl(item.url);
     lines.push('BEGIN:VEVENT',`UID:${encodeURIComponent(item.id)}@nerio`,`DTSTAMP:${stamp}`,`LAST-MODIFIED:${stamp}`,
-      `DTSTART;VALUE=DATE:${compact(item.date)}`,`DTEND;VALUE=DATE:${compact(nextDay(item.date))}`,
+      ...eventDates(item.date, officialInstant(item.dateTime)),
       `SUMMARY:${escapeText(String(item.title??'План Nerio'))}`,`DESCRIPTION:${escapeText(String(item.description??''))}`);
     if(url)lines.push(`URL:${url}`);
     for(const before of ['P7D','P1D'])lines.push('BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${escapeText(String(item.title??'План Nerio'))}`,`TRIGGER:-${before}`,'END:VALARM');

@@ -2,7 +2,7 @@
 // и ближайшие даты. Собирает их home-view.js. Ничего не считается заново: данные приходят из движка
 // маршрута (route.js), недельного плана (weekly.js) и плана экзамена
 // (exam-plan.js). Здесь только выбор того, что показать первым.
-import { formatDate, plural, daysBetween, displayTitle, planStepTitle } from '../lib/format.js';
+import { formatDate, formatDue, plural, daysBetween, displayTitle, planStepTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine, planTaskLabel } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/portfolio-view.js';
@@ -76,7 +76,7 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
     const entry = statusOf(routeState, goal.id), progress = goalProgress(route, goal.id);
     const closes = goal.deadline?.closes && goal.deadline.state !== 'closed' ? goal.deadline.closes : null;
     return { id: goal.id, name: shortName(goal.name), country: goal.country ? countryName(goal.country) : null,
-      closes, days: closes ? daysBetween(today, closes) : null, expected: goal.deadline?.confidence !== 'confirmed', left: progress.missing.length,
+      closes, clock: goal.deadline?.clock, days: closes ? daysBetween(today, closes) : null, expected: goal.deadline?.confidence !== 'confirmed', left: progress.missing.length,
       sent: isSent(entry.status), status: entry.status, line: progressLine(progress, entry) };
   }).sort((a, b) => Number(a.sent) - Number(b.sent) || (a.closes ?? '9999').localeCompare(b.closes ?? '9999'));
 
@@ -153,7 +153,7 @@ export function checkpointDateText(goal, task, today) {
   if (point.privateDue) return privateDueText(point.date, today, task?.done);
   const official = !point.estimated && goal.deadline?.confidence === 'confirmed' && point.date === goal.deadline?.closes;
   const label = official ? 'Срок подачи' : task?.day === point.date ? 'Выбранный день' : 'Ориентир';
-  return `${label}: ${formatDate(point.date)}`;
+  return `${label}: ${formatDue(point.date, official ? goal.deadline.clock : null)}`;
 }
 
 function appendPrivateDue(node, task, today) {
@@ -187,7 +187,8 @@ export function nowCard(model, props) {
   if (next.minutes > 0) card.append(el('p', 'route-detail', `${next.minutes} мин из плана недели`));
   appendPrivateDue(card, next, props.today);
   if (next.checkpointKind === 'apply' && next.officialDue && next.actionDue) {
-    card.append(el('p', 'route-detail', `Срок подачи: ${formatDate(next.actionDue)}`));
+    const goal = model.goals.find(({ id }) => id === next.applicationGoalId);
+    card.append(el('p', 'route-detail', `Срок подачи: ${formatDue(next.actionDue, goal?.closes === next.actionDue ? goal.clock : null)}`));
   }
   if (next.examBeforeApplyFor?.length) {
     card.append(el('p', 'route-detail', 'Сначала выбери экзамен: принимаемый результат входит в комплект заявки.'));

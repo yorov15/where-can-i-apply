@@ -7,7 +7,7 @@
 
 import hashlib
 import re
-from datetime import date
+from datetime import date, datetime
 from urllib.parse import urlparse
 
 from tools.schema import (
@@ -186,7 +186,7 @@ def validate_program(
     ):
         problems.append("exam: alternative без условия kind=workaround по полю exam — не сказано, какой это путь")
 
-    problems.extend(_check_deadline(program.get("deadline") or {}))
+    problems.extend(_check_deadline(program.get("deadline") or {}, haystack, (program.get("source") or {}).get("pages") or []))
     problems.extend(_check_apply_channel(program.get("applyChannel"), haystack, proof))
     return problems
 
@@ -535,7 +535,7 @@ def _check_as_of(as_of) -> list[str]:
     ]
 
 
-def _check_deadline(deadline: dict) -> list[str]:
+def _check_deadline(deadline: dict, haystack: str, pages: list) -> list[str]:
     problems = []
     opens, closes = deadline.get("opens"), deadline.get("closes")
     for name, value in (("opens", opens), ("closes", closes)):
@@ -545,6 +545,28 @@ def _check_deadline(deadline: dict) -> list[str]:
         problems.append("deadline: дата закрытия раньше даты открытия")
     if deadline.get("confidence") not in ("confirmed", "expected"):
         problems.append("deadline.confidence: должно быть confirmed или expected")
+    if deadline.get("closesAt") is None:
+        return problems
+
+    value = deadline["closesAt"]
+    quote = deadline.get("closesEvidence")
+    source = deadline.get("closesSource")
+    try:
+        pattern = r"[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,3})?)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])"
+        if not isinstance(value, str) or not re.fullmatch(pattern, value) or value.endswith("-00:00"):
+            raise ValueError
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if moment.date().isoformat() != closes or deadline.get("confidence") != "confirmed":
+            raise ValueError
+    except ValueError:
+        problems.append("deadline.closesAt: нужна подтверждённая дата closes с часом и явным смещением")
+    if not isinstance(quote, str) or not normalize(quote) or normalize(quote) not in haystack:
+        problems.append("deadline.closesEvidence: цитата с часом и зоной не найдена в снимке")
+    if not _https_url(source) or not any(
+        isinstance(page, dict) and page.get("url") == source
+        and SHA256.fullmatch(str(page.get("contentHash"))) for page in pages
+    ):
+        problems.append("deadline.closesSource: нужен адрес утверждённой страницы источника")
     return problems
 
 

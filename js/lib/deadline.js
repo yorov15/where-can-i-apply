@@ -4,6 +4,8 @@ import { localDay } from './dates.js';
 // календарная дата сами по себе не становятся полуночью ученика.
 export function officialInstant(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(value)) return null;
+  // RFC 3339 -00:00 означает, что настоящее местное смещение неизвестно.
+  if (value.endsWith('-00:00')) return null;
   const day = Date.parse(`${value.slice(0, 10)}T00:00:00Z`);
   if (!Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== value.slice(0, 10)) return null;
   const stamp = Date.parse(value);
@@ -21,13 +23,29 @@ export function deadlineLocalTime(value, timeZone) {
   return { day, clock };
 }
 
-export function deadlineSchedule(deadline, { now, timeZone } = {}) {
-  const instant = deadline?.confidence === 'confirmed' ? officialInstant(deadline.closesAt) : null;
+export function programDeadlineInstant(deadline) {
+  if (deadline?.confidence !== 'confirmed' || typeof deadline.closesAt !== 'string'
+    || deadline.closesAt.slice(0, 10) !== deadline.closes) return null;
+  return officialInstant(deadline.closesAt);
+}
+
+const TIMING = Symbol('local deadline view');
+
+// Browser entry point supplies the clock explicitly. Source calendar dates
+// stay unchanged for admission/age rules and for deterministic offline tools.
+export function withDeadlineTiming(programs, timing) {
+  return programs.map(program => programDeadlineInstant(program.deadline) === null ? program
+    : { ...program, deadline: { ...program.deadline, [TIMING]: timing } });
+}
+
+export function deadlineSchedule(deadline, timing = deadline?.[TIMING]) {
+  const { now, timeZone } = timing ?? {};
+  const instant = programDeadlineInstant(deadline);
   const local = instant === null || now == null ? null : deadlineLocalTime(deadline.closesAt, timeZone);
   return {
     day: local?.day ?? deadline?.closes ?? null,
     clock: local?.clock ?? null,
-    expired: local !== null && new Date(now).getTime() > instant,
+    expired: local !== null && new Date(now).getTime() >= instant,
   };
 }
 
@@ -54,13 +72,19 @@ export function deadlineState(deadline, today, timing) {
 // конец приёма (см. выше). «Скоро» — до срока не больше 30 дней, включая
 // сегодняшний: это видно по одной дате закрытия.
 export const SOON_DAYS = 30;
+export const deadlineDay = deadline => deadlineSchedule(deadline).day;
+export function compareDeadlines(a, b) {
+  const day = (deadlineDay(a) ?? '9999-12-31').localeCompare(deadlineDay(b) ?? '9999-12-31');
+  const left = programDeadlineInstant(a), right = programDeadlineInstant(b);
+  return day || (left !== null && right !== null ? left - right : 0);
+}
 
 export function deadlineWindow(deadline, today) {
   const state = deadlineState(deadline, today);
   if (state === 'unknown' || state === 'closed') return { open: false, soon: false };
   const [y, m, d] = today.split('-').map(Number);
   const limit = new Date(Date.UTC(y, m - 1, d + SOON_DAYS)).toISOString().slice(0, 10);
-  return { open: state === 'open', soon: deadline.closes <= limit };
+  return { open: state === 'open', soon: deadlineDay(deadline) <= limit };
 }
 
 // Следующий набор у прошедшего срока: тот же месяц через год. Это оценка по

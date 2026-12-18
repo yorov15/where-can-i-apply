@@ -2,12 +2,12 @@
 // Решения о словах и разделах принимают wording.js, summary.js и
 // card-model.js; здесь их только рисуют.
 import { evaluate } from './verdict.js';
-import { deadlineState, deadlineWindow } from '../lib/deadline.js';
+import { compareDeadlines, deadlineDay, deadlineSchedule, deadlineState, deadlineWindow } from '../lib/deadline.js';
 import { summaryLines, reasonGroups, reasonLine } from './summary.js';
 import { cardModel, extraFor } from './card-model.js';
 import { bucketOf } from './wording.js';
 import { agenda } from './agenda.js';
-import { timeLeft, formatDate, dateTile, plural } from '../lib/format.js';
+import { timeLeft, formatDue, dateTile, plural } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { isStale, STALE_DAYS } from '../lib/dates.js';
 import { acceptsDuolingo } from './filter.js';
@@ -47,10 +47,7 @@ export function sortRows(rows) {
     const verdict = ORDER[bucketOf(a.verdict)] - ORDER[bucketOf(b.verdict)];
     if (verdict !== 0) return verdict;
 
-    const left = a.program.deadline?.closes ?? '';
-    const right = b.program.deadline?.closes ?? '';
-    if (left && right) return left < right ? -1 : left > right ? 1 : 0;
-    return (left ? 0 : 1) - (right ? 0 : 1);
+    return compareDeadlines(a.program.deadline, b.program.deadline);
   });
 }
 
@@ -91,9 +88,9 @@ const AGENDA_VISIBLE = 3;
 // Строка календаря читается в два столбца: слева «до какого числа», справа
 // «сколько осталось». Остаток считает format.js; для прошедшей даты он
 // отдаёт null, и правого столбца тогда нет.
-export function agendaParts(closes, today) {
+export function agendaParts(closes, today, clock) {
   if (!closes) return { when: 'дату программа не назвала', left: null };
-  return { when: `до ${formatDate(closes)}`, left: timeLeft(today, closes) };
+  return { when: `до ${formatDue(closes, clock)}`, left: timeLeft(today, closes) };
 }
 
 function agendaGroups(groups, today, onOpenProgram) {
@@ -105,8 +102,10 @@ function agendaGroups(groups, today, onOpenProgram) {
       const item = el('li');
       const line = el('button', 'agenda-item');
       line.type = 'button';
-      const { when, left } = agendaParts(row.program.deadline?.closes, today);
-      const tile = row.program.deadline?.closes ? dateTile(row.program.deadline.closes) : { day: '—', month: '' };
+      const { day, clock } = deadlineSchedule(row.program.deadline);
+      const { when, left } = deadlineState(row.program.deadline, today) === 'closed'
+        ? { when: `приём закрыт${day && clock ? ` ${formatDue(day, clock)}` : ''}`, left: null } : agendaParts(day, today, clock);
+      const tile = day ? dateTile(day) : { day: '—', month: '' };
       const date = el('span', 'agenda-date');
       date.setAttribute('aria-hidden', 'true');
       date.append(el('span', 'agenda-day', tile.day), el('span', 'agenda-month', tile.month));
@@ -168,7 +167,7 @@ function planBlock(planned, today, details, onOpenProgram, plan, entries, onOpen
   const box = el('div', 'agenda');
   box.append(el('h2', 'agenda-title', `Мой план (${planned.length})`));
   const rows = [...planned]
-    .sort((a, b) => (a.deadline?.closes ?? '9999') < (b.deadline?.closes ?? '9999') ? -1 : 1)
+    .sort((a, b) => compareDeadlines(a.deadline, b.deadline))
     .map((program) => ({ program }));
   box.append(agendaGroups([{ title: 'По срокам', rows }], today, onOpenProgram));
   const cost = costText(planCost(planned, details));
@@ -472,7 +471,7 @@ function card(row, today, details, plan, guest = false, order = 0) {
   const term = deadlineWindow(row.program.deadline, today);
   box.dataset.open = term.open ? '1' : '0';
   box.dataset.soon = term.soon ? '1' : '0';
-  box.dataset.closes = row.program.deadline?.closes ?? '';
+  box.dataset.closes = deadlineDay(row.program.deadline) ?? '';
   box.dataset.closed = model.closed ? '1' : '0';
   box.dataset.order = String(order);
 

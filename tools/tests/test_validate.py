@@ -849,3 +849,27 @@ class TestFee(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_confirmed_exact_deadline_keeps_signed_source_and_offset():
+    from tools.build import index_entry
+
+    program = good_program()
+    quote = "The application deadline is 20 February 2027 at 12:00 CET."
+    source = "https://example.gov/rules"
+    program["source"]["pages"] = [{"url": source, "contentHash": "sha256:" + "a" * 64}]
+    deadline = program["deadline"]
+    deadline.update(confidence="confirmed", closesAt="2027-02-20T12:00:00+01:00",
+                    closesEvidence=quote, closesSource=source)
+    assert validate_program(program, SNAPSHOT + " " + quote, check_required=False) == []
+    wire = index_entry(program)["deadline"]
+    assert wire["closesAt"] == deadline["closesAt"] and wire["closes"] == "2027-02-20"
+    assert "closesEvidence" not in wire and "closesSource" not in wire
+    for missing in ["2027-02-20T12:00:00", "2027-02-20T12:00:00-00:00", "2027-02-21T12:00:00+01:00",
+                    "2027-02-20T12:00:00+1:00", "2027-02-20T24:00:00Z", "2027-02-20"]:
+        assert any("closesAt" in item for item in validate_program(
+            {**program, "deadline": {**deadline, "closesAt": missing}}, SNAPSHOT + " " + quote, check_required=False))
+    assert any("closesEvidence" in item for item in validate_program(program, SNAPSHOT, check_required=False))
+    assert any("closesSource" in item for item in validate_program(
+        {**program, "deadline": {**deadline, "closesSource": "https://example.gov/unsigned"}},
+        SNAPSHOT + " " + quote, check_required=False))
