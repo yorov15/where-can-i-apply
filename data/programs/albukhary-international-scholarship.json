@@ -1,0 +1,120 @@
+{
+  "id": "albukhary-international-scholarship",
+  "status": "published",
+  "name": {
+    "ru": "Albukhary: конкурс для абитуриентов из семей с низким доходом",
+    "orig": "Albukhary International University — Undergraduate Scholarship"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": false,
+    "note": {
+      "ru": "Стипендиатам оплачивают учёбу и жильё, дают пособие на питание. До регистрации включительно нужно иметь 5 450 ринггитов, включая возвратный залог. Перелёт оплачивается отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "International applicants: 17 to 20 years old"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "STPM/Diploma/Foundation/Matriculation/A Level or equivalent"
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Undergraduate program - A pass in STPM/Diploma/Foundation/Matriculation/A Level or equivalent"
+    },
+    "age": {
+      "min": 17,
+      "max": 20,
+      "evidence": "International applicants: 17 to 20 years old"
+    },
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "There are several ways to fulfill the English requirement"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "У иностранца проверяют доход семьи. На основной странице написано «300 долларов и ниже», в FAQ «ниже 300»: если доход ровно 300, уточни допуск до подачи.",
+      "evidence": "Category 4 (International): USD300 and below"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для иностранцев возраст на момент заявки от 17 до 20 лет. Абитуриент не должен состоять в браке; университет финансирует только одного человека от семьи.",
+      "evidence": "AIU will only sponsor one student per family."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужна квалификация доуниверситетского уровня или признаваемый эквивалент с CGPA от 2,8. Требование по английскому зависит от направления.",
+      "evidence": "A pass in STPM/Diploma/Foundation/Matriculation/A Level or equivalent with a CGPA of 2.8 and above"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Не закладывай в бюджет бесплатный перелёт или визу: студенческие иммиграционные сборы и залог стипендия не покрывает.",
+      "evidence": "it does not cover flight tickets, EMGS, personal bond, visa processing, and other ancillary fees."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В FAQ на 18 декабря 2026 года: заплати 3 500 ринггитов до подачи на визу, 750 ринггитов сбора и 1 200 возвратного залога можно внести на регистрации. Всего 5 450 ринггитов, без перелёта. Это не взнос за заявку в университет.",
+      "evidence": "Payment of the visa fee (MYR 3,500.00) is required prior to the visa application. Other fees, such as the Ancillary Fee (MYR 750.00) and Security Deposit (MYR 1,200.00), can be paid on admission registration day."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Залог в 1 200 ринггитов назван возвратным. Размеры сборов могут меняться; перед оплатой проверь счёт от университета.",
+      "evidence": "Security Deposit (refundable) - RM 1,200"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://aiu.edu.my/apply-now/check-requirements/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Albukhary International University"
+    }
+  },
+  "source": {
+    "url": "https://aiu.edu.my/apply-now/check-requirements/",
+    "pages": [
+      {
+        "url": "https://aiu.edu.my/apply-now/check-requirements/",
+        "contentHash": "sha256:b66e7b5a4954fbc1d5568efd335ae0d0b6d44b32fce40f086a6e918d2c2460f2"
+      },
+      {
+        "url": "https://aiu.edu.my/apply-now/faq/",
+        "contentHash": "sha256:f4bc664435c076c1896cb393a3e3e4f91b6e2ea0c33a62fa8217c6139696f114"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:1e4688ed09f015962bed877df63292c8cdcf450a41156eceb6f16ce8cdffa260",
+    "gpa": "sha256:1e4688ed09f015962bed877df63292c8cdcf450a41156eceb6f16ce8cdffa260"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "yonsei-mirae-eic-entrance",
+  "status": "published",
+  "name": {
+    "ru": "Yonsei Mirae: стипендия East Asian Studies на обучение",
+    "orig": "Yonsei University Mirae — East Asian Studies entrance award"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Для иностранцев с высокими вступительными результатами возможны полная оплата 4 или 8 семестров, включая зачисление. Жильё не включено; нужен аванс до возврата. Это Mirae East Asian Studies, не UIC."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "foreign national or overseas Korean admission phase"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "and 10 to 12 as high school.",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "У иностранного абитуриента оба родителя должны быть иностранными гражданами; проверь отдельные оговорки для двойного гражданства и момента его получения.",
+      "evidence": "Students whose parents are both foreigners and who have graduated from a formal high school in Korea or abroad or has an equivalent degree."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Лучшие иностранные абитуриенты могут получить освобождение от платы на восемь семестров; следующая группа — на четыре. Это отбор, не обещание всем зачисленным.",
+      "evidence": "considered for a full 8-semester scholarship (including the admission fee) based on the total entrance scores."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Стипендию за вступительные баллы рассматривают автоматически; подай именно в Mirae East Asian Studies.",
+      "evidence": "Students need not apply for these scholarships as all successful candidates are considered automatically."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для окончательного зачисления сначала внеси депозит; его возвращают после зачисления. Сумму страница конкурса не называет.",
+      "evidence": "students must pay the deposit to finalize admission. The deposit is refunded after admission."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для сохранения стипендии нужно 12 кредитов или больше и GPA от 3,5 из 4,3.",
+      "evidence": "take at least 12 credits and maintain a GPA level of at least 3.5/4.3"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://eic.yonsei.ac.kr/eic_en/admission/eic_international.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://eic.yonsei.ac.kr/eic/admission/eic_scholarships.do",
+    "pages": [
+      {
+        "url": "https://eic.yonsei.ac.kr/eic/admission/eic_scholarships.do",
+        "contentHash": "sha256:186a1b7bae4b5a74292a5328da49ddf04308d89c655f3dbe41376d90b9d6b66f"
+      },
+      {
+        "url": "https://eic.yonsei.ac.kr/eic_en/admission/eic_international.do",
+        "contentHash": "sha256:ed8922bfbe01ca51f407711b1d9fd63ba1e04452190d735e83d92f547b64ed5c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:4de22dbbf7373cb234e4c0dd0f8a05108bc1f0066fe70bbefa546fdd813959e6",
+    "age": "sha256:4de22dbbf7373cb234e4c0dd0f8a05108bc1f0066fe70bbefa546fdd813959e6",
+    "gpa": "sha256:4de22dbbf7373cb234e4c0dd0f8a05108bc1f0066fe70bbefa546fdd813959e6",
+    "language": "sha256:4de22dbbf7373cb234e4c0dd0f8a05108bc1f0066fe70bbefa546fdd813959e6"
+  }
+}

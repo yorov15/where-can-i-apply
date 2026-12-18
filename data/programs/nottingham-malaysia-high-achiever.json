@@ -1,0 +1,85 @@
+{
+  "id": "nottingham-malaysia-high-achiever",
+  "status": "published",
+  "name": {
+    "ru": "Nottingham Malaysia: скидка за оценки на первом курсе",
+    "orig": "University of Nottingham Malaysia — Undergraduate High Achiever’s Scholarship"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Снижение платы на 15%, 20% или 25%, только на первый год. Не путай эту скидку со стипендией для продолжающих студентов."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Eligible offer holders are awarded automatically"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "on their first year undergraduate study based on their results"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз снижает стоимость первого курса на 15%, 20% или 25%. Затем именно эта скидка прекращается.",
+      "evidence": "Recipients will receive a 25%, 20%, or 15% tuition fee reduction on their first year undergraduate study based on their results."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отдельно подаваться не нужно. Сверь квалификацию с Appendix B, а специальность с требованиями к предметам. Допуск по паспорту не следует из наличия оффера.",
+      "evidence": "For the full qualification and specific criteria, please refer to Appendix B"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.nottingham.edu.my/Study/Fees-and-Scholarships/Scholarships/Foundation-undergraduate-scholarships.aspx",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "University of Nottingham Malaysia"
+    }
+  },
+  "source": {
+    "url": "https://www.nottingham.edu.my/Study/Fees-and-Scholarships/Scholarships/Foundation-undergraduate-scholarships.aspx",
+    "pages": [
+      {
+        "url": "https://www.nottingham.edu.my/Study/Fees-and-Scholarships/Scholarships/Foundation-undergraduate-scholarships.aspx",
+        "contentHash": "sha256:b26f1eb483e5d840eb8e735bd261bd1aec8e3f7127bb50d5335301dc717d5313"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:c14f153065f062623fdc54295ddc7956049f89a5232d5c2fe4ecd9231baa59ca",
+    "schoolYears": "sha256:c14f153065f062623fdc54295ddc7956049f89a5232d5c2fe4ecd9231baa59ca",
+    "age": "sha256:c14f153065f062623fdc54295ddc7956049f89a5232d5c2fe4ecd9231baa59ca",
+    "gpa": "sha256:c14f153065f062623fdc54295ddc7956049f89a5232d5c2fe4ecd9231baa59ca",
+    "language": "sha256:c14f153065f062623fdc54295ddc7956049f89a5232d5c2fe4ecd9231baa59ca"
+  }
+}

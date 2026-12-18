@@ -1,0 +1,85 @@
+{
+  "id": "amity-tashkent-entrance-scholarship",
+  "status": "published",
+  "name": {
+    "ru": "Amity Tashkent: скидка за результат при поступлении",
+    "orig": "Amity University Tashkent — Undergraduate Entrance Scholarship"
+  },
+  "hostCountry": "UZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка 10%, не полная оплата. Продление зависит от успеваемости после зачисления."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Undergraduate Programs: 10% scholarships are awarded to students having"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Undergraduate Programs: 10% scholarships are awarded to students having"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для скидки нужны одновременно отличный результат на интервью и один из лучших результатов письменного экзамена. Гражданство для этой скидки отдельно не указано.",
+      "evidence": "Outstanding Performance in the Interview and Top result in Written Exam"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз пересматривает скидку ежегодно: для продолжения нужно входить в лучшие 5% по CGPA.",
+      "evidence": "These are on annual basis and will be assessed for continuation based on performances (among top 5% students as per CGPA)."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://amity.uz/en/pages/view/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Amity University Tashkent"
+    }
+  },
+  "source": {
+    "url": "https://amity.uz/en/pages/view/scholarships",
+    "pages": [
+      {
+        "url": "https://amity.uz/en/pages/view/scholarships",
+        "contentHash": "sha256:577542d2262e662005b6ec3599742595df10bb9cc56c6e236ac6731e9f5ee85c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:721cee874cbc7deaac09ba2f75bb34991dc26e3a6a718a120ba56cb2ca2073b8",
+    "schoolYears": "sha256:721cee874cbc7deaac09ba2f75bb34991dc26e3a6a718a120ba56cb2ca2073b8",
+    "age": "sha256:721cee874cbc7deaac09ba2f75bb34991dc26e3a6a718a120ba56cb2ca2073b8",
+    "gpa": "sha256:721cee874cbc7deaac09ba2f75bb34991dc26e3a6a718a120ba56cb2ca2073b8",
+    "language": "sha256:721cee874cbc7deaac09ba2f75bb34991dc26e3a6a718a120ba56cb2ca2073b8"
+  }
+}

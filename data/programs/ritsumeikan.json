@@ -19,7 +19,7 @@
     "living": null,
     "travel": null,
     "note": {
-      "ru": "Обучение платное: от 1,56 млн иен в год (CRPS) и 1,67 млн (GS) до 2,6 млн (GLA с двойным дипломом ANU) плюс разовый вступительный взнос 200 000. Скидка на обучение даётся всем по конкурсу: 100% лучшим 10%, 50% следующим 10%, 20% — остальным. После зачисления доступны JASSO (48 000 иен в месяц), стипендия вуза 250 000 иен в год и стипендия MEXT. Жильё и дорога не покрываются"
+      "ru": "Обучение платное: от 1,56 млн иен за год (CRPS) до 2,6 млн (GLA с двойным дипломом ANU), плюс разовый вступительный взнос 200 000. Для набора 2027 скидки распространяются на первый год и зависят от программы и статуса проживания Student. После зачисления можно претендовать на отдельные стипендии. Жильё и дорога не покрываются этой скидкой."
     }
   },
   "eligibility": {
@@ -64,24 +64,9 @@
       "note": "минимального балла аттестата не называют: отбор по документам, языку и эссе"
     },
     "language": {
-      "anyOf": [
-        {
-          "test": "IELTS",
-          "min": 5.5,
-          "evidence": "IELTS Academic Module 5.5"
-        },
-        {
-          "test": "TOEFL_IBT",
-          "min": 72,
-          "evidence": "TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 72"
-        },
-        {
-          "test": "DUOLINGO",
-          "min": 105,
-          "evidence": "Duolingo English Test 105"
-        }
-      ],
-      "evidence": "In order to demonstrate sufficient English ability, applicants must take one of the tests listed below and achieve the minimum score indicated below."
+      "notMeasured": true,
+      "evidence": "GS Major TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 76 TOEFL iBT®Test 1-6 scale (Test taken from Jan. 21, 2026) 4 IELTS Academic Module 6.0 Duolingo English Test 110 CRPS Major TOEFL",
+      "note": "Пороги и требования к компонентам зависят от программы, а общего проходного балла для всех направлений нет. Смотри условия своей программы."
     },
     "exam": null
   },
@@ -93,8 +78,8 @@
       "kind": "workaround"
     },
     {
-      "ru": "Английский зависит от программы. Ниже всего порог у CRPS и ISSE: IELTS 5.5 / TOEFL 72 / Duolingo 105. У GS — IELTS 6.0 / TOEFL 76 / Duolingo 110, у двойного диплома JD — TOEFL 85, у GLA — IELTS 6.5 (не ниже 6.0 в каждой части). TOEFL Home, MyBest и IELTS Online не принимают.",
-      "evidence": "IELTS Academic Module 6.5 with 6.0 in each component",
+      "ru": "CRPS: IELTS Academic 5,5, TOEFL iBT 72 на старой шкале или 4,0 на новой, Duolingo 105. GS и ISSE: IELTS 6,0, TOEFL 76 или 4,0, Duolingo 110.",
+      "evidence": "GS Major TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 76 TOEFL iBT®Test 1-6 scale (Test taken from Jan. 21, 2026) 4 IELTS Academic Module 6.0 Duolingo English Test 110 CRPS Major TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 72 TOEFL iBT®Test 1-6 scale (Test taken from Jan. 21, 2026) 4 IELTS Academic Module 5.5 Duolingo English Test 105 ISSE Course TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 76 TOEFL iBT®Test 1-6 scale (Test taken from Jan. 21, 2026) 4 IELTS Academic Module 6.0 Duolingo English Test 110",
       "field": "language",
       "kind": "must"
     },
@@ -105,8 +90,8 @@
       "kind": "money"
     },
     {
-      "ru": "Скидка на обучение даётся всем поступившим по конкурсу: 100% — лучшим 10% набора, 50% — следующим 10%, 20% — остальным. Со второго года скидка зависит от оценок.",
-      "evidence": "Undergraduate Category I 100% Reduction",
+      "ru": "На набор 2027 скидка на первый год для кандидатов со статусом проживания Student к зачислению: до 10% мест получают 100%, следующие до 10% — 50%, остальные — 20%. Для GLA доступна только категория 100%; для JD скидка относится только к периоду, когда студент учится и платит в Ritsumeikan.",
+      "evidence": "For 2027 enrollment Tuition Reduction Category Amount of Tuition Reduction Number of Students Accepted Eligibility Period Undergraduate Category I 100% Reduction Ex.) 1,469,200 JPY → 0 JPY Top 10% or less of the admissions capacity Those who possess the status of residence \"Student\" by the time of enrollment. Program-specific notes: ・For GLA, only Undergraduate Category I is applicable. ・For JDP, reductions apply only during periods of study and tuition payment at Ritsumeikan University. One Year Undergraduate Category II 50% Reduction Ex.) 1,469,200 JPY → 734,600 JPY The next 10% or less of the admissions capacity Undergraduate Category III 20% Reduction Ex.) 1,469,200 JPY → 1,175,360 JPY All other admitted students not receiving a Category I or II reduction The RU Tuition Reduction Scheme provides tuition support for students during their first year of enrollment.",
       "field": null,
       "kind": "money"
     },
@@ -163,10 +148,16 @@
       "kind": "documents"
     },
     {
-      "ru": "Рекомендательное письмо: 1 письмо (GLA / JD / GS / CRPS) или 2 письма (ISSE), направляется рефери напрямую через TAO",
-      "evidence": "Letter(s) of Reference - GLA / JD Program / GS Major / CRPS Major : 1 letter - ISSE Course : 2 letters",
+      "ru": "Через систему TAO запроси рекомендацию: преподаватель должен отправить письмо сам. Число писем по своей программе проверь в Application Handbook.",
+      "evidence": "Send a request for the letter of reference to the referee via TAO. The letter must be directly submitted to TAO applications by the referee.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "JD: IELTS Academic 6,5, TOEFL iBT 85 на старой шкале или 4,5 на новой, Duolingo 120. GLA: IELTS Academic 6,5 и минимум 6,0 в каждом компоненте; TOEFL с отдельными порогами по разделам. Список других тестов и освобождений проверь по своей программе.",
+      "evidence": "GLA TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 81 with 16 in Reading & Listening, 19 in Writing & Speaking TOEFL iBT®Test 1-6 scale (Test taken from Jan. 21, 2026) 4 with 3.5 in Reading, Listening, & Speaking, 4 in Writing IELTS Academic Module 6.5 with 6.0 in each component PTE Academic 64 with 60 in each of the communicative skills Cambridge C1 Advanced 169 with 163 in Reading & Listening, 170 in Writing, 179 in Speaking To commence taking courses offered by The Australian National University (ANU), students are required to undergo an admission evaluation conducted by ANU after entering Ritsumeikan University. For details regarding the English language requirements and other eligibility criteria necessary to undergo the admission evaluation by ANU, please refer to section 10. Notes for Applicants GLA (1) in the Application Handbook . JD Program TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 85 TOEFL iBT®Test 1-6 scale (Test taken from Jan. 21, 2026) 4.5 IELTS Academic Module 6.5 PTE Academic 60 Cambridge B2 First 176 Cambridge C1 Advanced 176 Cambridge C2 Proficiency 176 SAT EBRW section 610 ACT English Score 25 Duolingo English Test 120",
+      "kind": "must",
+      "field": "language"
     }
   ],
   "deadline": {
@@ -188,22 +179,19 @@
     "pages": [
       {
         "url": "https://en.ritsumei.ac.jp/e-ug/apply/howto.html",
-        "contentHash": "sha256:e2ac672c8568a0989be656b5206d31e0bb211d79bb69a1a7219b595891cfc3e4"
+        "contentHash": "sha256:79f177da1ed1f566454d126e1159ac00b5bfd5fcebc992e0cc97f5ddfef935e3"
       },
       {
         "url": "https://en.ritsumei.ac.jp/e-ug/financial_info/fees.html",
-        "contentHash": "sha256:2cadc45cc988ec5bd17fd39e77f64a784f68b92d45f5889e8d23e9bb8d57ab09"
+        "contentHash": "sha256:86610ae740f1f0ad1383aa9baf0d7434fb1d2ff86c9c5bdfa50b7ecd964385e1"
       },
       {
         "url": "https://en.ritsumei.ac.jp/e-ug/financial_info/scholarships.html",
-        "contentHash": "sha256:6530775dbc677b01289d1ba0ce3c8ee088030ee1af06aca2072cd9dc06df474c"
+        "contentHash": "sha256:a353f02e7f52654b337264a4c73f51ded9211fcb6adda57f390f3a9830051b6d"
       }
     ],
-    "lastVerified": "2026-11-02",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant"
-  },
-  "leftEmpty": {
-    "schoolYears": "sha256:10fb3c8426b0f9ab9a8a3a2839f04f541efd58c8e509dee28483f75756494ec4"
   }
 }

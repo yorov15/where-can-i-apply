@@ -1,0 +1,96 @@
+{
+  "id": "bmu-tashkent-mis",
+  "status": "published",
+  "name": {
+    "ru": "BMU: конкурс на информационные системы управления",
+    "orig": "British Management University in Tashkent — MIS Scholarship"
+  },
+  "hostCountry": "UZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "До десяти мест с полной оплатой обучения на четыре года на BSc Management Information Systems. Жильё и дорогу вуз здесь не обещает."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Поступление на 1 курс BSc Management Information Systems"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Поступление на 1 курс BSc Management Information Systems"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "anyOf": [
+        {
+          "test": "IELTS",
+          "min": 7
+        }
+      ],
+      "evidence": "IELTS ≥ 7.0 SAT Math ≥ 750"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "Внутренний письменный экзамен ≥ 80% из 100% IELTS ≥ 7.0 SAT Math ≥ 750"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны все три результата: от 80% на внутреннем письменном экзамене, IELTS от 7,0 и SAT Math от 750.",
+      "evidence": "Внутренний письменный экзамен ≥ 80% из 100% IELTS ≥ 7.0 SAT Math ≥ 750"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Грант закрывает четыре года обучения. Всего до десяти мест, только на MIS. Таблица не определяет гражданство участников: проверь допуск по паспорту до подачи.",
+      "evidence": "100% оплата (4 года) Поступление на 1 курс BSc Management Information Systems (MIS) Только до 10 студентов"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://bmu-edu.uz/ru/page/grants-scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "British Management University in Tashkent"
+    }
+  },
+  "source": {
+    "url": "https://bmu-edu.uz/ru/page/grants-scholarships",
+    "pages": [
+      {
+        "url": "https://bmu-edu.uz/ru/page/grants-scholarships",
+        "contentHash": "sha256:5d4555f67ecc6938983df4da20b6c1ca1b31146399949cd4361a2080a4432363"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
+    "schoolYears": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
+    "age": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
+    "gpa": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a"
+  }
+}

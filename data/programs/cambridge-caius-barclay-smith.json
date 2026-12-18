@@ -1,0 +1,101 @@
+{
+  "id": "cambridge-caius-barclay-smith",
+  "status": "published",
+  "name": {
+    "ru": "Кембридж, колледж Caius: стипендия Баркли-Смита",
+    "orig": "Barclay-Smith Scholarship at Gonville & Caius"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Одна стипендия на обучение, сборы и содержание. Предпочтение отдают кандидатам из Малави. Отдельные суммы и оплата дороги не опубликованы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "support non-UK students in their undergraduate studies"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "eligible candidates who are admitted to Caius"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "preference being given to candidates from Malawi",
+      "ru": "Учитывай преимущество кандидатов из Малави: другие страны не исключены, но стипендия одна."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "Candidates should apply to Caius in the normal way",
+      "ru": "Подай заявление именно в Gonville & Caius. Отдельная заявка на стипендию не нужна: колледж рассматривает подходящих принятых абитуриентов."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "15 October 2026 Deadline to submit your UCAS application",
+      "ru": "Для поступления после школы осенью 2027 года заявку UCAS нужно было отправить до 18:00 по британскому времени 15 октября 2026 года."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "pays all fees and maintenance for an undergraduate student",
+      "ru": "Колледж оплачивает все сборы и содержание победителя; это не помощь всем принятым."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-10-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.cai.cam.ac.uk/apply-caius/undergraduates/overseas-scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Кембридж, колледж Caius"
+    }
+  },
+  "source": {
+    "url": "https://www.cai.cam.ac.uk/apply-caius/undergraduates/overseas-scholarships",
+    "pages": [
+      {
+        "url": "https://www.cai.cam.ac.uk/apply-caius/undergraduates/overseas-scholarships",
+        "contentHash": "sha256:de00ef877e3e4c2d558f753663182bd4a668c195da3b6ca2c944960206add54b"
+      },
+      {
+        "url": "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+        "contentHash": "sha256:0f7f9a89d41381d718abbbf7b7a5997a8a51f54c05cc6bc4ff74385608537fbf"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:758561e3268003e1eb48763d62e6c014ccb26f7bdc240c70d2a9b5871e1fb6bc",
+    "schoolYears": "sha256:758561e3268003e1eb48763d62e6c014ccb26f7bdc240c70d2a9b5871e1fb6bc",
+    "age": "sha256:758561e3268003e1eb48763d62e6c014ccb26f7bdc240c70d2a9b5871e1fb6bc",
+    "gpa": "sha256:758561e3268003e1eb48763d62e6c014ccb26f7bdc240c70d2a9b5871e1fb6bc",
+    "language": "sha256:758561e3268003e1eb48763d62e6c014ccb26f7bdc240c70d2a9b5871e1fb6bc"
+  }
+}

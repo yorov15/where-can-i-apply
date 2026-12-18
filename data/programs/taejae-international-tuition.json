@@ -1,0 +1,118 @@
+{
+  "id": "taejae-international-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Taejae: первый семестр обучения и конкурс на 1 или 4 года",
+    "orig": "Taejae University — International Admissions Scholarships"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Иностранцам покрывают плату за первый семестр. По итогам отбора бывает покрытие обучения на один или четыре года. Жильё, поездки и прочие расходы не считай оплаченными."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The applicant and the applicant's parents must not be holding Korean citizenship"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "before their enrollment at Taejae University."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Although not required, we encourage applicants to submit with their applications a standardized test score"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В наборе осень 2027 вуз гарантирует иностранцу оплату первого семестра обучения ($7 500). Это не оплата проживания.",
+      "evidence": "All international (non-Korean citizen) students receive full funding for the first semester of tuition (7,500 USD)."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Университет может присудить оплату учёбы на год или четыре года при поступлении; оценка индивидуальная.",
+      "evidence": "Offered upon admission, international students can receive either 1 or 4 years of tuition funding."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Осень 2027: Early Action до 21 декабря 2026, Regular до 28 февраля 2027, Rolling до 14 мая 2027. Между окнами есть перерывы.",
+      "evidence": "Submission deadline 2026. 12. 21 2027. 02. 28 2027. 05. 14"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Проверь гражданство своё и обоих родителей; корейское, в том числе двойное, не подходит этому треку.",
+      "evidence": "must not be holding Korean citizenship (including dual citizenship)"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "В Common App отправь школьные выписки и минимум одну рекомендацию на английском.",
+      "evidence": "At least one English-language letter of recommendation from a teacher, counselor, or other educational professional is required."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Проверь бюджет: ротация по разным странам меняет счёт за проживание и учёбу.",
+      "evidence": "Tuition and residence fees vary by Global Rotation location."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-05-14",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admission.taejae.ac.kr/pdf/Fall%202027%20Taejae%20International%20Admissions%20Guidelines.pdf",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://admission.taejae.ac.kr/pdf/Fall%202027%20Taejae%20International%20Admissions%20Guidelines.pdf",
+    "pages": [
+      {
+        "url": "https://admission.taejae.ac.kr/pdf/Fall%202027%20Taejae%20International%20Admissions%20Guidelines.pdf",
+        "contentHash": "sha256:cbac609373c62abb5d95cd276d38ed1e8da804fd4730bb33886111ec11244c07"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:b84972770d0d56a46dd0264d0fd87139cd67ef198679b97e0e8cdea628d5ec8f",
+    "age": "sha256:b84972770d0d56a46dd0264d0fd87139cd67ef198679b97e0e8cdea628d5ec8f",
+    "gpa": "sha256:b84972770d0d56a46dd0264d0fd87139cd67ef198679b97e0e8cdea628d5ec8f"
+  }
+}

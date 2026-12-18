@@ -1,0 +1,130 @@
+{
+  "id": "snu-global-hope",
+  "status": "published",
+  "name": {
+    "ru": "SNU: Global Hope после поступления (весенний приём 2027 закрыт)",
+    "orig": "Seoul National University — Global Hope Scholarship"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для принятых и уже обучающихся в SNU из стран списка DAC: освобождение от платы и пособие. Нужен TOPIK от 2. Для нового ученика SNU приём на весну 2027 закрыт, даже если вуз ещё принимает номинации на грант."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Citizens of developing countries included in the DAC List of ODA Recipients"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "anyOf": [
+        {
+          "test": "TOPIK",
+          "min": 2
+        }
+      ],
+      "evidence": "Applicants with a valid TOPIK score of Level 2 or higher (mandatory requirement)"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала поступи в SNU. Для нового ученика весенний набор 2027 завершился 9 июля 2026, а 23 декабря 2026 — лишь срок для номинаций факультета.",
+      "evidence": "Thursday, July 9, 2026, 17:00 (KST)"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Если ты уже зачислен или учишься, проверь более ранний внутренний срок. Отправь документы на свой факультет, не напрямую в фонд.",
+      "evidence": "Students interested in applying should prepare the application form and all required supporting documents and submit them to their respective departments."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подтверди действующий TOPIK от уровня 2. Участники GKS, учившиеся в корейской школе от семестра и зарубежные корейцы в этот конкурс не допускаются.",
+      "evidence": "Applicants with a valid TOPIK score of Level 2 or higher (mandatory requirement)"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "В конкурсе весны 2027 бакалавру полностью снимают плату и выплачивают 800 000 KRW в месяц. Не переносим сумму на другой цикл.",
+      "evidence": "Undergraduate students: Full tuition waiver and a monthly living allowance of KRW 800,000."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Максимум восемь семестров в пределах оставшегося срока; каждый семестр проверяют результаты.",
+      "evidence": "Undergraduate program: Up to 8 semesters"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Финансирует отдельный конкурс фонд Samsung Dream; номинация вуза не гарантирует выбор.",
+      "evidence": "Final scholarship recipients will be selected by the Foundation."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-07-06",
+    "closes": "2026-07-09",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://oga.snu.ac.kr/scholarship_notice-board/?keyword=2027&mod=document&uid=3824",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://oga.snu.ac.kr/scholarship_notice-board/?keyword=2027&mod=document&uid=3824",
+    "pages": [
+      {
+        "url": "https://oga.snu.ac.kr/scholarship_notice-board/?keyword=2027&mod=document&uid=3824",
+        "contentHash": "sha256:80f3dbe04360aaf71e5c32f7f272f857a5a0e8a163d7a85e4ec93b889316c75e"
+      },
+      {
+        "url": "https://en.snu.ac.kr/admission/overview/notice?bbsidx=172484&md=v",
+        "contentHash": "sha256:0138bd6f316656cee8f3ee83d77c9febce60b72cac8995f5ca00d1c156a47c54"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:2d32542f74a5cc39a180aa2369f9a4e7b0f56173ea6e22f2a45fb07e243f716a",
+    "age": "sha256:2d32542f74a5cc39a180aa2369f9a4e7b0f56173ea6e22f2a45fb07e243f716a",
+    "gpa": "sha256:2d32542f74a5cc39a180aa2369f9a4e7b0f56173ea6e22f2a45fb07e243f716a"
+  }
+}

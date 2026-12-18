@@ -1,0 +1,91 @@
+{
+  "id": "ucsi-trust-international-undergraduate",
+  "status": "published",
+  "name": {
+    "ru": "UCSI: конкурс фонда университета для иностранных бакалавров",
+    "orig": "UCSI University Trust — Scholarship for International Students"
+  },
+  "hostCountry": "MY",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Только часть платы, но в течение бакалавриата, а не только на первом году. Ставку определяют по результатам отбора; потребуется собеседование."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The Scholarship is offered to International students who demonstrate outstanding academic achievements"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "throughout the student's undergraduate study period"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Кроме оценок учитывают лидерство, внеучебные занятия и участие в жизни сообщества. Кандидатов из короткого списка приглашают на собеседование.",
+      "evidence": "Shortlisted candidates are required to attend a scholarship selection interview."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Примеры порогов: A Level AAA по профильным предметам или IB от 36. Для другого школьного документа проверь эквивалентность.",
+      "evidence": "A-Levels AAA in the relevant subjects SACE/AUSMAT ATAR 90 IB ≥ 36"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для общего январского набора 2027 срок 2 января, для февральской фармации — 15 января. Для майского общего набора срок 23 апреля; смотри строку своего потока.",
+      "evidence": "February 2027 Pharmacy 15 January 2027"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-02",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ucsiuniversitytrust.com/scholarship/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "UCSI University Trust"
+    }
+  },
+  "source": {
+    "url": "https://www.ucsiuniversitytrust.com/scholarship/",
+    "pages": [
+      {
+        "url": "https://www.ucsiuniversitytrust.com/scholarship/",
+        "contentHash": "sha256:965cd263f7fe570ee49527dc50dba6cd602b89b9a21835a3402b57061495e0d2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:ef5215f7bf8b31616df2a080a269b1562a89bd6440d595656876ca3f27b69d0b",
+    "schoolYears": "sha256:ef5215f7bf8b31616df2a080a269b1562a89bd6440d595656876ca3f27b69d0b",
+    "age": "sha256:ef5215f7bf8b31616df2a080a269b1562a89bd6440d595656876ca3f27b69d0b",
+    "gpa": "sha256:ef5215f7bf8b31616df2a080a269b1562a89bd6440d595656876ca3f27b69d0b",
+    "language": "sha256:ef5215f7bf8b31616df2a080a269b1562a89bd6440d595656876ca3f27b69d0b"
+  }
+}

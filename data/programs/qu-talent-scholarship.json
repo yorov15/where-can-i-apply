@@ -1,0 +1,122 @@
+{
+  "id": "qu-talent-scholarship",
+  "status": "published",
+  "name": {
+    "ru": "Qatar University: стипендия Talent за достижения",
+    "orig": "Qatar University — Talent Scholarship"
+  },
+  "hostCountry": "QA",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "Отдельный конкурс за научные, творческие, технические или спортивные достижения. Для победителя из-за рубежа: обучение, учебники, 1 000 риалов в месяц, жильё и ежегодный перелёт туда и обратно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "undergraduate non-Qatari students (including international students)"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Applicant must submit the final transcript of the first semester of the 12th grade",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": {
+      "min": 80,
+      "scale": "PERCENT",
+      "evidence": "A minimum high school average of 80%."
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победитель не платит за учёбу и учебники, получает 1 000 QAR в месяц.",
+      "evidence": "Exemption from tuition fees Exemption from textbook fees Monthly salary of 1,000 QR"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Победителю из-за рубежа дают комнату на двоих, транспорт до кампуса, ежегодный перелёт туда и обратно и разрешение на проживание под поручительством QU.",
+      "evidence": "For international talented students: Student housing (two students per room) including transportation to/from campus, annual round trip air fare ticket and residence permit under QU sponsorship."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Сверь школьные оценки: средний балл не ниже 80%, отдельно выписка за 11 класс и первый семестр 12 класса не ниже 80%.",
+      "evidence": "Applicant must submit the final transcript of the 11th grade with a minimum average of 80%. Applicant must submit the final transcript of the first semester of the 12th grade with a minimum average of 80%."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Приготовь портфолио достижений, не менее двух рекомендаций профильных организаций и пройди интервью.",
+      "evidence": "Applicant must provide a minimum of two letters of recommendation to support the application from prestigious entities relevant to the area of talent."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Выбери Talent Scholarship в онлайн-заявке на поступление, когда откроется приём именно на этот конкурс.",
+      "evidence": "The applicant may apply to the talent scholarship through the online admission application on \"Scholarship Application\" page during the announced application period."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Для продления сдавай минимум 12 кредитных часов за семестр и держи общий GPA от 2,5 из 4,0.",
+      "evidence": "The student must maintain a minimum cumulative GPA of 2.5/4.0. The student must successfully complete a minimum of 12 hours per semester."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+    "pages": [
+      {
+        "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+        "contentHash": "sha256:23f6060466d9ed28f2822a4dc97456d06dca74c3e442aa78e3b29f2b4b570943"
+      },
+      {
+        "url": "https://www.qu.edu.qa/en-us/students/admission/undergraduate/admission-requirements",
+        "contentHash": "sha256:555ec3733bd4affb22f8dcfd33e590663b86fed990cd3acf92893579395fa709"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:6842d5d0987e1c9ad1cf9050fd880ea818368383c810b3de08f8211d9ad0f721",
+    "age": "sha256:6842d5d0987e1c9ad1cf9050fd880ea818368383c810b3de08f8211d9ad0f721",
+    "language": "sha256:6842d5d0987e1c9ad1cf9050fd880ea818368383c810b3de08f8211d9ad0f721"
+  }
+}

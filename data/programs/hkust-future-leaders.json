@@ -1,0 +1,107 @@
+{
+  "id": "hkust-future-leaders",
+  "status": "published",
+  "name": {
+    "ru": "HKUST: Future Leaders, конкурс нуждаемости (набор 2027 закрыт)",
+    "orig": "HKUST — Future Leaders Award"
+  },
+  "hostCountry": "HK",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "До полной оплаты и пособия по индивидуальной нуждаемости, не автоматически. Нужны поступление сразу после школы и Priority Round. Отдельный конкурс 2027 закрылся 2 декабря 2026."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "exceptional non-local students with financial need"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "directly from high school"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Конкурс только для иностранных абитуриентов сразу из школы. Не подавайся после обучения в вузе.",
+      "evidence": "Applicants should be admitted to HKUST directly from high school, i.e., post-secondary applicants are not eligible."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В обычном иностранном приёме для этого гранта нужен Priority Round, закрывшийся 25 ноября 2026. Более поздний rolling-приём не восстанавливает допуск к Future Leaders.",
+      "evidence": "Deadline for Priority Round Applications Description Nov. 25, 2026"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала поступление через Priority Round и отдельная форма Future Leaders. Приём на грант 2027 завершился 2 декабря 2026.",
+      "evidence": "Applicants should submit their application for admissions by the priority round deadline and the application for the Future Leaders Award by December 2, 2026 ."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Покрытие зависит от нуждаемости: может включать всю плату и выплату на жизнь, но это не гарантия.",
+      "evidence": "could be up to full tuition plus a living allowance, renewable for applicants with exceptional financial need."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Подготовь объяснение обстоятельств семьи, декларацию о её финансах и рекомендацию.",
+      "evidence": "Declaration on Family Finances Reference Letter / Recommendation Letter"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-02",
+    "closes": "2026-11-25",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://join.hkust.edu.hk/future-leaders-award",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://join.hkust.edu.hk/future-leaders-award",
+    "pages": [
+      {
+        "url": "https://join.hkust.edu.hk/future-leaders-award",
+        "contentHash": "sha256:1bda5e262eb85b11c92579c6ec3f25d3f61872f02502e999d8a4242afcc22990"
+      },
+      {
+        "url": "https://join.hkust.edu.hk/admissions/international-qualifications/application-procedures",
+        "contentHash": "sha256:0fb77362eea383d9597a4a351279854778b99e67dee7a0ffa8f4ed058e73fe87"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:70579b0cecf5c3c6e5037701924e464c43ad21ded94ce6d21c1ac4bb352d4e79",
+    "schoolYears": "sha256:70579b0cecf5c3c6e5037701924e464c43ad21ded94ce6d21c1ac4bb352d4e79",
+    "age": "sha256:70579b0cecf5c3c6e5037701924e464c43ad21ded94ce6d21c1ac4bb352d4e79",
+    "gpa": "sha256:70579b0cecf5c3c6e5037701924e464c43ad21ded94ce6d21c1ac4bb352d4e79",
+    "language": "sha256:70579b0cecf5c3c6e5037701924e464c43ad21ded94ce6d21c1ac4bb352d4e79"
+  }
+}

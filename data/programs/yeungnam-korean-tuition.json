@@ -1,0 +1,121 @@
+{
+  "id": "yeungnam-korean-tuition",
+  "status": "published",
+  "name": {
+    "ru": "Yeungnam: полная плата за первый семестр на корейском треке",
+    "orig": "Yeungnam University — International Student Scholarship, Korean track"
+  },
+  "hostCountry": "KR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Для будущего бакалавра с TOPIK от 5 есть полное освобождение от платы первого семестра. Далее стипендию считают заново по успеваемости и языку. Это не финансирование жилья или всего срока."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "All other international students (freshman student and transfer students)"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Those who have TOPIK level 5 or 6"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Полная отмена платы на первом семестре предусмотрена для поступивших с TOPIK 5 или 6. На английском треке действуют другие критерии.",
+      "evidence": "First semester Category Required Qualification 100% Tuition Waiver Those who have TOPIK level 5 or 6"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На весну 2027 вторая подача с 9 декабря по 6 января; выбирай форму для первокурсника, не для перевода.",
+      "evidence": "2차: 2026. 12. 09.(수) ~ 2027.1. 6.(수)"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Условия на второй семестр отличаются от вступительной стипендии. Перед зачислением сверяй таблицу для своего набора.",
+      "evidence": "Second semester and afterwards"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Повышенный уровень после языкового института не действует автоматически: нужны не менее четырёх его семестров и подтверждение корейского; на весну 2027 у этой льготы отдельная ранняя отсечка.",
+      "evidence": "우리 대학교 한국어·국제언어교육원에서 4개 학기 이상 이수"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-09",
+    "closes": "2027-01-06",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://isaen.yu.ac.kr/isaen/enterance/admission.do",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://uni.yu.ac.kr/english/admissions/financial-aid-undergraduate.do",
+    "pages": [
+      {
+        "url": "https://uni.yu.ac.kr/english/admissions/financial-aid-undergraduate.do",
+        "contentHash": "sha256:18c9b39b0b431dbc9da264a162639fec52d50026b94181922334d32a3f4fbbf4"
+      },
+      {
+        "url": "https://isaen.yu.ac.kr/isaen/enterance/admission.do",
+        "contentHash": "sha256:08cd0bde69e2e1043d0fa5296e9e283824768cce6b1d42f98c480d121133b035"
+      },
+      {
+        "url": "https://isaen.yu.ac.kr/isaen/board/notice.do?articleNo=231977955&mode=view",
+        "contentHash": "sha256:e69465a810523796d7c71146e156b6bd9d8465dcaf3723e1b41942b1577e8140"
+      },
+      {
+        "url": "https://isa.yu.ac.kr/isa/board/notice.do?articleNo=232571853&mode=view",
+        "contentHash": "sha256:585cd2748d4ca50e772ec89784c3977ca690096f8edf4a72404b568c65a978b8"
+      },
+      {
+        "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
+        "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:6307d41f717225ea88ee4c21f945e480c884c78fbcf29d0409bc464113684a7c",
+    "age": "sha256:6307d41f717225ea88ee4c21f945e480c884c78fbcf29d0409bc464113684a7c",
+    "gpa": "sha256:6307d41f717225ea88ee4c21f945e480c884c78fbcf29d0409bc464113684a7c"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "cambridge-trinity-international-bursary",
+  "status": "published",
+  "name": {
+    "ru": "Кембридж, Trinity: полная ветка конкурса для иностранцев",
+    "orig": "Trinity International Bursaries"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Полная ветка покрывает сборы и содержание. Возможны и частичные решения: сумма индивидуальна и не гарантирована каждому получателю. Льготы на перелёт не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "fourteen overseas students per year"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "offered only once a decision is made on whether to offer you a place at Trinity"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "students who cannot otherwise afford to come",
+      "ru": "Покажи, что без помощи не можешь учиться в Кембридже. Подходящих кандидатов с финансовой потребностью отбирают по академическим достижениям."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "If you receive an offer, you will also then be sent an application form",
+      "ru": "Сначала поступи в Trinity. Получив оффер, заполни форму, которую пришлёт колледж; это не автоматическая выплата."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "15 October 2026 Deadline to submit your UCAS application",
+      "ru": "Для первокурсников на осень 2027 срок UCAS уже прошёл: 15 октября 2026 года. Это срок поступления, не формы на помощь."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "they cover the payment of your fees and maintenance expenses",
+      "ru": "Полная ветка покрывает сборы и расходы на жизнь; если предложат частичную помощь, проверь остаток на своей смете."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-10-15",
+    "recurring": "annual",
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.trin.cam.ac.uk/undergraduate/finance/financial-support/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Кембридж, Trinity"
+    }
+  },
+  "source": {
+    "url": "https://www.trin.cam.ac.uk/undergraduate/finance/financial-support/",
+    "pages": [
+      {
+        "url": "https://www.trin.cam.ac.uk/undergraduate/finance/financial-support/",
+        "contentHash": "sha256:b2d44c7c8eb3fe6d0fd7c230e18f94b8353afe3adfde720312610634808dcd0b"
+      },
+      {
+        "url": "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+        "contentHash": "sha256:0f7f9a89d41381d718abbbf7b7a5997a8a51f54c05cc6bc4ff74385608537fbf"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a143f282c3b564dbda8739df921b589b5244e9b92dca6b17573d2d990e738d94",
+    "schoolYears": "sha256:a143f282c3b564dbda8739df921b589b5244e9b92dca6b17573d2d990e738d94",
+    "age": "sha256:a143f282c3b564dbda8739df921b589b5244e9b92dca6b17573d2d990e738d94",
+    "gpa": "sha256:a143f282c3b564dbda8739df921b589b5244e9b92dca6b17573d2d990e738d94",
+    "language": "sha256:a143f282c3b564dbda8739df921b589b5244e9b92dca6b17573d2d990e738d94"
+  }
+}

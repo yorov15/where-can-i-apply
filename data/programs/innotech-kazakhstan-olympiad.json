@@ -1,0 +1,85 @@
+{
+  "id": "innotech-kazakhstan-olympiad",
+  "status": "published",
+  "name": {
+    "ru": "InnoTech: скидка призёрам предметных олимпиад",
+    "orig": "InnoTech University — Academic Olympiad Tuition Discount"
+  },
+  "hostCountry": "KZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Только часть платы и только на первый год бакалавриата. Скидка не означает бесплатного обучения в последующие годы."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Applicants who have earned prize-winning places in subject-specific academic Olympiads"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "for their first year of study"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Проверь, признаёт ли олимпиаду Министерство науки и высшего образования Казахстана. Нужен приз за последние три года. Гражданство участников на странице отдельно не указано.",
+      "evidence": "Olympiads recognised by the Ministry of Science and Higher Education of the Republic of Kazakhstan within the past three years"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Приз даёт скидку 15–50% на первый учебный год, не на всю программу.",
+      "evidence": "eligible for a 15-50% tuition discount for their first year of study"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://innotech.edu.kz/admissions",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "InnoTech University"
+    }
+  },
+  "source": {
+    "url": "https://innotech.edu.kz/admissions",
+    "pages": [
+      {
+        "url": "https://innotech.edu.kz/admissions",
+        "contentHash": "sha256:ed9f3723712d742fb55f15d034141fbc2cbdde08c55088dbcae91c2d6c14b532"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f0141b3895204129055400611b9da436fc74324b4802d7d1bef38ece04169f6b",
+    "schoolYears": "sha256:f0141b3895204129055400611b9da436fc74324b4802d7d1bef38ece04169f6b",
+    "age": "sha256:f0141b3895204129055400611b9da436fc74324b4802d7d1bef38ece04169f6b",
+    "gpa": "sha256:f0141b3895204129055400611b9da436fc74324b4802d7d1bef38ece04169f6b",
+    "language": "sha256:f0141b3895204129055400611b9da436fc74324b4802d7d1bef38ece04169f6b"
+  }
+}

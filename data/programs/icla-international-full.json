@@ -1,0 +1,105 @@
+{
+  "id": "icla-international-full",
+  "status": "published",
+  "name": {
+    "ru": "iCLA: конкурс Type I на полную плату за обучение",
+    "orig": "Yamanashi Gakuin University, iCLA — Type I scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Уровень Type I покрывает всю плату за обучение и сборы за помещения и оборудование. Жильё и питание не включены. Есть и меньшие уровни, их не считаем отдельными программами."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "New international degree-seeking students admitted to iCLA"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Проси именно Type I: полная плата за учёбу и сборы за помещения и оборудование.",
+      "evidence": "Full Scholarship covering 100% tuition, facility and equipment fees"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Отправь стипендиальную форму через онлайн-заявку. Решение по стипендии объявят вместе с поступлением.",
+      "evidence": "The announcement of your scholarship application result will be included with the announcement of admission results."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "При отборе смотрят на учёбу, внешкольные достижения и финансовую нужду.",
+      "evidence": "Academic Achievement Extracurricular Activities Achievement Financial Need"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Продление рассматривают каждый год по результатам, общий максимум четыре года.",
+      "evidence": "Renewable every year based on overall performance. Maximum of 4 years."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.icla.ygu.ac.jp/en/admission-process/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.icla.ygu.ac.jp/en/fees-funding",
+    "pages": [
+      {
+        "url": "https://www.icla.ygu.ac.jp/en/fees-funding",
+        "contentHash": "sha256:b5152fee143884fafd38ba321a4e01450d50a317f21b01fff0575f8b7f7b3983"
+      },
+      {
+        "url": "https://www.icla.ygu.ac.jp/en/admission-process/",
+        "contentHash": "sha256:967931d5a55fec7fe8893f8b41014e4327c39996b57fcb82bef701fe37671828"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "humanities",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:28154b783043c1cc75d42fe5bf402547e69254ab0f3f4cc39bce4be4e953153b",
+    "schoolYears": "sha256:28154b783043c1cc75d42fe5bf402547e69254ab0f3f4cc39bce4be4e953153b",
+    "age": "sha256:28154b783043c1cc75d42fe5bf402547e69254ab0f3f4cc39bce4be4e953153b",
+    "gpa": "sha256:28154b783043c1cc75d42fe5bf402547e69254ab0f3f4cc39bce4be4e953153b",
+    "language": "sha256:28154b783043c1cc75d42fe5bf402547e69254ab0f3f4cc39bce4be4e953153b"
+  }
+}

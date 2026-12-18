@@ -1,0 +1,101 @@
+{
+  "id": "kfu-foreign-subject-olympiads",
+  "status": "published",
+  "name": {
+    "ru": "Казанский федеральный университет: олимпиады для иностранных школьников",
+    "orig": "Kazan Federal University — International Subject Olympiads"
+  },
+  "hostCountry": "RU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Победителям и призёрам международного отбора назначают квоты на бакалавриат и специалитет. Участие бесплатно. Оплата общежития не подтверждена."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "10th-11th grade school students from foreign countries"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "10th-11th grade school students from foreign countries"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Международный отбор на квоту 2027/28 предназначен для иностранных школьников 10–11 классов. Не путай его с общим конкурсом КФУ для 5–11 классов.",
+      "evidence": "invites 10th-11th grade school students from foreign countries"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Дистанционный отбор для иностранных школьников идёт с 24 ноября по 24 декабря 2026 года. Это даты олимпиады, а не зачисления.",
+      "evidence": "QUALIFYING ROUND - November 24, 2026 - December 24, 2026 , online"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Финал пройдёт онлайн с проверкой соблюдения правил с 1 по 10 февраля 2027 года. Это не срок регистрации.",
+      "evidence": "FINAL ROUND - 1-10 February 2027 , online competition with proctoring"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Результат относится к квоте: указаны бакалавриат и специалитет КФУ или другого российского вуза, не только места в Казани.",
+      "evidence": "assigned quotas to study under bachelor's and specialist's programs at Kazan (Volga Region) Federal University or other Russian university for 2027/28 academic year."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-11-24",
+    "closes": "2026-12-24",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://eng.kpfu.ru/general-information/kfus-interregional-subject-olympiad/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kazan Federal University"
+    }
+  },
+  "source": {
+    "url": "https://eng.kpfu.ru/general-information/kfus-interregional-subject-olympiad/",
+    "pages": [
+      {
+        "url": "https://eng.kpfu.ru/general-information/kfus-interregional-subject-olympiad/",
+        "contentHash": "sha256:9a43b0f3ae57d29d461e39e4a78c367ce23b4148ec1f61461879d15c21210616"
+      },
+      {
+        "url": "https://admissions.kpfu.ru/dlya-inostrannyx-grazhdan/olimpiady/mezhregionalnye-predmetnye-olimpiady/",
+        "contentHash": "sha256:89d215108dc382be77841d0440584133ba813ef667478da353d6a822954bbae8"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
+    "schoolYears": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
+    "age": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
+    "gpa": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
+    "language": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08"
+  }
+}

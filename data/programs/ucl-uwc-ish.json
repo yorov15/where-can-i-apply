@@ -1,0 +1,97 @@
+{
+  "id": "ucl-uwc-ish",
+  "status": "published",
+  "name": {
+    "ru": "UCL: обучение и общежитие для выпускников United World Colleges",
+    "orig": "UCL United World Colleges and International Students’ House Scholarship"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В опубликованном конкурсе 2026 оплачивались учеба, проживание в общей комнате на учебный период, содержание и дорога. На следующий цикл условия и срок не объявлены; суммы прошлого года не обещаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "be non-UK domiciled and liable to pay the overseas rate of fees"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "be a final-year IB Diploma student attending a United World College"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "be a final-year IB Diploma student attending a United World College",
+      "ru": "По правилам 2026 нужно было заканчивать IB Diploma в UWC; послабление для предыдущего выпуска касалось лишь Waterford Kamhlaba."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "lack the financial means necessary to pursue undergraduate degree studies",
+      "ru": "Требовались финансовая потребность, зарубежный тариф и постоянное место жительства вне Великобритании."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "apply for admission through UCAS by 14 January 2026",
+      "ru": "В прошлом конкурсе сначала подавали UCAS в январе, затем форму советнику UWC в феврале. Не используй эти даты для следующего набора."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "free accommodation in a standard twin room",
+      "ru": "В прошлом конкурсе предоставляли место в двухместной комнате до трёх лет на 40 недель в году. Четвёртый год могли рассмотреть отдельно."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ucl.ac.uk/scholarships/ucl-united-world-colleges-and-international-students-house-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "UCL"
+    }
+  },
+  "source": {
+    "url": "https://www.ucl.ac.uk/scholarships/ucl-united-world-colleges-and-international-students-house-scholarship",
+    "pages": [
+      {
+        "url": "https://www.ucl.ac.uk/scholarships/ucl-united-world-colleges-and-international-students-house-scholarship",
+        "contentHash": "sha256:dcd7dfd1683ae58b8f45da4133e98e9361b6f348fac53c434f29c364ce3bfb05"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:4520e31911d2ceaf1f095c833b21f24820b7219680d56d2fa57823fbb7c3713a",
+    "schoolYears": "sha256:4520e31911d2ceaf1f095c833b21f24820b7219680d56d2fa57823fbb7c3713a",
+    "age": "sha256:4520e31911d2ceaf1f095c833b21f24820b7219680d56d2fa57823fbb7c3713a",
+    "gpa": "sha256:4520e31911d2ceaf1f095c833b21f24820b7219680d56d2fa57823fbb7c3713a",
+    "language": "sha256:4520e31911d2ceaf1f095c833b21f24820b7219680d56d2fa57823fbb7c3713a"
+  }
+}

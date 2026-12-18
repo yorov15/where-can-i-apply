@@ -1,0 +1,140 @@
+{
+  "id": "cmu-q-financial-aid",
+  "status": "published",
+  "name": {
+    "ru": "CMU-Q: безвозвратный грант Qatar Foundation по нуждаемости",
+    "orig": "Carnegie Mellon University in Qatar — QF Need-Based Grant"
+  },
+  "hostCountry": "QA",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "До полной стоимости учёбы и жизни по индивидуальному расчёту, без возврата. Живущим за рубежом нужен Regular Decision; Early Decision лишает доступа к помощи."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "provides need-based financial aid to students of all nationalities, with no repayment."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "including all courses taken for grades 10, 11, and 12",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Если ты живёшь за пределами Катара и нужна помощь, выбирай Regular Decision. После зачисления по Early Decision податься на помощь позднее нельзя.",
+      "evidence": "International applicants outside of Qatar are not eligible for financial aid during the Early Decision round"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай на поступление до 15 января 2027 года. Это обязательный первый шаг перед грантом.",
+      "evidence": "The Regular Decision application deadline for the 2027 application cycle is January 15."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала отправь Common App, потом отдельную заявку на грант QF. Дата 1 февраля относится к гранту, не к заявке на поступление.",
+      "evidence": "Regular Decision candidates Step 1: Submit your application through Common App . Step 2: Apply for the QF Need-Based Grant . Priority deadline: February 1"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Грант покрывает до полной стоимости по расчёту семьи, но не обещает нулевой платёж всем.",
+      "evidence": "Grants cover up to the full cost of attendance based on each family’s unique financial circumstances."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Обычный сбор при подаче — $70; в Common App можно попросить освобождение.",
+      "evidence": "A non-refundable $70 USD application fee must be paid online",
+      "fee": {
+        "amount": 70,
+        "currency": "USD",
+        "evidence": "A non-refundable $70 USD application fee must be paid online"
+      }
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для заявки на грант заранее собери все подтверждения: QF требует их при отправке.",
+      "evidence": "Qatar Foundation requires all supporting documentation to be provided up front with the grant application submission."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Проверь стоимость жилья и залог в QF отдельно; общежитие зависит от доступности.",
+      "evidence": "students are required to directly pay QF a one-time damage deposit of USD 550 or QAR 2,000."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.qatar.cmu.edu/admission/how-to-apply/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.qatar.cmu.edu/admission/tuition-and-financial-aid/qf-grant-program-for-cmu-q-students/",
+    "pages": [
+      {
+        "url": "https://www.qatar.cmu.edu/admission/tuition-and-financial-aid/qf-grant-program-for-cmu-q-students/",
+        "contentHash": "sha256:4cf2be22f24d9e78e7561627c70541381cb6f8593772cca7d9974e918762ffc0"
+      },
+      {
+        "url": "https://www.qatar.cmu.edu/admission/how-to-apply/",
+        "contentHash": "sha256:006bb57498a13d282831b0554e9424a8d4dc0d139df11564e5495aca68dfdec0"
+      },
+      {
+        "url": "https://www.qatar.cmu.edu/admission/tuition-and-financial-aid/",
+        "contentHash": "sha256:84afeab906995024bc1bf0f8143752343eec7df9f1076256f0515f443d4488f4"
+      },
+      {
+        "url": "https://www.qatar.cmu.edu/event/regular-decision-deadline-2/",
+        "contentHash": "sha256:6bed24142fa3a31965907881ede2b052f2a83f3567b18a90543610ff0c7a5ed7"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "cs",
+    "business",
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:993c627c166f3ef4a12bcd061c455f1047f172d85c24c0e26b722faa77cedc61",
+    "age": "sha256:993c627c166f3ef4a12bcd061c455f1047f172d85c24c0e26b722faa77cedc61",
+    "gpa": "sha256:993c627c166f3ef4a12bcd061c455f1047f172d85c24c0e26b722faa77cedc61",
+    "language": "sha256:993c627c166f3ef4a12bcd061c455f1047f172d85c24c0e26b722faa77cedc61"
+  }
+}

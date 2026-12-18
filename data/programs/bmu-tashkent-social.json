@@ -1,0 +1,96 @@
+{
+  "id": "bmu-tashkent-social",
+  "status": "published",
+  "name": {
+    "ru": "BMU: социальный грант на первый курс",
+    "orig": "British Management University in Tashkent — Social Grant"
+  },
+  "hostCountry": "UZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Социальный конкурс с собеседованием: до 20 мест, обучение оплачивают четыре года. Это отдельный конкурс, не предметный грант на MIS."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "Поступление на 1 курс Все программы До 20 студентов"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Поступление на 1 курс Все программы До 20 студентов"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "IELTS ≥ 6.5 (не менее 6.0 по каждому разделу) или APTIS Esol Advanced C1"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "Внутренний экзамен ≥ 271 из 300 или SAT Math ≥ 650"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Запишись на собеседование. Проверь у вуза условия социального конкурса и допуск по гражданству: в сравнительной таблице они не раскрыты.",
+      "evidence": "Социальный грант BMU 100% оплата (4 года) Поступление на 1 курс Все программы До 20 студентов Собеседование"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Подтверди английский: IELTS 6,5 с каждой частью от 6,0 либо APTIS ESOL Advanced C1.",
+      "evidence": "IELTS ≥ 6.5 (не менее 6.0 по каждому разделу) или APTIS Esol Advanced C1"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Сдай внутренний экзамен минимум на 271 из 300 или представь SAT Math от 650.",
+      "evidence": "Внутренний экзамен ≥ 271 из 300 или SAT Math ≥ 650"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://bmu-edu.uz/ru/page/grants-scholarships",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "British Management University in Tashkent"
+    }
+  },
+  "source": {
+    "url": "https://bmu-edu.uz/ru/page/grants-scholarships",
+    "pages": [
+      {
+        "url": "https://bmu-edu.uz/ru/page/grants-scholarships",
+        "contentHash": "sha256:5d4555f67ecc6938983df4da20b6c1ca1b31146399949cd4361a2080a4432363"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
+    "schoolYears": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
+    "age": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
+    "gpa": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a"
+  }
+}

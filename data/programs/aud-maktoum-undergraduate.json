@@ -1,0 +1,119 @@
+{
+  "id": "aud-maktoum-undergraduate",
+  "status": "published",
+  "name": {
+    "ru": "AUD: конкурс Al Maktoum на плату за обучение",
+    "orig": "American University in Dubai — Mohammed Bin Rashid Al Maktoum Scholarship"
+  },
+  "hostCountry": "AE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Портал стипендии закрыт и откроется в мае 2027, точный день не объявлен. Сначала подай на поступление и получи AUD ID. Комиссия может снять часть или всю плату, проживание не обещано."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Open to all nationalities"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": {
+      "min": 90,
+      "scale": "PERCENT",
+      "evidence": "at least a 90% grade average (or equivalent)."
+    },
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала подай на поступление в AUD и получи свой AUD ID. Без него форма стипендии не открывается.",
+      "evidence": "Only students with an AUD ID number can continue on this page. To apply and obtain your AUD ID"
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Портал сейчас закрыт. Университет объявил открытие в мае 2027, без точных дат начала и окончания.",
+      "evidence": "Portal Closed The scholarship application will open in May 2027. The exact date will be announced in due time."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Комиссия решает, снять часть платы или всю. Оплата других расходов не названа.",
+      "evidence": "The Scholarship entitles the recipient to a partial/full tuition waiver subject to the approval of the Scholarship Committee."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Средний школьный балл от 90%. Комиссия также может учесть, хватает ли семье денег на образовательные расходы.",
+      "evidence": "High school applicants should have at least a 90% grade average (or equivalent)."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Ищи конкурс на осенний семестр; точный день для следующего набора страница не называет.",
+      "evidence": "The HH. Sheikh Mohammed Bin Rashid Al Maktoum Scholarships are awarded in the fall semesters only."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Стипендия назначается на первый год и сохраняется при соблюдении условий.",
+      "evidence": "The Scholarship is granted for the first academic year, and maintained until graduation provided that eligibility conditions are satisfied."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://applyonline.aud.edu/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.aud.edu/admissions/scholarships/undergraduate-scholarships/",
+    "pages": [
+      {
+        "url": "https://www.aud.edu/admissions/scholarships/undergraduate-scholarships/",
+        "contentHash": "sha256:f8a66c8e89aaec476c7f1c4865d377cbb924fd40943f236016af71c0042771db"
+      },
+      {
+        "url": "https://scholarship.aud.edu/",
+        "contentHash": "sha256:42680d756ad6e1451b7af5857006282d89ab7556a2d468f7d8c1029f0c975630"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:253000c217fcffc9a7acc832805da19d38384dba7dfea02d6cea09c1b1543ec3",
+    "schoolYears": "sha256:253000c217fcffc9a7acc832805da19d38384dba7dfea02d6cea09c1b1543ec3",
+    "age": "sha256:253000c217fcffc9a7acc832805da19d38384dba7dfea02d6cea09c1b1543ec3",
+    "language": "sha256:253000c217fcffc9a7acc832805da19d38384dba7dfea02d6cea09c1b1543ec3"
+  }
+}

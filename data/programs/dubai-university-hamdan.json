@@ -1,0 +1,116 @@
+{
+  "id": "dubai-university-hamdan",
+  "status": "published",
+  "name": {
+    "ru": "University of Dubai: конкурс Shaikh Hamdan Bin Rashid на оплату учёбы",
+    "orig": "University of Dubai — Shaikh Hamdan Bin Rashid Scholarship"
+  },
+  "hostCountry": "AE",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Университет указывает 100% за учёбу у трёх победителей любой национальности. Срок действия на всю степень и жильё не обещаны. Не путай с обычной частичной скидкой иностранцам."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "three students from any nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "successfully completed Grades 10, 11, and 12",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "English proficiency equivalent to IELTS (Academic) 5.0 overall."
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Смотри отдельный конкурс Hamdan: три победителя любого гражданства. Обычная скидка для учившихся за пределами ОАЭ частичная.",
+      "evidence": "Shaikh Hamdan Bin Rashid Full Scholarship annually, granting the opportunity for three students from any nationality"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Заполни заявку на бакалавриат; приёмная проверит, подходишь ли на стипендию, и сообщит решение.",
+      "evidence": "The admission team, will review your application form and do the needful by checking the requirements and if you are eligible for the scholarship."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Подготовь заверенные школьные документы за 10–12 классы. Если твой аттестат выдан за рубежом, проверь требование свидетельства об эквивалентности.",
+      "evidence": "If applicable, you must provide an Equivalency Certificate issued by the UAE Ministry of Education."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Если английский не родной, общий ориентир IELTS Academic 5,0 либо эквивалент; программы добавляют свои требования.",
+      "evidence": "If English is not your first language, you must demonstrate English proficiency equivalent to IELTS (Academic) 5.0 overall."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://ud.ac.ae/how-to-apply/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://ud.ac.ae/scholarships-and-discounts/",
+    "pages": [
+      {
+        "url": "https://ud.ac.ae/scholarships-and-discounts/",
+        "contentHash": "sha256:e9b59d6ff47af97bfc05ffb9f109b4e9b25604dd7ae612831d5609ae3f88ad14"
+      },
+      {
+        "url": "https://ud.ac.ae/how-to-apply/",
+        "contentHash": "sha256:4c70d95d77af0ad363046dfc41d5a01bf181cf5b82f4e363a7e6bf64475086ea"
+      },
+      {
+        "url": "https://ud.ac.ae/faq/",
+        "contentHash": "sha256:623d2cdfe7ce967c9a75c37935e6a701425e268420386a55f611de9d54f11ab5"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "business",
+    "engineering",
+    "cs",
+    "social"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:e47e522ed5d782d5cc69529a0e7fdf1fafeedf95c7b6bf7bc311e6b1ca13cbdc",
+    "age": "sha256:e47e522ed5d782d5cc69529a0e7fdf1fafeedf95c7b6bf7bc311e6b1ca13cbdc",
+    "gpa": "sha256:e47e522ed5d782d5cc69529a0e7fdf1fafeedf95c7b6bf7bc311e6b1ca13cbdc"
+  }
+}

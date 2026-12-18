@@ -1,0 +1,98 @@
+{
+  "id": "cardiff-kazakhstan-state",
+  "status": "published",
+  "name": {
+    "ru": "Cardiff Kazakhstan: госгрант через вступительный тест",
+    "orig": "Cardiff University Kazakhstan — State Scholarships"
+  },
+  "hostCountry": "KZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Конкурс на четырёхлетнюю программу с подготовительным годом. Размер гранта, оплата жилья и проезда на странице не указаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": [
+        "KZ"
+      ],
+      "evidence": "State scholarships are available to citizens of Kazakhstan"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Upload your Grade 10 results, available Grade 11 results"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "academic and English language requirements"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "achieve a minimum UNT score of 80"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Нужны гражданство Казахстана, ЕНТ от 80 и собственный вступительный тест Cardiff. Места распределяют по тесту вуза, а не по ЕНТ.",
+      "evidence": "Scholarship ranking is based on the University Entrance Test results. The UNT score is checked separately to confirm eligibility."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку и загрузи оценки до 15 января 2027 года. Предложение о зачислении ещё не означает грант.",
+      "evidence": "Submit your application by 15 January 2027 Upload your Grade 10 results, available Grade 11 results"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Выполни требования по успеваемости и английскому. У сертификата ЕНТ свой срок: вуз принимает результаты сессий по 25 июня 2027.",
+      "evidence": "Results from the January and March sessions, and other sessions held up to 25 June 2027, will be accepted."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2027-01-15",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://cardiff.edu.kz/study-with-us/state-scholarships/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Cardiff University Kazakhstan"
+    }
+  },
+  "source": {
+    "url": "https://cardiff.edu.kz/study-with-us/state-scholarships/",
+    "pages": [
+      {
+        "url": "https://cardiff.edu.kz/study-with-us/state-scholarships/",
+        "contentHash": "sha256:7af6f025fd09c59d9c5bb34d17e8c0f06e71f4f5d64517f6796ce1ae309f31ef"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:95509c2ae1baead014f75c06b59e51e0ab9a37232532d4b0c0497dad7fa34bb3",
+    "schoolYears": "sha256:95509c2ae1baead014f75c06b59e51e0ab9a37232532d4b0c0497dad7fa34bb3",
+    "age": "sha256:95509c2ae1baead014f75c06b59e51e0ab9a37232532d4b0c0497dad7fa34bb3",
+    "gpa": "sha256:95509c2ae1baead014f75c06b59e51e0ab9a37232532d4b0c0497dad7fa34bb3"
+  }
+}

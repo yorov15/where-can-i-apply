@@ -110,7 +110,7 @@
       "kind": "steps"
     },
     {
-      "ru": "Обычный тур: заявка на приём до 1 января 2027, CSS Profile до 15 января 2027, код школы 1841. Ранний тур: заявка до 1 ноября 2026, CSS до 15 ноября 2026.",
+      "ru": "Обычный тур: заявка на приём до 1 января 2027, приоритетный срок CSS Profile 15 января 2027. Ранний тур: заявка до 1 ноября 2026, приоритетный срок CSS 15 ноября 2026. Код школы 1841.",
       "evidence": "Restrictive Early Action Priority Date Task November 1, 2026 Admission Application Due November 15, 2026 Complete 2027-28 CSS Profile - School Code 1841 Regular Decision Priority Date Task January 1, 2027 Admission Application Due January 15, 2027 Complete 2027-28 CSS Profile - School Code 1841",
       "field": null,
       "kind": "steps"
@@ -138,6 +138,12 @@
       "evidence": "There are no minimum test score requirements for admission",
       "field": null,
       "kind": "note"
+    },
+    {
+      "ru": "После приоритетной даты заявки на помощь всё равно рассматривают. Это не продление срока подачи заявления на поступление.",
+      "evidence": "The priority date is not a final deadline; late submissions will still be reviewed for financial aid eligibility.",
+      "kind": "note",
+      "field": null
     }
   ],
   "deadline": {
@@ -156,29 +162,29 @@
   },
   "source": {
     "url": "https://financialaid.nd.edu/apply-or-renew/international-students/",
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-18",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://financialaid.nd.edu/apply-or-renew/international-students/",
-        "contentHash": "sha256:d1367f637daa3bca1b5b971eb54c8cf4e848e9c2e666331dcf5a648dfc7cf083"
+        "contentHash": "sha256:c195ec17c24e32efd8a307f90c87be017acc5637de93ce664c29665e473f4588"
       },
       {
         "url": "https://financialaid.nd.edu/costs-and-affordability/",
-        "contentHash": "sha256:941b84d2419ba4c922c7675905e998e2d96c875e9d6e174f462ca83659a4cd61"
+        "contentHash": "sha256:2adc8684663feabec9ba1a42ac193ec4ebb307bda407485c7b38b383e2f218b6"
       },
       {
         "url": "https://admissions.nd.edu/information-for/international-applicants/",
-        "contentHash": "sha256:c4b15449f323599057b1d52462bd7b6e9de23eb9f163f825d14dcfd51f1f80f1"
+        "contentHash": "sha256:877593d7fde31d2a766e463155d04436e44a9ba7d5ac12f9251d877b037088fb"
       },
       {
         "url": "https://admissions.nd.edu/apply/standardized-testing-policy/",
-        "contentHash": "sha256:ab00a4e89ab1cfdb47cb3cbcaeaece5e935fde876d6c58fc6f729f5226a70a2c"
+        "contentHash": "sha256:862e49e96b33fde8e8f5de6fdb5750b27914b1b7dcf26f677ca6938dc3c32741"
       },
       {
         "url": "https://admissions.nd.edu/apply/faqs/",
-        "contentHash": "sha256:cec43cda98d3548f63f99850598de51b8c2298b6e2131be9bf3b5c041b84ee36"
+        "contentHash": "sha256:427e825efec05b99f39d92ec900f90227f4dd5c0df7d56647d238cf5318fa73c"
       }
     ]
   }

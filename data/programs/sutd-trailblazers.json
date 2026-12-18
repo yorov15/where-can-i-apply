@@ -1,0 +1,118 @@
+{
+  "id": "sutd-trailblazers",
+  "status": "published",
+  "name": {
+    "ru": "SUTD: конкурс Trailblazers для иностранцев, только обучение",
+    "orig": "SUTD — Trailblazers (International) Scholarship"
+  },
+  "hostCountry": "SG",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": false,
+    "travel": null,
+    "note": {
+      "ru": "Учёба после Tuition Grant оплачивается на срок до четырёх лет. Пособие на проживание конкурс не обещает. Государственный грант требует трёх лет работы в Сингапуре."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "The Scholarship is open to Singapore Permanent Residents (SPR) or International Students (IS)"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "completed at least 12 years of general education or have taken the Year 12 national/international examination",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "noLimit": true,
+      "evidence": null,
+      "checkedBy": "assistant",
+      "checkedAt": "2026-12-18",
+      "note": "На проверенных официальных страницах конкретный календарный год выпуска не назван. Условия первого поступления и эквивалентности аттестата записаны отдельно."
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "where English is not the medium of instruction"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Стипендия оплачивает субсидированную плату на срок до четырёх лет; не путай её с отдельной Rainmaker с пособием.",
+      "evidence": "The Scholarship covers the subsidised tuition fees (after Tuition Grant) for the normal duration (up to four years)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "У самой стипендии нет договора отработки. Обязательный Tuition Grant требует три года работы в сингапурской организации по окончании.",
+      "evidence": "Successful applicants are required to work for a Singapore entity for three years upon graduation."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подайся на стипендию вместе с поступлением. Для Other International Qualifications окно 4 января – 5 марта 2027; сроки других квалификаций могут отличаться.",
+      "evidence": "For Other International Qualifications applicants, the application period is from 4 January 2027 to 5 March 2027"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Если школа преподавала не на английском, подай результаты одного из перечисленных тестов.",
+      "evidence": "Submission of either IELTS, TOEFL, SAT, Pearson Test of English Academic (PTE Academic), ACT scores or C1 Advanced is compulsory"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.sutd.edu.sg/admissions/undergraduate/scholarship/sutd-administered/sutd-trailblazers-scholarship-intl/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.sutd.edu.sg/admissions/undergraduate/scholarship/sutd-administered/sutd-trailblazers-scholarship-intl/",
+    "pages": [
+      {
+        "url": "https://www.sutd.edu.sg/admissions/undergraduate/scholarship/sutd-administered/sutd-trailblazers-scholarship-intl/",
+        "contentHash": "sha256:96fd6e000bb8c66854c6b6b7e0321f89bad1703673fc2c41c0b0818bf623b1fa"
+      },
+      {
+        "url": "https://www.sutd.edu.sg/admissions/undergraduate/admission-requirements/international-qualifications/",
+        "contentHash": "sha256:47cf2501ab7c660f922ecc877e3b576fdf3b2930ee276b4949292d868edcbea9"
+      },
+      {
+        "url": "https://www.sutd.edu.sg/admissions/undergraduate/education-expenses/fees/tuition-fees/",
+        "contentHash": "sha256:3d95db7e0f9d74f4083fbfb2a6b55dabd6c7f95689d245b86866b7a60a046793"
+      },
+      {
+        "url": "https://www.sutd.edu.sg/admissions/undergraduate/other-international-qualifications/application-timeline/",
+        "contentHash": "sha256:0f136a03e763b0a4eb21f2f1a0f1264c2fe41e07f51473264148a690dcbf1624"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:060162cf666239feac463f527f662fa972c9ff2d8f92f7b65dd0a43886500ea5",
+    "age": "sha256:060162cf666239feac463f527f662fa972c9ff2d8f92f7b65dd0a43886500ea5",
+    "gpa": "sha256:060162cf666239feac463f527f662fa972c9ff2d8f92f7b65dd0a43886500ea5"
+  }
+}

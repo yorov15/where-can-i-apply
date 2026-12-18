@@ -1,0 +1,119 @@
+{
+  "id": "ntu-nanyang-global",
+  "status": "published",
+  "name": {
+    "ru": "NTU: конкурс Nanyang Global",
+    "orig": "NTU — Nanyang Global Scholarship"
+  },
+  "hostCountry": "SG",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Оплачивают субсидированное обучение, есть пособие на жизнь и ограниченная выплата на общежитие. У иностранца трёхлетнее обязательство по Tuition Grant; не путай с шестью годами NTU Science & Technology."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "Open to all nationalities."
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "Year 12 equivalent qualifications."
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "Possess outstanding academic achievements in the Singapore-Cambridge"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "У победителя покрывается плата после Tuition Grant, есть S$6 500 в учебный год на жизнь.",
+      "evidence": "Full coverage of subsidised tuition fees (after Tuition Grant). Living allowance of S$6,500 per academic year."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "До S$2 000 в учебный год на жильё только для проживающих в общежитии NTU; не обещание покрыть весь счёт.",
+      "evidence": "Accommodation allowance of up to S$2,000 per academic year. (Applicable to scholarship holders who reside in NTU hostels only.)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Если поступаешь как иностранец, проверь трёхлетний договор MOE Tuition Grant.",
+      "evidence": "the three-year bond applicable to all Singapore PRs and international students under the MOE Tuition Grant Scheme."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Сначала отправь заявку на степень NTU, затем отдельную стипендиальную форму. Смотри своё окно для типа аттестата.",
+      "evidence": "Applicants are required to submit their application for admission before submitting their application for scholarship."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Для продления держи средний балл от 3,5 из 5; оценка каждый семестр.",
+      "evidence": "maintain a minimum Cumulative Grade Point Average (CGPA) of 3.5 over 5.0. Academic performance will be reviewed every semester."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Грант на поездку предназначен на одобренную зарубежную учебную программу, а не перелёт домой.",
+      "evidence": "Travel grant of up to S$8,000 for an overseas programme"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/nanyang-scholarship",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/nanyang-scholarship",
+    "pages": [
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/nanyang-scholarship",
+        "contentHash": "sha256:18ec537fd0f9fa3a7e1b0b67cec89c2c9f434615e8ddcc3d856b4340a1e65f76"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+        "contentHash": "sha256:606186c456be43193b77444748f768e00b6ada00c10af039cb571be5ab6463ee"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions",
+        "contentHash": "sha256:d3a8e9db1299f9a1cf39329a4bb0258bda56f7856186c479ebb83154af2ba13a"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:077d8856779bae63a952d57f2adf3e9296ba612bfcdf581be6dfff8ea4189bb5",
+    "age": "sha256:077d8856779bae63a952d57f2adf3e9296ba612bfcdf581be6dfff8ea4189bb5",
+    "gpa": "sha256:077d8856779bae63a952d57f2adf3e9296ba612bfcdf581be6dfff8ea4189bb5",
+    "language": "sha256:077d8856779bae63a952d57f2adf3e9296ba612bfcdf581be6dfff8ea4189bb5"
+  }
+}

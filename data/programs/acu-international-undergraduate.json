@@ -1,0 +1,85 @@
+{
+  "id": "acu-international-undergraduate",
+  "status": "published",
+  "name": {
+    "ru": "Acıbadem: конкурс на обучение для иностранных абитуриентов",
+    "orig": "Acıbadem Mehmet Ali Aydınlar University — International Undergraduate Scholarships"
+  },
+  "hostCountry": "TR",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Поддержка касается только платы за учёбу. Процент заранее не фиксирован; на подготовительную школу скидка не действует."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "will offer scholarships to International Students who apply"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "associate degree and undergraduate programs"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Комиссия смотрит документы об успеваемости, баллы, рекомендации, собеседование и занятия вне школы. Одного балла для автоматической скидки нет.",
+      "evidence": "therefore, there is no specific test score or average that automatically award a scholarship."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "До выбора направления проверь строку с языком и годовой ценой. Подготовительная школа исключена из стипендии; тарифная таблица относится к 2026/27.",
+      "evidence": "Scholarships cover only the tuition fee. Prep School 5.500 USD (Scholarships are not valid) 2026-2027 ACADEMIC YEAR"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://acibadem.edu.tr/en/international-office/international-students/admissions/undergraduate/tuition-fees",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Acıbadem Mehmet Ali Aydınlar University"
+    }
+  },
+  "source": {
+    "url": "https://acibadem.edu.tr/en/international-office/international-students/admissions/undergraduate/tuition-fees",
+    "pages": [
+      {
+        "url": "https://acibadem.edu.tr/en/international-office/international-students/admissions/undergraduate/tuition-fees",
+        "contentHash": "sha256:9e0d3e749c82ff65ec70eb63ccbfc0c5ab9bd06676d650ba9e2e44d2b3f4348c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:14796a037134e615a0a93bb8ce21f4d8a1cae2b3d8c675425a1108e32fda1e07",
+    "schoolYears": "sha256:14796a037134e615a0a93bb8ce21f4d8a1cae2b3d8c675425a1108e32fda1e07",
+    "age": "sha256:14796a037134e615a0a93bb8ce21f4d8a1cae2b3d8c675425a1108e32fda1e07",
+    "gpa": "sha256:14796a037134e615a0a93bb8ce21f4d8a1cae2b3d8c675425a1108e32fda1e07",
+    "language": "sha256:14796a037134e615a0a93bb8ce21f4d8a1cae2b3d8c675425a1108e32fda1e07"
+  }
+}

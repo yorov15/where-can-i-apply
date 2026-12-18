@@ -6,7 +6,10 @@
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "words", "max": 300},
+      "limit": {
+        "unit": "words",
+        "max": 300
+      },
       "prompt": "There are just under 4,000 four-year colleges and universities in the United States. Being as specific as possible, what interests you most about Davidson College?",
       "who": null,
       "language": "en",
@@ -15,15 +18,18 @@
       "evidence": "There are just under 4,000 four-year colleges and universities in the United States. Being as specific as possible, what interests you most about Davidson College? (250-300 word limit)",
       "source": {
         "url": "https://www.davidson.edu/admission-and-financial-aid/apply/first-year-applicants",
-        "lastVerified": "2026-09-26",
-        "contentHash": "sha256:c774ad47dddc1dba4b9b3ea8347555347270e6ec1c06da565c0fd0bd4cd8e089"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:c46de5aa3ff4b6d2dce9db47228319cae654aa5af21624d556596cd687f79d56"
       }
     },
     {
       "type": "essay",
       "need": "required",
       "count": null,
-      "limit": {"unit": "words", "max": 300},
+      "limit": {
+        "unit": "words",
+        "max": 300
+      },
       "prompt": "Davidson encourages students to explore curiosities in and out of the classroom. What is a topic, activity or idea that excites you? Tell us why. Examples may include hobbies, books, interactions, music, podcasts, movies, etc.",
       "who": null,
       "language": "en",
@@ -32,8 +38,8 @@
       "evidence": "Davidson encourages students to explore curiosities in and out of the classroom. What is a topic, activity or idea that excites you? Tell us why. Examples may include hobbies, books, interactions, music, podcasts, movies, etc. (250-300 word limit)",
       "source": {
         "url": "https://www.davidson.edu/admission-and-financial-aid/apply/first-year-applicants",
-        "lastVerified": "2026-09-26",
-        "contentHash": "sha256:c774ad47dddc1dba4b9b3ea8347555347270e6ec1c06da565c0fd0bd4cd8e089"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:c46de5aa3ff4b6d2dce9db47228319cae654aa5af21624d556596cd687f79d56"
       }
     },
     {
@@ -49,8 +55,8 @@
       "evidence": "Counselor or College Advisor Letter of Recommendation Through the Secondary School Report and Mid-Year School Report, your counselor or college advisor will have the opportunity to share more context around your high school record, your place in class and your curriculum.",
       "source": {
         "url": "https://www.davidson.edu/admission-and-financial-aid/apply/first-year-applicants",
-        "lastVerified": "2026-09-26",
-        "contentHash": "sha256:c774ad47dddc1dba4b9b3ea8347555347270e6ec1c06da565c0fd0bd4cd8e089"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:c46de5aa3ff4b6d2dce9db47228319cae654aa5af21624d556596cd687f79d56"
       }
     },
     {
@@ -66,8 +72,8 @@
       "evidence": "Davidson requires two recommendations from two different high school academic instructors. At least one must come from a core academic subject (English, math, science, history/social science or a second language).",
       "source": {
         "url": "https://www.davidson.edu/admission-and-financial-aid/apply/first-year-applicants",
-        "lastVerified": "2026-09-26",
-        "contentHash": "sha256:c774ad47dddc1dba4b9b3ea8347555347270e6ec1c06da565c0fd0bd4cd8e089"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:c46de5aa3ff4b6d2dce9db47228319cae654aa5af21624d556596cd687f79d56"
       }
     },
     {
@@ -83,8 +89,8 @@
       "evidence": "We ask that someone of similar age to the applicant (a friend, a coworker, a teammate, etc) complete the online peer recommendation.",
       "source": {
         "url": "https://www.davidson.edu/admission-and-financial-aid/apply/first-year-applicants",
-        "lastVerified": "2026-09-26",
-        "contentHash": "sha256:c774ad47dddc1dba4b9b3ea8347555347270e6ec1c06da565c0fd0bd4cd8e089"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:c46de5aa3ff4b6d2dce9db47228319cae654aa5af21624d556596cd687f79d56"
       }
     },
     {
@@ -100,8 +106,8 @@
       "evidence": "We ask that you complete the extracurricular portion of your application as thoughtfully and fully as possible.",
       "source": {
         "url": "https://www.davidson.edu/admission-and-financial-aid/apply/first-year-applicants",
-        "lastVerified": "2026-09-26",
-        "contentHash": "sha256:c774ad47dddc1dba4b9b3ea8347555347270e6ec1c06da565c0fd0bd4cd8e089"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:c46de5aa3ff4b6d2dce9db47228319cae654aa5af21624d556596cd687f79d56"
       }
     },
     {
@@ -117,11 +123,17 @@
       "evidence": "No, we do not offer interviews. Since we are unable to meet every student who applies to Davidson, we don't require interviews as part of the application process. If you would like to include an interview as an optional supplement, we encourage students to submit either an InitialView or a Vericant interview, however we do not provide fee waiver codes.",
       "source": {
         "url": "https://www.davidson.edu/admission-and-financial-aid/admission-process-help/frequently-asked-questions/international-admission-aid-faqs",
-        "lastVerified": "2026-09-26",
-        "contentHash": "sha256:a72ae244c7ffa18e791d98466143c2d826a2559922ab4a9c02b902c1ba8e2713"
+        "lastVerified": "2026-12-18",
+        "contentHash": "sha256:34d2c8331eec716935dada06608dec2bbbb3d9b55da6edb62ad80609191b1ddd"
       }
     }
   ],
-  "notStated": ["cv", "awards", "studyPlan", "certificates", "portfolio"],
+  "notStated": [
+    "cv",
+    "awards",
+    "studyPlan",
+    "certificates",
+    "portfolio"
+  ],
   "note": "Общее эссе Common App не внесено; два дополнительных вопроса Davidson и раздел внеучебной активности — выше. Страница Arts Portfolio Guidelines в снимке не раскрыта."
 }

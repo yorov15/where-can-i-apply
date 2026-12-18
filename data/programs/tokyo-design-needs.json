@@ -1,0 +1,109 @@
+{
+  "id": "tokyo-design-needs",
+  "status": "published",
+  "name": {
+    "ru": "UTokyo College of Design: стипендия по нуждаемости (набор 2027 закрыт)",
+    "orig": "UTokyo College of Design — Needs-Based Scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "need-aid",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": null,
+    "note": {
+      "ru": "Безвозвратная выплата на эквивалент обучения и жизни, плюс вступительный взнос. Для приезжающего из-за рубежа есть перелёт в Японию в одну сторону. Набор 2027 закрыт."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "allow": "*",
+      "evidence": "All applicants may apply for this scholarship regardless of the Route or nationality"
+    },
+    "schoolCountry": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "evidence": "The applicant must have completed 12 years or more formal education overseas",
+      "askBelow": 12
+    },
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "educational requirements by August 31, 2027."
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За набор 2027 предусмотрено 2 400 000 JPY в год, вступительный взнос в первый год и, для приезжающих из-за рубежа, перелёт в Японию в одну сторону.",
+      "evidence": "Amount JPY 2,400,000 per year Amount equivalent to the admission fee (1st year only) One-way travel expenses to Japan (*only for residents from overseas)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Подай заявку на поступление и попроси стипендию в той же системе. Набор 2027 завершился 5 ноября 2026 в 17:00 JST.",
+      "evidence": "From October 15 at 9:00 AM to November 5 at 5:00 PM, 2026 (JST) Only applications submitted within this period will be accepted."
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Заполни сведения о семейных доходах и расходах; объясни нуждаемость по-английски (до 300 слов).",
+      "evidence": "Statement of Purpose (maximum 300 words) Describe the applicant's current financial circumstances and the reason(s) for requiring this Needs-Based Scholarship in English."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "ru": "Выплату со второго года продлевают при сохранении нуждаемости и нормальной успеваемости.",
+      "evidence": "Support from the second year onwards is contingent on the continuing financial needs and satisfactory academic performance."
+    }
+  ],
+  "deadline": {
+    "opens": "2026-10-15",
+    "closes": "2026-11-05",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://design.adm.u-tokyo.ac.jp/admissions/admissions-overview-2027/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": ""
+    }
+  },
+  "source": {
+    "url": "https://design.adm.u-tokyo.ac.jp/admissions/scholarships/",
+    "pages": [
+      {
+        "url": "https://design.adm.u-tokyo.ac.jp/admissions/scholarships/",
+        "contentHash": "sha256:33faec1eb34440f47495f716790391d818c7d842f295bddb5ee6b940802b2d7c"
+      },
+      {
+        "url": "https://design.adm.u-tokyo.ac.jp/admissions/admissions-overview-2027/",
+        "contentHash": "sha256:833d58c9040e295bdd26f1fc536bc97e240d0888dcb90edea4c53958c25c784a"
+      },
+      {
+        "url": "https://design.adm.u-tokyo.ac.jp/admissions/scholarships/application-guide-overseas/",
+        "contentHash": "sha256:5fe442d34c8a23bd05aa68e6cb2aa9196c5a355106e0fa098ad008ba41190315"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "engineering",
+    "arts"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:2a2920d67b1f6e482d89438bd438e3e3770343eb1d8ddb078db1bbe17ac50017",
+    "age": "sha256:2a2920d67b1f6e482d89438bd438e3e3770343eb1d8ddb078db1bbe17ac50017",
+    "gpa": "sha256:2a2920d67b1f6e482d89438bd438e3e3770343eb1d8ddb078db1bbe17ac50017",
+    "language": "sha256:2a2920d67b1f6e482d89438bd438e3e3770343eb1d8ddb078db1bbe17ac50017"
+  }
+}

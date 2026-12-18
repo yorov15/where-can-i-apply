@@ -1,0 +1,96 @@
+{
+  "id": "dku-internal-undergraduate",
+  "status": "published",
+  "name": {
+    "ru": "Казахстанско-Немецкий университет: внутренний грант",
+    "orig": "Kazakh-German University — Internal Undergraduate Grants"
+  },
+  "hostCountry": "KZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Грант DAAD на обучение покрывает до 50% стоимости и действует один учебный год. Ежегодно подавайся заново; скидка не автоматическая."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "для иностранных абитуриентов ВА"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "скан школьного аттестата и приложения к нему"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "внутренний экзамен DKU по иностранному языку"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "внутренний экзамен DKU по профильным предметам"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Если поступаешь как иностранный абитуриент, комиссия рассматривает школьный средний балл и внутренние экзамены DKU по иностранному языку и профильным предметам.",
+      "evidence": "для иностранных абитуриентов ВА внутренний экзамен DKU по иностранному языку внутренний экзамен DKU по профильным предметам средний балл аттестата"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "При онлайн-регистрации отметь вид стипендии и приложи к нему документы. На второй год подаваться надо заново.",
+      "evidence": "Внутренние стипендии/гранты выделяются на один учебный год ! Каждый год необходимо подавать заявку на них."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для иностранного маршрута DKU требует гражданство другой страны и окончание школы или университета в своей стране. На обучение дают до половины стоимости.",
+      "evidence": "Иностранными студентами считаются студенты, имеющие гражданство другой страны и окончившие школу или университет в своей стране. Сумма гранта составляет до 50% от стоимости обучения."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://dku.kz/ru/stoimost-obucheniya-i-stipendii",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Kazakh-German University"
+    }
+  },
+  "source": {
+    "url": "https://dku.kz/ru/stoimost-obucheniya-i-stipendii",
+    "pages": [
+      {
+        "url": "https://dku.kz/ru/stoimost-obucheniya-i-stipendii",
+        "contentHash": "sha256:8ff9185cf2b1c7a604f768285b182bb648549f9a75d83597af62444014dbce8c"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:a2e24f127bb137441cccb74bdf37bad0ea8d0b8b736a77c278e7395c681c3bcd",
+    "schoolYears": "sha256:a2e24f127bb137441cccb74bdf37bad0ea8d0b8b736a77c278e7395c681c3bcd",
+    "age": "sha256:a2e24f127bb137441cccb74bdf37bad0ea8d0b8b736a77c278e7395c681c3bcd",
+    "gpa": "sha256:a2e24f127bb137441cccb74bdf37bad0ea8d0b8b736a77c278e7395c681c3bcd"
+  }
+}

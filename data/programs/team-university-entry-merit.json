@@ -1,0 +1,90 @@
+{
+  "id": "team-university-entry-merit",
+  "status": "published",
+  "name": {
+    "ru": "TEAM: скидка за вступительный экзамен или сертификат",
+    "orig": "TEAM University — Entrance Exam and Certificate Scholarship"
+  },
+  "hostCountry": "UZ",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": false,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Скидка 15–50% на первый год. Для продолжения учёбы действует отдельный конкурс по успеваемости."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "For first-year Pre-Foundation, Foundation, and Bachelor's applicants"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "For first-year Pre-Foundation, Foundation, and Bachelor's applicants"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "Official IELTS Academic, TOEFL iBT (72+), SAT (1150+), Cambridge English"
+    },
+    "exam": {
+      "notMeasured": true,
+      "evidence": "50% IELTS 7.0+ / SAT 1350+ or Entrance Exam Score 80+"
+    }
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Для первого курса: 15% при IELTS 6,0, 25% при 6,5, 50% при 7,0. Иностранный паспорт не оговорён отдельно.",
+      "evidence": "First year entry 15% IELTS 6.0 / CEFR B2 or Entrance Exam Score 60-69"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Вместо IELTS можно использовать тест TEAM: 60–69, 70–79 или от 80 баллов в зависимости от скидки. Для верхней ставки также указан SAT от 1350.",
+      "evidence": "50% IELTS 7.0+ / SAT 1350+ or Entrance Exam Score 80+"
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://teamuni.uz/en/scholarships-funding",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "TEAM University"
+    }
+  },
+  "source": {
+    "url": "https://teamuni.uz/en/scholarships-funding",
+    "pages": [
+      {
+        "url": "https://teamuni.uz/en/scholarships-funding",
+        "contentHash": "sha256:2023f53d975122a83b0eb237093a8d81a1d2f450431631bd44673838e4dfdb76"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:77ad517607faea8aa170778fe67c99ed3acbcd4f7d2977f94b151bd0603da1bc",
+    "schoolYears": "sha256:77ad517607faea8aa170778fe67c99ed3acbcd4f7d2977f94b151bd0603da1bc",
+    "age": "sha256:77ad517607faea8aa170778fe67c99ed3acbcd4f7d2977f94b151bd0603da1bc",
+    "gpa": "sha256:77ad517607faea8aa170778fe67c99ed3acbcd4f7d2977f94b151bd0603da1bc"
+  }
+}

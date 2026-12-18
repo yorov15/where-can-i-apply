@@ -1,0 +1,93 @@
+{
+  "id": "ranepa-foreign-quota-contest",
+  "status": "published",
+  "name": {
+    "ru": "РАНХиГС: конкурс Академии на квоту для иностранных граждан",
+    "orig": "Presidential Academy (RANEPA) — Open Intellectual Competition"
+  },
+  "hostCountry": "RU",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Для прошедших отбор учёба по квоте. Конкурс самой Академии отличается от отбора Россотрудничества. Бесплатное жильё и перелёт здесь не обещаны."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "для иностранных граждан, проводимом Президентской Академией (2027/28 учебный год)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "на разные уровни образования (например, бакалавриат и магистратура"
+    },
+    "age": null,
+    "gpa": null,
+    "language": {
+      "notMeasured": true,
+      "evidence": "письменный тест по русскому языку"
+    },
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "С 1 декабря 2026 по 20 января 2027 года подай документы на конкурс Академии. Эти даты не относятся к зачислению.",
+      "evidence": "Регистрация и подача документов с 01 декабря 2026 года по 20 января 2027 года"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Пройди письменный тест по русскому языку, затем устный этап.",
+      "evidence": "1 этап - отборочный (письменный тест по русскому языку); 2 этап - заключительный (устный)."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если тебя рекомендовали, подтверди согласие: дальше Академия передаёт досье министерству. Рекомендация не заменяет официальное направление.",
+      "evidence": "В случае рекомендации к зачислению вам необходимо подтвердить свое согласие на обучение в Академии"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-01-20",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.ranepa.ru/inostrannym-abiturientam/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Presidential Academy (RANEPA)"
+    }
+  },
+  "source": {
+    "url": "https://www.ranepa.ru/inostrannym-abiturientam/",
+    "pages": [
+      {
+        "url": "https://www.ranepa.ru/inostrannym-abiturientam/",
+        "contentHash": "sha256:435309cc39caca8020a123aec7a86714505de23b746ad9d226e1412dd9b083ce"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f094640114f5379ad692caf82c6b8ebb3d35d83a7e939b62096e8f720dd9e8cc",
+    "schoolYears": "sha256:f094640114f5379ad692caf82c6b8ebb3d35d83a7e939b62096e8f720dd9e8cc",
+    "age": "sha256:f094640114f5379ad692caf82c6b8ebb3d35d83a7e939b62096e8f720dd9e8cc",
+    "gpa": "sha256:f094640114f5379ad692caf82c6b8ebb3d35d83a7e939b62096e8f720dd9e8cc"
+  }
+}

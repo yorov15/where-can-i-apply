@@ -1,0 +1,131 @@
+{
+  "id": "oxford-ellison",
+  "status": "published",
+  "name": {
+    "ru": "Оксфорд: Ellison Scholars для тех, кто хочет работать над научными проектами",
+    "orig": "Ellison Scholars Programme at Oxford"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": true,
+    "travel": true,
+    "note": {
+      "ru": "В программу входят обучение, расходы на жизнь и поддержка проектов. В помощь при первом приезде входят перелёт, виза и доступ к медицине. Не рассчитывай на оплату всех поездок. Поступление в Оксфорд отдельно."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "exceptional candidates from around the world"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "Applicants must meet the University of Oxford’s undergraduate entry requirements"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "Undergraduate Ellison Scholars work on cutting-edge EIT projects",
+      "ru": "Покажи интерес к научно-технологической задаче EIT. Участие в проектах во время учёбы входит в программу."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "at least eighteen years old by the end of their first academic year",
+      "ru": "К концу первого учебного года должно быть 18 лет. Для медицины 18 должно исполниться к началу курса."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "All candidates should apply first to the scholarship programme through the EIT website",
+      "ru": "Сначала подай на стипендию через EIT. Те, кто пройдёт отбор, отдельно подают на бакалавриат в Оксфорд."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "Applications close on Friday 31 July 2026",
+      "ru": "Приём на бакалаврскую стипендию для поступления осенью 2027 закрыли 31 июля 2026 года, до осеннего срока Оксфорда."
+    },
+    {
+      "kind": "note",
+      "field": null,
+      "evidence": "Applications for the 2027 Undergraduate Ellison Scholars programme are now closed",
+      "ru": "Форма на набор 2027 закрыта. Дата следующего набора здесь не подтверждена."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "tuition fees, programming, living and travel costs",
+      "ru": "Пакет покрывает плату за обучение, содержание и расходы на работу в программе."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "including flights, visa charges and access to healthcare",
+      "ru": "При приезде в Оксфорд предусмотрена оплата перелёта, визовых расходов и доступа к медицине. Это не обещание обратного билета или всех будущих перелётов."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": "2026-07-31",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://eit.org/education-and-scholarships/undergraduate",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Оксфорд"
+    }
+  },
+  "source": {
+    "url": "https://eit.org/education-and-scholarships/undergraduate",
+    "pages": [
+      {
+        "url": "https://eit.org/education-and-scholarships/undergraduate",
+        "contentHash": "sha256:ad07105b1f7921dfb0c581071dafda472f9fcb1035977df47f532899f82f1b94"
+      },
+      {
+        "url": "https://ellisonscholars.eit.org/undergraduate",
+        "contentHash": "sha256:a7fd3d44628d6a27f9aa9569c9a34b76e0d345f504a959e4f7d4398e7eeb7ede"
+      },
+      {
+        "url": "https://eit.org/news/the-search-is-on-applications-now-open-for-the-undergraduate-ellison-scholars-programme",
+        "contentHash": "sha256:91166065a5ed7e5e4d30a47dd9706ec3f50afe706a76fc31d73c8450b44b05f1"
+      },
+      {
+        "url": "https://eit.org/education-and-scholarships/faqs",
+        "contentHash": "sha256:8381ed65ed20ab67cf68168e293e11002ef2faf177842a425c30e0db952e5963"
+      },
+      {
+        "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships/external-scholarships",
+        "contentHash": "sha256:a69e8a78a7717f1a22d1fe887d1009dba78585bb710ac479afd4a04bf69421f1"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "any"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:84706325b93d70160cf0a34a85e43c7ba7b0dbe5ca70d278bd611676d5844552",
+    "schoolYears": "sha256:84706325b93d70160cf0a34a85e43c7ba7b0dbe5ca70d278bd611676d5844552",
+    "age": "sha256:84706325b93d70160cf0a34a85e43c7ba7b0dbe5ca70d278bd611676d5844552",
+    "gpa": "sha256:84706325b93d70160cf0a34a85e43c7ba7b0dbe5ca70d278bd611676d5844552",
+    "language": "sha256:84706325b93d70160cf0a34a85e43c7ba7b0dbe5ca70d278bd611676d5844552"
+  }
+}

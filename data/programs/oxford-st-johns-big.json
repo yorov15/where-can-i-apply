@@ -1,0 +1,97 @@
+{
+  "id": "oxford-st-johns-big",
+  "status": "published",
+  "name": {
+    "ru": "Оксфорд, St John’s: конкурс для призёров олимпиад по математическим направлениям",
+    "orig": "GTF BIG Talent Scholarship at St John’s College"
+  },
+  "hostCountry": "GB",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": null,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "В конкурсе 2026 в зависимости от достатка назначали полную или частичную помощь: университетские и колледжские сборы плюс содержание. Для следующего набора условия не подтверждены."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "fees status is classified as Overseas"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "definedBy": "institution",
+      "evidence": "offered a place for the 2026 undergraduate intake by St John"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "Mathematics and its joint degrees",
+      "ru": "В последнем конкурсе участвовали поступающие на математику или совместную программу с математикой с зарубежным тарифом и финансовой потребностью."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "evidence": "a gold, silver or bronze medal at the International Mathematical Olympiad",
+      "ru": "Нужна медаль: на IMO, IPhO или IOI подходила и бронза; на EGMO, IChO и IBO только золото или серебро. Школьной олимпиады недостаточно."
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "evidence": "offered a place for the 2026 undergraduate intake by St John",
+      "ru": "В 2026 сначала требовался оффер St John’s. Срок следующего конкурса ещё не опубликован."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "evidence": "may be partial or whole",
+      "ru": "Размер зависит от подтверждённого достатка семьи. Полный пакет возможен, но назначается не всем."
+    }
+  ],
+  "deadline": {
+    "opens": null,
+    "closes": null,
+    "recurring": null,
+    "confidence": "expected"
+  },
+  "applyUrl": "https://www.sjc.ox.ac.uk/current-students/grants-prizes-scholarships/undergraduate-support/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Оксфорд, St John’s"
+    }
+  },
+  "source": {
+    "url": "https://www.sjc.ox.ac.uk/current-students/grants-prizes-scholarships/undergraduate-support/",
+    "pages": [
+      {
+        "url": "https://www.sjc.ox.ac.uk/current-students/grants-prizes-scholarships/undergraduate-support/",
+        "contentHash": "sha256:4ca83001131d79cf827edd83002c9b1d8f9aa8024941ef4ce1ccfe6c1b547af2"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false,
+    "approvedBy": "assistant"
+  },
+  "majors": [
+    "natural"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:f998f1a4731e1c595e5e2a751523e3d0768e7c8db362a2da9685e6cea881c520",
+    "schoolYears": "sha256:f998f1a4731e1c595e5e2a751523e3d0768e7c8db362a2da9685e6cea881c520",
+    "age": "sha256:f998f1a4731e1c595e5e2a751523e3d0768e7c8db362a2da9685e6cea881c520",
+    "gpa": "sha256:f998f1a4731e1c595e5e2a751523e3d0768e7c8db362a2da9685e6cea881c520",
+    "language": "sha256:f998f1a4731e1c595e5e2a751523e3d0768e7c8db362a2da9685e6cea881c520"
+  }
+}
