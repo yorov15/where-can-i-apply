@@ -109,6 +109,10 @@ test('1.12 R/G/B: signed missing CSCA and per-part HSK are checks, not a refusal
   const recommendation=reqs.map(requirement=>({...requirement,kind:'note'}));
   const advised=setup({selected:[university],conditions:{'manual-proof':recommendation},school});
   assert.equal(advised.goals[0].role,'realistic');
+  const later = { ...reqs[0], ru:'Нужен экзамен CSCA. Результат нужно загрузить до итогового интервью; если ещё нет, достаточно подтверждения регистрации на экзамен.' };
+  const laterPlan=setup({selected:[university],conditions:{'manual-proof':[later]},school});
+  assert.doesNotMatch(laterPlan.goals[0].reason,/Подтверди отчёт CSCA/u);
+  assert.equal(laterPlan.weeks.flatMap(w=>w.tasks).find(t=>t.applicationGoalId==='manual-proof').routeId,'apply:manual-proof');
 });
 
 test('1.12 B: a signed explicit no-exam statement can resolve a blank structured rule', () => {

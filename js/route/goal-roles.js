@@ -95,10 +95,12 @@ function uncoveredExamProof(page, entries) {
   const checks = [];
   for (const { kind, field, ru } of entries ?? []) {
     if (kind !== 'must' || typeof ru !== 'string') continue;
-    if (field === 'exam' && /^(?:Обязателен|Нужен) (?:экзамен )?CSCA(?=[\s:.,]|$)/iu.test(ru.trim())) {
+    if (field === 'exam' && /^(?:Обязателен|Нужен) (?:экзамен )?CSCA(?=[\s:.,]|$)/iu.test(ru.trim())
+        && /(?:результат прикладывают к (?:онлайн-)?заявке|результат (?:нужно|нужен) (?:приложить )?(?:до|при) подач[ие])/iu.test(ru)) {
       checks.push('Подтверди отчёт CSCA по предметам программы.');
     }
-    if (field === 'language' && /^Нужен китайский HSK(?=[\s,])/iu.test(ru.trim())) {
+    if (field === 'language' && /^Нужен китайский HSK(?=[\s,])/iu.test(ru.trim())
+        && !/после (?:подачи|зачисления)/iu.test(ru)) {
       const part = ru.match(/по каждой части больше (\d{1,3}) баллов(?=[\s.,;]|$)/iu);
       if (part) checks.push(`Сверь в отчёте больше ${part[1]} баллов по каждой части HSK или условия освобождения.`);
     }
