@@ -504,29 +504,30 @@ function actionsBlock(route, handlers, statusText) {
   // Две карточки вместо россыпи кнопок: что отдать наружу и как сохранить своё.
   if (route) {
   const share = el('div', 'file-card');
-  share.append(el('h3', null, 'Отчёт и календарь'), el('p', 'journey-meta', 'Сроки — в календарь телефона, отчёт — родителю текстом или PDF.'));
+  share.append(el('h3', null, 'Лист и календарь'), el('p', 'journey-meta', 'Скачай календарь или подготовь лист для разговора о поступлении.'));
   box.append(share);
   const calendar = el('button', 'button button-quiet', 'Обновить календарь');
   calendar.type = 'button';
   calendar.addEventListener('click', () => say(handlers.onCalendar()));
   share.append(calendar);
 
-  const parent = el('button', 'button button-quiet', 'Скопировать отчёт родителю');
-  parent.type = 'button';
-  parent.addEventListener('click', async () => {
-    try { say(await handlers.onParent(route.parentReport)); } catch { say('Не получилось подготовить текст.'); }
+  const preview = el('details', 'route-more');
+  preview.dataset.parentReport = '';
+  preview.append(el('summary', null, 'Лист для родителей и учителя'));
+  preview.append(el('p', 'route-detail', 'Лист создаётся на устройстве. Проверь текст перед печатью, сохранением PDF или отправкой. Анкета, личные имена, контакты и тексты заявок в него не входят.'));
+  const sheet = el('div');
+  preview.append(sheet);
+  let loaded = false;
+  preview.addEventListener('toggle', async () => {
+    if (!preview.open || loaded) return;
+    loaded = true;
+    sheet.textContent = 'Готовлю лист…';
+    try { await handlers.onParentReport(sheet); }
+    catch {
+      loaded = false;
+      sheet.textContent = 'Лист не открылся. Закрой и открой этот раздел ещё раз.';
+    }
   });
-  share.append(parent);
-
-  const parentPrint=el('button','button button-quiet','Отчёт в PDF');
-  parentPrint.type='button';
-  parentPrint.addEventListener('click',()=>handlers.onParentPrint(route.parentReport));
-  share.append(parentPrint);
-
-  const preview=el('details','route-more');
-  preview.dataset.parentReport='';
-  preview.append(el('summary',null,'Что войдёт в отчёт'));
-  for(const line of (route.parentReport??'').split('\n')) preview.append(el('p','route-detail',line));
   share.append(preview);
 
   const print = el('button', 'button button-quiet', 'Распечатать маршрут');

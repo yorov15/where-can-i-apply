@@ -23,8 +23,6 @@ import { loadRouteState, saveRouteState, setGoals, replaceGoal, acknowledgeGoalC
 import { buildPersonalPlan } from './route/route.js';
 import { buildWeek, examForRouteStep } from './today/week-kernel.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
-import { parentReport,printParentReport } from './today/parent-report.js';
-import { planCost } from './catalog/cost.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { renderAccount, loginNote } from './account/account-view.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
@@ -735,7 +733,6 @@ function rebuildRoute() {
     pages:details.programs,conditions:details.conditions,essaySpecs:routeEssays,planner:buildPersonalPlan,
   }));
   if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
-  route.parentReport=parentReport({route,state:routeState,weekly:weeklySnapshot,cost:planCost(routeCtx.map(context=>context.program),details),today});
 }
 
 const showRouteStatus = (message) => {
@@ -1105,8 +1102,14 @@ function renderRouteView() {
       onPrint() {
         window.print();
       },
-      onParentPrint(text) {
-        try {printParentReport(text);} catch {showRouteStatus('Браузер не дал открыть печать отчёта.');}
+      async onParentReport(container) {
+        const { mountParentReport } = await import('./today/parent-report-view.js');
+        if (!container.isConnected || !route || !routeCtx) return;
+        mountParentReport(container, {
+          route, state: routeState, plan: weeklySnapshot.personalPlan, today,
+          pages: details.programs, conditions: details.conditions,
+          programs: Object.fromEntries(routeCtx.map(({ program }) => [program.id, program])),
+        });
       },
       onCalendar() {
         if (!routeCtx) return 'Срок некуда добавить.';
@@ -1125,12 +1128,6 @@ function renderRouteView() {
         } catch {
           return 'Браузер не дал скачать файл календаря.';
         }
-      },
-      onParent(text) {
-        return navigator.clipboard.writeText(text).then(
-          () => 'Скопировано. Можно вставить в мессенджер.',
-          () => 'Браузер не дал скопировать. Открой «Что войдёт в отчёт» ниже и скопируй текст оттуда или сохрани «Отчёт в PDF».',
-        );
       },
       onNeroOther() { neroProgram = ''; renderRouteView(); routeBody.querySelector('[data-nero-chat] textarea')?.focus(); },
       renderAccount() { const card = renderAccount(account, accountNote); accountNote = null; return card; },
@@ -1241,7 +1238,7 @@ function renderRouteView() {
 // раскрытие — это пропавший текст условия.
 addEventListener('beforeprint', () => {
   if(document.body.classList.contains('is-parent-print')) return;
-  for (const node of routeBody.querySelectorAll('details')) node.open = true;
+  for (const node of routeBody.querySelectorAll('details:not([data-parent-report])')) node.open = true;
 });
 
 const saved = loadProfile(localStorage);
