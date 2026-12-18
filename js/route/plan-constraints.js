@@ -50,7 +50,7 @@ export function examFallback({ step, goal, signal, page, other, exam, scopedNote
   const label = named[0].toUpperCase() + named.slice(1);
   const { options } = acceptedOptions(step, goal);
   const alternatives = [...new Set(options.filter(({ test }) => typeof test === 'string' && test !== step.target?.test)
-    .map(({ test }) => testName(test)))].filter(test => test !== named);
+    .map(({ test }) => test === 'TOEFL_IBT' ? `${testName(test)} (если результат уже есть)` : testName(test)))];
   const next = other && shortGoal(other);
   const diagnostic = examCourse(step)?.checkpoint?.source;
   const free = diagnostic ? `Пока проверяешь, возьми бесплатное упражнение: ${diagnostic.title}.`
@@ -60,7 +60,9 @@ export function examFallback({ step, goal, signal, page, other, exam, scopedNote
     late: 'По текущему расчёту результат может прийти после нужного срока. Сначала сверь дату готовности и отправки с официальным сроком.',
     closed: 'Приём на этот набор закрыт. Не отправляй заявку в закрытый набор.',
     estimated: 'По ожидаемой дате этот набор мог закончиться: сначала проверь, открыт ли приём и когда нужен результат.',
-    check: exam?.booked ? 'Дата экзамена записана. Проверь, когда выдадут результат и примет ли его программа до срока.'
+    check: step.target?.test === 'TOEFL_IBT'
+      ? 'Сверь, примет ли вуз твой результат по старой шкале и какой действующий формат подойдёт до срока.'
+      : exam?.booked ? 'Дата экзамена записана. Проверь, когда выдадут результат и примет ли его программа до срока.'
       : 'Подтверждённой записи нет. Сначала проверь ближайшую дату экзамена, срок выдачи результата и к какому дню его должен получить вуз.',
   }[signal];
   const otherPath = next ? `проверь условия активного варианта «${next}»` : 'проверь условия следующего набора; точную дату сверь, когда её объявят';

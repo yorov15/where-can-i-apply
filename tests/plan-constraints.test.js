@@ -182,3 +182,15 @@ test('F/N: two overdue mandatory results keep separate, named actions for the sa
   assert.ok(rows.some(t=>t.title.includes('SAT')));
   assert.equal(new Set(rows.map(t=>t.taskId)).size,2);
 });
+
+test('F: an accepted legacy TOEFL is an existing result, not an exam to book', () => {
+  const step = { ...exam, id:'test:toefl-legacy', target:{ test:'TOEFL_IBT', min:83 } };
+  const { route, options } = setup({ steps:[step] });
+  options.programs[0].eligibility.language.anyOf.push({ test:'TOEFL_IBT',min:83 });
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today,
+    profile:{ citizenship:'TJ', languageTests:[{ test:'TOEFL_IBT',score:80 }] } });
+  const notice = plan.warnings.find(w=>w.code==='exam-result-check');
+  assert.match(notice.text,/примет ли вуз твой результат по старой шкале.*действующий формат/u);
+  assert.doesNotMatch(notice.text,/ближайшую дату экзамена/u);
+  assert.match(notice.text,/IELTS.*TOEFL по новой шкале/u);
+});
