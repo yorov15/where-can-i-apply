@@ -20,6 +20,7 @@ import { STEP_KEY, STEP_PER_DAY, STEP_ERRORS, askStepMentor, stepUsage, stepRequ
 import { PLAN_KEY, DONE_KEY, buildEventsIcs } from './catalog/plan.js';
 import { routeCalendarEvents } from './catalog/agenda.js';
 import { loadRouteState, saveRouteState, setGoals, replaceGoal, acknowledgeGoalChange, goalChangeSummary, toggleStep, clearProgress, exportState, exportFile, profileFromFile, importState, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, toggleDismissed, hideBalance, setPlanBudget, setSchoolWeek } from './route/route-state.js';
+import { buildPersonalPlan } from './route/route.js';
 import { buildWeek, examForRouteStep } from './today/week-kernel.js';
 import { prepareCurrentWeek,reviewWeeks,setTaskDay,studyCalendarEvents } from './today/weekly.js';
 import { parentReport,printParentReport } from './today/parent-report.js';
@@ -731,7 +732,7 @@ function rebuildRoute() {
   ({route,currentStudy,weeklySnapshot}=buildWeek({
     contexts:routeCtx.map(context=>({...context,page:details.programs[context.program.id]??null})),
     profile,today,tracks:routeTracks,documents:routeDocuments,state:routeState,programs,
-    pages:details.programs,conditions:details.conditions,essaySpecs:routeEssays,
+    pages:details.programs,conditions:details.conditions,essaySpecs:routeEssays,planner:buildPersonalPlan,
   }));
   if(exportState(routeState)!==exportState(weeklySnapshot.state)){routeState=weeklySnapshot.state;persistRoute();}
   route.parentReport=parentReport({route,state:routeState,weekly:weeklySnapshot,cost:planCost(routeCtx.map(context=>context.program),details),today});

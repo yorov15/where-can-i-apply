@@ -4,7 +4,7 @@ import { examPlan } from '../exams/exam-plan.js';
 import { buildStudyPlan } from '../exams/study-plan.js';
 import { hasPreparationGoals, isStepDoneForGoal } from '../lib/goal-status.js';
 import { buildCombinedRoute } from '../route/route-combined.js';
-import { prepareCurrentWeek } from './weekly.js';
+import { prepareCurrentWeek } from './weekly-core.js';
 
 export function examForRouteStep(step, route, tracks, state, profile, today) {
   const related = route.goals.filter(goal => step.programIds.includes(goal.id) && goal.deadline.closes);
@@ -15,7 +15,7 @@ export function examForRouteStep(step, route, tracks, state, profile, today) {
   return examPlan({ step, track: tracks[step.track], state, profile, today, deadline });
 }
 
-export function buildWeek({contexts,profile,today,tracks,documents,state,programs,pages,conditions,essaySpecs}) {
+export function buildWeek({contexts,profile,today,tracks,documents,state,programs,pages,conditions,essaySpecs,planner}) {
   let route = buildCombinedRoute({contexts,profile,today,tracks,documents,state});
   const plans = Object.fromEntries(route.steps.filter(step=>tracks[step.track])
     .map(step=>[step.id,examForRouteStep(step,route,tracks,state,profile,today)]));
@@ -24,6 +24,6 @@ export function buildWeek({contexts,profile,today,tracks,documents,state,program
   const routine = hasPreparationGoals(route,state) ? route : {...route,steps:[],week:[]};
   const currentStudy = buildStudyPlan({steps:routine.steps,tracks,plans,state,today});
   const weeklySnapshot = prepareCurrentWeek(state,routine,currentStudy,today,
-    {profile,programs,documents,pages,conditions,examPlans:plans,examTracks:tracks,essaySpecs});
+    {profile,programs,documents,pages,conditions,examPlans:plans,examTracks:tracks,essaySpecs},planner);
   return {route,currentStudy,weeklySnapshot};
 }

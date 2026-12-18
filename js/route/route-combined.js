@@ -1,6 +1,6 @@
 // Общий маршрут: разделяем один экзамен только там, где есть общий
 // принимаемый вариант. TOEFL по разным шкалам не сравниваем как числа.
-import { buildRoute, weekOf } from './route.js';
+import { buildRoute, weekOf } from './route-core.js';
 import { doneStepGoals, isStepDone } from './route-state.js';
 import { taskKey } from '../lib/task-key.js';
 import { testName } from '../catalog/wording.js';
