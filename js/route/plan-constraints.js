@@ -14,19 +14,21 @@ function acceptedOptions(step, goal) {
   return { member, options: member?.options?.length ? member.options : rule?.anyOf ?? [] };
 }
 
-export function goalExamRisk(step, exam, goal, profile, today) {
+export function goalExamRisk(step, exam, goal, profile, today, conditionalCertificate = false) {
   const { member, options } = acceptedOptions(step, goal);
   const results = [...(profile?.languageTests ?? []), ...(profile?.exams ?? [])];
   // Общая цель курса может быть выше порога этой программы. Сверяем
   // сертификаты и части по правилам каждой заявки, а пробник не считаем сдачей.
   if (options.some(option => results.some(({ test, score, parts }) => {
     if (test !== option.test || !Number.isFinite(score) || !Object.hasOwn(SCORE_LIMITS, test) || scoreProblem(test, score)
-        || Number.isFinite(option.min) && score < option.min) return false;
+        || !conditionalCertificate && Number.isFinite(option.min) && score < option.min) return false;
     const minimums = Object.entries(member ? member.perPart?.[test]?.minimums ?? {} : step.target?.perPart ?? {});
     return (!option.parts || minimums.length > 0)
       && minimums.every(([part, minimum]) => Number.isFinite(parts?.[part]) && parts[part] >= minimum);
   })) || !options.length && exam?.certifiedTargetMet) return null;
-  return intakeExamRisk(goal, today, exam, step);
+  const signal = intakeExamRisk(goal, today, exam, step);
+  // Без ответов об освобождении не полагаем, что покупка или пересдача нужны.
+  return conditionalCertificate && urgentExamRisk({ signal }) ? 'check' : signal;
 }
 
 export function intakeExamRisk(goal, today, exam, step) {
@@ -45,7 +47,7 @@ export function intakeExamRisk(goal, today, exam, step) {
 
 export const examRiskName = (step) => step.target?.test ? testName(step.target.test) : 'официальный результат экзамена';
 
-export function examFallback({ step, goal, signal, page, other, exam, scopedNote }) {
+export function examFallback({ step, goal, signal, page, other, exam, scopedNote, conditionalCertificate }) {
   const named = examRiskName(step);
   const label = named[0].toUpperCase() + named.slice(1);
   const { options } = acceptedOptions(step, goal);
@@ -55,7 +57,7 @@ export function examFallback({ step, goal, signal, page, other, exam, scopedNote
   const diagnostic = examCourse(step)?.checkpoint?.source;
   const free = diagnostic ? `Пока проверяешь, возьми бесплатное упражнение: ${diagnostic.title}.`
     : 'Пока проверяешь, собери уже имеющиеся документы об учёбе.';
-  const why = {
+  const timing = {
     missed: 'Записанная дата уже прошла. Сначала проверь в кабинете, есть ли результат и примет ли его программа до срока.',
     late: 'По текущему расчёту результат может прийти после нужного срока. Сначала сверь дату готовности и отправки с официальным сроком.',
     closed: 'Приём на этот набор закрыт. Не отправляй заявку в закрытый набор.',
@@ -70,6 +72,8 @@ export function examFallback({ step, goal, signal, page, other, exam, scopedNote
     : alternatives.length ? `В условиях указаны также ${joinOr(alternatives)}. Сверь нужный результат, формат, стоимость и дату его отправки до записи.` : '';
   const closedPath = signal === 'closed' ? `Теперь ${otherPath}.` :
     `Если до срока результата не будет, ${alternativeText ? `проверь принимаемую замену. ${alternativeText} Если она не подходит, ` : ''}${otherPath}.`;
+  const why = conditionalCertificate ? (signal === 'closed' ? timing :
+    'Сначала проверь условия освобождения от сертификата. Указанные баллы — ориентиры, не обязательный минимум. Если сертификат нужен, сверь принимаемый формат, срок результата и его отправки.') : timing;
   const code = signal === 'closed' ? 'exam-closed' : ['missed','late'].includes(signal) ? 'exam-too-late' : 'exam-result-check';
   return { code, goalId: goal.id, text: `${label}: ${why} ${closedPath} ${free}`,
     url: safeHttpUrl(page?.source?.url ?? page?.applyUrl ?? step.links?.[0]?.url),

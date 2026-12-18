@@ -45,17 +45,29 @@ export function orderWeekTasks(tasks) {
 export const applicationForm = (step) => step.documentCode === 'application'
   && /^(?:Заполнить|Подготовить)\s+(?:форму заявки|анкету абитуриента|онлайн-заявку|заявление о приёме)(?=[\s.,:;]|$)/iu.test(step.title);
 
-// Вывод о позднем результате привязан к требованию конкретной цели.
-// Рекомендованный тест и экзамен после отправки заявки не делают её поздней.
-export function examRelevantBeforeFiling(step, goalId, program, conditions) {
+// Явное условие о сертификате отдельно от рекомендуемого балла.
+// Родной язык и язык обучения в анкете неизвестны, поэтому это проверка
+// освобождения, а не безусловное требование к этому ученику.
+const conditionalLanguageCertificate = (ru) => /^(?:Сертификат по английскому(?: языку)? обязателен[, ]+если(?=\s)|Если английский не родной(?=[\s,])[^.]*\sнужен сертификат(?=[\s.,;]|$))/iu.test(ru);
+
+export function filingExamRequirement(step, goalId, program, conditions) {
   const member = step.members?.find(({ programId }) => programId === goalId);
-  const field = (step.group ?? step.testGroup) === 'standard' ? 'exam' : 'language';
-  const rule = program?.eligibility?.[field];
   const group = step.group ?? step.testGroup;
+  const field = group === 'standard' ? 'exam' : 'language';
+  const rule = program?.eligibility?.[field];
+  if (step.referenceOnly || rule?.optional || rule?.noLimit) return null;
+  const languageProof = (conditions ?? []).filter(({ field: sourceField, kind, ru }) =>
+    field === 'language' && sourceField === 'language' && ['must', 'workaround'].includes(kind) && typeof ru === 'string'
+      && conditionalLanguageCertificate(ru));
   if ((conditions ?? []).some(({ test, ru }) => test?.group && (test.group === group
-    || field === 'language' && test.group === 'language') && /после (?:подачи|оплаты заявки|зачисления)/iu.test(ru))) return false;
-  if (member?.examChoice) return true;
-  if (step.referenceOnly || rule?.optional || rule?.advisory || member?.advisory) return false;
-  if (!member) return Number.isFinite(step.target?.min) && step.members == null;
-  return rule?.anyOf?.some(({ test, min }) => Number.isFinite(min) && test === step.target?.test) === true;
+    || field === 'language' && test.group === 'language') && /после (?:подачи|оплаты заявки|зачисления)/iu.test(ru))
+      || languageProof.some(({ ru }) => /после (?:подачи|оплаты заявки|зачисления)/iu.test(ru))) return null;
+  if (rule?.advisory || member?.advisory) {
+    return languageProof.length && rule?.anyOf?.some(({ test }) => test === step.target?.test)
+      ? 'certificate-if-needed' : member?.examChoice ? 'required' : null;
+  }
+  if (member?.examChoice) return 'required';
+  if (!member && Number.isFinite(step.target?.min) && step.members == null) return 'required';
+  const selected = rule?.anyOf?.find(({ test }) => test === step.target?.test);
+  return selected && (Number.isFinite(selected.min) || field === 'exam' && selected.min == null) ? 'required' : null;
 }

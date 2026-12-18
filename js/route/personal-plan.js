@@ -7,7 +7,7 @@ import { applicationActions } from '../application/application.js';
 import { evaluate } from '../catalog/verdict.js';
 import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { applicationForm, examRelevantBeforeFiling, orderWeekTasks } from './week-priority.js';
+import { applicationForm, filingExamRequirement, orderWeekTasks } from './week-priority.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
 import { schoolWindow } from './school-week.js';
 import { examFallback, examRiskName, goalExamRisk, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
@@ -236,12 +236,14 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const step of route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step))) {
     const exam = examPlans[step.id];
     for (const goal of goals) {
-      if (goal.sent || goal.profileBlocked || !isTaskForGoal(step, goal.id)
-          || !examRelevantBeforeFiling(step, goal.id, goal.program, conditions[goal.id])) continue;
-      const signal = goalExamRisk(step, exam, goal, profile, today);
+      if (goal.sent || goal.profileBlocked || !isTaskForGoal(step, goal.id)) continue;
+      const requirement = filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]);
+      if (!requirement) continue;
+      const conditionalCertificate = requirement === 'certificate-if-needed';
+      const signal = goalExamRisk(step, exam, goal, profile, today, conditionalCertificate);
       if (!signal) continue;
       if (!risks.has(goal.id)) risks.set(goal.id, []);
-      risks.get(goal.id).push({ step, exam, signal });
+      risks.get(goal.id).push({ step, exam, signal, conditionalCertificate });
     }
   }
   for (const goal of active) {

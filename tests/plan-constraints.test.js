@@ -194,3 +194,38 @@ test('F: an accepted legacy TOEFL is an existing result, not an exam to book', (
   assert.doesNotMatch(notice.text,/ближайшую дату экзамена/u);
   assert.match(notice.text,/IELTS.*TOEFL по новой шкале/u);
 });
+
+test('F: a required SAT or ACT does not need a numeric admissions threshold for a fallback', () => {
+  const step = { ...exam,id:'test:sat',title:'Сдать SAT',testGroup:'standard',target:{test:'SAT',min:null},
+    members:[{programId:'a',options:[{test:'SAT',min:null},{test:'ACT',min:null}]}] };
+  const { route, options } = setup({ steps:[step] });
+  options.programs[0].eligibility.exam = { anyOf:step.members[0].options,optional:false };
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today });
+  const warning = plan.warnings.find(w=>w.code==='exam-result-check');
+  assert.match(warning.text,/SAT.*Если до срока результата не будет.*ACT/u);
+  assert.doesNotMatch(warning.text,/балл от|минимальный балл/u);
+  assert.ok(!plan.weeks.flatMap(w=>w.tasks).some(t=>t.routeId==='apply:a'));
+  options.programs[0].eligibility.exam.optional = true;
+  const optional = buildPersonalPlan({ ...options, route, routeState:state, today });
+  assert.ok(!optional.warnings.some(w=>w.code==='exam-result-check'));
+});
+
+test('F: written language certificate requirement without waiver is separate from advised scores', () => {
+  const step = { ...exam, members:[{programId:'a',advisory:true,options:[{ test:'IELTS',min:7.5 },{ test:'DUOLINGO',min:130 }]}] };
+  const condition = { field:'language',kind:'must',ru:'Сертификат по английскому обязателен, если английский тебе не родной. Освобождают тех, кто учился в школе на английском.' };
+  const { route, options } = setup({ steps:[step], options:{ conditions:{ a:[condition] } } });
+  options.programs[0].eligibility.language = { anyOf:step.members[0].options,advisory:true };
+  const withProfile = languageTests => buildPersonalPlan({ ...options, route, routeState:state, today, profile:{
+    citizenship:'TJ', schoolCountry:'TJ', languageTests, exams:[],
+  } });
+  const missing = withProfile([]).warnings.find(w=>w.code==='exam-result-check');
+  assert.match(missing.text,/услови[яе] освобождения.*не обязательный минимум.*Если до срока результата не будет/u);
+  assert.match(missing.text,/Duolingo|DET/u);
+  assert.ok(!withProfile([{ test:'IELTS',score:6.5 }]).warnings.some(w=>w.code==='exam-result-check'));
+  options.conditions.a = [{ ...condition,ru:'Сертификат по английскому рекомендуется, но не обязателен.' }];
+  assert.ok(!withProfile([]).warnings.some(w=>w.code==='exam-result-check'));
+  options.conditions.a = [{ ...condition,ru:'Если английский не родной и ты не проучился два года в школе с преподаванием на английском, нужен сертификат вдобавок к SAT или ACT.' ,kind:'workaround' }];
+  assert.ok(withProfile([]).warnings.some(w=>w.code==='exam-result-check'));
+  options.conditions.a = [{ ...condition,ru:'Сертификат по английскому обязателен, если английский не родной. Сертификат подают после зачисления.' }];
+  assert.ok(!withProfile([]).warnings.some(w=>w.code==='exam-result-check'));
+});
