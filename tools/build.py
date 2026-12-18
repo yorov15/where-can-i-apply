@@ -446,8 +446,10 @@ def main() -> int:
     conditions_dir = root / "data" / "conditions"
     conditions_dir.mkdir(exist_ok=True)
     written = set()
+    week_conditions = {}
     for program in publishable(programs):
         entry = conditions_entry(program, root)
+        week_conditions[program["id"]] = entry
         chunk = conditions_text(entry)
         size = wire_size(chunk)
         if size > MAX_CONDITIONS_WIRE_BYTES:
@@ -467,6 +469,13 @@ def main() -> int:
     # Выдуманная дата в маршруте останавливает сборку так же, как пустая
     # цитата в условии: человек пойдёт по ней к дедлайну.
     if write_route(root, programs, date.today().isoformat()):
+        return 1
+    from tools.week_packets import write_week_packets
+    try:
+        route = json.loads((root / "data" / "route.json").read_text(encoding="utf-8"))
+        write_week_packets(root, index, details, week_conditions, route)
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        print(f"НЕДЕЛЯ: {error}")
         return 1
     # Собеседование: у каких программ оно есть и какой цитатой подтверждено.
     from tools.interview import write_interview
