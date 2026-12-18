@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { loadRouteState, setSchoolWeek, setStudyHours, setGoalStatus, exportState, importState } from '../js/route/route-state.js';
 import { buildPersonalPlan } from '../js/route/personal-plan.js';
 import { prepareCurrentWeek, setTaskDay, studyCalendarEvents } from '../js/today/weekly.js';
-import { examTimingRisk } from '../js/route/plan-constraints.js';
 
 const today = '2026-12-18';
 const start = '2026-12-14';
@@ -76,7 +75,6 @@ test('F: пропущенный IELTS ведёт к проверке резул�
   assert.equal(warning.url,page.source.url);
   assert.match(warning.freeUrl,/^https:\/\/ielts\.org\//u);
   assert.ok(!plan.weeks.flatMap(w=>w.tasks).some(t=>t.routeId==='apply:a'));
-  assert.equal(examTimingRisk(exam,{ pastBooking:true, certifiedTargetMet:true },today),null);
 });
 
 test('B: ноль не открывает платную или непроверенную подачу; известный взнос и бесплатная работа видны', () => {
@@ -97,9 +95,90 @@ test('B: ноль не открывает платную или непровер
 });
 
 test('F: завершённая заявка не становится запасным маршрутом или вновь обязательным экзаменом', () => {
-  const { route, options } = setup({ goals:[goal('a'),goal('b')],steps:[exam],options:{ examPlans:{ [exam.id]:{ tooLate:true } } } });
+  const { route, options } = setup({ goals:[goal('a'),goal('b')],steps:[exam],options:{ examPlans:{ [exam.id]:{ tooLate:true, booked:'2027-01-04', resultDate:'2027-01-06' } } } });
   const snapshot = setGoalStatus(state,'b','submitted',today);
   const plan = buildPersonalPlan({ ...options, route, routeState:snapshot, today });
   assert.ok(plan.warnings.some(w=>w.code==='exam-too-late'&&w.goalId==='a'&&!w.text.includes('Тестовый вуз b')));
   assert.ok(!plan.warnings.some(w=>w.code==='exam-too-late'&&w.goalId==='b'));
+});
+
+test('F: unbooked shared IELTS is judged per open goal; a later window cannot hide the earlier one', () => {
+  const soon = goal('a','2026-12-19');
+  const distant = goal('b','2027-02-15');
+  const step = { ...exam, programIds:['a','b'], due:'2027-02-13', dueKind:'exam-plan' };
+  const { route, options } = setup({ goals:[soon,distant], steps:[step], options:{ examPlans:{
+    [step.id]:{ waitDays:2, lastDate:'2027-02-13', hasTime:true, booked:null },
+  } } });
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today });
+  const first = plan.warnings.find(w => w.goalId==='a' && w.code==='exam-too-late');
+  const second = plan.warnings.find(w => w.goalId==='b' && w.code==='exam-result-check');
+  assert.match(first.text,/результат может прийти после нужного срока.*Если до срока результата не будет/u);
+  assert.match(second.text,/записи нет.*проверь ближайшую дату.*Если до срока результата не будет/u);
+  assert.doesNotMatch(second.text,/результат может прийти после нужного срока/u);
+  assert.match(first.freeUrl,/^https:\/\/ielts\.org\//u);
+  assert.ok(!plan.weeks.flatMap(w=>w.tasks).some(t=>t.routeId==='apply:a'));
+});
+
+test('F: a confirmed closed intake gets a next-window fallback, never a fresh application task', () => {
+  const closed = goal('a','2026-12-17');
+  closed.deadline.state = 'closed';
+  const step = { ...exam, programIds:['a','b'] };
+  const { route, options } = setup({ goals:[closed,goal('b')], steps:[step], options:{ examPlans:{
+    [step.id]:{ waitDays:2, lastDate:'2027-01-02', hasTime:true, booked:null },
+  } } });
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today });
+  const notice = plan.warnings.find(w => w.goalId==='a' && w.code==='exam-closed');
+  assert.match(notice.text,/Приём на этот набор закрыт.*Не отправляй заявку.*проверь условия следующего набора/u);
+  assert.ok(!plan.weeks.flatMap(w=>w.tasks).some(t=>t.applicationGoalId==='a' || t.checkpointKind==='exam-fallback' && t.programIds.includes('a')));
+});
+
+test('F: an estimated date does not prove intake closed or a booked result too late', () => {
+  const estimated = goal('a','2026-12-17');
+  estimated.deadline.state = 'closed';
+  estimated.deadline.confidence = 'expected';
+  const { route, options } = setup({ goals:[estimated], steps:[exam] });
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today });
+  const notice = plan.warnings.find(w => w.goalId==='a' && w.code==='exam-result-check');
+  assert.match(notice.text,/ожидаемой дате.*сначала проверь, открыт ли приём/u);
+  assert.doesNotMatch(notice.text,/Приём на этот набор закрыт/u);
+});
+
+test('F: current qualifying certificate and optional tests must not trigger a new exam', () => {
+  const step = { ...exam, programIds:['a','b'] };
+  const { route, options } = setup({ goals:[goal('a'),goal('b')], steps:[step], options:{ examPlans:{
+    [exam.id]:{ certifiedTargetMet:false, waitDays:10 },
+  } } });
+  options.programs[0].eligibility.language.anyOf[0].min = 5.5;
+  options.programs[1].eligibility.language.optional = true;
+  const profile = { citizenship:'TJ', languageTests:[{test:'IELTS',score:6}], exams:[] };
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today, profile });
+  assert.ok(!plan.warnings.some(w => w.code==='exam-result-check' || w.code==='exam-too-late'));
+});
+
+test('F: school-branch evidence can point to a scoped HSK alternative even without an HSK route step', () => {
+  const { route, options } = setup({ options:{ conditions:{
+    a:[{ field:'language',kind:'must',ru:'Учёба на китайском. Для одной специальности нужен HSK 4, для других специальностей HSK 5.' },
+      { field:'language',kind:'workaround',ru:'Если по китайскому предмету CSCA у тебя 75 баллов или больше, отчёт HSK не нужен.' }],
+  } } });
+  options.programs[0].eligibility.language = { byInstitution:true };
+  const profile = { citizenship:'TJ', languageTests:[{test:'HSK',score:3}], exams:[] };
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today, profile });
+  const notice = plan.warnings.find(w => w.goalId==='a' && w.code==='exam-result-check');
+  assert.match(notice.text,/HSK.*Если до срока результата не будет.*CSCA.*75 баллов/u);
+  assert.match(notice.text,/сверь специальность|проверь условия следующего набора/iu);
+  assert.match(notice.freeUrl,/^https:\/\//u);
+});
+
+test('F/N: two overdue mandatory results keep separate, named actions for the same goal', () => {
+  const sat = { ...exam, id:'test:sat', title:'Сдать SAT', target:{ test:'SAT', min:1300 }, testGroup:'standard' };
+  const { route, options } = setup({ steps:[exam,sat], options:{ examPlans:{
+    [exam.id]:{ booked:'2026-12-10', pastBooking:true }, [sat.id]:{ booked:'2026-12-11', pastBooking:true },
+  } } });
+  options.programs[0].eligibility.exam = { anyOf:[{ test:'SAT', min:1300 }] };
+  const plan = buildPersonalPlan({ ...options, route, routeState:state, today });
+  const rows = plan.week.tasks.filter(t=>t.checkpointKind==='exam-fallback');
+  assert.equal(rows.length,2);
+  assert.ok(rows.some(t=>t.title.includes('IELTS')));
+  assert.ok(rows.some(t=>t.title.includes('SAT')));
+  assert.equal(new Set(rows.map(t=>t.taskId)).size,2);
 });

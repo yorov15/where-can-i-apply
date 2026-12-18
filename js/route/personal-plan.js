@@ -10,7 +10,7 @@ import { safeHttpUrl } from '../lib/url.js';
 import { applicationForm, examRelevantBeforeFiling, orderWeekTasks } from './week-priority.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
 import { schoolWindow } from './school-week.js';
-import { examFallback, examTimingRisk, zeroBudgetNotice } from './plan-constraints.js';
+import { examFallback, examRiskName, goalExamRisk, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
 import { distinguishWeekTitles, documentTitle, schoolTranscriptRequest, shortGoal } from './week-task-copy.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -69,7 +69,7 @@ function identifyGoals({ route, programs, profile, today, routeState, budgetUsd,
     const fee = feeOf({ textConditions: conditions[goal.id], feeWaiver: pages[goal.id]?.feeWaiver });
     const blocked = goal.deadline.state === 'closed' || Boolean(goal.deadline.closes && goal.deadline.closes < today) || block;
     return { ...goal, program, index, status, sent, blocked, verdict, fee,
-      budget: budgetUsd != null && !fee && program?.feeFree === true ? 'free' : feeStatus(fee, budgetUsd), role: null,
+      profileBlocked: Boolean(block), budget: budgetUsd != null && !fee && program?.feeFree === true ? 'free' : feeStatus(fee, budgetUsd), role: null,
       reason: sent ? 'Заявка уже отправлена.' : blocked ? 'На этот цикл не планируем подачу. Сверь причину в карточке программы.' : '' };
   });
   const active = goals.filter((goal) => !goal.sent && !goal.blocked);
@@ -235,16 +235,27 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   const risks = new Map();
   for (const step of route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step))) {
     const exam = examPlans[step.id];
-    const signal = examTimingRisk(step, exam, today);
-    if (!signal) continue;
-    for (const goal of active) {
-      if (!isTaskForGoal(step, goal.id) || !examRelevantBeforeFiling(step, goal.id, goal.program, conditions[goal.id])) continue;
-      if (signal === 'late' && exam?.resultDate && goal.deadline.closes && exam.resultDate <= goal.deadline.closes) continue;
+    for (const goal of goals) {
+      if (goal.sent || goal.profileBlocked || !isTaskForGoal(step, goal.id)
+          || !examRelevantBeforeFiling(step, goal.id, goal.program, conditions[goal.id])) continue;
+      const signal = goalExamRisk(step, exam, goal, profile, today);
+      if (!signal) continue;
       if (!risks.has(goal.id)) risks.set(goal.id, []);
-      risks.get(goal.id).push({ step, signal });
+      risks.get(goal.id).push({ step, exam, signal });
     }
   }
-  const lateTest = new Set(risks.keys());
+  for (const goal of active) {
+    // Условия могут описывать ветку HSK в тексте без общего порога в
+    // анкете. Сохраняем проверенную оговорку, не подменяя её новым баллом.
+    const notice = warnings.find(w => w.goalId === goal.id && w.scopedHsk && w.checkBeforeFiling);
+    const scopedNote = notice?.notes.find(line => /CSCA/u.test(line) && /(?:освобожд|не нужен|не требуют|не пода)/iu.test(line));
+    if (scopedNote && !(risks.get(goal.id) ?? []).some(({ step }) => step.target?.test === 'HSK')) {
+      const previous = risks.get(goal.id) ?? [];
+      risks.set(goal.id, [...previous, { step: { id: 'scoped-hsk', track: 'hsk', target: { test: 'HSK' } },
+        signal: intakeExamRisk(goal, today), scopedNote }]);
+    }
+  }
+  const lateTest = new Set([...risks].filter(([, items]) => items.some(urgentExamRisk)).map(([id]) => id));
 
   const choiceTasks = new Map();
   const examNeeded = new Set();
@@ -297,13 +308,13 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         decisionHints.set(goal.id, notice);
       }
     }
-    if (goal.blocked && !goal.sent) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
+    if (goal.blocked && !goal.sent && !risks.has(goal.id)) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
     for (const risk of risks.get(goal.id) ?? []) {
       const other = active.find(candidate => candidate.id !== goal.id && candidate.role === 'backup' && !lateTest.has(candidate.id)
         && (budgetUsd !== 0 || candidate.budget === 'free'));
       const notice = examFallback({ ...risk, goal, page: pages[goal.id], other });
       warnings.push(notice);
-      nextActions.push({ goal, risk, notice });
+      if (!goal.blocked && urgentExamRisk(risk)) nextActions.push({ goal, risk, notice });
       const previous = decisionHints.get(goal.id);
       if (!previous) decisionHints.set(goal.id, notice);
     }
@@ -348,7 +359,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const name = shortGoal(goal);
     const due = closes ? pickEarlier(closes, current.end) : current.end;
     addTask(current, { taskId: `plan:${current.key}:fallback:${goal.id}:${risk.step.id}`, kind: 'verify',
-      title: `Проверь, успеет ли результат: ${name}`, checkpointKind: 'exam-fallback', priorityDate: closes,
+      title: `Проверь срок результата ${examRiskName(risk.step)}: ${name}`, checkpointKind: 'exam-fallback', priorityDate: closes,
       minutes: 15, done: false, programIds: [goal.id], plannedBy: due, url: notice.url, hint: notice.text }, old, due);
   }
 
@@ -448,7 +459,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const examInfo = exam ?? { test: step.target?.test, target: step.target?.min ?? step.target?.recommendedMin,
       current: certificate?.score, recommended: step.target?.min == null && step.target?.recommendedMin != null };
     const progress = library && kind === 'exam' ? learningContext(library, examInfo) : '';
-    const late = examTimingRisk(step, exam, today);
+    const late = goalIds.some(id => risks.get(id)?.some(risk => risk.step.id === step.id && urgentExamRisk(risk)));
     const noPay = budgetUsd === 0 ? ' Не записывайся и не оплачивай, пока не проверишь цену и освобождение.' : '';
     const hint = kind === 'exam' ? [exam?.certifiedTargetMet ? '' : progress, exam?.certifiedTargetMet
       ? 'Указанный сертификат достигает записанного порога. Повторять тест по этому порогу не нужно; проверь допустимую дату, способ отправки и полный список условий.'
@@ -566,7 +577,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     week.tasks = orderWeekTasks(week.tasks);
   }
   const allTasks = weeks.flatMap((week) => week.tasks.map((task) => ({ ...task, weekEnd: week.end })));
-  const plannedGoals = goals.map(({ program, fee, verdict, index, ...goal }) => ({ ...goal, checkpoint: checkpoint(goal, allTasks, today) }));
+  const plannedGoals = goals.map(({ program, fee, verdict, index, profileBlocked, ...goal }) => ({ ...goal, checkpoint: checkpoint(goal, allTasks, today) }));
   for (const course of courses.values()) {
     const next = allTasks.find((task) => !task.done && task.courseId === course.id);
     course.checkpointId = next?.taskId ?? null;

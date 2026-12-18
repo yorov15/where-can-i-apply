@@ -419,7 +419,24 @@ function renderPlan(root, props) {
     (personal ? main : more).append(week);
   }
   if (personal) {
+    const examNotices = personal.warnings.filter(({ code }) => ['exam-result-check', 'exam-too-late', 'exam-closed'].includes(code));
+    if (examNotices.length) {
+      const box = el('section', 'route-week');
+      box.dataset.examFallback = '';
+      box.append(el('h3', 'route-phase-title', 'Если результат не успеет'));
+      for (const notice of examNotices) {
+        const title = personal.goals.find(({ id }) => id === notice.goalId)?.name.split(' — ')[0];
+        const row = el('div', 'route-week-item');
+        if (title) row.append(el('p', 'route-step-title', title));
+        row.append(el('p', 'route-detail', notice.text));
+        if (notice.url) row.append(link('Сверить официальные условия', notice.url));
+        if (notice.freeUrl) row.append(' ', link(notice.freeLabel, notice.freeUrl));
+        box.append(row);
+      }
+      main.append(box);
+    }
     for (const warning of personal.warnings) {
+      if (examNotices.includes(warning)) continue;
       if (warning.code === 'language-readiness' || warning.code === 'school-exam-week' || warning.code === 'application-capacity' && warning.actionDue && warning.actionDue <= personal.week.end) continue;
       const name = personal.goals.find((goal) => goal.id === warning.goalId)?.name.split(' — ')[0];
       const row = el('p', 'route-warn', name ? `${name}: ${warning.text}` : warning.text);
