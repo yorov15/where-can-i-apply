@@ -1,0 +1,106 @@
+{
+  "id": "josai-s-merit",
+  "name": {
+    "ru": "Josai University: полное освобождение S",
+    "orig": "Josai University — S Merit Scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Уровень S снимает всю плату за обучение. Первые два года без пересмотра, на фармации первые три. При соблюдении условий продлевается до четырёх лет, на шестилетней фармации до шести."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "外国人留学生(「留学」の在留資格を有する者)"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "3月31日までに卒業証明書（原本に限る）を提出してください。"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "S снимает всю плату за обучение, A только половину. Для дальнейшего продления действуют академические требования.",
+      "evidence": "途中審査なしで２年間受給できます。（薬学科は３年間） 3年次（薬学科は４年次）以降も継続できる！ ⇒ 一定の基準を満たした場合、最長で4年間（薬学科は6年間）継続することができます。"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Иностранный студент участвует через общий конкурс и подаёт дополнительные документы, включая оригинал японской справки о регистрации с гражданством и статусом. Для подачи без проживания в Японии этот маршрут не подтверждён.",
+      "evidence": "在留資格と国籍が記載された住民票（原本持参）"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "На последнем конкурсе A 2027 документы отправляют с 4 по 18 января (по почтовому штемпелю); экзамен в Японии 2 или 3 февраля.",
+      "evidence": "2027年1月4日(月) ～1月18日(月) 2月2日(火) 2月3日(水) 2月6日（土） 2月22日(月) 出願書類の受付は郵送のみ、締切日消印有効です。"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-01",
+    "closes": "2027-01-18",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://admission.josai.ac.jp/examination/year-examination/tokutaisei/",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Josai University"
+    }
+  },
+  "majors": [
+    "business",
+    "social",
+    "natural",
+    "medicine"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:698df5164ea5e0f85fd3cceb2e68d3fb62b49658aa60f4a98f07941015d815fd",
+    "schoolYears": "sha256:698df5164ea5e0f85fd3cceb2e68d3fb62b49658aa60f4a98f07941015d815fd",
+    "age": "sha256:698df5164ea5e0f85fd3cceb2e68d3fb62b49658aa60f4a98f07941015d815fd",
+    "gpa": "sha256:698df5164ea5e0f85fd3cceb2e68d3fb62b49658aa60f4a98f07941015d815fd",
+    "language": "sha256:698df5164ea5e0f85fd3cceb2e68d3fb62b49658aa60f4a98f07941015d815fd"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://admission.josai.ac.jp/examination/year-examination/tokutaisei/",
+    "pages": [
+      {
+        "url": "https://admission.josai.ac.jp/examination/year-examination/tokutaisei/",
+        "contentHash": "sha256:469f8400dc9af905061f8dadf3bfd8f1d59d617333016fbd115dab8410e26350"
+      },
+      {
+        "url": "https://admission.josai.ac.jp/examination/year-examination/ryugakusei2027/",
+        "contentHash": "sha256:ec115a7d07d1cbdfe72125d64914707cd58edbe8cafb73690614b9a4684a74a2"
+      },
+      {
+        "url": "https://admission.josai.ac.jp/examination/application/",
+        "contentHash": "sha256:44e77b025face9883ee6847d5b1d40f4d2d24a1df2194f028fd72bf143fd572e"
+      },
+      {
+        "url": "https://admission.josai.ac.jp/examination/schedule/anittei2027/",
+        "contentHash": "sha256:6bb4ce74eb3cfaa28a9d4d33b669d2b2c7d7d816854ee4173b7daa8384083c83"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}

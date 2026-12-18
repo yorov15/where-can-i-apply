@@ -1,0 +1,113 @@
+{
+  "id": "jiu-s-full-tuition",
+  "name": {
+    "ru": "Josai International: полное освобождение S",
+    "orig": "Josai International University — S Merit Scholarship"
+  },
+  "hostCountry": "JP",
+  "kind": "university",
+  "level": "bachelor",
+  "coverage": {
+    "tuition": true,
+    "living": null,
+    "travel": null,
+    "note": {
+      "ru": "Уровень S снимает всю плату за обучение до четырёх лет. Вуз ежегодно пересматривает право на льготу. Более низкий уровень A снимает только половину; сборы и проживание не покрыты."
+    }
+  },
+  "eligibility": {
+    "citizenship": {
+      "notMeasured": true,
+      "evidence": "外国籍の方は、「特別選抜（外国人留学生）」のほか、各入学者選抜の出願資格・出願要件を満たしている場合、 総合型選抜・一般選抜・大学入学共通テスト利用"
+    },
+    "schoolCountry": null,
+    "schoolYears": null,
+    "graduationYear": {
+      "notMeasured": true,
+      "evidence": "高等学校または中等教育学校を卒業した者および2027年3月卒業見込みの者"
+    },
+    "age": null,
+    "gpa": null,
+    "language": null,
+    "exam": null
+  },
+  "textConditions": [
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "На S отбирают лучших среди набравших не меньше 80% по трём предметам. Четыре года покрытия не означают оплату всей шестилетней программы.",
+      "evidence": "S特待生については授業料を最大4年間、全額免除します。A特待生については授業料を最大4年間、半額免除します。在学中は、毎年度、特待生としての資格継続の審査があります。"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "Кандидатов с иностранным гражданством допускают на общий конкурс при соблюдении его условий. Для S выбери стипендиальный конкурс A, а не отдельный конкурс для иностранцев.",
+      "evidence": "外国籍の方は、「特別選抜（外国人留学生）」のほか、各入学者選抜の出願資格・出願要件を満たしている場合、 総合型選抜・一般選抜・大学入学共通テスト利用"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для общего отбора A регистрация до 19 января; документы принимают с 7 по 20 января 2027, экзамен 1 февраля.",
+      "evidence": "一般選抜 A日程 インターネット出願登録可能期間 2026年12月18日(金)～2027年1月19日(火) 出願期間(書類提出期間) 2027年1月7日(木)～1月20日(水) 試験日 2027年2月1日(月)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В руководстве по конкурсу A от иностранцев требуют японскую справку о регистрации. Из-за рубежа сначала уточни в приёмной комиссии, доступен ли именно этот конкурс; порядок без регистрации не подтверждён.",
+      "evidence": "外国籍の場合 住民票"
+    }
+  ],
+  "deadline": {
+    "opens": "2026-12-18",
+    "closes": "2027-01-20",
+    "recurring": null,
+    "confidence": "confirmed"
+  },
+  "applyUrl": "https://www.jiu.ac.jp/eng/yoko/examination02",
+  "coversInstitutions": {
+    "kind": "list",
+    "approxCount": 1,
+    "note": {
+      "ru": "Josai International University"
+    }
+  },
+  "majors": [
+    "humanities",
+    "social",
+    "business",
+    "arts",
+    "cs"
+  ],
+  "leftEmpty": {
+    "schoolCountry": "sha256:3e2a73aa336c973bc1cf6fa5fcdbe8332060426db13c5d91a739d0f640f06e98",
+    "schoolYears": "sha256:3e2a73aa336c973bc1cf6fa5fcdbe8332060426db13c5d91a739d0f640f06e98",
+    "age": "sha256:3e2a73aa336c973bc1cf6fa5fcdbe8332060426db13c5d91a739d0f640f06e98",
+    "gpa": "sha256:3e2a73aa336c973bc1cf6fa5fcdbe8332060426db13c5d91a739d0f640f06e98",
+    "language": "sha256:3e2a73aa336c973bc1cf6fa5fcdbe8332060426db13c5d91a739d0f640f06e98"
+  },
+  "source": {
+    "approvedBy": "assistant",
+    "url": "https://www.jiu.ac.jp/eng/yoko/examination02",
+    "pages": [
+      {
+        "url": "https://www.jiu.ac.jp/eng/yoko/examination02",
+        "contentHash": "sha256:809ef9b6f64aa3f1f58f992962811dd052cca33e56737efe2971353bfef8b51b"
+      },
+      {
+        "url": "https://www.jiu.ac.jp/kor/admissions/detail/id=17390",
+        "contentHash": "sha256:57a1b4674aeb308e02d0e2053b4a04146910e4e57c35f3533d25b7f7dec9053d"
+      },
+      {
+        "url": "https://www.jiu.ac.jp/entrance-exam/detail/id=21012",
+        "contentHash": "sha256:561e11ca47c9475692061d97d199a43b5469d2d6f8947013e0225bc6e683b832"
+      },
+      {
+        "url": "https://www.jiu.ac.jp/files/user/admissions/pdf/0605_2027%E5%B9%B4%E5%BA%A6%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85.pdf",
+        "contentHash": "sha256:f7cedd5308d230bbdc2dfbf6619aeb4366bd9c221194c6127e9ee8c48555588d"
+      }
+    ],
+    "lastVerified": "2026-12-18",
+    "humanChecked": false
+  },
+  "status": "published"
+}
