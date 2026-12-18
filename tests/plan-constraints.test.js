@@ -90,7 +90,7 @@ test('B: ноль не открывает платную или непровер
   assert.match(byGoal('b').text,/Цена подачи не подтверждена.*собери копии/u);
   assert.match(byGoal('c').text,/Подача без взноса.*не означает бесплатные экзамены/u);
   const tasks = plan.weeks.flatMap(week=>week.tasks);
-  assert.ok(tasks.filter(t=>['a','b'].includes(t.applicationGoalId)).every(t=>!t.routeId && /Сверь, получится/u.test(t.title)));
+  assert.ok(tasks.filter(t=>['a','b'].includes(t.applicationGoalId)).every(t=>!t.routeId && /Проверь, всё ли готово/u.test(t.title)));
   assert.equal(tasks.find(t=>t.applicationGoalId==='c').routeId,'apply:c');
 });
 

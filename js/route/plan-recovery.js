@@ -24,7 +24,7 @@ function goalDecision(goal, tasks, warnings, today) {
   if (goal.sent) return decide('sent', goal.reason || 'Заявка уже отправлена. Не готовь её повторно.');
   if (closed && deadline.confidence === 'confirmed') return decide('closed', 'Этот набор закрыт. Не трать время на его заявку; проверь следующий набор или запас.');
   if (goal.profileBlocked) return decide('drop', goal.reason || 'Подтверждённое условие допуска не выполнено. Сверь его в карточке программы.');
-  if (closed) return decide('verify', 'Ожидаемая дата прошла. Проверь официальный срок, прежде чем готовить заявку.');
+  if (closed) return decide('verify', 'Примерный срок прошёл. Точной даты в Nerio нет. Проверь новый срок на сайте программы.');
   if (!deadline.closes || deadline.confidence !== 'confirmed') return decide('verify', 'Точный срок не подтверждён. Сначала найди дату этого набора у программы.');
   const blocker = warnings.find(warning => (warning.goalId === goal.id || warning.goalIds?.includes(goal.id))
     && ['application-capacity', 'preparation-capacity', 'essay-capacity', 'preparation-deadline-passed',

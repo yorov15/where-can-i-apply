@@ -72,7 +72,7 @@ test('апостиль с недостаточным запасом: срок п
   assert.ok(plan.warnings.some(w => w.code === 'document-buffer' && w.actionDue === closes));
   const app = tasks.find(task => task.applicationGoalId === 'fixture');
   assert.equal(app.actionDue, closes);
-  assert.match(app.title, /Сверь, получится ли/u);
+  assert.match(app.title, /Проверь, всё ли готово/u);
   assert.equal(app.routeId, undefined);
 });
 

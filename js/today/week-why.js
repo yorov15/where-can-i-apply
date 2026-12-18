@@ -1,7 +1,7 @@
 // Объяснение читает только уже построенную неделю. Оно не пересчитывает
 // приоритеты, не сохраняется и никуда не отправляется. Код и поля основания
 // нужны для проверки текста на том же снимке плана, из которого он получен.
-import { formatDate, formatDue } from '../lib/format.js';
+import { formatDate, formatDue, filingLabel } from '../lib/format.js';
 import { isSent, isTaskForGoal, needsTaskForGoal, statusOf } from '../lib/goal-status.js';
 import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
 import { testName } from '../catalog/wording.js';
@@ -17,14 +17,14 @@ const shortScore = value => String(value).replace('.', ',');
 
 const COURSE_KIND = new Set(['essay', 'recommendation', 'interview', 'interview-track', 'documents', 'exam', 'fees', 'inquiry']);
 const TYPE_REASON = {
-  essay: 'К этой заявке в плане есть работа над эссе.',
-  recommendation: 'К этой заявке в плане есть шаг по рекомендации.',
+  essay: 'Пиши по вопросу из действующей формы и используй свой опыт.',
+  recommendation: 'Уточни, кто должен написать письмо и как его отправить.',
   interview: 'Это репетиция для выбранной программы, а не назначенное собеседование.',
   'interview-track': 'В плане ещё не выбран вариант подачи; сначала уточни формат.',
-  documents: 'Этот документ стоит в плане подготовки заявки.',
-  exam: 'Это шаг подготовки к экзамену для выбранной программы.',
-  fees: 'Перед расходами в плане есть проверка взноса.',
-  inquiry: 'В плане этой программы есть условие, которое ещё нужно сверить.',
+  documents: 'Проверь, кто выдаёт документ и принимает ли вуз твою версию.',
+  exam: 'Проверь, какой экзамен принимает программа и когда нужен результат.',
+  fees: 'До оплаты проверь сумму и право на освобождение.',
+  inquiry: 'Если ответа нет в условиях программы, уточни у приёмной комиссии.',
 };
 
 function examContext(task, step, ids, study) {
@@ -68,6 +68,27 @@ function examResult(task, current, profile, routeState, today) {
       { ...basis, courseId: task.courseId, ...(part ? { part: task.part } : {}) });
   }
   return null;
+}
+
+// Факты показываем только из текущего маршрута. Если условие длинное,
+// оставляем короткую подсказку и ссылку, а не обрываем «если» или «или».
+function routeActionReason(step) {
+  const source = step.conditionText ?? step.sourceTitle ?? '';
+  if (step.kind === 'inquiry' && /^Уточнить у приёмной комиссии, принимают ли 11-летнюю школу/u.test(source))
+    return 'В данных программы нет ответа, подойдёт ли твой аттестат после 11 лет школы.';
+  if (step.kind === 'fee') return 'До оплаты проверь сумму и право на освобождение от взноса.';
+  if (step.kind === 'document') {
+    if (source.startsWith('Запросить список документов на странице приёма')) return 'В Nerio нет полного списка документов. Проверь его на странице приёма.';
+    const normal = source.replace(/\s+/gu, ' ').trim();
+    if (normal && normal.length <= 145 && !/https?:|%|undefined|null|nan/iu.test(normal)
+      && !/^(?:Подготовить|Сверить|Проверить|Запросить|Получить|Загрузить)\s/u.test(normal))
+      return `В списке программы: ${normal.replace(/[.!?]+$/u, '')}.`;
+    return 'На странице программы проверь, какой вариант документа примут и как его отправить.';
+  }
+  if (step.kind === 'test') return 'Проверь у программы, какой результат подходит, сколько он действует и как его отправить.';
+  if (step.kind === 'inquiry') return 'Если ответа нет в условиях, уточни у приёмной комиссии до подачи.';
+  if (step.kind === 'apply') return 'Проверь обязательные материалы и официальный способ подачи.';
+  return 'Сверь это условие в карточке программы. Если ответа там нет, открой её сайт.';
 }
 
 function priorTask(task, routeState, week) {
@@ -123,7 +144,7 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
       { goalId: related[0].id, field: 'filingMode' });
   }
   const previous = priorTask(task, routeState, week);
-  if (previous) return result('previous-done', 'Предыдущая подготовка отмечена в плане; это следующий шаг.', { previousTaskIds: previous });
+  if (previous) return result('previous-done', 'Ты отметил предыдущее дело. Теперь можно перейти к этому.', { previousTaskIds: previous });
   const exam = ['exam', 'mock', 'practice', 'review', 'lesson'].includes(kind) || step?.kind === 'test'
     ? examResult(task, examContext(task, step, ids, study), profile, routeState, today) : null;
   // Конкретный прогресс или запись ученика важнее общей привязки к курсу.
@@ -136,7 +157,7 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
   if (due && ['apply', 'exam-choice', 'exam-fallback', 'documents', 'recommendation', 'essay', 'inquiry', 'fees', 'exam'].includes(kind)) {
     const { closes, clock } = due.deadline;
     const name = label(due.name);
-    return result('filing-deadline', `На этой неделе срок подачи${name ? ` в «${name}»` : ''}: ${formatDue(closes, clock)}.`,
+    return result('filing-deadline', `На этой неделе ${filingLabel(due.id).toLowerCase()}${name ? ` · «${name}»` : ''}: ${formatDue(closes, clock)}.`,
       { goalId: due.id, field: 'deadline.closes', day: closes, ...(clock ? { clock } : {}) });
   }
   if (exam) return exam;
@@ -155,7 +176,7 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
       { goalId: related[0].id, field: 'checkpointKind' });
   }
   if (kind === 'fees' && related.length) {
-    return result('fee-check', 'Перед оплатой план предлагает сверить взнос и условия освобождения для этой заявки.',
+    return result('fee-check', 'До оплаты проверь взнос и право на освобождение.',
       { goalId: related[0].id, field: 'checkpointKind' });
   }
   if (kind === 'apply' && unknown) {
@@ -164,9 +185,7 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
   }
   const member = related.find(goal => step && needsTaskForGoal(step, goal.id));
   if (member) {
-    const name = label(member.name);
-    return result('route-action', name ? `Это ещё не отмеченный шаг подготовки для «${name}».` : 'Этот шаг подготовки ещё не отмечен.',
-      { stepId: step.id, goalId: member.id });
+    return result('route-action', routeActionReason(step), { stepId: step.id, goalId: member.id });
   }
   if (task.kind === 'portfolio' && routeState?.portfolio?.experiences?.some(item => item.id === task.experienceId
     && item.workPlan?.steps?.some(row => row.id === task.workStepId && !row.done))) {
@@ -186,10 +205,10 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
 
 const queueNotes = {
   prerequisite: 'Это дело после шага, без которого дальше не пройти.',
-  'helps-deadline': 'Это дело идёт раньше, чтобы успеть с зависимым шагом к сроку.',
+  'helps-deadline': 'Сделай это раньше, чтобы успеть со следующим делом.',
   'fixed-date': 'Очередь учитывает точные даты прежде расчётных.',
   'helps-plan': 'Это дело идёт раньше следующего шага с расчётной датой.',
-  'planned-date': 'В очереди стоит по расчётной дате подготовки.',
+  'planned-date': 'Это ориентир плана, не срок вуза.',
   'chosen-day': 'При равных сроках очередь учитывает выбранный день.',
   'week-order': 'Без срочной даты действует порядок плана подготовки.',
 };

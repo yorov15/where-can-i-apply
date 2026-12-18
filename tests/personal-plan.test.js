@@ -57,7 +57,7 @@ test('advisory date and an exam that cannot report in time give a verification c
     target: { test: 'IELTS', min: 7 } })], examPlans: { 'test:ielts': { tooLate: true } } });
   const applications = plan.weeks.flatMap((week) => week.tasks).filter((task) => task.checkpointKind === 'apply');
   assert.equal(applications.length, 2);
-  assert.ok(applications.every((task) => !task.routeId && task.title.startsWith('Сверь')));
+  assert.ok(applications.every((task) => !task.routeId && task.title.startsWith('Проверь, всё ли готово для подачи')));
   assert.equal(applications.find((task) => task.applicationGoalId === 'one').officialDue, false);
   assert.equal(applications.find((task) => task.applicationGoalId === 'two').officialDue, true);
   assert.ok(plan.courses.some(({ kind, resourceUrl }) => kind === 'exam' && resourceUrl.startsWith('https://ielts.org/')));

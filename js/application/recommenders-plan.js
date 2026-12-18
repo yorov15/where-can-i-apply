@@ -171,15 +171,20 @@ export function recommendationCourse(conditions, state, goalId) {
   const enough = found.count && found.count.mod !== 'upTo'
     && people.filter(({ status }) => status === 'sent').length >= found.count.n;
   const requirement = found.items.find(({ need }) => need === found.need)?.ru;
-  const choose = found.need === 'required' ? 'Выбери рекомендателя и попроси письмо'
-    : 'Реши, нужна ли тебе рекомендация';
+  const needsTeacher = found.items.some(({ need, ru, evidence }) => need === 'required'
+    && /учител[ьяеяию]|школьн\p{L}* консультант/iu.test(ru)
+    && /\bteacher|school counsel/iu.test(evidence));
+  const teacherOnly = needsTeacher && !/консультант|работодател|директор|организац|и\/или|либо/iu.test(requirement ?? '')
+    && !/\bor\b/iu.test(found.items.find(({ ru }) => ru === requirement)?.evidence ?? '');
+  const choose = found.need === 'required' ? teacherOnly ? 'Попроси учителя написать рекомендацию' : 'Попроси письмо заранее'
+    : found.need === 'optional' ? 'Реши, хочешь ли добавить письмо' : 'Проверь, нужно ли тебе письмо';
   const modules = [
     { id: 'ask', title: choose, minutes: 15, skip: anyAsked || enough,
-      hint: `${requirement} Если программа оставляет выбор, попроси человека, который видел твою работу и сможет привести пример.` },
-    { id: 'brief', title: 'Передай учителю памятку для рекомендации', minutes: 20, skip: enough,
-      hint: 'Если письмо нужно тебе, передай ссылку на программу, срок и способ отправки, два конкретных примера твоей работы. Не пиши письмо от имени учителя.' },
+      hint: `${requirement} На сайте программы проверь, кто должен написать письмо. Если можно выбрать, попроси человека, который видел твою работу.` },
+    { id: 'brief', title: teacherOnly ? 'Передай учителю памятку' : 'Передай автору письма памятку', minutes: 20, skip: enough,
+      hint: 'Передай ссылку на программу, срок, способ отправки и два примера твоей работы. Не пиши письмо от имени другого человека.' },
     { id: 'status', title: 'Проверь, дошла ли рекомендация', minutes: 10, skip: enough,
-      hint: 'Если ты просил письмо, сверь отправку в кабинете или у рекомендателя. Если ответа нет, напомни один раз и проверь, можно ли попросить другого человека.' },
+      hint: 'Если ты просил письмо, проверь кабинет или спроси автора. Если ответа нет, напомни один раз и проверь, можно ли обратиться к другому человеку.' },
   ];
   const timing = (conditions ?? []).find(({ kind, ru, recommendationEvidence }) => kind === 'steps'
     && typeof ru === 'string' && /срок[^.]*рекомендац/iu.test(ru) && recommendationEvidence)?.ru;

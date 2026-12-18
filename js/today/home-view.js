@@ -167,7 +167,7 @@ function renderChoose(root, props) {
     ? `По условиям подходишь к ${view.yes} ${plural(view.yes, 'программе', 'программам', 'программам')}`
     : 'Пока нет программ, где всё сходится';
   if (!view.yes && view.check) box.append(el('p', null, 'В каталоге видно, где осталось доделать одно-два дела.'));
-  if (view.yes) box.append(el('p', null, 'Приём у них ещё не закрыт. Выбери одну-две, и план появится здесь.'));
+  if (view.yes) box.append(el('p', null, 'Это число по всему каталогу, не только по выбранным странам. Выбери одну-две программы, чтобы получить план.'));
   if (view.likely) box.append(el('p', 'home-note', `Ещё ${view.likely} ${plural(view.likely, 'программа', 'программы', 'программ')}: похоже, подходишь, но точных чисел ${plural(view.likely, 'она не называет', 'они не называют', 'они не называют')}.`));
   box.append(button(view.yes ? 'Выбрать программу' : 'Посмотреть программы', handlers.onChooseGoals));
   const parts = [head(title), box];
@@ -278,7 +278,7 @@ function checkpoints(plan, props) {
   if (!plan.goals.length) return null;
   const box = el('section', 'home-block');
   box.dataset.planCheckpoints = '';
-  box.append(el('h3', null, 'Ближайшая контрольная по каждой цели'));
+  box.append(el('h3', null, 'Следующий шаг по каждой программе'));
   const rows = el('ul', 'route-gaps');
   const byId = new Map(plan.weeks.flatMap((week) => week.tasks).map((task) => [task.taskId, task]));
   for (const goal of plan.goals) {

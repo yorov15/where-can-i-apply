@@ -2,7 +2,7 @@
 // и ближайшие даты. Собирает их home-view.js. Ничего не считается заново: данные приходят из движка
 // маршрута (route.js), недельного плана (weekly.js) и плана экзамена
 // (exam-plan.js). Здесь только выбор того, что показать первым.
-import { formatDate, formatDue, plural, daysBetween, displayTitle, planStepTitle } from '../lib/format.js';
+import { formatDate, formatDue, filingLabel, plural, daysBetween, displayTitle, planStepTitle } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { GOAL_STATUSES, statusOf, isSent, isTask, needsTaskForGoal, goalProgress, progressLine, planTaskLabel } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/outcome-view.js';
@@ -156,7 +156,7 @@ export function checkpointDateText(goal, task, today) {
   if (!point?.date) return null;
   if (point.privateDue) return privateDueText(point.date, today, task?.done, point.kind);
   const official = !point.estimated && goal.deadline?.confidence === 'confirmed' && point.date === goal.deadline?.closes;
-  const label = official ? 'Срок подачи' : task?.day === point.date ? 'Выбранный день' : 'Ориентир';
+  const label = official ? filingLabel(goal.id) : task?.day === point.date ? 'Выбранный день' : 'Ориентир';
   return `${label}: ${formatDue(point.date, official ? goal.deadline.clock : null)}`;
 }
 
@@ -195,8 +195,14 @@ export function nowCard(model, props) {
       card.append(el('p',null,'Для этой работы пока нет дел в плане недели. Результаты сохранены; открой работу, чтобы посмотреть её шаги.'));
       const open=el('button','button','Открыть мою работу');open.type='button';open.addEventListener('click',()=>handlers.onOpenPortfolio(props.todayFocus));card.append(open);return card;
     }
-    card.append(el('p', 'route-detail', 'Дела на эту неделю закончились.'));
-    card.append(el('p', null, week?.tasks.length ? 'Всё из плана недели сделано.' : 'Дел на эту неделю пока нет. Добавь программы в «Мой план».'));
+    const selected = props.route?.goals ?? [];
+    const pending = selected.filter(({ id }) => !isSent(statusOf(routeState, id).status));
+    const closed = pending.length && pending.every(({ deadline }) => deadline?.confidence === 'confirmed'
+      && (deadline.state === 'closed' || Boolean(deadline.closes && deadline.closes < props.today)));
+    card.append(el('p', 'route-detail', closed ? 'Приём на выбранные наборы закрыт.'
+      : week?.tasks.length ? 'Ты закончил дела этой недели.' : 'На эту неделю пока нет дел.'));
+    if (closed) card.append(el('p', null, 'В Nerio новых подтверждённых сроков для этих целей нет. Проверь следующий набор на сайтах программ.'));
+    else if (!selected.length) card.append(el('p', null, 'Добавь программу в «Мой план», чтобы получить список дел.'));
     return card;
   }
   const label=taskLabel(next,routeState);
@@ -208,7 +214,7 @@ export function nowCard(model, props) {
   appendPrivateDue(card, next, props.today);
   if (next.checkpointKind === 'apply' && next.officialDue && next.actionDue) {
     const goal = model.goals.find(({ id }) => id === next.applicationGoalId);
-    card.append(el('p', 'route-detail', `Срок подачи: ${formatDue(next.actionDue, goal?.closes === next.actionDue ? goal.clock : null)}`));
+    card.append(el('p', 'route-detail', `${filingLabel(next.applicationGoalId)}: ${formatDue(next.actionDue, goal?.closes === next.actionDue ? goal.clock : null)}`));
   }
   if (next.examBeforeApplyFor?.length) {
     card.append(el('p', 'route-detail', 'Сначала выбери экзамен. Для заявки нужен результат, который принимает вуз.'));

@@ -73,6 +73,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             expect(line.get_by_role('link', name='Правило очереди')).to_have_attribute('href', 'faq.html#plan-order')
             assert line.inner_text().strip() and not any(bad in line.inner_text() for bad in ('undefined', 'NaN', '\n'))
         expect(pending.first.locator('[data-week-why]')).to_have_text(now.inner_text())
+        expect(page.locator('[data-plan-checkpoints]').get_by_role('heading', name='Следующий шаг по каждой программе')).to_be_visible()
+        expect(page.locator('#today')).not_to_contain_text('Это ещё не отмеченный шаг подготовки')
         decisions = page.locator('[data-plan-checkpoints] [data-plan-decision]')
         assert decisions.count() >= 2
         for item in decisions.all():

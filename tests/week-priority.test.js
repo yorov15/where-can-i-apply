@@ -50,7 +50,7 @@ test('AUCA: выбор вступительного до формы заявки
   const submission = plan.weeks.flatMap(({ tasks }) => tasks).find(({ applicationGoalId }) => applicationGoalId === 'auca');
   assert.ok(submission.dependsOn.includes(model.next.taskId));
   assert.equal(submission.routeId, undefined);
-  assert.match(submission.title, /Сверь/u);
+  assert.match(submission.title, /Проверь, всё ли готово для подачи/u);
 });
 
 test('галочка у выбора экзамена не закрывает требование о результате; готовый SAT не просим выбирать повторно', () => {

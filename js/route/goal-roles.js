@@ -183,7 +183,7 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
         : { rule: 'admission-block', ...(reason ? { field: reason.field } : {}) };
       goal.reason = closed
         ? goal.deadline.confidence === 'confirmed' ? 'Приём на этот набор закрыт. Проверь, объявлен ли следующий.'
-          : 'Ожидаемая дата прошла. Сверь официальный срок, не считай приём открытым.'
+          : 'Примерный срок прошёл. Точной даты в Nerio нет. Проверь новый срок на сайте программы.'
         : reason ? `${reasonFor(reason)} Пока это условие не выполнено, на этот набор не подавай.`
           : 'На этот цикл не планируем подачу. Сверь причину в карточке программы.';
       continue;

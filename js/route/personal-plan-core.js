@@ -397,7 +397,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         const step = tasksById.get(`apply:${goal.id}`);
         addTask(current, { taskId: `plan:${current.key}:verify:${goal.id}`, title: `Сверь срок подачи: ${shortGoal(goal)}`,
           kind: 'verify', minutes: 15, done: false, programIds: [goal.id],
-          hint: 'Ожидаемая дата прошла. Проверь, объявлен ли срок этого или следующего набора.',
+          hint: 'Примерный срок прошёл. Проверь на сайте, объявлена ли точная дата этого или следующего набора.',
           url: safeHttpUrl(step?.links?.[0]?.url ?? pages[goal.id]?.source?.url) }, old);
       }
       continue;
@@ -407,7 +407,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const step = tasksById.get(`apply:${goal.id}`);
     if (!closes) {
       addTask(current, { taskId: `plan:${current.key}:verify:${goal.id}`, title: `Сверь срок подачи: ${shortGoal(goal)}`, kind: 'verify',
-        minutes: 15, done: false, programIds: [goal.id], hint: 'Текущий срок не объявлен в каталоге. Проверь цикл и выпиши подтверждённую дату.',
+        minutes: 15, done: false, programIds: [goal.id], hint: 'Точной даты в Nerio нет. Открой сайт программы и проверь, есть ли срок для твоего набора.',
         url: safeHttpUrl(step?.links?.[0]?.url) }, old);
       continue;
     }
@@ -420,13 +420,13 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     if (conditional) applyWarnings.add(goal.id);
     if (!week || !addTask(week, { taskId: `week:${week.key}:apply:${goal.id}`,
       ...(grant ? { filingMode: 'grant-supplements' } : { routeId: `apply:${goal.id}` }),
-      title: grant?.title ?? (conditional ? 'Сверь, получится ли подать заявку' : 'Проверь комплект и подай заявку'),
+      title: grant?.title ?? (conditional ? 'Проверь, всё ли готово для подачи' : 'Проверь комплект перед подачей'),
       applicationGoalId: goal.id,
       kind: 'action', checkpointKind: 'apply', minutes: 20, done: false, programIds: [goal.id], plannedBy: closes, priorityDate: closes,
       ...(official ? { actionDue: closes } : {}),
       ...(dependsOn.length ? { dependsOn } : {}),
       officialDue: official, hint: grant?.text ?? (conditional ? 'Сверь цикл, комплект и ограничения. Не отправляй, пока они не прояснились.'
-        : 'Открой официальный канал, проверь обязательные материалы и сохрани подтверждение отправки.'),
+        : 'Открой форму и проверь обязательные материалы. Отправляй, только если всё готово. Сохрани подтверждение.'),
       url: grant?.url ?? safeHttpUrl(step?.links?.[0]?.url) }, week === current ? old : [], closes)) {
       warnings.push({ code: 'application-capacity', goalId: goal.id, ...(official ? { actionDue: closes } : {}),
         text: 'Не хватило времени на проверку заявки. Открой условия подачи сейчас и проверь, что можно отправить вовремя.' });
@@ -743,7 +743,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
     const courseId = library ? createCourse(courses, { id: `course:${step.id}`, kind,
       title: kind === 'exam' ? `Подготовься к ${library.name}` : library.name, goalIds, library }) : null;
     const title = kind === 'exam'
-      ? exam?.certifiedTargetMet && library ? `Сверь, как приложить результат ${library.name}`
+      ? exam?.certifiedTargetMet && library ? `Найди на сайте программы, как отправить результат ${library.name}`
         : library ? `Сверь формат и дату: ${library.name}` : `Сверь принимаемый экзамен: ${step.title.replace(/^Сдать /u, '')}`
       : kind === 'fees' || kind === 'inquiry' ? asTitle(step, kind) : documentTitle(step, kind, 'full');
     const certificate = kind === 'exam' && [...(profile?.languageTests ?? []), ...(profile?.exams ?? [])]
@@ -869,7 +869,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         const constraint = decisionHints.get(task.applicationGoalId);
         if (constraint?.text) task.hint = `${grant.text} ${constraint.text}`;
       } else if (task.programIds.some((id) => applyWarnings.has(id))) {
-        task.title = 'Сверь, получится ли подать заявку';
+        task.title = 'Проверь, всё ли готово для подачи';
         delete task.routeId;
         const constraint = decisionHints.get(task.applicationGoalId);
         task.hint = constraint?.text ?? 'Проверь срок, обязательные дела и расходы. Не отмечай подачу, пока она не подтверждена.';

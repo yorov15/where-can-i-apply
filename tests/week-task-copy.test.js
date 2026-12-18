@@ -80,7 +80,7 @@ test('достаточный настоящий сертификат не зап
   assert.equal(study.active.length, 0);
   const personal = buildPersonalPlan({ ...options, route: { goals: [goals[0]], steps: [step] }, study, examPlans: { [step.id]: great } });
   const tasks = personal.weeks.flatMap(({ tasks }) => tasks);
-  assert.ok(tasks.some(({ title }) => title === 'Сверь, как приложить результат IELTS Academic'));
+  assert.ok(tasks.some(({ title }) => title === 'Найди на сайте программы, как отправить результат IELTS Academic'));
   assert.ok(!tasks.some(({ kind }) => ['practice','mock'].includes(kind)));
 });
 

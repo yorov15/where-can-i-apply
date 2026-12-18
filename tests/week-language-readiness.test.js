@@ -73,7 +73,7 @@ test('проверка ближайшей заявки называет прог
   const { model } = buildCase(cases.find(({ id }) => id === 'tj-late-b'));
   assert.equal(model.next.actionDue, '2027-01-14');
   assert.equal(model.next.applicationGoalId, 'tohoku-gateway-college');
-  assert.match(model.next.title, /Сверь.*подать заявку.*Tohoku University, Gateway College/iu);
+  assert.match(model.next.title, /Проверь.*готово для подачи.*Tohoku University, Gateway College/iu);
   assert.equal(model.next.routeId, undefined);
 });
 
