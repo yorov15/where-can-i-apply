@@ -1,22 +1,12 @@
-// Лендинг лежит в index.html целиком и виден до загрузки скриптов. Отсюда в
-// него приходят только числа и страны: они берутся из данных, а не из текста.
+// Текст лендинга виден сразу из index.html. Данные нужны для ссылок на страны
+// и примера с ответами по программам, а не для счётчиков.
 import { countryName } from '../lib/countries.js';
 import { countryHref } from '../catalog/country-view.js';
 import { evaluate } from '../catalog/verdict.js';
 import { deadlineState } from '../lib/deadline.js';
 import { cardModel } from '../catalog/card-model.js';
-import { plural } from '../lib/format.js';
 import { shortName } from '../materials/portfolio-plan.js';
 import { splitHeadline } from '../catalog/render.js';
-
-// Объём каталога берём из данных: цифра в тексте не должна устаревать.
-export function catalogLine(programs) {
-  const n = programs?.length ?? 0;
-  const tail = 'Сверь условия и сроки по официальным источникам.';
-  if (!n) return `Найди университеты и стипендии за границей. ${tail}`;
-  const c = new Set(programs.map((program) => program.hostCountry).filter(Boolean)).size;
-  return `${n} ${plural(n, 'программа', 'программы', 'программ')}: университеты и стипендии в ${c} ${plural(c, 'стране', 'странах', 'странах')}. ${tail}`;
-}
 
 // Пример на первом экране: ответ считает тот же движок, что и в каталоге.
 // Анкета совпадает с подписью над примером в index.html. Программ больше трёх:
@@ -60,11 +50,11 @@ function demoItem(row) {
   return item;
 }
 
-// Страны по числу программ: [код, сколько], сначала самые большие.
+// Сначала страны с наибольшим выбором, в интерфейс передаём только коды.
 export function topCountries(programs, limit = 12) {
   const count = new Map();
   for (const { hostCountry } of programs ?? []) if (hostCountry) count.set(hostCountry, (count.get(hostCountry) ?? 0) + 1);
-  return [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit);
+  return [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit).map(([code]) => code);
 }
 
 export function paintLanding(root, { programs, today, done = false, planned = false }) {
@@ -73,14 +63,12 @@ export function paintLanding(root, { programs, today, done = false, planned = fa
     cta.setAttribute('href', planned ? '#plan' : done ? '#programs' : '#check');
   }
   if (!programs?.length) return;
-  root.querySelector('[data-landing-line]').textContent = catalogLine(programs);
   const list = root.querySelector('[data-landing-countries]');
   if (list.dataset.ready) return;
   list.dataset.ready = '1';
-  list.replaceChildren(...topCountries(programs).map(([code, n]) => {
-    const link = el('a');
+  list.replaceChildren(...topCountries(programs).map(code => {
+    const link = el('a', countryName(code));
     link.href = countryHref(code);
-    link.append(`${countryName(code)} `, el('b', String(n)));
     const item = el('li');
     item.append(link);
     return item;

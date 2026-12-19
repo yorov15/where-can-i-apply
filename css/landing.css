@@ -39,9 +39,8 @@ body:is([data-screen=landing],[data-screen=auth]) .brand,.brand:has(+.tabbar[hid
 .land-route b,.land-facts dt{font-size:20px;font-weight:800;line-height:24px}
 .land-route p{margin-top:8px;max-width:56ch}
 .land-countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:0 32px}
-.land-countries a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.land-countries a{display:flex;align-items:center;min-height:48px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
 .land-countries a:hover{border-color:var(--fg)}
-.land-countries b{color:var(--accent-text);font-variant-numeric:tabular-nums}
 .land-part .link-button{margin-top:16px}
 .land-facts dt{padding-right:32px}
 .land-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}

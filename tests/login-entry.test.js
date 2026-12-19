@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { showLogin, loginLine, safeBack, isAuth, isLanding, afterLogin, paintAuth, paintLogin, NOTE_IN, NOTE_OUT } from '../js/account/login-entry.js';
-import { catalogLine, demoRows, topCountries } from '../js/start/landing-view.js';
+import { demoRows, topCountries } from '../js/start/landing-view.js';
 
 const user = { id: 'a', email: 'a@example.com' };
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -95,9 +95,9 @@ test('paintAuth: регистрация и вход — разные текст�
   assert.equal(nodes.actions.hidden, false);
 });
 
-test('страны лендинга — по числу программ, без пустых', () => {
+test('страны лендинга — только коды, без счётчиков и пустых ссылок', () => {
   const p = hostCountry => ({ hostCountry });
-  assert.deepEqual(topCountries([p('JP'), p('US'), p('US'), p(null), p('KR')], 2), [['US', 2], ['JP', 1]]);
+  assert.deepEqual(topCountries([p('JP'), p('US'), p('US'), p(null), p('KR')], 2), ['US', 'JP']);
   assert.deepEqual(topCountries(undefined), []);
 });
 
@@ -131,9 +131,12 @@ test('план пересобирается после загрузки прог
   assert.match(main, /if \(onPlanScreen\(\)\) openRoute\(\);/);
 });
 
-test('объём каталога — из данных', () => {
-  const p = hostCountry => ({ hostCountry });
-  assert.equal(catalogLine([p('KR'), p('KR'), p('JP')]), '3 программы: университеты и стипендии в 2 странах. Сверь условия и сроки по официальным источникам.');
-  assert.equal(catalogLine([p('KR')]), '1 программа: университеты и стипендии в 1 стране. Сверь условия и сроки по официальным источникам.');
-  assert.equal(catalogLine(undefined), 'Найди университеты и стипендии за границей. Сверь условия и сроки по официальным источникам.');
+test('лендинг обещает сверку условий и дела по неделям уже в HTML, а не размер каталога', () => {
+  const [, landing] = html.split('<section id="landing"');
+  const content = landing.split('<section id="auth"')[0];
+  assert.match(content, /Сравни сроки, условия и расходы/u);
+  assert.match(content, /план по неделям: экзамены, документы и эссе/u);
+  assert.match(content, /Отбор проводит сам вуз/u);
+  assert.doesNotMatch(content, /data-landing-line|(?:[0-9]+|сотн[ияю]|тысяч[иау])\s+(?:программ|стран)/iu);
+  assert.match(content, /data-landing-countries><li><a href="countries\/">Список стран/u);
 });
