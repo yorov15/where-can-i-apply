@@ -2,6 +2,7 @@ import copy
 import json
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from tools import materials
@@ -122,6 +123,11 @@ class MaterialsTest(unittest.TestCase):
     def test_future_check_date_rejected(self):
         self.file["checkedAt"] = "2026-12-01"
         self.assertTrue(any("checkedAt" in p for p in self.problems()))
+
+    def test_today_is_dushanbe_date(self):
+        # Ночной коммит в Душанбе: на машине GitHub по UTC ещё вчера.
+        late_utc = datetime(2026, 12, 18, 20, 3, tzinfo=timezone.utc)
+        self.assertEqual(materials.local_today(late_utc), "2026-12-19")
 
     def test_duplicate_item_rejected(self):
         self.file["items"].append(item())

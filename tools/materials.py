@@ -12,9 +12,10 @@
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 from tools.snapshot import normalize
 
@@ -149,6 +150,15 @@ def _check_item(where, item, pages):
     return problems
 
 
+# Даты в записях ставят по Душанбе, а машина GitHub живёт по UTC. Без этого
+# ночной коммит (с полуночи до 5 утра) получал бы «дату из будущего».
+DUSHANBE = ZoneInfo("Asia/Dushanbe")
+
+
+def local_today(now: datetime | None = None) -> str:
+    return (now or datetime.now(DUSHANBE)).astimezone(DUSHANBE).date().isoformat()
+
+
 def check_file(root, path: Path, today: str | None = None) -> list[str]:
     root = Path(root)
     try:
@@ -163,7 +173,7 @@ def check_file(root, path: Path, today: str | None = None) -> list[str]:
         problems.append(f"id {program_id!r} не совпадает с именем файла")
     if not (root / "data" / "programs" / f"{path.stem}.json").exists():
         problems.append("такой программы нет в data/programs")
-    today = today or date.today().isoformat()
+    today = today or local_today()
     if not _iso(data["checkedAt"]) or data["checkedAt"] > today:
         problems.append("checkedAt: настоящая дата не позже сегодняшней")
     if not _text(data["note"], 500, required=False):
