@@ -92,7 +92,7 @@ function recommendationPart(props) {
   if (recommendationView) return recommendationView.renderRecommenderToday(props);
   recommendationRequest ??= import('../application/recommenders-view.js').then(module => {
     recommendationView = module;
-    if (!document.getElementById('today').hidden) props.handlers.onRedraw?.();
+    if (!document.getElementById('today').hidden) (props.handlers.onBackgroundRedraw ?? props.handlers.onRedraw)?.();
   }, () => { recommendationRequest = null; });
   return null;
 }
@@ -491,7 +491,7 @@ function budgetPicker(routeState, handlers) {
   return box;
 }
 
-function weekTimePicker(routeState, week, handlers) {
+function weekTimePicker(routeState, week, handlers, previousOutside) {
   if (!handlers.onWeekHours || !week?.capacity) return null;
   const box = el('section', 'route-week');
   box.dataset.weekHours = '';
@@ -526,9 +526,11 @@ function weekTimePicker(routeState, week, handlers) {
 
   const details = el('details', 'fold');
   details.dataset.weekHoursOutside = '';
+  details.dataset.weekStart = week.start ?? '';
+  details.dataset.hours = String(current);
   details.append(el('summary', null, `Не вошло в неделю: ${outside.length} · ещё ${outsideMinutes} мин по оценке`));
-  details.addEventListener('toggle', function showOverflow() {
-    if (!details.open) return;
+  const showOverflow = () => {
+    if (!details.open || details.querySelector('ul')) return;
     details.removeEventListener('toggle', showOverflow);
     const list = el('ul');
     const appendTasks = rows => {
@@ -555,7 +557,12 @@ function weekTimePicker(routeState, week, handlers) {
       }, 'link-button');
       details.append(more);
     }
-  });
+  };
+  details.addEventListener('toggle', showOverflow);
+  if (previousOutside?.open && previousOutside.dataset.weekStart === details.dataset.weekStart && previousOutside.dataset.hours === details.dataset.hours) {
+    details.open = true;
+    showOverflow();
+  }
   box.append(details);
   return box;
 }
@@ -664,7 +671,9 @@ function renderPlan(root, props, model = todayModel(props)) {
     card.append(link(`Открыть программу ${view.finish.name}`, `#program/${encodeURIComponent(view.finish.id)}`, 'button'));
     main.append(card);
   }
-  const hours = weekTimePicker(routeState, model.week, handlers);
+  const previousOutside = root.querySelector('[data-week-hours-outside]');
+  const hadOutsideSummaryFocus = Boolean(previousOutside && previousOutside.firstElementChild === document.activeElement);
+  const hours = weekTimePicker(routeState, model.week, handlers, previousOutside);
   if (hours) main.append(hours);
   const changed = renderGoalChange(props.goalChange, props);
   if (changed) main.append(changed);
@@ -816,7 +825,7 @@ function renderPlan(root, props, model = todayModel(props)) {
     const target = oldAction ?? nextCard?.querySelector('h3');
     if (target && !oldAction) target.tabIndex = -1;
     target?.focus({ preventScroll:true });
-  } else (weeks?.restoreFocus ?? courseFocus)?.focus({ preventScroll: true });
+  } else (weeks?.restoreFocus ?? courseFocus ?? (hadOutsideSummaryFocus ? hours?.querySelector('[data-week-hours-outside] > summary') : null))?.focus({ preventScroll: true });
   return { ...view, preview };
 }
 

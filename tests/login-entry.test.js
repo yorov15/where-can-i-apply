@@ -128,7 +128,7 @@ test('index.html: лендинг открыт, экран аккаунта и в
 test('план пересобирается после загрузки программ и при пустом адресе', () => {
   const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
   assert.match(main, /const onPlanScreen = \(\) => !routeScreen\.hidden \|\| !todayScreen\.hidden;/);
-  assert.match(main, /if \(onPlanScreen\(\)\) openRoute\(\);/);
+  assert.match(main, /if \(onPlanScreen\(\)\) openRoute\(/);
 });
 
 test('лендинг обещает сверку условий и дела по неделям уже в HTML, а не размер каталога', () => {

@@ -601,14 +601,38 @@ async function showAccountData({ reset }) {
   refresh();
 }
 
-// Человек печатает или набрал текст, который ещё не сохранил: экран под рукой
-// не перерисовываем.
+// Человек печатает, выбрал значение в списке или набрал текст, который ещё не сохранил:
+// фоновая перерисовка не должна сбрасывать поля под рукой.
 const drafted = new Set();
+let pendingBackgroundRender = false;
+let submitFlushToken = 0;
 document.addEventListener('input', ({ target }) => {
   if (target.matches?.('input:not([type=checkbox]):not([type=radio]), textarea') && target.closest('#route-body, #today-body, #program-body')) drafted.add(target);
 }, true);
+document.addEventListener('change', ({ target }) => {
+  if (target.matches?.('select') && target.closest('#route-body, #today-body, #program-body')) drafted.add(target);
+}, true);
+document.addEventListener('submit', ({ target }) => {
+  if (!target.closest?.('#route-body, #today-body, #program-body')) return;
+  for (const field of drafted) if (target.contains(field)) drafted.delete(field);
+  submitFlushToken += 1;
+});
+document.addEventListener('focusout', ({ target, relatedTarget }) => {
+  if (!pendingBackgroundRender) return;
+  const owner = target?.closest?.('form');
+  if (owner && relatedTarget && owner.contains(relatedTarget)) return;
+  const token = submitFlushToken;
+  setTimeout(() => {
+    if (token === submitFlushToken && pendingBackgroundRender && !typing()) {
+      pendingBackgroundRender = false;
+      if (onPlanScreen()) renderRouteView();
+    }
+  }, 0);
+});
 function typing() {
-  for (const field of drafted) if (!field.isConnected || !field.value) drafted.delete(field);
+  for (const field of drafted) {
+    if (!field.isConnected || (field.tagName !== 'SELECT' && !field.value)) drafted.delete(field);
+  }
   return drafted.size > 0 || Boolean(document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=file]), textarea, select, [contenteditable="true"]'));
 }
 
@@ -637,12 +661,12 @@ function preparedEntry(id) {
 
 // Новичку цель выбирать не из чего: берём первую программу из плана, у
 // которой маршрут сверен. План пуст — оставляем выбор человеку.
-async function openRoute() {
+async function openRoute({ background = false } = {}) {
   // Возврат на вкладку не должен показывать «Собираю маршрут…» на готовом
   // маршруте: скелетон только когда для этой цели ничего не собрано.
   const stale = !route || route.id !== routeState.goals.join(',') || !routeCtx;
   routeLoading = stale;
-  if (stale) renderRouteView();
+  if (stale && !(background && typing())) renderRouteView();
   try {
     if (!routeData) await loadRouteData();
     await refreshRoute();
@@ -653,7 +677,8 @@ async function openRoute() {
   } finally {
     routeLoading = false;
     routeTried = programs.length ? routeKey() : null;
-    renderRouteView();
+    if (background && typing()) pendingBackgroundRender = true;
+    else renderRouteView();
     // Дело с Главной найдено и в последней перерисовке: дальше не возвращаем к нему.
     if (location.hash === '#route/preparation') stepFocus = null;
   }
@@ -825,10 +850,15 @@ const routeScreenView = createRouteScreen({
   knownGoals, routeKey, programById, goalChangeSource, examForStep, stepProgramsOf,
   rememberHome, persistRoute, persistPortfolio, persistWork, persistApplication,
   rebuildRoute, refreshRoute, refresh, loadRouteData, downloadRoute,
-  openProgram, openAnswer, openRoute, showRouteStatus,
+  openProgram, openAnswer, openRoute, showRouteStatus, onBackgroundRedraw: requestBackgroundRender,
 });
 
+function requestBackgroundRender() {
+  if (typing()) pendingBackgroundRender = true;
+  else if (onPlanScreen()) renderRouteView();
+}
 function renderRouteView() {
+  pendingBackgroundRender = false;
   return routeScreenView.render();
 }
 
@@ -925,7 +955,7 @@ function refreshCatalog(profile) {
   agendaStale = false;
 }
 
-function refresh(profile = readProfile()) {
+function refresh(profile = readProfile(), { background = false } = {}) {
   currentProfile = profile;
   const hours = profileForm ? Number(form.elements.hoursPerWeek.value) : routeState.hoursPerWeek;
   if (hours!==routeState.hoursPerWeek) { routeState=setStudyHours(routeState,hours);persistRoute(); }
@@ -939,7 +969,8 @@ function refresh(profile = readProfile()) {
   // Маршрут строится из анкеты: поправил балл — маршрут и неделя другие.
   if (!routeScreen.hidden || !todayScreen.hidden) {
     rebuildRoute();
-    renderRouteView();
+    if (background && typing()) pendingBackgroundRender = true;
+    else renderRouteView();
   }
 }
 
@@ -969,7 +1000,7 @@ function fetchDetails() {
       // отмеченных программ единицы.
       return Promise.all(plan.ids.filter((id) => details.programs[id]).map((id) => details.ensure(id)));
     })
-    .then(() => refresh());
+    .then(() => refresh(readProfile(), { background: true }));
 }
 
 // Предварительное число под кнопками мастера. Считается с паузой после
@@ -1197,9 +1228,9 @@ function loadCatalogue() {
             setTimeout(startInitialDetails, 0);
           });
         };
-        if (onPlanScreen()) return openRoute().finally(startDetails);
+        if (onPlanScreen()) return openRoute({ background: true }).finally(startDetails);
         startDetails();
-      } else if (onPlanScreen()) openRoute();
+      } else if (onPlanScreen()) openRoute({ background: true });
     });
   }).catch(() => {
     indexLoading = false;
@@ -1240,7 +1271,10 @@ function refreshCalendar() {
   if (routeCtx) routeCtx = routeCtx.map(context => ({ ...context, program: programById(context.program.id) ?? context.program }));
   rebuildRoute();
   cardsStale = true;
-  if (!todayScreen.hidden || !routeScreen.hidden) renderRouteView();
+  if (!todayScreen.hidden || !routeScreen.hidden) {
+    if (typing()) pendingBackgroundRender = true;
+    else renderRouteView();
+  }
   else if (!answerScreen.hidden) buildCards();
   else if (!programScreen.hidden) renderProgramView();
   else if (!landingScreen.hidden) renderLanding();

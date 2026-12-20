@@ -81,7 +81,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(recommendation).to_be_visible()
         recommendation.click()
         expect(courses.get_by_text(re.compile('21 января 2027 года'))).to_be_visible()
-        expect(recommendation.locator('..').get_by_text(re.compile('Передай учителю памятку')).first).to_be_visible()
+        expect(recommendation.locator('..').get_by_text(re.compile('Передай автору письма памятку')).first).to_be_visible()
         expect(courses.get_by_text(re.compile('^Репетиция собеседования: POSTECH', re.I))).to_have_count(0)
         expect(courses.get_by_text(re.compile('^Репетиция собеседования: .*MEXT'))).to_be_visible()
         # Переходим именно из курса, а не напрямую в DOM репетиции.

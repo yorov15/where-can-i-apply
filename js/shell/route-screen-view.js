@@ -23,7 +23,7 @@ export function createRouteScreen({
   knownGoals, routeKey, programById, goalChangeSource, examForStep, stepProgramsOf,
   rememberHome, persistRoute, persistPortfolio, persistWork, persistApplication,
   rebuildRoute, refreshRoute, refresh, loadRouteData, downloadRoute,
-  openProgram, openAnswer, openRoute, showRouteStatus,
+  openProgram, openAnswer, openRoute, showRouteStatus, onBackgroundRedraw,
 }) {
   let fullPlanView, planViewRequest;
   let mentorAsk = { busy: false, error: '' };
@@ -189,6 +189,7 @@ export function createRouteScreen({
         },
         onOpenPortfolio(id) { state.portfolioFocus=id;if(location.hash==='#route')render();else location.hash='route'; },
         // Главная после закрытия шага работы: показать следующее дело.
+        onBackgroundRedraw,
         onRedraw() {
           // Перерисовка заменяет узлы: человек остаётся на том же деле.
           const step = document.activeElement?.dataset?.step;

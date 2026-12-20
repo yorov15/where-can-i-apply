@@ -42,6 +42,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
                                     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
         ctx = browser.new_context(viewport={'width': 375, 'height': 812})
         ctx.add_init_script("""if (!sessionStorage.getItem('fixture-startup')) {
+          localStorage.setItem('eligibility-profile', JSON.stringify({citizenship: 'TJ', schoolCountry: 'TJ', schoolYears: 11, grade: 11, graduationYear: 2027}));
           localStorage.setItem('eligibility-route', JSON.stringify({version: 2, goals: ['auca'], done: {}}));
           sessionStorage.setItem('fixture-startup', '1');
         }""")
@@ -66,6 +67,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         assert not errors and not requests, (errors, requests)
         # Failed resource errors above are deliberate, not application exceptions.
         assert console and all('Failed to load resource' in text for text in console), console
+        page.wait_for_load_state('networkidle')
         console.clear()
         partial_load = False
         retry.press('Enter')
