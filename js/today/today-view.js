@@ -6,8 +6,8 @@ import { formatDate, formatDue, filingLabel, plural, daysBetween, displayTitle, 
 import { safeHttpUrl } from '../lib/url.js';
 import { GOAL_STATUSES, statusOf, isSent, isTask, needsTaskForGoal, goalProgress, progressLine, planTaskLabel } from '../lib/goal-status.js';
 import { renderTaskOutcome } from '../portfolio/outcome-view.js';
-import { applicationActions } from '../application/application.js';
-import { pendingPractice } from '../portfolio/portfolio-learning.js';
+import { applicationActions } from '../application/application-plan.js';
+import { pendingPractice } from '../portfolio/portfolio-learning-state.js';
 import { howBlock } from '../route/step-help-view.js';
 import { countryName } from '../lib/countries.js';
 import { DAYS, weekDates } from '../nero/week-view.js';

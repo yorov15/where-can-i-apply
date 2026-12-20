@@ -2,7 +2,6 @@ import { localDay } from './lib/dates.js';
 import { programDeadlineInstant, withDeadlineTiming } from './lib/deadline.js';
 import { clearOfflineWeek } from './today/offline-week-view.js';
 import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile/profile.js';
-import { readForm, writeForm, onProfileChange, setupProfileBox } from './profile/form.js';
 import { SITE_ORIGIN, SITE_HOST, showMoveNotice, loginHref } from './lib/site.js';
 import { isEmptyLocal } from './account/sync-merge.js';
 import { setupTabbar } from './shell/tabbar.js';
@@ -20,11 +19,10 @@ import { buildPersonalPlan, completePersonalPlan } from './route/route.js';
 import { buildWeek, examForRouteStep } from './today/week-kernel.js';
 import { prepareCurrentWeek } from './today/weekly.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
-import { loginNote } from './account/account-view.js';
+import { loginNote } from './account/login-entry.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
 import { COUNTERSCALE_URL, COUNTERSCALE_SITE, DIAGNOSTIC_KEY } from './lib/config.js';
 import { HOME_KEY } from './today/home.js';
-import { clearEssayDrafts } from './application/essay.js';
 import { firstPathStep, routeHeading, toInternal } from './shell/routes.js';
 
 // Аккаунт: без входа ничего не отправляется. store — тот же localStorage,
@@ -60,6 +58,11 @@ if (new URLSearchParams(location.search).has('login')) {
   if (isAuth(from) && justLogged) loginFrom = from;
 }
 const form = document.getElementById('profile');
+let currentProfile = loadProfile(localStorage);
+let profileForm = null;
+const readProfile = () => (profileForm ? profileForm.readForm(form) : currentProfile);
+const applyProfile = (next) => { currentProfile = next; profileForm?.writeForm(form, next); };
+const clearEssayDraftsLazy = () => import('./application/essay.js').then((m) => m.clearEssayDrafts()).catch(() => {});
 let calendarInstant = Date.now();
 let today = localDay(calendarInstant);
 let calendarZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -167,7 +170,7 @@ function showScreen(name) {
   }
   if (back && answerScroll) requestAnimationFrame(() => window.scrollTo({ top: answerScroll, behavior: 'instant' }));
   if (name === 'route') {
-    if (agendaStale) refreshCatalog(readForm(form));
+    if (agendaStale) refreshCatalog(readProfile());
     const [kicker, title, intro] = routeHeading(location.hash);
     document.getElementById('route-kicker').textContent = kicker;
     document.getElementById('route-title').textContent = title;
@@ -227,7 +230,7 @@ const awaiting = () => !accountKnown && (justLogged || signedBefore());
 
 // Что уже есть в этом браузере.
 function owned() {
-  return { hasGoals: routeState.goals.length > 0, hasWorks: Boolean(routeState.portfolio?.experiences?.length), hasAnswers: profileReady(readForm(form)) };
+  return { hasGoals: routeState.goals.length > 0, hasWorks: Boolean(routeState.portfolio?.experiences?.length), hasAnswers: profileReady(readProfile()) };
 }
 function renderLanding() {
   if (!landingView) {
@@ -307,7 +310,7 @@ function renderProgramView() {
   if (location.hash.startsWith('#country/')) {
     let code = '';
     try { code = decodeURIComponent(location.hash.slice('#country/'.length)); } catch { /* битая ссылка — пустая страна */ }
-    const profile = readForm(form);
+    const profile = readProfile();
     countryView.renderCountry(programBody, { code, programs, profile, guest: !profileReady(profile), today, loading });
     const label = programBody.querySelector('h2')?.textContent;
     if (label) document.title = `${label} — Nerio`;
@@ -336,9 +339,9 @@ function renderProgramView() {
   if (program?.name?.ru) document.title = `${program.name.ru.split(' — ')[0]} — Nerio`;
   renderProgram(programBody, {
     countryTotal: program ? programs.filter((item) => item.hostCountry === program.hostCountry).length : 0,
-    row: program ? programRow(program, readForm(form), today) : null,
+    row: program ? programRow(program, readProfile(), today) : null,
     loading: details.status === 'loading' && !programs.length,
-    details, plan, route, routeState, today, guest: !profileReady(readForm(form)),
+    details, plan, route, routeState, today, guest: !profileReady(readProfile()),
     handlers: {
       // Зашёл по прямой ссылке — назад в истории ведёт с сайта, поэтому на список.
       onBack: () => (leftFirstPage ? history.back() : openAnswer()),
@@ -579,7 +582,7 @@ async function showAccountData({ reset }) {
   if (reset) {
     clearOfflineWeek(localStorage);
     clearDrafts();
-    clearEssayDrafts();
+    await clearEssayDraftsLazy();
     routeScreenView.clearNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
     if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY, DIAGNOSTIC_KEY]) localStorage.removeItem(key);
@@ -591,7 +594,7 @@ async function showAccountData({ reset }) {
   routeState = loadRouteState(localStorage);
   plan.ids = [...routeState.goals];
   const profile = loadProfile(localStorage);
-  writeForm(form, profile);
+  applyProfile(profile);
   priority?.set(profile);
   form.elements.hoursPerWeek.value = routeState.hoursPerWeek;
   if (onPlanScreen()) await openRoute(); else await refreshRoute();
@@ -714,7 +717,7 @@ function rebuildRoute() {
     return;
   }
   if (!routeState.studyStarted) { routeState = { ...routeState, studyStarted: today }; persistRoute(); }
-  const profile = readForm(form);
+  const profile = readProfile();
   ({route,currentStudy,weeklySnapshot}=buildWeek({
     contexts:routeCtx.map(context=>({...context,page:details.programs[context.program.id]??null})),
     profile,today,tracks:routeTracks,documents:routeDocuments,state:routeState,programs,
@@ -730,7 +733,7 @@ const showRouteStatus = (message) => {
 };
 
 function examForStep(step) {
-  return examForRouteStep(step,route,routeTracks,routeState,readForm(form),today);
+  return examForRouteStep(step,route,routeTracks,routeState,readProfile(),today);
 }
 
 // Для наставника у шага: имя программы, её источник и условия — то, что сайт уже показал.
@@ -817,6 +820,7 @@ const routeScreenView = createRouteScreen({
   },
   todayScreen, routeScreen, todayBody, routeBody, form, store, account, plan,
   loadGlossary: () => import('./guide/glossary-view.js'),
+  readProfile, applyProfile,
   signedBefore, awaiting, parkTip, placeTip, screenStatus, activeBody,
   knownGoals, routeKey, programById, goalChangeSource, examForStep, stepProgramsOf,
   rememberHome, persistRoute, persistPortfolio, persistWork, persistApplication,
@@ -835,8 +839,6 @@ addEventListener('beforeprint', () => {
   for (const node of routeBody.querySelectorAll('details:not([data-parent-report])')) node.open = true;
 });
 
-const saved = loadProfile(localStorage);
-writeForm(form, saved);
 form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
 
 // Экран анкеты поднимается по переходу, а не за счёт Недели.
@@ -857,13 +859,17 @@ function openProfileUI() {
   box.inert = true;
   status.textContent = 'Загружаю анкету.';
   profileUiRequest = Promise.all([
-    import('./catalog/priority.js'), import('./profile/steps.js'), import('./catalog/summary.js'),
-  ]).then(([{setupPriority}, {setupWizard}, preview]) => {
-    const profile = readForm(form);
+    import('./profile/form.js'), import('./catalog/priority.js'), import('./profile/steps.js'), import('./catalog/summary.js'),
+  ]).then(([formModule, {setupPriority}, {setupWizard}, preview]) => {
+    profileForm = formModule;
+    formModule.writeForm(form, currentProfile);
+    form.elements.hoursPerWeek.value = routeState.hoursPerWeek;
+    formModule.onProfileChange(form, (profile) => refresh(profile));
+    const profile = readProfile();
     priority = setupPriority({ form, countriesNode: document.getElementById('priority-countries'),
       majorsNode: document.getElementById('priority-majors'), countries: [], onPick: () => refresh() });
     priority.set(profile);
-    profileBox = setupProfileBox({ box, summary: document.getElementById('profile-summary-text'),
+    profileBox = formModule.setupProfileBox({ box, summary: document.getElementById('profile-summary-text'),
       button: finishButton, target: nodes.summaryNode }, profile);
     wizard = setupWizard({ box, form, progress: document.getElementById('wizard-progress'),
       progressLabel: document.getElementById('wizard-progress-label'), back: document.getElementById('wizard-back'),
@@ -907,7 +913,7 @@ function refreshCatalog(profile) {
     catalogViewRequest ??= Promise.all([import('./catalog/render.js'), import('./catalog/filter-view.js')]).then(([view, filter]) => {
       catalogFilter = filter.setupCatalogFilter({ root: document.getElementById('catalog-tools'), resultsNode: nodes.resultsNode });
       catalogView = view;
-      if (!answerScreen.hidden || !routeScreen.hidden) refreshCatalog(readForm(form));
+      if (!answerScreen.hidden || !routeScreen.hidden) refreshCatalog(readProfile());
     }, () => {
       catalogViewRequest = null;
       if (!answerScreen.hidden) screenStatus(nodes.resultsNode, 'Экран не загрузился. Обнови страницу.');
@@ -919,8 +925,9 @@ function refreshCatalog(profile) {
   agendaStale = false;
 }
 
-function refresh(profile = readForm(form)) {
-  const hours=Number(form.elements.hoursPerWeek.value);
+function refresh(profile = readProfile()) {
+  currentProfile = profile;
+  const hours = profileForm ? Number(form.elements.hoursPerWeek.value) : routeState.hoursPerWeek;
   if (hours!==routeState.hoursPerWeek) { routeState=setStudyHours(routeState,hours);persistRoute(); }
   saveProfile(profile, store);
   profileBox?.update(profile);
@@ -965,8 +972,6 @@ function fetchDetails() {
     .then(() => refresh());
 }
 
-onProfileChange(form, (profile) => refresh(profile));
-
 // Предварительное число под кнопками мастера. Считается с паузой после
 // ввода: на телефоне 323 проверки на каждое нажатие клавиши заметны.
 // «Посмотреть сейчас» видна, когда заполнено обязательное (profileReady):
@@ -974,7 +979,7 @@ onProfileChange(form, (profile) => refresh(profile));
 // Функции, а не константы: showScreen зовёт updatePreview раньше этих строк.
 function updatePreview() {
   const preview = document.getElementById('wizard-preview');
-  const profile = readForm(form);
+  const profile = readProfile();
   const show = document.body.dataset.screen === 'profile' && wizard?.active && programs.length > 0 && previewModel.hasAnswers(profile);
   preview.hidden = !show;
   if (!show) return;
@@ -997,12 +1002,12 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   account.logout({ forget: true });
   session.set(FIRST_PATH_KEY, null);
   clearDrafts();
-  clearEssayDrafts();
+  clearEssayDraftsLazy();
   routeScreenView.clearNotesDrafts();delete routeBody.dataset.notesView;
   applicationFocus=null;
   portfolioFocus=null;
   const empty = emptyProfile();
-  writeForm(form, empty);
+  applyProfile(empty);
   plan.ids = [];
   catalogFilter?.reset();
   refresh(empty);
@@ -1094,7 +1099,7 @@ function onAccount() {
   }
   const nextEssayAccount = state.user?.id ?? null;
   if (essayAccount !== nextEssayAccount) {
-    clearEssayDrafts();
+    clearEssayDraftsLazy();
     globalThis.__nerioWeekPreview?.clear();
   }
   essayAccount = nextEssayAccount;

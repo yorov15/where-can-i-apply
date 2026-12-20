@@ -1,33 +1,14 @@
 // Карточка «Аккаунт» в разделе «Я». Вход — обычная ссылка на /api/auth:
 // никаких скриптов Google на странице нет.
 import { isOldHost, loginHref, SITE_HOST } from '../lib/site.js';
-
-const LOGIN_NOTES = {
-  ok: 'Ты вошёл через Google.',
-  cancel: 'Вход отменён.',
-  off: 'Вход через Google пока не включён.',
-  state: 'Вход не завершился. Попробуй ещё раз.',
-  google: 'Google не подтвердил вход. Попробуй ещё раз.',
-};
+import { formatSyncTime as when } from './login-entry.js';
+export { savedWhen, loginNote } from './login-entry.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text != null) node.textContent = text;
   return node;
-}
-
-const when = iso => {
-  const date = new Date(iso);
-  return Number.isFinite(date.getTime()) ? date.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : null;
-};
-
-// «1 декабря в 15:12» — когда план последний раз сошёлся с аккаунтом.
-export const savedWhen = account => (account?.lastSync ? when(account.lastSync) : null);
-
-export function loginNote(search) {
-  const value = new URLSearchParams(search).get('login');
-  return value && Object.hasOwn(LOGIN_NOTES, value) ? LOGIN_NOTES[value] : null;
 }
 
 const NOTICES = {

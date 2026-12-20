@@ -4,18 +4,12 @@ import { isStepDoneForGoal } from '../lib/goal-status.js';
 import { countStep } from '../lib/count.js';
 import { EXPLAIN_URL, MENTOR_ON, MENTOR_STEP_ON } from '../lib/config.js';
 import { profileReady } from '../profile/profile.js';
-import { readForm, writeForm } from '../profile/form.js';
-import { saveExperience, removeExperience, saveTaskOutcome, removeTaskOutcome, finishWorkStep, startPortfolioWork, setPortfolioWorkPaused,
-  togglePortfolioWorkStep, savePortfolioBrief, savePortfolioReview, updatePortfolioLearning } from '../portfolio/portfolio.js';
 import { clearPortfolioForm } from '../portfolio/form-view.js';
 import { saveSpotlight } from '../portfolio/spotlight.js';
-import { saveMaterialVersion, markMaterialSubmitted, removeMaterialVersion, removeMaterial, saveDecision, toggleOfferCondition, removeDecision, applicationsOf, saveAfterSubmission, setAfterSubmissionDone } from '../application/application.js';
-import { clearEssayDrafts } from '../application/essay.js';
 import { MENTOR_PER_DAY, MENTOR_ERRORS, askMentor, mentorUsage, savedMentorPlan } from '../nero/mentor.js';
 import { saveRouteState, replaceGoal, acknowledgeGoalChange, goalChangeSummary, toggleStep, clearProgress, exportState, profileFromFile, importState, setExamPlan, setStudyHours, recordMock, toggleStudyTask, setGoalStatus, hideBalance, setPlanBudget, setSchoolWeek } from '../route/route-state.js';
 import { saveReadinessCheck } from '../route/filing-readiness.js';
 import { isEmptyLocal } from '../account/sync-merge.js';
-import { renderAccount } from '../account/account-view.js';
 import { renderHome } from '../today/home-view.js';
 import { saveOfflineWeek, clearOfflineWeek } from '../today/offline-week-view.js';
 import { weekTaskTitle } from '../today/today-view.js';
@@ -25,7 +19,7 @@ import { forgetConditions } from './data.js';
 export function createRouteScreen({
   state,
   todayScreen, routeScreen, todayBody, routeBody, form, store, account, plan,
-  loadGlossary, signedBefore, awaiting, parkTip, placeTip, screenStatus, activeBody,
+  loadGlossary, readProfile, applyProfile, signedBefore, awaiting, parkTip, placeTip, screenStatus, activeBody,
   knownGoals, routeKey, programById, goalChangeSource, examForStep, stepProgramsOf,
   rememberHome, persistRoute, persistPortfolio, persistWork, persistApplication,
   rebuildRoute, refreshRoute, refresh, loadRouteData, downloadRoute,
@@ -58,10 +52,16 @@ export function createRouteScreen({
           import('../portfolio/portfolio-learning-view.js'),
           import('../application/application-view.js'),
           import('../nero/mentor-step.js'),
-        ]).then(([planModule, glossary, interview, notes, portfolio, learning, application, stepMentorView]) => {
+          import('../portfolio/portfolio.js'),
+          import('../application/application.js'),
+          import('../account/account-view.js'),
+        ]).then(([planModule, glossary, interview, notes, portfolio, learning, application, stepMentorView, portfolioLogic, applicationLogic, accountView]) => {
           fullPlanView = {
             render: planModule.renderRoute,
             stepMentor: stepMentorView,
+            portfolio: portfolioLogic,
+            application: applicationLogic,
+            renderAccount: accountView.renderAccount,
             annotateTerms: glossary.annotateTerms,
             interviewLive: interview.interviewLive,
             clearNotesDrafts: notes.clearApplicationNotesDrafts,
@@ -88,7 +88,7 @@ export function createRouteScreen({
     // Вопрос к Nero на вкладке Nero: фоновая перерисовка не должна выбивать курсор из поля.
     const typing=document.activeElement?.matches?.('#route-body [data-nero-chat] textarea')?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
     parkTip();
-    const profile = readForm(form);
+    const profile = readProfile();
     const stepMentor = fullPlanView?.stepMentor;
     const homeView = (todayScreen.hidden ? fullPlanView.render : renderHome)(todayScreen.hidden ? routeBody : todayBody, {
       // Первая работа — короткая форма с примером, дальше полная.
@@ -138,20 +138,20 @@ export function createRouteScreen({
           if (changedTrack) rebuildRoute();
           return {ok:true,message};
         },
-        onSaveMaterialVersion(input) { return {...persistApplication(saveMaterialVersion(state.routeState,input,state.today),'Новая версия сохранена. Прежние версии остались.'),id:input.id}; },
-        onMarkMaterialSubmitted(id,versionId) { return persistApplication(markMaterialSubmitted(state.routeState,id,versionId,state.today),versionId?'Отправленная версия отмечена.':'Отметка отправки снята.'); },
-        onRemoveMaterialVersion(id,versionId) { return persistApplication(removeMaterialVersion(state.routeState,id,versionId),'Версия удалена.'); },
-        onRemoveMaterial(id) { return persistApplication(removeMaterial(state.routeState,id),'Материал и версии удалены.'); },
-        onSaveDecision(input) { const response=persistApplication(saveDecision(state.routeState,input,state.today),'Ответ и условия сохранены.');if(response.ok)rebuildRoute();return response; },
-        onSaveAfterSubmission(input) { const response=persistApplication(saveAfterSubmission(state.routeState,input,state.today),'Приглашение сохранено.');if(response.ok)rebuildRoute();return response; },
+        onSaveMaterialVersion(input) { return {...persistApplication(fullPlanView.application.saveMaterialVersion(state.routeState,input,state.today),'Новая версия сохранена. Прежние версии остались.'),id:input.id}; },
+        onMarkMaterialSubmitted(id,versionId) { return persistApplication(fullPlanView.application.markMaterialSubmitted(state.routeState,id,versionId,state.today),versionId?'Отправленная версия отмечена.':'Отметка отправки снята.'); },
+        onRemoveMaterialVersion(id,versionId) { return persistApplication(fullPlanView.application.removeMaterialVersion(state.routeState,id,versionId),'Версия удалена.'); },
+        onRemoveMaterial(id) { return persistApplication(fullPlanView.application.removeMaterial(state.routeState,id),'Материал и версии удалены.'); },
+        onSaveDecision(input) { const response=persistApplication(fullPlanView.application.saveDecision(state.routeState,input,state.today),'Ответ и условия сохранены.');if(response.ok)rebuildRoute();return response; },
+        onSaveAfterSubmission(input) { const response=persistApplication(fullPlanView.application.saveAfterSubmission(state.routeState,input,state.today),'Приглашение сохранено.');if(response.ok)rebuildRoute();return response; },
         onDecisionSaved(goalId,message) { state.routeStatus=message;state.applicationFocus=goalId;render(); },
-        onOfferCondition(goalId,id) { return persistApplication(toggleOfferCondition(state.routeState,goalId,id,state.today),'Отметка условия обновлена.'); },
+        onOfferCondition(goalId,id) { return persistApplication(fullPlanView.application.toggleOfferCondition(state.routeState,goalId,id,state.today),'Отметка условия обновлена.'); },
         onSaveRecommenders(next,message) { return persistWork(next,message); },
-        onRemoveDecision(goalId) { return persistApplication(removeDecision(state.routeState,goalId),'Запись об ответе удалена.'); },
+        onRemoveDecision(goalId) { return persistApplication(fullPlanView.application.removeDecision(state.routeState,goalId),'Запись об ответе удалена.'); },
         onOpenApplication(goalId) { state.applicationFocus=goalId;if(location.hash==='#route/applications')render();else location.hash='route/applications'; },
         onSaveEssayVersion(goalId,item,text) {
-          const old=applicationsOf(state.routeState).materials.find(material=>material.goalId===goalId&&material.sourceKey===item.id);
-          return persistApplication(saveMaterialVersion(state.routeState,{id:old?.id??crypto.randomUUID(),versionId:crypto.randomUUID(),sourceKey:item.id,goalId,
+          const old=fullPlanView.application.applicationsOf(state.routeState).materials.find(material=>material.goalId===goalId&&material.sourceKey===item.id);
+          return persistApplication(fullPlanView.application.saveMaterialVersion(state.routeState,{id:old?.id??crypto.randomUUID(),versionId:crypto.randomUUID(),sourceKey:item.id,goalId,
             title:item.title,kind:'essay',prompt:item.prompt??'',sourceUrl:item.source?.url??'',text,url:'',note:'Сохранено из раздела эссе',experienceIds:old?.versions.at(-1).references.map(ref=>ref.experienceId)??[]},state.today),'Версия сохранена в «Материалах и ответах».');
         },
         onEssayVersionSaved(goalId,fieldId) {
@@ -160,29 +160,30 @@ export function createRouteScreen({
         },
         onSaveSpotlight(goalId, input) { return persistPortfolio(saveSpotlight(state.routeState, goalId, input, state.today), 'Подборка сохранена.'); },
         onSavePortfolio(next,message) { return persistPortfolio(next,message); },
-        onSaveExperience(input) { return persistPortfolio(saveExperience(state.routeState,input,state.today),'Опыт сохранён.'); },
-        onRemoveExperience(id) { const entry=state.routeState.portfolio?.experiences.find(item=>item.id===id),response=persistPortfolio(removeExperience(state.routeState,id),'Опыт удалён. Результаты заданий сохранены.');if(response.ok&&entry)fullPlanView?.forgetLearningDrafts(entry);return response; },
-        onSaveTaskOutcome(input) { return persistPortfolio(saveTaskOutcome(state.routeState,input,state.today),'Результат сохранён в «Моём плане».'); },
-        onRemoveTaskOutcome(week,taskId) { return persistPortfolio(removeTaskOutcome(state.routeState,week,taskId),'Результат удалён. Галочка задания не изменилась.'); },
+        onSaveExperience(input) { return persistPortfolio(fullPlanView.portfolio.saveExperience(state.routeState,input,state.today),'Опыт сохранён.'); },
+        onRemoveExperience(id) { const entry=state.routeState.portfolio?.experiences.find(item=>item.id===id),response=persistPortfolio(fullPlanView.portfolio.removeExperience(state.routeState,id),'Опыт удалён. Результаты заданий сохранены.');if(response.ok&&entry)fullPlanView?.forgetLearningDrafts(entry);return response; },
+        async onSaveTaskOutcome(input) { const { saveTaskOutcome } = fullPlanView?.portfolio ?? await import('../portfolio/portfolio.js'); return persistPortfolio(saveTaskOutcome(state.routeState,input,state.today),'Результат сохранён в «Моём плане».'); },
+        async onRemoveTaskOutcome(week,taskId) { const { removeTaskOutcome } = fullPlanView?.portfolio ?? await import('../portfolio/portfolio.js'); return persistPortfolio(removeTaskOutcome(state.routeState,week,taskId),'Результат удалён. Галочка задания не изменилась.'); },
         onStartPortfolioWork(input) {
-          const response=persistWork(startPortfolioWork(state.routeState,input,state.today),'Работа добавлена. Следующий шаг — на Главной, если есть место в плане.');
+          const response=persistWork(fullPlanView.portfolio.startPortfolioWork(state.routeState,input,state.today),'Работа добавлена. Следующий шаг — на Главной, если есть место в плане.');
           return {...response,id:input.id};
         },
-        onPausePortfolioWork(id,paused) { return persistWork(setPortfolioWorkPaused(state.routeState,id,paused,state.today),paused?'Работа на паузе. Записанные результаты сохранены.':'Работа продолжена. Проверь дела недели.'); },
+        onPausePortfolioWork(id,paused) { return persistWork(fullPlanView.portfolio.setPortfolioWorkPaused(state.routeState,id,paused,state.today),paused?'Работа на паузе. Записанные результаты сохранены.':'Работа продолжена. Проверь дела недели.'); },
         onPortfolioWorkStep(id,stepId) {
-          const next=togglePortfolioWorkStep(state.routeState,id,stepId,state.today);
+          const next=fullPlanView.portfolio.togglePortfolioWorkStep(state.routeState,id,stepId,state.today);
           if(!next)return {ok:false,message:'Сначала закончи или отложи учебную пробу и сохрани результат этого шага. Предыдущие шаги должны быть закончены, работа — снята с паузы.'};
           return persistWork(next,'Отметки шагов обновлены. Результаты сохранены.');
         },
-        onFinishPortfolioWorkStep(id,stepId,input) {
+        async onFinishPortfolioWorkStep(id,stepId,input) {
+          const { finishWorkStep } = fullPlanView?.portfolio ?? await import('../portfolio/portfolio.js');
           const next=finishWorkStep(state.routeState,id,stepId,input,state.today);
           if(!next)return {ok:false,message:'Не удалось сохранить. Запиши, что получилось, и проверь ссылку. Учебную пробу сначала закончи или отложи.'};
           return persistWork(next,'Результат сохранён, шаг закончен.');
         },
-        onSavePortfolioBrief(id,input) { return persistWork(savePortfolioBrief(state.routeState,id,input,state.today),'Задача и время обновлены.'); },
-        onSavePortfolioReview(id,input) { return persistWork(savePortfolioReview(state.routeState,id,input,state.today),'Самопроверка сохранена.'); },
+        onSavePortfolioBrief(id,input) { return persistWork(fullPlanView.portfolio.savePortfolioBrief(state.routeState,id,input,state.today),'Задача и время обновлены.'); },
+        onSavePortfolioReview(id,input) { return persistWork(fullPlanView.portfolio.savePortfolioReview(state.routeState,id,input,state.today),'Самопроверка сохранена.'); },
         onPortfolioLearning(id,action,input) {
-          const next=updatePortfolioLearning(state.routeState,id,action,input,state.today);
+          const next=fullPlanView.portfolio.updatePortfolioLearning(state.routeState,id,action,input,state.today);
           if(!next)return {ok:false,message:'Не удалось сохранить. Заполни поля и выбери результат. Для доработки нужен изменённый текст или ссылка; иначе выбери сохранение решения. Хранятся до трёх проб и четырёх отзывов на работу.'};
           return persistWork(next,'Учебная запись сохранена.');
         },
@@ -197,12 +198,12 @@ export function createRouteScreen({
         getExamPlan: examForStep,
         stepMentor:stepMentor&&MENTOR_STEP_ON&&EXPLAIN_URL?{
           busyId:stepAsk.busyId,errors:stepAsk.errors,left:stepMentor.STEP_PER_DAY-stepMentor.stepUsage(localStorage,state.today),
-          answerFor:step=>stepMentor.savedStepAnswer(localStorage,step.id,stepMentor.stepRequest({step,programs:stepProgramsOf(step),profile:readForm(form),deviceId:''})),
+          answerFor:step=>stepMentor.savedStepAnswer(localStorage,step.id,stepMentor.stepRequest({step,programs:stepProgramsOf(step),profile:readProfile(),deviceId:''})),
           async onAsk(step){
             if(stepAsk.busyId)return;
             stepAsk={busyId:step.id,errors:{}};render();
             try{
-              await stepMentor.askStepMentor({step,programs:stepProgramsOf(step),profile:readForm(form),today: state.today},{url:EXPLAIN_URL});
+              await stepMentor.askStepMentor({step,programs:stepProgramsOf(step),profile:readProfile(),today: state.today},{url:EXPLAIN_URL});
               stepAsk={busyId:null,errors:{}};countStep('mentor-step');
             }catch(error){stepAsk={busyId:null,errors:{[step.id]:stepMentor.STEP_ERRORS[error.kind]??stepMentor.STEP_ERRORS.model}};}
             render();
@@ -216,15 +217,17 @@ export function createRouteScreen({
           if (section) section.open=true;
           activeBody().querySelector(`[data-study-task="${CSS.escape(taskId)}"] input`)?.focus();
         },
-        onWeeklyToggle(week,taskId) {
+        async onWeeklyToggle(week,taskId) {
           const task=state.routeState.weekPlan[week]?.find(item=>item.taskId===taskId);
           if(!task||task.archived)return;
           if (task.afterAction) {
+            const { setAfterSubmissionDone } = fullPlanView?.application ?? await import('../application/application.js');
             const next=setAfterSubmissionDone(state.routeState,task.programIds?.[0],task.afterAction,task.afterScope,!task.done);
             if (!next) { render();return; }
             state.routeState=next;
           }
           if(task.kind==='portfolio'){
+            const { togglePortfolioWorkStep } = fullPlanView?.portfolio ?? await import('../portfolio/portfolio.js');
             const next=togglePortfolioWorkStep(state.routeState,task.experienceId,task.workStepId,state.today);
             if(!next){
               render();
@@ -381,7 +384,7 @@ export function createRouteScreen({
           }
         },
         onNeroOther() { state.neroProgram = ''; render(); routeBody.querySelector('[data-nero-chat] textarea')?.focus(); },
-        renderAccount() { const card = renderAccount(account, state.accountNote); state.accountNote = null; return card; },
+        renderAccount() { const card = fullPlanView.renderAccount(account, state.accountNote); state.accountNote = null; return card; },
         onExport: downloadRoute,
         async onImport(picked) {
           try {
@@ -395,13 +398,13 @@ export function createRouteScreen({
             if (!window.confirm(`Заменить текущие данные файлом? Цели, подготовка, портфолио, истории, сведения о школе, материалы заявки и ответы${withAnswers ? ', включая анкету,' : ''} будут заменены. Для резервной копии сначала скачай маршрут.`)) return 'Загрузка отменена. Текущие записи сохранены.';
             if (!saveRouteState(imported, store)) return 'Браузер не сохранил файл. Текущий маршрут не заменён.';
             clearDrafts();
-            clearEssayDrafts();
+            await import('../application/essay.js').then((m) => m.clearEssayDrafts()).catch(() => {});
             fullPlanView?.clearNotesDrafts();delete routeBody.dataset.notesView;
             state.applicationFocus=null;
             state.portfolioFocus=null;
             state.routeState = imported;
             if (withAnswers) {
-              writeForm(form, answers);
+              applyProfile(answers);
               state.priority?.set(answers);
               if (profileReady(answers)) state.wizard?.end();
             }

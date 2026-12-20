@@ -58,3 +58,24 @@ export function paintLogin(root, state, when) {
   for (const node of root.querySelectorAll('[data-login]')) node.hidden = !show;
   for (const note of root.querySelectorAll('[data-login-note]')) note.textContent = loginLine(state);
 }
+
+const LOGIN_NOTES = {
+  ok: 'Ты вошёл через Google.',
+  cancel: 'Вход отменён.',
+  off: 'Вход через Google пока не включён.',
+  state: 'Вход не завершился. Попробуй ещё раз.',
+  google: 'Google не подтвердил вход. Попробуй ещё раз.',
+};
+
+export const formatSyncTime = iso => {
+  const date = new Date(iso);
+  return Number.isFinite(date.getTime()) ? date.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : null;
+};
+
+// «1 декабря в 15:12» — когда план последний раз сошёлся с аккаунтом.
+export const savedWhen = account => (account?.lastSync ? formatSyncTime(account.lastSync) : null);
+
+export function loginNote(search) {
+  const value = new URLSearchParams(search).get('login');
+  return value && Object.hasOwn(LOGIN_NOTES, value) ? LOGIN_NOTES[value] : null;
+}

@@ -1,5 +1,5 @@
-import { portfolioOf } from './portfolio.js';
-import { pendingPractice } from './portfolio-learning.js';
+import { portfolioOf } from './portfolio-state.js';
+import { pendingPractice } from './portfolio-learning-state.js';
 import { drafts, el, button, status, rememberOpen, field, selectField, readFields } from './form-view.js';
 
 // finish — текущий шаг работы: одна кнопка сохраняет результат и закрывает шаг,
@@ -27,10 +27,10 @@ export function renderTaskOutcome(week,task,props,onSaved=null,finish=false) {
   const say=status(),save=el('button',task.kind==='portfolio'?'button':'button button-quiet',finish?'Сохранить результат и закончить шаг':'Сохранить результат');save.type='submit';form.append(save,say);
   form.addEventListener('input',()=>drafts.set(draftKey,readFields(form)));
   form.addEventListener('change',()=>drafts.set(draftKey,readFields(form)));
-  form.addEventListener('submit',event=>{
+  form.addEventListener('submit',async event=>{
     event.preventDefault();const data=readFields(form);
-    const response=finish?props.handlers.onFinishPortfolioWorkStep(task.experienceId,task.workStepId,data)
-      :props.handlers.onSaveTaskOutcome({...data,experienceId:data.experienceId||null,week,taskId:task.taskId});
+    const response=await (finish?props.handlers.onFinishPortfolioWorkStep(task.experienceId,task.workStepId,data)
+      :props.handlers.onSaveTaskOutcome({...data,experienceId:data.experienceId||null,week,taskId:task.taskId}));
     say.textContent=response.message;
     if(response.ok){drafts.delete(draftKey);summary.textContent='Результат сохранён · изменить';onSaved?.();}
   });box.append(form);return box;
