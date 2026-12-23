@@ -239,6 +239,14 @@ export function setupCatalogFilter({ root, resultsNode }) {
     status: root.querySelector('#catalog-status'),
     reset: root.querySelector('#catalog-reset'),
   };
+  // Поля видны раньше, чем догружается этот файл, а Firefox после обновления
+  // возвращает в них прошлые значения. Берём то, что в полях уже стоит.
+  state.query = ui.search.value;
+  state.duolingo = ui.duolingo.checked;
+  state.noFee = ui.noFee.checked;
+  state.studyLivingAid = ui.studyLivingAid.checked;
+  state.deadline = ui.deadline.value;
+  state.sort = ui.sort.value;
   ui.search.addEventListener('input', () => { state.query = ui.search.value; apply(); });
   ui.country.addEventListener('change', () => { state.country = ui.country.value; apply(); });
   ui.kind.addEventListener('change', () => { state.kind = ui.kind.value; apply(); });
