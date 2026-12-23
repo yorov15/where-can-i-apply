@@ -1,5 +1,6 @@
 import { formatDate, formatDue, plural } from '../lib/format.js';
 import { countLine, RECOMMENDER_STATUSES } from '../application/recommenders-plan.js';
+import { remember } from './today-view.js';
 import { readinessProgress, READINESS_NOTE_LIMIT } from '../route/filing-readiness.js';
 
 const el = (tag, cls, text) => {
@@ -99,12 +100,11 @@ function field(form, key, title, hint, saved, noteTitle) {
 }
 
 function renderAudit(audit, { routeState, today, handlers }) {
-  const card = el('section', 'route-week-item');
+  const card = remember(el('details', 'route-more'), `audit:${audit.goalId}:${audit.stage}`);
   card.dataset.readinessAudit = audit.goalId;
   card.dataset.readinessDays = String(audit.daysBefore);
   card.dataset.readinessStage = audit.stage;
-  card.append(el('h4', 'route-phase-title', nameOf(audit)),
-    el('p', 'route-detail', `За ${audit.daysBefore} ${plural(audit.daysBefore, 'день', 'дня', 'дней')} до ${stageOf(audit)} · срок: ${formatDue(audit.closes, audit.clock)}`));
+  card.append(el('summary', null, `${nameOf(audit)}: за ${audit.daysBefore} ${plural(audit.daysBefore, 'день', 'дня', 'дней')} до ${stageOf(audit)}, срок ${formatDue(audit.closes, audit.clock)}`));
   const source = audit.source ? link('Сверить официальный срок', audit.source) : null;
   const links = el('p', 'route-detail');
   if (source) {
@@ -166,7 +166,7 @@ export function renderReadiness(schedule, props) {
 export function renderFutureReadiness(schedule, today) {
   const future = (schedule ?? []).filter(item => item.on > today);
   if (!future.length) return null;
-  const box = el('details', 'fold');
+  const box = el('details', 'route-more');
   box.dataset.readinessUpcoming = '';
   box.append(el('summary', null, 'Когда сверить готовность к срокам'));
   const list = el('ul', 'route-gaps');

@@ -7,11 +7,10 @@ import { WEEK_HOURS } from '../route/route-state-core.js';
 import { isSent, statusOf, planTaskLabel } from '../lib/goal-status.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { renderOfferActions } from '../application/offer-actions-view.js';
-import { neroLink } from '../nero/week-view.js';
 import { planCopyHints } from '../nero/personal-copy.js';
 import { howBlock } from '../route/step-help-view.js';
 import { NOTE_IN, NOTE_OUT, loginLine, savedWhen } from '../account/login-entry.js';
-import { todayModel, nowCard, weekList, levelBlock, datesBlock, applicationsBlock, weekTaskTitle, checkpointDateText, privateDueText, appendWeekWhy } from './today-view.js';
+import { todayModel, nowCard, weekList, weekTaskTitle, checkpointDateText, privateDueText, appendWeekWhy, remember } from './today-view.js';
 import { renderWeekRecovery, renderWeekReview, renderGoalChange } from './weekly-view.js';
 import { renderApplicationMoney } from './application-money-view.js';
 import { renderReadiness, renderFutureReadiness } from './filing-readiness-view.js';
@@ -339,9 +338,9 @@ function appendDecision(node, { id, decision, reason }, props) {
 
 function outsideWeek(rows) {
   if (!rows?.length) return null;
-  const box = el('section','home-block');
+  const box = el('section');
   box.dataset.weekEssentials = '';
-  box.append(el('h3', null, 'Обязательное вне недели'),
+  box.append(el('h4', null, 'Обязательное вне недели'),
     el('p', 'route-detail', 'Эти проверки не стоят в делах этой недели. Не добавляем часы или даты. Сначала используй то, что у тебя уже есть.'));
   const list = el('ul','route-gaps');
   for (const row of rows) {
@@ -354,42 +353,65 @@ function outsideWeek(rows) {
   return box;
 }
 
-function checkpoints(plan, props) {
-  if (!plan.goals.length) return null;
-  const box = el('section', 'home-block');
-  box.dataset.planCheckpoints = '';
-  box.append(el('h3', null, 'Следующий шаг по каждой программе'));
-  const rows = el('ul', 'route-gaps');
+// Раскрытие, которое переживает перерисовку. Пустое не показываем.
+function fold(key, title, ...parts) {
+  const kids = parts.filter(Boolean);
+  if (!kids.length) return null;
+  const box = remember(el('details', 'fold'), key);
+  box.dataset.fold = key;
+  box.append(el('summary', null, title), ...kids);
+  return box;
+}
+
+const EXAM_NOTICES = ['exam-result-check', 'exam-too-late', 'exam-closed'];
+
+// Всё, что нужно сверить, собрано по программам: следующий шаг, язык, экзамен
+// и сроки. Раньше одна программа встречалась в четырёх блоках подряд.
+function programChecks(plan, props, warnings) {
   const byId = new Map(plan.weeks.flatMap(week => week.tasks.map(task => [task.taskId, {task,week}])));
+  const notice = (warning) => {
+    const strong = warning.checkBeforeFiling || warning.code !== 'language-readiness' && !EXAM_NOTICES.includes(warning.code);
+    const row = el('div');
+    if (warning.code === 'language-readiness') row.dataset.languageCheck = '';
+    if (EXAM_NOTICES.includes(warning.code)) row.dataset.examFallback = '';
+    row.append(el('p', strong ? 'route-warn' : 'route-detail', [warning.text, warning.privateAction && privateDueText(warning.dueOn, props.today)].filter(Boolean).join(' ')));
+    for (const source of warning.notes ?? []) row.append(el('p', 'route-detail', source));
+    const source = safeHttpUrl(warning.url), free = safeHttpUrl(warning.freeUrl);
+    if (source) row.append(link('Сверить официальные условия', source, null));
+    if (free) row.append(' ', link(warning.freeLabel, free, null));
+    return row;
+  };
+  const known = new Set(plan.goals.map(({ id }) => id));
+  const common = warnings.filter(({ goalId }) => !known.has(goalId)).map(notice);
+  const rows = el('ul', 'plan-goals');
+  rows.dataset.planCheckpoints = '';
   for (const goal of plan.goals) {
     const row = el('li');
-    row.append(link(goal.name.split(' — ')[0], `#program/${encodeURIComponent(goal.id)}`));
+    row.append(link(goal.name.split(' — ')[0], `#program/${encodeURIComponent(goal.id)}`, null));
     if (ROLES[goal.role]) row.append(el('p', 'route-detail', ROLES[goal.role]));
     const point = goal.checkpoint;
     if (point) {
       const {task,week} = byId.get(point.taskId) ?? {};
-      row.append(el('p', null, task ? weekTaskTitle(task, props) : point.title));
+      row.append(el('p', null, `Следующий шаг: ${task ? weekTaskTitle(task, props) : point.title}`));
       const date = checkpointDateText(goal, task, props.today);
       if (date) row.append(el('p', point.privateDue && point.date < props.today ? 'route-warn' : 'route-detail', date));
       const trace = explainCheckpointTask(goal,task,props,week);
       if (trace) appendWeekWhy(row,task,props,week,trace,'Почему этот шаг');
     }
+    row.append(...warnings.filter(({ goalId }) => goalId === goal.id).map(notice));
     if (goal.reason) appendDecision(row, goal, props);
     rows.append(row);
   }
-  box.append(rows);
   if (plan.backup) {
-    const reserve = el('section', 'route-week');
-    reserve.dataset.planBackup = plan.backup.status;
-    reserve.append(el('h4', 'route-phase-title', plan.backup.status === 'conditional' ? 'Запас: проверь расходы' : 'Запас'));
-    if (plan.backup.id) {
-      reserve.append(link(plan.backup.name, `#program/${encodeURIComponent(plan.backup.id)}`),
-        el('p', 'route-detail', 'Предложение, не сохранённая цель.'));
-    }
-    appendDecision(reserve, plan.backup, props);
-    box.append(reserve);
+    const row = el('li');
+    row.dataset.planBackup = plan.backup.status;
+    row.append(el('strong', null, plan.backup.status === 'conditional' ? 'Запас: проверь расходы' : 'Запас'));
+    if (plan.backup.id) row.append(link(plan.backup.name, `#program/${encodeURIComponent(plan.backup.id)}`, null),
+      el('p', 'route-detail', 'Предложение, не сохранённая цель.'));
+    appendDecision(row, plan.backup, props);
+    rows.append(row);
   }
-  return box;
+  return [...common, rows.children.length ? rows : null, outsideWeek(plan.essentialOutside)];
 }
 
 let courseHours;
@@ -474,7 +496,7 @@ function keepCourseDetails(previous, next) {
 
 function budgetPicker(routeState, handlers) {
   if (!handlers.onPlanBudget) return null;
-  const box = el('details', 'fold');
+  const box = el('details', 'route-more');
   box.dataset.planBudget = '';
   box.append(el('summary', null, 'Бюджет на подачу'));
   const form = el('form');
@@ -493,9 +515,8 @@ function budgetPicker(routeState, handlers) {
 
 function weekTimePicker(routeState, week, handlers, previousOutside) {
   if (!handlers.onWeekHours || !week?.capacity) return null;
-  const box = el('section', 'route-week');
+  const box = el('section');
   box.dataset.weekHours = '';
-  box.append(el('h3', 'route-phase-title', 'Время на неделю'));
   const form = el('form');
   const select = el('select');
   const current = routeState.hoursPerWeek;
@@ -524,7 +545,7 @@ function weekTimePicker(routeState, week, handlers, previousOutside) {
     'Отметки остались в журнале. По оценкам сделанные дела уже заняли больше текущего лимита.'));
   if (!outside.length) return box;
 
-  const details = el('details', 'fold');
+  const details = el('details', 'route-more');
   details.dataset.weekHoursOutside = '';
   details.dataset.weekStart = week.start ?? '';
   details.dataset.hours = String(current);
@@ -569,7 +590,7 @@ function weekTimePicker(routeState, week, handlers, previousOutside) {
 
 function schoolWeekPicker(routeState, week, handlers) {
   if (!handlers.onSchoolWeek || !week) return null;
-  const details = el('details', 'fold');
+  const details = el('details', 'route-more');
   details.dataset.schoolWeek = '';
   details.append(el('summary', null, 'Неделя школьных экзаменов'));
   const form = el('form');
@@ -674,28 +695,24 @@ function renderPlan(root, props, model = todayModel(props)) {
   const previousOutside = root.querySelector('[data-week-hours-outside]');
   const hadOutsideSummaryFocus = Boolean(previousOutside && previousOutside.firstElementChild === document.activeElement);
   const hours = weekTimePicker(routeState, model.week, handlers, previousOutside);
-  if (hours) main.append(hours);
   const changed = renderGoalChange(props.goalChange, props);
   if (changed) main.append(changed);
   const readiness = renderReadiness(personal?.readiness, props);
   if (readiness) main.append(readiness);
-  const weeks = personal && upcomingWeeks(personal, props, root.querySelector('#upcoming-weeks'));
-  if (weeks) {
-    const preview = button('Посмотреть следующую неделю', () => {
-      weeks.box.open = true;
-      weeks.expand();
-      const next = weeks.box.querySelector('details');
-      next.open = true;
-      const summary = next.querySelector('summary');
-      summary.focus({ preventScroll: true });
-      summary.scrollIntoView({ block: 'center' });
-    }, 'link-button');
-    preview.setAttribute('aria-controls', weeks.box.id);
-    preview.dataset.nextWeekLink = '';
-    main.append(preview);
+  // Срок на этой неделе видно без раскрытий.
+  const urgent = personal?.warnings.filter(({ code, actionDue }) => code === 'application-capacity' && actionDue && actionDue <= personal.week.end) ?? [];
+  for (const warning of urgent) {
+    const goal = personal.goals.find(({ id }) => id === warning.goalId);
+    const name = goal?.name.split(' — ')[0];
+    const clock = goal?.deadline?.closes === warning.actionDue ? goal.deadline.clock : null;
+    const row = el('p', 'route-warn', `Срок подачи${name ? ` в ${name}` : ''}: ${formatDue(warning.actionDue, clock)}. ${warning.text}`);
+    if (warning.goalId) row.append(' ', link('Открыть условия подачи', `#program/${encodeURIComponent(warning.goalId)}`, null));
+    main.append(row);
   }
-  for (const part of [renderOfferActions(model.offerActions, props), recommendationPart(props),
-    personal ? renderWeekRecovery(personal.recovery, handlers) : props.weekly ? renderWeekReview(props.weekly.review, handlers) : null]) if (part) main.append(part);
+  const reviewed = Boolean(personal?.recovery?.reviewedOn);
+  const recovery = personal ? renderWeekRecovery(personal.recovery, handlers) : props.weekly ? renderWeekReview(props.weekly.review, handlers) : null;
+  for (const part of [renderOfferActions(model.offerActions, props), recommendationPart(props), reviewed ? null : recovery,
+    model.week?.tasks.length ? weekList(model, props) : null]) if (part) main.append(part);
   if (!personal && view.next.length) main.append(rows('Дальше', view.next.map((step) => dateRow({
     date: step.due ?? null, title: planTaskLabel(step), note: [step.kind === 'document' ? 'Документ' : '', stepFor(step)].filter(Boolean).join(' · ') || 'без срока', run: () => handlers.onOpenStep(step.id),
   })), link('Все дела', '#route/preparation')));
@@ -704,100 +721,36 @@ function renderPlan(root, props, model = todayModel(props)) {
   cols.append(main);
   if (model.goals.length) {
     const side = el('div', 'home-side');
-    side.append(rows(`Мои цели (${model.goals.length})`, model.goals.map((goal) => goalRow(goal, today, handlers, view.past.find((item) => item.id === goal.id))),
-      link('Добавить программу', '#programs')));
+    side.append(rows(`Мои цели (${model.goals.length})`, model.goals.map((goal) => goalRow(goal, today, handlers, view.past.find((item) => item.id === goal.id)))));
     cols.append(side);
-  } else main.append(link('Выбрать программу', '#programs'));
+  } else main.append(link('Выбрать программы', '#programs', 'button'));
 
-  if (personal) {
-    const urgent = personal.warnings.filter(({ code, actionDue }) => code === 'application-capacity' && actionDue && actionDue <= personal.week.end);
-    for (const warning of urgent) {
-      const goal = personal.goals.find(({ id }) => id === warning.goalId);
-      const name = goal?.name.split(' — ')[0];
-      const clock = goal?.deadline?.closes === warning.actionDue ? goal.deadline.clock : null;
-      const row = el('p', 'route-warn', `Срок подачи${name ? ` в ${name}` : ''}: ${formatDue(warning.actionDue, clock)}. ${warning.text}`);
-      if (warning.goalId) row.append(' ', link('Открыть условия подачи', `#program/${encodeURIComponent(warning.goalId)}`));
-      main.append(row);
-    }
-    const notices = personal.warnings.filter(({ code }) => code === 'language-readiness');
-    if (notices.length) {
-      const box = el('section', 'route-week');
-      box.dataset.languageCheck = '';
-      box.append(el('h3', 'route-phase-title', 'Язык обучения и подача'));
-      for (const notice of notices) {
-        const goal = personal.goals.find(({ id }) => id === notice.goalId);
-        const title = goal?.name.split(' — ')[0];
-        const row = el('div', 'route-week-item');
-        if (title) row.append(el('p', 'route-step-title', title));
-        row.append(el('p', notice.checkBeforeFiling ? 'route-warn' : 'route-detail', notice.text));
-        for (const source of notice.notes) row.append(el('p', 'route-detail', source));
-        if (notice.url) row.append(link('Условия программы', notice.url));
-        box.append(row);
-      }
-      main.append(box);
-    }
-  }
-  // Ниже первого экрана: неделя, уровень и даты. Их дом — «Мой план», задача 0019.
+  // Справка и настройки: на экране только названия.
   const more = el('div', 'home-more');
-  if (model.week?.tasks.length) {
-    const week = el('details', 'fold');
-    const list = weekList(model, props);
-    const nero = neroLink(model, props);
-    if (nero) list.append(nero);
-    if (handlers.onCalendar) {
-      const result = el('p', 'route-detail');
-      result.setAttribute('role', 'status');
-      const calendar = button('Скачать календарь (.ics)', async () => {
-        calendar.disabled = true;
-        try { result.textContent = await handlers.onCalendar(); }
-        finally { calendar.disabled = false; }
-      }, 'button button-quiet');
-      list.append(calendar, result);
-    }
-    week.append(el('summary', null, `Вся неделя · ${model.doneCount} из ${model.tasks.length} · ${model.week.minutes} из ${model.week.budget} мин`), list);
-    week.open = Boolean(personal);
-    (personal ? main : more).append(week);
+  const weeks = personal && upcomingWeeks(personal, props, root.querySelector('#upcoming-weeks'));
+  const courses = personal && courseList(personal, props);
+  courseFocus = keepCourseDetails(previousCourses, courses);
+  let calendar = null;
+  if (handlers.onCalendar && model.week?.tasks.length) {
+    calendar = el('div');
+    const result = el('p', 'route-detail');
+    result.setAttribute('role', 'status');
+    const save = button('Скачать календарь (.ics)', async () => {
+      save.disabled = true;
+      try { result.textContent = await handlers.onCalendar(); }
+      finally { save.disabled = false; }
+    }, 'link-button');
+    calendar.append(save, result);
   }
-  if (personal) {
-    const examNotices = personal.warnings.filter(({ code }) => ['exam-result-check', 'exam-too-late', 'exam-closed'].includes(code));
-    if (examNotices.length) {
-      const box = el('section', 'route-week');
-      box.dataset.examFallback = '';
-      box.append(el('h3', 'route-phase-title', 'Если результат не успеет'));
-      for (const notice of examNotices) {
-        const title = personal.goals.find(({ id }) => id === notice.goalId)?.name.split(' — ')[0];
-        const row = el('div', 'route-week-item');
-        if (title) row.append(el('p', 'route-step-title', title));
-        row.append(el('p', 'route-detail', notice.text));
-        if (notice.url) row.append(link('Сверить официальные условия', notice.url));
-        if (notice.freeUrl) row.append(' ', link(notice.freeLabel, notice.freeUrl));
-        box.append(row);
-      }
-      main.append(box);
-    }
-    for (const warning of personal.warnings) {
-      if (examNotices.includes(warning)) continue;
-      if (warning.code === 'language-readiness' || warning.code === 'school-exam-week' || warning.code === 'application-capacity' && warning.actionDue && warning.actionDue <= personal.week.end) continue;
-      const name = personal.goals.find((goal) => goal.id === warning.goalId)?.name.split(' — ')[0];
-      const note = [warning.text, warning.privateAction && privateDueText(warning.dueOn, today)].filter(Boolean).join(' ');
-      const row = el('p', 'route-warn', name ? `${name}: ${note}` : note);
-      const source = safeHttpUrl(warning.url);
-      const free = safeHttpUrl(warning.freeUrl);
-      if (source) row.append(' ', link('Сверить официальные условия', source));
-      if (free) row.append(' ', link(warning.freeLabel, free));
-      main.append(row);
-    }
-    const courses = courseList(personal, props);
-    courseFocus = keepCourseDetails(previousCourses, courses);
-    for (const part of [checkpoints(personal, props), outsideWeek(personal.essentialOutside), courses, weeks?.box, renderFutureReadiness(personal.readiness, today), schoolWeekPicker(routeState, model.week, handlers), budgetPicker(routeState, handlers)]) {
-      if (part) main.append(part);
-    }
-  }
-  if (props.weekly?.workBacklog) more.append(el('p', 'route-detail', `Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Моём плане».`));
-  const reference = el('details', 'fold');
-  reference.append(el('summary', null, 'Уровень и даты'));
-  for (const block of [levelBlock(model), datesBlock(model), model.goals.length ? null : applicationsBlock(model)]) if (block) reference.append(block);
-  if (reference.children.length > 1) more.append(reference);
+  const checks = personal?.warnings.filter(warning => warning.code !== 'school-exam-week' && !urgent.includes(warning)) ?? [];
+  for (const part of [
+    personal && fold('checks', 'Что уточнить по программам', ...programChecks(personal, props, checks), renderFutureReadiness(personal.readiness, today)),
+    weeks?.box, courses,
+    fold('settings', `Настроить неделю · ${routeState.hoursPerWeek} ч`, hours,
+      personal && schoolWeekPicker(routeState, model.week, handlers), personal && budgetPicker(routeState, handlers), calendar,
+      props.weekly?.workBacklog ? el('p', 'route-detail', `Шагов работ вне плана недели: ${props.weekly.workBacklog}. Проверь доступное время и выбранные дни; лишние работы можно поставить на паузу в «Плане».`) : null,
+      reviewed ? recovery : null),
+  ]) if (part) more.append(part);
   const heading = head(view.title, view.line);
   const card = main.firstElementChild;
   let preview = null;
@@ -810,9 +763,8 @@ function renderPlan(root, props, model = todayModel(props)) {
     const rows = [];
     for (const node of card.children) {
       const kind = {'today-tag': 'tag', 'today-now-title': 'title', 'route-detail': 'detail'}[node.className];
-      if (!kind || node.hidden || node.childElementCount && !node.hasAttribute('data-week-why')) break;
-      const content = node.hasAttribute('data-week-why') ? node.firstChild?.textContent : node.textContent;
-      if (content) rows.push([kind, content]);
+      if (!kind || node.hidden || node.childElementCount) break;
+      if (node.textContent) rows.push([kind, node.textContent]);
     }
     preview = { heading: [view.title, view.line], rows, side: model.goals.length > 0 };
   }

@@ -97,7 +97,6 @@ html[data-home][data-week-preview-layout] main{grid-column:2}
 .home-cols>:only-child{grid-column:1/-1}
 }
 
-body:is([data-screen=landing],[data-screen=auth]) .data-cleanup{display:none}
 body[data-screen=auth] .topbar [data-login]{display:none}
 /* Внутри сайта тема живёт в «Я»; в шапке она только там, где «Я» нет. */
 #app body[data-screen]:not([data-screen=landing],[data-screen=auth]) .theme-toggle,#app[data-known] body:not([data-screen]) .theme-toggle{display:none}

@@ -1,4 +1,5 @@
 import { formatDate, formatDue } from '../lib/format.js';
+import { remember } from './today-view.js';
 
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 // Сверка прошлых недель: что сделано, что переносим. Нужна и на «Сегодня», и в маршруте.
@@ -35,7 +36,7 @@ function savedWeekReview(recovery) {
     return count ? [`${label}: ${count}`] : [];
   });
   box.append(el('p', 'route-detail', summary.join(' · ')));
-  const details = el('details', 'route-more');
+  const details = remember(el('details', 'route-more'), 'recovery-reviewed');
   details.append(el('summary', null, 'Что видно в журнале и плане'));
   const list = el('ul', 'route-gaps');
   for (const item of recovery.items) {
@@ -59,7 +60,7 @@ export function renderWeekRecovery(recovery, handlers) {
   const heading = el('h3', 'route-phase-title', 'План после паузы');
   heading.id = 'week-recovery-heading';
   box.setAttribute('aria-labelledby', heading.id);
-  box.append(heading, el('p', 'route-detail', 'План обновлён от сегодняшнего дня. Отметки сохранены; сроки программ не сдвинулись.'));
+  box.append(heading, el('p', 'route-detail', 'План пересчитан с сегодняшнего дня. Отметки сохранены, сроки программ прежние.'));
   const goals = el('ul', 'route-gaps');
   for (const goal of recovery.goals) {
     const row = el('li');
@@ -74,7 +75,10 @@ export function renderWeekRecovery(recovery, handlers) {
     row.append(el('p', 'route-detail', goal.reason));
     goals.append(row);
   }
-  if (goals.children.length) box.append(goals);
+  // Подробности — под одним раскрытием: главное, что отметки целы, а план новый.
+  const more = remember(el('details', 'route-more'), 'recovery');
+  more.append(el('summary', null, recovery.items.length ? `Что изменилось (${recovery.items.length})` : 'Что изменилось'));
+  if (goals.children.length) more.append(goals);
   if (recovery.backup) {
     const row = el('p', 'route-detail', 'Запас: ');
     if (recovery.backup.id) {
@@ -83,18 +87,15 @@ export function renderWeekRecovery(recovery, handlers) {
       row.append(link, ' ');
     }
     row.append(recovery.backup.reason);
-    box.append(row);
+    more.append(row);
   }
   if (recovery.items.length) {
-    const details = el('details', 'route-more');
-    details.append(el('summary', null, `Как изменились дела (${recovery.items.length})`));
-    details.open = true;
     const count = outcome => recovery.items.filter(item => item.outcome === outcome).length;
     const labels = [['today-week', 'На этой неделе'], ['later-week', 'Перенесено'],
       ['verify', 'Сначала проверить'], ['drop', 'Не в новом плане']];
     const counts = labels.map(([outcome, label]) => [count(outcome), label])
       .filter(([n]) => n).map(([n, label]) => `${label}: ${n}`);
-    details.append(el('p', 'route-detail', counts.join(' · ')));
+    more.append(el('p', 'route-detail', counts.join(' · ')));
     const list = el('ul', 'route-gaps');
     for (const item of recovery.items) {
       const row = el('li');
@@ -106,8 +107,9 @@ export function renderWeekRecovery(recovery, handlers) {
       if (item.outcome === 'later-week' && item.nextWeek) row.append(el('p', 'route-detail', `Неделя с ${formatDate(item.nextWeek)}`));
       list.append(row);
     }
-    details.append(list); box.append(details);
+    more.append(list);
   }
+  if (more.children.length > 1) box.append(more);
   const button = el('button', 'button button-quiet', 'Понятно');
   button.type = 'button';
   button.addEventListener('click', () => handlers.onReview([]));
@@ -125,20 +127,21 @@ export function renderGoalChange(change, props) {
   const name = id => (props.programs.find(program => program.id === id)?.name?.ru ?? id).split(' — ')[0];
   box.append(title, el('p', 'route-detail', `Из плана убрано: ${change.removed.map(name).join(', ')}.`));
   if (change.added.length) box.append(el('p', 'route-detail', `Добавлено: ${change.added.map(name).join(', ')}.`));
-  box.append(el('p', 'route-detail', 'Записанные баллы и даты экзаменов не сброшены. Сверь, какие результаты и форматы принимает новая программа.'));
-  if (change.commonDocuments.length) box.append(el('p', 'route-detail', `Общие документы уже отмечены: ${change.commonDocuments.join('; ')}. Проверки перевода и заверения для нового вуза не зачтены автоматически.`));
-  const archive = el('a', 'link-button', 'Открыть материалы и ответы в «Заявках»');
+  const details = remember(el('details', 'route-more'), 'goal-change');
+  details.append(el('summary', null, 'Что с делами и материалами'),
+    el('p', 'route-detail', 'Записанные баллы и даты экзаменов не сброшены. Сверь, какие результаты и форматы принимает новая программа.'));
+  if (change.commonDocuments.length) details.append(el('p', 'route-detail', `Общие документы уже отмечены: ${change.commonDocuments.join('; ')}. Проверки перевода и заверения для нового вуза не зачтены автоматически.`));
+  if (change.essayDrafts) details.append(el('p', 'route-detail', `Эссе и короткие ответы в архиве: ${change.essayDrafts}. Возьми подходящие примеры, но проверь новый вопрос.`));
+  const archive = el('a', null, 'Открыть материалы и ответы в «Заявках»');
   archive.href = '#route/applications';
-  if (change.essayDrafts) box.append(el('p', 'route-detail', `Эссе и короткие ответы в архиве: ${change.essayDrafts}. Возьми подходящие примеры, но проверь новый вопрос.`));
-  box.append(el('p', 'route-detail', 'Старые сроки и отметки отправки не перенесены.'), archive);
+  details.append(el('p', 'route-detail', 'Старые сроки и отметки отправки не перенесены.'), archive);
   if (change.tasks.length) {
-    const details = el('details', 'route-more');
-    details.open = true;
-    details.append(el('summary', null, 'Какие дела ушли из очереди'));
+    details.append(el('p', null, 'Ушли из очереди:'));
     const list = el('ul', 'route-gaps');
     for (const label of new Set(change.tasks.map(task => task.title))) list.append(el('li', null, label));
-    details.append(list); box.append(details);
-  } else box.append(el('p', 'route-detail', 'Отдельных дел прежней цели, которые нужно снять с очереди, не было.'));
+    details.append(list);
+  } else details.append(el('p', 'route-detail', 'Отдельных дел прежней цели, которые нужно снять с очереди, не было.'));
+  box.append(details);
   const button = el('button', 'button button-quiet', 'Понятно');
   button.type = 'button';
   button.addEventListener('click', props.handlers.onAcknowledgeGoalChange);
