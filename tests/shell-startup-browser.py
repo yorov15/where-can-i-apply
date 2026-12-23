@@ -33,6 +33,8 @@ class Site(SimpleHTTPRequestHandler):
         else:
             super().do_GET()
 
+# Модулей больше сотни: очередь по умолчанию (5) роняет часть соединений.
+ThreadingHTTPServer.request_queue_size = 256
 with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_address[1]}'
@@ -75,7 +77,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(page.locator('#app-boot')).to_be_hidden()
         expect(page.locator('#today-body')).to_have_attribute('data-stage', 'plan')
         assert not page.locator('#main').evaluate('el=>el.inert')
-        assert not page.locator('.data-cleanup').evaluate('el=>el.inert')
+        # Неделя рисуется раньше полного кода: дождёмся и его.
+        page.wait_for_function("() => !document.querySelector('.data-cleanup').inert")
         assert page.evaluate("JSON.parse(localStorage.getItem('eligibility-route')).goals[0]") == 'auca'
         # И старый URL возврата входит через ту же успешную отрисовку; логина в тесте нет.
         page.goto(base + '/?login=ok#today')

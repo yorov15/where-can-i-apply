@@ -12,8 +12,12 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--before', required=True, type=Path, help='копия прежнего sw.js')
 parser.add_argument('--repro-only', action='store_true')
 args = parser.parse_args()
+ROOT = Path(__file__).resolve().parents[1]
 original = args.before.read_bytes()
-updated = (Path(__file__).resolve().parents[1] / 'sw.js').read_bytes()
+updated = (ROOT / 'sw.js').read_bytes()
+# Без этих файлов новый sw не устанавливается: офлайн-неделю он сохраняет сразу.
+WEEK = {'/offline-week.html': 'text/html; charset=utf-8', '/css/offline-week.css': 'text/css',
+        '/js/today/offline-week-view.js': 'application/javascript; charset=utf-8'}
 current = {'version': 1, 'worker': original, 'online': True}
 
 class Site(BaseHTTPRequestHandler):
@@ -48,6 +52,8 @@ navigator.serviceWorker.register('/sw.js');
             body = "document.getElementById('words').textContent = 'Справка сохранена';".encode()
         elif url.path == '/sw.js':
             kind, body = 'application/javascript; charset=utf-8', current['worker']
+        elif url.path in WEEK:
+            kind, body = WEEK[url.path], (ROOT / url.path[1:]).read_bytes()
         else:
             self.send_error(404)
             return
@@ -119,6 +125,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Site) as server:
         current['online'] = False
         for route in ('/', '/?login=ok'):
             page.goto(base + route)
+            if route == '/':
+                expect(page).to_have_title('Неделя без сети — Nerio')
+                continue
             expect(page.get_by_role('heading', name='Не удалось открыть Nerio')).to_be_visible()
             assert page.get_by_role('link', name='Попробовать снова').get_attribute('href') == '/'
             assert page.locator('script').count() == 0
