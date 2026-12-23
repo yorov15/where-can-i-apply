@@ -1035,7 +1035,7 @@ let previewTimer = 0;
 const schedulePreview = () => { clearTimeout(previewTimer); previewTimer = setTimeout(updatePreview, 200); };
 form.addEventListener('input', schedulePreview);
 form.addEventListener('change', schedulePreview);
-for (const id of ['wizard-next', 'wizard-back', 'show-results']) document.getElementById(id).addEventListener('click', updatePreview);
+for (const id of ['wizard-next', 'wizard-back', 'show-results']) document.getElementById(id).addEventListener('click', () => setTimeout(updatePreview));
 // Тот же путь, что у главной кнопки: проверка полей, конец мастера, ответ.
 document.getElementById('wizard-preview-open').addEventListener('click', () => finishButton.click());
 

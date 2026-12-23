@@ -59,7 +59,7 @@ function renderList(props) {
 
 function modeBanner(props) {
   const goals = (props.routeState?.goals ?? []).filter(id => props.programs?.some(item => item.id === id));
-  const line = goals.length ? modeLine(portfolioMode({ goals, cards: goalCards(props.programs, goals), today: props.today }), props.programs) : null;
+  const line = goals.length ? modeLine(portfolioMode({ goals, cards: goalCards(props.programs, goals, props.route), today: props.today }), props.programs) : null;
   if (!line) return [];
   const box = el('p', 'route-detail', `${line.lead}. ${line.text}`);
   box.dataset.mode = line.mode;

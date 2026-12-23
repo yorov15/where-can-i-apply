@@ -98,6 +98,8 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
 
   // Поле не теряет фокус между нажатием и отпусканием: иначе под полем
   // появляется строка, кнопка уезжает и первое нажатие пропадает.
+  // Поправили поле — старая ошибка больше не верна.
+  for (const type of ['input', 'change']) form.addEventListener(type, () => { error.textContent = ''; });
   next.addEventListener('mousedown', (event) => event.preventDefault());
   next.addEventListener('click', () => {
     if (form.contains(document.activeElement) && document.activeElement !== next) document.activeElement.blur();

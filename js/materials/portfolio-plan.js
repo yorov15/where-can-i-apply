@@ -18,8 +18,11 @@ export const needTone = need => ({ required: 'tag need-required', some: 'tag nee
 export const shortName = program => (program?.name?.ru ?? program?.id ?? '').split(' — ')[0].split(':')[0].trim();
 
 // Карточки целей в форме, которую ждёт materials-plan: {id: {deadline}}.
-export function goalCards(programs, goals) {
-  return Object.fromEntries(goals.map(id => [id, programs.find(item => item.id === id)]).filter(([, card]) => card));
+// Срок набора, в который ученик ещё не поступает, сюда не попадает: он торопил бы зря.
+export function goalCards(programs, goals, route = null) {
+  const later = new Set((route?.goals ?? []).filter(goal => goal.prepOnly).map(goal => goal.id));
+  return Object.fromEntries(goals.map(id => [id, programs.find(item => item.id === id)]).filter(([, card]) => card)
+    .map(([id, card]) => [id, later.has(id) ? { ...card, deadline: null } : card]));
 }
 
 const MODE_TEXT = {
@@ -64,9 +67,9 @@ export function essaysFor(state, goalId) {
 
 // Всё, что нужно шагам 2–4б, одним объектом. Материалы грузятся по сети,
 // поэтому функция асинхронная; ошибка одного файла не роняет остальные.
-export async function loadPlan({ programs, routeState, today }, load = loadMaterials) {
+export async function loadPlan({ programs, routeState, today, route = null }, load = loadMaterials) {
   const goals = (routeState?.goals ?? []).filter(id => programs.some(item => item.id === id));
-  const cards = goalCards(programs, goals);
+  const cards = goalCards(programs, goals, route);
   const urls = Object.fromEntries(goals.map(id => [id, `#program/${encodeURIComponent(id)}`]));
   const materials = await load(goals);
   const table = materialsTable({ goals, materials, cards, urls });

@@ -12,7 +12,7 @@ import { renderFeeWaiver } from '../application/fee-waiver-view.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { EXPLAIN_URL } from '../lib/config.js';
 import { formatDate } from '../lib/format.js';
-import { statusOf, goalProgress, progressLine } from '../lib/goal-status.js';
+import { statusOf, goalProgress, PREP_LINE, progressLine } from '../lib/goal-status.js';
 import { interviewEntry } from '../application/interview-view.js';
 import { loadMaterials } from '../materials/materials-data.js';
 import { MATERIAL_TYPES, NEED_LABELS } from '../portfolio/materials-plan.js';
@@ -280,14 +280,27 @@ function actionsBlock(props, view, id) {
   }
   box.append(actions);
   if (planned && route?.goals.some(goal => goal.id === id)) {
-    box.append(el('p', 'route-goal-meta', progressLine(goalProgress(route, id), statusOf(routeState, id))));
+    box.append(el('p', 'route-goal-meta', route.goals.find(goal => goal.id === id).prepOnly ? PREP_LINE : progressLine(goalProgress(route, id), statusOf(routeState, id))));
   }
   return box;
 }
 
 // props: { row, loading, details, plan, route, routeState, today, countryTotal, guest, handlers }.
 // row — null, пока программу ищем, или когда такой нет.
+// Экран перерисовывают догрузка, синхронизация и вторая вкладка: раскрытое
+// человеком остаётся раскрытым, пока он на той же программе.
 export function renderProgram(root, props) {
+  const id = props.row?.program.id ?? '';
+  const opened = id && root.dataset?.programId === id
+    ? new Set([...root.querySelectorAll('details[open] > summary')].map((node) => node.textContent)) : new Set();
+  paintProgram(root, props);
+  if (root.dataset) root.dataset.programId = id;
+  if (opened.size) for (const node of root.querySelectorAll('details:not([open]) > summary')) {
+    if (opened.has(node.textContent)) node.parentElement.open = true;
+  }
+}
+
+function paintProgram(root, props) {
   const { row, loading, details, today, handlers } = props;
   root.textContent = '';
 

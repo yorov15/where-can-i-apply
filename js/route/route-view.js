@@ -16,7 +16,7 @@ import { examCourseTargets, optionsWithoutExam } from './exam-course-targets.js'
 import { essayCourseGuide, renderEssays } from '../application/essay-view.js';
 import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
-import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
+import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, PREP_LINE, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
 import { loadMaterials } from '../materials/materials-data.js';
 import { MATERIAL_TYPES } from '../portfolio/materials-plan.js';
 import { renderPortfolioSteps, materialScreen } from '../materials/portfolio-steps-view.js';
@@ -274,7 +274,7 @@ function statusRow(goal, route, routeState, handlers) {
   select.value = entry.status;
   select.addEventListener('change', () => handlers.onGoalStatus(goal.id, select.value));
   box.append(el('span', 'route-detail', 'Статус заявки'), select);
-  box.append(el('p', 'route-goal-meta', goal.prepOnly ? 'Пока готовься. Что понадобится, видно в «Делах».' : progressLine(goalProgress(route, goal.id), entry)));
+  box.append(el('p', 'route-goal-meta', goal.prepOnly ? PREP_LINE : progressLine(goalProgress(route, goal.id), entry)));
   return box;
 }
 
@@ -348,7 +348,7 @@ function examPlanningBlock(step, track, plan, onChange) {
   const booked = el('input'); booked.type = 'date'; booked.value = plan.booked ?? '';
   field('date', 'Дата, на которую записался', booked, date => ({ date }));
   if (plan.expired) box.append(el('p', 'route-warn', 'Срок подачи уже прошёл. Дату экзамена для этого набора не рассчитываем.'));
-  else if (plan.lastDate) {
+  else if (plan.lastDate && !step.referenceOnly) {
     box.append(el('p', null, `Ориентир для сдачи: до ${formatDate(plan.lastDate)}${plan.expectedDeadline ? ' (срок подачи ожидаемый)' : ''}.`));
     if (!plan.hasTime) box.append(el('p', 'route-warn', 'Эта дата уже прошла. Уточни у вуза возможность дослать результат или выбери следующий набор.'));
     else box.append(el('p', 'route-detail', plan.canReserveRetake
@@ -413,7 +413,8 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
   const named = planTaskLabel(step);
   const labelText = step.phase === 'docs' ? named.replace(/^Проверь: /u, '') : named;
   // В неделе нужен короткий заголовок: там строка одна на дело, а не абзац.
-  const parts = compact ? { short: labelText, rest: '' } : splitTitle(labelText);
+  const parts = step.kind === 'apply' && step.referenceOnly ? { short: 'Подать заявку, когда вуз объявит срок твоего набора', rest: '' }
+    : compact ? { short: labelText, rest: '' } : splitTitle(labelText);
   const label = el('label', 'route-step-title', parts.short);
   label.htmlFor = check.id;
   body.append(label);
@@ -431,7 +432,7 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
     more.addEventListener('toggle', () => { if (more.isConnected) { if (more.open) openedSteps.add(step.id); else openedSteps.delete(step.id); } });
     more.append(el('summary', null, 'Подробнее'));
     if (parts.rest) more.append(el('p', 'route-detail', parts.rest));
-    more.append(...stepHelp({ ...step, links: [] }));
+    more.append(...stepHelp({ ...step, links: [], ...(step.kind === 'apply' && step.referenceOnly ? { detail: '' } : {}) }));
     if(step.dueKind==='planning') more.append(el('p','route-detail','Дата для твоего плана взята по сроку подачи. Отдельный срок документа или платежа уточни у вуза.'));
     if(step.startBy) more.append(el('p','route-detail',`Начни до ${formatDate(step.startBy)} — расчёт по оценке времени изготовления.`));
     if (step.docSource && !step.docSourceIsExample) {
@@ -494,7 +495,7 @@ function phaseBlock(route, handlers) {
     details.dataset.phase = group.code;
     details.open = openedPhases.get(group.code) ?? group === current;
     details.addEventListener('toggle', () => { if (details.isConnected) openedPhases.set(group.code, details.open); });
-    details.append(el('summary', null, `${group.title}${!tasks.length ? '' : done === tasks.length ? ' · готово' : ` · ${done} из ${tasks.length}`}`));
+    details.append(el('summary', null, `${group.title}${tasks.length !== group.steps.length ? '' : done === tasks.length ? ' · готово' : ` · ${done} из ${tasks.length}`}`));
     for (const step of group.steps) details.append(stepRow(step, step.id, handlers));
     if (group.code === 'tests') {
       const check = el('a', 'link-button', 'Пройти самопроверку к экзамену');
@@ -643,15 +644,16 @@ export function routeSection(hash) {
 }
 
 // Отдельного вопроса для эссе вуз не назвал: показываем, что он о нём пишет.
-function essayAsks(route) {
+// rest — страница уже показала задания других программ, эти идут следом.
+function essayAsks(route, rest = false) {
   const box = el('section', 'route-main');
   if (!route?.goals.length) {
     box.append(el('p', 'route-detail', 'Тренироваться можно и без цели. Задание конкретного вуза появится, когда добавишь программу.'));
     return box;
   }
-  const ids = route.goals.map((goal) => goal.id);
-  loadMaterials(ids).then((found) => {
-    for (const goal of route.goals) {
+  const goals = route.goals.filter((goal) => !rest || !hasEssayStep(route, goal.id));
+  loadMaterials(goals.map((goal) => goal.id)).then((found) => {
+    for (const goal of goals) {
       const items = (found.get(goal.id)?.file?.items ?? []).filter((item) => item.type === 'essay');
       if (!items.length) continue;
       box.append(el('h3', 'program-section', goal.name.split(' — ')[0]));
@@ -662,7 +664,7 @@ function essayAsks(route) {
         box.append(line);
       }
     }
-    if (!box.children.length) box.append(el('p', 'route-detail', 'Для твоих программ задания на эссе в Nerio нет. Проверь требования на странице приёма.'));
+    if (!box.children.length && !rest) box.append(el('p', 'route-detail', 'Для твоих программ задания на эссе в Nerio нет. Проверь требования на странице приёма.'));
   });
   return box;
 }
@@ -745,7 +747,8 @@ export function renderRoute(root, props) {
     const lessons = el('section', 'route-main');
     lessons.dataset.essayCourses = '';
     lessons.append(essayCourseGuide());
-    root.append(goals ?? essayAsks(route), lessons);
+    if (goals) root.append(goals);
+    root.append(essayAsks(route, Boolean(goals)), lessons);
     return;
   }
 
@@ -830,6 +833,8 @@ function removedNote(planIds, handlers) {
   const text = el('p', 'route-detail', `«${name}» убрана из плана.`);
   text.setAttribute('role', 'status');
   line.append(text, back);
+  // Кнопка «Убрать» была ниже: без прокрутки возврата не видно.
+  if (!removedGoal.shown) { removedGoal.shown = true; requestAnimationFrame(() => back.focus()); }
   return [line];
 }
 

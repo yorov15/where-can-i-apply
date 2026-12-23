@@ -32,6 +32,9 @@ const FILE_LINES = {
   'other-cycle': item => `Есть отметка об отправке ${formatDate(item.sentOn)}, но она не подтверждает подачу в этом наборе.`,
 };
 
+// Догрузка данных перерисовывает неделю сразу после сохранения: ответ не должен пропасть.
+let lastSaved = {};
+
 function renderMaterialProgress(materials) {
   if (!materials.length) return null;
   const box = el('details', 'route-more');
@@ -137,6 +140,8 @@ function renderAudit(audit, { routeState, today, handlers }) {
   const save = el('button', 'button button-quiet button-small', 'Сохранить отметки');
   const status = el('p', 'plan-status');
   status.setAttribute('role', 'status');
+  const key = `${audit.goalId}:${audit.stage}:${today}`;
+  if (lastSaved.key === key) status.textContent = lastSaved.text;
   form.append(save, status);
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -147,6 +152,7 @@ function renderAudit(audit, { routeState, today, handlers }) {
     }
     const response = handlers.onSaveReadiness(audit, { fields: next });
     status.textContent = response.message;
+    lastSaved = { key, text: response.message };
     if (response.ok) last.textContent = `Последняя отметка: ${formatDate(today)}. Проверь, не изменилось ли что-то.`;
   });
   card.append(form);

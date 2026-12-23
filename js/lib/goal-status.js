@@ -89,6 +89,7 @@ export function savedStatusText(entry, today) {
   return `Ты отметил ${entry.status === 'answered' ? 'получение ответа' : 'подачу'}${since}.`;
 }
 
+export const PREP_LINE = 'Пока готовься. Что понадобится, видно в «Делах».';
 export function progressLine(progress, entry) {
   const { status, since } = entry;
   const when = since ? ` ${formatDate(since)}` : '';
