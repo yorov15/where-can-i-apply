@@ -76,8 +76,8 @@
   },
   "textConditions": [
     {
-      "ru": "Отбор идёт по вступительному тесту (или SAT/ACT), а не по среднему баллу аттестата: на английских программах до 50–55% мест зарезервировано за иностранцами.",
-      "evidence": "students who are not Italian citizens and are not residents in Italy",
+      "ru": "Для стандартного отбора 55% дают за вступительный тест или SAT/ACT, а 45% — за школьные оценки.",
+      "evidence": "Selection test score — 55%",
       "field": "citizenship",
       "kind": "note"
     },
@@ -150,13 +150,22 @@
       "evidence": "3rd-last and 2nd-last year transcripts",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Если получишь предложение, проверь, сможешь ли внести €3 540 при зачислении. Заявку на Bocconi4Access открывают только после оформления зачисления. Возврат аванса не гарантирован.",
+      "kind": "money",
+      "field": null,
+      "evidence": "only after having completed the enrollment procedure"
     }
   ],
   "deadline": {
     "opens": "2026-11-25",
     "closes": "2027-01-26",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-26T15:00:00+01:00",
+    "closesSource": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
+    "closesEvidence": "26 January 2027 (3:00pm Italian time)"
   },
   "applyUrl": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions",
   "coversInstitutions": {
@@ -197,9 +206,17 @@
       {
         "url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding",
         "contentHash": "sha256:11161727de43ef221303ab095f92b7533eda2599806121aa91016d7ed525d684"
+      },
+      {
+        "url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/results-and-enrollment-2728-ay",
+        "contentHash": "sha256:f7d7cc6ada54e7429cea2f77eda5a5e33d1f1c7b9f5f14ecbc93c832e64fb0d5"
+      },
+      {
+        "url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/deadlines-and-procedure-ay-2027-28",
+        "contentHash": "sha256:975edbe06dc8d23fe3da9b14aadb8e2c0c191ba86e5c7d685e70888a3c973d9f"
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "applyChannel": {

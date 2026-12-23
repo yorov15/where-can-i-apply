@@ -115,8 +115,8 @@
       "kind": "steps"
     },
     {
-      "ru": "Приём открывается дважды в год, перед каждым семестром. В 2026: Pre-ingreso 02–18 февраля и 26 июня – 13 июля; запись на предметы UBA XXI 13 февраля – 1 марта и 8–26 июля. На учёбу в 2027 Pre-ingreso идёт с 12 ноября 2026 по 26 января 2027.",
-      "evidence": "Inscripciones 2026 Febrero Pre-ingreso UBA : desde 02/02 hasta 18/02",
+      "ru": "Для иностранцев без аргентинского DNI предварительная запись на первый семестр 2027 открыта со 2 по 17 февраля. Если у тебя есть DNI, проверь срок своего пути на странице CBC.",
+      "evidence": "la preinscripción para el 1er cuatrimestre de 2027 se realizará del 2 al 17 de febrero de 2027",
       "field": null,
       "kind": "steps"
     },
@@ -140,12 +140,12 @@
     }
   ],
   "deadline": {
-    "opens": "2026-11-12",
-    "closes": "2027-01-26",
+    "opens": "2027-02-02",
+    "closes": "2027-02-17",
     "recurring": "annual",
     "confidence": "confirmed"
   },
-  "applyUrl": "https://www.cbc.uba.ar/inscripciones",
+  "applyUrl": "https://www4.cbc.uba.ar/inscripciones/nodniarg.php",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -188,9 +188,13 @@
       {
         "url": "https://ubaxxi.uba.ar/calendario-academico/",
         "contentHash": "sha256:62c0eca0cba6bbf55ab1572cc10011e9b56806c1bf84621d99419d670c5e84a7"
+      },
+      {
+        "url": "https://www4.cbc.uba.ar/inscripciones/nodniarg.php",
+        "contentHash": "sha256:16aa2cb6d12cfa03b85b4e22f45582a3775bbe24783228c582d6a4e38ce8d248"
       }
     ],
-    "lastVerified": "2026-09-30",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }
