@@ -22,7 +22,7 @@
     "living": false,
     "travel": null,
     "note": {
-      "ru": "Обещания учить всех бесплатно страница не даёт: учёба платная (на осень 2025 это 3 171 000 вон за семестр на гуманитарных и общественных науках, 4 068 000 вон на инженерии и искусствах, 4 023 000 вон за первый семестр на первом курсе). Стипендии есть и крупные: Cornerstone закрывает плату, общежитие, питание и карманные расходы, но только 15 абитуриентам на поток; Presidential даёт плату и общежитие на 4 года; за TOPIK 4 или IELTS 5,5 дают 50% платы за первый семестр. Всё это не право, а отбор."
+      "ru": "Учёба платная. По конкурсу Cornerstone покрывают обучение и общежитие в обычные семестры, частично питание и дают 200 000 вон в месяц. Presidential покрывает обучение и общежитие в обычные семестры, без каникул. Автоматически эти стипендии не назначают."
     }
   },
   "eligibility": {
@@ -39,16 +39,16 @@
     },
     "schoolYears": {
       "notMeasured": true,
-      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "evidence": "Academic Qualification: Applicants who have graduated or are expected to graduate from high school",
       "askBelow": 12
     },
     "graduationYear": {
       "notMeasured": true,
-      "evidence": "you must have completed more than twelve years of elementary to secondary education"
+      "evidence": "Academic Qualification: Applicants who have graduated or are expected to graduate from high school"
     },
     "age": {
       "notMeasured": true,
-      "evidence": "you must have completed more than twelve years of elementary to secondary education, you are not of a Korean nationality, and you have a good academic standing in previous education."
+      "evidence": "Academic Qualification: Applicants who have graduated or are expected to graduate from high school"
     },
     "gpa": {
       "notMeasured": true,
@@ -56,7 +56,7 @@
     },
     "language": {
       "notMeasured": true,
-      "evidence": "All Cornerstone scholarship applicants MUST submit a language test result. e.g. TOEFL, IELTS, IB, TEPS, TOPIK"
+      "evidence": "Cornerstone Scholarship applicants must submit both a language proficiency score certificate and the scholarship application form."
     },
     "exam": {
       "notMeasured": true,
@@ -77,8 +77,8 @@
       "kind": "must"
     },
     {
-      "ru": "Министерство образования Кореи пишет в своём FAQ, что иностранец должен иметь больше двенадцати лет начального и среднего образования. У таджикской школы их одиннадцать, поэтому это условие надо обсуждать с приёмной комиссией до подачи, а не в день закрытия приёма.",
-      "evidence": "you must have completed more than twelve years of elementary to secondary education",
+      "ru": "К началу семестра нужно окончить признанную среднюю школу. В правилах Handong для этого набора нет общего требования ровно 12 лет. Признание именно твоего аттестата уточни до подачи.",
+      "evidence": "Academic Qualification: Applicants who have graduated or are expected to graduate from high school",
       "field": "schoolYears",
       "kind": "must"
     },
@@ -95,8 +95,8 @@
       "kind": "note"
     },
     {
-      "ru": "Обязательного уровня языка для приёма скачанные страницы Handong не называют: ни TOPIK, ни IELTS, ни TOEFL. Министерство образования Кореи при этом напоминает, что знать корейский и сдавать TOPIK для подачи в корейский вуз не обязательно, а правила у каждого вуза свои. Поэтому здесь «не измерено», а не «ограничения нет»: отказывать по языку нечем.",
-      "evidence": "Foreigners do not necessarily have to possess excellent Korean language skills or pass the Korean Language Proficiency Test in order to apply for a Korean university.",
+      "ru": "Для обычного приёма вуз рекомендует языковой сертификат. Если его нет и документы пройдут отбор, язык проверят на собеседовании.",
+      "evidence": "Official language proficiency scores (TOPIK Level 4 or higher, or an official English proficiency score) are recommended documents for submission.",
       "field": "language",
       "kind": "note"
     },
@@ -107,8 +107,8 @@
       "kind": "workaround"
     },
     {
-      "ru": "Для главной стипендии языковой сертификат обязателен: заявку на Cornerstone без результата теста не рассматривают. Подойдёт любой из списка — TOEFL, IELTS, IB, TEPS или TOPIK, то есть и корейский, и английский открывают одну и ту же дверь.",
-      "evidence": "All Cornerstone scholarship applicants MUST submit a language test result. e.g. TOEFL, IELTS, IB, TEPS, TOPIK",
+      "ru": "Для Cornerstone нужны официальный результат языкового экзамена и отдельная анкета на стипендию.",
+      "evidence": "Cornerstone Scholarship applicants must submit both a language proficiency score certificate and the scholarship application form.",
       "field": "language",
       "kind": "must"
     },
@@ -125,26 +125,26 @@
       "kind": "money"
     },
     {
-      "ru": "Стипендия за английский: TOEFL iBT 85 и выше, IELTS 5,5 и выше или TEPS 600 и выше (это новый TEPS 430) дают 50% платы за учёбу. Балл должен быть действителен на дату закрытия приёма.",
-      "evidence": "Students with a valid English Language Score (at the time of Application Deadline) Coverage TOEFL iBT 85 and above IELTS Level 5.5 and above TEPS 600 and above (equivalent to New TEPS 430 and above)",
+      "ru": "За TOEFL iBT от 85, IELTS от 5,5 или New TEPS от 285 можно получить скидку 50% на первый семестр. Результат должен быть действителен к дедлайну. Для граждан перечисленных в руководстве англоязычных стран эта скидка не действует.",
+      "evidence": "TOEFL iBT 85 or higher, IELTS 5.5 or higher, New TEPS 285 or higher 50% tuition waiver",
       "field": "language",
       "kind": "money"
     },
     {
-      "ru": "Cornerstone — самая крупная стипендия: плата за учёбу целиком, взнос за зачисление, общежитие, питание, а на семестрах ещё и карманные расходы около 200 000 вон в месяц. Дают её только 15 абитуриентам на поток, и жить стипендиат обязан в общежитии.",
-      "evidence": "Limited to 15 recipients including freshmen and transferring students Coverage Type A (Tuition 100%) During semesters: • Admission Fee • Tuition Fee • Dormitory Fee • Meals • Daily Expenses (about 200,000 KRW per month)",
+      "ru": "Cornerstone покрывает обучение и общежитие на обычных семестрах, частично помогает с питанием и даёт 200 000 вон в месяц. Для первокурсника помощь действует до восьми семестров при выполнении условий.",
+      "evidence": "Full tuition and dormitory fees for regular semesters*, partial meal support, and an academic support stipend of KRW 200,000 per month.",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Корейский нужен, чтобы удержать Cornerstone: с 5-го семестра стипендию продлевают только тем, у кого есть TOPIK 2. Обойтись совсем без корейского на этой стипендии не выйдет.",
-      "evidence": "Only Students who obtains TOPIK level 2 will continue to receive the Cornerstone Scholarship from the 5th semester.",
+      "ru": "Чтобы сохранить Cornerstone, первокурснику нужен TOPIK 2 к четвёртому семестру. Если не успел, выплату приостанавливают и возобновляют со следующего семестра после сдачи результата.",
+      "evidence": "Freshmen must obtain TOPIK Level 2 or higher by their 4th semester and submit it to the OIA.",
       "field": "language",
       "kind": "money"
     },
     {
-      "ru": "Стипендия Presidential — для лучшего студента из стран, которые не подходят под Cornerstone: плата за учёбу и общежитие целиком на 4 года. Условие то же — держать средний балл не ниже 3,0.",
-      "evidence": "100% of Tuition Fee, Dormitory Fee for 4 years",
+      "ru": "Presidential дают лучшему поступившему из стран вне списка Cornerstone. Стипендия покрывает обучение и общежитие в обычные семестры, без каникул.",
+      "evidence": "100% tuition waiver for regular semesters and full dormitory fees (excluding vacation periods).",
       "field": null,
       "kind": "money"
     },
@@ -223,6 +223,12 @@
       "evidence": "Final admitted students must submit apostille- or consular-authenticated original academic and nationality documents to the Office of International Affairs by February 28 (Spring entry) / August 31 (Fall entry)",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "kind": "documents",
+      "field": null,
+      "ru": "Для обычной заявки нужна банковская справка на 13 000 долларов или больше на имя абитуриента либо спонсора. При подаче на Cornerstone справка необязательна; это исключение не распространяй на оформление визы.",
+      "evidence": "Bank balance certificate showing USD 13,000 or more"
     }
   ],
   "deadline": {
@@ -281,6 +287,10 @@
       {
         "url": "https://www.handong.edu/eng/admission/undergraduate/application/freshman/",
         "contentHash": "sha256:0a3ff66e811531c7bc173cda1975e0a6006030ab5a5dfd58fef30eab4b8f5753"
+      },
+      {
+        "url": "https://www.handong.edu/ext/bbs/download.dcp?id=16397",
+        "contentHash": "sha256:032e2cdae97b50c0d149d4b03e121e0ad24863b45369cb37ffab378aa49e02a7"
       }
     ],
     "lastVerified": "2026-12-23",
