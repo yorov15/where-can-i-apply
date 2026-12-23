@@ -101,7 +101,7 @@
       "kind": "note"
     },
     {
-      "ru": "Три волны: обязывающая ранняя до 1 ноября 2026, обязывающая вторая до 1 января 2027 и обычная до 5 января 2027. Анкета CSS Profile сдаётся отдельно и позже: 10 ноября, 10 января и 1 февраля соответственно.",
+      "ru": "Заявка на поступление: ED I до 1 ноября 2026, ED II до 1 января 2027, обычный тур до 5 января 2027. Отсечка в каждом туре 23:59 EST.",
       "evidence": "Early Decision I November 1 December 15 Early Decision II January 1 February 15 Regular Decision January 5 April 1",
       "field": null,
       "kind": "steps"
@@ -125,8 +125,8 @@
       "kind": "note"
     },
     {
-      "ru": "Помощь считают только по CSS Profile — платной анкете американского College Board. Если родители в разводе, анкету заполняет каждый отдельно. Не сдал вовремя — помощи не будет, а без неё учёба здесь не по карману.",
-      "evidence": "Financial Aid at NYUAD is based on a student's and family's demonstrated financial need.",
+      "ru": "Для помощи по нужде подай CSS Profile. Если родители разведены, живут раздельно или не состоят в браке, проверь правила для второго родителя.",
+      "evidence": "for both their custodial and noncustodial parents",
       "field": null,
       "kind": "must"
     },
@@ -211,13 +211,34 @@
           "contentHash": "sha256:56ae5b1049c9948a87e0f34dfcd85f9d0bd14311f36f17e675a51ac08d947058"
         }
       }
+    },
+    {
+      "ru": "Финпомощь: CSS Profile для ED I до 10 ноября 2026, для ED II до 10 января 2027, для обычного тура до 1 февраля 2027. В каждом случае срок 23:59 EST.",
+      "field": null,
+      "kind": "steps",
+      "evidence": "Early Decision II January 10 Regular Decision February 1"
+    },
+    {
+      "ru": "College Board планирует открыть CSS Profile 15 января, позже опубликованного срока ED II. Проверь кабинет NYU и инструкции NYUAD. По состоянию на 23 декабря NYUAD не объявил новый срок.",
+      "field": null,
+      "kind": "note",
+      "evidence": "January 15, 2027: We expect to reopen CSS Profile to students on the new platform."
+    },
+    {
+      "ru": "После перезапуска College Board отменит сборы за CSS Profile до конца этого цикла. Это не меняет сбор за поступление.",
+      "field": null,
+      "kind": "note",
+      "evidence": "College Board will waive all student fees, including CSS Profile application and college submission fees."
     }
   ],
   "deadline": {
     "opens": null,
     "closes": "2027-01-05",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-05T23:59:00-05:00",
+    "closesSource": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html",
+    "closesEvidence": "Regular Decision January 5 April 1 * The cut-off time for application submission is 11:59pm, EST."
   },
   "applyUrl": "https://nyuad.nyu.edu/en/apply/undergraduate/apply.html",
   "coversInstitutions": {
@@ -229,12 +250,12 @@
   },
   "source": {
     "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html",
-    "lastVerified": "2026-09-19",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "pages": [
       {
         "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html",
-        "contentHash": "sha256:3816204a04b69c5355852405089ab9d7203507c816849b0efbc10a92fc214194"
+        "contentHash": "sha256:705d1e5bd947da173cc9a44354f3ce2f7048dbc17531552eee9b8a21195d6a85"
       },
       {
         "url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html",
@@ -251,6 +272,14 @@
       {
         "url": "https://www.nyu.edu/admissions/undergraduate-admissions/how-to-apply/standardized-tests/english-language-testing.html",
         "contentHash": "sha256:bcfe05c9c1216c28046ba8bde636e1f9ae377acbb44cda2f2f3892071c07c968"
+      },
+      {
+        "url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid/apply-for-financial-aid.html",
+        "contentHash": "sha256:e4e4778cf68bdfec2dd77b082999bca0899cb620aec10bf8f81146cfcf79e650"
+      },
+      {
+        "url": "https://newsroom.collegeboard.org/securityupdate",
+        "contentHash": "sha256:f2a2f1fd114e9516fbc7b0cf7d47dce3962adb939a536475465d66891dc2852e"
       }
     ],
     "approvedBy": "assistant",

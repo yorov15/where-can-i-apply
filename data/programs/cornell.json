@@ -113,14 +113,14 @@
       "kind": "money"
     },
     {
-      "ru": "Помощь просят сразу с заявкой и к её сроку. Кто не попросил вовремя, не получит помощь ни в один год учёбы.",
-      "evidence": "If you don't apply for aid by the posted deadline, you will not be eligible to apply for financial aid at any time as an undergraduate at Cornell.",
+      "ru": "Если нужна помощь во время учёбы, попроси её при поступлении. Подай CSS Profile к приоритетной дате своего тура.",
+      "evidence": "seeking Cornell grant or scholarship aid at any point during their undergraduate course of study must complete the CSS Profile when they apply for admission.",
       "field": null,
       "kind": "must"
     },
     {
-      "ru": "Для помощи нужна анкета CSS Profile, код Корнелла 2098. Освобождение от её платы иностранцам обычно не дают.",
-      "evidence": "International students are generally not eligible for a CSS Profile Fee waiver",
+      "ru": "В CSS Profile выбери Cornell University, код 2098.",
+      "evidence": "Search for \"Cornell University\" or use code 2098, when prompted.",
       "field": null,
       "kind": "must"
     },
@@ -161,8 +161,8 @@
       "kind": "steps"
     },
     {
-      "ru": "Сроки: ранний тур до 1 ноября, остальные документы до 13 ноября, ответ в середине декабря. Обычный тур до 2 января, остальные документы до 19 января, ответ в конце марта. Документы на помощь иностранцы сдают в день срока заявки: 1 ноября или 2 января.",
-      "evidence": "November 1 Aid application deadline for international students",
+      "ru": "Ранний тур (ED): заявка до 1 ноября 2026, остальные документы до 13 ноября. Обычный тур (RD): заявка и обязательное для твоей программы портфолио или дизайн-дополнение до 2 января 2027, остальные обязательные документы до 19 января.",
+      "evidence": "January 2 Application; application fee or fee waiver Portfolio or design supplement (if required for your program of interest) January 19 All other required materials",
       "field": null,
       "kind": "steps"
     },
@@ -244,10 +244,16 @@
       "field": null
     },
     {
-      "ru": "На странице финансовой помощи Cornell сообщил о временной недоступности CSS Profile и IDOC (обновление о перебое от 7 декабря 2026). Вуз пишет, что перебой не повлияет на решение о поступлении или помощи; проверь актуальную инструкцию Cornell перед отправкой.",
-      "evidence": "The College Board has temporarily disabled the CSS Profile application and IDOC. As of December 7, the College Board expects both to remain unavailable for several more weeks. This disruption will not affect your admission decision or aid offer.",
+      "ru": "Если CSS Profile недоступна, следи за указаниями отдела помощи Cornell. Университет пишет, что перебой не повлияет на решение о зачислении или предложение помощи.",
+      "evidence": "This disruption will not affect your admissions decision or aid offer.",
       "kind": "note",
       "field": null
+    },
+    {
+      "ru": "Финпомощь для иностранцев: приоритетный срок ED — 1 ноября 2026; RD — 1 марта 2027. Дату поступления не переносили.",
+      "field": null,
+      "kind": "steps",
+      "evidence": "Early Decision: November 1, 2026 Regular Decision: January 2, 2027- UPDATED to March 1 for Fall 2027 applicants"
     }
   ],
   "deadline": {
@@ -266,13 +272,13 @@
   },
   "source": {
     "url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants",
-        "contentHash": "sha256:17cb1c7edad1edc7ef7f044605e3b1288d1ba9bc236f77ae4542c7d40ec4cf12"
+        "contentHash": "sha256:066e1684112b44b51790cbbeafac139b111566c33ab347b8fe00a905611ad9f3"
       },
       {
         "url": "https://admissions.cornell.edu/policies/standardized-testing-policy",
@@ -280,7 +286,7 @@
       },
       {
         "url": "https://finaid.cornell.edu/first-year-and-transfer-students-international",
-        "contentHash": "sha256:eb37a3ed6a9234764e4dc22621618c92d62ed9744132ddee98565502ff999df2"
+        "contentHash": "sha256:f57441e961ee984b6751b236d2c4208f14f539c1d5ddc5932c3003c36c21318b"
       },
       {
         "url": "https://finaid.cornell.edu/cost-to-attend/financial-aid-eligibility",
