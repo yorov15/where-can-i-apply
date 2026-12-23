@@ -94,6 +94,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as ser
             assert 'Tohoku' in text or 'AUCA' in text
             expect(page.locator('[data-fold=settings] [role=status]').last).to_contain_text('14, 7 и 2 дня')
             page.goto(origin+'/#me')
+            page.locator('#route').get_by_text('Календарь и печать', exact=True).click()
             text2 = download(page, page.get_by_role('button', name='Скачать календарь (.ics)', exact=True))
             assert re.findall(r'UID:.+', text) == re.findall(r'UID:.+', text2)
             assert not any(m not in ('GET','HEAD') or not (url.startswith(origin) or url.startswith('blob:')) for m,url in requests), requests

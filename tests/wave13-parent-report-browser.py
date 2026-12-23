@@ -61,6 +61,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         page.goto(origin + '/#me')
         expect(page.locator('html')).to_have_attribute('data-theme', theme)
         preview = page.locator('[data-parent-report]')
+        page.locator('#route').get_by_text('Календарь и печать', exact=True).click()
         expect(preview).to_be_visible()
         assert preview.get_attribute('open') is None
         assert not any('/parent-report' in url for _, url, _ in requests)

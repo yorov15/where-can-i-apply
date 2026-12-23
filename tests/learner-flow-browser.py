@@ -110,7 +110,10 @@ def flow(page, site, config):
             loc('#wizard-next').click()
     else:
         loc('#wizard-next').click()
-    loc(f'#priority-countries [data-value="{config["country"]}"]').click()
+    country = loc(f'#priority-countries [data-value="{config["country"]}"]')
+    # Сначала видно двенадцать стран, остальные под «Показать все».
+    if not country.is_visible(): loc('#priority-countries .link-button').click()
+    country.click()
     loc('#show-results').click()
     expect(loc('body')).to_have_attribute('data-screen', 'answer')
     expect(loc('#results article').first).to_be_attached()
