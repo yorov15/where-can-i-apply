@@ -80,15 +80,19 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as ser
             expect(current).to_be_visible()
             assert not any('/week-calendar' in url for _,url in requests)
             page.wait_for_load_state('networkidle')
+            page.locator('[data-fold=settings] > summary').click()
+            if page.locator('[data-week-more]').count():
+                page.locator('[data-week-more]').click()
+            current.evaluate("node => node.querySelectorAll('details').forEach(box => { box.open = true; })")
+            expect(current.locator('select').first).to_be_attached()
             row = current.locator('[data-week-task]:has(select option[value="2026-12-20"])').first
-            row.locator('details:has(select)').first.locator('summary').click()
             row.locator('select').first.select_option('2026-12-20')
-            text = download(page, current.get_by_role('button', name='Скачать календарь (.ics)', exact=True))
+            text = download(page, page.locator('#today').get_by_role('button', name='Скачать календарь (.ics)', exact=True))
             assert 'UID:study-' in text
             assert 'DTSTART;VALUE=DATE:20261220' in text
             assert 'Дела этой недели без выбранного дня' in text
             assert 'Tohoku' in text or 'AUCA' in text
-            expect(current.locator('[role=status]').last).to_contain_text('14, 7 и 2 дня')
+            expect(page.locator('[data-fold=settings] [role=status]').last).to_contain_text('14, 7 и 2 дня')
             page.goto(origin+'/#me')
             text2 = download(page, page.get_by_role('button', name='Скачать календарь (.ics)', exact=True))
             assert re.findall(r'UID:.+', text) == re.findall(r'UID:.+', text2)

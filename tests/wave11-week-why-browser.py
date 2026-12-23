@@ -60,9 +60,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         page.goto(origin + '/#week')
         expect(page.locator('html')).to_have_attribute('data-theme', theme)
         now = page.locator('#today .today-now [data-week-why]')
+        # Причина очереди лежит под «Подробнее» карточки.
+        page.locator('#today .today-now details > summary').filter(has_text='Подробнее').click()
         expect(now).to_be_visible()
         current = page.locator('#today [data-current-week]')
-        current.locator('..').evaluate("""node => { if (node.tagName === 'DETAILS') node.open = true; }""")
+        if page.locator('[data-week-more]').count():
+            page.locator('[data-week-more]').click()
+        # Подробности строки строятся при первом раскрытии.
+        current.evaluate("node => node.querySelectorAll('details').forEach(box => { box.open = true; })")
         pending = current.locator('[data-week-task]').filter(has=page.locator('input.route-check:not(:checked):not(:disabled)'))
         expect(pending.first.locator('[data-week-why]')).to_be_attached()
         assert pending.count() >= 1
@@ -72,8 +77,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             expect(line).to_have_attribute('data-queue-rule', re.compile(r'.+'))
             expect(line.get_by_role('link', name='Правило очереди')).to_have_attribute('href', 'faq.html#plan-order')
             assert line.inner_text().strip() and not any(bad in line.inner_text() for bad in ('undefined', 'NaN', '\n'))
-        expect(pending.first.locator('[data-week-why]')).to_have_text(now.inner_text())
-        expect(page.locator('[data-plan-checkpoints]').get_by_role('heading', name='Следующий шаг по каждой программе')).to_be_visible()
+        # Первое дело стоит карточкой и в списке не повторяется.
+        assert page.locator('.today-now').get_attribute('data-week-now') not in pending.evaluate_all('rows => rows.map(row => row.dataset.weekTask)')
+        page.locator('[data-fold=checks] > summary').click()
+        expect(page.locator('[data-plan-checkpoints]')).to_be_visible()
+        expect(page.locator('[data-plan-checkpoints]')).to_contain_text('Следующий шаг:')
         expect(page.locator('#today')).not_to_contain_text('Это ещё не отмеченный шаг подготовки')
         decisions = page.locator('[data-plan-checkpoints] [data-plan-decision]')
         assert decisions.count() >= 2
@@ -82,7 +90,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             assert item.locator('a').get_attribute('href')
         future = page.locator('#upcoming-weeks details').first
         expect(future.locator('[data-week-why]')).to_have_count(0)
-        page.locator('[data-next-week-link]').click()
+        page.locator('#upcoming-weeks > summary').click()
+        future.locator('summary').first.click()
         future_rows = future.locator('li')
         assert future_rows.count() >= 1
         for row in future_rows.all():

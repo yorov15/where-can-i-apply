@@ -51,6 +51,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Site,directory=root)) as server
         page.goto(origin+'/#week')
         expect(page.locator('html')).to_have_attribute('data-theme',theme)
         required=page.locator('[data-week-essentials]')
+        page.locator('[data-fold=checks] > summary').click()
         expect(required).to_be_visible()
         expect(required).to_contain_text('Обязательное вне недели')
         expect(required).to_contain_text('Общего минимального балла нет')

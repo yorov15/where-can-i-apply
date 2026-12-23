@@ -93,6 +93,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             page.clock.set_fixed_time(f'{date}T12:00:00Z')
             page.goto(f'{origin}/?readiness-day={date}#week')
             expect(page.locator('#today [data-current-week]')).to_be_visible()
+            page.evaluate("document.querySelectorAll('#today [data-readiness-audit]').forEach(box => { box.open = true; })")
 
         check = page.locator('#today [data-readiness]')
         app = check.locator('[data-readiness-audit=kaist][data-readiness-stage=application]')
@@ -130,6 +131,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(app).to_have_attribute('data-readiness-days', '2')
         visit('2027-01-12' if hawaii else '2027-01-13')
         expect(check).to_have_count(0)  # D−1, а не просроченная проверка D−2.
+        page.locator('[data-fold=checks] > summary').click()
         expect(page.locator('#today [data-readiness-upcoming]')).to_be_visible()
 
         visit('2027-01-18' if hawaii else '2027-01-19')

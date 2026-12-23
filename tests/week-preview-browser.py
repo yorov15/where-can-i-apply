@@ -58,7 +58,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         parent = page.locator('#upcoming-weeks')
         first = parent.locator('details').first
         heading = first.locator('summary')
-        page.locator('[data-next-week-link]').click()
+        parent.locator(':scope > summary').click()
+        heading.click()
         expect(first).to_have_js_property('open', True)
         expect(heading).to_be_focused()
         previous = heading.inner_text().split(' · ')[0]

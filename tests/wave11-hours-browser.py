@@ -64,6 +64,7 @@ def check(browser, origin, width, theme):
     expect(page.locator("html")).to_have_attribute("data-theme", theme)
     expect(select).to_have_value("3")
     assert select.locator("option").evaluate_all("items => items.map(x => x.value)") == ["3", "6", "10", "15"]
+    page.locator("[data-fold=settings] > summary").click()
     expect(form.get_by_role("status")).to_contain_text("180 мин")
     outside = form.locator("[data-week-hours-outside]")
     expect(outside).to_be_visible()
@@ -88,6 +89,7 @@ def check(browser, origin, width, theme):
     assert len([row for row in rows if not row["done"]]) > len([row for row in small_rows if not row["done"]])
 
     page.reload()
+    page.locator("[data-fold=settings] > summary").click()
     expect(select).to_have_value("15")
     expect(form.get_by_role("status")).to_contain_text("900 мин")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
