@@ -127,6 +127,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
                 expect(card).to_contain_text('Сверь обязательный комплект гранта')
                 expect(card).to_contain_text('эссе, рекомендацию и CSS Profile')
                 expect(card.locator('[data-week-why="grant-supplements"]')).to_contain_text('не заменяет')
+                card.get_by_text('Подробнее', exact=True).click()
                 expect(card.get_by_role('link', name='Источник условий')).to_have_attribute(
                     'href', 'https://www.hult.edu/undergraduate/admissions/hult-scholar-grant/')
                 assert 'подай заявку' not in card.locator('.today-now-title').inner_text()

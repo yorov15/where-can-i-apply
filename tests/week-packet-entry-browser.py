@@ -132,7 +132,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as ser
         local = page.evaluate("JSON.parse(localStorage.getItem('eligibility-route'))")
         assert any(task['done'] for week in local['weekPlan'].values() for task in week)
         page.reload(wait_until='commit')
-        expect(page.locator('[data-current-week] input[type=checkbox]:checked').first).to_be_visible()
+        expect(page.locator('[data-current-week] input[type=checkbox]:checked').first).to_be_attached()
         assert not errors, errors
         ctx.close()
         browser.close()

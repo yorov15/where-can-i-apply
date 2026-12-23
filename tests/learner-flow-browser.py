@@ -140,7 +140,7 @@ def flow(page, site, config):
     if config['key'] == 'P04':
         expect(loc('#program-body')).to_contain_text('Studienkolleg')
     observed['program'] = loc('.program-title').inner_text()
-    loc('.program-plan .plan-toggle').click()
+    loc('#program .plan-toggle').click()
     expect(loc('#route-title')).to_have_text('План')
     expect(loc('#route-body .route-phases')).to_be_visible()
     mark('saved-goal-confirmation', loc('#first-path [role="status"]').is_visible(), loc('#first-path'))
@@ -151,6 +151,7 @@ def flow(page, site, config):
     expect(loc('[data-current-week]')).to_be_visible()
     observed['initial-week'] = loc('[data-current-week]').get_attribute('data-current-week')
     if 'budget' in config:
+        loc('[data-fold=settings] > summary').click()
         loc('[data-plan-budget] summary').click()
         loc('[data-plan-budget] [type=number]').fill(str(config['budget']))
         role('button', name='Сохранить бюджет').click()
@@ -163,15 +164,14 @@ def flow(page, site, config):
     assert any(x['done'] for tasks in storage['weekPlan'].values() for x in tasks if x['taskId'] == task_id)
     shot('marked', task)
     page.evaluate("scrollTo(0,0)")
-    button = loc('[data-next-week-link]')
-    mark('next-week-link', button.is_visible(), button if button.is_visible() else loc('#today-body .home-head'))
-    future = loc('summary').filter(has_text='Следующие недели').first
-    if button.is_visible() or future.count():
-        if button.is_visible():
-            button.click()
-            expect(future.locator('..')).to_have_js_property('open', True)
-        else:
-            future.click()
+    future = loc('#upcoming-weeks > summary')
+    mark('next-week-link', future.count() == 1, loc('#today-body .home-head'))
+    if future.count():
+        # Следующие недели лежат в общей складке под делами: сначала она, потом они.
+        tail = future.locator('xpath=ancestor::details[2]/summary')
+        if tail.count() and not future.is_visible():
+            tail.click()
+        future.click()
         next_week = future.locator('..').locator('details > summary').first
         if not next_week.locator('..').evaluate('(el) => el.open'):
             next_week.click()

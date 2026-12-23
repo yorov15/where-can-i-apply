@@ -73,14 +73,17 @@ with TemporaryDirectory(prefix='nerio-week-') as data, \
         page.clock.set_fixed_time(after)
         page.evaluate("dispatchEvent(new Event('focus'))")
         expect(page.locator('[data-current-week]')).to_have_attribute('data-current-week', '2027-W01')
-        check = page.locator('[data-week-task] input[type=checkbox]').first
+        # Сделанное дело уходит под «Сделано», поэтому ищем его по номеру, а не по месту.
+        task_id = page.locator('[data-week-task]').first.get_attribute('data-week-task')
+        check = page.locator(f'[data-week-task="{task_id}"] input[type=checkbox]')
         check.evaluate("(el) => { for (let p=el.parentElement; p; p=p.parentElement) if (p.tagName === 'DETAILS') p.open=true; }")
-        check.check()
+        check.click()
         expect(check).to_be_checked()
         saved = page.evaluate("JSON.parse(localStorage.getItem('nerio-offline-week'))")
-        live = page.locator('[data-week-task] .route-step-title').all_text_contents()
-        assert [f"{row['title']} · {row['minutes']} мин" for row in saved['tasks']] == live
-        assert saved['start'] == '2027-01-04' and saved['tasks'][0]['done']
+        live = [f"{row['title']} · {row['minutes']} мин" for row in saved['tasks']]
+        shown = page.locator('[data-week-task] > details > summary').evaluate_all('(rows) => rows.map(row => row.firstChild.textContent)')
+        assert shown and set(shown) <= {row['title'] for row in saved['tasks']}
+        assert saved['start'] == '2027-01-04' and [row['done'] for row in saved['tasks']].count(True) == 1
         assert page.evaluate("""Object.values(JSON.parse(localStorage.getItem('eligibility-route')).weekPlan)
            .flat().some(task => task.done && task.completedAt === '2027-01-04')""")
         page.evaluate('navigator.serviceWorker.ready')
