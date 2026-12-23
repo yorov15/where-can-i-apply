@@ -1,12 +1,40 @@
 // Вход Cloudflare Worker. Страницы отдаёт хранилище статики (wrangler.jsonc),
-// сюда доходят /api/*, адреса папок и то, чего среди файлов нет.
-import { runNodeHandler } from './node-adapter.js';
+// сюда доходят /api/*, /stat/*, адреса папок и то, чего среди файлов нет.
+import { AI_ORIGIN } from '../js/lib/site.js';
 
-// ИИ (api/explain.js) здесь не отвечает: он остаётся на Vercel, js/lib/site.js.
-const API = {
-  '/api/auth': () => import('../api/auth.js'),
-  '/api/account': () => import('../api/account.js'),
-};
+// Вход и копии планов остались функциями на Vercel: имя файла с планом
+// считается из SESSION_SECRET, а его Vercel обратно не отдаёт. Передаём запрос
+// туда как есть. Адрес сайта прежний, поэтому cookie и возврат из Google не
+// меняются. ИИ (/api/explain) браузер зовёт напрямую, js/lib/config.js.
+const PASSED = new Set(['/api/auth', '/api/account']);
+const HIDDEN = /^(cf-|x-forwarded-|x-real-ip$|x-vercel-|host$|connection$|content-length$|accept-encoding$)/i;
+
+export async function passToVercel(request, url, send = fetch) {
+  const headers = new Headers();
+  for (const [name, value] of request.headers) if (!HIDDEN.test(name)) headers.set(name, value);
+  const body = request.method === 'GET' || request.method === 'HEAD' ? undefined : await request.arrayBuffer();
+  try {
+    const reply = await send(`${AI_ORIGIN}${url.pathname}${url.search}`, { method: request.method, headers, body, redirect: 'manual' });
+    const own = new Headers(reply.headers);
+    for (const name of [...own.keys()]) if (/^(x-vercel-|server$|content-encoding$|content-length$|transfer-encoding$|age$)/i.test(name)) own.delete(name);
+    own.set('Cache-Control', 'no-store');
+    return new Response(reply.body, { status: reply.status, headers: own });
+  } catch {
+    return new Response('{"error":"storage"}', { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+}
+
+// Почта вошедшего человека: спрашиваем ту же функцию, что и сайт.
+async function whoami(request, send = fetch) {
+  const cookie = request.headers.get('cookie');
+  if (!cookie) return null;
+  try {
+    const reply = await send(`${AI_ORIGIN}/api/account?do=status`, { headers: { cookie } });
+    return (await reply.json()).user?.email ?? null;
+  } catch {
+    return null;
+  }
+}
 
 // Те же переезды адресов, что в vercel.json. Редиректы со старых хостов
 // остаются на Vercel: только он получает запросы на те имена.
@@ -15,13 +43,6 @@ const MOVED = {
   '/countries/index.html': '/countries/',
   '/programs/index.html': '/programs/',
 };
-
-// Функции читают настройки из process.env: заполняем до первого import().
-function fillEnv(env) {
-  for (const [key, value] of Object.entries(env)) {
-    if (typeof value === 'string') process.env[key] = value;
-  }
-}
 
 const asset = (env, url, path) => env.ASSETS.fetch(new Request(new URL(path, url)));
 
@@ -39,10 +60,12 @@ function dressed(response, url, status = response.status) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const load = API[url.pathname];
-    if (load) {
-      fillEnv(env);
-      return runNodeHandler((await load()).default, request);
+    if (PASSED.has(url.pathname)) return passToVercel(request, url);
+    if (url.pathname.startsWith('/stat/')) {
+      // Отдельный файл: он зовёт cloudflare:workers, которого нет в Node.
+      const { handleStat } = await import('./counter.js');
+      const exists = async (path) => (await asset(env, url, path.endsWith('/') ? `${path}index.html` : path)).ok;
+      return await handleStat(request, env, url, { whoami, exists }) ?? dressed(await asset(env, url, '/404.html'), url, 404);
     }
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });

@@ -2,9 +2,12 @@
 // сюда не писать: их заводит Мурод в панели Cloudflare.
 {
   "name": "nerio",
-  "main": "cloudflare/worker.js",
+  "main": "cloudflare/entry.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Счётчик посещений (cloudflare/counter.js). SQLite входит в бесплатный тариф.
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
   // Настройки из панели не стирать при выкладке.
   "keep_vars": true,
   "assets": {
@@ -12,6 +15,6 @@
     "binding": "ASSETS",
     // Адреса с .html стоят в sitemap и canonical: не переписывать их.
     "html_handling": "none",
-    "run_worker_first": ["/api/*", "/index.html", "/countries/index.html", "/programs/index.html"]
+    "run_worker_first": ["/api/*", "/stat/*", "/index.html", "/countries/index.html", "/programs/index.html"]
   }
 }
