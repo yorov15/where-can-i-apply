@@ -17,6 +17,8 @@ import { essayCourseGuide, renderEssays } from '../application/essay-view.js';
 import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
 import { GOAL_STATUSES, statusOf, isSent, isTaskForGoal, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
+import { loadMaterials } from '../materials/materials-data.js';
+import { MATERIAL_TYPES } from '../portfolio/materials-plan.js';
 import { renderPortfolioSteps, materialScreen } from '../materials/portfolio-steps-view.js';
 import { renderRecommenders } from '../application/recommenders-view.js';
 import { renderBragSheet, forgetBragSheetView } from '../application/brag-sheet-view.js';
@@ -95,6 +97,23 @@ function conditionsWarn(route, onRetry) {
   retry.type = 'button';
   retry.addEventListener('click', () => onRetry?.());
   box.append(retry);
+  return box;
+}
+
+// Эссе и собеседования в дела не входят, а вуз их требует: говорим об этом под делами.
+function alsoAsked(route) {
+  const box = el('p', 'route-detail');
+  box.hidden = true;
+  const ids = route.goals.map((goal) => goal.id);
+  loadMaterials(ids).then((found) => {
+    const need = new Set(ids.flatMap((id) => found.get(id)?.file?.items ?? []).filter((item) => item.need === 'required').map((item) => item.type));
+    const names = MATERIAL_TYPES.filter(([type]) => type !== 'other' && need.has(type)).map(([type, name]) => type === 'cv' ? name : name.toLowerCase());
+    if (!names.length) return;
+    const open = el('a', 'link-button', 'Что просит каждый вуз');
+    open.href = '#route/needs';
+    box.append(`Кроме этих дел, вузы просят: ${names.join(', ')}. `, open);
+    box.hidden = false;
+  });
   return box;
 }
 
@@ -729,10 +748,10 @@ export function renderRoute(root, props) {
     progress.setAttribute('aria-label', `Сделано ${route.stats.done} из ${route.stats.total}`);
     // Пустая полоска читается как поломка: показываем, когда что-то уже сделано.
     if (route.stats.done) main.append(progress);
-    main.append(el('p', 'route-progress', `Сделано ${route.stats.done} из ${route.stats.total}`));
+    main.append(el('p', 'route-progress', `Сделано ${route.stats.done} из ${route.stats.total} дел плана`));
     const warn = conditionsWarn(route, handlers.onRetry);
     if (warn) main.append(warn);
-    main.append(phases());
+    main.append(phases(), alsoAsked(route));
     const gaps = gapBlock(route);
     if (gaps) main.append(gaps);
   } else {

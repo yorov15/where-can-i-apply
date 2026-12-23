@@ -84,7 +84,7 @@ export function paintFirstWeek({route,weeklySnapshot:weekly,currentStudy:study,t
   if(task.expected) card.append(el('p','route-detail',`Результат шага: ${task.expected}`));
   const actions = el('div','today-actions');
   const material = safeHttpUrl(task.url);
-  const link = el('a',material ? 'button' : 'button button-quiet',material ? 'Открыть материал' : 'Открыть подготовку');
+  const link = el('a',material ? 'button' : 'button button-quiet',material ? `Открыть ${new URL(material).hostname.replace(/^www\./,'')}` : 'Открыть подготовку');
   link.href = material ?? '#route/preparation';
   if (material) { link.target = '_blank'; link.rel = 'noopener'; }
   actions.append(link);

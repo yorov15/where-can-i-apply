@@ -41,7 +41,10 @@ function renderList(props) {
     box.append(check);
   } else box.append(el('p', 'journey-empty', 'Собирать можно уже сейчас. Когда добавишь программы, здесь будет видно, чего они просят.'), catalogLink());
   const list = el('ul', 'link-rows');
-  for (const [title, note, href] of materialRows(props.handlers.getRouteState())) {
+  const rows = materialRows(props.handlers.getRouteState());
+  // Паспорт и табель ищут и здесь, а лежат они среди дел.
+  if (props.routeState?.goals?.length) rows.unshift(['Документы', 'Паспорт, табель, справки: в «Делах»', '#route/preparation']);
+  for (const [title, note, href] of rows) {
     const row = el('li'), link = el('a', null, title);
     link.href = href;
     link.append(el('small', 'journey-meta', note));

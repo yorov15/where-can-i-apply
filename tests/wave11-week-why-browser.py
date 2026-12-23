@@ -77,7 +77,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
             line = item.locator('[data-week-why]')
             expect(line).to_have_count(1)
             expect(line).to_have_attribute('data-queue-rule', re.compile(r'.+'))
-            expect(line.get_by_role('link', name='Правило очереди')).to_have_attribute('href', 'faq.html#plan-order')
+            expect(line.get_by_role('link', name='Почему такой порядок')).to_have_attribute('href', 'faq.html#plan-order')
             assert line.inner_text().strip() and not any(bad in line.inner_text() for bad in ('undefined', 'NaN', '\n'))
         # Первое дело стоит карточкой и в списке не повторяется.
         assert page.locator('.today-now').get_attribute('data-week-now') not in pending.evaluate_all('rows => rows.map(row => row.dataset.weekTask)')

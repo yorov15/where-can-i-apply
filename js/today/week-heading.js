@@ -12,7 +12,7 @@ export function weekHeading(goals, state, today) {
   const date = nearest ? formatDue(nearest.deadline.closes,nearest.deadline.clock) : '';
   if (nearest) {
     const days=daysBetween(today,nearest.deadline.closes);
-    return {nearest,date,waiting,past,title:days ? `До ближайшего срока ${daysText(days)}` : 'Ближайший срок сегодня',
+    return {nearest,date,waiting,past,title:days ? `До ближайшего срока ${nearest.deadline.confidence==='expected' ? 'примерно ' : ''}${daysText(days)}` : 'Ближайший срок сегодня',
       line:`${shortName(nearest.name)} · подать до ${date}${nearest.deadline.confidence==='confirmed' ? '' : ' (ожидаемо, дата ещё не подтверждена)'}`};
   }
   if (goals.length && !waiting.length) return {nearest,date,waiting,past,title:'Заявки отправлены',

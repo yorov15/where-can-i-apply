@@ -60,7 +60,8 @@ export function groupRows(rows) {
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (text != null) node.textContent = text;
+  // «6 500 лир» не рвём между тысячами.
+  if (text != null) node.textContent = String(text).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0');
   return node;
 }
 
@@ -514,7 +515,7 @@ export const programHref = (id) => `#program/${encodeURIComponent(id)}`;
 // фокус возвращаем на ту же кнопку: иначе с клавиатуры человек оказывается в начале.
 export function planButton(id, plan) {
   const inPlan = plan.ids.includes(id);
-  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? '✓ В плане' : 'Добавить в план');
+  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? 'В плане · убрать' : 'Добавить в план');
   mark.type = 'button';
   mark.setAttribute('aria-pressed', String(inPlan));
   if (!inPlan && plan.ids.length >= plan.limit) {

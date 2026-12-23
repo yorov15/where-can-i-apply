@@ -142,6 +142,9 @@ function openLink(url, label) {
   return node;
 }
 
+// Материал лежит на чужом сайте: кнопка называет, на каком.
+export const materialLabel = url => `Открыть ${new URL(url).hostname.replace(/^www\./,'')}`;
+
 function taskLabel(task,state) {
   const entry=state?.portfolio?.experiences.find(item=>item.id===task.experienceId);
   const step=entry?.workPlan?.steps.find(item=>item.id===task.workStepId);
@@ -233,6 +236,10 @@ export function nowCard(model, props) {
   card.append(el('p', 'today-tag', 'Следующее дело'), title);
   const facts=[next.minutes>0?`${next.minutes} мин`:'',names.length>2?`для ${names.length} программ`:names.length?`для ${names.join(' и ')}`:'',label.context?`работа «${label.context}»`:''].filter(Boolean).join(' · ');
   if(facts)card.append(el('p','route-detail',facts));
+  // Как сделать: первая строка инструкции видна сразу, остальное в «Подробнее».
+  const how=step?stepHelp(step)[0]:null;
+  const lead=how&&!how.querySelector('a')&&how.textContent.length<=180?how.textContent:'';
+  if(lead)card.append(how);
   appendPrivateDue(card, next, props.today);
   if (next.checkpointKind === 'apply' && next.officialDue && next.actionDue) {
     const goal = model.goals.find(({ id }) => id === next.applicationGoalId);
@@ -254,7 +261,7 @@ export function nowCard(model, props) {
   prerequisite.hidden=!practice&&!needsResult;
   // Шаг работы закрывается одной кнопкой в форме результата, как в самой работе.
   const finish=next.kind==='portfolio'&&Boolean(next.workStepId&&next.experienceId);
-  const open = openLink(next.url, next.afterAction === 'visa' ? 'Официальный источник о визе' : 'Открыть материал');
+  const open = openLink(next.url, next.afterAction === 'visa' ? 'Официальный источник о визе' : safeHttpUrl(next.url) ? materialLabel(safeHttpUrl(next.url)) : '');
   // Одна главная кнопка: если есть материал, «Готово» становится тихой.
   const done = el('button', open ? 'button button-quiet' : 'button', 'Готово');
   done.disabled=practice||needsResult;
@@ -274,16 +281,20 @@ export function nowCard(model, props) {
   more.append(el('summary',null,'Подробнее'));
   if (names.length>2) more.append(el('p','route-detail',`Для: ${names.join(', ')}`));
   if (next.examBeforeApplyFor?.length) more.append(el('p', 'route-detail', 'Сначала проверь, какое подтверждение примет вуз. Если оно уже есть, новый экзамен не нужен.'));
-  taskDetails(more,next,step,props,week);
+  taskDetails(more,next,step,props,week,lead);
   if(!formFirst)more.append(outcome);
   card.append(more);
   return card;
 }
 
 // Общие подробности дела: одинаковы в карточке и в строке списка.
-function taskDetails(node,task,step,props,week) {
-  if(step)node.append(...stepHelp(step));
-  if(task.hint)node.append(el('p','route-detail',task.hint));
+function taskDetails(node,task,step,props,week,lead='') {
+  const help=step?stepHelp(step):[];
+  node.append(...help.filter(item=>item.textContent!==lead));
+  // Подсказка недели часто повторяет текст шага: оставляем только новые фразы.
+  const said=help.map(item=>item.textContent).join(' ');
+  const hint=String(task.hint??'').split(/(?<=[.!?])\s+/u).filter(line=>line&&!said.includes(line.replace(/^Требование: /u,''))).join(' ');
+  if(hint)node.append(el('p','route-detail',hint));
   const coaching=props.copyHints?.get(task.taskId);
   if(coaching&&coaching!==task.hint)node.append(el('p','route-detail',coaching));
   if(task.expected)node.append(el('p','route-detail',`Результат шага: ${task.expected}`));

@@ -143,14 +143,19 @@ export function materialLine(item) {
   return `${parts.filter(Boolean).join(' · ')}. ${item.ru}`;
 }
 
-function materialsBlock(id) {
+// Обязательное названо прямо в заголовке и под документами: письмо или
+// собеседование легко пропустить, если открыть только «Документы».
+function materialsBlock(id, documents) {
   const box = el('details', 'fold');
   box.hidden = true;
   loadMaterials([id]).then((found) => {
     const file = found.get(id)?.file;
     if (!box.isConnected || !file?.items.length) return;
     const items = [...file.items].sort((a, b) => NEED_ORDER[a.need] - NEED_ORDER[b.need]);
-    box.append(el('summary', null, `Эссе, рекомендации и другое · ${items.length}`), bulletList(items.map(materialLine), 'card-list'));
+    const must = [...new Set(items.filter((item) => item.need === 'required' && item.type !== 'other').map((item) => TYPE[item.type]))];
+    const named = must.map((name) => name === 'CV' ? name : name.toLowerCase()).join(', ');
+    if (named) documents?.append(el('p', 'route-detail', `Это не всё. Ещё нужно: ${named}. Подробности в следующем разделе.`));
+    box.append(el('summary', null, named ? `Ещё нужно: ${named}` : `Эссе, рекомендации и другое · ${items.length}`), bulletList(items.map(materialLine), 'card-list'));
     const urls = [...new Set(items.map((item) => item.url))];
     const latest = items.map((item) => item.lastVerified).sort().at(-1);
     const foot = el('p', 'card-source', `Проверено ${formatDate(latest)}. `);
@@ -327,8 +332,10 @@ export function renderProgram(root, props) {
     }
   }
   const todo = el('section');
+  const boxes = todoBlocks(view), documents = boxes.find((box) => box.dataset.todo === 'documents');
+  const materials = materialsBlock(id, documents);
   todo.append(el('h3', 'program-section', model.closed ? 'Что требовалось для подачи' : 'Что подготовить'),
-    ...todoBlocks(view), materialsBlock(id), interviewEntry(id));
+    ...boxes.flatMap((box) => box === documents ? [box, materials] : [box]), ...(documents ? [] : [materials]), interviewEntry(id));
   const waiver = renderFeeWaiver(view.feeWaiver, view.applicationFee, model.title, today);
   if (waiver) {
     waiver.className = 'fold';

@@ -235,7 +235,7 @@ export function decisionSource(decision, goalId, pages) {
   const direct = reviewed && decision.field === 'deadline.closes' && safeHttpUrl(page.deadlineSources?.primary?.url);
   if (direct) return { href: direct, label: 'Источник срока' };
   const official = reviewed ? safeHttpUrl(signed.url) : null;
-  return official ? { href: official, label: 'Источник условий' }
+  return official ? { href: official, label: 'Условия на сайте вуза' }
     : { href: `#program/${encodeURIComponent(goalId)}`, label: 'Данные программы' };
 }
 
@@ -260,7 +260,7 @@ export function explainWeekTask(task, props, week = props.weekly?.week) {
     : rule === 'chosen-day' ? 'Ты выбрал день для дела. Срок вуза указан выше.'
       : 'День этого дела выбрал план. Официальный срок указан выше.';
   return { ...why, rule: rule ?? 'week-order', queueText,
-    ruleLink: { href: PLAN_RULE, label: 'Правило очереди' }, source };
+    ruleLink: { href: PLAN_RULE, label: 'Почему такой порядок' }, source };
 }
 
 // Дело может быть общим для двух заявок. Рядом с конкретной программой

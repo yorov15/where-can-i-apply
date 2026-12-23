@@ -13,7 +13,7 @@ export function renderTaskOutcome(week,task,props,onSaved=null,finish=false) {
   const value=drafts.get(draftKey)??saved??{};
   const box=el('details','journey-edit');box.dataset.taskOutcome=task.taskId;
   rememberOpen(box,draftKey,drafts.has(draftKey));
-  const summary=el('summary',null,saved?'Результат сохранён · изменить':'Записать результат');box.append(summary);
+  const summary=el('summary',null,saved?'Результат сохранён · изменить':'Записать, что получилось');box.append(summary);
   box.append(el('p','route-detail',finish?'Запиши, что сделал и что понял. Нажми, когда сам считаешь шаг законченным.':'Запиши, что сделал и что понял. Галочка задания меняется отдельно.'));
   const form=el('form','journey-form');
   field(form,'Что получилось?','text',value.text,{required:true});
