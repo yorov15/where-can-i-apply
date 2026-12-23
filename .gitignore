@@ -11,3 +11,5 @@ proposed/
 # незачем — извлечённый текст лежит в raw/ с датой и хешем.
 manual/*
 !manual/README.md
+# Wrangler пишет сюда почту и номер аккаунта Cloudflare.
+.wrangler/
