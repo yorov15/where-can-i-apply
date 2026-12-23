@@ -834,7 +834,12 @@ function removedNote(planIds, handlers) {
   text.setAttribute('role', 'status');
   line.append(text, back);
   // Кнопка «Убрать» была ниже: без прокрутки возврата не видно.
-  if (!removedGoal.shown) { removedGoal.shown = true; requestAnimationFrame(() => back.focus()); }
+  // Экран после удаления рисуется несколько раз: ведём к кнопке каждый из них.
+  if (Date.now() - removedGoal.at < 1500) requestAnimationFrame(() => {
+    if (!back.isConnected) return;
+    back.focus({ preventScroll: true });
+    back.scrollIntoView({ block: 'center' });
+  });
   return [line];
 }
 
@@ -843,7 +848,7 @@ function goalPanel(id, goal, props) {
   const { route, routeState, handlers } = props;
   const remove = el('button', 'link-button danger', 'Убрать из плана');
   remove.type = 'button';
-  remove.addEventListener('click', () => { removedGoal = goal ? { id, name: shortName({ name: { ru: goal.name } }) } : null; handlers.onRemoveGoal(id); });
+  remove.addEventListener('click', () => { removedGoal = goal ? { id, at: Date.now(), name: shortName({ name: { ru: goal.name } }) } : null; handlers.onRemoveGoal(id); });
   if (!goal) return { name: id, note: 'Программы больше нет в каталоге', nodes: [remove], more: [] };
   remove.setAttribute('aria-label', `Убрать ${goal.name} из плана`);
   const sent = isSent(statusOf(routeState, id).status);
