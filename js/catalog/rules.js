@@ -130,7 +130,26 @@ export function checkSchoolYears(profile, rule, ctx) {
   return r('pass');
 }
 
+// «Год выпуска не ограничен» сказано про тех, кто школу уже окончил. Кто
+// окончит её после начала учёбы, в этот набор не попадает, и «Подходишь»
+// рядом с таким сроком неверно. Срок во второй половине года бывает и у
+// набора следующего года, поэтому там запас на год. Прошедший срок не
+// считаем: следующий набор может подойти.
+function finishesAfterIntake(profile, ctx) {
+  const closes = ctx?.deadline?.closes;
+  if (!closes || profile.graduationYear == null || (ctx.today && closes < ctx.today)) return null;
+  const year = Number(closes.slice(0, 4));
+  const last = Number(closes.slice(5, 7)) >= 7 ? year + 1 : year;
+  return profile.graduationYear > last
+    ? r('unknown', 'graduationYear.before-finish', { closes: year, mine: profile.graduationYear }) : null;
+}
+
 export function checkGraduationYear(profile, rule, ctx) {
+  const result = graduationYearRule(profile, rule, ctx);
+  return result.status === 'fail' ? result : finishesAfterIntake(profile, ctx) ?? result;
+}
+
+function graduationYearRule(profile, rule, ctx) {
   if (!rule) return r('unknown', 'graduationYear.missing-rule');
   if (noLimit(rule)) return r('pass');
   if (delegated(rule)) return r('unknown', 'graduationYear.by-institution');
