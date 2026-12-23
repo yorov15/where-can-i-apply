@@ -42,8 +42,8 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Дистанционный отбор для иностранных школьников идёт с 24 ноября по 24 декабря 2026 года. Это даты олимпиады, а не зачисления.",
-      "evidence": "QUALIFYING ROUND - November 24, 2026 - December 24, 2026 , online"
+      "ru": "Пройди дистанционный отбор олимпиады до 11 января 2027 по расписанию организатора. На общей странице КФУ ещё указано 15 января, но организатор назначил на этот день публикацию рейтинга.",
+      "evidence": "The deadline for the qualifying stage has been extended to January 11, 2027 (11:59 PM)."
     },
     {
       "kind": "note",
@@ -60,7 +60,7 @@
   ],
   "deadline": {
     "opens": "2026-11-24",
-    "closes": "2026-12-24",
+    "closes": "2027-01-11",
     "recurring": null,
     "confidence": "confirmed"
   },
@@ -77,14 +77,18 @@
     "pages": [
       {
         "url": "https://eng.kpfu.ru/general-information/kfus-interregional-subject-olympiad/",
-        "contentHash": "sha256:9a43b0f3ae57d29d461e39e4a78c367ce23b4148ec1f61461879d15c21210616"
+        "contentHash": "sha256:0ef6f400a8e044dfd484c86c2c66290b3a9c08a91366377cb5c712e39020982f"
       },
       {
         "url": "https://admissions.kpfu.ru/dlya-inostrannyx-grazhdan/olimpiady/mezhregionalnye-predmetnye-olimpiady/",
         "contentHash": "sha256:89d215108dc382be77841d0440584133ba813ef667478da353d6a822954bbae8"
+      },
+      {
+        "url": "https://malun.kpfu.ru/mpo/fc",
+        "contentHash": "sha256:8f1b6df9b7873c1feaff85fcf2361ff532f599b530f4b0ab86cc4aa02e5a404f"
       }
     ],
-    "lastVerified": "2026-12-21",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -92,10 +96,10 @@
     "any"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
-    "schoolYears": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
-    "age": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
-    "gpa": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08",
-    "language": "sha256:7967080c412e8dbcaa9942306172823c64bb18bca10801fb27a7c66f16244d08"
+    "schoolCountry": "sha256:d9bfd7ac710343937696caf84401c7ca013bcbc1a51be3ce4d1a94bdf7ce55a9",
+    "schoolYears": "sha256:d9bfd7ac710343937696caf84401c7ca013bcbc1a51be3ce4d1a94bdf7ce55a9",
+    "age": "sha256:d9bfd7ac710343937696caf84401c7ca013bcbc1a51be3ce4d1a94bdf7ce55a9",
+    "gpa": "sha256:d9bfd7ac710343937696caf84401c7ca013bcbc1a51be3ce4d1a94bdf7ce55a9",
+    "language": "sha256:d9bfd7ac710343937696caf84401c7ca013bcbc1a51be3ce4d1a94bdf7ce55a9"
   }
 }

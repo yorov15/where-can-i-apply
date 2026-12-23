@@ -15,11 +15,11 @@
     "arts"
   ],
   "coverage": {
-    "tuition": false,
+    "tuition": true,
     "living": false,
     "travel": null,
     "note": {
-      "ru": "Для граждан вне ЕС, ЕЭЗ и Швейцарии бакалавриат платный; точные суммы вуз вынес на отдельную страницу стипендий и платы. Сбор за заявку для них — 100 евро. Есть стипендия Aalto University Excellence Scholarship, но её дают очень немногим. Граждане ЕС/ЕЭЗ и Швейцарии от платы и сбора освобождены. Жильё и дорога не покрываются"
+      "ru": "Конкурсная Aalto University Excellence Scholarship полностью покрывает плату за обучение. Расходы на жизнь она не покрывает."
     }
   },
   "eligibility": {
@@ -92,8 +92,8 @@
       "kind": "money"
     },
     {
-      "ru": "Есть стипендия Aalto University Excellence Scholarship для платящих студентов, но мест очень мало.",
-      "evidence": "Prospective students subject to tuition fees can apply for Aalto University Excellence Scholarship.",
+      "ru": "Aalto University Excellence Scholarship по конкурсу полностью покрывает плату за обучение, но не расходы на жизнь.",
+      "evidence": "Aalto University Excellence Scholarships are awarded as tuition fee waivers that cover the full tuition fee.",
       "field": null,
       "kind": "money"
     },
@@ -144,13 +144,13 @@
         "contentHash": "sha256:5126c2883f72ab011920f0ea4f342ba00ae4bec99a8a659a2036c21364fdac8f"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
   "leftEmpty": {
-    "schoolYears": "sha256:fa0ae13bfcf75feae1aa540e6690dbff5774e929313f895d43c81396f0df878b",
-    "language": "sha256:fa0ae13bfcf75feae1aa540e6690dbff5774e929313f895d43c81396f0df878b"
+    "schoolYears": "sha256:1ef2ed6ec32369ca0765521e97aaf41b64ebfc0209306eeae2634530aa303384",
+    "language": "sha256:1ef2ed6ec32369ca0765521e97aaf41b64ebfc0209306eeae2634530aa303384"
   },
   "applyChannel": {
     "routes": [

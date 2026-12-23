@@ -144,8 +144,8 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Подай полную заявку до 15 января 2027, 14:00 CET (18:00 в Душанбе). У направляющего партнёра своей страны могут быть другие сроки.",
-      "evidence": "The deadline for submitting the complete application: 15 January 2027, 2 p.m. (Central European Time)"
+      "ru": "Подай заявку в системе Stipendium Hungaricum до 1 февраля 2027. Точное время в объявлении не названо. Отдельно проверь сроки и порядок у направляющего партнёра своей страны.",
+      "evidence": "The application deadline for the 2027/2028 academic year has been extended to 1 February 2027"
     },
     {
       "kind": "must",
@@ -231,10 +231,7 @@
   ],
   "deadline": {
     "opens": null,
-    "closes": "2027-01-15",
-    "closesAt": "2027-01-15T14:00:00+01:00",
-    "closesEvidence": "The deadline for submitting the complete application: 15 January 2027, 2 p.m. (Central European Time)",
-    "closesSource": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+    "closes": "2027-02-01",
     "recurring": "annual",
     "confidence": "confirmed"
   },
@@ -268,14 +265,18 @@
       {
         "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/eligible-study-programmes-full-degree.xlsx",
         "contentHash": "sha256:7c02c9c331a3fd94a17031e35bfe3f9f3187b9f1befb4e937bfa3336efe05054"
+      },
+      {
+        "url": "https://stipendiumhungaricum.hu/news/application-deadline-extended-to-1-february-2027-important-updates-for-applicants/",
+        "contentHash": "sha256:80b183d145bf226090b04e1ed96f26fde30fd6292dc8a413d8c7830f9e26221a"
       }
     ],
     "approvedBy": "assistant",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:2fc816524cfeca68e4e8cc13ef491b795ad5c722beb815f83fa6848a2553827d",
-    "gpa": "sha256:2fc816524cfeca68e4e8cc13ef491b795ad5c722beb815f83fa6848a2553827d"
+    "schoolCountry": "sha256:70912ae74e5d2aba472a9e6cc4d6159dcfb95f1b36991e76488b4f97b1b47226",
+    "gpa": "sha256:70912ae74e5d2aba472a9e6cc4d6159dcfb95f1b36991e76488b4f97b1b47226"
   }
 }

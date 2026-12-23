@@ -166,6 +166,12 @@
           "contentHash": "sha256:a1123a0a329344dba79d47e701766d3651d675ed989c19920d8866495b3d50e7"
         }
       }
+    },
+    {
+      "ru": "Для обычного таджикского аттестата нужна оценка не ниже 4 из 5 по каждому предмету. Проверь отдельно английский и требования выбранной программы.",
+      "kind": "must",
+      "field": "schoolYears",
+      "evidence": "with grade 4 on a 5-point scale in each of the subjects"
     }
   ],
   "deadline": {
@@ -205,9 +211,13 @@
       {
         "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/admission-scholarships-for-undergraduates-only",
         "contentHash": "sha256:a24ee6f90917e8a58c447a889e80ffb9fc7bbc36f989b310c9c87600c4b80b4b"
+      },
+      {
+        "url": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/requirements/",
+        "contentHash": "sha256:7f5142ca9c2814e34ef22c1cb9b1c701e972d8daf489aa6758518006a3d9fa13"
       }
     ],
-    "lastVerified": "2026-10-01",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

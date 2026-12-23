@@ -11,14 +11,14 @@ test('К5: паспорт, а не страна школы, открывает �
     assert.equal(citizen(id, 'KZ'), 'pass');
     assert.equal(citizen(id, 'UZ'), 'fail');
   }
-  assert.equal(load('cardiff-kazakhstan-state').deadline.closes, '2027-01-15');
+  assert.equal(load('cardiff-kazakhstan-state').deadline.closes, '2027-01-25');
   assert.equal(load('coventry-kazakhstan-foundation-grant').deadline.closes, null);
 });
 test('К5: конкурс РФ не путать с общим отбором и не продлевать дату финалом', () => {
   assert.equal(citizen('nstu-future-of-siberia-quota', 'RU'), 'fail');
   assert.equal(citizen('nstu-future-of-siberia-quota', 'TJ'), 'pass');
   assert.equal(load('nstu-future-of-siberia-quota').deadline.closes, '2027-01-17');
-  assert.equal(load('kfu-foreign-subject-olympiads').deadline.closes, '2026-12-24');
+  assert.equal(load('kfu-foreign-subject-olympiads').deadline.closes, '2027-01-11');
   assert.equal(load('ranepa-foreign-quota-contest').deadline.closes, '2027-01-20');
   assert.equal(load('sutd-russia-culture-art-olympiad').coverage.tuition, null);
   for (const [id, opens] of [
