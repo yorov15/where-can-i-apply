@@ -13,6 +13,7 @@ from unittest.mock import patch
 from tools.build import publishable
 from tools.seo import LIST_PAGE_REVISED, MARKER, ORIGIN, json_ld, program_html, program_path, programs_word, safe_url, write_public_pages
 from tools.seo_text import citizen_status, who_can_apply
+from tools.static_lists import contest_list, fill, glossary_list, glossary_terms
 from tools.tests.test_build import PROGRAM
 
 
@@ -348,6 +349,36 @@ class CitizenPagesTest(unittest.TestCase):
         self.assertNotIn('SILENT',page)
         self.assertIn('CLOSED',page.split('не подать?')[1])
         self.assertFalse((root/'topics/dlya-grazhdan-uzbekistana.html').exists())
+
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+class StaticPagesTest(unittest.TestCase):
+    """Страницы, которые робот читает без JavaScript."""
+    def read(self,name):return (ROOT/name).read_text(encoding='utf-8')
+
+    def test_glossary_markup_matches_its_source(self):
+        page=self.read('glossary.html')
+        terms=glossary_terms(self.read('js/guide/glossary.js'))[1]
+        self.assertEqual(len(terms),self.read('js/guide/glossary.js').count("\n    id: '"))
+        self.assertEqual(fill(page,glossary_list(self.read('js/guide/glossary.js'))),page)
+
+    def test_contests_are_readable_without_script(self):
+        page=self.read('opportunities.html');items=json.loads(self.read('data/opportunities.json'))
+        self.assertEqual(fill(page,contest_list(items)),page)
+
+    def test_about_page_answers_who_and_how_and_its_schema_is_allowed(self):
+        page=self.read('about.html')
+        for text in ['Кто делает Nerio?','Откуда берутся условия и сроки?','Как данные проверяют?']:self.assertIn(text,page)
+        raw=re.search(r'<script type="application/ld\+json">(.*?)</script>',page).group(1)
+        self.assertIn("'sha256-"+base64.b64encode(hashlib.sha256(raw.encode()).digest()).decode()+"'",page)
+        self.assertIn(f'rel="canonical" href="{ORIGIN}/about.html"',page)
+
+    def test_share_image_exists_on_every_public_page(self):
+        self.assertTrue((ROOT/'icons/share.png').exists())
+        for name in ['index.html','about.html','faq.html','glossary.html','opportunities.html','privacy.html']:
+            self.assertEqual(self.read(name).count(ORIGIN+'/icons/share.png'),1,name)
 
 
 if __name__=='__main__':unittest.main()
