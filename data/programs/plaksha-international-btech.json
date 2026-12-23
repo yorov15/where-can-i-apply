@@ -49,10 +49,16 @@
       "field": null,
       "ru": "Для продолжения финансовой помощи подтверждай условия вуза, включая успеваемость. Запрос помощи и поступление оцениваются отдельно.",
       "evidence": "Renewal of the scholarship is contingent upon the student meeting academic and other criteria"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Второй раунд идёт с 21 декабря 2026 по 7 февраля 2027, третий — с 8 февраля по 24 марта. Если нужна виза, вуз советует подать не позже третьего раунда.",
+      "evidence": "Round 2 Feb 7, 2027 Round 3 Mar 24, 2027"
     }
   ],
   "deadline": {
-    "opens": "2027-02-16",
+    "opens": "2026-12-21",
     "closes": "2027-03-24",
     "recurring": null,
     "confidence": "confirmed"
@@ -71,11 +77,11 @@
     "natural"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:ff394dfc050c3b4f9008221c7b3f4ea2e4494bd070004f534814e46f0e06d4a7",
-    "schoolYears": "sha256:ff394dfc050c3b4f9008221c7b3f4ea2e4494bd070004f534814e46f0e06d4a7",
-    "age": "sha256:ff394dfc050c3b4f9008221c7b3f4ea2e4494bd070004f534814e46f0e06d4a7",
-    "gpa": "sha256:ff394dfc050c3b4f9008221c7b3f4ea2e4494bd070004f534814e46f0e06d4a7",
-    "language": "sha256:ff394dfc050c3b4f9008221c7b3f4ea2e4494bd070004f534814e46f0e06d4a7"
+    "schoolCountry": "sha256:7ddc0101f78c790b105bd2c1a7d246d2603749adaacaa20ed401fbe8e54773bf",
+    "schoolYears": "sha256:7ddc0101f78c790b105bd2c1a7d246d2603749adaacaa20ed401fbe8e54773bf",
+    "age": "sha256:7ddc0101f78c790b105bd2c1a7d246d2603749adaacaa20ed401fbe8e54773bf",
+    "gpa": "sha256:7ddc0101f78c790b105bd2c1a7d246d2603749adaacaa20ed401fbe8e54773bf",
+    "language": "sha256:7ddc0101f78c790b105bd2c1a7d246d2603749adaacaa20ed401fbe8e54773bf"
   },
   "source": {
     "approvedBy": "assistant",
@@ -83,7 +89,7 @@
     "pages": [
       {
         "url": "https://plaksha.edu.in/admissions/undergraduate/international",
-        "contentHash": "sha256:7119f0fef30690842a637f38187095392cd912a30850be219507b924e8a0d397"
+        "contentHash": "sha256:704334f2db778bf79b34713edabd4de8d0644ad91d7459c23ea1fa0e4a9fecbb"
       },
       {
         "url": "https://plaksha.edu.in/admissions/undergraduate/scholarships",
@@ -98,7 +104,7 @@
         "contentHash": "sha256:da6d4ba80cf44c5e5aac611dabba2eaeb144e4dbf35493410b711dbc0f78300d"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

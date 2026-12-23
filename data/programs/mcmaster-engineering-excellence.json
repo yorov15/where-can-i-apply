@@ -53,13 +53,22 @@
       "field": null,
       "ru": "Для набора осени 2027 подай стипендиальную заявку до 19 февраля, 23:59 по восточному времени. У рекомендаций отдельный срок.",
       "evidence": "February 19, 2027 at 11.59 p.m. (ET)"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Две рекомендации нужно отправить отдельно до 21 февраля 2027, 23:59 по восточному времени.",
+      "evidence": "Reference letters are due by February 21, 2027 at 11:59 p.m. (ET)."
     }
   ],
   "deadline": {
     "opens": null,
     "closes": "2027-02-19",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-19T23:59:00-05:00",
+    "closesSource": "https://www.eng.mcmaster.ca/future-students/future-undergraduate-students/undergraduate-entrance-scholarships/",
+    "closesEvidence": "February 19, 2027 at 11:59 p.m. ET."
   },
   "applyUrl": "https://www.eng.mcmaster.ca/future-students/future-undergraduate-students/undergraduate-entrance-scholarships/",
   "source": {
@@ -71,7 +80,7 @@
         "contentHash": "sha256:88e04e30c827b895b1f9796d6559362a5fb166493e1bb52cf5fa1a2d99441ac5"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
