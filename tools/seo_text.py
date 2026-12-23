@@ -55,7 +55,10 @@ def citizenship_text(program):
     data = rule(program, "citizenship")
     if not data:
         return None
-    codes = [code for code in CENTRAL_ASIA if code != program.get("hostCountry")]
+    # Свою страну в списке не называем: для её граждан это не зарубеж. Но если источник
+    # пускает именно их, молчать нельзя: иначе видно только, кому подать нельзя.
+    host = program.get("hostCountry")
+    codes = [code for code in CENTRAL_ASIA if code != host or names_citizenship(program, code)]
     opened = [CENTRAL_ASIA[code][1] for code in codes if citizen_status(program, code) == "open"]
     closed = [CENTRAL_ASIA[code][1] for code in codes if citizen_status(program, code) == "closed"]
     if isinstance(data.get("allow"), list):
