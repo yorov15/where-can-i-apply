@@ -45,8 +45,8 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Отметь помощь в заявке. Если поступишь и начнёшь учёбу без неё, получить её позже не получится.",
-      "evidence": "If an international student is admitted and enrolls without financial aid, they cannot apply for financial aid in future years"
+      "ru": "Отметь помощь в заявке на поступление. Для раннего тура II колледж продлил срок финансовой заявки до 22 января 2027, для обычного тура до 27 января. Если начнёшь учёбу без помощи, получить её позже не получится.",
+      "evidence": "12/18/2026 CSS Profile Deadline Update: Skidmore College is extending its financial aid application deadlines"
     },
     {
       "kind": "money",
@@ -75,9 +75,13 @@
       {
         "url": "https://www.skidmore.edu/financial-aid/faq.php",
         "contentHash": "sha256:abee6ffa54d2095fe891819534a4eef70013dd7dfc397c84ac1101bc0b8b02e3"
+      },
+      {
+        "url": "https://www.skidmore.edu/admissions/apply/",
+        "contentHash": "sha256:0e165550898168e8c39abe19b17e7ad291785aa903ed1438364cb68bce525188"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -85,10 +89,10 @@
     "any"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
-    "schoolYears": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
-    "age": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
-    "gpa": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46",
-    "language": "sha256:2f950de0f80fdcae84a0c7d5d5cf219b16cf1095de37c58746e22b2a0505ca46"
+    "schoolCountry": "sha256:ef1d830d1c5dfaf2e546b738f4653e82500aa9f7d794bc8697f62a1d9e2f5123",
+    "schoolYears": "sha256:ef1d830d1c5dfaf2e546b738f4653e82500aa9f7d794bc8697f62a1d9e2f5123",
+    "age": "sha256:ef1d830d1c5dfaf2e546b738f4653e82500aa9f7d794bc8697f62a1d9e2f5123",
+    "gpa": "sha256:ef1d830d1c5dfaf2e546b738f4653e82500aa9f7d794bc8697f62a1d9e2f5123",
+    "language": "sha256:ef1d830d1c5dfaf2e546b738f4653e82500aa9f7d794bc8697f62a1d9e2f5123"
   }
 }
