@@ -16,7 +16,7 @@
     "living": null,
     "travel": null,
     "note": {
-      "ru": "Помощь по нужде, её размер считают только по финансам семьи. Закрыть нужду иностранцам полностью эти страницы не обещают, поэтому покрытие отмечено как неизвестное. Иностранцам помощь назначают сразу на четыре года. Оценка вуза на год до помощи: 98 549 долларов. Есть и немного стипендий за успехи, на них рассматривают всех автоматически"
+      "ru": "У принятых с помощью иностранцев Duke полностью покрывает рассчитанную нужду. Мест с такой помощью мало; отметь просьбу о помощи при подаче. Это не гарантирует конкретную сумму или оплату дороги."
     }
   },
   "eligibility": {
@@ -248,6 +248,18 @@
       "evidence": "To be considered for institutional aid, submit your 2026-27 CSS Profile Application online by February 1st.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Иностранцам, которых Duke примет с помощью по нужде, вуз покрывает всю рассчитанную нужду. Отметь просьбу о помощи в заявке на поступление: мест с такой помощью немного.",
+      "kind": "money",
+      "field": null,
+      "evidence": "international students whose full demonstrated need has been met with a university-provided need-based aid package"
+    },
+    {
+      "ru": "Duke объявил, что даёт больше времени на CSS Profile и IDOC из-за сбоя, но новую дату не указал. Проверь указания отдела помощи. Срок поступления не менялся.",
+      "field": null,
+      "kind": "note",
+      "evidence": "Duke is extending the financial aid deadline for the CSS Profile and IDOC submission as both services are currently unavailable."
     }
   ],
   "deadline": {
@@ -266,7 +278,7 @@
   },
   "source": {
     "url": "https://admissions.duke.edu/apply/",
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -281,6 +293,14 @@
       {
         "url": "https://admissions.duke.edu/checklist/",
         "contentHash": "sha256:9085f3ac72e5de7251d8b5828341bd5c3f6ec70714c1c1a5c7fc7705cab3d1f0"
+      },
+      {
+        "url": "https://financialaid.duke.edu/forms-resources/awarding-policy/",
+        "contentHash": "sha256:39b26a7ebfad8210630e791d89e2e58f22e5e70a58f5f86e6176ba24546459ed"
+      },
+      {
+        "url": "https://financialaid.duke.edu/apply-aid/",
+        "contentHash": "sha256:ccf656077774c18b957daf778cc141292e98449a0d6e9f689e6867b166b6a18d"
       }
     ]
   },

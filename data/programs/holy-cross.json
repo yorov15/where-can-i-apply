@@ -102,14 +102,14 @@
       "kind": "money"
     },
     {
-      "ru": "Иностранцы просят помощь через CSS Profile for International Students. Если плата за форму тяжела, можно просить снятие.",
-      "evidence": "To apply for financial aid, please complete the CSS Profile for International Students found on the College Board's website and carefully follow the directions for submission.",
+      "ru": "Иностранцы просят помощь через CSS Profile. Если плата за форму тяжела, колледж принимает запрос на освобождение.",
+      "evidence": "If the fee for submitting the CSS Profile* is a financial burden, an applicant may request a fee waiver.",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "CSS Profile подают до 15 ноября для раннего тура I или до 15 января для раннего тура II и обычного тура.",
-      "evidence": "Incoming first-year applicants should submit a CSS Profile application before November 15 for Early Decision I or January 15 for Early Decision II and Regular Decision.",
+      "ru": "Для финпомощи в ED I подай CSS Profile до 15 ноября. Для ED II и обычного тура срок финпомощи — 1 февраля, отдельно от заявки на поступление.",
+      "evidence": "CSS Profile* November 15 February 1 February 1",
       "field": null,
       "kind": "steps"
     },
@@ -144,10 +144,16 @@
       "kind": "steps"
     },
     {
-      "ru": "Коды для помощи: FAFSA 002141, CSS Profile 3282.",
-      "evidence": "FAFSA: 002141 CSS Profile: 3282",
+      "ru": "Код Holy Cross для CSS Profile: 3282. FAFSA для тех, кому она подходит, использует код 002141.",
+      "evidence": "CSS Profile*: 3282",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "ru": "Заявка стоит 65 долларов. Если платить трудно, проверь освобождение от сбора.",
+      "kind": "money",
+      "field": null,
+      "evidence": "Application fee of $65"
     }
   ],
   "deadline": {
@@ -166,7 +172,7 @@
   },
   "source": {
     "url": "https://www.holycross.edu/admissions-aid/how-to-apply/international-students",
-    "lastVerified": "2026-12-21",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -176,7 +182,11 @@
       },
       {
         "url": "https://www.holycross.edu/admissions-aid/tuition-financial-aid/financial-aid",
-        "contentHash": "sha256:616edb5b76db18f9b6e268d8bafcb463d41f943c9387e4f330e36914f28ea345"
+        "contentHash": "sha256:33908d8207747cedfe7f9224771e3984fe883025ae53069f6a44212f9d7d2adc"
+      },
+      {
+        "url": "https://www.holycross.edu/admissions-aid/how-to-apply",
+        "contentHash": "sha256:ebd9973066982e13e4b0b250375bac69464489a12a03002aaaf3734480ff5aee"
       }
     ]
   }
