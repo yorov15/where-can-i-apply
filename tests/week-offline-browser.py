@@ -1,7 +1,7 @@
 """Локально: NERIO_CHROMIUM=/path/to/chromium python tests/week-offline-browser.py."""
 from functools import partial
 from http.client import HTTPConnection, RemoteDisconnected
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -10,6 +10,8 @@ import json
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 root = Path(__file__).resolve().parents[1]
 offline = False
@@ -49,7 +51,7 @@ def assert_fits(page):
 
 
 with TemporaryDirectory(prefix='nerio-week-') as data, \
-        ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, \
+        LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, \
         sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     site = f'http://127.0.0.1:{server.server_address[1]}'
@@ -73,6 +75,8 @@ with TemporaryDirectory(prefix='nerio-week-') as data, \
         page.clock.set_fixed_time(after)
         page.evaluate("dispatchEvent(new Event('focus'))")
         expect(page.locator('[data-current-week]')).to_have_attribute('data-current-week', '2027-W01')
+        # Каталог догружается после первого показа и уточняет состав недели.
+        page.wait_for_load_state('networkidle')
         check = page.locator('[data-week-task] input[type=checkbox]').first
         check.evaluate("(el) => { for (let p=el.parentElement; p; p=p.parentElement) if (p.tagName === 'DETAILS') p.open=true; }")
         check.check()

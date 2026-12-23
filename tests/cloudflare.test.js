@@ -138,3 +138,11 @@ test('служебные папки не становятся страницам
     '.env*', '.dev.vars*', 'package.json', 'requirements.txt', 'wrangler.jsonc'];
   assert.deepEqual(need.filter((line) => !ignored.includes(line)), []);
 });
+
+test('страницу нельзя открыть в чужой рамке: заголовки одинаковы на Vercel и Cloudflare', () => {
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const everywhere = Object.fromEntries((vercel.headers.find((rule) => rule.source === '/(.*)' && !rule.has)?.headers ?? []).map(({ key, value }) => [key, value]));
+  assert.equal(everywhere['X-Content-Type-Options'], 'nosniff');
+  assert.equal(everywhere['Content-Security-Policy'], "frame-ancestors 'none'");
+  for (const [name, value] of Object.entries(everywhere)) assert.equal(PAGE_HEADERS[name], value, name);
+});

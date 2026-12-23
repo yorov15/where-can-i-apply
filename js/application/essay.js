@@ -1,4 +1,5 @@
 import { plural } from '../lib/format.js';
+import { localStorage } from '../lib/storage.js';
 export const ESSAY_USAGE_KEY='nerio-essay-usage';
 export const ESSAY_DEVICE_KEY='nerio-essay-device';
 export const ESSAY_ERRORS={rate:'Лимит проверок исчерпан. Попробуй завтра.',off:'Проверка у Nero сейчас недоступна. Пользуйся чек-листом.',

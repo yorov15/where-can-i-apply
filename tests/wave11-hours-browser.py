@@ -1,12 +1,14 @@
 """Chromium: NERIO_CHROMIUM=/path/to/chromium python tests/wave11-hours-browser.py."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 root = Path(os.getenv("NERIO_SITE", Path(__file__).resolve().parents[1]))
 
@@ -97,7 +99,7 @@ def check(browser, origin, width, theme):
 
 
 expect.set_options(timeout=20000)
-with ThreadingHTTPServer(("127.0.0.1", 0), partial(Site, directory=root)) as server, sync_playwright() as playwright:
+with LocalServer(("127.0.0.1", 0), partial(Site, directory=root)) as server, sync_playwright() as playwright:
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f"http://127.0.0.1:{server.server_address[1]}"
     browser = playwright.chromium.launch(executable_path=os.getenv("NERIO_CHROMIUM"), headless=True,

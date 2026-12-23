@@ -1,12 +1,14 @@
 """NERIO_CHROMIUM=/path/to/chromium python tests/week-recovery-browser.py."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 
 root = Path(os.getenv('NERIO_SITE', Path(__file__).resolve().parents[1]))
@@ -55,7 +57,7 @@ fixture = """([theme]) => {
     localStorage.setItem('recovery-fixture','1');
 }"""
 
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_address[1]}'
     browser = p.chromium.launch(executable_path=os.getenv('NERIO_CHROMIUM'), headless=True,

@@ -59,7 +59,10 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
   function paintNext() {
     const current = steps[step];
     const noExams = current?.id === 'profile-exams' && !current.querySelector('input[type=checkbox]:checked');
-    next.textContent = noExams ? 'Пропустить экзамены' : 'Далее';
+    const label = noExams ? 'Пропустить экзамены' : 'Далее';
+    // Ввод в поле заканчивается в тот миг, когда нажимают эту кнопку. Если
+    // переписать подпись между нажатием и отпусканием, Safari не пришлёт клик.
+    if (next.textContent !== label) next.textContent = label;
   }
 
   function paint(moveFocus) {

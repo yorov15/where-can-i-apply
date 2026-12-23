@@ -89,6 +89,14 @@ test('даже при разрыве сети модули приложения 
   await assert.rejects(ask(handlers, request('/js/theme.js')), /offline/);
 });
 
+test('модули и стили сверяются с сервером, но не качаются заново, если не изменились', async () => {
+  // no-store заставлял при каждом заходе качать весь код; no-cache спрашивает
+  // сервер всегда и получает 304, а без сети отдаёт ошибку, не старый файл.
+  const { handlers, requests } = load({ fetchImpl: async () => response('свежее'), clients: { app: { url: 'https://site.test/' } } });
+  for (const url of ['/js/main.js', '/js/today/home-view.js', '/css/style.css']) await ask(handlers, request(url), 'app');
+  assert.deepEqual(requests.map(r => r.cache), ['no-cache', 'no-cache', 'no-cache']);
+});
+
 test('справочные страницы и их стили можно открыть из своей сохранённой копии', async () => {
   const { handlers } = load({ cached: response('справка'), fetchImpl: offline, clients: { ref: { url: 'https://site.test/glossary.html' } } });
   assert.equal((await ask(handlers, page('/glossary.html'))).body, 'справка');

@@ -2,6 +2,8 @@
 // люди пролистывают, не читая (NN/g, «Mobile-App Onboarding»), поэтому
 // подсказка одна строка и появляется там, где нужна: на экране, куда
 // человек попал впервые. «Понятно» убирает её навсегда на этом устройстве.
+import { localStorage } from '../lib/storage.js';
+
 export const TIPS_KEY = 'nerio-tips';
 
 export const TIPS = {
@@ -14,7 +16,7 @@ export const TIPS = {
 const GUEST_ANSWER = 'Открой программу, чтобы прочитать условия. Заполни анкету, чтобы проверить, подходишь ли ты.';
 export const tipText = (key, { hasAnswers }) => (key === 'answer' && !hasAnswers ? GUEST_ANSWER : TIPS[key]);
 
-export function readSeen(storage = globalThis.localStorage) {
+export function readSeen(storage = localStorage) {
   try {
     const value = JSON.parse(storage.getItem(TIPS_KEY) ?? '[]');
     return new Set(Array.isArray(value) ? value : []);
@@ -23,7 +25,7 @@ export function readSeen(storage = globalThis.localStorage) {
   }
 }
 
-export function markSeen(name, storage = globalThis.localStorage) {
+export function markSeen(name, storage = localStorage) {
   const seen = readSeen(storage);
   seen.add(name);
   try { storage.setItem(TIPS_KEY, JSON.stringify([...seen])); } catch { /* приватный режим: покажем ещё раз */ }

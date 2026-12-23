@@ -37,6 +37,7 @@ const CASES = [
   [checkGraduationYear, { graduationYear: 2027 }, { maxRelative: 'applicationYear', evidence: 'x' }, { deadline: null }, 'graduationYear.cycle-unknown'],
   [checkGraduationYear, { graduationYear: 2028 }, { maxRelative: 'applicationYear', evidence: 'x' }, ctx, 'graduationYear.after-cycle'],
   [checkGraduationYear, { graduationYear: 2027 }, { max: 2026, evidence: 'x' }, ctx, 'graduationYear.too-late'],
+  [checkGraduationYear, { graduationYear: 2028 }, { noLimit: true, checkedBy: 'human' }, ctx, 'graduationYear.before-finish'],
   [checkAge, { birthDate: '2008-01-01' }, null, ctx, 'age.missing-rule'],
   [checkAge, { birthDate: '2008-01-01' }, { definedBy: 'institution', evidence: 'x' }, ctx, 'age.by-institution'],
   [checkAge, { birthDate: '2008-01-01' }, { notMeasured: true, evidence: 'x' }, ctx, 'age.not-measured'],

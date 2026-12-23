@@ -7,6 +7,16 @@
   var SYNC = 'nerio-sync';
   var MAX_AGE = 6 * 60 * 60 * 1000;
   var ACCOUNT = '/api/account?do=status';
+  // Новичок видит лендинг, на нём только ссылки: пока код едет по медленной
+  // сети, нажатие не пропадает, нужный экран откроется после загрузки.
+  // Совет «проверь интернет» показываем, когда код и правда не доехал: если
+  // убирать его после каждой загрузки, лендинг прыгает под пальцем.
+  if (!document.documentElement.hasAttribute('data-known')) {
+    document.getElementById('main').inert = false;
+    var note = document.getElementById('app-boot');
+    note.hidden = true;
+    setTimeout(function () { if (!document.body.dataset.screen) note.hidden = false; }, 8000);
+  }
   var body = document.getElementById('today-body');
   if (!body) return;
   var initial = Array.from(body.childNodes);

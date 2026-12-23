@@ -6,6 +6,7 @@
 // пока не поменяется сам шаг или то, что о нём ушло.
 export { STEP_KEY } from '../lib/nero-chat.js';
 import { STEP_KEY } from '../lib/nero-chat.js';
+import { localStorage } from '../lib/storage.js';
 export const STEP_PER_DAY = 8;
 export const STEP_ERRORS = {
   rate: 'На сегодня вопросы к Nero закончились. Завтра можно снова.',

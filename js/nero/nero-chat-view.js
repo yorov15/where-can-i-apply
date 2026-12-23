@@ -5,6 +5,7 @@ import { CHAT_ON, EXPLAIN_URL } from '../lib/config.js';
 import { countStep } from '../lib/count.js';
 import { CHAT_SENDS, CHAT_ERRORS, CHAT_PER_DAY, QUESTION_MAX, chatUsage, questionOk, readHistory, writeHistory, answerParts } from '../lib/nero-chat.js';
 import { askChat, chatAvailable } from './nero-chat.js';
+import { localStorage } from '../lib/storage.js';
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);

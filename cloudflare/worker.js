@@ -46,9 +46,17 @@ const MOVED = {
 
 const asset = (env, url, path) => env.ASSETS.fetch(new Request(new URL(path, url)));
 
-// Заголовки, которые Vercel ставит сам. Для файлов они же записаны в _headers;
+// Заголовки страниц: первые два Vercel ставит сам, остальные — из vercel.json. Для файлов они же записаны в _headers;
 // ответы, собранные здесь, получают их отсюда.
-export const PAGE_HEADERS = { 'Strict-Transport-Security': 'max-age=63072000', 'Access-Control-Allow-Origin': '*' };
+// frame-ancestors запрещает чужому сайту показать Nerio в рамке; остальная
+// политика (CSP) стоит в самих страницах, вторую полную сюда не добавлять.
+export const PAGE_HEADERS = {
+  'Strict-Transport-Security': 'max-age=63072000',
+  'Access-Control-Allow-Origin': '*',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Content-Security-Policy': "frame-ancestors 'none'",
+};
 
 function dressed(response, url, status = response.status) {
   const headers = new Headers(response.headers);

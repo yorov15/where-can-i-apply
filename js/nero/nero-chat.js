@@ -4,6 +4,7 @@ import { MENTOR_KEY } from './mentor.js';
 import { STEP_KEY } from './mentor-step.js';
 import { ESSAY_DEVICE_KEY } from '../application/essay.js';
 import { CHAT_PER_DAY, CHAT_USAGE_KEY, chatRequest, chatErrorKind, chatAnswer, chatUsage, questionOk, reserveChat } from '../lib/nero-chat.js';
+import { localStorage } from '../lib/storage.js';
 
 const UUID = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const json = (storage, key) => { try { const value = JSON.parse(storage.getItem(key) ?? 'null'); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; } catch { return {}; } };

@@ -1,12 +1,14 @@
 """Живая Неделя: пакетный вход, переход в обычное приложение, отказ пакета."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = """() => {
@@ -62,7 +64,7 @@ class Site(SimpleHTTPRequestHandler):
             super().do_GET()
 
 
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as server:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}'
     with sync_playwright() as p:

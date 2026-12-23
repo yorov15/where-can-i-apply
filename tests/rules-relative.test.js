@@ -158,3 +158,24 @@ test('нижняя граница работает вместе с относи�
   assert.equal(got.code, 'graduationYear.too-early');
   assert.deepEqual(got.params, { min: 2026, mine: 2025 });
 });
+
+test('девятикласснику не говорим «подходишь» про набор, который начнётся до его выпуска', () => {
+  const open = { noLimit: true, checkedBy: 'human' };
+  const at = (year, closes, rule = open, today = '2026-12-23') =>
+    checkGraduationYear({ graduationYear: year }, rule, { ...confirmed(closes), today });
+  assert.equal(at(2029, '2027-01-05').code, 'graduationYear.before-finish');
+  assert.equal(at(2029, '2027-01-05').status, 'unknown');
+  assert.equal(at(2028, '2027-06-30').status, 'unknown');
+  for (const rule of [null, { notMeasured: true }, { definedBy: 'institution' }]) {
+    assert.equal(at(2029, '2027-01-05', rule).code, 'graduationYear.before-finish');
+  }
+  // Выпускник этого года и те, кто окончил раньше.
+  for (const year of [2020, 2026, 2027]) assert.equal(at(year, '2027-01-05').status, 'pass');
+  // Осенний срок бывает у набора следующего года.
+  assert.equal(at(2027, '2026-12-31').status, 'pass');
+  assert.equal(at(2028, '2027-11-01').status, 'pass');
+  // Срок прошёл: следующий набор может подойти.
+  assert.equal(at(2028, '2026-11-01').status, 'pass');
+  // Прямой запрет программы сильнее предупреждения.
+  assert.equal(at(2029, '2027-01-05', { max: 2027 }).status, 'fail');
+});

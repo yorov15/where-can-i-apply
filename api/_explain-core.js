@@ -34,7 +34,7 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) 
 // ключи отбрасываются молча, а не приводят к отказу: движок может
 // добавить поле, и тогда объяснялка не должна ломаться.
 const PARAM_CHECKS = {
-  min: isNum, max: isNum, mine: isNum, need: isNum, age: isNum, limit: isNum, maxExclusive: isNum,
+  min: isNum, max: isNum, mine: isNum, need: isNum, age: isNum, limit: isNum, maxExclusive: isNum, closes: isNum,
   advisory: (x) => typeof x === 'boolean',
   test: (x) => typeof x === 'string' && TEST_CODE.test(x),
   why: (x) => typeof x === 'string' && WHY.has(x),
@@ -211,11 +211,28 @@ export function fallbackAnswer({ program, extra, reasons }, today) {
 
 // Ссылки, почты и телефоны в ответе модели должны быть из данных программы:
 // придуманный контакт хуже отсутствующего.
+const CONTACT = /https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d\s().-]{7,}\d/g;
 export function grounded(text, source) {
-  const found = text.match(/https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d\s().-]{7,}\d/g) ?? [];
+  const found = text.match(CONTACT) ?? [];
   const squash = (x) => x.replace(/[\s().-]/g, '').replace(/[.,;:!?)]+$/, '');
   const hay = squash(source);
   return found.every((item) => hay.includes(squash(item)));
+}
+
+// Число или дата, которых нет в данных программы, — тоже выдумка: чужой срок
+// или балл опаснее чужой ссылки. Однозначные числа («2 документа») не считаем,
+// контакты сверяет grounded.
+const joinDigits = (text) => String(text).replace(/(\d)[\s  ](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d)/g, '$1.');
+const NUMBER = /\d+(?:\.\d+)*/g;
+const DAY_MONTH = /(?<!\d)(\d{1,2})\s+(янв|фев|мар|апр|ма[йяе](?![а-яё])|июн|июл|авг|сен|окт|ноя|дек)/gi;
+const monthStem = (word) => (/^ма[^р]/i.test(word) ? 'май' : word.slice(0, 3).toLowerCase());
+const dayMonths = (text) => [...text.matchAll(DAY_MONTH)].map((m) => `${Number(m[1])} ${monthStem(m[2])}`);
+export function inventedNumber(text, source) {
+  const answer = joinDigits(String(text).replace(CONTACT, ' ')), data = joinDigits(source);
+  const known = new Set(data.match(NUMBER) ?? []);
+  const days = new Set(dayMonths(data));
+  return (answer.match(NUMBER) ?? []).some((token) => !/^\d$/.test(token) && !known.has(token))
+    || dayMonths(answer).some((day) => !days.has(day));
 }
 
 // Одинаковые вопросы задают многие: у всех, у кого школа в одной стране
@@ -229,9 +246,10 @@ const stable = (value) => {
   return value;
 };
 
-export function cacheKey({ program, reasons }) {
+// День входит в ключ: в ответе стоит срок, и «ещё три дня» завтра уже неправда.
+export function cacheKey({ program, reasons }, today = '') {
   const parts = reasons.map((r) => JSON.stringify([r.code, r.status, stable(r.params)])).sort();
-  return `${program.id}|${parts.join('|')}`;
+  return `${today}|${program.id}|${parts.join('|')}`;
 }
 
 export function createCache({ now = () => Date.now(), max = LIMITS.cacheEntries, ttlMs = LIMITS.cacheTtlMs } = {}) {
@@ -370,7 +388,7 @@ export async function explain({ body, ip, today }, deps) {
   if (!checked.ok) return { status: checked.error === 'unknown-program' ? 404 : 400, json: { error: checked.error } };
 
   const plain = (why) => ({ status: 200, json: { text: fallbackAnswer(checked.value, today), fallback: true, why } });
-  const key = cacheKey({ program: checked.value.program, reasons: checked.value.reasons });
+  const key = cacheKey({ program: checked.value.program, reasons: checked.value.reasons }, today);
   const cached = deps.cache.get(key);
   if (cached) return { status: 200, json: { text: cached, cached: true } };
 
@@ -388,8 +406,8 @@ export async function explain({ body, ip, today }, deps) {
     try {
       const prompt = buildPrompt(checked.value, today);
       const text = await deps.callModel(prompt);
-      // Ответ, в котором есть чужие контакты, — не ответ.
-      if (!text || !grounded(text, prompt.user)) return '';
+      // Ответ, в котором есть чужие контакты, числа или даты, — не ответ.
+      if (!text || !grounded(text, prompt.user) || inventedNumber(text, prompt.user)) return '';
       deps.cache.set(key, text);
       return text;
     } catch {

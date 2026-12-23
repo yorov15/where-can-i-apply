@@ -7,7 +7,8 @@
 //   base  — копия, на которой браузер и сервер совпали: {rev, at, profile, route};
 //   out   — вышли без сети, сервер об этом ещё не знает.
 import { decideSync, isEmptyLocal, mergeProfile, mergeRoute, sameData } from './sync-merge.js';
-import { importState, ROUTE_STATE_KEY } from '../route/route-state.js';
+import { ROUTE_STATE_KEY } from '../route/route-state.js';
+import { parseRoute, rescueRoute } from '../route/route-state-core.js';
 import { STORAGE_KEY } from '../profile/profile.js';
 
 export const SYNC_META_KEY = 'nerio-sync';
@@ -16,10 +17,12 @@ const API = '/api/account';
 const DELAY_MS = 1500;
 const RETRY_MS = 3000;
 const TURNS = 4;
+// Обрыв связи: повторяем сами, всё реже.
+const AGAIN_MS = [30_000, 60_000, 300_000];
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const read = (storage, key) => { try { const value = JSON.parse(storage.getItem(key) ?? 'null'); return object(value) ? value : null; } catch { return null; } };
-const normalRoute = route => route ? importState(JSON.stringify(route)) : null;
+const normalRoute = route => route ? parseRoute(JSON.stringify(route)) : null;
 
 // apply({profile, route, reset}) — показать новые данные на экране; reset —
 // план заменён целиком ('account', 'merge') или пришёл в пустой браузер ('first'). Вернёт 'reload', если страница
@@ -40,11 +43,20 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
   let frozen = false;
   let session = 0;     // растёт при выходе: ответы на старые запросы не применяем
   let queue = Promise.resolve();
+  let again = null;
+  let failures = 0;
   const listeners = new Set();
 
   const meta = () => read(storage, SYNC_META_KEY) ?? {};
   const setMeta = value => { try { storage.setItem(SYNC_META_KEY, JSON.stringify(value)); return true; } catch { return false; } };
-  const local = () => ({ profile: read(storage, STORAGE_KEY), route: importState(storage.getItem(ROUTE_STATE_KEY) ?? '') });
+  const local = () => ({ profile: read(storage, STORAGE_KEY), route: parseRoute(storage.getItem(ROUTE_STATE_KEY)) });
+  const damaged = rescueRoute(storage, meta().on ? meta().base?.route : null);
+  // Текст, по которому нарисован экран. Другой текст в хранилище — значит,
+  // записала соседняя вкладка.
+  const seen = {};
+  const look = () => { for (const key of SYNCED) seen[key] = storage.getItem(key); };
+  const drifted = () => SYNCED.some(key => storage.getItem(key) !== seen[key]);
+  look();
   const mine = () => { const value = meta(); return Boolean(status.user && value.on && value.owner === status.user.id); };
   const state = () => ({ ...status, ready, ask: ask && { reason: ask.reason, hasServer: Boolean(ask.server) }, notice, error, lastSync: meta().base?.at ?? null });
   const notify = () => listeners.forEach(listener => { try { listener(state()); } catch { /* вид сам за себя */ } });
@@ -62,6 +74,7 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
     session += 1;
     clearTimeout(timer);
     clearTimeout(waiting);
+    clearTimeout(again);
     status = { ...status, user: null };
     ready = false;
     ask = null;
@@ -89,7 +102,7 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
   // Ждём, пока человек допишет. Без запросов: сверяемся один раз, в конце.
   function wait() {
     clearTimeout(waiting);
-    waiting = setTimeout(() => { if (busy()) wait(); else start(); }, RETRY_MS);
+    waiting = setTimeout(() => { if (busy()) wait(); else if (status.user) start(); else caughtUp(); }, RETRY_MS);
   }
 
   // Всё или ничего: не записался второй ключ — первый возвращаем.
@@ -107,6 +120,7 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
 
   async function show(data, reset = false) {
     stale = false;
+    look();
     try { if (await apply({ ...data, reset }) === 'reload') frozen = true; } catch { /* экран перерисуется при следующем переходе */ }
   }
 
@@ -127,6 +141,7 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
     if (response.status === 401) return { login: true };
     if (response.status === 412) return { other: true };
     if (response.status === 409) return { conflict: true, doc: clean((await response.json()).doc) };
+    if (response.status === 400) throw new Error('size');
     if (!response.ok) throw new Error('net');
     const { rev: next, updatedAt } = await response.json();
     return { doc: { rev: next, updatedAt, ...data } };
@@ -178,8 +193,15 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
       try {
         await task();
         if (me === session) error = null;
+        failures = 0;
+        clearTimeout(again);
       } catch (problem) {
-        if (me === session) error = problem?.message === 'storage' ? 'storage' : problem?.message === 'route' ? 'route' : 'net';
+        if (me === session) error = ['storage', 'route', 'size'].includes(problem?.message) ? problem.message : 'net';
+        if (me === session && error === 'net' && (status.user || meta().on)) {
+          clearTimeout(again);
+          again = setTimeout(start, AGAIN_MS[Math.min(failures++, AGAIN_MS.length - 1)]);
+          again?.unref?.();
+        }
       }
       notify();
     });
@@ -188,6 +210,7 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
 
   // Экран старее хранилища — сначала обновить экран, потом отправлять.
   async function caughtUp() {
+    if (drifted()) stale = true;
     if (!stale) return true;
     if (busy()) { wait(); return false; }
     await show(local());
@@ -212,6 +235,7 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
   function start() {
     return run(async () => {
       if (!status.user) {
+        await caughtUp();
         const me = session;
         const response = await call('status');
         if (!response.ok) return;
@@ -276,6 +300,15 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
     });
   }
 
+  // Соседняя вкладка записала своё, а эта ещё не видела: складываем обе правки.
+  function combine(key, text, before) {
+    try {
+      const [base, mine, theirs] = [seen[key], text, before].map(value => JSON.parse(value ?? 'null'));
+      const next = key === STORAGE_KEY ? mergeProfile(base, mine, theirs) : normalRoute(mergeRoute(base, mine, theirs));
+      return next ? JSON.stringify(next) : text;
+    } catch { return text; }
+  }
+
   // Обёртка над localStorage: запись плана или анкеты через полторы секунды
   // уходит в аккаунт.
   const tracked = {
@@ -283,9 +316,14 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
     removeItem: key => storage.removeItem(key),
     setItem(key, value) {
       if (frozen && SYNCED.includes(key)) return;
+      const text = String(value);
+      if (!SYNCED.includes(key)) { storage.setItem(key, text); return; }
       const before = storage.getItem(key);
-      storage.setItem(key, value);
-      if (SYNCED.includes(key) && before !== String(value) && status.user && ready) schedule();
+      const next = before === null || before === seen[key] || before === text ? text : combine(key, text, before);
+      storage.setItem(key, next);
+      seen[key] = text;
+      if (next !== text && !stale) { stale = true; setTimeout(() => { if (stale) refreshStale(); }, 0); }
+      if (before !== next && status.user && ready) schedule();
     },
   };
 
@@ -325,11 +363,16 @@ export function createAccount({ storage, fetcher = (...args) => fetch(...args), 
     if (key !== SYNC_META_KEY) stale = true;
     else if (status.user && ready && !mine()) { left(); return; }
     if (key === null && status.user && ready && !mine()) { left(); return; }
-    if (!stale || !status.user || !ready || ask) return;
+    if (!stale || ask || status.user && !ready) return;
+    await refreshStale();
+  }
+
+  async function refreshStale() {
+    if (!status.user && !drifted()) { stale = false; return; }
     if (busy()) wait();
     else await show(local());
   }
 
-  return { start, sync, resolve, logout, removeCopy, changed, storage: tracked, state,
+  return { start, sync, resolve, logout, removeCopy, changed, storage: tracked, state, damaged,
     subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); } };
 }

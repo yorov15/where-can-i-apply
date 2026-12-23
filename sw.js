@@ -57,6 +57,13 @@ function fresh(request) {
   return fetch(request, { cache: 'no-store' });
 }
 
+// Модули и стили всегда сверяем с сервером: неизменённый файл он подтвердит
+// коротким ответом 304, и на телефоне не качается заново весь код. Без сети
+// такой запрос заканчивается ошибкой, старый модуль сюда не попадёт.
+function checked(request) {
+  return fetch(request, { cache: 'no-cache' });
+}
+
 // Эти ответы самостоятельны: данные для открытого приложения и справочник.
 // Ни один адрес оболочки, результат входа или ответ /api не попадает сюда.
 function publicCopy(event) {
@@ -92,7 +99,7 @@ async function referenceAsset(event) {
   // Копия разрешена только для вкладки справочника; без клиента берём сеть.
   const client = event.clientId && await self.clients.get(event.clientId).catch(() => null);
   if (client && REFERENCE_PAGES.has(new URL(client.url).pathname)) return publicCopy(event);
-  return fresh(event.request);
+  return checked(event.request);
 }
 
 self.addEventListener('fetch', (event) => {
@@ -117,7 +124,7 @@ self.addEventListener('fetch', (event) => {
   } else if (!search && REFERENCE_ASSETS.has(pathname)) {
     event.respondWith(referenceAsset(event));
   } else if (pathname.startsWith('/js/') || pathname.startsWith('/css/')) {
-    // HTTP-кэш тоже не должен подставлять прежний модуль под свежий HTML.
-    event.respondWith(fresh(request));
+    // HTTP-кэш не должен молча подставлять прежний модуль под свежий HTML.
+    event.respondWith(checked(request));
   }
 });
