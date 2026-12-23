@@ -328,8 +328,6 @@ function renderProgramView() {
     handlers: {
       // Зашёл по прямой ссылке — назад в истории ведёт с сайта, поэтому на список.
       onBack: () => (leftFirstPage ? history.back() : openAnswer()),
-      onOpenToday: () => { location.hash = 'today'; },
-      onProfile: () => { location.hash = 'profile'; },
     },
   });
   // Английские термины в условиях и цитатах — с кнопкой-объяснением (js/guide/glossary-view.js).
@@ -883,7 +881,7 @@ function openProfileUI() {
       majorsNode: document.getElementById('priority-majors'), countries: [], onPick: () => refresh() });
     priority.set(profile);
     profileBox = formModule.setupProfileBox({ box, summary: document.getElementById('profile-summary-text'),
-      button: finishButton, target: nodes.summaryNode }, profile);
+      button: finishButton, target: answerScreen }, profile);
     wizard = setupWizard({ box, form, progress: document.getElementById('wizard-progress'),
       progressLabel: document.getElementById('wizard-progress-label'), back: document.getElementById('wizard-back'),
       next: document.getElementById('wizard-next'), finish: finishButton, error: document.getElementById('wizard-error') });
@@ -1092,7 +1090,7 @@ if (showMoveNotice({ host: location.host, empty: isEmptyLocal({ profile: loadPro
   const save = document.createElement('button');
   save.type = 'button';
   save.className = 'button button-small';
-  save.textContent = 'Скачать мой план';
+  save.textContent = 'Скачать план';
   const done = document.createElement('span');
   save.addEventListener('click', () => { done.textContent = ` ${downloadRoute()}`; });
   const text = document.createElement('p');

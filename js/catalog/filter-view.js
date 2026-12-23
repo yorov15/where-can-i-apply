@@ -15,6 +15,9 @@ let ui = null;
 // Сколько карточек открыто в каждой группе (по классу группы). Хранится вне
 // перерисовки: renderResults пересобирает список на каждое нажатие в анкете.
 const shownIn = new Map();
+// Первая группа — то, за чем пришли; у остальных сразу видно только начало.
+const FIRST = 8;
+const OTHER = 3;
 
 const itemOf = (card) => ({
   title: card.dataset.title ?? '',
@@ -88,6 +91,8 @@ function apply() {
     if (option.value) option.textContent = `${DEADLINE_FILTER[option.value]} (${byWindow.filter((item) => item[option.value]).length})`;
   }
 
+  ui.chipsBox.hidden = ui.chips.filter((chip) => !chip.hidden).length < 2;
+
   const searching = state.query.trim() !== '' || state.country !== '' || state.kind !== '' || state.duolingo || state.noFee || state.studyLivingAid || state.deadline !== '';
   const active = searching || state.bucket !== 'all';
 
@@ -99,6 +104,7 @@ function apply() {
     if (match) shown += 1;
   });
 
+  let start = FIRST;
   for (const group of ui.resultsNode.querySelectorAll('.group')) {
     const matched = [...group.querySelectorAll('.card')].filter((card) => card.dataset.match === '1');
     group.hidden = matched.length === 0;
@@ -106,7 +112,9 @@ function apply() {
     if (title?.dataset.base) title.textContent = `${title.dataset.base} (${matched.length})`;
 
     const key = group.className;
-    const limit = pageLimit(shownIn.get(key) ?? PAGE, searching);
+    const opened = shownIn.get(key) ?? start;
+    if (matched.length) start = OTHER;
+    const limit = pageLimit(opened, searching);
     matched.forEach((card, i) => { card.hidden = i >= limit; });
     const rest = Math.max(matched.length - limit, 0);
     let more = group.querySelector('.group-more');
@@ -116,7 +124,7 @@ function apply() {
         more.type = 'button';
         more.className = 'button button-quiet group-more';
         more.addEventListener('click', () => {
-          shownIn.set(key, (shownIn.get(key) ?? PAGE) + PAGE * 2);
+          shownIn.set(key, opened + PAGE * 2);
           apply();
         });
         group.append(more);
@@ -129,11 +137,11 @@ function apply() {
   }
 
   ui.reset.hidden = !active && state.sort === '';
-  // Без фильтров строка нужна, пока список обрезан: так видно, сколько всего программ.
-  const visible = cards.filter((card) => !card.hidden).length;
-  ui.status.textContent = !active
-    ? (visible < cards.length ? `Показано ${visible} из ${cards.length}` : '')
-    : shown === 0 ? 'Ничего не нашлось. Попробуй убрать фильтр.' : `Показано ${shown} из ${cards.length}`;
+  // Сколько условий выбрано под «Фильтрами»: поиск и страна видны и так, их не считаем.
+  const chosen = [state.bucket !== 'all', state.kind, state.deadline, state.sort,
+    state.duolingo, state.noFee, state.studyLivingAid].filter(Boolean).length;
+  ui.summary.textContent = chosen ? `Фильтры · ${chosen}` : 'Фильтры';
+  ui.status.textContent = !active ? '' : shown === 0 ? 'Ничего не нашлось. Попробуй убрать фильтр.' : `Показано ${shown} из ${cards.length}`;
   ui.status.dataset.empty = String(active && shown === 0);
 }
 
@@ -229,6 +237,8 @@ export function setupCatalogFilter({ root, resultsNode }) {
     resultsNode,
     search: root.querySelector('#catalog-search'),
     chips: [...root.querySelectorAll('.chip')],
+    chipsBox: root.querySelector('.chips'),
+    summary: root.querySelector('.catalog-more > summary'),
     country: root.querySelector('#catalog-country'),
     kind: root.querySelector('#catalog-kind'),
     duolingo: root.querySelector('#catalog-duolingo'),

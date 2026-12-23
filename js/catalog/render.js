@@ -21,7 +21,6 @@ import { orderByPriority, hasPriorities } from '../lib/priority.js';
 import { planCost, costText } from './cost.js';
 import { askExplain, cachedAnswer, parseAnswer, ERROR_TEXT } from './explain.js';
 import { profileReady } from '../profile/profile.js';
-import { catalogOverview } from './program-fit.js';
 
 const ORDER = { yes: 0, likely: 1, check: 2, no: 3 };
 
@@ -165,14 +164,13 @@ function compareBlock(entries, details, today) {
 // план нужен — календарь с напоминаниями и текст для родителей или учителя.
 function planBlock(planned, today, details, onOpenProgram, plan, entries, onOpenRoute) {
   const box = el('div', 'agenda');
-  box.append(el('h2', 'agenda-title', `Мой план (${planned.length})`));
+  box.append(el('h2', 'agenda-title', `В плане (${planned.length})`));
   const rows = [...planned]
     .sort((a, b) => compareDeadlines(a.deadline, b.deadline))
     .map((program) => ({ program }));
   box.append(agendaGroups([{ title: 'По срокам', rows }], today, onOpenProgram));
   const cost = costText(planCost(planned, details));
   if (cost) box.append(el('p', 'summary-line', cost));
-  box.append(el('p', 'hint', 'Здесь выбирай цели и сравнивай программы. Дела и отметки — по кнопке «Все дела».'));
   if (entries.length > 1) box.append(compareBlock(entries, details, today));
 
   const old = planned.filter((p) => isStale(details.programs?.[p.id]?.source?.lastVerified, today));
@@ -216,7 +214,7 @@ function planBlock(planned, today, details, onOpenProgram, plan, entries, onOpen
   // Маршрут — это действия, а не карточки: на телефоне до него доходит
   // нижняя вкладка, на широком экране её нет, поэтому нужна кнопка.
   if (onOpenRoute) {
-    const route = el('button', 'button', 'Все дела');
+    const route = el('button', 'button', 'Открыть план');
     route.type = 'button';
     route.addEventListener('click', () => onOpenRoute());
     actions.append(route);
@@ -268,9 +266,9 @@ export function renderResults(nodes, profile, programs, today, details) {
     return;
   }
 
+  document.getElementById('catalog-profile').hidden = profileReady(profile);
   // Просмотр каталога не требует анкеты. Без неё нет персональных вердиктов.
   if (!profileReady(profile)) {
-    summaryNode.append(el('p', 'summary-note', 'Программы открыты целиком. Нажми «Проверить по моей анкете», когда захочешь сверить условия с собой.'));
     if (!skipCards) {
       const section = el('section', 'group');
       const heading = el('h2', 'group-title', `Программы (${programs.length})`);
@@ -298,13 +296,11 @@ export function renderResults(nodes, profile, programs, today, details) {
     deadline: deadlineState(program.deadline, today),
   }));
 
-  // Наверху одна строка с двумя числами. Что улучшить — под «Подробнее»:
-  // это нужно не каждому и не с первого взгляда.
-  summaryNode.append(countLine(rows));
+  // Что улучшить, чтобы подошло больше программ: под списком и по нажатию.
   const [, ...extra] = summaryLines(profile, programs, today);
   if (extra.length) {
-    const more = el('details', 'summary-more');
-    more.append(el('summary', 'summary-more-head', 'Подробнее: что улучшить'));
+    const more = el('details', 'fold');
+    more.append(el('summary', null, 'Что откроет больше программ'));
     for (const line of extra) more.append(el('p', 'summary-line', line));
     summaryNode.append(more);
   }
@@ -321,11 +317,6 @@ export function renderResults(nodes, profile, programs, today, details) {
   // группы остаются те же, меняется только порядок внутри.
   const priorities = { countries: profile.priorityCountries ?? [], majors: profile.priorityMajors ?? [] };
   const sorted = hasPriorities(priorities);
-  if (!skipCards && sorted) {
-    resultsNode.append(el('p', 'hint',
-      'Сверху — программы из выбранных тобой стран и направлений, в том порядке, в каком ты их поставил.'));
-  }
-
   const set = [];
   let order = 0;
   for (const group of skipCards ? [] : groupRows(rows)) {
@@ -338,7 +329,7 @@ export function renderResults(nodes, profile, programs, today, details) {
       if (why) section.append(why);
     }
     for (const row of (sorted ? orderByPriority(group.rows, priorities) : group.rows)) {
-      const node = card(row, today, details, plan, false, order++);
+      const node = card(row, today, details, plan, false, order++, group.title);
       if (isSetAside(plan, row.program.id)) set.push(node);
       else section.append(node);
     }
@@ -380,7 +371,7 @@ export function explainBlock(model) {
     wrap.append(answerNodes(cached));
     return wrap;
   }
-  const button = el('button', 'button button-small', 'Nero: объяснить простыми словами');
+  const button = el('button', 'link-button', 'Объяснить простыми словами');
   button.type = 'button';
   const status = el('p', 'explain-note');
   wrap.append(
@@ -409,36 +400,14 @@ export function explainBlock(model) {
   return wrap;
 }
 
-// «Почему не подходят»: все преграды по полю, а не одна главная. Первые три
-// видны сразу, остальные — под «Ещё». Числа не складываются: одну
+// «Почему не подходят»: все преграды по полю. Числа не складываются: одну
 // программу могут закрывать сразу несколько причин.
-const WHY_VISIBLE = 3;
-
 function whyNotBlock(groups) {
   if (!groups.length) return null;
-  const box = el('div', 'why-no');
-  box.append(el('h3', 'why-no-title', 'Почему не подходят'));
-  box.append(list(groups.slice(0, WHY_VISIBLE).map(reasonLine), 'why-no-list'));
-  const rest = groups.slice(WHY_VISIBLE);
-  if (rest.length) {
-    const more = el('details', 'agenda-more');
-    more.append(el('summary', 'agenda-more-head', `Ещё ${rest.length} ${plural(rest.length, 'причина', 'причины', 'причин')}`));
-    more.append(list(rest.map(reasonLine), 'why-no-list'));
-    box.append(more);
-  }
+  const box = el('details', 'fold why-no');
+  box.append(el('summary', null, 'Почему не подходят'), list(groups.map(reasonLine), 'why-no-list'));
   if (groups.length > 1) box.append(el('p', 'fineprint', 'Одну программу могут закрывать сразу несколько причин.'));
   return box;
-}
-
-// Совпадение с анкетой не доказывает, что подача идёт сейчас.
-export function countLine(rows) {
-  const { matches, open, closed, review } = catalogOverview(rows);
-  const line = el('p', 'summary-count');
-  line.append(el('strong', null, String(matches)), ` ${plural(matches, 'подходит', 'подходят', 'подходят')} по условиям`);
-  if (open) line.append(`, у ${open} открытый приём подтверждён`);
-  if (closed) line.append(`, у ${closed} приём закрыт`);
-  if (review) line.append(' · ', el('strong', null, String(review)), ' проверить или доделать');
-  return line;
 }
 
 // Пока подробности едут по сети, вместо пустоты стоит заготовка будущего
@@ -453,7 +422,7 @@ export function skeleton(label) {
 
 // Одна строка списка. Подробности — на экране программы (js/catalog/program-view.js):
 // список читается как перечень, а не как стена из раскрывающихся блоков.
-function card(row, today, details, plan, guest = false, order = 0) {
+function card(row, today, details, plan, guest = false, order = 0, groupTitle = '') {
   const id = row.program.id;
   const model = cardModel(row, extraFor(details, id), today);
   const box = el('article', `card ${guest ? 'catalog-entry' : model.bucket}${model.closed ? ' closed' : ''}`);
@@ -482,9 +451,10 @@ function card(row, today, details, plan, guest = false, order = 0) {
   const name = el('a', null, model.title);
   name.href = href;
   title.append(name);
-  const meta = [kindLine(row.program), model.coverageLine, model.deadlineLine].filter(Boolean).join(' · ');
-  if (!guest) box.append(el('span', 'card-verdict', verdict));
-  box.append(title, el('p', 'card-meta', meta));
+  const meta = [kindLine(row.program), model.coverageLine].filter(Boolean).join(' · ');
+  // Вердикт, который уже стоит в заголовке группы, в каждой карточке не повторяем.
+  if (!guest && (isSetAside(plan, id) || !groupTitle.startsWith(verdict))) box.append(el('span', 'card-verdict', verdict));
+  box.append(title, el('p', 'card-due', model.deadlineLine), el('p', 'card-meta', meta));
   const why = reason.split(' · ')[0];
   if (why && !guest) box.append(el('p', 'card-reason', why));
 
@@ -544,30 +514,29 @@ export const programHref = (id) => `#program/${encodeURIComponent(id)}`;
 // фокус возвращаем на ту же кнопку: иначе с клавиатуры человек оказывается в начале.
 export function planButton(id, plan) {
   const inPlan = plan.ids.includes(id);
-  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? '✓ В моём плане' : 'В мой план');
+  const mark = el('button', 'button button-small button-quiet plan-toggle', inPlan ? '✓ В плане' : 'Добавить в план');
   mark.type = 'button';
   mark.setAttribute('aria-pressed', String(inPlan));
   if (!inPlan && plan.ids.length >= plan.limit) {
     mark.disabled = true;
     mark.textContent = `В плане уже ${plan.ids.length}`;
-    mark.title = 'Убери одну цель из «Моего плана», чтобы добавить другую.';
+    mark.title = 'Убери одну программу из плана, чтобы добавить другую.';
   }
   mark.addEventListener('click', () => {
     plan.toggle(id);
     // Тот же id есть и в скрытом списке, и на экране программы: берём видимую кнопку.
-    const same = document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"] .plan-toggle, .program-plan .plan-toggle`);
+    const same = document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"] .plan-toggle, #program .plan-toggle`);
     [...same].find((node) => node.offsetParent !== null)?.focus();
   });
   return mark;
 }
 
-// Одна причина на экране программы: название, что именно не так, как обойти
+// Одна причина на экране программы (название стоит в строке, которая её
+// открывает): что именно не так, как обойти
 // и что пишет сама программа.
 export function reasonItem(reason) {
   const item = el('div', `reason ${reason.status}`);
-  const line = el('p', 'reason-text');
-  line.append(el('strong', null, `${reason.title}. `), document.createTextNode(reason.detail));
-  item.append(line);
+  item.append(el('p', 'reason-text', reason.detail));
   if (reason.workarounds.length) {
     item.append(el('p', 'reason-label', 'Как обойти:'), list(reason.workarounds, 'reason-list'));
   }
@@ -577,7 +546,7 @@ export function reasonItem(reason) {
   if (reason.noWorkaround) {
     item.append(el('p', 'reason-muted', 'В сохранённых условиях обходного пути нет. Уточнить можно в приёмной комиссии.'));
   }
-  if (reason.seeBelow) item.append(el('p', 'reason-muted', 'Подробности — в условиях программы ниже.'));
+  if (reason.seeBelow) item.append(el('p', 'reason-muted', 'Подробности — в «Остальных условиях» ниже.'));
   return item;
 }
 

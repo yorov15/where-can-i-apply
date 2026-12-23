@@ -218,7 +218,7 @@ export function nowCard(model, props) {
     card.append(el('p', 'route-detail', closed ? 'Приём на выбранные наборы закрыт.'
       : week?.tasks.length ? 'Ты закончил дела этой недели.' : 'На эту неделю пока нет дел.'));
     if (closed) card.append(el('p', null, 'В Nerio новых подтверждённых сроков для этих целей нет. Проверь следующий набор на сайтах программ.'));
-    else if (!selected.length) card.append(el('p', null, 'Добавь программу в «Мой план», чтобы получить список дел.'));
+    else if (!selected.length) card.append(el('p', null, 'Добавь программу в план, чтобы получить список дел.'));
     return card;
   }
   const label=taskLabel(next,routeState);

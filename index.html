@@ -599,54 +599,46 @@
   </details>
 
   <section id="answer" aria-label="Программы" hidden>
-    <header class="page-heading">
-      <p class="week-kicker">Программы</p>
-      <h2>Найди свою программу</h2>
-      <p>Сравни условия, проверь ответ по анкете и добавь подходящую программу в план.</p>
-    </header>
-    <nav class="path-nav" aria-label="Разделы каталога"><a href="#programs" aria-current="page">Программы</a><a href="#countries">Страны</a><a href="topics/polnoe-finansirovanie.html">Подборки</a><a href="opportunities.html">Конкурсы и олимпиады</a></nav>
-    <div class="today-actions"><a class="link-button" href="#profile">Проверить по моей анкете</a></div>
-    <div id="summary" class="summary" aria-live="polite" aria-atomic="true"></div>
-
+    <header class="page-heading"><h2>Программы</h2></header>
     <div id="catalog-tools" class="catalog-tools">
-      <div class="catalog-bar">
-        <label for="catalog-search" class="sr-only">Найти программу</label>
-        <input type="search" id="catalog-search" placeholder="Название или страна" autocomplete="off" enterkeyhint="search">
+      <label for="catalog-search" class="sr-only">Найти программу</label>
+      <input type="search" id="catalog-search" placeholder="Название или страна" autocomplete="off" enterkeyhint="search">
+      <label for="catalog-country" class="sr-only">Страна</label>
+      <select id="catalog-country"><option value="">Все страны</option></select>
+      <details class="catalog-more fold">
+        <summary>Фильтры</summary>
         <div class="chips" role="group" aria-label="Показать только">
           <button type="button" class="chip" data-bucket="all" aria-pressed="true">Все <span class="chip-count"></span></button>
-          <button type="button" class="chip" data-bucket="plan" aria-pressed="false"><span class="chip-glyph" aria-hidden="true">★</span> В моём плане <span class="chip-count"></span></button>
-          <button type="button" class="chip" data-bucket="yes" aria-pressed="false"><span class="chip-glyph" aria-hidden="true">✓</span> Подходишь <span class="chip-count"></span></button>
-          <button type="button" class="chip" data-bucket="likely" aria-pressed="false"><span class="chip-glyph" aria-hidden="true">≈</span> Похоже, можно <span class="chip-count"></span></button>
-          <button type="button" class="chip" data-bucket="check" aria-pressed="false"><span class="chip-glyph" aria-hidden="true">!</span> Доделать или уточнить <span class="chip-count"></span></button>
-          <button type="button" class="chip" data-bucket="no" aria-pressed="false"><span class="chip-glyph" aria-hidden="true">✕</span> Нельзя <span class="chip-count"></span></button>
+          <button type="button" class="chip" data-bucket="plan" aria-pressed="false">В плане <span class="chip-count"></span></button>
+          <button type="button" class="chip" data-bucket="yes" aria-pressed="false">Подходишь <span class="chip-count"></span></button>
+          <button type="button" class="chip" data-bucket="likely" aria-pressed="false">Похоже, можно <span class="chip-count"></span></button>
+          <button type="button" class="chip" data-bucket="check" aria-pressed="false">Доделать или уточнить <span class="chip-count"></span></button>
+          <button type="button" class="chip" data-bucket="no" aria-pressed="false">Нельзя <span class="chip-count"></span></button>
         </div>
-      </div>
-      <label for="catalog-country">Страна
-        <select id="catalog-country"><option value="">Все страны</option></select>
-      </label>
-      <details class="catalog-more">
-        <summary>Срок, финансирование и другие фильтры</summary>
-        <label for="catalog-sort">Порядок
-          <select id="catalog-sort"><option value="">Как обычно</option><option value="deadline">Сначала ближайший срок</option></select>
-        </label>
         <label for="catalog-deadline">Срок подачи
           <select id="catalog-deadline" aria-describedby="catalog-deadline-note"><option value="">Любой</option><option value="open">Приём идёт сейчас</option><option value="soon">Закрывается за 30 дней</option></select>
+          <small id="catalog-deadline-note">«Приём идёт» — только где программа назвала и начало, и конец приёма.</small>
         </label>
-        <p id="catalog-deadline-note" class="fineprint">«Приём идёт» — только где программа назвала и начало, и конец приёма.</p>
         <label for="catalog-kind">Тип программы
           <select id="catalog-kind"><option value="">Все типы</option></select>
         </label>
-      <label class="catalog-toggle" for="catalog-study-living-aid"><input type="checkbox" id="catalog-study-living-aid" aria-describedby="catalog-aid-note"> Помощь на учёбу и проживание</label>
-      <p id="catalog-aid-note" class="fineprint">Проверь, кому и сколько дают и нужно ли платить за подачу и дорогу.</p>
-      <label class="catalog-toggle" for="catalog-duolingo"><input type="checkbox" id="catalog-duolingo" aria-describedby="catalog-source-note"> Принимают Duolingo</label>
-      <label class="catalog-toggle" for="catalog-no-fee"><input type="checkbox" id="catalog-no-fee" aria-describedby="catalog-source-note"> Без взноса за подачу</label>
-      <p id="catalog-source-note" class="fineprint">Показываем только программы, где это указано в источнике.</p>
+        <label for="catalog-sort">Порядок
+          <select id="catalog-sort"><option value="">Как обычно</option><option value="deadline">Сначала ближайший срок</option></select>
+        </label>
+        <label class="catalog-toggle" for="catalog-study-living-aid"><input type="checkbox" id="catalog-study-living-aid" aria-describedby="catalog-aid-note"> Помощь на учёбу и проживание</label>
+        <p id="catalog-aid-note" class="fineprint">Проверь, кому и сколько дают и нужно ли платить за подачу и дорогу.</p>
+        <label class="catalog-toggle" for="catalog-duolingo"><input type="checkbox" id="catalog-duolingo" aria-describedby="catalog-source-note"> Принимают Duolingo</label>
+        <label class="catalog-toggle" for="catalog-no-fee"><input type="checkbox" id="catalog-no-fee" aria-describedby="catalog-source-note"> Без взноса за подачу</label>
+        <p id="catalog-source-note" class="fineprint">Показываем только программы, где это указано в источнике.</p>
       </details>
+      <a id="catalog-profile" class="button button-small" href="#profile" hidden>Проверить по анкете</a>
       <p id="catalog-status" class="fineprint" role="status" aria-live="polite"></p>
       <button type="button" id="catalog-reset" class="link-button" hidden>Сбросить фильтры</button>
     </div>
 
     <div id="results"></div>
+    <div id="summary"></div>
+    <nav class="link-grid" aria-label="Другие списки"><a href="#countries">Страны</a><a href="topics/polnoe-finansirovanie.html">Подборки</a><a href="opportunities.html">Конкурсы и олимпиады</a></nav>
     <p class="summary-note">Сайт проверяет условия подачи. Решение об отборе принимает вуз; шансы поступления здесь не оцениваются. Всё сверяй с сайтом программы. Совпадение с условиями не означает, что приём открыт.</p>
   </section>
 

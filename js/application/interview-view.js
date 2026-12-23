@@ -61,12 +61,12 @@ function basis(entry) {
 // Кнопка входа на экране программы и у цели в «Моём пути». Пока данные не
 // приехали, блока нет; у программы без цитаты он так и не появится.
 export function interviewEntry(programId, { compact = false } = {}) {
-  const box = el(compact ? 'div' : 'section', compact ? null : 'program-plan');
+  const box = el(compact ? 'div' : 'details', compact ? null : 'fold');
   box.hidden = true;
   loadInterviewData().then(value => {
     const entry = interviewFor(value, programId);
     if (!entry) return;
-    const open = el('a', compact ? 'button button-small button-quiet' : 'button',
+    const open = el('a', compact ? 'button button-small button-quiet' : 'link-button',
       entry.requiredTrack ? 'Сверить тип подачи и собеседование' : 'Потренировать собеседование');
     open.href = interviewHash(programId);
     if (compact) {
@@ -75,7 +75,7 @@ export function interviewEntry(programId, { compact = false } = {}) {
       quote.lang = quoteLang(entry.quotes[0].evidence);
       box.append(quote, open);
     } else {
-      box.append(el('h3', 'program-section', 'Собеседование'), el('p', 'route-detail', 'В условиях программы сказано:'), basis(entry), open);
+      box.append(el('summary', null, 'Собеседование'), basis(entry), open);
     }
     box.hidden = false;
   });

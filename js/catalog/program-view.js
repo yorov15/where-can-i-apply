@@ -88,9 +88,16 @@ function link(url, text, className) {
   return node;
 }
 
+// Всё, что нужно не с первого взгляда, лежит в одинаковых строках: название и,
+// если есть, сколько внутри. Открыл — прочитал — закрыл.
+function fold(title, count) {
+  const box = el('details', 'fold');
+  box.append(el('summary', null, count ? `${title} · ${count}` : title));
+  return box;
+}
+
 function exactBlock(view, model) {
-  const box = el('details', 'program-exact');
-  box.append(el('summary', 'summary-more-head', 'Источники и точные требования'));
+  const box = fold('Остальные условия и источники');
   for (const section of view.exact) {
     box.append(el('h4', 'card-section-title', section.title), bulletList(section.items, 'card-list'));
   }
@@ -101,17 +108,11 @@ function exactBlock(view, model) {
       bulletList(model.more.attested, 'card-list muted'),
     );
   }
-  if (view.applyRoutes.length) {
-    const heading = el('h4', 'card-section-title', 'Как подавать — порядок и источники');
-    heading.dataset.channelSources = '';
-    heading.tabIndex = -1;
-    box.append(heading);
-    for (const route of view.applyRoutes) {
-      const item = el('p', 'card-source', `${route.name}. ${route.note ?? ''} Проверено ${formatDate(route.source?.lastVerified)}. `);
-      const reference = link(route.source?.url, 'Источник канала');
-      if (reference) item.append(reference);
-      box.append(item);
-    }
+  if (view.feeSource) {
+    const note = el('p', 'card-source', `Взнос проверен ${formatDate(view.feeSource.lastVerified)}. `);
+    const reference = link(view.feeSource.url, 'Источник взноса');
+    if (reference) note.append(reference);
+    box.append(note);
   }
   if (model.source) {
     const foot = el('p', model.stale ? 'card-source stale' : 'card-source', `${model.source}. `);
@@ -143,12 +144,13 @@ export function materialLine(item) {
 }
 
 function materialsBlock(id) {
-  const box = el('section');
+  const box = el('details', 'fold');
+  box.hidden = true;
   loadMaterials([id]).then((found) => {
     const file = found.get(id)?.file;
     if (!box.isConnected || !file?.items.length) return;
     const items = [...file.items].sort((a, b) => NEED_ORDER[a.need] - NEED_ORDER[b.need]);
-    box.append(el('h3', 'program-section', 'Что подготовить для заявки'), bulletList(items.map(materialLine), 'card-list'));
+    box.append(el('summary', null, `Эссе, рекомендации и другое · ${items.length}`), bulletList(items.map(materialLine), 'card-list'));
     const urls = [...new Set(items.map((item) => item.url))];
     const latest = items.map((item) => item.lastVerified).sort().at(-1);
     const foot = el('p', 'card-source', `Проверено ${formatDate(latest)}. `);
@@ -159,8 +161,33 @@ function materialsBlock(id) {
       foot.append(reference);
     });
     box.append(foot);
+    box.hidden = false;
   });
   return box;
+}
+
+// «Документы» и «Как подавать»: сначала шаги, потом куда подавать и откуда это известно.
+function todoBlocks(view) {
+  const boxes = view.todo.map((section) => {
+    const box = fold(section.title, section.items.length);
+    box.dataset.todo = section.key;
+    box.append(bulletList(section.items, 'card-list'));
+    return box;
+  });
+  if (!view.applyRoutes.length) return boxes;
+  let box = boxes.find((node) => node.dataset.todo === 'steps');
+  if (!box) boxes.push(box = fold('Как подавать'));
+  for (const route of view.applyRoutes) {
+    const item = el('p');
+    item.append(link(route.url, route.name) ?? route.name, route.note ? `. ${route.note}` : '');
+    box.append(item);
+    const reference = link(route.source?.url, 'Источник');
+    if (!reference) continue;
+    const foot = el('p', 'card-source', `Проверено ${formatDate(route.source.lastVerified)}. `);
+    foot.append(reference);
+    box.append(foot);
+  }
+  return boxes;
 }
 
 // Ссылка на эту программу: на телефоне — меню «Поделиться», иначе копируем.
@@ -189,85 +216,70 @@ function shareButton(title, id) {
   return button;
 }
 
-function moveTo(node) {
-  node.tabIndex = -1;
-  node.scrollIntoView({ block: 'start' });
-  node.focus({ preventScroll: true });
-}
-
+// Что проверить самому: по строке на условие. Что уже совпало — отдельной строкой.
 function fitBlock(view) {
-  if (!view.steps.length && !view.matches.length) return null;
-  const box = el('section', 'program-fit');
-  const title = el('h3', 'program-section', 'Что показала анкета');
-  title.dataset.fitTitle = '';
-  box.append(title);
-  if (view.steps.length) {
-    for (const { reason, tag } of view.steps) {
-      const item = reasonItem(reason);
-      item.prepend(el('span', 'tag', reason.status === 'fail' ? 'Условие не совпало' : tag));
-      box.append(item);
-    }
+  const boxes = view.steps.map(({ reason, tag }) => {
+    const box = fold(`${reason.title}: ${tag.charAt(0).toLowerCase()}${tag.slice(1)}`);
+    box.append(reasonItem(reason));
+    return box;
+  });
+  if (view.next.kind === 'profile') {
+    const form = el('a', 'link-button', 'Дополнить анкету');
+    form.href = '#profile';
+    boxes.push(form);
   }
   if (view.matches.length) {
-    box.append(el('h4', 'card-section-title', 'Что совпало по анкете'), bulletList(view.matches, 'card-list'));
+    const box = fold('Совпало с анкетой', view.matches.length);
+    box.append(bulletList(view.matches, 'card-list'));
+    boxes.push(box);
   }
-  return box;
+  const section = el('section');
+  section.append(el('h3', 'program-section', 'Что дальше'));
+  if (view.next.kind !== 'catalog') section.append(el('p', 'route-detail', view.next.detail));
+  section.append(...boxes);
+  return section;
 }
 
-function nextBlock(root, props, view, id) {
-  const { handlers, plan, route, routeState, guest } = props;
+// Одно главное действие — добавить в план. Если приём закрыт или условие не
+// совпало, та же кнопка остаётся, но не главной.
+function actionsBlock(props, view, id) {
+  const { plan, route, routeState, guest } = props;
   const { model } = view;
   const planned = plan.ids.includes(id);
-  const next = guest
-    ? { kind: 'profile', title: 'Сверь программу со своей анкетой', detail: 'Заполни анкету, чтобы сверить условия со своими ответами.' }
-    : view.next;
-  const studying = planned && next.kind === 'plan';
-  const box = el('section', 'today-now program-plan');
-  box.append(el('p', 'today-tag', 'Что делать дальше'),
-    el('h3', 'today-now-title', studying ? 'Программа уже в твоём плане' : next.title),
-    el('p', 'route-detail', studying ? 'Открой неделю и посмотри ближайшие дела.' : next.detail));
+  const box = el('div', 'program-actions');
   const actions = el('div', 'today-actions');
-  const makeButton = (label, onClick, primary = true) => {
-    const button = el('button', primary ? 'button button-small' : 'link-button', label);
-    button.type = 'button';
-    button.addEventListener('click', onClick);
-    return button;
-  };
-  if (next.kind === 'profile') actions.append(makeButton('Открыть анкету', handlers.onProfile));
-  if (next.kind === 'reasons') actions.append(makeButton('Посмотреть условия', () => {
-    const heading = root.querySelector('[data-fit-title]');
-    if (heading) moveTo(heading);
-  }));
-  if (next.kind === 'source') {
-    const source = link(model.applyUrl ?? model.sourceUrl, 'Открыть сайт программы', 'button button-small');
-    if (source) actions.append(source);
+  if (planned) {
+    const open = el('a', 'button button-small', 'Открыть в плане');
+    open.href = '#route/applications';
+    actions.append(open);
   }
-  if (next.kind === 'catalog') {
-    const catalog = el('a', 'button button-small', 'К программам');
-    catalog.href = '#programs';
-    actions.append(catalog);
-  }
-  if (planned) actions.append(makeButton('К делам недели', handlers.onOpenToday, studying));
   const toggle = planButton(id, plan);
-  if (next.kind === 'plan' && !planned) toggle.classList.remove('button-quiet');
+  if (!planned && !model.closed && (guest || model.bucket !== 'no')) toggle.classList.remove('button-quiet');
   actions.append(toggle);
+  const site = link(model.applyUrl ?? model.sourceUrl, 'Сайт программы', 'link-button');
+  if (site) actions.append(site);
+  if (guest) {
+    const check = el('a', 'link-button', 'Проверить по анкете');
+    check.href = '#profile';
+    actions.append(check);
+  }
+  box.append(actions);
   if (planned && route?.goals.some(goal => goal.id === id)) {
     box.append(el('p', 'route-goal-meta', progressLine(goalProgress(route, id), statusOf(routeState, id))));
   }
-  box.append(actions);
   return box;
 }
 
-// props: { row, loading, details, plan, route, routeState, today, countryTotal, handlers }.
+// props: { row, loading, details, plan, route, routeState, today, countryTotal, guest, handlers }.
 // row — null, пока программу ищем, или когда такой нет.
 export function renderProgram(root, props) {
-  const { row, loading, details, plan, route, routeState, today, handlers } = props;
+  const { row, loading, details, today, handlers } = props;
   root.textContent = '';
 
   const back = el('button', 'link-button', '← Назад');
   back.type = 'button';
   back.addEventListener('click', handlers.onBack);
-  root.append(back, el('p', 'week-kicker', 'Программы'));
+  root.append(back);
 
   if (!row) {
     root.append(loading ? skeleton('Программа загружается…') : el('p', 'empty', 'Такой программы на сайте нет. Вернись к списку и выбери из него.'));
@@ -278,12 +290,14 @@ export function renderProgram(root, props) {
   const { model } = view;
   const id = row.program.id;
 
-  const top = el('p', 'program-top');
-  if (!props.guest) top.append(el('span', `card-verdict ${model.bucket}`, view.verdict));
-  if (view.kind) top.append(el('span', 'card-meta', view.kind));
-  root.append(top, el('h2', 'program-title', model.title));
-  if (!props.guest) root.append(el('p', 'program-lead', view.lead));
-  root.append(nextBlock(root, props, view, id));
+  root.append(el('h2', 'program-title', model.title));
+  if (view.kind) root.append(el('p', 'card-meta', view.kind));
+  if (!props.guest) {
+    // Заголовок вердикта, причина и что с ней делать — одним абзацем.
+    const lead = el('p', 'program-lead');
+    lead.append(el('strong', `card-verdict ${model.bucket}`, view.verdict), ` ${view.lead}`);
+    root.append(lead);
+  }
 
   const facts = el('dl', 'facts');
   for (const [name, value] of view.facts) {
@@ -291,62 +305,12 @@ export function renderProgram(root, props) {
     cell.append(el('dt', null, name), el('dd', null, value));
     facts.append(cell);
   }
-  if (view.applyRoutes.length) {
-    const cell = el('div', 'program-channel');
-    const value = el('dd');
-    view.applyRoutes.forEach((route, index) => {
-      if (index) value.append(document.createTextNode(' · '));
-      value.append(link(route.url, route.name) ?? document.createTextNode(route.name));
-    });
-    if (view.applyRoutes.some(route => route.note)) {
-      const conditions = el('button', 'link-button', 'Порядок и условия');
-      conditions.type = 'button';
-      conditions.addEventListener('click', () => {
-        const exact = root.querySelector('.program-exact');
-        exact.open = true;
-        const heading = exact.querySelector('[data-channel-sources]');
-        heading.scrollIntoView({ block: 'center' });
-        heading.focus({ preventScroll: true });
-      });
-      value.append(document.createTextNode(' · '), conditions);
-    }
-    cell.append(el('dt', null, 'Как подавать'), value);
-    facts.append(cell);
-  }
   // На широком экране сроки, деньги и кнопки стоят справа и не уезжают.
   const aside = el('div', 'program-aside');
-  aside.append(facts);
-  const waiver=renderFeeWaiver(view.feeWaiver,view.applicationFee,model.title,today);
-  if(waiver)aside.append(waiver);
-  if (view.feeSource) {
-    const reference = link(view.feeSource.url, 'Источник взноса');
-    if (reference) {
-      const note = el('p', 'card-source', `Взнос проверен ${formatDate(view.feeSource.lastVerified)}. `);
-      note.append(reference);
-      aside.append(note);
-    }
-  }
-
-  const links = el('div', 'today-actions');
-  if (props.guest || view.next.kind !== 'source') {
-    const site = link(model.applyUrl ?? model.sourceUrl, 'Открыть сайт программы', 'link-button');
-    if (site) links.append(site);
-  }
-  const code = row.program.hostCountry;
-  if (code && props.countryTotal) {
-    const country = el('a', 'link-button', `${countryName(code)}: все программы (${props.countryTotal})`);
-    country.href = countryHref(code);
-    links.append(country);
-  }
-  links.append(shareButton(model.title, id));
-  aside.append(links);
-
-  if (!props.guest) {
-    const why = fitBlock(view);
-    if (why) root.append(why);
-  }
+  aside.append(facts, actionsBlock(props, view, id));
   root.append(aside);
 
+  if (!props.guest) root.append(fitBlock(view));
   if (model.conditionsFailed) {
     root.append(el('p', 'details-state', 'Условия программы не загрузились. Проверь интернет и обнови страницу.'));
   }
@@ -362,19 +326,25 @@ export function renderProgram(root, props) {
       root.append(skeleton('Подробности загружаются…'));
     }
   }
-
-  if (view.todo.length) {
-    const todo = el('section');
-    todo.append(el('h3', 'program-section', model.closed ? 'Что требовалось для подачи' : 'Что подготовить для подачи'));
-    for (const section of view.todo) {
-      todo.append(el('h4', 'card-section-title', section.title), bulletList(section.items, 'card-list'));
-    }
-    root.append(todo);
+  const todo = el('section');
+  todo.append(el('h3', 'program-section', model.closed ? 'Что требовалось для подачи' : 'Что подготовить'),
+    ...todoBlocks(view), materialsBlock(id), interviewEntry(id));
+  const waiver = renderFeeWaiver(view.feeWaiver, view.applicationFee, model.title, today);
+  if (waiver) {
+    waiver.className = 'fold';
+    todo.append(waiver);
   }
+  todo.append(exactBlock(view, model));
+  root.append(todo);
+
   if (EXPLAIN_URL && !props.guest) root.append(explainBlock(model));
-
-  root.append(materialsBlock(id));
-  root.append(interviewEntry(id));
-  root.append(exactBlock(view, model));
-
+  const links = el('div', 'today-actions');
+  const code = row.program.hostCountry;
+  if (code && props.countryTotal) {
+    const country = el('a', 'link-button', `Все программы: ${countryName(code)}`);
+    country.href = countryHref(code);
+    links.append(country);
+  }
+  links.append(shareButton(model.title, id));
+  root.append(links);
 }

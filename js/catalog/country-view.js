@@ -11,19 +11,6 @@ import { groupRows, makeNode as el } from './render.js';
 
 export const countryHref = (code) => `#country/${encodeURIComponent(code)}`;
 
-// Строка подразделов «Каталога»: та же на списке программ, странах и конкурсах.
-export function catalogNav(current) {
-  const nav = el('nav', 'path-nav');
-  nav.setAttribute('aria-label', 'Разделы каталога');
-  for (const [key, text, href] of [['programs', 'Программы', '#programs'], ['countries', 'Страны', '#countries'], ['topics', 'Подборки', 'topics/polnoe-finansirovanie.html'], ['opportunities', 'Конкурсы и олимпиады', 'opportunities.html']]) {
-    const link = el('a', null, text);
-    link.href = href;
-    if (key === current) link.setAttribute('aria-current', 'page');
-    nav.append(link);
-  }
-  return nav;
-}
-
 export function countryList(programs) {
   const count = new Map();
   for (const program of programs) {
@@ -122,10 +109,32 @@ function programLine(row, today) {
   return item;
 }
 
-function heading(title, lead) {
+function heading(title, lead, back = ['← Программы', '#programs']) {
   const page = el('header', 'page-heading');
-  page.append(el('p', 'week-kicker', 'Программы · Страны'), el('h2', null, title), el('p', null, lead));
+  const link = el('a', 'link-button', back[0]);
+  link.href = back[1];
+  page.append(link, el('h2', null, title));
+  if (lead) page.append(el('p', null, lead));
   return page;
+}
+
+// Сколько программ группы видно сразу; остальные — по кнопке.
+const VISIBLE = 12;
+
+function programGroup(rows, today) {
+  const list = el('ul', 'agenda-list');
+  list.append(...rows.slice(0, VISIBLE).map((row) => programLine(row, today)));
+  const rest = rows.slice(VISIBLE);
+  if (!rest.length) return [list];
+  const more = el('button', 'button button-quiet group-more', `Показать остальные ${rest.length}`);
+  more.type = 'button';
+  more.addEventListener('click', () => {
+    const added = rest.map((row) => programLine(row, today));
+    list.append(...added);
+    more.remove();
+    added[0].querySelector('a').focus();
+  });
+  return [list, more];
 }
 
 // props: { code, programs, profile, guest, today, loading }.
@@ -133,10 +142,10 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
   root.textContent = '';
   const stats = countryStats(programs, code, today);
   if (!stats.total) {
-    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'В каталоге пока нет программ из этой страны.'), catalogNav('countries'));
+    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'В каталоге пока нет программ из этой страны.'));
     return;
   }
-  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)}. Сверь условия и сроки с официальными страницами, откуда Nerio их берёт.`), catalogNav('countries'));
+  root.append(heading(stats.name, `${stats.total} ${programs_(stats.total)}`, ['← Страны', '#countries']));
   const facts = el('dl', 'facts');
   const { day, clock } = deadlineSchedule(stats.nearest?.deadline);
   const nearest = stats.nearest
@@ -147,11 +156,13 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
     cell.append(el('dt', null, name), el('dd', null, value));
     facts.append(cell);
   }
-  root.append(facts);
+  const about = el('details', 'fold');
+  about.append(el('summary', null, 'Стипендии, экзамены и годы школы'));
   for (const [title, text] of [['Что покрывают стипендии', coverageText(stats)], ['Экзамены', examText(stats)], ['Годы школы', schoolText(stats)]]) {
-    root.append(el('h3', 'program-section', title), el('p', null, text));
+    about.append(el('h3', 'card-section-title', title), el('p', null, text));
   }
-  root.append(el('p', 'empty', 'Проверь визу и стоимость жизни на сайтах посольства и программы. Если подаёшь из Таджикистана, уточни там же, где сдавать экзамены. В Nerio этих данных пока нет.'));
+  about.append(el('p', 'fineprint', 'Сверь условия и сроки с официальными страницами. Проверь визу и стоимость жизни на сайтах посольства и программы. Если подаёшь из Таджикистана, уточни там же, где сдавать экзамены. В Nerio этих данных пока нет.'));
+  root.append(facts, about);
 
   const rows = stats.list.map((program) => ({
     program, verdict: evaluate(profile, program, today), deadline: deadlineState(program.deadline, today),
@@ -160,9 +171,7 @@ export function renderCountry(root, { code, programs, profile, guest, today, loa
     : groupRows(rows).map((group) => ({ title: `${group.title} (${group.rows.length})`, rows: group.rows }));
   for (const group of groups) {
     root.append(el('h3', 'program-section', group.title));
-    const list = el('ul', 'agenda-list');
-    for (const row of group.rows) list.append(programLine(row, today));
-    root.append(list);
+    root.append(...programGroup(group.rows, today));
   }
 }
 
@@ -170,14 +179,14 @@ export function renderCountries(root, { programs, loading }) {
   root.textContent = '';
   const countries = countryList(programs);
   if (!countries.length) {
-    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'Программ пока нет.'), catalogNav('countries'));
+    root.append(heading('Страны', loading ? 'Загружаю программы…' : 'Программ пока нет.'));
     return;
   }
-  root.append(heading('Страны', `Выбери страну, чтобы увидеть программы, стипендии и экзамены. В каталоге ${countries.length} ${plural(countries.length, 'страна', 'страны', 'стран')}.`), catalogNav('countries'));
-  const nav = el('nav', 'link-grid');
+  root.append(heading('Страны', 'Число рядом со страной: сколько в ней программ.'));
+  const nav = el('nav', 'link-grid country-links');
   nav.setAttribute('aria-label', 'Страны');
   for (const country of countries) {
-    const link = el('a', null, `${country.name} · ${country.total} ${programs_(country.total)}`);
+    const link = el('a', null, `${country.name} · ${country.total}`);
     link.href = countryHref(country.code);
     nav.append(link);
   }

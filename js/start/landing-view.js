@@ -59,7 +59,7 @@ export function topCountries(programs, limit = 12) {
 
 export function paintLanding(root, { programs, today, done = false, planned = false }) {
   for (const cta of root.querySelectorAll('[data-landing-cta]')) {
-    cta.textContent = planned ? 'Открыть мой план' : done ? 'Открыть результаты' : 'Узнать, куда я могу подать';
+    cta.textContent = planned ? 'Открыть план' : done ? 'Открыть результаты' : 'Узнать, куда я могу подать';
     cta.setAttribute('href', planned ? '#plan' : done ? '#programs' : '#check');
   }
   if (!programs?.length) return;
