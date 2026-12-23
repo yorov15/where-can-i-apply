@@ -33,7 +33,8 @@
       "note": "страна школы не ограничена: подходит школа любой страны"
     },
     "schoolYears": {
-      "min": 12,
+      "notMeasured": true,
+      "askBelow": 12,
       "evidence": "You have completed or are expected to complete secondary education and formal school education for 12 or more years outside Japan."
     },
     "graduationYear": {
@@ -89,8 +90,8 @@
       "kind": "must"
     },
     {
-      "ru": "Основной путь — 12 лет школы вне Японии. Таджикская школа одиннадцатилетняя и прямо не подходит: в списке одиннадцатилетних систем, которые Япония приравнивает к своей старшей школе, есть Казахстан, Россия, Узбекистан, Украина, Беларусь и другие, но Таджикистана нет.",
-      "evidence": "Designated 11-year school education equivalent to a \"High School\" in Japan; Belarus, Kazakhstan, Myanmar, Peru, Russia, Sudan, Ukraine, and Uzbekistan",
+      "ru": "Основной путь — 12 лет школы. Есть признанные 11-летние программы. Если аттестат по этому пути не подходит, вуз может проверить его индивидуально. Для такой проверки к 21 сентября 2027 должно исполниться 18 лет.",
+      "evidence": "18 years old or older as of the expected enrollment date, AND you are recognized individually by the School",
       "field": "schoolYears",
       "kind": "note"
     },
@@ -107,7 +108,7 @@
       "kind": "workaround"
     },
     {
-      "ru": "Тех, кто ещё не закончил школу, принимают: достаточно справки об ожидаемом окончании, а аттестат нужен до начала занятий. Осенний набор 2027 подходит выпускнику таджикской школы, заканчивающему в мае–июне 2027: занятия начинаются 21 сентября 2027.",
+      "ru": "Подать заявку можно до выпуска со справкой об ожидаемом окончании школы. К началу занятий 21 сентября 2027 нужно выполнить требования выбранного пути допуска. Сама справка не подтверждает, что аттестат признают.",
       "evidence": "If you are expected or scheduled to meet any of the qualifications above, you must meet them before the first date of enrollment.",
       "field": "graduationYear",
       "kind": "must"
@@ -260,7 +261,10 @@
     "opens": "2027-01-07",
     "closes": "2027-01-28",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-28T17:00:00+09:00",
+    "closesSource": "https://www.waseda.jp/fire/sils/assets/uploads/2026/09/2027_September_Guide.pdf",
+    "closesEvidence": "5:00 PM, January 28, 2027"
   },
   "applyUrl": "https://www.waseda.jp/fire/sils/en/applicants/admission/",
   "coversInstitutions": {
@@ -300,14 +304,14 @@
       },
       {
         "url": "https://www.waseda.jp/fire/sils/assets/uploads/2026/09/2027_September_Guide.pdf",
-        "contentHash": "sha256:9f2a3cdb5fb4d0d1ccae4c23c6f0e31ebe37a3b8c22f82f9586d04cf4c17d73e"
+        "contentHash": "sha256:b42919901b5a7fbfc41b5046b69d1ba27d86f0be5861a5eaf4d4efd1e3547587"
       },
       {
         "url": "https://www.waseda.jp/inst/admission/assets/uploads/2026/08/Waseda_EDP_Tuition_AY2027.pdf",
         "contentHash": "sha256:08433ead725aa11185cce570d667c154d1b34747601f9f07a81372c25eeba27b"
       }
     ],
-    "lastVerified": "2026-09-26",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "applyChannel": {

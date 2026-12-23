@@ -41,8 +41,8 @@
     },
     {
       "kind": "money",
-      "ru": "Взнос за подачу обязателен и не возвращается.",
-      "evidence": "The application fee is mandatory and non-refundable",
+      "ru": "Взнос за подачу на бакалавриат: 200 бат. Его не возвращают и не отменяют.",
+      "evidence": "Application Fee Undergraduate 200 THB",
       "field": null
     },
     {
@@ -56,13 +56,34 @@
       "ru": "3 000 бат в месяц получают только стипендиаты International Business Management.",
       "evidence": "This monthly allowance is not available under other undergraduate scholarship programs.",
       "field": null
+    },
+    {
+      "kind": "note",
+      "field": "language",
+      "ru": "IELTS и TOEFL не обязательны. Английский проверяют на собеседовании.",
+      "evidence": "IELTS or TOEFL is not mandatory."
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "До получения аттестата можно подать только с официальными итоговыми результатами. Прогноз оценок и незавершённые экзамены не засчитывают.",
+      "evidence": "Predicted grades, provisional results, and pending examination results are not accepted in place of final academic results."
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Нужен аттестат, равноценный старшей школе Таиланда. Это требование к уровню аттестата; университет не называет обязательные 12 лет учёбы за рубежом.",
+      "evidence": "an educational qualification equivalent to Thai upper secondary education (Grade 12)"
     }
   ],
   "deadline": {
     "opens": "2026-11-01",
     "closes": "2027-01-14",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-14T23:59:00+07:00",
+    "closesSource": "https://www.ubu.ac.th/web/ubuenglish/content/International%20Admissions%202027/",
+    "closesEvidence": "14 January 2027, 11:59 PM (UTC+7)"
   },
   "applyUrl": "https://www.ubu.ac.th/web/ubuenglish/content/Undergraduate%20Scholarships%20-%20Academic%20Year%202027/",
   "coversInstitutions": {
@@ -82,9 +103,17 @@
       {
         "url": "https://www.ubu.ac.th/web/ubuenglish/news/28059/",
         "contentHash": "sha256:8be539d43154446fa1b56f351c51b2248497a0e1fc0f5872a0ecd019be58201f"
+      },
+      {
+        "url": "https://www.ubu.ac.th/web/ubuenglish/content/International%20Admissions%202027/",
+        "contentHash": "sha256:d27e5f28874e63e4b877baae84ddbf734935e5212addb6aff7da6554862431c3"
+      },
+      {
+        "url": "https://www.ubu.ac.th/web/ubuenglish/content/Admission%20FAQ/",
+        "contentHash": "sha256:e728a9f6efe1aaa6fcedfd5191c4897af671649654771631c199304df5695e2f"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -92,10 +121,10 @@
     "any"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:ecd1d3cfaf7dc19d4e7221dec30a134bae44daab254e401c46fc4bf23c801983",
-    "schoolYears": "sha256:ecd1d3cfaf7dc19d4e7221dec30a134bae44daab254e401c46fc4bf23c801983",
-    "age": "sha256:ecd1d3cfaf7dc19d4e7221dec30a134bae44daab254e401c46fc4bf23c801983",
-    "gpa": "sha256:ecd1d3cfaf7dc19d4e7221dec30a134bae44daab254e401c46fc4bf23c801983",
-    "language": "sha256:ecd1d3cfaf7dc19d4e7221dec30a134bae44daab254e401c46fc4bf23c801983"
+    "schoolCountry": "sha256:28aa1d2294d53e2451d94f12b0f4e12ffbc0e691f58063954e824719592ff981",
+    "schoolYears": "sha256:28aa1d2294d53e2451d94f12b0f4e12ffbc0e691f58063954e824719592ff981",
+    "age": "sha256:28aa1d2294d53e2451d94f12b0f4e12ffbc0e691f58063954e824719592ff981",
+    "gpa": "sha256:28aa1d2294d53e2451d94f12b0f4e12ffbc0e691f58063954e824719592ff981",
+    "language": "sha256:28aa1d2294d53e2451d94f12b0f4e12ffbc0e691f58063954e824719592ff981"
   }
 }
