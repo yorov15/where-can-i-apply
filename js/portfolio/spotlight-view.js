@@ -2,7 +2,7 @@
 // страница для печати и копирования (#route/spotlight/<id>/page).
 // Всё, что попадает в подборку, сохраняется сразу — отдельной кнопки нет.
 import { portfolioOf } from './portfolio.js';
-import { SPOTLIGHT_MAX, SPOTLIGHT_MIN, LINE_MAX, lineLength, spotlightOf, spotlightName, saveSpotlight,
+import { SPOTLIGHT_MAX, LINE_MAX, lineLength, spotlightOf, spotlightName, saveSpotlight,
   spotlightHint, spotlightEntries, spotlightTips, spotlightText, activityNotes } from './spotlight.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { plural } from '../lib/format.js';
@@ -67,7 +67,7 @@ function renderEditor(root, {goalId, props}) {
   };
 
   const head = el('header', 'journey-head');
-  head.append(anchor('← Мой план', '#route'), el('h3', null, `Подборка для ${programName}`),
+  head.append(el('h3', null, `Для ${programName}`),
     el('p', 'journey-meta', `Отметь до ${SPOTLIGHT_MAX} записей опыта и работ, которые лучше всего показывают тебя этой программе. Порядок меняй стрелками.`));
   box.append(head, programNotes(goalId, props.details));
 
@@ -238,17 +238,3 @@ export function renderSpotlight(root, props) {
 
 export function forgetSpotlightView(root) { delete root.dataset.spotlightKey; }
 
-// Ссылки «Собрать подборку» для каждой цели — из раздела «Работы».
-export function spotlightLinks(props) {
-  const goals = props.handlers.getRouteState().goals;
-  if (!goals.length) return null;
-  const box = el('details', 'journey-edit');box.dataset.spotlightLinks = '';
-  box.append(el('summary', null, 'Подборка под цель'));
-  box.append(el('p', 'route-detail', `Выбери ${SPOTLIGHT_MIN}–${SPOTLIGHT_MAX} лучших записей для одной программы и получи их одной страницей.`));
-  for (const id of goals) {
-    const line = el('p', 'route-goal-meta');
-    line.append(anchor(`Собрать подборку: ${nameOf(props.programs, id)}`, `#${spotlightHash(id)}`));
-    box.append(line);
-  }
-  return box;
-}

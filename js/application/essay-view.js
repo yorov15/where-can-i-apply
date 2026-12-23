@@ -35,7 +35,7 @@ export function essayCourseGuide(context = {}, { startOpen = false } = {}) {
   const details = el('details', 'route-more');
   details.dataset.essayCourse = key;
   details.open = startOpen || openedGuides.has(key);
-  details.append(el('summary', null, context.goal ? 'Разобрать этот тип текста' : 'Выбрать тип текста'));
+  details.append(el('summary', null, context.goal ? 'Разобрать этот тип текста' : 'Как писать: примеры и советы по типам текста'));
   const slot = el('div');
   details.append(slot);
   let loading = false;
@@ -132,12 +132,12 @@ function textField(goal, item, onSaveVersion, onVersionSaved, info, today) {
 export function renderEssays(goals, specs, onRetry, { today, fallback = {}, onSaveVersion, onVersionSaved } = {}) {
   const entries = goals.filter(goal => Object.hasOwn(specs, goal.id) || fallback[goal.id] || Object.hasOwn(STUDY_PLAN, goal.id));
   if (!entries.length) return null;
-  const section = el('section', 'route-phase');
+  const section = el('section', 'route-main');
   section.dataset.essays = '';
-  section.append(el('h3', null, 'Эссе и мотивационные письма'));
+  section.append(el('p', 'journey-meta', 'Программы из плана, которым нужен текст. Внутри задание, объём и место для черновика.'));
   for (const goal of entries) {
     const spec = specs[goal.id], info = essayOutline(spec, today);
-    const box = el('details', 'route-more');
+    const box = el('details', 'fold');
     box.dataset.essayProgram = goal.id;
     box.append(el('summary', null, goal.name.split(' — ')[0]));
     if (!spec && Object.hasOwn(specs, goal.id)) {

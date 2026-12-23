@@ -23,9 +23,9 @@ export function goalCards(programs, goals) {
 }
 
 const MODE_TEXT = {
-  pack: 'Время упаковывать: новые работы не начинаем, оформляем то, что есть.',
-  one: 'Хватит времени на одну новую работу. Остальное — упаковать.',
-  grow: 'Время растить портфолио: можно вести работу спокойно, шаг за шагом.',
+  pack: 'Новых работ не начинай, оформи то, что уже есть.',
+  one: 'Времени хватит на одну новую работу. Остальное оформи из того, что есть.',
+  grow: 'Времени хватает: новую работу можно вести спокойно, шаг за шагом.',
 };
 
 // Подпись режима над шагами. null — у целей нет будущего срока.
@@ -47,9 +47,9 @@ export function dueLine(gap, today) {
 // Куда ведёт кнопка у пробела. Внешние ссылки — только на страницы программ.
 export function gapAction(gap) {
   switch (gap.kind) {
-    case 'recommenders': return { href: '#route/preparation', text: 'К рекомендателям' };
-    case 'proof': return { href: '#route', text: 'Открыть запись', entryId: gap.entryId };
-    case 'records': return { href: '#route', text: 'Заполнить записи' };
+    case 'recommenders': return { href: '#route/recommenders', text: 'К рекомендациям' };
+    case 'proof': return { href: '#route/work', text: 'Открыть запись', entryId: gap.entryId };
+    case 'records': return { href: '#route/work', text: 'Заполнить записи' };
     case 'awards': return { href: 'opportunities.html', text: 'Найти конкурс' };
     case 'story': return { href: '#route/stories', text: 'Записать историю' };
     case 'unchecked': return gap.goalIds[0] ? { href: `#program/${encodeURIComponent(gap.goalIds[0])}`, text: 'Открыть программу' } : null;

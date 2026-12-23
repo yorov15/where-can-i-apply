@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadRouteState, exportState, importState } from '../js/route/route-state.js';
 import { saveExperience, answerSurvey, normalizePortfolio, portfolioOf } from '../js/portfolio/portfolio.js';
 import { INVENTORY, nextQuestion, surveyProgress, recordStatus, inventoryOf } from '../js/portfolio/portfolio-inventory.js';
-import { portfolioStep, PORTFOLIO_STEPS } from '../js/materials/portfolio-steps-view.js';
+import { materialScreen, materialRows } from '../js/materials/portfolio-steps-view.js';
 
 const TODAY = '2026-11-25';
 const empty = () => loadRouteState({ getItem: () => null });
@@ -61,13 +61,18 @@ test('record status tells drafts and proof apart', () => {
   assert.equal(records[0].proof, true);
 });
 
-test('portfolio step follows the address', () => {
-  assert.equal(portfolioStep('#route'), 'have');
-  assert.equal(portfolioStep('#route/needs'), 'needs');
-  assert.equal(portfolioStep('#route/gaps'), 'gaps');
-  assert.equal(portfolioStep('#route/work'), 'work');
-  assert.equal(portfolioStep('#route/new'), 'work');
-  assert.equal(portfolioStep('#route', 'exp-1'), 'work');
-  assert.equal(portfolioStep('#route/unknown'), 'have');
-  assert.equal(PORTFOLIO_STEPS.length, 4);
+test('materials screen follows the address', () => {
+  assert.equal(materialScreen('#route'), 'list');
+  assert.equal(materialScreen('#route/needs'), 'gaps');
+  assert.equal(materialScreen('#route/gaps'), 'gaps');
+  assert.equal(materialScreen('#route/work'), 'work');
+  assert.equal(materialScreen('#route/new'), 'work');
+  assert.equal(materialScreen('#route/pack'), 'pack');
+  assert.equal(materialScreen('#route/unknown'), 'list');
+});
+
+test('materials list counts what the student already has', () => {
+  assert.deepEqual(materialRows(empty()).map(row => row[1]).slice(0, 3), ['Пока пусто', 'Что просят вузы и как написать', 'Пока пусто']);
+  const [first] = materialRows(saveExperience(empty(), draft, TODAY));
+  assert.deepEqual(first, ['Опыт и достижения', '1 запись', '#route/work']);
 });

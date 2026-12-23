@@ -225,9 +225,7 @@ export function renderExamDiagnostic({ selected = '', study, routeState, today, 
   const box = el('section', 'route-phase');
   box.dataset.examDiagnostic = selected;
   const intro = el('header', 'section-heading');
-  intro.append(el('h3', null, 'Стартовый уровень и курс к экзамену'),
-    el('p', null, 'За 10–15 минут проверь, с чего начать. Пара заданий не выдаёт балл или сертификат.'),
-    link('К подготовке', '#route/preparation'));
+  intro.append(el('p', null, 'За 10–15 минут проверь, с чего начать. Пара заданий не выдаёт балл или сертификат.'));
   const flow = el('ol', 'route-gaps');
   for (const action of ['Выбери экзамен, цель и, где нужно, формат (2 мин).',
     'Открой бесплатный материал организатора. Реши несколько заданий без подсказок и сверь ответы (8–10 мин). Не нужно успеть закончить весь тест.',

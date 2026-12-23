@@ -133,7 +133,7 @@ export function createRouteScreen({
         onHideBalance(id) {
           // Фокус — на следующее «Понятно, скрыть» или на «Выбрать ещё программы».
           state.routeState = hideBalance(state.routeState, id); persistRoute(); render();
-          (routeBody.querySelector('[data-balance-hide]') ?? routeBody.querySelector('.route-head > .link-button:last-of-type'))?.focus();
+          (routeBody.querySelector('[data-balance-hide]') ?? routeBody.querySelector('[data-add-goal]'))?.focus();
         },
         onSaveInterview(next,message) {
           if (!next) return {ok:false,message:'Не сохранено: проверь текст. Своих вопросов — до 30.'};
@@ -193,7 +193,7 @@ export function createRouteScreen({
           if(!next)return {ok:false,message:'Не удалось сохранить. Заполни поля и выбери результат. Для доработки нужен изменённый текст или ссылка; иначе выбери сохранение решения. Хранятся до трёх проб и четырёх отзывов на работу.'};
           return persistWork(next,'Учебная запись сохранена.');
         },
-        onOpenPortfolio(id) { state.portfolioFocus=id;if(location.hash==='#route')render();else location.hash='route'; },
+        onOpenPortfolio(id) { state.portfolioFocus=id;if(location.hash==='#route/work')render();else location.hash='route/work'; },
         // Главная после закрытия шага работы: показать следующее дело.
         onBackgroundRedraw,
         onRedraw() {

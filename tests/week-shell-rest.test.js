@@ -19,15 +19,19 @@ test('анкета из «Я» открывается с сохранённой 
   assert.equal(routeSection(routes.toInternal('#nero')), 'nero');
 });
 
-test('заголовок плана, а не общая подготовка, на экранах материалов, Nero и «Я»', () => {
+test('у каждого экрана своё название: план, материалы, Nero и «Я»', () => {
   for (const [hash, title] of [
-    ['#plan/materials', 'Материалы для заявок'],
-    ['#route/needs', 'Материалы для заявок'],
-    ['#route/school', 'Материалы для заявок'],
-    ['#me/settings', 'Аккаунт и настройки'],
+    ['#plan/materials', 'План'],
+    ['#route/needs', 'Чего не хватает'],
+    ['#route/school', 'Сведения о школе'],
+    ['#me/settings', 'Я'],
     ['#nero', 'Nero'],
-    ['#route/preparation', 'Мои цели и подготовка'],
+    ['#route/preparation', 'План'],
   ]) assert.equal(routes.routeHeading(routes.toInternal(hash))[1], title, hash);
+  // С вложенного экрана есть куда вернуться, у разделов ссылки назад нет.
+  assert.equal(routes.routeHeading('#route/stories')[3], '#route');
+  assert.equal(routes.routeHeading('#route/spotlight/kaist')[3], '#route/applications');
+  assert.equal(routes.routeHeading('#route/preparation')[3], undefined);
 });
 
 test('прямые страницы стран и подборок имеют общий порядок разделов и читаемый HTML', () => {

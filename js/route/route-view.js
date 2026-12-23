@@ -17,7 +17,7 @@ import { essayCourseGuide, renderEssays } from '../application/essay-view.js';
 import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
 import { GOAL_STATUSES, statusOf, isSent, isTaskForGoal, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
-import { renderPortfolioSteps } from '../materials/portfolio-steps-view.js';
+import { renderPortfolioSteps, materialScreen } from '../materials/portfolio-steps-view.js';
 import { renderRecommenders } from '../application/recommenders-view.js';
 import { renderBragSheet, forgetBragSheetView } from '../application/brag-sheet-view.js';
 import { renderApplications } from '../application/application-view.js';
@@ -36,15 +36,6 @@ const PHASES = [
   ['apply', 'Подача'],
   ['after', 'После подачи'],
 ];
-
-const PHASE_HINT = {
-  tests: 'что сдать и когда',
-  inquiry: 'что спросить у приёмной комиссии',
-  docs: 'что собрать в папку',
-  money: 'сколько заплатить',
-  apply: 'куда и когда отправить',
-  after: 'что будет после заявки',
-};
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -85,7 +76,7 @@ function deadlineLine(goal) {
   const left = typeof deadline.daysLeft === 'number' && deadline.daysLeft >= 0
     ? ` · осталось ${deadline.daysLeft} ${plural(deadline.daysLeft, 'день', 'дня', 'дней')}`
     : '';
-  return `${soon}Срок подачи — ${formatDue(deadline.closes, deadline.clock)}${expected}${left}.`;
+  return `${soon}${soon ? 'Срок' : 'Подай'} до ${formatDue(deadline.closes, deadline.clock)}${expected}${left}.`;
 }
 
 const clip = (text, max) => {
@@ -109,11 +100,11 @@ function conditionsWarn(route, onRetry) {
 
 function gapBlock(route) {
   if (!route.gaps.length) return null;
-  const box = el('details', 'route-gaps-box');
+  const box = el('details', 'fold');
   // Одна-две причины — это ответ на «почему я ещё не готов»; прятать его за
   // тапом незачем. Длинный список — уже справочник, его лучше свернуть.
   if (route.gaps.length <= 2) box.open = true;
-  box.append(el('summary', 'route-phase-title', `Чего не хватает (${route.gaps.length})`));
+  box.append(el('summary', null, `Что не сходится с анкетой · ${route.gaps.length}`));
   const list = el('ul', 'route-gaps');
   for (const reason of route.gaps) {
     const text = reasonText(reason);
@@ -126,7 +117,8 @@ function gapBlock(route) {
   return box;
 }
 
-// «Проверка пути» под списком целей: перекос в наборе целей, а не в одной
+let balanceOpen = false;
+// «Что может помешать» под списком заявок: перекос в наборе целей, а не в одной
 // программе, поэтому блок стоит там, где цели добавляют и убирают.
 function balanceBlock(props, handlers) {
   const goals = (props.routeState?.goals ?? []).map(id => props.programs.find(program => program.id === id)).filter(Boolean);
@@ -134,10 +126,11 @@ function balanceBlock(props, handlers) {
   const { warnings, options } = balancePlan({ goals, programs: props.programs, profile: props.profile,
     state: props.routeState, today: props.today, planGoals: planned?.goals ?? null, backup: planned?.backup });
   if (!warnings.length) return null;
-  const box = el('section', 'route-warn');
-  box.setAttribute('aria-labelledby', 'balance-title');
-  const title = el('h3', 'route-phase-title', 'Проверка пути');
-  title.id = 'balance-title';
+  const box = el('details', 'fold');
+  box.open = balanceOpen;
+  box.addEventListener('toggle', () => { if (box.isConnected) balanceOpen = box.open; });
+  const title = el('summary');
+  title.append(el('b', null, `Что может помешать · ${warnings.length}`));
   const list = el('ul', 'route-gaps');
   for (const item of warnings) {
     const row = el('li', 'route-gap');
@@ -373,6 +366,7 @@ function stepMentorBlock(step, mentor) {
   return box;
 }
 
+const openedSteps = new Set();
 export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan, stepMentor = null, compact = false, zeroBudget = false }) {
   const row = el('div', step.done ? 'route-step is-done' : 'route-step');
   const check = el('input', 'route-check');
@@ -393,29 +387,30 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
     `Для: ${[...new Set(step.members.map(member => shortName({ name: { ru: member.name } })))].join(', ')}`));
   if (step.due) body.append(el('span', 'route-due', `${step.dueKind==='planning'?'План: к ':step.dueKind==='booked'?'Записан на ':step.dueKind==='exam-plan'?'Расчёт: до ':'до '}${formatDate(step.due)}${step.dueExpected?' · срок подачи ожидаемый':''}`));
   if (!compact) {
-    body.append(...stepHelp({ ...step, links: [] }));
-    if(step.dueKind==='planning') body.append(el('p','route-detail','Дата для твоего плана взята по сроку подачи. Отдельный срок документа или платежа уточни у вуза.'));
-    if(step.startBy) body.append(el('p','route-detail',`Начни до ${formatDate(step.startBy)} — расчёт по оценке времени изготовления.`));
+    // В списке видно дело и срок; инструкция, источник и Nero — по нажатию.
+    const more = el('details', 'route-more');
+    more.open = openedSteps.has(step.id);
+    more.addEventListener('toggle', () => { if (more.isConnected) { if (more.open) openedSteps.add(step.id); else openedSteps.delete(step.id); } });
+    more.append(el('summary', null, 'Подробнее'));
+    if (parts.rest) more.append(el('p', 'route-detail', parts.rest));
+    more.append(...stepHelp({ ...step, links: [] }));
+    if(step.dueKind==='planning') more.append(el('p','route-detail','Дата для твоего плана взята по сроку подачи. Отдельный срок документа или платежа уточни у вуза.'));
+    if(step.startBy) more.append(el('p','route-detail',`Начни до ${formatDate(step.startBy)} — расчёт по оценке времени изготовления.`));
     if (step.docSource && !step.docSourceIsExample) {
       const source = link(step.docServiceSource ? 'Официальное ведомство' : 'Источник инструкции', step.docSource.url);
       if (source) {
         const citation = el('p', 'route-detail');
         citation.append(source, ` · проверено ${formatDate(step.docSource.lastVerified)}`);
-        body.append(citation);
+        more.append(citation);
       }
     }
-    body.append(...stepHelp({ links: step.links }));
-    if (step.target?.parts) body.append(el('p', 'route-detail', 'У целей есть минимумы по частям экзамена. Сверь их в карточках программ.'));
-    if (step.track && tracks?.[step.track] && getExamPlan) body.append(examPlanningBlock(step, tracks[step.track], getExamPlan(step), onExamPlan));
-    if (parts.rest) {
-      const more = el('details', 'route-more');
-      more.append(el('summary', null, 'Читать полностью'));
-      more.append(el('p', 'route-detail', parts.rest));
-      body.append(more);
-    }
+    more.append(...stepHelp({ links: step.links }));
+    if (step.target?.parts) more.append(el('p', 'route-detail', 'У целей есть минимумы по частям экзамена. Сверь их в карточках программ.'));
+    if (step.track && tracks?.[step.track] && getExamPlan) more.append(examPlanningBlock(step, tracks[step.track], getExamPlan(step), onExamPlan));
     const track = step.track ? trackBlock(step, tracks, zeroBudget) : null;
-    if (track) body.append(track);
-    if (stepMentor && !step.done) body.append(stepMentorBlock(step, stepMentor));
+    if (track) more.append(track);
+    if (stepMentor && !step.done) more.append(stepMentorBlock(step, stepMentor));
+    if (more.children.length > 1) body.append(more);
   } else {
     const how = howBlock(step);
     if (how) body.append(how);
@@ -449,49 +444,34 @@ function weekBlock(route, handlers) {
 // Разделы-справочники: по умолчанию открыт только тот, где есть ближайшее
 // несделанное дело. Так экран не заставляет прокручивать документы, чтобы
 // увидеть экзамены.
-// Группы подготовки — плитки со счётом, как темы в банке задач: под сеткой
-// открыта одна группа. Пока ничего не выбрано — первая с несделанным.
-let chosenPhase = null;
+// Раскрытое человеком помним: каждая отметка перерисовывает экран.
+const openedPhases = new Map();
 function phaseBlock(route, handlers) {
   const box = el('div', 'route-phases');
   const groups = PHASES.map(([code, title]) => ({ code, title, steps: route.steps.filter((step) => step.phase === code) }))
     .filter((group) => group.steps.length);
-  const current = groups.find((group) => group.code === chosenPhase)
-    ?? groups.find((group) => group.steps.some((step) => !step.done)) ?? groups[0];
-  const grid = el('div', 'record-grid');
-  box.append(grid);
+  const current = groups.find((group) => group.steps.some((step) => !step.done));
   for (const group of groups) {
     const done = group.steps.filter((step) => step.done).length;
-    const finished = done === group.steps.length;
-    const tile = el('button', finished ? 'record-tile is-done' : 'record-tile');
-    tile.type = 'button';
-    tile.dataset.phaseTile = group.code;
-    tile.setAttribute('aria-expanded', String(group === current));
-    tile.append(el('span', 'journey-title', group.title), el('b', null, `${done} из ${group.steps.length}`),
-      el('small', 'journey-meta', finished ? 'Готово' : PHASE_HINT[group.code] ?? ''));
-    grid.append(tile);
-    const details = el('details', 'route-phase');
+    const details = el('details', 'fold');
     details.dataset.phase = group.code;
-    details.open = true;
-    details.hidden = group !== current;
-    const summary = el('summary', 'route-phase-title', `${group.title} · ${done} из ${group.steps.length}`);
-    summary.append(el('span', 'route-phase-hint', PHASE_HINT[group.code] ?? ''));
-    details.append(summary);
+    details.open = openedPhases.get(group.code) ?? group === current;
+    details.addEventListener('toggle', () => { if (details.isConnected) openedPhases.set(group.code, details.open); });
+    details.append(el('summary', null, `${group.title} · ${done === group.steps.length ? 'готово' : `${done} из ${group.steps.length}`}`));
     for (const step of group.steps) details.append(stepRow(step, step.id, handlers));
+    if (group.code === 'tests') {
+      const check = el('a', 'link-button', 'Пройти самопроверку к экзамену');
+      check.href = '#route/exam-course';
+      details.append(check);
+    }
     box.append(details);
-    tile.addEventListener('click', () => {
-      chosenPhase = group.code;
-      for (const node of grid.children) node.setAttribute('aria-expanded', String(node === tile));
-      for (const node of box.querySelectorAll('[data-phase]')) node.hidden = node !== details;
-      details.open = true;
-    });
   }
   return box;
 }
 
 function applyNotesBlock(route) {
   if (!route.applyNotes.length) return null;
-  const details = el('details', 'route-more');
+  const details = el('details', 'fold');
   details.append(el('summary', null, 'Как проходит подача'));
   for (const note of route.applyNotes) details.append(el('p', 'route-detail', note));
   return details;
@@ -581,18 +561,13 @@ function emptyNotice({ prepared, failed, onRetry }) {
     box.append(retry);
     return box;
   }
-  const message = el('p', null, 'Добавь программы в «Мой план» из ');
-  const catalog = el('a', null, 'каталога');
-  catalog.href = '#programs';
-  message.append(catalog, '. Здесь будут общие экзамены, документы и сроки.');
-  box.append(message);
+  box.append(el('p', null, 'Добавь программу, и здесь появятся её экзамены, документы и сроки.'));
   return box;
 }
 
-// Разделы вкладки «План». Неделя, Nero и «Я» стоят отдельно.
-const PATH_SECTIONS = [['preparation', 'Подготовка', '#route/preparation'],
-  ['applications', 'Заявки', '#route/applications'], ['works', 'Портфолио', '#route'],
-  ['interview', 'Собеседование', '#route/interview']];
+// Разделы вкладки «План». На вложенных экранах вместо них ссылка назад в шапке.
+const PATH_SECTIONS = [['preparation', 'Дела', '#route/preparation'],
+  ['applications', 'Заявки', '#route/applications'], ['works', 'Материалы', '#route']];
 export function pathNav(current) {
   const navigation = el('nav', 'path-nav');
   navigation.setAttribute('aria-label', 'Разделы плана');
@@ -602,12 +577,6 @@ export function pathNav(current) {
     if (id === current) link.setAttribute('aria-current', 'page');
     navigation.append(link);
   }
-  // Ряд шире телефона: без прокрутки текущий раздел остался бы за краем.
-  // Меряем после вставки в страницу — её делает тот, кто позвал.
-  queueMicrotask(() => {
-    const here = navigation.querySelector('[aria-current]');
-    if (here) navigation.scrollLeft = here.offsetLeft - navigation.offsetLeft - (navigation.clientWidth - here.offsetWidth) / 2;
-  });
   return navigation;
 }
 
@@ -650,7 +619,6 @@ function settingsBlock() {
   return box;
 }
 
-const openedGoals = new Set();
 export function routeSection(hash) {
   const section = hash.split('/')[1];
   return ['nero', 'preparation', 'applications', 'interview', 'files', 'recommenders', 'essays', 'exam-course'].includes(section) ? section : 'works';
@@ -682,8 +650,8 @@ export function renderRoute(root, props) {
       && (currentCourse.matches(':focus-within') || currentCourse.dataset.courseContext === courseContext)) return;
   root.textContent = '';
   root.dataset.layer = section;
-  // «Я» и Nero — отдельные разделы сайта, разделов плана над ними нет.
-  if (!['files', 'nero'].includes(section)) root.append(pathNav(section));
+  const top = section === 'works' ? materialScreen(location.hash) === 'list' : ['preparation', 'applications'].includes(section);
+  if (top) root.append(pathNav(section));
   // Вкладка Nero: наставник недели, чат и куда ещё зовут Nero (js/nero/mentor-view.js).
   if (section === 'exam-course') {
     const panel = renderExamDiagnostic({ selected: selectedExam, study: props.study, routeState: props.routeState,
@@ -695,24 +663,6 @@ export function renderRoute(root, props) {
   if (section === 'nero') {
     renderNero(root, props);
     return;
-  }
-  // «Собери факты» — справочник: в «Подготовке» он стоит после дел, чтобы первый шаг был на первом экране.
-  let materials=null;
-  if(section==='preparation') {
-    materials=el('section','route-phase');materials.append(el('h3',null,'Собери факты для заявки'));
-    const course = el('a', null, 'Пройти самопроверку к экзамену');
-    course.href = '#route/exam-course';
-    const courseRow = el('p', 'route-detail');
-    courseRow.append(course, ' · Короткая проба и курс под свои часы.');
-    materials.append(courseRow);
-    const essays = el('a', null, 'Открыть курсы эссе');
-    essays.href = '#route/essays';
-    const essayRow = el('p', 'route-detail');
-    essayRow.append(essays, ' · Разбери свой тип текста.');
-    materials.append(essayRow);
-    for(const [id,title,description] of [['stories','Банк историй','Случаи для эссе, рекомендаций и интервью.'],['school','Сведения о школе','Шкала оценок, выпуск и другие факты для форм.'],['recommenders','Рекомендации','Кого попросить написать письмо.']]) {
-      const line=el('p','route-detail'),link=el('a',null,title);link.href=`#route/${id}`;line.append(link,` · ${description}`);materials.append(line);
-    }
   }
   if (section === 'works') {
     root.append(renderPortfolioSteps(props));
@@ -751,21 +701,17 @@ export function renderRoute(root, props) {
   }
 
   if (section === 'essays') {
-    const back = el('a', 'link-button', 'К подготовке');
-    back.href = '#route/preparation';
-    const lessons = el('section', 'route-phase');
-    lessons.dataset.essayCourses = '';
-    lessons.append(el('h3', null, 'Курсы эссе'), essayCourseGuide());
-    root.append(back, lessons);
     const goals = route && essayLane(route, props);
-    root.append(goals ?? el('p', 'route-detail', 'Тренироваться можно и без цели. Задание конкретного вуза здесь пока не показано.'));
+    const lessons = el('section', 'route-main');
+    lessons.dataset.essayCourses = '';
+    lessons.append(essayCourseGuide());
+    root.append(goals ?? el('p', 'route-detail', 'Тренироваться можно и без цели. Задание конкретного вуза появится, когда добавишь программу.'), lessons);
     return;
   }
 
   if (!route) {
     if(section === 'applications') { const applications=renderApplications(props);if(applications)root.append(applications); }
     root.append(emptyNotice({ prepared: [], failed: planIds.length > 0, onRetry: handlers.onRetry }));
-    if (materials) root.append(materials);
     const choose = el('button', 'button', 'Выбрать программы');
     choose.type = 'button';
     choose.addEventListener('click', handlers.onChooseGoals);
@@ -779,124 +725,76 @@ export function renderRoute(root, props) {
     return;
   }
 
-  // ——— цель и прогресс (левая колонка на широком экране) ———
   const main = el('div', 'route-main');
-  const head = el('header', 'route-head');
-  head.append(el('h3', 'route-goal-name', `Цели (${route.goals.length})`));
-  for (const goal of route.goals) {
-    // Строка цели — имя, срок и «Убрать». Покрытие, заметки и предупреждения
-    // под раскрытием: восемь целей иначе занимают весь первый экран.
-    const item = el('details', 'route-goal-actions');
-    item.dataset.goal = goal.id;
-    item.open = openedGoals.has(goal.id);
-    item.addEventListener('toggle',()=>{if(item.isConnected){if(item.open)openedGoals.add(goal.id);else openedGoals.delete(goal.id);}});
-    item.append(el('summary', null, goal.name));
-    const open = el('button', 'link-button', goal.name);
-    open.type = 'button';
-    open.addEventListener('click', () => handlers.onOpen(goal.id));
-    const remove = el('button', 'button button-small button-quiet', 'Убрать');
-    remove.type = 'button';
-    remove.setAttribute('aria-label', `Убрать ${goal.name} из целей`);
-    remove.addEventListener('click', () => handlers.onRemoveGoal(goal.id));
-    const sent = isSent(statusOf(props.routeState, goal.id).status);
-    item.append(open, remove);
-    if (!sent) {
-      item.append(el('p', 'route-goal-meta', deadlineLine(goal)));
-      if (section === 'applications') item.append(replacementPicker(goal, props));
-    }
-    item.append(statusRow(goal, route, props.routeState, handlers));
-    const application=el('button','button button-small button-quiet','Материалы и ответ');application.type='button';application.addEventListener('click',()=>handlers.onOpenApplication(goal.id));item.append(application);
-    item.append(interviewEntry(goal.id, { compact: true }));
-    const spotlight = el('a', 'button button-small button-quiet', 'Собрать подборку');
-    spotlight.href = `#${spotlightHash(goal.id)}`;
-    item.append(spotlight);
-    const more = el('details', 'route-more');
-    more.append(el('summary', null, 'Что покрывает и что учесть'));
-    more.append(el('p', 'route-goal-meta', coverageLine(goal.coverage)));
-    if (!goal.prepared) more.append(el('p', 'route-detail', 'План подготовки для этой программы пока не готов. Сверь требования на её сайте.'));
-    if (goal.note) more.append(el('p', 'route-goal-note', goal.note));
-    item.append(more);
-    if (!goal.conditionsLoaded) item.append(el('p', 'route-warn', 'Условия этой программы не загрузились. Нажми «Повторить» ниже.'));
-    head.append(item);
-  }
-  if (planIds.length > route.goals.length) head.append(el('p', 'route-warn', 'Часть целей больше не найдена в каталоге. Их id сохранены в файле маршрута.'));
-  for (const id of planIds.filter(id => !programs.some(program => program.id === id))) {
-    const remove = el('button', 'button button-quiet', `Убрать недоступную цель: ${id}`);
-    remove.type = 'button';
-    remove.addEventListener('click', () => handlers.onRemoveGoal(id));
-    head.append(remove);
-  }
-  if (section === 'applications') { const balance = balanceBlock(props, handlers); if (balance) head.append(balance); }
-  const choose = el('button', 'link-button', 'Выбрать ещё программы →');
-  choose.type = 'button';
-  choose.addEventListener('click', handlers.onChooseGoals);
-  head.append(choose);
+  root.append(main);
   if (section === 'applications') {
-    main.append(head);
-    const applications = renderApplications(props);
-    if(applications) main.append(applications);
-    root.append(main);
+    const goals = new Map(route.goals.map(goal => [goal.id, goal]));
+    const applications = renderApplications({ ...props, goalPanel: id => goalPanel(id, goals.get(id), props) });
+    if (applications) main.append(applications);
+    const choose = el('button', 'button button-quiet', 'Добавить программу');
+    choose.type = 'button';
+    choose.dataset.addGoal = '';
+    choose.addEventListener('click', handlers.onChooseGoals);
+    main.append(choose);
+    const balance = balanceBlock(props, handlers);
+    if (balance) main.append(balance);
     return;
   }
-  const intro = el('header', 'section-heading');
-  intro.append(el('h3', null, 'Что нужно для твоих целей'), el('p', null, 'Экзамены, документы и общий ход подготовки.'));
-  if (props.weekly) {
-    const week = el('a', 'link-button', 'К делам недели');
-    week.href = '#week';
-    intro.append(week);
-  }
-  main.append(intro);
-  // Сначала сами программы и их сроки: ради чего все дела ниже.
-  if (route.goals.length) {
-    const targets = el('ul', 'plan-goals');
-    for (const goal of route.goals) {
-      const item = el('li');
-      const open = el('a', null, shortName({ name: { ru: goal.name } }));
-      open.href = `#program/${encodeURIComponent(goal.id)}`;
-      const sent = isSent(statusOf(props.routeState, goal.id).status);
-      item.append(open, el('span', 'route-goal-meta', sent ? 'Заявка отправлена' : deadlineLine(goal)));
-      targets.append(item);
-    }
-    main.append(targets);
-  }
-  const preparing=hasPreparationGoals(route,props.routeState);
 
-  if(preparing){
-  const progress = el('progress', 'route-bar');
-  progress.max = route.stats.total || 1;
-  progress.value = route.stats.done;
-  progress.setAttribute('aria-label', `Сделано ${route.stats.done} из ${route.stats.total}`);
-  // Пустая полоска читается как поломка: показываем, когда что-то уже сделано.
-  if (route.stats.done) main.append(progress);
-  main.append(el('p', 'route-progress', `Сделано ${route.stats.done} из ${route.stats.total} · ${route.stats.percent}%`));
-
-  const warn = conditionsWarn(route, handlers.onRetry);
-  if (warn) main.append(warn);
-  main.append(phaseBlock(route,{...handlers,tracks,zeroBudget:props.routeState?.planBudgetUsd===0}));
-  const gaps = gapBlock(route);
-  if (gaps) main.append(gaps);
+  const phases = () => phaseBlock(route, { ...handlers, tracks, zeroBudget: props.routeState?.planBudgetUsd === 0 });
+  if (hasPreparationGoals(route, props.routeState)) {
+    const progress = el('progress', 'route-bar');
+    progress.max = route.stats.total || 1;
+    progress.value = route.stats.done;
+    progress.setAttribute('aria-label', `Сделано ${route.stats.done} из ${route.stats.total}`);
+    // Пустая полоска читается как поломка: показываем, когда что-то уже сделано.
+    if (route.stats.done) main.append(progress);
+    main.append(el('p', 'route-progress', `Сделано ${route.stats.done} из ${route.stats.total}`));
+    const warn = conditionsWarn(route, handlers.onRetry);
+    if (warn) main.append(warn);
+    main.append(phases());
+    const gaps = gapBlock(route);
+    if (gaps) main.append(gaps);
+  } else {
+    main.append(el('p', 'route-detail', 'Все заявки отправлены. Ответы вузов записывай в «Заявках».'));
+    const archive = el('details', 'fold');
+    archive.append(el('summary', null, 'Дела до подачи'), phases());
+    main.append(archive);
   }
 
-  // При готовой очереди недели не ведём второй список на экране подготовки.
+  // При готовой очереди недели не ведём второй список на экране дел.
   if (!props.weekly) main.append(weekBlock(route, handlers));
   const study = renderStudyPlan(props.study, props.routeState, props.today, handlers, Boolean(props.weekly));
   if (study) {
-    const wrap = el('details', 'route-phase');
-    wrap.append(el('summary', 'route-phase-title', 'Подготовка по неделям'));
-    wrap.append(study);
+    const wrap = el('details', 'fold');
+    wrap.append(el('summary', null, 'Подготовка к экзаменам по неделям'), study);
     main.append(wrap);
   }
-  root.append(main);
-
-  // ——— разделы-справочники (правая колонка на широком экране) ———
-  const side = el('div', 'route-side');
-  if(!preparing){const archive=el('details','route-phase');archive.append(el('summary',null,'Подготовка до подачи · справка'),phaseBlock(route,{...handlers,tracks,zeroBudget:props.routeState?.planBudgetUsd===0}));side.append(archive);}
   const applyNotes = applyNotesBlock(route);
-  if (applyNotes) side.append(applyNotes);
-  const essays = essayLane(route, props);
-  if (essays) side.append(essays);
-  const recommenders=renderRecommenders(props);if(recommenders)side.append(recommenders);
-  if (materials) side.append(materials);
-  root.append(side);
+  if (applyNotes) main.append(applyNotes);
+}
 
+// Всё о цели, чего нет в самой заявке: срок и статус сверху, редкое — под «Ещё».
+function goalPanel(id, goal, props) {
+  const { route, routeState, handlers } = props;
+  const remove = el('button', 'link-button danger', 'Убрать из плана');
+  remove.type = 'button';
+  remove.addEventListener('click', () => handlers.onRemoveGoal(id));
+  if (!goal) return { name: id, note: 'Программы больше нет в каталоге', nodes: [remove], more: [] };
+  remove.setAttribute('aria-label', `Убрать ${goal.name} из плана`);
+  const sent = isSent(statusOf(routeState, id).status);
+  const open = el('a', 'link-button', 'Открыть программу');
+  open.href = `#program/${encodeURIComponent(id)}`;
+  const nodes = [statusRow(goal, route, routeState, handlers)];
+  if (!goal.prepared) nodes.push(el('p', 'route-detail', 'Подробного плана для этой программы пока нет. Сверь требования на её сайте.'));
+  if (!goal.conditionsLoaded) nodes.push(el('p', 'route-warn', 'Условия этой программы не загрузились. Обнови страницу.'));
+  nodes.push(open);
+  const more = [el('p', 'route-goal-meta', coverageLine(goal.coverage))];
+  if (goal.note) more.push(el('p', 'route-goal-note', goal.note));
+  more.push(interviewEntry(id, { compact: true }));
+  if (!sent) more.push(replacementPicker(goal, props));
+  more.push(remove);
+  const spotlight = el('a', 'link-button', 'Собрать подборку работ');
+  spotlight.href = `#${spotlightHash(id)}`;
+  return { name: shortName({ name: { ru: goal.name } }), closes: sent ? '9' : goal.deadline?.closes ?? '8', note: sent ? 'Заявка отправлена' : deadlineLine(goal), nodes, more, kit: [spotlight] };
 }

@@ -6,7 +6,6 @@ import { WORK_REVIEW_ASKED, WORK_REVIEW_FIELDS } from '../js/portfolio/portfolio
 import { loadPlan, needTone, modeLine, dueLine, gapAction, shortName } from '../js/materials/portfolio-plan.js';
 import { limitText } from '../js/materials/portfolio-needs-view.js';
 import { limitFor, packLines, counterText } from '../js/materials/portfolio-pack-view.js';
-import { portfolioStep, workView } from '../js/materials/portfolio-steps-view.js';
 
 const TODAY = '2026-11-26';
 const empty = () => loadRouteState({ getItem: () => null });
@@ -82,7 +81,7 @@ test('labels: need tone, mode line, due line, gap action', () => {
   assert.equal(shortName(programs[1]), 'Дальний вуз');
   const line = modeLine({ mode: 'pack', goalId: 'near', closes: '2026-12-20', days: 24 }, programs);
   assert.equal(line.lead, '24 дня до срока Ближний вуз');
-  assert.match(line.text, /упаковывать/);
+  assert.match(line.text, /оформи то, что уже есть/);
   assert.equal(modeLine(null, programs), null);
   assert.equal(dueLine({ done: true }, TODAY), 'Готово');
   assert.equal(dueLine({ due: '2026-12-01', closes: '2026-12-20' }, TODAY), 'Успеть до 1 декабря 2026 · 5 дней');
@@ -112,11 +111,4 @@ test('pack lines count against the goal limit and never cut the student text', a
   assert.equal(counterText({ unit: 'words', used: 21, max: 21, over: 0 }), '21 из 21 слова');
   const [award] = packLines([entry('b', { level: 'school', place: '1 место', period: '2025' })], plan.table, 'far');
   assert.match(award.text, /уровень: /);
-});
-
-test('step 4 address chooses new work or packing', () => {
-  assert.equal(portfolioStep('#route/pack'), 'work');
-  assert.equal(workView('#route/pack'), 'pack');
-  assert.equal(workView('#route/work'), 'work');
-  assert.equal(workView('#route/pack', 'exp-1'), 'work');
 });

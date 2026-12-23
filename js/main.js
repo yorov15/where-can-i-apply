@@ -149,10 +149,15 @@ function showScreen(name) {
   if (back && answerScroll) requestAnimationFrame(() => window.scrollTo({ top: answerScroll, behavior: 'instant' }));
   if (name === 'route') {
     if (agendaStale) refreshCatalog(readProfile());
-    const [kicker, title, intro] = routeHeading(location.hash);
-    document.getElementById('route-kicker').textContent = kicker;
+    // С вложенного экрана вверху стоит ссылка назад, у разделов её нет.
+    const [kicker, title, intro, back] = routeHeading(location.hash);
+    const up = document.getElementById('route-kicker'), note = document.getElementById('route-intro');
+    up.replaceChildren();
+    if (back) { const link = document.createElement('a'); link.href = back; link.textContent = `← ${kicker}`; up.append(link); }
+    up.hidden = !back;
     document.getElementById('route-title').textContent = title;
-    document.getElementById('route-intro').textContent = intro;
+    note.textContent = intro;
+    note.hidden = !intro;
   }
   if (name === 'route' || name === 'today') {
     if ((bootWeek && name === 'today') || indexLoading || indexFailed) renderRouteView();

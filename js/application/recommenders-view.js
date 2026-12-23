@@ -14,7 +14,6 @@ import { portfolioOf } from '../portfolio/portfolio.js';
 const sources = new Map();
 const drafts = new Map();
 const openSections = new Set();
-let focusPanel = false;
 
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; };
 const button = (text, run, cls = 'button button-quiet') => { const node = el('button', cls, text); node.type = 'button'; node.addEventListener('click', run); return node; };
@@ -275,11 +274,6 @@ export function renderRecommenders(props) {
     const focused = document.activeElement?.dataset?.rk, caret = document.activeElement?.selectionStart;
     panel.replaceChildren();
     const state = handlers.getRouteState(), people = recommendersOf(state).people, weeks = leadWeeksOf(state);
-    const head = el('header', 'journey-head');
-    head.append(el('p', 'journey-kicker', 'Письма от учителей'), el('h3', null, 'Рекомендации'),
-      el('p', 'journey-meta', 'Что просят программы, кого ты просишь и что уже готово. Записи хранятся только на этом устройстве.'));
-    head.querySelector('h3').tabIndex = -1;
-    panel.append(head);
     const loading = [], failed = [], absent = [], notNeeded = [];
     for (const goal of route.goals) {
       const source = sources.get(goal.id);
@@ -298,6 +292,14 @@ export function renderRecommenders(props) {
         button('Попробовать ещё раз', () => { failed.forEach(goal => sources.delete(goal.id)); ensureSources(failed.map(goal => goal.id), handlers); draw(); }));
     }
 
+    panel.append(el('h4', null, 'Кого просишь'));
+    if (!people.length) panel.append(el('p', 'journey-empty', 'Пока никого. Добавь учителя: здесь появятся статус, дата просьбы и готовый текст письма.'));
+    for (const person of people) panel.append(personCard(person, props, save, say));
+    if (people.length < MAX_RECOMMENDERS) {
+      const add = remember(el('details', 'journey-edit'), 'edit:new');
+      add.append(el('summary', null, 'Добавить человека'), personForm(null, route.goals, sources, save, say));
+      panel.append(add);
+    }
     const lead = el('label', null, 'За сколько недель до срока просить'), weeksInput = el('input');
     weeksInput.type = 'number'; weeksInput.min = '1'; weeksInput.max = String(MAX_LEAD_WEEKS); weeksInput.step = '1'; weeksInput.value = String(weeks);
     weeksInput.inputMode = 'numeric'; weeksInput.dataset.rk = 'weeks';
@@ -307,16 +309,9 @@ export function renderRecommenders(props) {
       else draw(`Введи число от 1 до ${MAX_LEAD_WEEKS}.`);
     });
     lead.append(weeksInput);
-    panel.append(lead, el('p', 'journey-meta', '«Попросить до» — наш совет, не требование программы. Учителю нужно время: у него много таких просьб.'));
-
-    panel.append(el('h4', null, 'Кого просишь'));
-    if (!people.length) panel.append(el('p', 'journey-empty', 'Пока никого. Добавь учителя: здесь появятся статус, дата просьбы и готовый текст письма.'));
-    for (const person of people) panel.append(personCard(person, props, save, say));
-    if (people.length < MAX_RECOMMENDERS) {
-      const add = remember(el('details', 'journey-edit'), 'edit:new');
-      add.append(el('summary', null, 'Добавить рекомендателя'), personForm(null, route.goals, sources, save, say));
-      panel.append(add);
-    }
+    const tune = remember(el('details', 'journey-edit'), 'weeks');
+    tune.append(el('summary', null, `Просить за ${weeks} ${plural(weeks, 'неделю', 'недели', 'недель')} до срока`), lead, el('p', 'journey-meta', '«Попросить до» — наш совет, не требование программы. Учителю нужно время: у него много таких просьб.'));
+    panel.append(tune);
     const status = el('p', 'route-status', message);
     status.setAttribute('role', 'status');
     panel.append(status);
@@ -326,12 +321,6 @@ export function renderRecommenders(props) {
   function say(message) { const node = panel.querySelector('.route-status'); if (node) node.textContent = message; }
 
   draw();
-  // Переход с Главной: фокус ставим, когда условия уже загружены, иначе
-  // следующая перерисовка его сбросит.
-  if (focusPanel && route.goals.every(goal => sources.get(goal.id)?.status !== 'loading')) {
-    focusPanel = false;
-    queueMicrotask(() => { if (!panel.isConnected) return; panel.scrollIntoView({ block: 'start' }); panel.querySelector('h3')?.focus(); });
-  }
   return panel;
 }
 
@@ -369,11 +358,11 @@ export function renderRecommenderToday(props) {
         status.textContent = response.message;
         if (response.ok) handlers.onRedraw?.();
       }),
-      button('Открыть рекомендации', () => { focusPanel = true; location.hash = 'route/preparation'; }, 'link-button'));
+      button('Открыть рекомендации', () => { location.hash = 'route/recommenders'; }, 'link-button'));
     row.append(row2);
     box.append(row);
   }
-  if (actions.length > 3) box.append(el('p', 'journey-meta', `Ещё ${actions.length - 3} — в «Моём плане», раздел «Подготовка».`));
+  if (actions.length > 3) box.append(el('p', 'journey-meta', `Ещё ${actions.length - 3} — в разделе «Рекомендации».`));
   box.append(status);
   return box;
 }

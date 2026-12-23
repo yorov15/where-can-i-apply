@@ -41,20 +41,31 @@ export function toInternal(hash) {
   return PLAN;
 }
 
-const PLAN_HEADING = ['План', 'Мои цели и подготовка', 'Собери материалы, проверь сроки и следи за заявками.'];
-const MATERIAL_HEADING = ['План', 'Материалы для заявок', 'Собери работы, сверь требования и подготовь материалы для выбранных программ.'];
+// Заголовок экрана: [куда вернуться, название, вступление, адрес возврата].
+// У трёх разделов «Плана» название общее, их различают вкладки под ним.
+const PLAN_HEADING = ['', 'План', ''];
+const MATERIALS_BACK = ['Материалы', '#route'];
+const under = ([kicker, href], title) => [kicker, title, '', href];
 const ROUTE_HEADINGS = {
-  files: ['Я', 'Аккаунт и настройки', 'Ответы анкеты, резервная копия, тема и справка.'],
-  nero: ['Помощник', 'Nero', 'ИИ-помощник объясняет программы, сроки и дела. Важное сверяй на сайте вуза.'],
-  stories: ['План · Материалы', 'Материалы для заявок', 'Собери случаи из жизни для эссе, рекомендаций и интервью.'],
-  school: ['План · Материалы', 'Материалы для заявок', 'Сохрани школьные данные, чтобы не вводить их в каждой заявке.'],
-  recommenders: ['План · Материалы', 'Рекомендации', 'Запиши, кого попросить и о каких программах рассказать.'],
+  files: ['', 'Я', ''],
+  nero: ['', 'Nero', 'Важное сверяй на сайте вуза.'],
+  work: under(MATERIALS_BACK, 'Опыт и достижения'),
+  new: under(MATERIALS_BACK, 'Опыт и достижения'),
+  pack: under(['Опыт и достижения', '#route/work'], 'Список для анкеты вуза'),
+  gaps: under(MATERIALS_BACK, 'Чего не хватает'),
+  needs: under(MATERIALS_BACK, 'Чего не хватает'),
+  essays: under(MATERIALS_BACK, 'Эссе'),
+  stories: under(MATERIALS_BACK, 'Истории из жизни'),
+  school: under(MATERIALS_BACK, 'Сведения о школе'),
+  recommenders: under(MATERIALS_BACK, 'Рекомендации'),
+  interview: under(MATERIALS_BACK, 'Собеседование'),
+  spotlight: under(['Заявки', '#route/applications'], 'Подборка работ'),
+  'exam-course': under(['Дела', '#route/preparation'], 'Самопроверка к экзамену'),
 };
 
 export function routeHeading(hash) {
   const section = hash.split('/')[1] ?? '';
-  if (Object.hasOwn(ROUTE_HEADINGS, section)) return ROUTE_HEADINGS[section];
-  return ['', 'needs', 'gaps', 'work', 'new', 'pack', 'spotlight'].includes(section) ? MATERIAL_HEADING : PLAN_HEADING;
+  return Object.hasOwn(ROUTE_HEADINGS, section) ? ROUTE_HEADINGS[section] : PLAN_HEADING;
 }
 
 // Номер показываем только на первом пути после явного открытия анкеты.

@@ -174,27 +174,40 @@ export function renderApplications(props){
   const box=el('section','journey-panel');box.dataset.applicationWorkspace='';
   function draw(focusId=null,message='',focusSelector=null){
     box.replaceChildren();const state=props.handlers.getRouteState(),data=applicationsOf(state);
-    const header=el('header','journey-head');header.append(el('p','journey-kicker','От опыта к заявке'),el('h3',null,'Материалы и ответы'),el('p','journey-meta','Сохраняй свои версии по каждой цели и отмечай, что действительно отправил.'));box.append(header);
     const ids=[...new Set([...state.goals,...data.materials.map(item=>item.goalId),...data.decisions.map(item=>item.goalId)])];
-    for(const [index,id] of ids.entries()){
-      const active=state.goals.includes(id),goal=details(`goal:${id}`,nameOf(props.programs,id),index===0,'journey-card');goal.dataset.applicationGoal=id;
+    // Ближайший срок сверху, отправленные и убранные внизу.
+    const panels=new Map(ids.map(id=>[id,state.goals.includes(id)&&props.goalPanel?props.goalPanel(id):null])),due=id=>panels.get(id)?.closes??'99';
+    ids.sort((a,b)=>due(a)<due(b)?-1:due(a)>due(b)?1:0);
+    // Одна цель — одна карточка: срок, статус, материалы, ответ. Открыта единственная или та, куда пришли.
+    for(const id of ids){
+      const active=state.goals.includes(id),panel=panels.get(id);
+      const goal=details(`goal:${id}`,panel?.name??nameOf(props.programs,id),ids.length===1,'journey-card');
+      goal.dataset.applicationGoal=id;goal.dataset.goal=id;
+      if(panel){const caption=el('span',null,panel.name);caption.append(el('small','journey-meta',panel.note));goal.querySelector('summary').replaceChildren(caption);}
       if(focusId===id){goal.open=true;opened.set(`goal:${id}`,true);}
       if(!active)goal.append(el('p','journey-meta','Цель убрана из плана. Записи сохранены в архиве.'));
+      goal.append(...panel?.nodes??[]);
       const materials=data.materials.filter(item=>item.goalId===id),answer=data.decisions.find(item=>item.goalId===id);
-      if(!materials.length)goal.append(el('p','journey-empty','Пока нет материалов. Можно начать с собственного ответа, CV или ссылки на работу.'));
-      for(const item of materials)goal.append(materialCard(item,props,draw));
-      goal.append(materialForm(id,null,props,result=>draw(id,result.message,`[data-material="${CSS.escape(result.id)}"] > summary`)));
-      const applicationStatus=statusOf(state,id);
-      const pastAnswer=answer&&applicationStatus.status==='submitted'&&applicationStatus.since&&applicationStatus.since>answer.receivedOn;
+      const kit=details(`kit:${id}`,`Материалы заявки · ${materials.length}`,!active);
+      for(const item of materials)kit.append(materialCard(item,props,draw));
+      kit.append(materialForm(id,null,props,result=>draw(id,result.message,`[data-material="${CSS.escape(result.id)}"] > summary`)),...panel?.kit??[]);
+      goal.append(kit);
+      const applicationStatus=statusOf(state,id),submitted=applicationStatus.status==='submitted';
+      const pastAnswer=answer&&submitted&&applicationStatus.since&&applicationStatus.since>answer.receivedOn;
       if(pastAnswer)goal.append(el('p','journey-meta','Ответ ниже относится к прежней отправке.'));
       if(answer)goal.append(decisionCard(answer,props,draw));
-      if(active&&(!answer||pastAnswer)&&applicationStatus.status==='submitted'&&props.handlers.onSaveAfterSubmission)
+      if(active&&(!answer||pastAnswer)&&submitted&&props.handlers.onSaveAfterSubmission)
         goal.append(interviewForm(id,data.followups?.find(row=>row.goalId===id&&(!row.interviewFor||row.interviewFor===applicationStatus.since)),props,draw));
-      goal.append(decisionForm(id,pastAnswer?null:answer,props,draw));
-      if(answer){const remove=details(`remove-decision:${id}`,'Удалить запись об ответе');remove.append(el('p','journey-meta','Условия и заметки об ответе будут удалены. Общий статус цели можно изменить в её карточке.'),button('Удалить запись об ответе',()=>{const result=props.handlers.onRemoveDecision(id);if(result.ok){drafts.delete(`decision:${id}`);draw(id,result.message);}}));goal.append(remove);}
+      const decision=decisionForm(id,pastAnswer?null:answer,props,draw),more=details(`more:${id}`,'Ещё');
+      // Ответ ждут после отправки. До неё запись ответа убрана под «Ещё».
+      if(answer||submitted||!panel)goal.append(decision);
+      more.append(...panel?.more??[]);
+      if(!(answer||submitted||!panel))more.append(decision);
+      if(answer){const remove=details(`remove-decision:${id}`,'Удалить запись об ответе');remove.append(el('p','journey-meta','Условия и заметки об ответе будут удалены. Общий статус цели можно изменить в её карточке.'),button('Удалить запись об ответе',()=>{const result=props.handlers.onRemoveDecision(id);if(result.ok){drafts.delete(`decision:${id}`);draw(id,result.message);}}));more.append(remove);}
+      if(more.children.length>1)goal.append(more);
       box.append(goal);
     }
-    box.append(el('p','journey-meta','Тексты, версии и ответы хранятся в этом браузере и входят в файл маршрута. Отправляй материалы через официальный канал программы.'));
+    box.append(el('p','journey-meta','Nerio ничего не отправляет в вуз. Саму заявку подавай на сайте программы.'));
     const say=status();say.textContent=message;box.append(say);
     if(focusId)box.querySelector(focusSelector??`[data-application-goal="${CSS.escape(focusId)}"] > summary`)?.focus();
   }

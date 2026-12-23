@@ -1,4 +1,4 @@
-// Шаг 2 «Что просят мои цели»: сверху по плитке на цель с плашками материалов,
+// «Что просит каждый вуз» внутри «Чего не хватает»: сверху по плитке на цель с плашками материалов,
 // ниже — общий список того, что готовить, с цитатой и ссылкой у каждого требования.
 // Одинаковое у нескольких целей слито в одну строку (materials-plan.js).
 import { formatDate } from '../lib/format.js';
@@ -48,7 +48,7 @@ function rowBlock(row, programs) {
   const names = [...new Set(row.goals.map(item => item.goalId))].map(id => shortName(programs.find(program => program.id === id)));
   box.append(el('p', 'journey-meta', `${row.shared ? 'Общее для' : 'Для'}: ${names.join(', ')}${row.closes ? ` · первый срок ${formatDate(row.closes)}` : ''}`));
   for (const item of row.goals) {
-    const part = el('div', 'record-editor');
+    const part = el('div');
     part.append(el('h4', null, shortName(programs.find(program => program.id === item.goalId))));
     const facts = [needLabel(item.need), limitText(item.limit), item.language ? `язык: ${item.language}` : ''].filter(Boolean).join(' · ');
     part.append(el('p', 'route-detail', `${item.ru}${facts ? ` (${facts})` : ''}`));
@@ -66,17 +66,8 @@ function rowBlock(row, programs) {
 export function renderNeeds(props) {
   const box = el('section', 'journey-panel');
   box.dataset.needs = '';
-  const head = el('header', 'journey-head');
-  head.append(el('h3', null, 'Что просят мои цели'), el('p', 'journey-meta', 'Собрано по официальным страницам программ. Открой строку — там цитата и ссылка.'));
-  box.append(head);
+  box.append(el('p', 'journey-meta', 'Собрано по официальным страницам программ. В каждой строке есть цитата и ссылка.'));
   const goals = props.routeState?.goals ?? [];
-  if (!goals.length) {
-    box.append(el('p', 'journey-empty', 'Целей пока нет. Выбери программы в каталоге — здесь появится, что они просят.'));
-    const catalog = el('a', 'button', 'Открыть каталог');
-    catalog.href = '#programs';
-    box.append(catalog);
-    return box;
-  }
   const wait = el('p', 'journey-meta', 'Загружаю требования программ…');
   wait.setAttribute('role', 'status');
   box.append(wait);

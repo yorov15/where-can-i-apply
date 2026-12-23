@@ -1,7 +1,8 @@
-// Шаг 3 «Чего не хватает»: пробелы по целям плитками, у каждой — счёт,
+// «Чего не хватает»: пробелы по целям плитками, у каждой — счёт,
 // срок и одно действие. Требование вуза несёт цитату, совет Nerio помечен.
 import { loadPlan, gapLabel, dueLine, gapAction, shortName } from './portfolio-plan.js';
-import { openRecord } from '../portfolio/portfolio-inventory-view.js';
+import { openRecord } from '../portfolio/portfolio-view.js';
+import { renderNeeds } from './portfolio-needs-view.js';
 
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; };
 
@@ -36,14 +37,31 @@ function gapTile(gap, today, cards) {
   return tile;
 }
 
+// Требования вузов целиком: нужны реже, чем список пробелов, поэтому под ним.
+function needsFold(props) {
+  const fold = el('details', 'fold');
+  fold.append(el('summary', null, 'Что просит каждый вуз'));
+  const fill = () => { if (fold.open && fold.children.length === 1) fold.append(renderNeeds(props)); };
+  fold.addEventListener('toggle', fill);
+  fold.open = location.hash === '#route/needs';
+  fill();
+  return fold;
+}
+
+export function catalogLink() {
+  const link = el('a', 'button', 'Выбрать программы');
+  link.href = '#programs';
+  return link;
+}
+
 export function renderGaps(props) {
   const box = el('section', 'journey-panel');
   box.dataset.gaps = '';
   const head = el('header', 'journey-head');
-  head.append(el('h3', null, 'Чего не хватает'), el('p', 'journey-meta', 'Дела по твоим целям, сначала самые срочные. «Совет Nerio» — наша подсказка, а не требование вуза.'));
+  head.append(el('p', 'journey-meta', 'Сначала самые срочные. «Совет Nerio» — наша подсказка, а не требование вуза.'));
   box.append(head);
   if (!(props.routeState?.goals ?? []).length) {
-    box.append(el('p', 'journey-empty', 'Пробелы считаются от целей. Выбери программы в каталоге.'));
+    box.append(el('p', 'journey-empty', 'Добавь программу в план, и здесь появится, что она просит и чего у тебя ещё нет.'), catalogLink());
     return box;
   }
   const wait = el('p', 'journey-meta', 'Считаю, чего не хватает…');
@@ -52,7 +70,7 @@ export function renderGaps(props) {
   loadPlan(props).then(({ gaps, cards }) => {
     wait.remove();
     const open = gaps.filter(gap => !gap.done), done = gaps.filter(gap => gap.done);
-    if (!open.length) box.append(el('p', 'journey-empty', 'Сейчас пробелов не видно. Переходи к упаковке записей под цель.'));
+    if (!open.length) box.append(el('p', 'journey-empty', 'Сейчас всего хватает. Собери записи в список для анкеты вуза.'));
     else {
       const grid = el('div', 'record-grid');
       for (const gap of open) grid.append(gapTile(gap, props.today, cards));
@@ -64,9 +82,12 @@ export function renderGaps(props) {
       for (const gap of done) grid.append(gapTile(gap, props.today, cards));
       box.append(grid);
     }
-    const next = el('a', 'button', 'Дальше: работа и упаковка');
-    next.href = '#route/work';
-    box.append(next);
+    if (!open.length) {
+      const next = el('a', 'button', 'Собрать список для анкеты');
+      next.href = '#route/pack';
+      box.append(next);
+    }
+    box.append(needsFold(props));
   }).catch(() => { wait.textContent = 'Не удалось посчитать пробелы. Обнови страницу.'; });
   return box;
 }

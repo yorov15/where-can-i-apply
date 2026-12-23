@@ -163,6 +163,7 @@ function draw({ focus } = {}) {
   target?.focus();
 }
 
+let restOpen = false;
 const LABEL = { program: 'От программы', general: 'Общий вопрос, не от программы', custom: 'Твой вопрос' };
 
 function livePanel() {
@@ -323,7 +324,7 @@ function review() {
 
 function questionItem(question, programId, state) {
   const item = el('article', 'journey-card');
-  item.append(el('span', 'tag', LABEL[question.from]), el('p', 'journey-title', question.ru));
+  item.append(el('p', 'journey-title', question.ru));
   if (question.en) { const en = el('p', 'journey-meta', question.en); en.lang = 'en'; item.append(en); }
   if (question.evidence) {
     const quote = el('details', 'journey-edit');
@@ -351,8 +352,9 @@ function questionItem(question, programId, state) {
 }
 
 function settingsForm(state) {
-  const form = el('div', 'journey-actions');
+  const box = el('details', 'journey-edit'), form = el('div', 'journey-actions');
   const current = settingsOf(state);
+  box.append(el('summary', null, `Время: ${spoken(current.thinkSec)} подумать, ${spoken(current.answerSec)} на ответ`), form);
   const pickers = [
     ['thinkSec', 'Время подумать', THINK_CHOICES],
     ['answerSec', 'Время на ответ', ANSWER_CHOICES],
@@ -370,7 +372,7 @@ function settingsForm(state) {
     label.append(select);
     form.append(label);
   }
-  return form;
+  return box;
 }
 
 function customForm() {
@@ -429,8 +431,7 @@ export function renderInterview(root, props) {
   settle();
   const state = props.getRouteState();
   const intro = el('header', 'section-heading');
-  intro.append(el('h3', null, 'Репетиция собеседования'),
-    el('p', null, 'Вопрос, время подумать, время ответить и короткая самопроверка. Ответы хранятся только в этом браузере.'));
+  intro.append(el('p', null, 'Вопрос, время подумать, время ответить и короткая самопроверка. Ответы хранятся только в этом браузере.'));
   root.append(intro);
   if (!data) {
     root.append(el('p', 'route-detail', 'Загружаю вопросы…'));
@@ -469,11 +470,11 @@ export function renderInterview(root, props) {
     const goals = (props.goals ?? []).filter(goal => interviewFor(data, goal.id));
     if (goals.length) {
       const list = el('section', 'journey-reference');
-      list.append(el('h4', null, 'Собеседования по целям'));
+      list.append(el('h4', null, 'Что спрашивают твои программы'));
       for (const goal of goals) {
-        const link = el('a', 'link-button', goal.name);
+        const link = el('a', 'link-button', goal.name.split(' — ')[0]);
         link.href = interviewHash(goal.id);
-        list.append(el('p', null), link);
+        list.append(link);
       }
       root.append(list);
     }
@@ -493,7 +494,12 @@ export function renderInterview(root, props) {
   const general = el('section');
   general.append(el('h4', null, 'Общие вопросы для тренировки, не от программы'),
     el('p', 'route-detail', 'Их нет в условиях программ. Это частые вопросы на собеседованиях; английский вариант рядом, потому что многие собеседования идут на английском.'));
-  for (const question of questions.general) general.append(questionItem(question, props.programId || null, state));
+  const rest = el('details', 'journey-edit');
+  rest.append(el('summary', null, `Ещё вопросы · ${Math.max(0, questions.general.length - 3)}`));
+  rest.open = restOpen;
+  rest.addEventListener('toggle', () => { if (rest.isConnected) restOpen = rest.open; });
+  questions.general.forEach((question, index) => (index < 3 ? general : rest).append(questionItem(question, props.programId || null, state)));
+  if (questions.general.length > 3) general.append(rest);
   root.append(general);
   const custom = el('section');
   custom.append(el('h4', null, 'Свои вопросы'));

@@ -1,83 +1,78 @@
-// «Портфолио» — четыре шага сценария (docs/PORTFOLIO-SCENARIO.md, раздел 5).
-// Шаги видны всегда, ведём по порядку. Шаг выбирается адресом: #route — первый,
-// #route/needs, #route/gaps — второй и третий, #route/work (и старый #route/new)
-// и #route/pack — четвёртый: новая работа или упаковка готового.
-import { renderInventory } from '../portfolio/portfolio-inventory-view.js';
+// Раздел «Материалы»: один список того, что собирают для заявки, и экраны,
+// которые из него открываются. Экран выбирает адрес: #route — список,
+// #route/gaps (и прежний #route/needs) — чего не хватает, #route/work
+// (и прежний #route/new) — опыт, #route/pack — список для анкеты вуза.
+import { renderQuestions } from '../portfolio/portfolio-inventory-view.js';
 import { renderPortfolio } from '../portfolio/portfolio-view.js';
-import { renderNeeds } from './portfolio-needs-view.js';
-import { renderGaps } from './portfolio-gaps-view.js';
+import { renderGaps, catalogLink } from './portfolio-gaps-view.js';
 import { renderPack } from './portfolio-pack-view.js';
+import { portfolioOf } from '../portfolio/portfolio.js';
 import { portfolioMode } from '../portfolio/materials-plan.js';
+import { applicationNotesOf } from '../application/application-notes.js';
+import { recommendersOf } from '../application/recommenders.js';
 import { goalCards, modeLine } from './portfolio-plan.js';
-
-export const PORTFOLIO_STEPS = [
-  { id: 'have', hash: '#route', title: 'Что есть' },
-  { id: 'needs', hash: '#route/needs', title: 'Что просят' },
-  { id: 'gaps', hash: '#route/gaps', title: 'Чего не хватает' },
-  { id: 'work', hash: '#route/work', title: 'Работа' },
-];
+import { plural } from '../lib/format.js';
 
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; };
 
-export function portfolioStep(hash, focusExperience = null) {
-  // Переход с Главной к конкретной работе открывает шаг с работами.
-  if (focusExperience || hash === '#route/new' || hash === '#route/pack') return 'work';
-  return PORTFOLIO_STEPS.find(step => step.hash === hash)?.id ?? 'have';
+const SCREENS = { gaps: 'gaps', needs: 'gaps', work: 'work', new: 'work', pack: 'pack' };
+export const materialScreen = hash => SCREENS[hash.split('/')[1]] ?? 'list';
+
+// Строки списка: название, что уже есть, адрес. Чистая функция, покрыта тестом.
+export function materialRows(state) {
+  const works = portfolioOf(state).experiences.length, notes = applicationNotesOf(state), people = recommendersOf(state).people.length;
+  const count = (n, one, few, many) => n ? `${n} ${plural(n, one, few, many)}` : 'Пока пусто';
+  return [
+    ['Опыт и достижения', count(works, 'запись', 'записи', 'записей'), '#route/work'],
+    ['Эссе', 'Что просят вузы и как написать', '#route/essays'],
+    ['Истории из жизни', count(notes.stories.length, 'история', 'истории', 'историй'), '#route/stories'],
+    ['Рекомендации', count(people, 'человек', 'человека', 'человек'), '#route/recommenders'],
+    ['Сведения о школе', notes.school ? 'Записаны' : 'Пока пусто', '#route/school'],
+    ['Собеседование', 'Вопросы для тренировки', '#route/interview'],
+  ];
 }
 
-// Внутри шага 4: упаковка, если адрес #route/pack, иначе новая работа.
-export const workView = (hash, focusExperience = null) => !focusExperience && hash === '#route/pack' ? 'pack' : 'work';
-
-function stepStrip(current, mode) {
-  const nav = el('nav', 'step-strip');
-  nav.setAttribute('aria-label', 'Шаги портфолио');
-  const list = el('ol');
-  PORTFOLIO_STEPS.forEach((step, index) => {
-    const item = el('li'), link = el('a');
-    // Когда до срока мало времени, шаг 4 сразу открывает упаковку.
-    link.href = step.id === 'work' && mode === 'pack' ? '#route/pack' : step.hash;
-    link.setAttribute('aria-label', `Шаг ${index + 1}: ${step.title}`);
-    if (step.id === current) link.setAttribute('aria-current', 'step');
-    link.append(el('b', null, String(index + 1)), el('span', null, step.title));
-    item.append(link); list.append(item);
-  });
-  nav.append(list);
-  return nav;
-}
-
-function modeBanner(line) {
-  const box = el('p', 'route-detail');
-  box.dataset.mode = line.mode;
-  box.append(el('span', 'pill', line.lead), document.createTextNode(` ${line.text}`));
+function renderList(props) {
+  const box = el('section', 'journey-panel');
+  box.dataset.materials = '';
+  if (props.routeState?.goals?.length) {
+    const check = el('a', 'button', 'Проверить, чего не хватает');
+    check.href = '#route/gaps';
+    box.append(check);
+  } else box.append(el('p', 'journey-empty', 'Собирать можно уже сейчас. Когда добавишь программы, здесь будет видно, чего они просят.'), catalogLink());
+  const list = el('ul', 'link-rows');
+  for (const [title, note, href] of materialRows(props.handlers.getRouteState())) {
+    const row = el('li'), link = el('a', null, title);
+    link.href = href;
+    link.append(el('small', 'journey-meta', note));
+    row.append(link);
+    list.append(row);
+  }
+  box.append(list);
   return box;
 }
 
-function workSwitch(view) {
-  const nav = el('nav', 'chips');
-  nav.setAttribute('aria-label', 'Что делать на шаге 4');
-  for (const [id, hash, title] of [['work', '#route/work', 'Новая работа'], ['pack', '#route/pack', 'Упаковать']]) {
-    const link = el('a', 'chip', title);
-    link.href = hash;
-    if (id === view) link.setAttribute('aria-current', 'page');
-    nav.append(link);
-  }
-  return nav;
+function modeBanner(props) {
+  const goals = (props.routeState?.goals ?? []).filter(id => props.programs?.some(item => item.id === id));
+  const line = goals.length ? modeLine(portfolioMode({ goals, cards: goalCards(props.programs, goals), today: props.today }), props.programs) : null;
+  if (!line) return [];
+  const box = el('p', 'route-detail', `${line.lead}. ${line.text}`);
+  box.dataset.mode = line.mode;
+  return [box];
 }
 
 export function renderPortfolioSteps(props) {
-  const current = portfolioStep(location.hash, props.focusExperience);
-  const goals = (props.routeState?.goals ?? []).filter(id => props.programs?.some(item => item.id === id));
-  const mode = goals.length ? portfolioMode({ goals, cards: goalCards(props.programs, goals), today: props.today }) : null;
-  const line = modeLine(mode, props.programs ?? []);
+  const screen = materialScreen(location.hash);
+  if (screen === 'list') return renderList(props);
+  if (screen === 'pack') return renderPack(props);
   const wrap = el('div');
-  if (line) wrap.append(modeBanner(line));
-  wrap.append(stepStrip(current, mode?.mode));
-  if (current === 'have') wrap.append(renderInventory(props));
-  else if (current === 'needs') wrap.append(renderNeeds(props));
-  else if (current === 'gaps') wrap.append(renderGaps(props));
-  else {
-    const view = workView(location.hash, props.focusExperience);
-    wrap.append(workSwitch(view), view === 'pack' ? renderPack(props) : renderPortfolio(props));
-  }
+  if (screen === 'gaps') { wrap.append(...modeBanner(props), renderGaps(props)); return wrap; }
+  let works = renderPortfolio(props);
+  const questions = renderQuestions(props, message => {
+    const next = renderPortfolio(props, message);
+    works.replaceWith(next);
+    works = next;
+  });
+  wrap.append(works, questions);
   return wrap;
 }

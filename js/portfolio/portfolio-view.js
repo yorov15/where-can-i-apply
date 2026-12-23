@@ -4,7 +4,7 @@ import { safeHttpUrl } from '../lib/url.js';
 import { formatDate } from '../lib/format.js';
 import { renderWorkPicker, renderWorkPlan, clearWorkDrafts } from './portfolio-work-view.js';
 import { pendingPractice } from './portfolio-learning.js';
-import { spotlightLinks } from './spotlight-view.js';
+import { recordStatus } from './portfolio-inventory.js';
 import { renderActivityPath } from './activity-path-view.js';
 
 import { drafts, openSections, el, button, status, rememberOpen, field, selectField, readFields, clearPortfolioForm } from './form-view.js';
@@ -103,20 +103,18 @@ export function experienceForm(entry,props,onSaved) {
   return form;
 }
 
-export function renderPortfolio(props) {
+// «Открыть запись» с экрана «Чего не хватает» сразу раскрывает её форму.
+export function openRecord(id) { selectedExperience=id;openSections.add(`entry:${id}`);openSections.add(`editor:${id}`); }
+
+export function renderPortfolio(props,note='') {
   const box=el('section','journey-panel');box.dataset.portfolio='';let expanded=null;
   function draw(message='') {
     box.replaceChildren();
     const portfolio=portfolioOf(props.handlers.getRouteState());
-    const header=el('header','journey-head');header.append(el('h3',null,'Мои работы'),el('p','journey-meta','Не нужно заполнять всё сразу. Начни с одной работы и развивай её шаг за шагом.'));box.append(header);
-    const opportunities=el('a','link-button','Найти конкурс для своей работы');opportunities.href='opportunities.html';box.append(opportunities);
-    const storyLine=el('p','journey-meta'),stories=el('a','link-button','Собрать истории для эссе');stories.href='#route/stories';storyLine.append(stories);box.append(storyLine);
-    const back=button('← Все работы',()=>{selectedExperience=null;for(const card of box.querySelectorAll('[data-experience]')){openSections.delete(`entry:${card.dataset.experience}`);card.open=false;}box.classList.remove('portfolio-focused');box.querySelector('.journey-head h3')?.focus();});back.classList.add('portfolio-back');header.append(back);header.querySelector('h3').tabIndex=-1;
-    if(!portfolio.experiences.length)box.append(el('p','journey-empty','Здесь будут твои проекты, исследования и другой опыт. Можно начать новую работу или добавить уже готовую.'));
+    const back=button('← Все записи',()=>{selectedExperience=null;for(const card of box.querySelectorAll('[data-experience]')){openSections.delete(`entry:${card.dataset.experience}`);card.open=false;}box.classList.remove('portfolio-focused');box.querySelector('[data-experience] > summary')?.focus();});back.classList.add('portfolio-back');box.append(back);
+    if(!portfolio.experiences.length)box.append(el('p','journey-empty','Проекты, кружки, олимпиады, помощь дома: из этих записей собирают анкету и эссе.'));
     const saved=(id,text)=>{expanded=id;selectedExperience=id;openSections.add(`entry:${id}`);openSections.delete('add');openSections.delete(`editor:${id}`);draw(text);box.querySelector(`[data-experience="${CSS.escape(id)}"] > summary`)?.focus();};
-    box.append(renderActivityPath(props));
-    const picker=renderWorkPicker(props,saved);if(location.hash==='#route/new')picker.open=true;box.append(picker);
-    const collection=el('div','work-collection');box.append(collection);
+    const collection=el('div');box.append(collection);
     const selected=expanded??props.focusExperience??selectedExperience??portfolio.experiences.find(entry=>openSections.has(`entry:${entry.id}`)||drafts.has(`experience:${entry.id}`))?.id;
     selectedExperience=portfolio.experiences.some(entry=>entry.id===selected)?selected:null;
     for(const entry of portfolio.experiences){
@@ -135,7 +133,8 @@ export function renderPortfolio(props) {
         card.open=open;if(open)openSections.add(`entry:${entry.id}`);box.classList.toggle('portfolio-focused',open);
       });
       const progress=entry.workPlan?(entry.workPlan.paused?'На паузе':`${entry.workPlan.steps.filter(step=>step.done).length} из ${entry.workPlan.steps.length} шагов`):EXPERIENCE_KINDS.find(([id])=>id===entry.kind)?.[1];
-      caption.append(el('small','journey-meta',[progress,entry.period].filter(Boolean).join(' · ')));summary.append(caption);card.append(summary);
+      const {draft,proof}=recordStatus(entry);
+      caption.append(el('small','journey-meta',[progress,entry.period,draft&&'черновик',!proof&&'без подтверждения'].filter(Boolean).join(' · ')));summary.append(caption);card.append(summary);
       const work=renderWorkPlan(entry,props,saved);if(work)card.append(work);
       const facts=el('details','journey-edit');facts.open=!entry.workPlan;facts.append(el('summary',null,'Опыт и результаты'));
       for(const [name,title] of [['role','Личный вклад'],['actions','Действия'],['result','Результат'],['reflection','Вывод']])paragraph(facts,title,entry[name]);
@@ -154,9 +153,14 @@ export function renderPortfolio(props) {
         else box.querySelector('[data-portfolio-status]').textContent=response.message;
       }));card.append(remove);collection.append(card);
     }
-    const add=el('details','journey-edit');add.dataset.addExperience='';add.append(el('summary',null,'Добавить готовый опыт'));
+    if(portfolio.experiences.length&&props.routeState?.goals?.length){const pack=el('a','button','Собрать список для анкеты вуза');pack.href='#route/pack';box.append(pack);}
+    const add=el('details','journey-edit');add.dataset.addExperience='';add.append(el('summary',null,'Добавить запись'));
     rememberOpen(add,'add',drafts.has('experience:new'));
     add.append(experienceForm(null,props,saved));box.append(add);
+    // Для тех, у кого опыта пока нет: свой проект, занятие на несколько месяцев или конкурс.
+    const ideas=el('details','journey-edit');ideas.dataset.workIdeas='';ideas.append(el('summary',null,'Идеи, если опыта мало'));rememberOpen(ideas,'ideas');
+    const picker=renderWorkPicker(props,saved);if(location.hash==='#route/new'){picker.open=true;ideas.open=true;}
+    const contests=el('a','link-button','Найти конкурс');contests.href='opportunities.html';ideas.append(picker,renderActivityPath(props),contests);box.append(ideas);
     if(portfolio.outcomes.length){
       const results=el('details','journey-edit');results.dataset.savedOutcomes='';results.append(el('summary',null,`Результаты заданий · ${portfolio.outcomes.length}`));
       for(const item of [...portfolio.outcomes].reverse()){
@@ -173,10 +177,9 @@ export function renderPortfolio(props) {
         results.append(row);
       }box.append(results);
     }
-    const spotlight=spotlightLinks(props);if(spotlight&&portfolio.experiences.length)box.append(spotlight);
-    box.append(el('p','journey-meta','Записи хранятся на устройстве и входят в файл маршрута. Внешние файлы по ссылкам сохраняй отдельно.'));
+    box.append(el('p','journey-meta','Файлы по ссылкам сохраняй отдельно: Nerio хранит только текст.'));
     const say=status();say.dataset.portfolioStatus='';say.textContent=message;box.append(say);
     box.classList.toggle('portfolio-focused',Boolean(collection.querySelector('[data-experience][open]')));
   }
-  draw();return box;
+  draw(note);return box;
 }

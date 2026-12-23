@@ -6,7 +6,6 @@ const drafts=new Map();
 export const clearApplicationNotesDrafts=()=>drafts.clear();
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node;};
 const button=(text,run,quiet=true)=>{const node=el('button',quiet?'button button-quiet':'button',text);node.type='button';node.addEventListener('click',run);return node;};
-const anchor=(text,href)=>{const node=el('a','link-button',text);node.href=href;return node;};
 const status=()=>{const node=el('p','route-status');node.setAttribute('role','status');return node;};
 function field(form,id,label,value,max,type='textarea') {
   const row=el('label',null,label),input=el(type==='textarea'?'textarea':'input');
@@ -36,7 +35,7 @@ function printButton(page) { return button('Печать / PDF',()=>{const clean
 function schoolView(box,props) {
   const {handlers,today}=props,initial=applicationNotesOf(handlers.getRouteState()).school;
   const form=el('form','journey-form');form.dataset.schoolForm='';
-  box.append(el('h2',null,'Сведения о школе'),el('p','journey-meta','Заполни известные факты один раз. Скопируй их в заявку или передай школе на проверку. Пустые поля можно оставить на потом.'));
+  box.append(el('p','journey-meta','Заполни известные факты один раз. Скопируй их в заявку или передай школе на проверку. Пустые поля можно оставить на потом.'));
   const value=drafts.get('school')??initial??{};
   for(const [id,ru,,max] of SCHOOL_FIELDS){
     const input=field(form,id,ru,value[id],max,['years','classSize'].includes(id)?'text':id==='graduation'?'date':['scale','rank'].includes(id)?'textarea':'text');
@@ -69,7 +68,7 @@ function schoolView(box,props) {
 }
 function storiesView(box,props) {
   const {handlers,today}=props;
-  box.append(el('h2',null,'Банк историй'),el('p','journey-meta','Сохрани конкретные случаи из своей жизни. Позже выберешь подходящие для эссе, рекомендаций и собеседования. Можно писать на удобном тебе языке.'));
+  box.append(el('p','journey-meta','Сохрани конкретные случаи из своей жизни. Позже выберешь подходящие для эссе, рекомендаций и собеседования. Можно писать на удобном тебе языке.'));
   const prompts=el('details','journey-edit');prompts.append(el('summary',null,'Шесть вопросов, чтобы вспомнить свой опыт'));
   for(const [,question] of STORY_PROMPTS)prompts.append(el('p','route-detail',question));box.append(prompts);
   const list=el('div'),editor=el('div');box.append(list,editor);
@@ -123,10 +122,7 @@ export function renderApplicationNotes(root,props) {
   if(root.dataset.notesView===hash&&root.querySelector('[data-application-notes]'))return true;
   root.replaceChildren();root.dataset.notesView=hash;root.dataset.layer='notes';
   const box=el('section','journey-panel');box.dataset.applicationNotes=hash.slice(7);
-  const nav=el('nav','path-nav');nav.setAttribute('aria-label','Материалы для заявки');
-  nav.append(anchor('← Подготовка','#route/preparation'));
-  for(const [id,title] of [['stories','Банк историй'],['school','Сведения о школе']]){const link=anchor(title,`#route/${id}`);if(hash===link.getAttribute('href'))link.setAttribute('aria-current','page');nav.append(link);}
-  box.append(nav);(hash.endsWith('/school')?schoolView:storiesView)(box,props);
+  (hash.endsWith('/school')?schoolView:storiesView)(box,props);
   box.append(el('p','route-detail','Сохранённое остаётся в этом браузере. Для переноса сохрани файл в разделе «Я». Несохранённый ввод исчезнет после перезагрузки.'));
   root.append(box);return true;
 }

@@ -1,18 +1,14 @@
-// Шаг 1 «Что у меня уже есть»: один вопрос на экран, «да» — черновик из трёх
-// строк, ниже — плитки всех записей. Полная запись открывается под плитками.
-import { PROOF_KINDS, EXPERIENCE_KINDS, answerSurvey } from './portfolio.js';
-import { INVENTORY, nextQuestion, surveyProgress, inventoryOf } from './portfolio-inventory.js';
-import { experienceForm } from './portfolio-view.js';
+// «Вспомнить по вопросам» под списком записей: один вопрос за раз, «да» —
+// черновик из трёх строк. Саму запись дополняют в списке (portfolio-view.js).
+import { PROOF_KINDS, answerSurvey, portfolioOf } from './portfolio.js';
+import { INVENTORY, nextQuestion, surveyProgress } from './portfolio-inventory.js';
 
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; };
 const button = (text, cls, run) => { const node = el('button', cls, text); node.type = 'button'; node.addEventListener('click', run); return node; };
 
-// Отложенные вопросы и открытая запись живут до перезагрузки, как черновики форм.
+// Отложенные вопросы живут до перезагрузки, как черновики форм.
 const skipped = new Set();
-let saying = null;
-let opened = null;
-// Кнопка «Открыть запись» с шага 3 ведёт на шаг 1 и сразу раскрывает нужную запись.
-export function openRecord(id) { opened = id; }
+let open = null;
 
 function input(form, title, name, { max, required = false, placeholder = '' }) {
   const label = el('label', null, title), field = el('input');
@@ -52,7 +48,7 @@ function draftForm(question, props, done) {
   return form;
 }
 
-function askCard(props, portfolio, redraw) {
+function askCard(props, portfolio, redraw, saved) {
   const question = nextQuestion(portfolio, skipped);
   const card = el('div', 'ask-card');
   const { answered, total } = surveyProgress(portfolio);
@@ -72,7 +68,7 @@ function askCard(props, portfolio, redraw) {
   card.append(el('p', 'ask-count', `Вопрос ${number} из ${total}`), el('p', 'ask-question', question.question), el('p', 'journey-meta', question.hint));
   const actions = el('div', 'ask-actions');
   const yes = button('Да, есть', 'button', () => {
-    actions.replaceWith(draftForm(question, props, message => redraw(message ?? '')));
+    actions.replaceWith(draftForm(question, props, message => { if (message) saved(message); redraw(''); }));
   });
   const no = button('Нет', 'button button-quiet', () => {
     const next = answerSurvey(props.handlers.getRouteState(), question.id, 'no');
@@ -85,51 +81,16 @@ function askCard(props, portfolio, redraw) {
   return card;
 }
 
-function tile(item, redraw) {
-  const { entry, draft, proof } = item;
-  const node = el('button', 'record-tile');
-  node.type = 'button'; node.dataset.record = entry.id;
-  node.setAttribute('aria-expanded', String(opened === entry.id));
-  node.append(el('span', 'journey-title', entry.title));
-  const kind = EXPERIENCE_KINDS.find(([code]) => code === entry.kind)?.[1];
-  node.append(el('small', 'journey-meta', [kind, entry.period].filter(Boolean).join(' · ')));
-  const tags = el('span', 'record-tags');
-  tags.append(el('span', draft ? 'tag tag-draft' : 'tag', draft ? 'Черновик' : 'Заполнено'), el('span', proof ? 'tag' : 'tag tag-draft', proof ? 'Подтверждение есть' : 'Без подтверждения'));
-  node.append(tags);
-  node.addEventListener('click', () => { opened = opened === entry.id ? null : entry.id; redraw(''); });
-  return node;
-}
-
-export function renderInventory(props) {
-  const box = el('section', 'journey-panel');
+export function renderQuestions(props, onSaved) {
+  const box = el('details', 'journey-edit'), slot = el('div');
   box.dataset.inventory = '';
+  box.append(el('summary', null, 'Вспомнить опыт по вопросам'), slot);
+  // Записей ещё нет — вопросы и есть первый шаг, поэтому сразу раскрыты.
+  box.open = open ?? !portfolioOf(props.handlers.getRouteState()).experiences.length;
+  box.addEventListener('toggle', () => { if (box.isConnected) open = box.open; });
   function draw(message = '') {
-    if (message) saying = message;
-    box.replaceChildren();
-    const { portfolio, records } = inventoryOf(props.handlers.getRouteState());
-    if (opened && !records.some(item => item.entry.id === opened) && opened !== 'new') opened = null;
-    const head = el('header', 'journey-head');
-    head.append(el('h3', null, 'Что у меня уже есть'), el('p', 'journey-meta', 'Отвечай «да» или «нет». На «да» запишем черновик из трёх строк, подробности добавишь потом. Пустой страницы не будет.'));
-    box.append(head, askCard(props, portfolio, draw));
-    const listHead = el('h4', null, records.length ? `Мои записи · ${records.length}` : 'Записей пока нет');
-    box.append(listHead);
-    if (records.length) {
-      const drafts = records.filter(item => item.draft).length, noProof = records.filter(item => !item.proof).length;
-      box.append(el('p', 'journey-meta', `Черновиков: ${drafts}. Без подтверждения: ${noProof}.`));
-      const grid = el('div', 'record-grid');
-      for (const item of records) grid.append(tile(item, draw));
-      box.append(grid);
-    }
-    const editing = opened === 'new' ? null : records.find(item => item.entry.id === opened)?.entry;
-    if (opened) {
-      const panel = el('div', 'record-editor');
-      panel.append(el('h4', null, editing ? `Запись: ${editing.title}` : 'Новая запись'));
-      panel.append(experienceForm(editing ?? null, props, (id, text) => { opened = id; draw(text); }));
-      panel.append(button('Закрыть', 'button button-quiet', () => { opened = null; draw(''); }));
-      box.append(panel);
-    } else box.append(button('Добавить запись вручную', 'button button-quiet', () => { opened = 'new'; draw(''); }));
-    const say = el('p', 'route-status'); say.setAttribute('role', 'status'); say.textContent = saying ?? ''; saying = null;
-    box.append(say);
+    const say = el('p', 'route-status', message); say.setAttribute('role', 'status');
+    slot.replaceChildren(askCard(props, portfolioOf(props.handlers.getRouteState()), draw, onSaved), say);
   }
   draw();
   return box;

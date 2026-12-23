@@ -13,7 +13,7 @@ const button = (text, cls, run) => { const node = el('button', cls, text); node.
 
 function back() {
   const link = el('a', 'link-button', '← К рекомендациям');
-  link.href = '#route/preparation';
+  link.href = '#route/recommenders';
   link.addEventListener('click', () => { const id = bragSheetRoute(location.hash); if (id) openRecommenderSheet(id); });
   return link;
 }

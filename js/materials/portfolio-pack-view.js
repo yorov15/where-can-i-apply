@@ -10,6 +10,7 @@ import { preflight } from './formats/preflight.js';
 import { MISSING_LABELS } from './formats/measure.js';
 import { loadPlan, shortName, essaysFor } from './portfolio-plan.js';
 import { plural } from '../lib/format.js';
+import { catalogLink } from './portfolio-gaps-view.js';
 
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; };
 const button = (text, cls, run) => { const node = el('button', cls, text); node.type = 'button'; node.addEventListener('click', run); return node; };
@@ -85,11 +86,9 @@ function checkList(checks) {
 export function renderPack(props) {
   const box = el('section', 'journey-panel');
   box.dataset.pack = '';
-  const head = el('header', 'journey-head');
-  head.append(el('h3', null, 'Упаковать под цель'), el('p', 'journey-meta', 'Расставь записи по силе: первая — самая важная. Строки собраны из твоих слов, Nerio их не сокращает.'));
-  box.append(head);
+  box.append(el('p', 'journey-meta', 'Поставь самое сильное первым. Строки собраны из твоих слов, Nerio их не сокращает.'));
   const goals = props.routeState?.goals ?? [];
-  if (!goals.length) { box.append(el('p', 'journey-empty', 'Упаковка идёт под цель. Выбери программы в каталоге.')); return box; }
+  if (!goals.length) { box.append(el('p', 'journey-empty', 'Список собирают под конкретный вуз. Сначала добавь программу в план.'), catalogLink()); return box; }
   const wait = el('p', 'journey-meta', 'Загружаю требования программ…');
   wait.setAttribute('role', 'status');
   box.append(wait);
@@ -112,9 +111,9 @@ export function renderPack(props) {
       body.append(chips);
       const entries = ordered(portfolio.experiences, portfolio.order?.[chosen] ?? []);
       if (!entries.length) {
-        body.append(el('p', 'journey-empty', 'Записей пока нет. Начни с шага 1 «Что есть».'));
-        const back = el('a', 'button', 'К шагу 1');
-        back.href = '#route';
+        body.append(el('p', 'journey-empty', 'Записей пока нет. Начни с одной: проект, кружок или олимпиада.'));
+        const back = el('a', 'button', 'Добавить запись');
+        back.href = '#route/work';
         body.append(back);
         return;
       }
@@ -137,7 +136,7 @@ export function renderPack(props) {
       // Под цель идут все записи в порядке на экране: ученик видит ровно то, что проверяем.
       body.append(checkList(preflight({ goalId: chosen, table: plan.table, entries, order: entries.map(entry => entry.id),
         recommenders: recommendersOf(state), lines, essays: essaysFor(state, chosen) })));
-      const sent = el('a', 'button', 'Отметить отправку в «Заявках»');
+      const sent = el('a', 'button', 'Отметить отправку заявки');
       sent.href = '#route/applications';
       body.append(sent);
     };
