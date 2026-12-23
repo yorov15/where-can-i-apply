@@ -39,8 +39,8 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Стипендии лета и осени 2027: закончи заявку до 15 января. Последующая дата общего приёма не продлевает конкурс.",
-      "evidence": "complete the freshman application for Summer or Fall 2027 by January 15, 2027"
+      "ru": "Для конкурса merit на лето и осень 2027 до 15 января закончи заявку, передай результаты теста и табель, оплати сбор. Дата общего приёма этот срок не продлевает.",
+      "evidence": "application fee) before January 15 to qualify for merit-based scholarships"
     },
     {
       "kind": "documents",
@@ -53,6 +53,12 @@
       "field": null,
       "ru": "Green and Gold Presidential уменьшает плату за обучение максимум на $11 000 в год; это не деньги на жильё.",
       "evidence": "Green and Gold Presidential Waiver Award: ~$44,000 (up to $11,000 per year)"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сбор за заявку для иностранца — 30 долларов. Его не возвращают.",
+      "evidence": "Pay the nonrefundable $30 application fee"
     }
   ],
   "deadline": {
@@ -79,17 +85,21 @@
       {
         "url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/freshmen-dates-deadlines.aspx",
         "contentHash": "sha256:ec475e4acbf901b2cfcbaa26a401bd05252ab3df0205afec5094c708ec090d9d"
+      },
+      {
+        "url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/freshmen-how-to-apply.aspx?hsLang=en",
+        "contentHash": "sha256:d18178ab32365547d27c8c2e0d1bc44812d727bb70d2d08315b29d603d2a0a9c"
       }
     ],
     "approvedBy": "assistant",
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
-    "schoolYears": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
-    "age": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
-    "gpa": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2",
-    "language": "sha256:66310502a731a9ca0776418dadee8172a86c5e85fbb3c49e2e0dacf199d6efa2"
+    "schoolCountry": "sha256:45953001ee9ec092a59b316ec60e2b2e23b059644cea368c84d65fc67470ad35",
+    "schoolYears": "sha256:45953001ee9ec092a59b316ec60e2b2e23b059644cea368c84d65fc67470ad35",
+    "age": "sha256:45953001ee9ec092a59b316ec60e2b2e23b059644cea368c84d65fc67470ad35",
+    "gpa": "sha256:45953001ee9ec092a59b316ec60e2b2e23b059644cea368c84d65fc67470ad35",
+    "language": "sha256:45953001ee9ec092a59b316ec60e2b2e23b059644cea368c84d65fc67470ad35"
   }
 }

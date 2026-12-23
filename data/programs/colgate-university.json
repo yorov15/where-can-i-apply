@@ -132,8 +132,8 @@
       "kind": "money"
     },
     {
-      "ru": "Для помощи нужен CSS Profile (код 2086); бумажные и PDF-копии не принимают. Если плата за него тяжела, можно попросить код освобождения в личном кабинете после обработки заявки, в те же сроки, что и заявка.",
-      "evidence": "Colgate offers CSS Profile fee waiver codes to international applicants for whom submitting the CSS Profile would be a significant financial burden.",
+      "ru": "Для институциональной помощи Colgate требует CSS Profile. Подавать форму можно с 1 октября; для ED II и RD срок 1 февраля.",
+      "evidence": "Only the CSS Profile is required and may be submitted beginning October 1",
       "field": null,
       "kind": "steps"
     },
@@ -186,8 +186,8 @@
       "kind": "must"
     },
     {
-      "ru": "Сроки: ранний тур I — до 1 ноября, ранний тур II и обычный — до 15 января. Документы на помощь подают в эти же даты. Одна страница называет для двух последних туров срок помощи 22 января, другая 15 января, поэтому ориентируйся на 15.",
-      "evidence": "Early Decision 1 Application Deadline: Nov. 1 Financial Aid Submission: Nov. 1 Notification Date: Mid-December Early Decision II Application Deadline: Jan. 15 Financial Aid Submission: Jan. 15 Notification Date: Mid-February Regular Decision Application Deadline: Jan. 15 Financial Aid Submission: Jan. 15 Notification Date: Late March",
+      "ru": "В Early Decision II и Regular Decision заявку на поступление подай до 15 января, а финансовую форму — до 1 февраля. У Early Decision I обе даты приходятся на 1 ноября.",
+      "evidence": "Application Deadline: Jan. 15 Financial Aid Submission: Feb. 1",
       "field": null,
       "kind": "steps"
     },
@@ -246,8 +246,8 @@
       "kind": "documents"
     },
     {
-      "ru": "CSS Profile (код 2086) — чтобы претендовать на финансовую помощь, иностранцы подают его к сроку заявки. Бумажные и PDF-копии не принимают, только электронно.",
-      "evidence": "To be considered for financial aid, international applicants must submit the CSS Profile by the application deadline.",
+      "ru": "Для помощи подай CSS Profile (код 2086) онлайн. Colgate пишет, что сбор College Board за CSS Profile в цикле 2027/28 отменён. Бумагу и PDF вуз не принимает.",
+      "evidence": "The College Board has waived CSS Profile fees for the 2027-28 application cycle.",
       "field": null,
       "kind": "documents"
     },
@@ -256,6 +256,12 @@
       "evidence": "Interviews : Our most successful applicants whose native language is not English are encouraged to submit interviews via InitialView or Vericant . Submissions must be sent before the January 15 deadline or before November 1 for Early Decision I.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Colgate не будет штрафовать заявителей за задержку из-за сбоя CSS Profile и IDOC. Это касается финансовых документов, не заявки на поступление.",
+      "evidence": "Colgate will not penalize financial aid applicants for delays caused by this service disruption"
     }
   ],
   "deadline": {
@@ -278,22 +284,22 @@
     "pages": [
       {
         "url": "https://www.colgate.edu/admission-aid/apply/international-applicants",
-        "contentHash": "sha256:5f64ae25c6044bcc3b7d7c43102c40136f9b732ec5ff7aa08d59392ca8eb9f5d"
+        "contentHash": "sha256:9069c28c0f9d0be7c9021bf3e1643c3a21e96efacb4cd2756ead12cee36c5f42"
       },
       {
         "url": "https://www.colgate.edu/admission-aid/apply/first-year-applicants",
-        "contentHash": "sha256:39005accbd41d1b987be0b47cde824ce0891b28edda88aeea70569d9f86e307d"
+        "contentHash": "sha256:78231f57fa1c30082ba64d4748d182c832ea740e19229ea6d745e71857163bb6"
       },
       {
         "url": "https://www.colgate.edu/admission-aid/financial-aid/apply-aid",
-        "contentHash": "sha256:b32de3029855904fb0ec5b231a592f47282d5c8dc35ffc1289a0482c4b619234"
+        "contentHash": "sha256:48d62068d5c7a996f0602eb7120e9ed4b2f455dd4d80202ac9d1d96b591cc3c8"
       },
       {
         "url": "https://www.colgate.edu/admission-aid/financial-aid/policies-procedures",
         "contentHash": "sha256:554ba3e8e05caa2ba35acb29efbe99d3271a35f404449f1faa870a7b2be19529"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "applyChannel": {

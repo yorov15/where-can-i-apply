@@ -154,8 +154,8 @@
       "kind": "must"
     },
     {
-      "ru": "Сроки: январский тур (Early Decision II и обычный) — до 15 января, тогда же финансовая помощь; осенний — до 1 марта; ранние туры — до 1 ноября.",
-      "evidence": "Jan. 15 Applications due Jan. 15 Financial aid application due Download the Financial Aid application for international students. Jan. 15 Scholarship applications due This deadline applies to Bard College Scholarship only. (Optional and if applicable.) Feb. Decision notification for Early Decision II Mar. 1 Fall applications due Mar. 1 Fall financial aid application due Visit the International Student Financial Aid page for more information. Late Mar. Decision notification for Regular Fall applicants May 1 Deposit due",
+      "ru": "На первый курс осенью Regular Decision и Early Decision II закрываются 15 января; для иностранцев к сроку тура нужна отдельная форма помощи BISFAA. 1 марта относится к переводу из другого вуза.",
+      "evidence": "Regular Application Options Deadline: January 15",
       "field": null,
       "kind": "steps"
     },
@@ -199,6 +199,12 @@
         },
         "unconditional": true
       }
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За подачу заявки Bard College сбор не берёт.",
+      "evidence": "There is no application fee to apply to Bard College"
     }
   ],
   "deadline": {
@@ -226,9 +232,17 @@
       {
         "url": "https://www.bard.edu/sfs/international/",
         "contentHash": "sha256:d8c9865f893bca3570c27e1e3ba1e57e5c370c78c453bbc017224546448e8a52"
+      },
+      {
+        "url": "https://www.bard.edu/admission/applying/",
+        "contentHash": "sha256:5f650a2c97f492eb3873dd700376c602c16c2ebc737c3c58c6c94f76ec1d8455"
+      },
+      {
+        "url": "https://www.bard.edu/admission/applying/international/",
+        "contentHash": "sha256:a59161f6fdab0ac76d4324f8308ee556d3b2d7edb9338ae7cf778c531977842c"
       }
     ],
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }
