@@ -55,6 +55,12 @@
       "field": null,
       "ru": "Грант закрывает четыре года обучения. Всего до десяти мест, только на MIS. Таблица не определяет гражданство участников: проверь допуск по паспорту до подачи.",
       "evidence": "100% оплата (4 года) Поступление на 1 курс BSc Management Information Systems (MIS) Только до 10 студентов"
+    },
+    {
+      "ru": "Для прямого допуска вуз перечисляет Foundation, полный IB, A-level, подтверждённый первый курс вуза или 12-летнее образование. Не считать обычный 11-летний аттестат без эквивалента гарантией прямого допуска.",
+      "kind": "must",
+      "field": null,
+      "evidence": "International Foundation, International Baccalaureate, University transcripts, A-levels, or documents proving 12-year education"
     }
   ],
   "deadline": {
@@ -77,9 +83,13 @@
       {
         "url": "https://bmu-edu.uz/ru/page/grants-scholarships",
         "contentHash": "sha256:5d4555f67ecc6938983df4da20b6c1ca1b31146399949cd4361a2080a4432363"
+      },
+      {
+        "url": "https://bmu-edu.uz/page/admission-requirements-tuition-fees",
+        "contentHash": "sha256:0ace55318f95649a4bee50a1b500a6c5f64ee192a8bc2b876d16cca8b181e743"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -88,9 +98,9 @@
     "cs"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
-    "schoolYears": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
-    "age": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a",
-    "gpa": "sha256:da84a6870a2e6ff55a76665cbd5394cab7bdd1a70c039b44f39f46620ab2565a"
+    "schoolCountry": "sha256:67f2c96fa207ed5cd396a1f4e171d5fcc19b65772fa6aec165667db702d7d5d8",
+    "schoolYears": "sha256:67f2c96fa207ed5cd396a1f4e171d5fcc19b65772fa6aec165667db702d7d5d8",
+    "age": "sha256:67f2c96fa207ed5cd396a1f4e171d5fcc19b65772fa6aec165667db702d7d5d8",
+    "gpa": "sha256:67f2c96fa207ed5cd396a1f4e171d5fcc19b65772fa6aec165667db702d7d5d8"
   }
 }

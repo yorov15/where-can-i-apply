@@ -74,6 +74,18 @@
       "ru": "Платы за обучение нет; отдельный семестровый взнос и расходы на жизнь остаются.",
       "evidence": "Es fallen keine Studiengebühren an",
       "field": null
+    },
+    {
+      "ru": "Само обучение бесплатное; при подаче через uni-assist отдельно нужен сбор за обработку заявки. Оплати его к дедлайну. Семестровый взнос — другая плата.",
+      "kind": "money",
+      "field": null,
+      "evidence": "die Bearbeitungsgebühr fristgerecht bei uni-assist eingegangen ist."
+    },
+    {
+      "ru": "Обучение на немецком. Принимают DSH 2, TestDaF от 14 баллов и другие сертификаты из списка вуза. Не считать IELTS альтернативой.",
+      "kind": "must",
+      "field": null,
+      "evidence": "DSH (mindestens DSH2), TestDaF (mindestens 14 Punkte)"
     }
   ],
   "deadline": {
@@ -91,9 +103,9 @@
     }
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:196f6d13742fa04cf426a299e01a5c2ddfd7bd63697f1fa747844d242dbc29cd",
-    "age": "sha256:196f6d13742fa04cf426a299e01a5c2ddfd7bd63697f1fa747844d242dbc29cd",
-    "gpa": "sha256:196f6d13742fa04cf426a299e01a5c2ddfd7bd63697f1fa747844d242dbc29cd"
+    "schoolCountry": "sha256:3374afa4f8281aebebc4bb3647eaac26bee4a1003a453c25761046c11bce0d4d",
+    "age": "sha256:3374afa4f8281aebebc4bb3647eaac26bee4a1003a453c25761046c11bce0d4d",
+    "gpa": "sha256:3374afa4f8281aebebc4bb3647eaac26bee4a1003a453c25761046c11bce0d4d"
   },
   "source": {
     "approvedBy": "assistant",
@@ -105,14 +117,14 @@
       },
       {
         "url": "https://www.hs-harz.de/studium/internationales/internationale-studierende/internationale-studienbewerber/bachelor",
-        "contentHash": "sha256:b295251cf3d4cadc2582548b0ea31d9dd762391b6f2b992e39ba71d98f356346"
+        "contentHash": "sha256:436e8679390f5b358da36dd7b02dc7c7561c1b41f26f6e2f1535b324d8b60eaa"
       },
       {
         "url": "https://www.hs-harz.de/studium/internationales/internationale-studierende/faq",
-        "contentHash": "sha256:0f96c913f3a8479689ccb2c1cc943283f84c5dd15cdeffb5fb3817ba5adba071"
+        "contentHash": "sha256:1f910343584ddc48d6a4b8468bfbe843a70f7f9c201a3bfab0748c7b30852e9f"
       }
     ],
-    "lastVerified": "2026-12-19",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

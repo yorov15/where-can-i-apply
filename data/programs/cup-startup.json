@@ -76,13 +76,28 @@
           "contentHash": "sha256:3e231165430846f99c5fdd884c9173f0e452ae77e2f1e3e77c05acaa22833378"
         }
       }
+    },
+    {
+      "ru": "Если прошёл всю школу в одной стране за пределами Кореи, вуз проверяет её как полный школьный курс. Требование 12 лет относится к пути, где учился в двух и более странах.",
+      "kind": "note",
+      "field": null,
+      "evidence": "1개 국가에서 외국 초・중등학교 전 과정을 이수한 경우 인정함 - 2개 이상 국가에서 12년제 이상의 교육과정을 수료한 경우 인정하되 11년제 이하는 인정하지 않으며"
+    },
+    {
+      "ru": "Подай заявку и сканы через Study in Korea. Заполни раздел Catholic University of Pusan и оплати взнос в срок подачи.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "온라인 지원 (www.studyinkorea.go.kr) ▸ 지원 서류 온라인 첨부"
     }
   ],
   "deadline": {
     "opens": "2026-12-23",
     "closes": "2027-01-05",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-05T17:00:00+09:00",
+    "closesEvidence": "2026. 12. 23.(수)~ 2027. 1. 5.(화) 17:00 까지",
+    "closesSource": "https://www.cup.ac.kr/pdf/ipsi/2027%ED%95%99%EB%85%84%EB%8F%84%EC%A0%84%EA%B8%B0%ED%95%99%EB%B6%80%EC%8B%A0%ED%8E%B8%EC%9E%85%ED%95%99%EC%99%B8%EA%B5%AD%EC%9D%B8%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf"
   },
   "applyUrl": "https://ipsi.cup.ac.kr/cup/ipsi/front/pdfView097000000000000.do",
   "coversInstitutions": {
@@ -107,7 +122,7 @@
         "contentHash": "sha256:3e231165430846f99c5fdd884c9173f0e452ae77e2f1e3e77c05acaa22833378"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

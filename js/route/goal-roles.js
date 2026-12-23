@@ -8,6 +8,7 @@ import { coversAnyMajor, hasMajor, majorLabel } from '../lib/majors.js';
 import { priorityRank } from '../lib/priority.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { shortGoal } from './week-task-copy.js';
+import { preparationCycle } from './week-priority.js';
 
 const advisoryGap = ({ code }) => code.endsWith('.below-advisory');
 const formalFields = { citizenship: 'гражданство', schoolCountry: 'страна школы', schoolYears: 'срок школы',
@@ -135,7 +136,8 @@ function certifiedCandidate({ program, selected, pages, conditions, profile, tod
   if (conditional && program.feeFree !== true) return null;
   const deadline = program.deadline;
   const state = deadlineState(deadline, today);
-  if (deadline?.confidence !== 'confirmed' || !deadline.closes || state === 'closed') return null;
+  if (deadline?.confidence !== 'confirmed' || !deadline.closes || state === 'closed'
+      || preparationCycle({ profile, program, deadline, today, conditions: entries })) return null;
   const verdict = evaluate(profile, program, today, { includePassed: true });
   // На запас не отправляем за непроверенным сертификатом, допуском или
   // отсутствующим документом. Рекомендация выше твоего балла — не отказ.
@@ -175,6 +177,11 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
         goal.decision = { rule: 'saved-status', field: 'statuses' };
         goal.reason = `${saved} ${goal.status === 'answered' ? 'Открой запись и проверь следующие шаги.' : 'Проверь ответ в кабинете. Не готовь заявку повторно.'}`;
       }
+      continue;
+    }
+    if (goal.prepOnly) {
+      goal.decision = { rule: 'prepare-next-cycle', field: 'graduationYear' };
+      goal.reason = `Твой выпуск в ${goal.prepOnly.year} году. Пока готовься; сроки подачи на свой набор сверь у вуза.`;
       continue;
     }
     const reasons = orderReasons(goal.verdict?.reasons ?? []);

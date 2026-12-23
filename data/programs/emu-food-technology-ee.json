@@ -51,14 +51,14 @@
     },
     {
       "kind": "steps",
-      "ru": "Вуз объявил новый набор в июне 2027. Приложи заключение ENIC/NARIC к сроку подачи 1 июля, не откладывай признание аттестата.",
-      "evidence": "hinnang peab ülikoolini jõudma hiljemalt avalduste esitamise tähtajaks (1. juuli).",
+      "ru": "Подай заявку с 1 июня до 1 июля 2027, 15:00 по Эстонии (17:00 по Душанбе). Вуз должен получить заключение ENIC/NARIC к сроку подачи. Вуз может запросить его сам, но советует обратиться заранее: проверка может занять до 30 дней.",
+      "evidence": "Avaldust saad esitada 2027. aastal 1. juunist kuni 1. juulil kella 15-ni.",
       "field": null
     },
     {
       "kind": "note",
       "ru": "Программа открывает набор на 2027 год.",
-      "evidence": "Uus vastuvõtt algab 2027. aasta juunis",
+      "evidence": "Avaldust saad esitada 2027. aastal 1. juunist kuni 1. juulil kella 15-ni.",
       "field": null
     },
     {
@@ -81,10 +81,13 @@
     }
   ],
   "deadline": {
-    "opens": null,
+    "opens": "2027-06-01",
     "closes": "2027-07-01",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-07-01T15:00:00+03:00",
+    "closesEvidence": "Avaldust saad esitada 2027. aastal 1. juunist kuni 1. juulil kella 15-ni.",
+    "closesSource": "https://www.emu.ee/toiduainete-tehnoloogia"
   },
   "applyUrl": "https://www.emu.ee/toiduainete-tehnoloogia",
   "coversInstitutions": {
@@ -99,7 +102,7 @@
     "pages": [
       {
         "url": "https://www.emu.ee/toiduainete-tehnoloogia",
-        "contentHash": "sha256:1f1dc1525bb326f1882115af15b38949cd5fd959f39433f0e7d2c9f3cd37f133"
+        "contentHash": "sha256:361540bee3cf9dfe15b51c47c4228c1b9e05d6350a53f37822b7a8649925cca8"
       },
       {
         "url": "https://www.emu.ee/kandideerimine-bakalaureuse-ehitusinseneri-loomaarsti-ja-rakenduskorgharidusoppesse",
@@ -111,12 +114,12 @@
       }
     ],
     "approvedBy": "assistant",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:42cdbfe4017267813a23b624d97b42c35c64b18e22de26a20ea35edb5e19a558",
-    "age": "sha256:42cdbfe4017267813a23b624d97b42c35c64b18e22de26a20ea35edb5e19a558",
-    "gpa": "sha256:42cdbfe4017267813a23b624d97b42c35c64b18e22de26a20ea35edb5e19a558"
+    "schoolCountry": "sha256:9479e80d98399ed506e1126f6996872f0891b28a4a8e75bd01221835c4a39f26",
+    "age": "sha256:9479e80d98399ed506e1126f6996872f0891b28a4a8e75bd01221835c4a39f26",
+    "gpa": "sha256:9479e80d98399ed506e1126f6996872f0891b28a4a8e75bd01221835c4a39f26"
   }
 }

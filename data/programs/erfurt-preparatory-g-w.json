@@ -71,13 +71,19 @@
       "ru": "Обычное окно зимой 2027/28 начинается 1 мая, основной срок 15 июля; на некоторые направления без ограничения приёма можно позднее, до сентября.",
       "evidence": "The application period is from 1 May to 15 July, and until September for unrestricted subjects.",
       "field": null
+    },
+    {
+      "ru": "До 15 июля подай заявку на основной зимний набор 2027/28 в Эрфурт, если хочешь получить условное направление в Studienkolleg. Даты поздних программ без ограничения мест смотри отдельно.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Application deadline for the winter semester is July 15, 2027"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2027-05-01",
+    "closes": "2027-07-15",
     "recurring": null,
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://www.uni-erfurt.de/en/international/incoming/degree-seeking-students/study-at-the-university-of-erfurt/language-and-admission-requirements",
   "coversInstitutions": {
@@ -103,7 +109,7 @@
         "contentHash": "sha256:f7ee194c84a4f16c577071f123f893499586c10b7f7629a8b5f4cdf60375a58a"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

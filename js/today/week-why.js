@@ -127,6 +127,14 @@ export function weekTaskWhy(task, { route, weekly, routeState, study, profile, t
     'Оффер записан; проверь, какие документы понадобятся для зачисления.', { field: 'afterAction' });
   if (task.privateAction === true) return result('offer', 'В сохранённом ответе есть действие, которое стоит проверить в «Заявках».', { field: 'privateAction' });
   const sent = related.find(goal => statusOf(routeState, goal.id).status === 'submitted');
+  if (kind === 'prepare-cycle' && related.length) {
+    return result('prepare-cycle', 'Сроки на карточке относятся к другому набору. Это подготовка к твоему выпуску, а не дело по текущей заявке.',
+      { goalId: related[0].id, field: 'graduationYear' });
+  }
+  if (/^submitted-/u.test(kind) && sent) {
+    return result('submitted', 'Ты отметил заявку как поданную. По условиям программы стоит отдельно проверить этот материал или кабинет.',
+      { goalId: sent.id, status: 'submitted' });
+  }
   if (kind === 'response' && sent) {
     return result('submitted', `${savedStatusText(statusOf(routeState, sent.id), today)} Проверь ответ в кабинете программы.`,
       { goalId: sent.id, status: 'submitted' });

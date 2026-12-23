@@ -1,0 +1,1 @@
+PTU: raw/ptu-entrance/2026-12-23/00.txt contains manually verified excerpts from the official image PDF, not a complete text extraction. Relevant printed pages: 22, 23, 35. Source: https://global.ptu.ac.kr/viewer/global/18/fileDown1/fileDownload.do

@@ -22,7 +22,7 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Nationality (Foreigners whose parents are both non-Korean)"
+      "evidence": "regardless of their parents' nationality."
     },
     "schoolCountry": {
       "noLimit": true,
@@ -70,8 +70,8 @@
   },
   "textConditions": [
     {
-      "ru": "Подавать может иностранец, у которого оба родителя — не корейцы, и который прошёл всё школьное образование, соответствующее корейской начальной и средней школе (в Корее или за рубежом).",
-      "evidence": "Nationality (Foreigners whose parents are both non-Korean)",
+      "ru": "В общем наборе CBNU на весну 2027 два пути: если оба родителя иностранцы, эквивалентную школу можно было закончить в Корее или за рубежом; если всё эквивалентное школьное образование получено за рубежом, гражданство родителей не учитывается.",
+      "evidence": "regardless of their parents' nationality.",
       "field": "citizenship",
       "kind": "must"
     },
@@ -100,8 +100,8 @@
       "kind": "money"
     },
     {
-      "ru": "Приём на весну 2027 (School of International Studies): онлайн-подача 12–30 октября 2026 (первый раунд) и 23 ноября – 11 декабря 2026 (второй раунд). Общий справочник для бакалавриата обещают опубликовать в середине октября 2026.",
-      "evidence": "Online ApplicationOct. 12 (Mon) - Oct. 30 (Fri), by 18:00Nov. 23 (Mon) - Dec. 11 (Fri), by 18:00",
+      "ru": "Оба раунда общего бакалаврского набора CBNU на весну 2027 уже закрылись 30 октября и 11 декабря 2026 в 18:00 по Корее (14:00 по Душанбе). Даты на осень 2027 не подтверждены.",
+      "evidence": "Nov. 23 (Mon) - Dec. 11 (Fri), by 18:00",
       "field": null,
       "kind": "steps"
     },
@@ -160,8 +160,8 @@
       "kind": "documents"
     },
     {
-      "ru": "Документ, подтверждающий гражданство родителей и родственные связи.",
-      "evidence": "⑨ Proof of Familiar Relationship 부모국적 및 가족관계 입증 서류",
+      "ru": "Подтверждение гражданства родителей и родства — по списку для выбранного пути допуска. У тех, кто прошёл всю эквивалентную школу за рубежом, гражданство родителей не ограничивает допуск.",
+      "evidence": "regardless of their parents' nationality.",
       "field": null,
       "kind": "documents"
     },
@@ -200,6 +200,12 @@
       "evidence": "⑧ Transcript of College/univ. 대학(교) 전 과정 성적증명서",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Вуз требует завершить школьный курс, эквивалентный корейскому начальному и среднему образованию. Для аттестата после 11 классов проверь эквивалентность; автоматического допуска нет.",
+      "evidence": "have completed their entire education equivalent to South Korea's elementary and secondary education"
     }
   ],
   "deadline": {
@@ -222,7 +228,7 @@
     "pages": [
       {
         "url": "https://oia.cbnu.ac.kr/home/sub.do?menukey=7867",
-        "contentHash": "sha256:f049556d61916d3daf3ece4875e247560a4c9760b72f245dabe3978022f8f425"
+        "contentHash": "sha256:9fdbc7ce74c59aed02ff9ac1b7eb54ec1e731e850aa45cfb247a5d9531ebda99"
       },
       {
         "url": "https://oia.cbnu.ac.kr/home/sub.do?menukey=7676",
@@ -243,9 +249,13 @@
       {
         "url": "https://oia.cbnu.ac.kr/home/main.do",
         "contentHash": "sha256:03138b0a5bab873137b4bb10298da28723d2be7dfac4f5e536d02cb802ee3db5"
+      },
+      {
+        "url": "https://oia.cbnu.ac.kr/home/board/download.do?bsn=1741825018-616-299&dsn=1790741955-123-587&fsn=1790901560-316-226&menukey=7900",
+        "contentHash": "sha256:f222b7bfa90d37685518f9d401d3021ad32d86f5505ddeac906cdc119c749354"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }
