@@ -174,11 +174,19 @@ let detailViewRequest, countryViewRequest, catalogViewRequest, landingViewReques
 function clearDrafts() {
   routeScreenView.clearDrafts();
 }
+const LOAD_FAILED = 'Экран не загрузился. Проверь интернет.';
 function screenStatus(root, text) {
   const note = document.createElement('p');
   note.setAttribute('role', 'status');
   note.textContent = text;
   root.replaceChildren(note);
+  if (text !== LOAD_FAILED) return;
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'button';
+  again.textContent = 'Обновить страницу';
+  again.addEventListener('click', () => location.reload());
+  root.append(again);
 }
 
 
@@ -274,7 +282,7 @@ function renderProgramView() {
       if (!programScreen.hidden && !location.hash.startsWith(PROGRAM_PREFIX)) renderProgramView();
     }, () => {
       countryViewRequest = null;
-      if (!programScreen.hidden && !location.hash.startsWith(PROGRAM_PREFIX)) screenStatus(programBody, 'Экран не загрузился. Обнови страницу.');
+      if (!programScreen.hidden && !location.hash.startsWith(PROGRAM_PREFIX)) screenStatus(programBody, LOAD_FAILED);
     });
     return;
   }
@@ -304,7 +312,7 @@ function renderProgramView() {
         if (!programScreen.hidden && location.hash.startsWith(PROGRAM_PREFIX)) renderProgramView();
       }, () => {
         detailViewRequest = null;
-        if (!programScreen.hidden && location.hash.startsWith(PROGRAM_PREFIX)) screenStatus(programBody, 'Экран не загрузился. Обнови страницу.');
+        if (!programScreen.hidden && location.hash.startsWith(PROGRAM_PREFIX)) screenStatus(programBody, LOAD_FAILED);
       });
     }
     return;
@@ -961,7 +969,7 @@ function refreshCatalog(profile) {
       if (!answerScreen.hidden || !routeScreen.hidden) refreshCatalog(readProfile());
     }, () => {
       catalogViewRequest = null;
-      if (!answerScreen.hidden) screenStatus(nodes.resultsNode, 'Экран не загрузился. Обнови страницу.');
+      if (!answerScreen.hidden) screenStatus(nodes.resultsNode, LOAD_FAILED);
     });
     return;
   }

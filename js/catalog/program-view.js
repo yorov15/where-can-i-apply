@@ -43,6 +43,13 @@ export function stepTag(reason) {
   return reason.status === 'fail' ? 'Не хватает' : 'Проверить';
 }
 
+// На чём держится «Подходишь»: называем ровно то, что сверили с анкетой.
+export function checkedLine(matches = []) {
+  if (!matches.length) return 'Твоя анкета подходит под названные условия.';
+  const names = matches.map((line) => (line.startsWith('Год выпуска') ? 'год выпуска' : line.split(':')[0].toLowerCase()));
+  return `Твоя анкета подходит под названные условия. Сверили: ${names.join(', ')}.`;
+}
+
 // Что показать на экране. Чистая функция: тесты читают её, а не DOM.
 export function programModel(row, details, today) {
   const extra = extraFor(details, row.program.id);
@@ -52,7 +59,7 @@ export function programModel(row, details, today) {
   const applicationFee = loading ? null : feeOf(extra);
   const fee = loading ? null : feeCell(applicationFee);
   const lead = model.bucket === 'yes'
-    ? 'Твоя анкета подходит под названные условия. Отбор проводит вуз.'
+    ? `${checkedLine(row.matches)} Отбор проводит вуз.`
     : reason.charAt(0).toUpperCase() + reason.slice(1);
   return {
     model,

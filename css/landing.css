@@ -121,6 +121,6 @@ body[data-screen=auth] .topbar [data-login]{display:none}
 html[data-known] .week-shell,body:is([data-screen=answer],[data-screen=program],[data-screen=route],[data-screen=today]) .week-shell{min-height:calc(100svh - 7rem)}
 /* Пока загружаются дела недели, подвал остаётся ниже первого экрана. */
 html[data-home] .week-shell,body[data-screen=today] .week-shell{min-height:100svh}
-html[data-known] #app-boot:not([hidden]){position:fixed;inset:auto 1.25rem 1.25rem;margin:0 auto;max-width:32rem;z-index:2}
+@keyframes boot-show{to{visibility:visible}}html[data-known] #app-boot:not([hidden]){visibility:hidden;animation:boot-show 0s 3s forwards;position:fixed;inset:auto 1.25rem 1.25rem;margin:0 auto;max-width:32rem;z-index:2}
 }
 .home-start .home-note{font-size:14px;color:var(--muted)}

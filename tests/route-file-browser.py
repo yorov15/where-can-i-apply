@@ -58,23 +58,26 @@ with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, syn
             context.add_init_script(script)
         page = context.new_page()
         page.goto(origin + '/#route/files')
-        expect(page.get_by_role('button', name='Скачать маршрут')).to_be_visible(timeout=20000)
+        copy = page.locator('summary', has_text='Резервная копия')
+        expect(copy).to_be_visible(timeout=20000)
         # Поздние данные перерисовывают раздел и сами дают новое поле файла.
         page.wait_for_load_state('networkidle')
         page.wait_for_timeout(500)
+        copy.click()
+        expect(page.get_by_role('button', name='Скачать план')).to_be_visible()
         return page
 
     page = device(fixture)
     asked = []
     page.on('dialog', lambda dialog: (asked.append(dialog.message), dialog.dismiss()))
     with page.expect_download() as download:
-        page.get_by_role('button', name='Скачать маршрут').click()
+        page.get_by_role('button', name='Скачать план').click()
     saved = Path(download.value.path()).read_bytes()
     picker = page.locator('input[type=file]')
     before = stored(page, 'eligibility-route')
     for body in (b'', b'{', b'[]', b'{"a":1}'):
         picker.set_input_files({'name': 'other.json', 'mimeType': 'application/json', 'buffer': body})
-        expect(page.get_by_text('Это не файл маршрута Nerio.')).to_be_visible()
+        expect(page.get_by_text('Это не файл плана Nerio.')).to_be_visible()
         assert stored(page, 'eligibility-route') == before
     assert not asked
     picker.set_input_files({'name': 'nerio-route.json', 'mimeType': 'application/json', 'buffer': saved})
@@ -87,7 +90,7 @@ with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, syn
     other = device()
     other.on('dialog', lambda dialog: dialog.accept())
     other.locator('input[type=file]').set_input_files({'name': 'nerio-route.json', 'mimeType': 'application/json', 'buffer': saved})
-    expect(other.get_by_text('Маршрут, портфолио, заявки и анкета загружены.')).to_be_visible()
+    expect(other.get_by_text('План, портфолио, заявки и анкета загружены.')).to_be_visible()
     assert json.loads(stored(other, 'eligibility-route'))['goals'] == ['kaist', 'toronto']
     assert json.loads(stored(other, 'eligibility-profile'))['citizenship'] == 'TJ'
     browser.close()

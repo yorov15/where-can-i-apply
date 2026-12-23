@@ -80,7 +80,7 @@ export function createRouteScreen({
           if (!routeScreen.hidden) render();
         }, () => {
           planViewRequest = null;
-          if (!routeScreen.hidden) screenStatus(routeBody, 'Экран не загрузился. Обнови страницу.');
+          if (!routeScreen.hidden) screenStatus(routeBody, 'Экран не загрузился. Проверь интернет.');
         });
       }
       return;

@@ -176,10 +176,13 @@ export function checkpointDateText(goal, task, today) {
   return `${label}: ${formatDue(point.date, official ? goal.deadline.clock : null)}`;
 }
 
-export function appendWeekWhy(node, task, props, week, explanation, label = 'Почему') {
+export function appendWeekWhy(node, task, props, week, explanation, label = 'Почему', said = '') {
   const why = explanation ?? explainWeekTask(task, props, week);
   if (!why) return;
-  const line = el('p', 'route-detail', `${label}: ${why.text}${why.queueText ? ` ${why.queueText}` : ''}`);
+  // Требование программы уже названо строкой выше: второй раз не пишем.
+  const repeated = said && said.includes(why.text.replace(/^В списке программы: |[.]$/gu, ''));
+  const text = [repeated ? '' : `${label}: ${why.text}`, why.queueText].filter(Boolean).join(' ');
+  const line = el('p', 'route-detail', text);
   line.dataset.weekWhy = why.code;
   line.dataset.queueRule = why.rule;
   for (const basis of [why.source, why.ruleLink]) {
@@ -311,12 +314,14 @@ function taskDetails(node,task,step,props,week,lead='') {
   node.append(...help.filter(item=>item.textContent!==lead));
   // Подсказка недели часто повторяет текст шага: оставляем только новые фразы.
   const said=help.map(item=>item.textContent).join(' ');
-  const hint=String(task.hint??'').split(/(?<=[.!?])\s+/u).filter(line=>line&&!said.includes(line.replace(/^Требование: /u,''))).join(' ');
+  const asksTerm=said.includes('Срок изготовления: уточни');
+  const hint=String(task.hint??'').split(/(?<=[.!?])\s+/u).filter(line=>line&&!said.includes(line.replace(/^Требование: /u,''))
+    &&!(asksTerm&&/^(Срок выдачи не подтверждён|Уточни его до оплаты)/u.test(line))).join(' ');
   if(hint)node.append(el('p','route-detail',hint));
   const coaching=props.copyHints?.get(task.taskId);
   if(coaching&&coaching!==task.hint)node.append(el('p','route-detail',coaching));
   if(task.expected)node.append(el('p','route-detail',`Результат шага: ${task.expected}`));
-  appendWeekWhy(node,task,props,week);
+  appendWeekWhy(node,task,props,week,undefined,undefined,said);
 }
 
 const LIST_SHOWN = 5;

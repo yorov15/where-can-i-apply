@@ -101,17 +101,27 @@ function conditionsWarn(route, onRetry) {
 }
 
 // Эссе и собеседования в дела не входят, а вуз их требует: говорим об этом под делами.
+const MATERIAL_SCREEN = { essay: '#route/essays', recommendation: '#route/recommenders', interview: '#route/interview' };
 function alsoAsked(route) {
-  const box = el('p', 'route-detail');
+  const box = el('section');
   box.hidden = true;
   const ids = route.goals.map((goal) => goal.id);
   loadMaterials(ids).then((found) => {
     const need = new Set(ids.flatMap((id) => found.get(id)?.file?.items ?? []).filter((item) => item.need === 'required').map((item) => item.type));
     const names = MATERIAL_TYPES.filter(([type]) => type !== 'other' && need.has(type)).map(([type, name]) => type === 'cv' ? name : name.toLowerCase());
     if (!names.length) return;
-    const open = el('a', 'link-button', 'Что просит каждый вуз');
-    open.href = '#route/needs';
-    box.append(`Кроме этих дел, вузы просят: ${names.join(', ')}. `, open);
+    // Не фраза внизу, а строки, которые открываются: иначе эссе легко пропустить.
+    const list = el('ul', 'link-rows');
+    MATERIAL_TYPES.filter(([type]) => type !== 'other' && need.has(type)).forEach(([type, name]) => {
+      const asks = route.goals.filter((goal) => found.get(goal.id)?.file?.items?.some((item) => item.type === type && item.need === 'required'));
+      const row = el('a', null, name);
+      row.href = MATERIAL_SCREEN[type] ?? '#route/needs';
+      row.append(el('small', 'route-goal-meta', asks.length > 2 ? `для ${asks.length} программ` : `для ${asks.map((goal) => goal.name.split(' — ')[0]).join(' и ')}`));
+      const item = el('li');
+      item.append(row);
+      list.append(item);
+    });
+    box.append(el('h3', 'program-section', 'Ещё нужно для заявки'), list);
     box.hidden = false;
   });
   return box;

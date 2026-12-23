@@ -15,8 +15,12 @@ export function weekHeading(goals, state, today) {
     return {nearest,date,waiting,past,title:days ? `До ближайшего срока ${nearest.deadline.confidence==='expected' ? 'примерно ' : ''}${daysText(days)}` : 'Ближайший срок сегодня',
       line:`${shortName(nearest.name)} · подать до ${date}${nearest.deadline.confidence==='confirmed' ? '' : ' (ожидаемо, дата ещё не подтверждена)'}`};
   }
-  if (goals.length && !waiting.length) return {nearest,date,waiting,past,title:'Заявки отправлены',
-    line:'Ответы вузов и их условия записывай в «Заявках».'};
+  if (goals.length && !waiting.length) {
+    // Ответ уже записан: «Заявки отправлены» звучало бы так, будто его ждут.
+    const answered = goals.filter(goal=>statusOf(state,goal.id).status==='answered').length;
+    return {nearest,date,waiting,past,title:answered===goals.length ? 'Ответы получены' : 'Заявки отправлены',
+      line:answered===goals.length ? 'Они записаны в «Заявках». Там же условия вузов.' : 'Ответы вузов и их условия записывай в «Заявках».'};
+  }
   return {nearest,date,waiting,past,title:'Мой план',
     line:waiting.length>past.length ? 'Срок программы пока не известен. Проверь на её сайте.' : ''};
 }
