@@ -5,6 +5,11 @@
   "main": "cloudflare/entry.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Домен подключён маршрутом: переключение и откат делает «облако» у записей A
+  // в DNS (tasks/0023). www остаётся на Vercel, он только перенаправляет.
+  "routes": [{ "pattern": "nerio.study/*", "zone_name": "nerio.study" }],
+  // Пробный адрес оставляем: на нём проверяется каждая выкладка.
+  "workers_dev": true,
   // Счётчик посещений (cloudflare/counter.js). SQLite входит в бесплатный тариф.
   "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
