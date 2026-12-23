@@ -212,6 +212,31 @@ test('сервер: две записи в один миг — побеждае�
   }
 });
 
+test('сервер: принятая копия у самого предела потом читается', async (t) => {
+  const { request, login, doc } = world(t);
+  const jar = { session: login('a') };
+  const put = size => {
+    const body = fill => JSON.stringify({ v: 1, owner: ownerId('a', SECRET), base: null, profile: null, route: { fill } });
+    return request(jar, '/api/account?do=data', { method: 'PUT', headers: { 'x-nerio': '1' }, body: body('x'.repeat(size - body('').length)) });
+  };
+  for (const size of [600_000, 599_990, 599_800]) {
+    const answer = await put(size);
+    if (answer.status === 200) assert.ok(validateDoc(JSON.stringify(doc('a'))), String(size));
+    else assert.equal(answer.status, 400);
+    const read = await request(jar, '/api/account?do=data');
+    assert.equal(read.status, 200, `после записи ${size}`);
+  }
+});
+
+test('слишком большой план: браузер называет причину', async (t) => {
+  const { browser } = world(t);
+  const one = browser('a').tab();
+  await one.account.start();
+  one.save({ goals: ['kaist'], done: Object.fromEntries(Array.from({ length: 4000 }, (_, at) => [`${at}:${'x'.repeat(170)}`, null])) });
+  await one.account.sync();
+  assert.equal(one.account.state().error, 'size');
+});
+
 // ——— устройства ———
 
 test('без входа на сервер уходит только вопрос, кто вошёл', async (t) => {

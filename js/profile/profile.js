@@ -27,14 +27,27 @@ export function emptyProfile() {
 }
 
 export function saveProfile(profile, storage) {
-  storage.setItem(STORAGE_KEY, JSON.stringify(profile));
+  try { storage.setItem(STORAGE_KEY, JSON.stringify(profile)); return true; } catch { return false; }
+}
+
+// Берём только известные поля с подходящим типом: старая или чужая запись не
+// должна ронять подбор.
+export function cleanProfile(saved) {
+  const next = emptyProfile();
+  if (saved === null || typeof saved !== 'object' || Array.isArray(saved)) return next;
+  for (const key of Object.keys(next)) {
+    const value = saved[key];
+    if (value == null || Array.isArray(value) !== Array.isArray(next[key]) || key === 'gpa' && typeof value !== 'object') continue;
+    next[key] = Array.isArray(value) ? value.filter(Boolean) : value;
+  }
+  return next;
 }
 
 export function loadProfile(storage) {
   try {
     const raw = storage.getItem(STORAGE_KEY);
     if (!raw) return emptyProfile();
-    return { ...emptyProfile(), ...JSON.parse(raw) };
+    return cleanProfile(JSON.parse(raw));
   } catch {
     return emptyProfile();
   }

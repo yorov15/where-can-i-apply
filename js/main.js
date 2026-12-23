@@ -19,6 +19,8 @@ import { buildPersonalPlan, completePersonalPlan } from './route/route.js';
 import { buildWeek, examForRouteStep } from './today/week-kernel.js';
 import { prepareCurrentWeek } from './today/weekly.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
+import { BROKEN_ROUTE_KEY } from './route/route-state-core.js';
+import { localStorage } from './lib/storage.js';
 import { loginNote } from './account/login-entry.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
 import { COUNTERSCALE_URL, COUNTERSCALE_SITE, DIAGNOSTIC_KEY } from './lib/config.js';
@@ -556,16 +558,24 @@ function loadRouteData() {
 // Один файл для «Скачать маршрут» и объявления о переезде.
 function downloadRoute() {
   try {
-    const blob = new Blob([exportFile(routeState, loadProfile(localStorage))], { type: 'application/json' });
+    return saveFile(exportFile(routeState, currentProfile), 'nerio-route.json', 'Маршрут, портфолио, заявки и анкета сохранены в файл.');
+  } catch {
+    return 'Браузер не дал сохранить файл.';
+  }
+}
+
+function saveFile(text, name, done) {
+  try {
+    const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const node = document.createElement('a');
     node.href = url;
-    node.download = 'nerio-route.json';
+    node.download = name;
     document.body.append(node);
     node.click();
     node.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    return 'Маршрут, портфолио, заявки и анкета сохранены в файл.';
+    return done;
   } catch {
     return 'Браузер не дал сохранить файл.';
   }
@@ -573,7 +583,39 @@ function downloadRoute() {
 
 function persistRoute() {
   plan.ids = [...routeState.goals];
-  saveRouteState(routeState, store);
+  noteSaved('route', saveRouteState(routeState, store));
+}
+
+// Браузер не сохранил правку: говорим сразу и даём забрать записи файлом.
+// Блок стоит вне разделов, которые перерисовывает refresh().
+let storageNote = null;
+const unsaved = new Set(localStorage.temporary ? ['browser'] : []);
+function noteSaved(what, saved) {
+  if (saved) unsaved.delete(what); else unsaved.add(what);
+  if (!unsaved.size) { storageNote?.remove(); storageNote = null; return; }
+  if (storageNote) return;
+  storageNote = noteBox(localStorage.temporary
+    ? 'Браузер не разрешает сайту хранить записи. План и анкета пропадут, когда закроешь вкладку. Скачай их файлом или открой сайт в другом браузере.'
+    : 'Браузер не сохранил последнюю правку: на устройстве не хватает места. Скачай план файлом и освободи место.',
+  'Скачать мой план', downloadRoute);
+}
+
+function noteBox(message, label, action) {
+  const box = document.createElement('div');
+  box.className = 'state-error';
+  box.setAttribute('role', 'alert');
+  const text = document.createElement('p');
+  text.textContent = message;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'button button-small';
+  button.textContent = label;
+  const status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  button.addEventListener('click', () => { status.textContent = ` ${action()}`; });
+  box.append(text, button, status);
+  document.querySelector('main').prepend(box);
+  return box;
 }
 
 // Данные пришли из аккаунта или из соседней вкладки и уже лежат в хранилище.
@@ -585,7 +627,7 @@ async function showAccountData({ reset }) {
     await clearEssayDraftsLazy();
     routeScreenView.clearNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
-    if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY, DIAGNOSTIC_KEY]) localStorage.removeItem(key);
+    if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY, DIAGNOSTIC_KEY, BROKEN_ROUTE_KEY]) localStorage.removeItem(key);
     if (reset !== 'first') {
       location.reload();
       return 'reload';
@@ -959,7 +1001,7 @@ function refresh(profile = readProfile(), { background = false } = {}) {
   currentProfile = profile;
   const hours = profileForm ? Number(form.elements.hoursPerWeek.value) : routeState.hoursPerWeek;
   if (hours!==routeState.hoursPerWeek) { routeState=setStudyHours(routeState,hours);persistRoute(); }
-  saveProfile(profile, store);
+  noteSaved('profile', saveProfile(profile, store));
   profileBox?.update(profile);
   // Краткая сводка каталога тоже проверяет все программы. На Неделе она
   // невидима; пересчитаем, когда откроют каталог или встроенные сроки Плана.
@@ -1172,6 +1214,18 @@ window.addEventListener('focus', checkAccount);
 window.addEventListener('pageshow', (event) => { if (event.persisted) checkAccount(); });
 window.addEventListener('online', () => account.start());
 window.addEventListener('storage', ({ key, storageArea }) => { if (storageArea === localStorage) account.changed(key); });
+// Прошлая версия записи не прочиталась целиком (js/route/route-state-core.js).
+const brokenRoute = localStorage.getItem(BROKEN_ROUTE_KEY);
+if (brokenRoute) {
+  const box = noteBox('Часть прежних записей плана не прочиталась. Цели и остальное на месте, а исходный текст сохранён отдельно.', 'Скачать исходный текст',
+    () => saveFile(brokenRoute, 'nerio-route-old.json', 'Файл сохранён.'));
+  const hide = document.createElement('button');
+  hide.type = 'button';
+  hide.className = 'link-button';
+  hide.textContent = 'Удалить его';
+  hide.addEventListener('click', () => { localStorage.removeItem(BROKEN_ROUTE_KEY); box.remove(); });
+  box.append(' ', hide);
+}
 if ('serviceWorker' in navigator) {
   const install = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
   if(document.readyState === 'complete') install();

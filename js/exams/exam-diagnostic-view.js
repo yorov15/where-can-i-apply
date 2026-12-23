@@ -3,6 +3,7 @@ import { DIAGNOSTIC_KEY } from '../lib/config.js';
 import { DIAGNOSTIC_TESTS, DIAGNOSTIC_FORMATS, READINESS, diagnosticLabel, diagnosticScore,
   diagnosticFocuses, diagnosticSource, normalizeDiagnostic, planExamCourse, DIAGNOSTIC_LEVELS, courseScale } from './exam-diagnostic.js';
 import { weeklyExamCourse, comparisonOf, nextCourseStep } from './exam-course-v2.js';
+import { localStorage } from '../lib/storage.js';
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);

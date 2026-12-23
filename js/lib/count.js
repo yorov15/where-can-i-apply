@@ -6,6 +6,8 @@
 // Каждый шаг считаем один раз на устройство: тогда число в отчёте — это
 // число людей, а не нажатий. Отметка «уже посчитан» лежит здесь же, в
 // localStorage, и личного в ней ничего нет.
+import { localStorage } from './storage.js';
+
 export const COUNT_KEY = 'nerio-counted';
 export const COUNTED_STEPS = ['check-done', 'plan-added', 'link-shared', 'mentor-asked', 'mentor-step', 'nero-chat', 'returned-7d'];
 // День первой проверки (только дата, без времени) — чтобы понять, вернулся ли
@@ -22,7 +24,7 @@ function everyCounter() {
   return (kind, data) => { vercel?.(kind, data); second(data.path); };
 }
 
-export function countStep(name, { storage = globalThis.localStorage, send = everyCounter(), today = '' } = {}) {
+export function countStep(name, { storage = localStorage, send = everyCounter(), today = '' } = {}) {
   if (!COUNTED_STEPS.includes(name) || typeof send !== 'function') return false;
   try {
     const done = new Set(JSON.parse(storage.getItem(COUNT_KEY) ?? '[]'));
@@ -41,7 +43,7 @@ export function countStep(name, { storage = globalThis.localStorage, send = ever
 // «Вернулся»: сайт открыт через 7+ дней после первой проверки. Один раз на
 // устройство. Кто прошёл проверку до появления этого счёта, у того дня нет:
 // берём за начало сегодняшний день, и неделя отсчитывается от него.
-export function countReturn({ storage = globalThis.localStorage, send = everyCounter(), today } = {}) {
+export function countReturn({ storage = localStorage, send = everyCounter(), today } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today ?? '')) return false;
   try {
     const done = new Set(JSON.parse(storage.getItem(COUNT_KEY) ?? '[]'));

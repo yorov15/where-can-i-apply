@@ -4,6 +4,7 @@ import {
   activityConfigKey, activityDestination, readActivityPath, writeActivityPath, planActivity, competitionNotes,
 } from './activity-path.js';
 import { formatDue, plural } from '../lib/format.js';
+import { localStorage } from '../lib/storage.js';
 
 function sourceLink(id) {
   const source=ACTIVITY_SOURCES[id];

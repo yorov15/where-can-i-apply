@@ -20,6 +20,8 @@ export const MAX_DISMISSED = 1000;
 export const MAX_BALANCE_HIDDEN = 50;
 export const PLAN_KEY = 'eligibility-plan';
 const DONE_KEY = 'eligibility-plan-done';
+// Исходный текст маршрута, который эта версия не смогла прочитать целиком.
+export const BROKEN_ROUTE_KEY = 'eligibility-route-broken';
 export const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 export const safeKey = key => typeof key === 'string' && key.length > 0 && key.length <= 200
   && !['__proto__', 'constructor', 'prototype'].includes(key);
@@ -149,9 +151,38 @@ export function normalize(value) {
 
 export const copy = state => normalize(state) ?? empty();
 
+// Разделы, из-за которых normalize отклоняет маршрут целиком. Для файла и
+// аккаунта это верно, а в своём браузере один нечитаемый раздел не должен
+// уносить цели, отметки и остальные записи.
+const SECTIONS = ['applicationNotes', 'applications', 'portfolio', 'spotlight'];
+function salvage(value) {
+  const next = normalize(value);
+  if (next || !object(value)) return next;
+  const rest = { ...value, version: 2, goals: list(value.goals), done: object(value.done) ? value.done : {} };
+  for (const key of SECTIONS) if (!normalize({ version: 2, goals: [], done: {}, ...(Object.hasOwn(rest, key) ? { [key]: rest[key] } : {}) })) delete rest[key];
+  return normalize(rest);
+}
+
+export function parseRoute(text) {
+  try { return normalize(JSON.parse(text)); } catch { return null; }
+}
+
+// До первой записи: исходный текст откладываем, на его место кладём копию из
+// аккаунта (base) или то, что удалось прочитать. true — часть не прочиталась.
+export function rescueRoute(storage, base = null) {
+  try {
+    const text = storage.getItem(ROUTE_STATE_KEY);
+    if (text === null || parseRoute(text)) return false;
+    storage.setItem(BROKEN_ROUTE_KEY, text);
+    const next = normalize(base) ?? salvage(read(storage, ROUTE_STATE_KEY));
+    if (next) storage.setItem(ROUTE_STATE_KEY, JSON.stringify(next));
+    return true;
+  } catch { return false; }
+}
+
 export function loadRouteState(storage) {
   const raw = read(storage, ROUTE_STATE_KEY);
-  const next = normalize(raw) ?? empty();
+  const next = salvage(raw) ?? empty();
   if (raw?.version !== 2) {
     next.goals = list([...next.goals, ...list(read(storage, PLAN_KEY))]);
     for (const id of list(read(storage, DONE_KEY))) next.done[id] = null;
@@ -191,8 +222,7 @@ export function isStepDone(state, step) {
 export function exportState(state) { return JSON.stringify(copy(state)); }
 
 export function importState(text) {
-  if (typeof text !== 'string' || text.length > 500_000) return null;
-  try { return normalize(JSON.parse(text)); } catch { return null; }
+  return typeof text === 'string' && text.length <= 500_000 ? parseRoute(text) : null;
 }
 export function isDone(state, stepId) {
   return Array.isArray(state?.done) ? state.done.includes(stepId) : object(state?.done) && Object.hasOwn(state.done, stepId);
