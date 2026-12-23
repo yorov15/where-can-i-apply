@@ -55,6 +55,18 @@
       "field": "citizenship",
       "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
       "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    {
+      "ru": "Если программа требует китайский, общий минимум — TOCFL A2. Сверь отдельные требования своего факультета.",
+      "kind": "must",
+      "field": "language",
+      "evidence": "level A2 (or higher) of Test of Chinese as a Foreign Language (TOCFL)"
+    },
+    {
+      "ru": "Для программ с требованием английского общий минимум — CEFR B1. Список сертификатов проверь у своего факультета.",
+      "kind": "must",
+      "field": "language",
+      "evidence": "level CEFR Level B1 or higher."
     }
   ],
   "deadline": {
@@ -72,10 +84,10 @@
     }
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1",
-    "age": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1",
-    "gpa": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1",
-    "language": "sha256:89bcd3259008771db1be2042d0da25dd101c332a587ff6a97c8ff653bd5bddc1"
+    "schoolCountry": "sha256:4c7201f027c9020b02388617991df7c316503e8e39af0a6431c70ce9528c7504",
+    "age": "sha256:4c7201f027c9020b02388617991df7c316503e8e39af0a6431c70ce9528c7504",
+    "gpa": "sha256:4c7201f027c9020b02388617991df7c316503e8e39af0a6431c70ce9528c7504",
+    "language": "sha256:4c7201f027c9020b02388617991df7c316503e8e39af0a6431c70ce9528c7504"
   },
   "source": {
     "approvedBy": "assistant",
@@ -96,9 +108,13 @@
       {
         "url": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20484&lan=E",
         "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
+      },
+      {
+        "url": "https://enroll.nuu.edu.tw/p/412-1065-735.php?Lang=zh-tw",
+        "contentHash": "sha256:b76e6b76f4656a6119a7516c1ab51659de43538455f6f05f3336f2570b69b95f"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

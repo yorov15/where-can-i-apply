@@ -50,13 +50,22 @@
       "ru": "Нужна справка о твоих результатах на национальном или международном уровне за последние три года.",
       "evidence": "athletic performance at the national or international level within the past three years",
       "field": null
+    },
+    {
+      "ru": "Подай онлайн до 31 декабря 2026. Система принимает заявки только с 08:30 до 17:00 по Таиланду.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Applications will be accepted exclusively through the online system and during office hours only (08:30 - 17:00)"
     }
   ],
   "deadline": {
     "opens": "2026-11-02",
     "closes": "2026-12-31",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2026-12-31T17:00:00+07:00",
+    "closesEvidence": "Applications will be accepted exclusively through the online system and during office hours only (08:30 - 17:00)",
+    "closesSource": "https://www.bu.ac.th/en/scholarship/104"
   },
   "applyUrl": "https://www.bu.ac.th/en/scholarship/104",
   "coversInstitutions": {
@@ -74,7 +83,7 @@
         "contentHash": "sha256:276a23590b872d72ffd77cfe52f52e39491804a10f3504e588d606481c05098c"
       }
     ],
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

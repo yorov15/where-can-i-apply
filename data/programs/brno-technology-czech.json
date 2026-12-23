@@ -77,6 +77,18 @@
       "ru": "Ищи Základy strojního inženýrství: это очный трёхлетний бакалавриат на чешском.",
       "evidence": "Study language: CZ Study programme code: B0715A270016 Typ programu: bachelor study programme",
       "field": null
+    },
+    {
+      "ru": "Для бакалавриата механического факультета первый тур 1 ноября 2026 – 31 марта 2027, второй 14 июня – 15 августа 2027. В английском описании второго тура указан предыдущий год, сверяйся с датами в приказе факультета.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "od 14. 6. 2027 do 15. 8. 2027 pro druhé kolo přijímacího řízení."
+    },
+    {
+      "ru": "Для чешского бакалавриата факультет требует подтверждение чешского от B2. Условия вступительных испытаний и исключений сверяй по выбранному направлению в приказе.",
+      "kind": "must",
+      "field": null,
+      "evidence": "znalosti úrovně B2 dle Společného evropského referenčního rámce"
     }
   ],
   "deadline": {
@@ -111,9 +123,13 @@
       {
         "url": "https://studyin.gov.cz/plan-your-studies/czech-education-system",
         "contentHash": "sha256:10eb27dcf8027075797d09cfcb97365b9c3891a2b37929f696197e9f27e4e237"
+      },
+      {
+        "url": "https://www.fsi.vut.cz/etc/soubor/z/77061",
+        "contentHash": "sha256:34a0f75e8e82a6bceaeb20334d5a539579cb8fea8461a66a8b39f5050f56d154"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -121,8 +137,8 @@
     "engineering"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:f409e204803409fa12c738b63c6dc7022647db46a0701e0f0f98a26194316947",
-    "age": "sha256:f409e204803409fa12c738b63c6dc7022647db46a0701e0f0f98a26194316947",
-    "gpa": "sha256:f409e204803409fa12c738b63c6dc7022647db46a0701e0f0f98a26194316947"
+    "schoolCountry": "sha256:a33193acf02fcb88064a30c0ee305f2ecb33104801d8e293c986d676c0b7ad3c",
+    "age": "sha256:a33193acf02fcb88064a30c0ee305f2ecb33104801d8e293c986d676c0b7ad3c",
+    "gpa": "sha256:a33193acf02fcb88064a30c0ee305f2ecb33104801d8e293c986d676c0b7ad3c"
   }
 }

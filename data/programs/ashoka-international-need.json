@@ -44,14 +44,20 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Сначала подай на набор 2027, потом заполни форму финансовой помощи после получения оффера. У конкретных раундов разные сроки, проверь их перед отправкой.",
-      "evidence": "Application for Need-based Scholarships open for students with offers of admission"
+      "ru": "Для поступления в 2027 году: второй раунд до 20 января, третий до 14 апреля, четвёртый предварительно до 23 мая. Для зарубежных абитуриентов вуз советует первые два раунда. Документы на помощь по нуждаемости подают отдельно после оффера.",
+      "evidence": "20th January 2027 14th April 2027 23rd May 2027"
     },
     {
       "kind": "note",
       "field": null,
       "ru": "Размер помощи рассчитан на весь бакалавриат. При изменении семейного дохода возможен пересмотр.",
       "evidence": "applicable for the entire duration of your undergraduate programme at Ashoka University."
+    },
+    {
+      "ru": "Заявка бесплатна. Обязательны эссе на месте и выбранная оценка AAA или AMC. При попадании в короткий список — собеседование.",
+      "kind": "money",
+      "field": null,
+      "evidence": "On-the-Spot Essay (Mandatory) No application fee!"
     }
   ],
   "deadline": {
@@ -75,10 +81,10 @@
     "cs"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f",
-    "schoolYears": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f",
-    "gpa": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f",
-    "language": "sha256:0572ffd54d3f78d623064d9a40dc5823741f8bed51e437ee077cc82f1e38c79f"
+    "schoolCountry": "sha256:30a862fe213a6539e8607c8d7370e2433dfa03745258e711d03ef2d31d536c87",
+    "schoolYears": "sha256:30a862fe213a6539e8607c8d7370e2433dfa03745258e711d03ef2d31d536c87",
+    "gpa": "sha256:30a862fe213a6539e8607c8d7370e2433dfa03745258e711d03ef2d31d536c87",
+    "language": "sha256:30a862fe213a6539e8607c8d7370e2433dfa03745258e711d03ef2d31d536c87"
   },
   "source": {
     "approvedBy": "assistant",
@@ -86,7 +92,7 @@
     "pages": [
       {
         "url": "https://application.ashoka.edu.in/ug/",
-        "contentHash": "sha256:e3d1e51bec6962dd5766a18fc247008c7c8fcb00045d3a4266b268dfa0a34911"
+        "contentHash": "sha256:dc0d6d72b115d81d7e70988de4f55fbb9326192ce3fbf04f7b8e7f141df251c0"
       },
       {
         "url": "https://www.ashoka.edu.in/undergraduate-international-students-financial-aid/",
@@ -99,9 +105,13 @@
       {
         "url": "https://www.ashoka.edu.in/undergraduate-international-admissions-process-key-policies/",
         "contentHash": "sha256:5d2ceb9d0ad812e4d0423f40fb3325d475505511e8f7cdb16c629b9f9f61a28e"
+      },
+      {
+        "url": "https://www.ashoka.edu.in/undergraduate-international-students-admissions-timeline/",
+        "contentHash": "sha256:38d687a7cb3b22c78f95f4ac9e904b9adf04e8dffcb9d37423e18f5ec696d298"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

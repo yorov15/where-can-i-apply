@@ -65,6 +65,18 @@
       "ru": "Приложи сертификат из отдельного списка для Studienkolleg: например Goethe B2, telc Deutsch B2 или TestDaF 4 × TDN 3. Не путай с языковым минимумом прямого поступления.",
       "evidence": "telc Deutsch B2 Goethe certificate B2 (adults or young learners) TestDaF (4 x TDN 3)",
       "field": null
+    },
+    {
+      "ru": "Studienkolleg Mittelhessen: на зимний семестр 1 марта–15 апреля, на летний 1 сентября–15 октября. Это сроки подготовки, не обычного бакалавриата JLU.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Summer semester: 01st September - 15th October Winter semester: 01st March - 15th April"
+    },
+    {
+      "ru": "При подаче через uni-assist надо оплатить обработку документов. Университет не публикует размер на этой странице.",
+      "kind": "money",
+      "field": null,
+      "evidence": "only be processed after you have transferred the administrative fee"
     }
   ],
   "deadline": {
@@ -99,9 +111,13 @@
       {
         "url": "https://www.uni-marburg.de/en/studienkolleg/spezialisation-modules/entrance-test-and-application/application-process",
         "contentHash": "sha256:cd41d11df151960e387e2c0acd0640355e115ffe84636e53bd7908115b91252a"
+      },
+      {
+        "url": "https://www.uni-giessen.de/en/international-pages/study/application/ug/uni-assist/",
+        "contentHash": "sha256:c7e2037daa3fb4c451265a0ce60428a626d27e9327cd22a02728d54ee8521404"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -109,8 +125,8 @@
     "any"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:31f85e1b607e6ae13589359ecf8430b00ed4068329aaa93b15eae90f999616b4",
-    "age": "sha256:31f85e1b607e6ae13589359ecf8430b00ed4068329aaa93b15eae90f999616b4",
-    "gpa": "sha256:31f85e1b607e6ae13589359ecf8430b00ed4068329aaa93b15eae90f999616b4"
+    "schoolCountry": "sha256:497c326506fc2a8100a31d69d0ee06ac772422a99d5ce4293c8cbd755c637f57",
+    "age": "sha256:497c326506fc2a8100a31d69d0ee06ac772422a99d5ce4293c8cbd755c637f57",
+    "gpa": "sha256:497c326506fc2a8100a31d69d0ee06ac772422a99d5ce4293c8cbd755c637f57"
   }
 }

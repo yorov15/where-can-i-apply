@@ -11,7 +11,8 @@ import { formatDate, formatDue, daysBetween, nextIntakeLine, displayTitle } from
 import { deadlineSchedule, deadlineState, programDeadlineInstant } from '../lib/deadline.js';
 import { money } from '../catalog/cost.js';
 import { documentCourseStep, serviceTiming } from '../application/document-course.js';
-import { hasActionTitle, isTask, needsTaskForGoal } from '../lib/goal-status.js';
+import { isSent, statusOf, hasActionTitle, isTask, needsTaskForGoal } from '../lib/goal-status.js';
+import { preparationCycle } from './week-priority.js';
 
 export { isTask } from '../lib/goal-status.js';
 import { isDone } from './route-state-core.js';
@@ -510,7 +511,11 @@ export function buildRoute({
         && verdict.reasons.some((reason) => reason.field === 'language'))
       .map((condition) => condition.ru),
   };
-  const steps = buildSteps(context);
+  const graduationBlocked = verdict.reasons.some(reason => reason.field === 'graduationYear'
+    && reason.status === 'fail' && reason.code === 'graduationYear.after-cycle');
+  const prepOnly = !isSent(statusOf(state, program.id).status)
+    && preparationCycle({ profile, program, deadline:goal.deadline, today, conditions, graduationBlocked });
+  const steps = buildSteps(context).map(step => prepOnly ? { ...step, referenceOnly:true } : step);
   return {
     id: program.id,
     prepared: Boolean(prepared),

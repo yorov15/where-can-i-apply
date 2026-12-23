@@ -52,6 +52,18 @@
       "field": null,
       "ru": "Для заявки приготовь аттестат или выписку, эссе и рекомендацию; собеседование по приглашению.",
       "evidence": "High school diploma or transcript English proficiency test CV and portfolio Interview (by invitation)"
+    },
+    {
+      "ru": "Для поступления Fall 2027: приоритетный 15 января; Early Admission 15 марта, Regular 15 мая. 15 января безопасный приоритет для рассмотрения на конкурентный Distinguished, не подменять им общий последний день приёма.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Application Deadlines for Fall '27 Priority Admission January 15 Early Admission March 15 Regular Admission May 15"
+    },
+    {
+      "ru": "Бакалаврская заявка бесплатна. Для английского, например, IELTS 6.5 или TOEFL iBT по шкале 2026 от 4.0; допустимы и другие методы на официальной странице.",
+      "kind": "money",
+      "field": null,
+      "evidence": "There is no application fee for bachelor's degree applications"
     }
   ],
   "deadline": {
@@ -78,18 +90,26 @@
       {
         "url": "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/full-scholarships-available/",
         "contentHash": "sha256:a612fbe80c5815c4823cf731afa48a6bf6c6794647743c9d25e0db287ea8dd72"
+      },
+      {
+        "url": "https://www.aubg.edu/admissions/bachelors/",
+        "contentHash": "sha256:16245b9af8dae0d75c706790b806eefb0a9cd6327c170133d841edf37d9cde89"
+      },
+      {
+        "url": "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
+        "contentHash": "sha256:30ffe429caff784c43b7b17131f2911a0250b70c4a6ad8d3293c4fab7d58ca1c"
       }
     ],
     "approvedBy": "assistant",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:1616edd2bb27129c99e0c103397fd85cae1ae6a0ff1fc4479274694bee609f1e",
-    "schoolYears": "sha256:1616edd2bb27129c99e0c103397fd85cae1ae6a0ff1fc4479274694bee609f1e",
-    "age": "sha256:1616edd2bb27129c99e0c103397fd85cae1ae6a0ff1fc4479274694bee609f1e",
-    "gpa": "sha256:1616edd2bb27129c99e0c103397fd85cae1ae6a0ff1fc4479274694bee609f1e",
-    "language": "sha256:1616edd2bb27129c99e0c103397fd85cae1ae6a0ff1fc4479274694bee609f1e"
+    "schoolCountry": "sha256:74aee7927950d0acbbf254ebad68287baba0ba8c464cfeb61791362dabac869f",
+    "schoolYears": "sha256:74aee7927950d0acbbf254ebad68287baba0ba8c464cfeb61791362dabac869f",
+    "age": "sha256:74aee7927950d0acbbf254ebad68287baba0ba8c464cfeb61791362dabac869f",
+    "gpa": "sha256:74aee7927950d0acbbf254ebad68287baba0ba8c464cfeb61791362dabac869f",
+    "language": "sha256:74aee7927950d0acbbf254ebad68287baba0ba8c464cfeb61791362dabac869f"
   },
   "status": "published"
 }

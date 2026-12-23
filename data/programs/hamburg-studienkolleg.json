@@ -65,6 +65,30 @@
       "ru": "Обычное окно подачи в колледж: 1 января – 1 марта на зимний семестр и 1 июля – 1 сентября на летний. Отдельно соблюдай срок для бакалавриата после FSP.",
       "evidence": "vom 1. Januar bis zum 1. März für das Wintersemester",
       "field": null
+    },
+    {
+      "ru": "Первый выбор Fachkurs: с 1 января по 1 марта для старта в августе, с 1 июля по 1 сентября для старта в январе. Для повторной подачи и внешнего экзамена сроки другие.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "vom 1. Juli bis zum 1. September für das folgende Sommersemester (Beginn im Januar) und vom 1. Januar bis zum 1. März für das Wintersemester (Beginn im August)."
+    },
+    {
+      "ru": "Для Fachkurs нужен немецкий B2 или выше. Вступительного экзамена нет: учитывают немецкий и школьные оценки.",
+      "kind": "must",
+      "field": null,
+      "evidence": "Bei uns brauchen Sie keine Aufnahmeprüfung zu machen. Die Plätze werden nach Deutschkenntnissen und Heimatnoten"
+    },
+    {
+      "ru": "Учёба на курсах бесплатна, но при зачислении в Университет Гамбурга вносят семестровый взнос. Сейчас колледж указывает около €400 за семестр.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Die Teilnahme an den Kursen des Studienkollegs ist kostenfrei."
+    },
+    {
+      "ru": "Сначала подай на Fachkurs, затем при получении допуска отдельно зачислись через портал Университета Гамбурга.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Letter of Acceptance from Studienkolleg Hamburg"
     }
   ],
   "deadline": {
@@ -95,9 +119,17 @@
       {
         "url": "https://studienkolleg-hamburg.de/bewerbung/uebersicht-termine/",
         "contentHash": "sha256:98571ad0d764ab68b61c52900185340923756610c1e2f746da286f94f18563ac"
+      },
+      {
+        "url": "https://studienkolleg-hamburg.de/bewerbung/fachkurs/bewerbungsablauf/",
+        "contentHash": "sha256:6ccbedbd9e0d70dd87e073157dbbb0ed832763cdd0becce8b2167d7938ac7925"
+      },
+      {
+        "url": "https://studienkolleg-hamburg.de/informationen/faq/finanzierung/",
+        "contentHash": "sha256:486257f48e63a4cbee64af367888c173729d8677821e0274072c0cb75034db00"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -105,8 +137,8 @@
     "any"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:a9de8f2d41ceb24c3cbf84e960a443b4fa829760ada6db25afc8a82509ffbfe9",
-    "age": "sha256:a9de8f2d41ceb24c3cbf84e960a443b4fa829760ada6db25afc8a82509ffbfe9",
-    "gpa": "sha256:a9de8f2d41ceb24c3cbf84e960a443b4fa829760ada6db25afc8a82509ffbfe9"
+    "schoolCountry": "sha256:f94e387da4e46af2aefb574b80bf54368232b8f630c8436df28f06af6ac61a21",
+    "age": "sha256:f94e387da4e46af2aefb574b80bf54368232b8f630c8436df28f06af6ac61a21",
+    "gpa": "sha256:f94e387da4e46af2aefb574b80bf54368232b8f630c8436df28f06af6ac61a21"
   }
 }

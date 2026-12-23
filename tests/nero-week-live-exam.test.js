@@ -20,7 +20,8 @@ test('команда --dry-run проверяет 50 профилей, не чи
   assert.equal(entry.status, 0);
   const { inputSha256, ...report } = JSON.parse(entry.stdout);
   assert.match(inputSha256, /^[a-f0-9]{64}$/);
-  assert.deepEqual(report, { mode: 'dry-run', profiles: 50, withAction: 45, requests: 0 });
+  // Подготовка к своему набору даёт ещё одной анкете конкретное действие.
+  assert.deepEqual(report, { mode: 'dry-run', profiles: 50, withAction: 46, requests: 0 });
   const unreadable = new Proxy({}, { get() { assert.fail('не читать переменные с ключами'); } });
   assert.equal(await runCli(['--dry-run'], { siteEnv: unreadable, write: () => {}, fetchImpl: () => assert.fail('без сети') }), 0);
   const wrong = spawnSync(process.execPath, [fileURLToPath(cli), '--live', '--url', 'https://t.example/private-secret'], { encoding: 'utf8' });
@@ -66,9 +67,9 @@ test('протокол сайта: Go и OpenRouter не получают чуж
     assert.equal(run.passed, true);
     assert.equal(run.requests, 50);
     assert.equal(run.accepted, 50);
-    assert.deepEqual(run.counts, { accepted: 45, abstained: 5 });
+    assert.deepEqual(run.counts, { accepted: 46, abstained: 4 });
     assert.equal(run.length.model.n, 50);
-    assert.equal(run.length.shown.n, 45);
+    assert.equal(run.length.shown.n, 46);
     assert.doesNotMatch(JSON.stringify(run), /fake-not-a-key|reason|detail/);
   }
 });

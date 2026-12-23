@@ -52,6 +52,12 @@
       "field": null,
       "ru": "Для осени 2027 ранний срок 1 февраля, обычный 1 июня. Приоритет для более высоких выплат отдают полным ранним заявкам.",
       "evidence": "Early Admission : February 1, 2027 Regular Admission : June 1, 2027"
+    },
+    {
+      "ru": "В заявке на поступление отметь «Yes» в вопросе о стипендии. Затем заполни заявку на помощь и финансовую анкету в Banner. Если не выбрать «Yes» сразу, в наборе весны и осени 2027 второй попытки не будет.",
+      "field": null,
+      "kind": "must",
+      "evidence": "If you do not select \"Yes\", you will not be considered for any scholarship and will not have another opportunity to apply for scholarships for Spring 2027/Fall 2027."
     }
   ],
   "deadline": {
@@ -78,18 +84,22 @@
       {
         "url": "https://www.aucegypt.edu/top-university",
         "contentHash": "sha256:237e6835824d8b187e97fe0873c3c9e176f98d9509f5a39de087ee63b044efe3"
+      },
+      {
+        "url": "https://www.aucegypt.edu/admissions/scholarships/how-to-apply",
+        "contentHash": "sha256:9738c5b475c20bb88918ffd63fe4661e134c2315d1653ca4b171e2f673730605"
       }
     ],
     "approvedBy": "assistant",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:0f37c7864db96406960a5b5597a7b1b32a1143853071170b47cb3af081320431",
-    "schoolYears": "sha256:0f37c7864db96406960a5b5597a7b1b32a1143853071170b47cb3af081320431",
-    "age": "sha256:0f37c7864db96406960a5b5597a7b1b32a1143853071170b47cb3af081320431",
-    "gpa": "sha256:0f37c7864db96406960a5b5597a7b1b32a1143853071170b47cb3af081320431",
-    "language": "sha256:0f37c7864db96406960a5b5597a7b1b32a1143853071170b47cb3af081320431"
+    "schoolCountry": "sha256:2684e43ecb5a46b436a1da5c29435b4d8d66c953645a337280f57e6ec9b58750",
+    "schoolYears": "sha256:2684e43ecb5a46b436a1da5c29435b4d8d66c953645a337280f57e6ec9b58750",
+    "age": "sha256:2684e43ecb5a46b436a1da5c29435b4d8d66c953645a337280f57e6ec9b58750",
+    "gpa": "sha256:2684e43ecb5a46b436a1da5c29435b4d8d66c953645a337280f57e6ec9b58750",
+    "language": "sha256:2684e43ecb5a46b436a1da5c29435b4d8d66c953645a337280f57e6ec9b58750"
   },
   "status": "published"
 }
