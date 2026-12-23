@@ -11,7 +11,7 @@ export const EXPLAIN_URL = `${AI_ORIGIN}/api/explain`;
 // Наш счётчик посещений Counterscale на Cloudflare. Пустая строка — выключен:
 // ни одного запроса. Включая: адрес воркера без косой черты в конце, он же в
 // connect-src в index.html и абзац в privacy.html (проверяет tests/beacon.test.js).
-export const COUNTERSCALE_URL = '';
+export const COUNTERSCALE_URL = 'https://nerio.study/stat';
 export const COUNTERSCALE_SITE = 'nerio';
 
 // Наставник на Главной (режим mentor-week той же функции). Включать только
