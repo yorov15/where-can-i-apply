@@ -19,7 +19,7 @@ import { forgetConditions } from './data.js';
 export function createRouteScreen({
   state,
   todayScreen, routeScreen, todayBody, routeBody, form, store, account, plan,
-  loadGlossary, readProfile, applyProfile, signedBefore, awaiting, parkTip, placeTip, screenStatus, activeBody,
+  loadGlossary, readProfile, applyProfile, signedBefore, awaiting, screenStatus, activeBody,
   knownGoals, routeKey, programById, goalChangeSource, examForStep, stepProgramsOf,
   rememberHome, persistRoute, persistPortfolio, persistWork, persistApplication,
   rebuildRoute, refreshRoute, refresh, loadRouteData, downloadRoute,
@@ -33,6 +33,13 @@ export function createRouteScreen({
     if (fullPlanView) fullPlanView.clearPortfolioDrafts();
     else clearPortfolioForm();
     fullPlanView?.clearApplicationDrafts();
+  }
+
+  // Форма результата может лежать под «Подробнее»: раскрываем и родителей.
+  function openOutcome(taskId) {
+    const box = activeBody().querySelector(`[data-task-outcome="${CSS.escape(taskId)}"]`);
+    for (let node = box; node; node = node.parentElement?.closest('details')) node.open = true;
+    return box;
   }
 
   function clearNotesDrafts() {
@@ -87,7 +94,6 @@ export function createRouteScreen({
     if(location.hash.startsWith('#today/work/')){try{todayFocus=decodeURIComponent(location.hash.slice('#today/work/'.length))||null;}catch{ /* повреждённая ссылка возвращает общий план */ }}
     // Вопрос к Nero на вкладке Nero: фоновая перерисовка не должна выбивать курсор из поля.
     const typing=document.activeElement?.matches?.('#route-body [data-nero-chat] textarea')?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
-    parkTip();
     const profile = readProfile();
     const stepMentor = fullPlanView?.stepMentor;
     const homeView = (todayScreen.hidden ? fullPlanView.render : renderHome)(todayScreen.hidden ? routeBody : todayBody, {
@@ -234,14 +240,14 @@ export function createRouteScreen({
               render();
               const learning=activeBody().querySelector(`[data-learning-task="${CSS.escape(taskId)}"]`);
               if(learning){learning.querySelector('button')?.focus();return;}
-              const box=activeBody().querySelector(`[data-task-outcome="${CSS.escape(taskId)}"]`);
-              if(box){box.open=true;box.querySelector('[role="status"]').textContent='Сначала запиши и сохрани результат этого шага.';box.querySelector('textarea')?.focus();}
+              const box=openOutcome(taskId);
+              if(box){box.querySelector('[role="status"]').textContent='Сначала запиши и сохрани результат этого шага.';box.querySelector('textarea')?.focus();}
               return;
             }
             const response=persistPortfolio(next,'Шаг обновлён.');
             if(!response.ok){
-              const box=activeBody().querySelector(`[data-task-outcome="${CSS.escape(taskId)}"]`);
-              if(box){box.open=true;box.querySelector('[role="status"]').textContent=response.message;}
+              const box=openOutcome(taskId);
+              if(box){box.querySelector('[role="status"]').textContent=response.message;}
               return;
             }
           }
@@ -256,7 +262,9 @@ export function createRouteScreen({
               scoped ? { ...step, taskProgramIds: scoped } : step);
           }
           persistRoute();rebuildRoute();render();
-          activeBody().querySelector(`[data-week-task="${CSS.escape(taskId)}"] input`)?.focus();
+          // Сделанное дело уходит под раскрытие: тогда ведём к следующему.
+          const row=activeBody().querySelector(`[data-week-task="${CSS.escape(taskId)}"] input`);
+          (row?.checkVisibility()?row:activeBody().querySelector('.today-now h3'))?.focus({preventScroll:true});
         },
         async onMentorAsk(week,dates) {
           if(mentorAsk.busy)return;
@@ -471,7 +479,6 @@ export function createRouteScreen({
     }
     if(typing){const input=routeBody.querySelector('[data-nero-chat] textarea');if(input){input.focus({preventScroll:true});input.setSelectionRange(...typing);}}
     // В «Моём пути» — только строки из данных маршрута, не тексты самого ученика.
-    placeTip();
     if (todayScreen.hidden) fullPlanView.annotateTerms(routeBody, '.route-step, .route-detail, .route-warn');
     if(state.applicationFocus&&!state.routeLoading&&!routeScreen.hidden){
       const goal=routeBody.querySelector(`[data-application-goal="${CSS.escape(state.applicationFocus)}"]`);

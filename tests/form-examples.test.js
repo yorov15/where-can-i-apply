@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { graduationExample, gpaExample } from '../js/profile/form.js';
-import { tipFor, tipText, readSeen, markSeen, TIPS } from '../js/shell/screen-tips.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -25,31 +24,4 @@ test('every wizard step shows an example outside the field', () => {
     const tag = html.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0];
     assert.doesNotMatch(tag, /placeholder="\d/, `${name}: число внутри поля похоже на ответ`);
   }
-});
-
-test('tips appear once and only where needed', () => {
-  const seen = new Set();
-  assert.equal(tipFor('answer', { hasPlan: false, seen }), 'answer');
-  for (const hasPlan of [false, true]) assert.equal(tipFor('today', { hasPlan, seen }), null, 'Главная объясняет себя сама');
-  assert.equal(tipFor('route', { hasPlan: true, seen }), 'path');
-  assert.equal(tipFor('answer', { hasPlan: false, seen: new Set(['answer']) }), null);
-  assert.equal(Object.keys(TIPS).length, 3);
-  // На странах нет кнопок, о которых говорит подсказка программы, а «Я» — не план.
-  for (const hash of ['#countries', '#country/JP']) assert.equal(tipFor('program', { seen, hash }), null);
-  assert.equal(tipFor('program', { seen, hash: '#program/princeton' }), 'program');
-  assert.equal(tipFor('route', { hasPlan: true, seen, hash: '#route/files' }), null);
-});
-
-test('the catalogue tip promises matches on top only after the questionnaire', () => {
-  assert.match(tipText('answer', { hasAnswers: true }), /Сначала идут программы, которые подходят тебе по анкете/);
-  assert.doesNotMatch(tipText('answer', { hasAnswers: false }), /Сначала идут программы/);
-});
-
-test('seen tips survive broken storage', () => {
-  const data = {};
-  const storage = { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = v; } };
-  markSeen('answer', storage);
-  assert.deepEqual([...readSeen(storage)], ['answer']);
-  assert.deepEqual([...readSeen({ getItem: () => '{bad' })], []);
-  assert.doesNotThrow(() => markSeen('x', { getItem: () => null, setItem() { throw new Error('no'); } }));
 });

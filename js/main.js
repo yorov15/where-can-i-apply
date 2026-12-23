@@ -11,7 +11,6 @@ import { takeEarly, loadIndex, loadDetails, loadConditions, loadRuleNotes, loadR
 import { createRouteScreen } from './shell/route-screen-view.js';
 import { countStep, countReturn, addCounter, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
 import { createBeacon } from './lib/beacon.js';
-import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
 import { MENTOR_KEY } from './nero/mentor.js';
 import { PLAN_KEY, DONE_KEY } from './catalog/plan.js';
 import { loadRouteState, saveRouteState, setGoals, exportState, exportFile, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setStudyHours, toggleDismissed } from './route/route-state.js';
@@ -100,26 +99,6 @@ function paintFirstPath(name, changed) {
   if (step === 4) session.set(FIRST_PATH_KEY, null);
 }
 
-function updateTip(){
-  const tip=document.getElementById('screen-tip');
-  if(tip)renderTip(tip,tipFor(document.body.dataset.screen,{hasPlan:routeState.goals.length>0,seen:readSeen(),hash:location.hash}),owned().hasAnswers,(key)=>markSeen(key));
-  placeTip();
-}
-// Держим подсказку внутри Плана даже до его загрузки: при переносе
-// под этапы шапка и весь экран не должны прыгать.
-function parkTip() {
-  const tip = document.getElementById('screen-tip');
-  if (!tip) return;
-  if (routeScreen.hidden) {
-    if (routeScreen.contains(tip)) authScreen.after(tip);
-  } else if (tip.parentElement !== routeScreen) routeScreen.append(tip);
-}
-function placeTip() {
-  const tip = document.getElementById('screen-tip');
-  const slot = routeScreen.hidden ? null : routeBody.querySelector('.route-phases');
-  if (tip && slot) slot.after(tip);
-  else parkTip();
-}
 // Маршрут и Главная питаются одним состоянием; фокус после перерисовки
 // возвращаем на том экране, который сейчас открыт.
 const activeBody = () => (todayScreen.hidden ? routeBody : todayBody);
@@ -150,7 +129,6 @@ function showScreen(name) {
   programScreen.hidden = name !== 'program';
   routeScreen.hidden = name !== 'route';
   todayScreen.hidden = name !== 'today';
-  updateTip();
   document.getElementById('profile-box').hidden = name !== 'profile';
   document.getElementById('profile-intro').hidden = name !== 'profile';
   if (name === 'profile') {
@@ -846,7 +824,7 @@ const routeScreenView = createRouteScreen({
   todayScreen, routeScreen, todayBody, routeBody, form, store, account, plan,
   loadGlossary: () => import('./guide/glossary-view.js'),
   readProfile, applyProfile,
-  signedBefore, awaiting, parkTip, placeTip, screenStatus, activeBody,
+  signedBefore, awaiting, screenStatus, activeBody,
   knownGoals, routeKey, programById, goalChangeSource, examForStep, stepProgramsOf,
   rememberHome, persistRoute, persistPortfolio, persistWork, persistApplication,
   rebuildRoute, refreshRoute, refresh, loadRouteData, downloadRoute,
@@ -1049,7 +1027,7 @@ document.getElementById('clear-profile').addEventListener('click', () => {
     localStorage.removeItem(ROUTE_STATE_KEY);
     localStorage.removeItem(COUNT_KEY);
     localStorage.removeItem(COUNT_SINCE_KEY);
-    localStorage.removeItem(TIPS_KEY);
+    localStorage.removeItem('nerio-tips'); // Подсказок больше нет, след прежних версий чистим.
     localStorage.removeItem(MENTOR_KEY);
     localStorage.removeItem(STEP_KEY);
     localStorage.removeItem(HOME_KEY);
