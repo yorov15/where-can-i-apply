@@ -66,7 +66,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         current = page.locator('#today [data-current-week]')
         if page.locator('[data-week-more]').count():
             page.locator('[data-week-more]').click()
-        # Подробности строки строятся при первом раскрытии.
+        # Подробности строки строятся при первом раскрытии. Данные уже доехали:
+        # иначе перерисовка опередит событие toggle и строки снова закроются.
+        page.wait_for_load_state('networkidle')
         current.evaluate("node => node.querySelectorAll('details').forEach(box => { box.open = true; })")
         pending = current.locator('[data-week-task]').filter(has=page.locator('input.route-check:not(:checked):not(:disabled)'))
         expect(pending.first.locator('[data-week-why]')).to_be_attached()
