@@ -50,14 +50,14 @@
     },
     {
       "kind": "steps",
-      "ru": "Вуз объявил новый набор в июне 2027. Приложи заключение ENIC/NARIC к сроку подачи 1 июля, не откладывай признание аттестата.",
-      "evidence": "hinnang peab ülikoolini jõudma hiljemalt avalduste esitamise tähtajaks (1. juuli).",
+      "ru": "Подай заявку с 1 июня до 1 июля 2027, 15:00 по Эстонии (17:00 по Душанбе). Вуз должен получить заключение ENIC/NARIC к сроку подачи. Вуз может запросить его сам, но советует обратиться заранее: проверка может занять до 30 дней.",
+      "evidence": "Avaldust saad esitada 2027. aastal 1. juunist kuni 1. juulil kella 15-ni.",
       "field": null
     },
     {
       "kind": "note",
       "ru": "Программа открывает набор на 2027 год.",
-      "evidence": "Uus vastuvõtt algab 2027. aasta juunis",
+      "evidence": "Avaldust saad esitada 2027. aastal 1. juunist kuni 1. juulil kella 15-ni.",
       "field": null
     },
     {
@@ -80,10 +80,13 @@
     }
   ],
   "deadline": {
-    "opens": null,
+    "opens": "2027-06-01",
     "closes": "2027-07-01",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-07-01T15:00:00+03:00",
+    "closesEvidence": "Avaldust saad esitada 2027. aastal 1. juunist kuni 1. juulil kella 15-ni.",
+    "closesSource": "https://www.emu.ee/keskkonnakaitse"
   },
   "applyUrl": "https://www.emu.ee/keskkonnakaitse",
   "coversInstitutions": {
@@ -98,7 +101,7 @@
     "pages": [
       {
         "url": "https://www.emu.ee/keskkonnakaitse",
-        "contentHash": "sha256:b97bf0466fe8ef178590c88a7eee950421fc2dc106f917d16aed8e09980e0d44"
+        "contentHash": "sha256:843da9cd115a465423f48c51d055233326342435557952130edd572e06115556"
       },
       {
         "url": "https://www.emu.ee/kandideerimine-bakalaureuse-ehitusinseneri-loomaarsti-ja-rakenduskorgharidusoppesse",
@@ -110,12 +113,12 @@
       }
     ],
     "approvedBy": "assistant",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:b9f78e3fd27e9b820d296fcdbcc56b597e12b6d7a33b9df4ce92f08bea97f9de",
-    "age": "sha256:b9f78e3fd27e9b820d296fcdbcc56b597e12b6d7a33b9df4ce92f08bea97f9de",
-    "gpa": "sha256:b9f78e3fd27e9b820d296fcdbcc56b597e12b6d7a33b9df4ce92f08bea97f9de"
+    "schoolCountry": "sha256:e6575ab5d283ff5186dd11a6dce6932ac5afaa360bdcfb8a769a5b1459a57c46",
+    "age": "sha256:e6575ab5d283ff5186dd11a6dce6932ac5afaa360bdcfb8a769a5b1459a57c46",
+    "gpa": "sha256:e6575ab5d283ff5186dd11a6dce6932ac5afaa360bdcfb8a769a5b1459a57c46"
   }
 }

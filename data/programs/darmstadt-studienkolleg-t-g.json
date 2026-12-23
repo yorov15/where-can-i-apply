@@ -47,8 +47,8 @@
     },
     {
       "kind": "steps",
-      "ru": "Подайся напрямую на специальность в TU Darmstadt, не в Studienkolleg. На летний семестр вуз указывает 15 октября, на зимний 15 апреля.",
-      "evidence": "Closing dates for the TU Darmstadt are October 15 (for the summer semester) or April 15 (for the winter semester).",
+      "ru": "Подайся на специальность в TU Darmstadt, не напрямую в Studienkolleg. Через этот вуз заявки на подготовку принимают 15 марта–15 апреля на зиму и 15 сентября–15 октября на лето; у других вузов сроки отличаются.",
+      "evidence": "Winter semester 15.03. - 15.04. Summer semester 15.09. - 15.10.",
       "field": null
     },
     {
@@ -65,8 +65,8 @@
     },
     {
       "kind": "must",
-      "ru": "Сдай вступительный тест по немецкому. Для курса T дополнительно сдают математику.",
-      "evidence": "Applicants for T-course are required to take an additional test in mathematics, in addition to the German entrance examination.",
+      "ru": "Для вступительного экзамена нужен немецкий от B1. На T дополнительно сдают математику.",
+      "evidence": "Applicants for T-course are required to take an additional test in mathematics",
       "field": null
     }
   ],
@@ -102,9 +102,17 @@
       {
         "url": "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/gkurs_stk/aufnahmeverfahren_gkurs_stk/index.en.jsp",
         "contentHash": "sha256:2b3ef31d41365fe3be52c05fb1346827c138f5981f0d6e6e607d3d8cde9d9908"
+      },
+      {
+        "url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/studienkolleg/index.en.jsp",
+        "contentHash": "sha256:2d0601c7b826d81583b61d08ff095cdcaaa4d72855e898deca3ed725bcae383e"
+      },
+      {
+        "url": "https://www.stk.tu-darmstadt.de/schwerpunktkurse_stk/tkurs_stk/aufnahmeverfahren_tkurs_stk/index.en.jsp",
+        "contentHash": "sha256:e5322db071c562bc3985f7c9fbe186d5bd1c2a9a7788cccfec7d011ab4dc6dc0"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -115,9 +123,9 @@
     "humanities"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42",
-    "schoolYears": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42",
-    "age": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42",
-    "gpa": "sha256:4849b158acd62f4ff17d934a2a4eba3fa452bd459a97ccb7092fc45649ee9b42"
+    "schoolCountry": "sha256:720e861f3fbc0642459bfff6d879d2aefb98314a4f0d3c58eb3a725a538173cb",
+    "schoolYears": "sha256:720e861f3fbc0642459bfff6d879d2aefb98314a4f0d3c58eb3a725a538173cb",
+    "age": "sha256:720e861f3fbc0642459bfff6d879d2aefb98314a4f0d3c58eb3a725a538173cb",
+    "gpa": "sha256:720e861f3fbc0642459bfff6d879d2aefb98314a4f0d3c58eb3a725a538173cb"
   }
 }

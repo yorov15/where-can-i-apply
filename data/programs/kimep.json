@@ -12,21 +12,16 @@
   "hostCountry": "KZ",
   "level": "bachelor",
   "coverage": {
-    "tuition": true,
+    "tuition": null,
     "living": false,
     "travel": false,
     "note": {
-      "ru": "Стипендия для граждан Центральной Азии (в том числе Таджикистана) покрывает 100% обучения на четыре года, 10 мест, но не покрывает общежитие (108 050 тенге в месяц), залоги и обязательные взносы. Платить за жильё, дорогу и жизнь придётся самому. Лимит стипендии — 38 кредитов в год; обучение стоит 163 230 тенге за кредит. Сохраняют стипендию при среднем балле не ниже 3,00 и очной форме."
+      "ru": "Отдельный конкурс 2027 для стран Центральной Азии пока не объявлен. В предыдущем цикле грант покрывал до 100% платы за обучение; жильё, взносы и дорога не входили. Общая заявка на бакалавриат не гарантирует финансирование."
     }
   },
   "eligibility": {
     "citizenship": {
-      "allow": [
-        "KG",
-        "TJ",
-        "TM",
-        "UZ"
-      ],
+      "notMeasured": true,
       "evidence": "Quantity: 10 Citizenship: Kyrgyzstan, Tajikistan, Turkmenistan, and Uzbekistan"
     },
     "schoolCountry": {
@@ -58,42 +53,18 @@
       "note": "Возрастного ограничения страницы не называют. Смотрели страницы поступления и стипендий."
     },
     "gpa": {
-      "scale": "PERCENT",
-      "min": 90,
+      "notMeasured": true,
       "evidence": "high/vocational school GPA (attestat) - 4.50 and above out of 5.00 (90%)."
     },
     "language": {
-      "anyOf": [
-        {
-          "test": "IELTS",
-          "min": 5.5,
-          "parts": true,
-          "evidence": "minimum IELTS Academic - 5.5 (not less than 5.0 in each section)"
-        },
-        {
-          "test": "TOEFL_IBT_2026",
-          "min": 3.5,
-          "evidence": "TOEFL iBT - 3.5 (R 3.5; L 3; S 3; W 3)"
-        },
-        {
-          "test": "DUOLINGO",
-          "min": 95,
-          "parts": true,
-          "evidence": "Duolingo - 95 (not lower than 90 in each section)"
-        },
-        {
-          "test": "PTE",
-          "min": 39,
-          "evidence": "PTE Academic - 39"
-        }
-      ],
+      "notMeasured": true,
       "evidence": "excellent English proficiency (minimum IELTS Academic - 5.5 (not less than 5.0 in each section); TOEFL iBT - 3.5 (R 3.5; L 3; S 3; W 3); Duolingo - 95 (not lower than 90 in each section); CEFR - B2; Cambridge FCE - 160; LanguageCert Academic - 60; PTE Academic - 39);"
     },
     "exam": null
   },
   "textConditions": [
     {
-      "ru": "Стипендия на 100% обучения для граждан Центральной Азии: Кыргызстан, Таджикистан, Туркменистан и Узбекистан, 10 мест на четыре года, без продления срока. Гражданам Казахстана она не положена. Другие стипендии вуза (50% для иностранцев и по программам) описаны отдельно.",
+      "ru": "В конкурсе 2026 для граждан Кыргызстана, Таджикистана, Туркменистана и Узбекистана было 10 стипендий на обучение. Новый конкурс ещё не объявлен.",
       "evidence": "Quantity: 10 Citizenship: Kyrgyzstan, Tajikistan, Turkmenistan, and Uzbekistan",
       "field": "citizenship",
       "kind": "must"
@@ -111,13 +82,13 @@
       "kind": "must"
     },
     {
-      "ru": "Средний балл аттестата не ниже 4,50 из 5,00 (90%); во внимание берут все оценки на всех страницах документа. Для сохранения стипендии нужен средний балл не ниже 3,00 после каждого семестра, не меньше 12 кредитов (4 курса) в семестр и очная форма.",
+      "ru": "В конкурсе 2026 был нужен средний балл аттестата от 4,50 из 5,00. Условия на 2027 год пока не объявлены; прежний порог не считай новым.",
       "evidence": "high/vocational school GPA (attestat) - 4.50 and above out of 5.00 (90%).",
       "field": "gpa",
       "kind": "must"
     },
     {
-      "ru": "Для этой стипендии нужен английский не ниже B2: IELTS Academic 5,5 (не меньше 5,0 по каждому разделу), TOEFL iBT 3,5 по новой шкале, Duolingo 95 (не ниже 90 по каждому разделу), PTE Academic 39, Cambridge B2 First 160, LanguageCert Academic 60.",
+      "ru": "В конкурсе 2026 требовали английский B2 или эквивалент, например IELTS 5,5 с баллом от 5,0 за каждую часть. На 2027 год порог не подтверждён.",
       "evidence": "excellent English proficiency (minimum IELTS Academic - 5.5 (not less than 5.0 in each section); TOEFL iBT - 3.5 (R 3.5; L 3; S 3; W 3); Duolingo - 95 (not lower than 90 in each section); CEFR - B2; Cambridge FCE - 160; LanguageCert Academic - 60; PTE Academic - 39);",
       "field": "language",
       "kind": "must"
@@ -135,14 +106,14 @@
       "kind": "note"
     },
     {
-      "ru": "Подача онлайн в портале абитуриента: паспорт, цифровое фото, копии аттестата с приложением и сертификатов английского. Заявку на стипендию заполняют отдельно (Scholarship Registration form): паспорт, сертификаты, аттестат с приложением, награды национального и международного уровня за три года. Стипендию могут дать по собеседованию и дополнительным критериям.",
+      "ru": "Общую заявку подай через портал абитуриента. У конкурса на стипендию в 2026 была отдельная Scholarship Registration form; жди правил на 2027.",
       "evidence": "How to apply for the scholarship: 1. Fill out the Scholarship Registration form .",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Сроки прошлого цикла стипендии: подача до 12 июля 2026 включительно. Приём на осень 2027 открывается 16 октября 2026, обычный срок подачи — до 15 августа 2027, начало семестра 25 августа 2027. Сроки стипендии на 2027 год страницы пока не называют.",
-      "evidence": "FRESHMEN (KZ and International students) Students can apply to KIMEP University October 16, 2026 Regular application deadline August 15, 2027",
+      "ru": "На бакалавриат осени 2027 общий приём открыт с 16 октября 2026 до 15 августа 2027. Это не срок гранта. В конкурсе для Центральной Азии прежний срок был 12 июля 2026; срок следующего конкурса пока не подтверждён.",
+      "evidence": "August 15, 2027",
       "field": null,
       "kind": "steps"
     },
@@ -220,10 +191,10 @@
     }
   ],
   "deadline": {
-    "opens": "2026-10-16",
-    "closes": "2027-08-15",
+    "opens": null,
+    "closes": null,
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "expected"
   },
   "applyUrl": "https://www.kimep.kz/prospective-students/en/financial-aid/scholarships-for-newly-admitted-students/",
   "coversInstitutions": {
@@ -274,7 +245,7 @@
         "contentHash": "sha256:8f9430141743bcf81cdd9b41f7f6fb3a23aabc21f703acc4af276fa420eb59d5"
       }
     ],
-    "lastVerified": "2026-10-01",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

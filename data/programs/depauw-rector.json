@@ -47,6 +47,18 @@
       "field": null,
       "ru": "Для отбора учитывают учёбу и лидерство; приглашённым кандидатам нужно эссе.",
       "evidence": "Selection criteria include rigorous academic records, leadership abilities and a required essay"
+    },
+    {
+      "ru": "Подача бесплатна; отдельной формы на Rector merit не нужно. По текущему общему календарю Regular Decision 1 февраля, ранние туры раньше, финансовые формы тоже следуют своему окну. Год не добавлять без объявления цикла.",
+      "kind": "money",
+      "field": null,
+      "evidence": "DePauw University does not charge an application fee and is test-optional."
+    },
+    {
+      "ru": "Обычный SAT/ACT необязателен и не исключает merit. Если английский не первый, применяется отдельное подтверждение языка, например IELTS 6.5 или DET 110, если нет опубликованного освобождения.",
+      "kind": "must",
+      "field": null,
+      "evidence": "IELTS (minimum 6.5), Duolingo (minimum 110)"
     }
   ],
   "deadline": {
@@ -74,16 +86,24 @@
       {
         "url": "https://www.depauw.edu/admission-aid/scholarships-aid/types-of-aid/scholarships/",
         "contentHash": "sha256:335d6f8c41a63ab5d1df5cd63dc0b95dafde876e90387ae5fb613f2e0ad18b27"
+      },
+      {
+        "url": "https://www.depauw.edu/admission-aid/apply/",
+        "contentHash": "sha256:aa9717df40a2121bf3f0fd5d7ad83e9fccc057128fcf06a6c856a2073065deac"
+      },
+      {
+        "url": "https://www.depauw.edu/admission-aid/apply/international-applicants/application-checklist/",
+        "contentHash": "sha256:7a927b3039d44ce90ccb111c6853bf728d3dd74f46ea6deeb55fbaa017aeedb9"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
-    "schoolYears": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
-    "age": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
-    "gpa": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34",
-    "language": "sha256:495dd9de82f36d4aba8e6d58bc6881d02b4157de4d7bbdde967a38c30ed8bb34"
+    "schoolCountry": "sha256:e35bbafbcdd51714c99e2a6beb4b9e95de04df9a61f173e81b818e637dd6eac5",
+    "schoolYears": "sha256:e35bbafbcdd51714c99e2a6beb4b9e95de04df9a61f173e81b818e637dd6eac5",
+    "age": "sha256:e35bbafbcdd51714c99e2a6beb4b9e95de04df9a61f173e81b818e637dd6eac5",
+    "gpa": "sha256:e35bbafbcdd51714c99e2a6beb4b9e95de04df9a61f173e81b818e637dd6eac5",
+    "language": "sha256:e35bbafbcdd51714c99e2a6beb4b9e95de04df9a61f173e81b818e637dd6eac5"
   }
 }

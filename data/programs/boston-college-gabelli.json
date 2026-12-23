@@ -53,6 +53,12 @@
       "field": null,
       "ru": "Подай заявку на поступление к 1 ноября. Отдельной формы на стипендию нет; проверь год набора.",
       "evidence": "you must apply by the priority scholarship deadline of November 1. No separate application is required"
+    },
+    {
+      "ru": "За обычную заявку в Boston College — 85 долларов. При необходимости запроси освобождение от сбора.",
+      "kind": "money",
+      "field": null,
+      "evidence": "The application fee of $85 or application fee waiver request"
     }
   ],
   "deadline": {
@@ -76,16 +82,20 @@
       {
         "url": "https://www.bc.edu/content/bc-web/academics/sites/gabelli-presidential-scholars-program/about/faq.html",
         "contentHash": "sha256:7ca8dfbe6f8ac4761a27e3f0978a6dab3a632c04a2eae803f1a8fad712a3c3ba"
+      },
+      {
+        "url": "https://www.bc.edu/content/bc-web/admission/apply.html",
+        "contentHash": "sha256:515cc92c350f99522be8f36ef9f3ea0b04199dd6f93e5ea312c29036e41ba5e1"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:57ca80c93750e5799184f4a8d1563acdd64f7a5c2913f691177e49549760851a",
-    "schoolYears": "sha256:57ca80c93750e5799184f4a8d1563acdd64f7a5c2913f691177e49549760851a",
-    "age": "sha256:57ca80c93750e5799184f4a8d1563acdd64f7a5c2913f691177e49549760851a",
-    "gpa": "sha256:57ca80c93750e5799184f4a8d1563acdd64f7a5c2913f691177e49549760851a",
-    "language": "sha256:57ca80c93750e5799184f4a8d1563acdd64f7a5c2913f691177e49549760851a"
+    "schoolCountry": "sha256:515c315586bd0d32304be945cba28403a366886f6694b77d62ac89228a15711f",
+    "schoolYears": "sha256:515c315586bd0d32304be945cba28403a366886f6694b77d62ac89228a15711f",
+    "age": "sha256:515c315586bd0d32304be945cba28403a366886f6694b77d62ac89228a15711f",
+    "gpa": "sha256:515c315586bd0d32304be945cba28403a366886f6694b77d62ac89228a15711f",
+    "language": "sha256:515c315586bd0d32304be945cba28403a366886f6694b77d62ac89228a15711f"
   }
 }

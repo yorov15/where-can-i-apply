@@ -36,19 +36,25 @@
       "kind": "money",
       "field": null,
       "ru": "Общий конкурс при поступлении: размер сообщают в оффере. Не путай со стипендией FLAME Fellows, которая относится к последипломному образованию.",
-      "evidence": "The scholarship may range from partial to full fee waivers."
+      "evidence": "The scholarship may range from partial to full fee waivers"
     },
     {
       "kind": "must",
       "field": null,
-      "ru": "Продление после каждого семестра зависит от оценок. Для вступительной категории нужен семестровый и суммарный GPA от 7.",
-      "evidence": "maintaining a GPA and CGPA of 7"
+      "ru": "Чтобы сохранить вступительную стипендию, поддерживай семестровый GPA и общий CGPA от 7. Для отдельной стипендии уже зачисленным студентам порог выше: 8,50.",
+      "evidence": "The continuation of the scholarship is dependent on student's maintaining a GPA and CGPA of 7"
     },
     {
       "kind": "steps",
       "field": null,
-      "ru": "Набор 2027: последний опубликованный срок заявки 2 мая. Если сдаёшь тест FLAME, проверь даты экзамена заранее: он может быть раньше срока заявки. Для отдельных зарубежных квалификаций подтверждают эквивалент.",
-      "evidence": "the application deadline is May 2, 2027"
+      "ru": "В последнем опубликованном онлайн-туре 2027 подай заявку до 2 мая. Тесты и собеседования в этом туре идут после срока заявки. Если у тебя есть SAT, ACT или JEE (Main) Paper 1, тест FLAME необязателен. Для зарубежной квалификации проверь эквивалент.",
+      "evidence": "FEAT is optional for those who have SAT/ACT*/JEE (Main) : Paper 1 # scores."
+    },
+    {
+      "ru": "Сбор за заявку на бакалавриат — 2 000 рупий.",
+      "kind": "money",
+      "field": null,
+      "evidence": "an application fee of INR 2,000 is paid"
     }
   ],
   "deadline": {
@@ -73,11 +79,11 @@
     "arts"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
-    "schoolYears": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
-    "age": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
-    "gpa": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac",
-    "language": "sha256:11cb5963b4107b06afbd93225da5e8ac6c5d3e7d384384c3eb6972f825da6aac"
+    "schoolCountry": "sha256:c2b4284b081dae4ffb8c674075e66a02a1dbdf99dce1e012045d9fac24b02062",
+    "schoolYears": "sha256:c2b4284b081dae4ffb8c674075e66a02a1dbdf99dce1e012045d9fac24b02062",
+    "age": "sha256:c2b4284b081dae4ffb8c674075e66a02a1dbdf99dce1e012045d9fac24b02062",
+    "gpa": "sha256:c2b4284b081dae4ffb8c674075e66a02a1dbdf99dce1e012045d9fac24b02062",
+    "language": "sha256:c2b4284b081dae4ffb8c674075e66a02a1dbdf99dce1e012045d9fac24b02062"
   },
   "source": {
     "approvedBy": "assistant",
@@ -85,18 +91,22 @@
     "pages": [
       {
         "url": "https://www.flame.edu.in/admissions/ug/minimum-eligibility",
-        "contentHash": "sha256:360b35798e6f1a7690eb8a0f7fef936e56679aee9d3073659bf5df969a7efcfc"
+        "contentHash": "sha256:37785d5d560e64de8d4ee6c0b3bd6ba789b3471a1fa91c61c08f16ed96ed22f8"
       },
       {
         "url": "https://www.flame.edu.in/admissions/scholarships",
-        "contentHash": "sha256:0b733f1023323d11ca0ff40316acbe4c17170736732021aac753cad56a4dcde8"
+        "contentHash": "sha256:02827942bb086f025e9b952e8c5c8efeb45ce3232b4ccb325d88fd721ce853df"
       },
       {
         "url": "https://www.flame.edu.in/admissions/ug/admission-schedule",
-        "contentHash": "sha256:406f860bf2d175e9a70b5c23e0f02b02e5f06c40433002febc58324d018f1346"
+        "contentHash": "sha256:ba2554bb2abf24a84050ec56dd871e2d590aec956215983bb2e4a63758991f04"
+      },
+      {
+        "url": "https://www.flame.edu.in/admissions/ug/admission-procedure",
+        "contentHash": "sha256:20c8424bbf80291168f21fe240888b147dec34b1eafdeb85a5728281258db2a0"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

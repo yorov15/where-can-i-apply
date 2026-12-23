@@ -32,7 +32,19 @@
     "age": null,
     "gpa": null,
     "language": null,
-    "exam": null
+    "exam": {
+      "anyOf": [
+        {
+          "test": "SAT",
+          "min": null
+        },
+        {
+          "test": "ACT",
+          "min": null
+        }
+      ],
+      "evidence": "standardized test scores are required for Matelich Scholarship consideration, even if you have applied as a Test-Optional Candidate"
+    }
   },
   "textConditions": [
     {
@@ -96,7 +108,7 @@
         "contentHash": "sha256:a366ffb5602c8edf7b32157edf9070fb129a4ddf7b27e73ebc0c68066b99a7b2"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"
