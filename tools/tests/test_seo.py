@@ -11,7 +11,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.build import publishable
-from tools.seo import MARKER, ORIGIN, json_ld, program_html, program_path, programs_word, safe_url, write_public_pages
+from tools.seo import LIST_PAGE_REVISED, MARKER, ORIGIN, json_ld, program_html, program_path, programs_word, safe_url, write_public_pages
+from tools.seo_text import citizen_status, who_can_apply
 from tools.tests.test_build import PROGRAM
 
 
@@ -34,7 +35,8 @@ class SeoTest(unittest.TestCase):
             p['name']['ru']=name
             result=program_html(p,{'TR':'Турция'})
             return re.search(r'<title>(.*?)</title>',result).group(1),re.search(r'<h1>(.*?)</h1>',result).group(1)
-        self.assertEqual(head('Стипендия Брунея')[0],'Стипендия Брунея — Nerio')
+        self.assertEqual(head('Стипендия Брунея')[0],'Стипендия Брунея, Турция: условия и сроки — Nerio')
+        self.assertEqual(head('Стипендия Турции')[0],'Стипендия Турции: условия и сроки — Nerio')
         long='Университет Аалто (Финляндия) — англоязычный бакалавриат с платой и стипендиями для иностранцев'
         self.assertEqual(head(long),('Университет Аалто (Финляндия): условия и сроки — Nerio',long))
         title=head('International Christian University (ICU, Митака, пригород Токио) — бакалавриат на английском')[0]
@@ -69,10 +71,10 @@ class SeoTest(unittest.TestCase):
         self.assertIn(f'href="{temporary}"', result)
         self.assertIn('Официальная страница подачи', result)
         from tools.seo import program_modified
-        p['source']['recheck']['on'] = '2026-12-18'
-        self.assertEqual(program_modified(p), '2026-12-18')
+        p['source']['recheck']['on'] = '2099-12-18'
+        self.assertEqual(program_modified(p), '2099-12-18')
         p['source']['recheck']['urls'] = []
-        self.assertNotEqual(program_modified(p), '2026-12-18')
+        self.assertNotEqual(program_modified(p), '2099-12-18')
 
     def test_only_published_approved_records_get_urls_and_stale_pages_leave(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -82,7 +84,7 @@ class SeoTest(unittest.TestCase):
             folder=root/'programs'
             self.assertTrue((folder/'primer.html').exists());self.assertFalse((folder/'draft.html').exists())
             urls=[n.text for n in ET.parse(root/'sitemap.xml').getroot().findall('{*}url/{*}loc')]
-            self.assertIn(ORIGIN+'/programs/primer.html',urls);self.assertEqual(len(urls),11)
+            self.assertIn(ORIGIN+'/programs/primer.html',urls);self.assertEqual(len(urls),12)
             self.assertIn(ORIGIN+'/topics/gosudarstvennye-stipendii.html',urls);self.assertIn(ORIGIN+'/countries/',urls)
             self.assertNotIn('#',''.join(urls))
             (folder/'personal.html').write_text('not generated',encoding='utf-8')
@@ -129,7 +131,7 @@ class CountryTopicPagesTest(unittest.TestCase):
         self.assertFalse((root/'countries/tj.html').exists())
         self.assertFalse((root/'countries/tr.html').exists())
         urls={n.findtext('{*}loc'):n.findtext('{*}lastmod') for n in ET.parse(root/'sitemap.xml').getroot().findall('{*}url')}
-        self.assertEqual(urls[ORIGIN+'/countries/cn.html'],'2026-09-03')
+        self.assertEqual(urls[ORIGIN+'/countries/cn.html'],LIST_PAGE_REVISED)
         self.assertIn('href="../countries/cn.html"',(root/'programs/index.html').read_text(encoding='utf-8'))
 
     def test_outbound_scholarship_has_no_country_tag_or_country_listing(self):
@@ -137,7 +139,7 @@ class CountryTopicPagesTest(unittest.TestCase):
         root=self.build([p]+[make(f'uz-{i}','UZ') for i in range(3)])
         catalog=(root/'programs/index.html').read_text(encoding='utf-8')
         self.assertIn('<section id="country-other"><h2>Без фиксированной страны</h2>',catalog)
-        self.assertIn('href="outbound.html"',catalog.split('<section id="country-other">',1)[1])
+        self.assertIn('href="../programs/outbound.html"',catalog.split('<section id="country-other">',1)[1])
         self.assertNotIn('<dt>Страна</dt>',(root/'programs/outbound.html').read_text(encoding='utf-8'))
         self.assertNotIn('outbound.html',(root/'countries/uz.html').read_text(encoding='utf-8'))
 
@@ -227,7 +229,7 @@ class FactsTest(unittest.TestCase):
 
     def test_unknown_coverage_is_not_turned_into_a_claim(self):
         p=self.make(coverage={'tuition':None,'living':None},deadline=None)
-        self.assertEqual(self.lead(p),'');self.assertNotIn('покрыт',self.description(p));self.assertNotIn('платн',self.description(p))
+        self.assertIn('пока не подтвердили',self.lead(p));self.assertNotIn('покрыт',self.lead(p));self.assertNotIn('платн',self.lead(p));self.assertNotIn('покрыт',self.description(p));self.assertNotIn('платн',self.description(p))
 
     def test_fee_is_never_restated_only_quoted_whole(self):
         # fee.amount бывает и предоплатой, и семестровой платой: сумму своими словами не пересказываем.
@@ -274,6 +276,78 @@ class FactsTest(unittest.TestCase):
         with patch.dict(os.environ,{'NERIO_BUILD_DAY':'2026-11-30'}):
             root=self.site([self.make(deadline={'opens':None,'closes':'2026-11-30','confidence':'confirmed'})],today=None)
         self.assertIn('подача до 30 ноября 2026',(root/'programs/facts.html').read_text(encoding='utf-8'))
+
+
+    def test_same_scholarship_text_is_printed_once(self):
+        note='Стипендия покрывает плату за обучение четыре года и ничего сверх этого, остальное платишь сам.'
+        page=self.html(self.make(coverage={'tuition':True,'living':None,'note':{'ru':note}},textConditions=[{'kind':'money','ru':note}]))
+        self.assertEqual(page.split('class="notice"')[1].count(note),1)
+
+    def test_two_awards_of_one_university_get_different_titles(self):
+        long='Вуз Пример с очень длинным названием: полная стипендия для абитуриентов по конкурсу '
+        a=self.make(id='award-a',name={'ru':long+'эссе'});b=self.make(id='award-b',name={'ru':long+'портфолио'})
+        root=self.site([a,b])
+        titles={re.search('<title>(.*?)</title>',(root/f'programs/award-{x}.html').read_text(encoding='utf-8')).group(1) for x in 'ab'}
+        self.assertEqual(len(titles),2)
+
+    def test_generated_files_have_no_windows_line_endings(self):
+        root=self.site([self.make(id=f'lf-{i}') for i in range(3)])
+        for path in ['programs/lf-0.html','programs/index.html','countries/cn.html','countries/index.html','topics/polnoe-finansirovanie.html','sitemap.xml','llms.txt']:
+            self.assertNotIn(b'\r',(root/path).read_bytes(),path)
+
+    def test_every_program_is_linked_from_another_program(self):
+        programs=[self.make(id=f'ring-{i}',hostCountry='CN' if i<8 else 'TR') for i in range(10)]
+        root=self.site(programs)
+        text={p['id']:(root/f"programs/{p['id']}.html").read_text(encoding='utf-8') for p in programs}
+        for pid in text:
+            self.assertTrue(any(f'href="../programs/{pid}.html"' in body for other,body in text.items() if other!=pid),pid)
+            self.assertNotIn(f'<li><a href="../programs/{pid}.html"',text[pid])
+
+
+class RulesTextTest(unittest.TestCase):
+    """Молчание источника, совет и требование — три разных ответа."""
+    def rules(self,**eligibility):return {name:text for _,name,text in who_can_apply({'hostCountry':'CN','eligibility':eligibility})}
+
+    def test_silence_is_not_permission(self):
+        self.assertIn('уточни',self.rules(citizenship={'notMeasured':True})['Гражданство'])
+        self.assertNotIn('Язык',self.rules(citizenship={'notMeasured':True},language={'notMeasured':True}))
+        self.assertIsNone(citizen_status({'eligibility':{'citizenship':{'notMeasured':True}}},'TJ'))
+
+    def test_deny_beats_allow(self):
+        self.assertEqual(citizen_status({'eligibility':{'citizenship':{'allow':'*','deny':['KZ']}}},'KZ'),'closed')
+        self.assertIn('Не принимают граждан Казахстана',self.rules(citizenship={'allow':'*','deny':['KZ']})['Гражданство'])
+
+    def test_named_list_closes_the_rest(self):
+        text=self.rules(citizenship={'allow':['TJ','KG']})['Гражданство']
+        self.assertIn('граждане Таджикистана и Кыргызстана',text);self.assertIn('нет Узбекистана',text)
+
+    def test_advice_and_option_are_not_requirements(self):
+        ielts=[{'test':'IELTS','min':6.5}]
+        self.assertIn('не жёсткий порог',self.rules(language={'anyOf':ielts,'advisory':True})['Язык'])
+        self.assertEqual(self.rules(language={'anyOf':ielts})['Язык'],'IELTS от 6,5.')
+        self.assertIn('необязательно',self.rules(exam={'anyOf':[{'test':'SAT'}],'optional':True})['Экзамен'])
+        self.assertIn('не единственный',self.rules(exam={'anyOf':[{'test':'SAT'}],'alternative':True})['Экзамен'])
+
+    def test_eleven_years_is_a_question_not_a_refusal(self):
+        self.assertIn('спроси приёмную',self.rules(schoolYears={'askBelow':12})['Школа'])
+
+
+class CitizenPagesTest(unittest.TestCase):
+    build=CountryTopicPagesTest.build
+
+    def test_page_leads_with_programs_that_name_the_citizenship(self):
+        soon={'opens':None,'closes':'2027-03-15','confidence':'confirmed'}
+        full={'tuition':True,'living':True}
+        named=make('named','CN',eligibility={'citizenship':{'allow':['TJ']}})
+        anyone=make('anyone','CN',eligibility={'citizenship':{'allow':'*'}},coverage=full,deadline=soon)
+        silent=make('silent','CN',eligibility={'citizenship':{'notMeasured':True}},coverage=full,deadline=soon)
+        closed=make('closed','CN',eligibility={'citizenship':{'allow':['KZ']}})
+        root=self.build([named,anyone,silent,closed])
+        page=(root/'topics/dlya-grazhdan-tadzhikistana.html').read_text(encoding='utf-8')
+        self.assertLess(page.index('NAMED'),page.index('ANYONE'))
+        self.assertNotIn('SILENT',page)
+        self.assertIn('CLOSED',page.split('не подать?')[1])
+        self.assertFalse((root/'topics/dlya-grazhdan-uzbekistana.html').exists())
 
 
 if __name__=='__main__':unittest.main()
