@@ -197,16 +197,25 @@ def program_description(program, today, country=""):
             text += separator + fact
             separator = ", "
     text = text if text.endswith((".", "…")) else text + "."
+    money = money_sentence(program) or ""
+    for fact in (money, first_sentence(money)):
+        if fact and len(text) + len(fact) + 2 <= MAX_DESCRIPTION:
+            text += f" {fact.rstrip('.')}."
+            break
     for tail in (" Условия, документы и официальные источники.", " Проверь себя по анкете Nerio."):
         if len(text) + len(tail) <= MAX_DESCRIPTION:
             text += tail
     return text
 
 
+def first_sentence(text):
+    return re.split(r"(?<=[^. ]{3}[.!?])\s+(?=[А-ЯЁA-Z0-9«])", text, maxsplit=1)[0]
+
+
 def money_sentence(program):
     """Первая фраза пояснения о деньгах: она у каждой программы своя. Длинную не режем, а пропускаем."""
     note = (((program.get("coverage") or {}).get("note") or {}).get("ru") or "").strip()
-    first = note if len(note) <= MAX_QUOTED_FEE else re.split(r"(?<=[^. ]{3}[.!?])\s+(?=[А-ЯЁA-Z0-9«])", note, maxsplit=1)[0]
+    first = note if len(note) <= MAX_QUOTED_FEE else first_sentence(note)
     return first if 30 <= len(first) <= MAX_QUOTED_FEE + 40 else None
 
 
