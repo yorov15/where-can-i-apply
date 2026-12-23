@@ -1,6 +1,6 @@
 """Лендинг без счётчиков: первый HTML, загрузка каталога и переходы."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
@@ -8,6 +8,8 @@ import os
 import re
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 
 root = Path(__file__).resolve().parents[1]
@@ -40,7 +42,7 @@ class Site(SimpleHTTPRequestHandler):
             super().do_GET()
 
 
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as pw:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_port}'
     browser = pw.chromium.launch(executable_path=os.getenv('NERIO_CHROMIUM'), headless=True,

@@ -1,13 +1,15 @@
 """NERIO_CHROMIUM=/path/to/chromium python tests/wave13-parent-report-browser.py."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from io import BytesIO
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
+import json
 import os
 
 from playwright.sync_api import expect, sync_playwright
+from local_server import LocalServer
 from pypdf import PdfReader
 
 root = Path(os.environ.get('NERIO_SITE', Path(__file__).resolve().parents[1]))
@@ -20,6 +22,11 @@ localStorage.setItem('eligibility-profile',JSON.stringify({
   citizenship:'TJ',schoolCountry:'TJ',schoolYears:11,grade:11,graduationYear:2027
 }));
 window.print=()=>{window.__printRequests=(window.__printRequests || 0)+1;};"""
+
+# Сроки программ уточняют: месяцы берём из каталога, а не держим числом.
+goals = {'kaist', 'icu-japan', 'corvinus', 'alberta', 'aus-uae', 'bit', 'ada-university', 'hku'}
+catalogue = json.loads((root / 'data/index.json').read_text(encoding='utf8'))['programs']
+months = sorted({item['deadline']['closes'][:7] for item in catalogue if item['id'] in goals}) + ['unknown']
 
 
 class Site(SimpleHTTPRequestHandler):
@@ -43,7 +50,7 @@ class Site(SimpleHTTPRequestHandler):
 
 
 expect.set_options(timeout=22000)
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_address[1]}'
     browser = p.chromium.launch(executable_path=os.getenv('NERIO_CHROMIUM'),
@@ -69,7 +76,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         opened = preview.get_by_role('button', name='Распечатать или сохранить PDF')
         expect(opened).to_be_visible()
         expect(preview.locator('[data-report-goal]')).to_have_count(8)
-        expect(preview.locator('[data-report-month]')).to_have_count(9)
+        expect(preview.locator('[data-report-month]')).to_have_count(len(months))
+        assert preview.locator('[data-report-month]').evaluate_all('rows => rows.map(row => row.dataset.reportMonth)') == months
         expect(preview.locator('[data-report-goal="1"]')).to_contain_text('14.01.2027')
         expect(preview.locator('[data-report-goal="1"]')).to_contain_text('21.01.2027')
         expect(preview.locator('[data-report-month="2027-02"]')).to_contain_text('30\u00a0000\u00a0JPY')

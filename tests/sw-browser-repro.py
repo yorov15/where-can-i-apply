@@ -1,12 +1,14 @@
 """Chromium task 0011 reproduction with local, synthetic versioned files."""
 import argparse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--before', required=True, type=Path, help='копия прежнего sw.js')
@@ -75,7 +77,7 @@ def ready(page):
 def cached(page, path):
     page.wait_for_function('(path) => caches.match(path).then(Boolean)', arg=path)
 
-with ThreadingHTTPServer(('127.0.0.1', 0), Site) as server:
+with LocalServer(('127.0.0.1', 0), Site) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_address[1]}'
     with sync_playwright() as p:

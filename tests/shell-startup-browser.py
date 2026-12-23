@@ -1,12 +1,14 @@
 """Проверка первого запуска на настоящих файлах Nerio: HTML пришёл, JS и CSS нет."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 root = Path(__file__).resolve().parents[1]
 partial_load = True
@@ -33,9 +35,7 @@ class Site(SimpleHTTPRequestHandler):
         else:
             super().do_GET()
 
-# Модулей больше сотни: очередь по умолчанию (5) роняет часть соединений.
-ThreadingHTTPServer.request_queue_size = 256
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_address[1]}'
     with sync_playwright() as p:

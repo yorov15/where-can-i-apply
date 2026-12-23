@@ -1,6 +1,6 @@
 """Проверка гостевого превью: NERIO_CHROMIUM=/path/to/chromium python tests/week-cache-browser.py."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
@@ -8,6 +8,8 @@ import json
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 root = Path(__file__).resolve().parents[1]
 client = {'user': None}
@@ -34,7 +36,7 @@ fixture = {
     'eligibility-profile': json.dumps(dict(citizenship='TJ', schoolCountry='TJ', schoolYears=11, grade=11, graduationYear=2027)),
 }
 
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     browser = p.chromium.launch(executable_path=os.environ.get('NERIO_CHROMIUM'), headless=True,
         args=['--no-sandbox', '--disable-dev-shm-usage', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
