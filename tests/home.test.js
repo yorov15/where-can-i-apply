@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -86,6 +87,22 @@ test('заготовка Главной рисуется до модулей: к
   assert.doesNotMatch(paint, /innerHTML/);
   assert.match(paint, /account\.user !== null/);
   assert.match(paint, /shot\.state === state\(\)/);
+});
+
+test('первый экран: ссылки лендинга работают до загрузки кода, а у своих экран ждёт', () => {
+  const run = (known) => {
+    const main = { inert: true }, note = { hidden: false }, body = { dataset: {} };
+    let later = () => {};
+    const document = { body, getElementById: (id) => ({ main, 'app-boot': note })[id] ?? null, documentElement: { hasAttribute: (name) => known && name === 'data-known' } };
+    vm.runInNewContext(read('js/home-early.js'), { document, setTimeout: (task) => { later = task; } });
+    const first = note.hidden;
+    later();
+    return { inert: main.inert, first, slow: note.hidden };
+  };
+  // Ссылка меняет адрес сразу, приложение откроет этот экран, как только загрузится.
+  // Совет проверить интернет появляется, только если код так и не доехал.
+  assert.deepEqual(run(false), { inert: false, first: true, slow: false });
+  assert.deepEqual(run(true), { inert: true, first: false, slow: false });
 });
 
 test('переход из работы открывает её реальное дело и не меняет порядок общего плана',()=>{
