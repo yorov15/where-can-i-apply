@@ -558,6 +558,8 @@ function actionsBlock(route, handlers, statusText) {
     const picked = file.files?.[0];
     if (!picked) return;
     try { say(await handlers.onImport(picked)); } catch { say('Не получилось прочитать файл.'); }
+    // Иначе повторный выбор того же файла браузер не заметит, и кнопка промолчит.
+    file.value = '';
   });
   more.append(file, load);
   load.addEventListener('click', () => file.click());
