@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.build import publishable
-from tools.seo import LIST_PAGE_REVISED, MARKER, ORIGIN, json_ld, program_html, program_path, programs_word, safe_url, write_public_pages
+from tools.seo import LIST_PAGE_REVISED, MARKER, ORIGIN, json_ld, money_caveat, program_html, program_path, programs_word, safe_url, write_public_pages
 from tools.seo_text import citizen_status, who_can_apply
 from tools.static_lists import contest_list, fill, glossary_list, glossary_terms
 from tools.tests.test_build import PROGRAM
@@ -321,6 +321,17 @@ class RulesTextTest(unittest.TestCase):
     def test_named_list_closes_the_rest(self):
         text=self.rules(citizenship={'allow':['TJ','KG']})['Гражданство']
         self.assertIn('граждане Таджикистана и Кыргызстана',text);self.assertIn('нет Узбекистана',text)
+
+    def test_own_citizens_are_named_when_only_they_can_apply(self):
+        text=who_can_apply({'hostCountry':'UZ','eligibility':{'citizenship':{'allow':['UZ']}}})[0][2]
+        self.assertTrue(text.startswith('Подать могут граждане Узбекистана.'),text)
+
+    def test_money_caveat_survives_a_shortened_note(self):
+        note='Вуз оплачивает обучение и общежитие всем принятым студентам курса. '+'Подробности описаны на странице вуза. '*6+'Это не обещание оплаты всех расходов.'
+        program={'hostCountry':'KR','coverage':{'tuition':True,'note':{'ru':note}}}
+        self.assertEqual(money_caveat(program,'Вуз оплачивает обучение'),'Это не обещание оплаты всех расходов.')
+        self.assertIsNone(money_caveat(program,note))
+        self.assertIsNone(money_caveat({'coverage':{'tuition':False,'note':{'ru':note}}},''))
 
     def test_advice_and_option_are_not_requirements(self):
         ielts=[{'test':'IELTS','min':6.5}]

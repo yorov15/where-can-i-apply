@@ -219,6 +219,20 @@ def money_sentence(program):
     return first if 30 <= len(first) <= MAX_QUOTED_FEE + 40 else None
 
 
+CAVEAT = re.compile(r"[Нн]е обеща|[Нн]е гарант|[Ээ]то не |[Нн]е пол[нь]|[Нн]е вс[её] |не целиком|[Тт]олько перв|[Пп]ерв(?:ый|ом) (?:семестр|год)")
+
+
+def money_caveat(program, shown):
+    """Оговорка из карточки, если в первый абзац вошла только часть пояснения о деньгах.
+    Без неё «возможна бесплатная учёба» читается как обещание."""
+    if (program.get("coverage") or {}).get("tuition") is not True:
+        return None
+    note = (((program.get("coverage") or {}).get("note") or {}).get("ru") or "").strip()
+    sentences = re.split(r"(?<=[^. ]{3}[.!?])\s+(?=[А-ЯЁA-Z0-9«])", note)
+    found = (item for item in sentences if CAVEAT.search(item) and item.rstrip(".") not in (shown or ""))
+    return next((item for item in found if len(item) <= MAX_QUOTED_FEE + 40), None)
+
+
 def knows_citizenship(program):
     return any(citizen_status(program, code) for code in CENTRAL_ASIA)
 
@@ -239,6 +253,9 @@ def program_summary(program, country, today):
         text += f" Данные проверены {ru_date(checked)}."
     if money:
         text += " " + (money if money.endswith((".", "!", "?")) else money + ".")
+    caveat = money_caveat(program, money)
+    if caveat:
+        text += " " + (caveat if caveat.endswith((".", "!", "?")) else caveat + ".")
     if not facts and not money:
         text += " Оплату и срок подачи мы пока не подтвердили, уточни их на официальной странице."
     text += "".join(" " + item for item in rules)
@@ -554,7 +571,7 @@ TOPICS = {
         "short": "Сроки подачи",
         "title": "Сроки подачи документов в зарубежные вузы и на стипендии",
         "h1": "Сроки подачи: подтверждённые даты",
-        "intro": "Смотри ближайшие сроки подачи в порядке дат. В списке только сроки, которые подтвердили официальные источники и которые ещё не прошли.",
+        "intro": "Смотри ближайшие сроки подачи в порядке дат. В списке только сроки, которые подтвердили официальные источники.",
         "test": None,
     },
 }
@@ -660,7 +677,7 @@ def country_html(code, programs, countries, today, topic_pages):
     description = f"Учёба {where} после школы: {total} {programs_word(total)} в Nerio, условия, финансирование и сроки подачи по официальным источникам. Бесплатно, без регистрации."
     answer = f"В Nerio {total} {programs_word(total)} для учёбы {where} после школы. "
     answer += f"Бесплатная учёба возможна в {free}, в {full} из них могут оплатить и проживание. " if free else "Программ с подтверждённой бесплатной учёбой среди них нет. "
-    answer += f"Ближайший подтверждённый срок подачи: {ru_date(dated[0][0])}. " if dated else "Подтверждённых сроков на следующий набор пока нет. "
+    answer += f"На {ru_date(today)} ближайший подтверждённый срок подачи: {ru_date(dated[0][0])}. " if dated else "Подтверждённых сроков на следующий набор пока нет. "
     if newest(programs):
         answer += f"Последняя проверка официальных страниц: {ru_date(newest(programs))}."
     body = f'<nav class="breadcrumbs" aria-label="Путь"><a href="../">Nerio</a><span>/</span><a href="../countries/">Страны</a></nav><h1>Учёба {esc(where)}: университеты и стипендии</h1>'
@@ -707,7 +724,7 @@ def topic_answer(slug, programs, countries, today):
     """Прямой ответ из данных: сколько, где больше всего и когда проверено."""
     text = TOPICS[slug]["intro"]
     if slug == "sroki-podachi":
-        return f"{text} Ближайший срок: {ru_date(open_deadline(programs[0], today))}."
+        return f"{text} Список собран на {ru_date(today)}. Ближайший срок в нём: {ru_date(open_deadline(programs[0], today))}."
     groups = sorted(by_country(programs, countries), key=lambda item: (-len(item[2]), item[1]))
     text += " Больше всего таких программ здесь: " + ", ".join(f"{name} ({len(items)})" for _, name, items in groups[:3]) + "."
     return text + (f" Последняя проверка источников: {ru_date(newest(programs))}." if newest(programs) else "")
@@ -774,7 +791,7 @@ def citizen_html(slug, programs, countries, today, topic_pages, country_pages):
     if named:
         body += f'<section><h2>Какие программы прямо называют {esc(home)}?</h2>{program_rows(named, countries, today, True)}</section>'
     if full:
-        body += f'<section><h2>Где могут оплатить учёбу и проживание, а срок ещё не прошёл?</h2>{program_rows(full, countries, today, True)}</section>'
+        body += f'<section><h2>Где могут оплатить учёбу и проживание и какой там срок?</h2>{program_rows(full, countries, today, True)}</section>'
     rows = []
     for host, name, items in sorted(by_country(opened, countries), key=lambda item: (-len(item[2]), item[1])):
         label = f'<a href="../{esc(country_path(host))}">{esc(name)}</a>' if host in country_pages else esc(name)
