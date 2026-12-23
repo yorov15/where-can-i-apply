@@ -7,7 +7,7 @@ import { pendingPractice } from './portfolio-learning.js';
 import { spotlightLinks } from './spotlight-view.js';
 import { renderActivityPath } from './activity-path-view.js';
 
-import { drafts, el, button, status, rememberOpen, field, selectField, readFields, clearPortfolioForm } from './form-view.js';
+import { drafts, openSections, el, button, status, rememberOpen, field, selectField, readFields, clearPortfolioForm } from './form-view.js';
 
 let selectedExperience = null;
 export function clearPortfolioDrafts() { clearPortfolioForm(); selectedExperience=null;clearWorkDrafts(); }

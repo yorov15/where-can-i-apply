@@ -1,6 +1,6 @@
 // Несохранённый ввод переживает служебную перерисовку, но не перезагрузку.
 export const drafts = new Map();
-const openSections = new Set();
+export const openSections = new Set();
 export function clearPortfolioForm() { drafts.clear(); openSections.clear(); }
 export const el = (tag,cls,text) => { const node=document.createElement(tag); if(cls)node.className=cls; if(text!=null)node.textContent=text; return node; };
 export const button = (text,run) => { const node=el('button','button button-quiet',text); node.type='button'; node.addEventListener('click',run); return node; };
