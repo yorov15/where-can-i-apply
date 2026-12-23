@@ -473,11 +473,14 @@ function keepCourseDetails(previous, next) {
 }
 
 // То же для остальных разделов плана. Числа в заголовке («0 из 11») меняются
-// после отметки, поэтому раздел узнаём по словам и порядку.
+// после отметки, поэтому раздел узнаём по словам и порядку. Новая неделя
+// начинается свёрнутой, а разделы с датой недели следят за раскрытием сами.
 function keepOpenSections(root, parts) {
+  const shown = (boxes) => boxes.map(box => box.querySelector('[data-current-week]')).find(Boolean)?.dataset.currentWeek;
+  if (shown([root]) !== shown(parts)) return;
   const named = (boxes) => {
     const seen = new Map();
-    return boxes.flatMap(box => [...box.querySelectorAll('details')]).map(row => {
+    return boxes.flatMap(box => [...box.querySelectorAll('details:not([data-week-start])')]).map(row => {
       const words = (row.querySelector(':scope > summary')?.textContent ?? '').replace(/\d+/gu, '#');
       const at = seen.get(words) ?? 0;
       seen.set(words, at + 1);
