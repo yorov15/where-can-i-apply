@@ -16,7 +16,7 @@ import { examCourseTargets, optionsWithoutExam } from './exam-course-targets.js'
 import { essayCourseGuide, renderEssays } from '../application/essay-view.js';
 import { essayRequirement } from '../application/essay.js';
 import { renderSpotlight, forgetSpotlightView, spotlightHash } from '../portfolio/spotlight-view.js';
-import { GOAL_STATUSES, statusOf, isSent, isTaskForGoal, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
+import { GOAL_STATUSES, statusOf, isSent, isTask, isTaskForGoal, goalProgress, progressLine, hasPreparationGoals, planTaskLabel } from '../lib/goal-status.js';
 import { loadMaterials } from '../materials/materials-data.js';
 import { MATERIAL_TYPES } from '../portfolio/materials-plan.js';
 import { renderPortfolioSteps, materialScreen } from '../materials/portfolio-steps-view.js';
@@ -67,14 +67,15 @@ function coverageLine(coverage) {
   return `Покрывает: ${covered.join(', ')}. Полные условия — в карточке.`;
 }
 
-function deadlineLine(goal) {
+function deadlineLine(goal, opens = null) {
   const deadline = goal.deadline ?? {};
+  if (goal.prepOnly) return `Твой набор — ${goal.prepOnly.year} год, его срок ещё не объявлен.`;
   if (!deadline.closes) return 'Срок подачи не объявлен — следи за страницей приёма.';
   if (deadline.state === 'closed') {
     return deadline.next ? `Приём закрыт. ${deadline.next}.` : `Приём закрыт ${formatDue(deadline.closes, deadline.clock)}.`;
   }
   const expected = deadline.confidence === 'confirmed' ? '' : ' (дата ожидаемая)';
-  const soon = deadline.state === 'upcoming' ? 'Приём ещё не открыт. ' : '';
+  const soon = deadline.state === 'upcoming' ? opens ? `Приём с ${formatDate(opens)}. ` : 'Приём ещё не открыт. ' : '';
   const left = typeof deadline.daysLeft === 'number' && deadline.daysLeft >= 0
     ? ` · осталось ${deadline.daysLeft} ${plural(deadline.daysLeft, 'день', 'дня', 'дней')}`
     : '';
@@ -102,18 +103,20 @@ function conditionsWarn(route, onRetry) {
 
 // Эссе и собеседования в дела не входят, а вуз их требует: говорим об этом под делами.
 const MATERIAL_SCREEN = { essay: '#route/essays', recommendation: '#route/recommenders', interview: '#route/interview' };
+const hasEssayStep = (route, id) => route.steps.some((step) => isTaskForGoal(step, id) && essayRequirement(`${step.title} ${step.conditionText ?? ''}`));
 function alsoAsked(route) {
   const box = el('section');
   box.hidden = true;
   const ids = route.goals.map((goal) => goal.id);
   loadMaterials(ids).then((found) => {
     const need = new Set(ids.flatMap((id) => found.get(id)?.file?.items ?? []).filter((item) => item.need === 'required').map((item) => item.type));
-    const names = MATERIAL_TYPES.filter(([type]) => type !== 'other' && need.has(type)).map(([type, name]) => type === 'cv' ? name : name.toLowerCase());
-    if (!names.length) return;
     // Не фраза внизу, а строки, которые открываются: иначе эссе легко пропустить.
     const list = el('ul', 'link-rows');
     MATERIAL_TYPES.filter(([type]) => type !== 'other' && need.has(type)).forEach(([type, name]) => {
-      const asks = route.goals.filter((goal) => found.get(goal.id)?.file?.items?.some((item) => item.type === type && item.need === 'required'));
+      const asks = route.goals.filter((goal) => found.get(goal.id)?.file?.items?.some((item) => item.type === type && item.need === 'required')
+        // Эссе уже стоит делом у этой программы: второй раз не повторяем.
+        && !(type === 'essay' && hasEssayStep(route, goal.id)));
+      if (!asks.length) return;
       const row = el('a', null, name);
       row.href = MATERIAL_SCREEN[type] ?? '#route/needs';
       row.append(el('small', 'route-goal-meta', asks.length > 2 ? `для ${asks.length} программ` : `для ${asks.map((goal) => goal.name.split(' — ')[0]).join(' и ')}`));
@@ -121,6 +124,7 @@ function alsoAsked(route) {
       item.append(row);
       list.append(item);
     });
+    if (!list.children.length) return;
     box.append(el('h3', 'program-section', 'Ещё нужно для заявки'), list);
     box.hidden = false;
   });
@@ -270,7 +274,7 @@ function statusRow(goal, route, routeState, handlers) {
   select.value = entry.status;
   select.addEventListener('change', () => handlers.onGoalStatus(goal.id, select.value));
   box.append(el('span', 'route-detail', 'Статус заявки'), select);
-  box.append(el('p', 'route-goal-meta', progressLine(goalProgress(route, goal.id), entry)));
+  box.append(el('p', 'route-goal-meta', goal.prepOnly ? 'Пока готовься. Что понадобится, видно в «Делах».' : progressLine(goalProgress(route, goal.id), entry)));
   return box;
 }
 
@@ -407,7 +411,7 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
   const body = el('div', 'route-step-body');
   // В разделе «Документы» общее начало у каждой строки только мешает читать.
   const named = planTaskLabel(step);
-  const labelText = step.phase === 'docs' ? named.replace(/^Проверь в списке документов: /u, '') : named;
+  const labelText = step.phase === 'docs' ? named.replace(/^Проверь: /u, '') : named;
   // В неделе нужен короткий заголовок: там строка одна на дело, а не абзац.
   const parts = compact ? { short: labelText, rest: '' } : splitTitle(labelText);
   const label = el('label', 'route-step-title', parts.short);
@@ -416,7 +420,10 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
   if (step.members?.length) body.append(el('p', 'route-detail',
     // Один шаг может собрать несколько документов одной программы — имя показываем один раз.
     `Для: ${[...new Set(step.members.map(member => shortName({ name: { ru: member.name } })))].join(', ')}`));
-  if (step.due) body.append(el('span', 'route-due', `${step.dueKind==='planning'?'План: к ':step.dueKind==='booked'?'Записан на ':step.dueKind==='exam-plan'?'Расчёт: до ':'до '}${formatDate(step.due)}${step.dueExpected?' · срок подачи ожидаемый':''}`));
+  // У выпуска через год дата взята из чужого набора: не показываем.
+  if (step.due && !step.referenceOnly) body.append(el('span', 'route-due', `${step.dueKind==='planning'?'План: к ':step.dueKind==='booked'?'Записан на ':step.dueKind==='exam-plan'?'Расчёт: до ':'до '}${formatDate(step.due)}${step.dueExpected?' · срок подачи ожидаемый':''}`));
+  // Общий балл уже может подходить: видно сразу, чего ещё просят.
+  if (step.target?.parts) body.append(el('p', 'route-detail', 'Есть минимум и по частям экзамена. Сверь его в карточке программы.'));
   if (!compact) {
     // В списке видно дело и срок; инструкция, источник и Nero — по нажатию.
     const more = el('details', 'route-more');
@@ -436,7 +443,6 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
       }
     }
     more.append(...stepHelp({ links: step.links }));
-    if (step.target?.parts) more.append(el('p', 'route-detail', 'У целей есть минимумы по частям экзамена. Сверь их в карточках программ.'));
     if (step.track && tracks?.[step.track] && getExamPlan) more.append(examPlanningBlock(step, tracks[step.track], getExamPlan(step), onExamPlan));
     const track = step.track ? trackBlock(step, tracks, zeroBudget) : null;
     if (track) more.append(track);
@@ -483,12 +489,12 @@ function phaseBlock(route, handlers) {
     .filter((group) => group.steps.length);
   const current = groups.find((group) => group.steps.some((step) => !step.done));
   for (const group of groups) {
-    const done = group.steps.filter((step) => step.done).length;
+    const tasks = group.steps.filter(isTask), done = tasks.filter((step) => step.done).length;
     const details = el('details', 'fold');
     details.dataset.phase = group.code;
     details.open = openedPhases.get(group.code) ?? group === current;
     details.addEventListener('toggle', () => { if (details.isConnected) openedPhases.set(group.code, details.open); });
-    details.append(el('summary', null, `${group.title} · ${done === group.steps.length ? 'готово' : `${done} из ${group.steps.length}`}`));
+    details.append(el('summary', null, `${group.title}${!tasks.length ? '' : done === tasks.length ? ' · готово' : ` · ${done} из ${tasks.length}`}`));
     for (const step of group.steps) details.append(stepRow(step, step.id, handlers));
     if (group.code === 'tests') {
       const check = el('a', 'link-button', 'Пройти самопроверку к экзамену');
@@ -636,10 +642,34 @@ export function routeSection(hash) {
   return ['nero', 'preparation', 'applications', 'interview', 'files', 'recommenders', 'essays', 'exam-course'].includes(section) ? section : 'works';
 }
 
+// Отдельного вопроса для эссе вуз не назвал: показываем, что он о нём пишет.
+function essayAsks(route) {
+  const box = el('section', 'route-main');
+  if (!route?.goals.length) {
+    box.append(el('p', 'route-detail', 'Тренироваться можно и без цели. Задание конкретного вуза появится, когда добавишь программу.'));
+    return box;
+  }
+  const ids = route.goals.map((goal) => goal.id);
+  loadMaterials(ids).then((found) => {
+    for (const goal of route.goals) {
+      const items = (found.get(goal.id)?.file?.items ?? []).filter((item) => item.type === 'essay');
+      if (!items.length) continue;
+      box.append(el('h3', 'program-section', goal.name.split(' — ')[0]));
+      for (const item of items) {
+        const line = el('p', null, `${item.ru} `);
+        const source = link('Страница вуза', item.url);
+        if (source) line.append(source);
+        box.append(line);
+      }
+    }
+    if (!box.children.length) box.append(el('p', 'route-detail', 'Для твоих программ задания на эссе в Nerio нет. Проверь требования на странице приёма.'));
+  });
+  return box;
+}
+
 function essayLane(route, props) {
   const { handlers } = props;
-  const fallback = Object.fromEntries(route.goals.flatMap(goal => route.steps.some(step =>
-    isTaskForGoal(step, goal.id) && essayRequirement(`${step.title} ${step.conditionText ?? ''}`))
+  const fallback = Object.fromEntries(route.goals.flatMap(goal => hasEssayStep(route, goal.id)
     ? [[goal.id, props.details?.programs?.[goal.id]?.source ?? {}]] : []));
   return renderEssays(route.goals,props.essays??{},handlers.onRetry,{ today: props.today, fallback,
     onSaveVersion: handlers.onSaveEssayVersion, onVersionSaved: handlers.onEssayVersionSaved });
@@ -661,6 +691,7 @@ export function renderRoute(root, props) {
   if (currentCourse?.dataset?.examDiagnostic === selectedExam
       && (currentCourse.matches(':focus-within') || currentCourse.dataset.courseContext === courseContext)) return;
   root.textContent = '';
+  if (section !== 'applications') removedGoal = null;
   root.dataset.layer = section;
   const top = section === 'works' ? materialScreen(location.hash) === 'list' : ['preparation', 'applications'].includes(section);
   if (top) root.append(pathNav(section));
@@ -714,12 +745,12 @@ export function renderRoute(root, props) {
     const lessons = el('section', 'route-main');
     lessons.dataset.essayCourses = '';
     lessons.append(essayCourseGuide());
-    root.append(goals ?? el('p', 'route-detail', 'Тренироваться можно и без цели. Задание конкретного вуза появится, когда добавишь программу.'), lessons);
+    root.append(goals ?? essayAsks(route), lessons);
     return;
   }
 
   if (!route) {
-    if(section === 'applications') { const applications=renderApplications(props);if(applications)root.append(applications); }
+    if(section === 'applications') { root.append(...removedNote(planIds, handlers)); const applications=renderApplications(props);if(applications)root.append(applications); }
     root.append(emptyNotice({ prepared: [], failed: planIds.length > 0, onRetry: handlers.onRetry }));
     const choose = el('button', 'button', 'Выбрать программы');
     choose.type = 'button';
@@ -739,6 +770,7 @@ export function renderRoute(root, props) {
   if (section === 'applications') {
     const goals = new Map(route.goals.map(goal => [goal.id, goal]));
     const applications = renderApplications({ ...props, goalPanel: id => goalPanel(id, goals.get(id), props) });
+    main.append(...removedNote(planIds, handlers));
     if (applications) main.append(applications);
     const choose = el('button', 'button button-quiet', 'Добавить программу');
     choose.type = 'button';
@@ -752,13 +784,16 @@ export function renderRoute(root, props) {
 
   const phases = () => phaseBlock(route, { ...handlers, tracks, zeroBudget: props.routeState?.planBudgetUsd === 0 });
   if (hasPreparationGoals(route, props.routeState)) {
+    // Считаем так же, как «Неделя» и «Заявки»: справки и шаги после подачи — не дела.
+    const tasks = route.steps.filter(isTask), total = tasks.length, done = tasks.filter(step => step.done).length;
     const progress = el('progress', 'route-bar');
-    progress.max = route.stats.total || 1;
-    progress.value = route.stats.done;
-    progress.setAttribute('aria-label', `Сделано ${route.stats.done} из ${route.stats.total}`);
+    progress.max = total || 1;
+    progress.value = done;
+    progress.setAttribute('aria-label', `Сделано ${done} из ${total}`);
     // Пустая полоска читается как поломка: показываем, когда что-то уже сделано.
-    if (route.stats.done) main.append(progress);
-    main.append(el('p', 'route-progress', `Сделано ${route.stats.done} из ${route.stats.total} дел плана`));
+    if (total && done) main.append(progress);
+    main.append(el('p', 'route-progress', total ? `Сделано ${done} из ${total} дел плана`
+      : 'Это понадобится для твоего набора. Сроки сверь, когда вуз их объявит.'));
     const warn = conditionsWarn(route, handlers.onRetry);
     if (warn) main.append(warn);
     main.append(phases(), alsoAsked(route));
@@ -783,19 +818,34 @@ export function renderRoute(root, props) {
   if (applyNotes) main.append(applyNotes);
 }
 
+// Убрать программу — одно нажатие, поэтому рядом сразу возврат.
+let removedGoal = null;
+function removedNote(planIds, handlers) {
+  if (!removedGoal || planIds.includes(removedGoal.id)) return [];
+  const { id, name } = removedGoal;
+  const line = el('div', 'today-actions');
+  const back = el('button', 'link-button', 'Вернуть');
+  back.type = 'button';
+  back.addEventListener('click', () => { removedGoal = null; handlers.onRemoveGoal(id); });
+  const text = el('p', 'route-detail', `«${name}» убрана из плана.`);
+  text.setAttribute('role', 'status');
+  line.append(text, back);
+  return [line];
+}
+
 // Всё о цели, чего нет в самой заявке: срок и статус сверху, редкое — под «Ещё».
 function goalPanel(id, goal, props) {
   const { route, routeState, handlers } = props;
   const remove = el('button', 'link-button danger', 'Убрать из плана');
   remove.type = 'button';
-  remove.addEventListener('click', () => handlers.onRemoveGoal(id));
+  remove.addEventListener('click', () => { removedGoal = goal ? { id, name: shortName({ name: { ru: goal.name } }) } : null; handlers.onRemoveGoal(id); });
   if (!goal) return { name: id, note: 'Программы больше нет в каталоге', nodes: [remove], more: [] };
   remove.setAttribute('aria-label', `Убрать ${goal.name} из плана`);
   const sent = isSent(statusOf(routeState, id).status);
   const open = el('a', 'link-button', 'Открыть программу');
   open.href = `#program/${encodeURIComponent(id)}`;
   const nodes = [statusRow(goal, route, routeState, handlers)];
-  if (!goal.prepared) nodes.push(el('p', 'route-detail', 'Подробного плана для этой программы пока нет. Сверь требования на её сайте.'));
+  if (!goal.prepared && !goalProgress(route, id).total && !goal.prepOnly) nodes.push(el('p', 'route-detail', 'Подробного плана для этой программы пока нет. Сверь требования на её сайте.'));
   if (!goal.conditionsLoaded) nodes.push(el('p', 'route-warn', 'Условия этой программы не загрузились. Обнови страницу.'));
   nodes.push(open);
   const more = [el('p', 'route-goal-meta', coverageLine(goal.coverage))];
@@ -805,5 +855,5 @@ function goalPanel(id, goal, props) {
   more.push(remove);
   const spotlight = el('a', 'link-button', 'Собрать подборку работ');
   spotlight.href = `#${spotlightHash(id)}`;
-  return { name: shortName({ name: { ru: goal.name } }), closes: sent ? '9' : goal.deadline?.closes ?? '8', note: sent ? 'Заявка отправлена' : deadlineLine(goal), nodes, more, kit: [spotlight] };
+  return { name: shortName({ name: { ru: goal.name } }), closes: sent ? '9' : goal.deadline?.closes ?? '8', note: sent ? 'Заявка отправлена' : deadlineLine(goal, props.programs?.find(program => program.id === id)?.deadline?.opens), nodes, more, kit: [spotlight] };
 }

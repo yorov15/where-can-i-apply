@@ -92,12 +92,14 @@ export function deadlineLine(deadline, today) {
 
 const PARTS = [['tuition', 'учёбу'], ['living', 'жильё'], ['travel', 'перелёт']];
 
-export function coverageLine(coverage) {
+export function coverageLine(coverage, name = '') {
   const c = coverage ?? {};
   const covered = PARTS.filter(([key]) => c[key] === true).map(([, word]) => word);
   const own = PARTS.filter(([key]) => c[key] === false).map(([, word]) => word);
   if (!covered.length && !own.length) return 'Что покрывает — в подробностях';
   const ownText = own.length ? `${joinAnd(own)} — за свой счёт` : '';
+  // Помощь есть, но её размер не обещан: «за свой счёт» спорило бы с названием.
+  if (!covered.length && /стипенди|помощ/iu.test(name)) return 'Полного покрытия не обещают, размер помощи — в подробностях';
   if (!covered.length) return ownText.charAt(0).toUpperCase() + ownText.slice(1);
   return `Покрывает ${joinAnd(covered)}${ownText ? `; ${ownText}` : ''}`;
 }
@@ -191,7 +193,7 @@ export function planStepTitle(step) {
     return verb + shown.slice(first.length);
   }
   if (step?.kind === 'document' && shown && !/^(?:Открой|Проверь|Подготовь|Сверь|Возьми|Подай|Напиши|Запроси|Заполни|Загрузи|Приложи|Попроси)\s/u.test(shown)) {
-    return splitTitle(`Проверь в списке документов: ${shown}`).short;
+    return splitTitle(`Проверь: ${shown}`).short;
   }
   return shown;
 }

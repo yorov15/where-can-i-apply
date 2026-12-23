@@ -59,7 +59,8 @@ export function experienceForm(entry,props,onSaved) {
   const value=drafts.get(draftKey)??entry??{kind:'project',goals:[]};
   const form=el('form','journey-form');form.dataset.experienceForm=id;
   field(form,'Как называется занятие или работа?','title',value.title,{type:'text',max:160,required:true});
-  selectField(form,'Вид опыта','kind',EXPERIENCE_KINDS,value.kind);
+  // В резюме уходит короткое «Инициатива», а в выборе ищут волонтёрство.
+  selectField(form,'Вид опыта','kind',EXPERIENCE_KINDS.map(([id,name])=>[id,id==='community'?'Волонтёрство или своя инициатива':name]),value.kind);
   field(form,'Когда и как долго? · необязательно','period',value.period,{type:'text',max:120});
   const skillBox=el('fieldset');skillBox.dataset.skills='';skillBox.append(el('legend',null,`Какие навыки показывает опыт? · до ${MAX_SKILLS}, необязательно`));
   const skills=EXPERIENCE_SKILLS.map(([code,title])=>{
@@ -134,7 +135,7 @@ export function renderPortfolio(props,note='') {
       });
       const progress=entry.workPlan?(entry.workPlan.paused?'На паузе':`${entry.workPlan.steps.filter(step=>step.done).length} из ${entry.workPlan.steps.length} шагов`):EXPERIENCE_KINDS.find(([id])=>id===entry.kind)?.[1];
       const {draft,proof}=recordStatus(entry);
-      caption.append(el('small','journey-meta',[progress,entry.period,draft&&'черновик',!proof&&'без подтверждения'].filter(Boolean).join(' · ')));summary.append(caption);card.append(summary);
+      caption.append(el('small','journey-meta',[progress,entry.period,draft&&'черновик: допиши, что сделал и что вышло',!proof&&'без подтверждения'].filter(Boolean).join(' · ')));summary.append(caption);card.append(summary);
       const work=renderWorkPlan(entry,props,saved);if(work)card.append(work);
       const facts=el('details','journey-edit');facts.open=!entry.workPlan;facts.append(el('summary',null,'Опыт и результаты'));
       for(const [name,title] of [['role','Личный вклад'],['actions','Действия'],['result','Результат'],['reflection','Вывод']])paragraph(facts,title,entry[name]);
@@ -154,7 +155,7 @@ export function renderPortfolio(props,note='') {
       }));card.append(remove);collection.append(card);
     }
     if(portfolio.experiences.length&&props.routeState?.goals?.length){const pack=el('a','button','Собрать список для анкеты вуза');pack.href='#route/pack';box.append(pack);}
-    const add=el('details','journey-edit');add.dataset.addExperience='';add.append(el('summary',null,'Добавить запись'));
+    const add=el('details','journey-edit');add.dataset.addExperience='';add.append(el('summary',portfolio.experiences.length?null:'button','Добавить запись'));
     rememberOpen(add,'add',drafts.has('experience:new'));
     add.append(experienceForm(null,props,saved));box.append(add);
     // Для тех, у кого опыта пока нет: свой проект, занятие на несколько месяцев или конкурс.

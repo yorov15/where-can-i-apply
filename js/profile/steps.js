@@ -96,7 +96,11 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
 
   form.addEventListener('change', () => { if (active) paintNext(); });
 
+  // Поле не теряет фокус между нажатием и отпусканием: иначе под полем
+  // появляется строка, кнопка уезжает и первое нажатие пропадает.
+  next.addEventListener('mousedown', (event) => event.preventDefault());
   next.addEventListener('click', () => {
+    if (form.contains(document.activeElement) && document.activeElement !== next) document.activeElement.blur();
     const missing = firstMissing(step, values());
     if (missing) {
       error.textContent = askText(missing);
@@ -105,7 +109,8 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
     }
     const bad = steps[step].querySelector('[aria-invalid="true"]');
     if (bad) {
-      error.textContent = steps[step].querySelector('.field-error')?.textContent || 'Проверь значение в поле';
+      // Что не так, уже написано под полями: здесь только зовём туда.
+        error.textContent = 'Исправь поле с красной рамкой.';
       bad.focus();
       return;
     }
@@ -137,7 +142,8 @@ export function setupWizard({ box, form, progress, progressLabel, back, next, fi
       if (wrong) {
         step = steps.findIndex((node) => node.contains(wrong));
         paint(true);
-        error.textContent = steps[step].querySelector('.field-error')?.textContent || 'Проверь значение в поле';
+        // Что не так, уже написано под полями: здесь только зовём туда.
+        error.textContent = 'Исправь поле с красной рамкой.';
         wrong.focus();
         return false;
       }

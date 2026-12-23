@@ -259,6 +259,7 @@ function pastCard(goal, handlers) {
 
 function goalRow(goal, today, handlers, past) {
   if (past) return dateRow({ date: past.closes, title: goal.name, note: past.expected ? 'примерный срок прошёл, проверь новый у программы' : 'срок прошёл', run: () => handlers.onOpenApplication(goal.id) });
+  if (goal.year && !goal.sent) return dateRow({ title: goal.name, note: `набор ${goal.year} года, срок ещё не объявлен`, run: () => handlers.onOpenApplication(goal.id) });
   const left = goal.sent ? goal.line : `осталось ${goal.left} ${plural(goal.left, 'дело', 'дела', 'дел')}`;
   const when = goal.sent ? '' : goal.closes ? `${goal.days === 0 ? 'сегодня' : daysText(goal.days)}${goal.expected ? ' (примерный срок)' : ''}${goal.clock ? ` · до ${goal.clock} по твоему времени` : ''} · ` : 'срок не назван · ';
   return dateRow({ date: goal.sent ? null : goal.closes, title: goal.name, note: when + left, run: () => handlers.onOpenApplication(goal.id) });
@@ -288,7 +289,7 @@ function upcomingWeeks(plan, props, previous) {
       const item = el('details', 'route-more');
       item.dataset.weekStart = week.start;
       item.open = prior?.open ?? false;
-      const label = el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.minutes} мин`);
+      const label = el('summary', null, `${formatDate(week.start)} — ${formatDate(week.end)} · ${week.tasks.length ? `${week.minutes} мин` : 'дел пока нет'}`);
       if (prior?.firstElementChild === active) restoreFocus = label;
       item.append(label);
       const tasks = el('ul', 'route-gaps');
@@ -306,7 +307,7 @@ function upcomingWeeks(plan, props, previous) {
         if (item.open) explain();
         else item.addEventListener('toggle', explain);
       }
-      item.append(week.tasks.length ? tasks : el('p', 'route-detail', 'Пока нет запланированных дел.'));
+      item.append(week.tasks.length ? tasks : el('p', 'route-detail', 'Дела появятся здесь, когда до них дойдёт очередь.'));
       box.append(item);
     }
   };
@@ -396,9 +397,9 @@ function programChecks(plan, props, warnings) {
   if (plan.backup) {
     const row = el('li');
     row.dataset.planBackup = plan.backup.status;
-    row.append(el('strong', null, plan.backup.status === 'conditional' ? 'Запас: проверь расходы' : 'Запас'));
+    row.append(el('strong', null, plan.backup.status === 'conditional' ? 'Вариант на запас: проверь расходы' : 'Вариант на запас'));
     if (plan.backup.id) row.append(link(plan.backup.name, `#program/${encodeURIComponent(plan.backup.id)}`, null),
-      el('p', 'route-detail', 'Предложение, не сохранённая цель.'));
+      el('p', 'route-detail', 'Это предложение Nerio. В твой план программа не добавлена.'));
     appendDecision(row, plan.backup, props);
     rows.append(row);
   }

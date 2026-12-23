@@ -65,7 +65,7 @@ export function documentTitle(step, kind, stage) {
       title = number ? `Напиши личное заявление по форме ${number}` : form ? 'Напиши личное заявление' : 'Напиши мотивационное письмо';
     }
     if (stage === 'start') {
-      if (/^Проверь в списке документов: /u.test(title)) return title.replace(/^Проверь в списке документов: /u, 'Выбери историю для: ');
+      if (/^Проверь: /u.test(title)) return title.replace(/^Проверь: /u, 'Выбери историю для: ');
       return /заявк/iu.test(title) ? title : title.replace(/^Напиши |^Заполни /u, 'Начни черновик: ');
     }
     if (stage === 'check') return title.replace(/^Напиши |^Заполни /u, 'Проверь черновик: ');

@@ -142,7 +142,8 @@ const UNIT = {
 
 export function materialLine(item) {
   // «Другое» ничего не называет: что это, скажет сам текст.
-  const parts = [item.type === 'other' ? null : TYPE[item.type] ?? item.type, NEED[item.need]?.toLowerCase()];
+  if (item.type === 'other') return item.need === 'required' ? item.ru : `${NEED[item.need]}. ${item.ru}`;
+  const parts = [TYPE[item.type] ?? item.type, NEED[item.need]?.toLowerCase()];
   if (item.count) parts.push(`${item.count} ${plural(item.count, 'штука', 'штуки', 'штук')}`);
   if (item.limit) {
     const [one, many] = UNIT[item.limit.unit];

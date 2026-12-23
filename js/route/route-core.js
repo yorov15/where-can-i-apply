@@ -521,7 +521,8 @@ export function buildRoute({
     prepared: Boolean(prepared),
     // false значит: условия ещё не приехали, и UI должен их перезапросить.
     conditionsLoaded: conditions !== null,
-    goal,
+    // Выпуск позже этого набора: экраны не выдают его срок за срок ученика.
+    goal: prepOnly ? { ...goal, prepOnly } : goal,
     // Причины — ровно то, что сказал evaluate: своих формулировок о том,
     // чего не хватает, маршрут не придумывает.
     gaps: verdict.reasons,

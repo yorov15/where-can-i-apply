@@ -77,8 +77,8 @@ export function todayModel({ route, routeState, weekly, study, today, todayFocus
   // Цели — по строке: страна, срок подачи и сколько дел осталось. Подробности — в «Заявках».
   const goals = (route?.goals ?? []).map(goal => {
     const entry = statusOf(routeState, goal.id), progress = goalProgress(route, goal.id);
-    const closes = goal.deadline?.closes && goal.deadline.state !== 'closed' ? goal.deadline.closes : null;
-    return { id: goal.id, name: shortName(goal.name), country: goal.country ? countryName(goal.country) : null,
+    const closes = !goal.prepOnly && goal.deadline?.closes && goal.deadline.state !== 'closed' ? goal.deadline.closes : null;
+    return { id: goal.id, year: goal.prepOnly?.year ?? null, name: shortName(goal.name), country: goal.country ? countryName(goal.country) : null,
       closes, clock: goal.deadline?.clock, days: closes ? daysBetween(today, closes) : null, expected: goal.deadline?.confidence !== 'confirmed', left: progress.missing.length,
       sent: isSent(entry.status), status: entry.status, line: progressLine(progress, entry) };
   }).sort((a, b) => Number(a.sent) - Number(b.sent) || (a.closes ?? '9999').localeCompare(b.closes ?? '9999'));
@@ -251,7 +251,8 @@ export function nowCard(model, props) {
   // Почему, как и откуда — в «Подробнее».
   const title = el('h3', 'today-now-title', weekTaskTitle(next, props));
   title.tabIndex = -1; // сюда приходит фокус после «Готово»
-  card.append(el('p', 'today-tag', 'Следующее дело'), title);
+  // Над новым делом, а не под ним: внизу на телефоне отмену не видно.
+  card.append(el('p', 'today-tag', 'Следующее дело'), ...doneNote(week, handlers), title);
   const facts=[next.minutes>0?`${next.minutes} мин`:'',names.length>2?`для ${names.length} программ`:names.length?`для ${names.join(' и ')}`:'',label.context?`работа «${label.context}»`:''].filter(Boolean).join(' · ');
   if(facts)card.append(el('p','route-detail',facts));
   // Как сделать: первая строка инструкции видна сразу, остальное в «Подробнее».
@@ -279,19 +280,23 @@ export function nowCard(model, props) {
   prerequisite.hidden=!practice&&!needsResult;
   // Шаг работы закрывается одной кнопкой в форме результата, как в самой работе.
   const finish=next.kind==='portfolio'&&Boolean(next.workStepId&&next.experienceId);
-  const open = openLink(next.url, next.afterAction === 'visa' ? 'Официальный источник о визе' : safeHttpUrl(next.url) ? materialLabel(safeHttpUrl(next.url)) : '');
+  // Бумагу и рекомендацию делают не на сайте: там только правила.
+  const paper = step?.kind === 'document' || ['recommendation', 'documents'].includes(next.checkpointKind ?? next.kind);
+  const open = openLink(next.url, next.afterAction === 'visa' ? 'Официальный источник о визе' : paper ? 'Открыть официальную страницу' : safeHttpUrl(next.url) ? materialLabel(safeHttpUrl(next.url)) : '');
   // Одна главная кнопка: если есть материал, «Готово» становится тихой.
-  const done = el('button', open ? 'button button-quiet' : 'button', 'Готово');
+  if (open && paper) open.className = 'button button-quiet';
+  const done = el('button', open && !paper ? 'button button-quiet' : 'button', 'Готово');
   done.disabled=practice||needsResult;
   const outcome=renderTaskOutcome(week.key,next,props,finish?()=>handlers.onRedraw?.():()=>{done.disabled=false;prerequisite.hidden=true;},finish);
   const row = el('div', 'today-actions');
-  if (open) row.append(open);
+  if (open && !paper) row.append(open);
   done.type = 'button';
   done.addEventListener('click', () => {
     justDone = { week: week.key, taskId: next.taskId, title: title.textContent };
     handlers.onWeeklyToggle(week.key, next.taskId);
   });
   if(!finish)row.append(done);
+  if (open && paper) row.append(open);
   if(finish)prerequisite.hidden=!practice;
   // Без записи результата шаг работы не закрыть: форма остаётся на виду.
   const formFirst=practice||needsResult||finish;
@@ -304,7 +309,7 @@ export function nowCard(model, props) {
   if (next.examBeforeApplyFor?.length) more.append(el('p', 'route-detail', 'Сначала проверь, какое подтверждение примет вуз. Если оно уже есть, новый экзамен не нужен.'));
   taskDetails(more,next,step,props,week,lead);
   if(!formFirst)more.append(outcome);
-  card.append(more, ...doneNote(week, handlers));
+  card.append(more);
   return card;
 }
 

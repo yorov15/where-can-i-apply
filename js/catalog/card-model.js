@@ -127,7 +127,7 @@ export function cardModel({ program, verdict, deadline }, extra, today) {
     title: program.name?.ru ?? program.id,
     headline: headline(verdict, program),
     deadlineLine: deadlineLine(program.deadline, today),
-    coverageLine: coverageLine(program.coverage),
+    coverageLine: coverageLine(program.coverage, program.name?.ru),
     hasDetails,
     conditionsPending,
     conditionsFailed,

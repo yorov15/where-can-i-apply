@@ -44,7 +44,9 @@ function renderList(props) {
   const rows = materialRows(props.handlers.getRouteState());
   // Паспорт и табель ищут и здесь, а лежат они среди дел.
   if (props.routeState?.goals?.length) rows.unshift(['Документы', 'Паспорт, табель, справки: в «Делах»', '#route/preparation']);
-  for (const [title, note, href] of rows) {
+  for (const [title, state, href] of rows) {
+    // Волонтёрство и олимпиады ищут глазами: называем, что сюда писать.
+    const note = href === '#route/work' && state === 'Пока пусто' ? 'Проекты, волонтёрство, работа, олимпиады' : state;
     const row = el('li'), link = el('a', null, title);
     link.href = href;
     link.append(el('small', 'journey-meta', note));
