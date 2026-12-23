@@ -11,15 +11,15 @@ import { evaluate } from '../catalog/verdict.js';
 import { feeOf } from '../catalog/cost.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { formatDate, planStepTitle } from '../lib/format.js';
-import { applicationForm, filingExamRequirement, orderWeekTasks, examTargetSource } from './week-priority.js';
+import { applicationForm, filingExamRequirement, orderWeekTasks, examTargetSource, filingPriority, preparationCycle } from './week-priority.js';
 import { goalRoles } from './goal-roles.js';
 import { missedWeekHistory } from './plan-history.js';
 import { languageNotice, scopedHskProgress } from './language-readiness.js';
 import { schoolWindow, weekCapacity } from './school-week.js';
 import { readinessSchedule } from './filing-readiness.js';
 import { placeDocumentCourse } from './document-queue.js';
-import { examFallback, examRiskName, goalExamRisk, grantSupplementCheck, intakeExamRisk, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
-import { distinguishWeekTitles, documentTitle, schoolTranscriptRequest, shortGoal } from './week-task-copy.js';
+import { examFallback, examRiskName, goalExamRisk, grantSupplementCheck, intakeExamRisk, submittedMaterialChecks, urgentExamRisk, zeroBudgetNotice } from './plan-constraints.js';
+import { distinguishWeekTitles, documentTitle, refereeContacts, schoolTranscriptRequest, shortGoal } from './week-task-copy.js';
 
 const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const pickEarlier = (a, b) => a < b ? a : b;
@@ -74,8 +74,11 @@ function identifyGoals({ route, programs, profile, today, routeState, budgetUsd,
     const sent = isSent(status);
     const block = verdict?.reasons.find(({ field, status }) => status === 'fail' && BLOCKS.has(field));
     const fee = feeOf({ textConditions: conditions[goal.id], feeWaiver: pages[goal.id]?.feeWaiver });
-    const blocked = goal.deadline.state === 'closed' || Boolean(goal.deadline.closes && goal.deadline.closes < today) || block;
-    return { ...goal, program, index, status, sent, blocked, verdict, fee,
+    const prepOnly = !sent && (!block || block.field === 'graduationYear' && block.code === 'graduationYear.after-cycle')
+      ? preparationCycle({ profile, program, deadline: goal.deadline, today, conditions: conditions[goal.id],
+        graduationBlocked: block?.code === 'graduationYear.after-cycle' }) : null;
+    const blocked = Boolean(goal.deadline.state === 'closed' || goal.deadline.closes && goal.deadline.closes < today || block || prepOnly);
+    return { ...goal, program, index, status, sent, blocked, verdict, fee, prepOnly,
       profileBlocked: Boolean(block), blockedByField: block?.field, budget: budgetUsd != null && !fee && program?.feeFree === true ? 'free' : feeStatus(fee, budgetUsd), role: null,
       reason: sent ? 'Заявка уже отправлена.' : blocked ? 'На этот цикл не планируем подачу. Сверь причину в карточке программы.' : '' };
   });
@@ -273,8 +276,8 @@ function createCourse(courses, { id, kind, title, goalIds, library }) {
 function checkpoint(goal, tasks, today) {
   const next = tasks.find((task) => !task.done && task.programIds?.includes(goal.id));
   if (next) return { id: `checkpoint:${goal.id}:${next.taskId}`, kind: next.checkpointKind ?? next.kind, title: next.title,
-    date: next.dueOn ?? next.day ?? (next.privateAction || next.checkpointKind === 'response' ? null : next.plannedBy ?? pickLater(today, next.weekEnd)),
-    estimated: !next.dueOn && next.officialDue !== true, ...(next.dueOn ? { privateDue: true } : {}), taskId: next.taskId };
+    date: next.dueOn ?? next.publicDue ?? next.day ?? (next.privateAction || next.checkpointKind === 'response' ? null : next.plannedBy ?? pickLater(today, next.weekEnd)),
+    estimated: !next.dueOn && !next.publicDue && next.officialDue !== true, ...(next.dueOn ? { privateDue: true } : {}), taskId: next.taskId };
   return { id: `checkpoint:${goal.id}`, kind: 'review', title: goal.sent ? 'Запиши ответ вуза' : 'Сверь условия следующего набора',
     date: null, estimated: false };
 }
@@ -307,7 +310,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   if (current.schoolWeek) warnings.push({ code: 'school-exam-week',
     text: `Школьные экзамены: на этой неделе доступно ${current.budget} мин вместо обычных ${minutes}. ${current.blockedDays.length ? 'На занятые дни дела не назначаются. ' : ''}Несрочные тренировки перенесены или пропущены. Если подача близко, сначала открой условия и проверь, что можно успеть.` });
   const applyWarnings = new Set();
-  for (const goal of active) {
+  for (const goal of goals.filter(({ sent, blocked, prepOnly }) => !sent && (!blocked || prepOnly))) {
     const notice = goal.program && profile && languageNotice({ goalId: goal.id, rule: goal.program.eligibility?.language,
       verdict: goal.verdict, profile, conditions: conditions[goal.id], page: pages[goal.id] });
     if (notice) {
@@ -353,6 +356,17 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       kind: 'followup', checkpointKind: 'offer', minutes: 15, done: false, programIds: [action.goalId], hint,
     }, action.dueOn, 2) });
   }
+  const submittedChecks = submittedMaterialChecks({ goals, state:routeState, profile, today, conditions, pages });
+  const addSubmitted = ({ key, goalId, kind, title, hint, due, url }) => {
+    const goal = byId.get(goalId);
+    const name = shortGoal(goal) || goalId;
+    addTask(current, { taskId: `plan:${current.key}:submitted:${key}`,
+      kind: 'followup', checkpointKind: `submitted-${kind}`, done: false, title: `${title}: ${name}`,
+      minutes: 15, hint, programIds: [goalId], url,
+      ...(due ? { publicDue: due, actionDue: due, priorityDate: due, plannedBy: pickEarlier(current.end, due) } : {}) },
+    old, due ?? current.end);
+  };
+  quick.push(...submittedChecks.filter(check => check.due).map(check => ({ dueOn: check.due, reserve: () => addSubmitted(check) })));
   quick.sort((a, b) => compareDate(a.dueOn, b.dueOn)).forEach(item => item.reserve());
   const exams = (study?.active ?? []).map((entry) => ({ ...entry, programIds: active
     .filter(({ id }) => needsTaskForGoal(entry.step, id)).map(({ id }) => id) })).filter((entry) => entry.programIds.length);
@@ -360,12 +374,18 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const step of route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step))) {
     const exam = examPlans[step.id];
     for (const goal of goals) {
-      if (goal.sent || goal.profileBlocked || !needsTaskForGoal(step, goal.id)) continue;
+      if (goal.sent || goal.profileBlocked || goal.prepOnly || !needsTaskForGoal(step, goal.id)) continue;
       const requirement = filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]);
       if (!requirement) continue;
       const conditionalCertificate = requirement === 'certificate-if-needed';
       const signal = goalExamRisk(step, exam, goal, profile, today, conditionalCertificate);
       if (!signal) continue;
+      if (exam?.needsSectionCheck && signal !== 'closed') {
+        // Сначала проверяем уже имеющийся сертификат. Расчёт даты новой
+        // записи сейчас не говорит, что ученику нужно сдавать тест снова.
+        applyWarnings.add(goal.id);
+        continue;
+      }
       if (!risks.has(goal.id)) risks.set(goal.id, []);
       risks.get(goal.id).push({ step, exam, signal, conditionalCertificate });
     }
@@ -386,7 +406,30 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   const examNeeded = new Set();
   // Резервируем выбор экзамена до мест для регулярной практики/подачи.
   // Галочка выбора не закрывает требование о результате самого экзамена.
-  const unfinishedChoices = route.steps.filter((step) => !step.done && step.kind === 'test' && isTask(step))
+  for (const step of route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step)
+    && examPlans[step.id]?.needsSectionCheck)) {
+    const goalsToCheck = active.filter(goal => needsTaskForGoal(step, goal.id));
+    if (!goalsToCheck.length) continue;
+    const goalIds = goalsToCheck.map(({ id }) => id);
+    const earliest = [...goalsToCheck].sort((a, b) => filingPriority(a.deadline).localeCompare(filingPriority(b.deadline)))[0];
+    const closes = earliest.deadline.closes;
+    const bound = closes ?? current.end;
+    const hint = 'Открой свой сертификат и сравни аудирование, чтение, письмо и речь с условиями программы. Пока не записывайся на новый экзамен. Решай вопрос о пересдаче, только если сертификат не подходит.';
+    for (const week of weeks) {
+      if (week.start > bound) break;
+      const taskId = `plan:${week.key}:ielts-sections:${step.id}`;
+      if (addTask(week, { taskId, title: 'Сверь баллы по четырём частям IELTS в своём сертификате',
+        kind: 'verify', checkpointKind: 'exam', minutes: 15, done: false, programIds: goalIds,
+        preparesRouteId: step.id, examBeforeApplyFor: goalIds, plannedBy: pickEarlier(bound, week.end),
+        priorityDate: closes, hint, url: safeHttpUrl(step.links?.[0]?.url ?? pages[earliest.id]?.source?.url),
+      }, week === current ? old : [], bound)) {
+        choiceTasks.set(step.id, { taskId, week, goalIds });
+        break;
+      }
+    }
+  }
+  const unfinishedChoices = route.steps.filter((step) => !step.done && step.kind === 'test' && isTask(step)
+    && !examPlans[step.id]?.needsSectionCheck)
     .map((step) => ({ step, members: (step.members ?? []).filter(({ programId, examChoice }) =>
       examChoice && byId.has(programId) && !byId.get(programId).sent && !byId.get(programId).blocked && needsTaskForGoal(step, programId)) }))
     .filter(({ members }) => members.length)
@@ -424,8 +467,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   const choicesFor = (ids) => [...choiceTasks.values()].filter(({ goalIds }) => ids.some((id) => goalIds.includes(id)));
 
   const backup = goalRoles({ goals, programs, profile, today, pages, conditions, budgetUsd, risks, notices:warnings, routeState, requireLivingCoverage:requireLivingCoverage === true, cataloguePending });
-  const filing = [...goals].sort((a, b) => compareDate(a.deadline.confidence === 'confirmed' && !a.blocked && !a.sent ? a.deadline.closes : null,
-    b.deadline.confidence === 'confirmed' && !b.blocked && !b.sent ? b.deadline.closes : null));
+  const officialFiling = goal => goal.deadline.confidence === 'confirmed' && !goal.blocked && !goal.sent ? goal.deadline : null;
+  const filing = [...goals].sort((a, b) => filingPriority(officialFiling(a)).localeCompare(filingPriority(officialFiling(b))));
   const nextActions = [];
   const decisionHints = new Map();
   const grantChecks = new Map();
@@ -447,7 +490,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       decisionHints.set(goal.id, { text:[goal.requiredExamProof, prior?.text].filter(Boolean).join(' '),
         url:prior?.url ?? safeHttpUrl(pages[goal.id]?.source?.url) });
     }
-    if (goal.blocked && !goal.sent && !risks.has(goal.id)) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
+    if (goal.blocked && !goal.sent && !goal.prepOnly && !risks.has(goal.id)) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
     for (const risk of risks.get(goal.id) ?? []) {
       const other = active.find(candidate => candidate.id !== goal.id && candidate.role === 'backup' && !risks.has(candidate.id)
         && (budgetUsd !== 0 || candidate.budget === 'free'));
@@ -457,11 +500,13 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       const previous = decisionHints.get(goal.id);
       if (!previous) decisionHints.set(goal.id, notice);
     }
-    if (goal.sent) {
-      if (goal.status === 'submitted') addTask(current, {
-        taskId: `plan:${current.key}:answer:${goal.id}`, title: `Проверь ответ по заявке: ${shortGoal(goal) || goal.id}`, kind: 'followup', checkpointKind: 'response',
-        minutes: 10, done: false, programIds: [goal.id], hint: 'Открой кабинет подачи. Если пришёл ответ, сохрани его в «Заявках». Дата ответа не назначена.',
-      }, old);
+    if (goal.sent) continue;
+    if (goal.prepOnly) {
+      const url = safeHttpUrl(pages[goal.id]?.source?.url);
+      addTask(current, { taskId: `plan:${current.key}:prepare-cycle:${goal.id}:${goal.prepOnly.year}`,
+        title: `Наметь подготовку к своему набору: ${shortGoal(goal) || goal.id}`, kind: 'action',
+        checkpointKind: 'prepare-cycle', minutes: 20, done: false, programIds: [goal.id], url,
+        hint: `Твой выпуск в ${goal.prepOnly.year} году. Выпиши экзамены и справки, которые могут понадобиться, и выбери один шаг подготовки без оплаты. Срок своей подачи сверь, когда объявят твой набор.` }, old);
       continue;
     }
     if (goal.blocked) {
@@ -495,7 +540,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       title: grant?.title ?? (conditional ? 'Проверь, всё ли готово для подачи' : 'Проверь комплект перед подачей'),
       applicationGoalId: goal.id,
       kind: 'action', checkpointKind: 'apply', minutes: 20, done: false, programIds: [goal.id], plannedBy: closes, priorityDate: closes,
-      ...(official ? { actionDue: closes } : {}),
+      ...(official ? { actionDue: closes, ...(goal.deadline.clock ? { actionDueClock: goal.deadline.clock } : {}) } : {}),
       ...(dependsOn.length ? { dependsOn } : {}),
       officialDue: official, hint: grant?.text ?? (conditional ? 'Сверь цикл, комплект и ограничения. Не отправляй, пока они не прояснились.'
         : 'Открой форму и проверь обязательные материалы. Отправляй, только если всё готово. Сохрани подтверждение.'),
@@ -504,6 +549,12 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         text: 'Не хватило времени на проверку заявки. Открой условия подачи сейчас и проверь, что можно отправить вовремя.' });
     }
   }
+
+  for (const check of submittedChecks.filter(item => !item.due)) addSubmitted(check);
+  for (const goal of filing.filter(item => item.status === 'submitted')) addTask(current, {
+    taskId: `plan:${current.key}:answer:${goal.id}`, title: `Проверь ответ по заявке: ${shortGoal(goal) || goal.id}`, kind: 'followup', checkpointKind: 'response',
+    minutes: 10, done: false, programIds: [goal.id], hint: 'Открой кабинет подачи. Если пришёл ответ, сохрани его в «Заявках». Дата ответа не назначена.',
+  }, old);
 
   // Ближайшие сроки других заявок уже получили место; проверка дороги
   // и жилья без даты не вытесняет саму подачу.
@@ -658,7 +709,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   }
 
   for (const goal of goals) {
-    if (goal.status === 'answered' || goal.profileBlocked) continue;
+    if (goal.status === 'answered' || goal.profileBlocked || goal.prepOnly) continue;
     // Открытый справочный курс: документы после предварительного решения
     // не превращаются в задачи подачи и не расходуют её недельный бюджет.
     const deferred = route.steps.filter(step => step.phase === 'after' && step.programIds?.includes(goal.id)
@@ -677,7 +728,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
 
   const admin = route.steps.filter((step) => !step.done && isTask(step) && step.kind !== 'apply')
     .map((step) => ({ step, goalIds: active.filter(({ id }) => needsTaskForGoal(step, id)).map(({ id }) => id), kind: actionType(step) }))
-    .filter(({ goalIds, step, kind }) => goalIds.length && (kind !== 'exam' || !exams.some(({ step: exam }) => exam.id === step.id)));
+    .filter(({ goalIds, step, kind }) => goalIds.length && (kind !== 'exam' || !examPlans[step.id]?.needsSectionCheck && !exams.some(({ step: exam }) => exam.id === step.id)));
   for (const goal of active) {
     const summary = essayOutline(essaySpecs[goal.id], today);
     if (!summary.count || summary.cycle.countScope || admin.some(({ step, kind, goalIds }) => kind === 'essay' && goalIds.includes(goal.id)
@@ -729,6 +780,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   for (const entry of admissionCourses.filter(({ need }) => need === 'required')) scheduleRecommendation(entry);
 
   const extraPractice = [];
+  const capacityByGoal = new Map();
   const schoolRequests = admin.filter(({ step }) => schoolTranscriptRequest(step));
   let sharedSchoolRequest;
   const courseDocumentIds = placeDocumentCourse({ admin, weeks, current, old, today, byId, courses, warnings, applyWarnings, addTask, routeState, pages });
@@ -810,7 +862,8 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       continue;
     }
     if (courseDocumentIds.has(step.id)) continue;
-    const library = kind === 'exam' ? examCourse(step) : applicationCourse(kind);
+    const contactsOnly = kind === 'recommendation' && refereeContacts(step);
+    const library = kind === 'exam' ? examCourse(step) : contactsOnly ? null : applicationCourse(kind);
     const exam = examPlans[step.id];
     const source = budgetUsd === 0 && (kind === 'fees' || kind === 'exam') ? safeHttpUrl(library?.checkpoint?.source?.url ?? pages[goalIds[0]]?.source?.url) : safeHttpUrl(step.links?.[0]?.url);
     const courseId = library ? createCourse(courses, { id: `course:${step.id}`, kind,
@@ -833,7 +886,9 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       ? 'По текущему расчёту результат может не успеть. Сверь разрешённую альтернативу или следующий набор до оплаты экзамена.'
       : 'Сверь принимаемый формат, уровень и дату; пробник не заменяет сертификат.'].filter(Boolean).join(' ') + noPay
       : kind === 'fees' && budgetUsd === 0 ? goalIds.map(id => decisionHints.get(id)?.text).filter(Boolean)[0]
-        ?? 'Сначала проверь цену и условия освобождения. Пока не оплачивай.' : TASK_NAMES[kind][1];
+        ?? 'Сначала проверь цену и условия освобождения. Пока не оплачивай.'
+      : contactsOnly ? 'Если форма просит поручителей, получи разрешение указать два контакта. Один поручитель должен знать занятие из твоего ответа; если ещё учишься в школе, один должен быть из школы. Сверь имена и контакты в форме.'
+      : TASK_NAMES[kind][1];
     const closes = goalIds.map((id) => byId.get(id).deadline.closes).filter(Boolean).sort()[0];
     const priorityDate = [step.startBy, step.due, closes].filter(Boolean).sort()[0];
     const due = closes ?? current.end;
@@ -887,7 +942,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       taskId: `week:${week.key}:${step.id}`,
       ...(!['exam', 'fees'].includes(kind) ? { routeId: step.id }
         : kind === 'exam' ? { preparesRouteId: step.id } : {}),
-      title: firstWeek && kind !== 'recommendation' ? documentTitle(step, kind, 'check') : title, kind: 'action', checkpointKind: kind,
+      title: firstWeek ? documentTitle(step, kind, 'check') : title, kind: 'action', checkpointKind: kind,
       minutes: kind !== 'exam' && library ? Math.min(45, library.checkpoint.minutes) : 25, done: false,
       courseId, programIds: goalIds, plannedBy: pickEarlier(lastAllowed, week.end), priorityDate,
       ...(dependsOn.length ? { dependsOn } : {}), hint, url: source,
@@ -918,11 +973,19 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
             : 'Пройди часть модуля за отведённое время. Оставшееся можно продолжить позже.'].filter(Boolean).join(' ') } });
       }
     }
-    if (!placed) {
-      goalIds.forEach((id) => applyWarnings.add(id));
-      warnings.push({ code: 'preparation-capacity', goalId: goalIds[0], text: 'Дело осталось за пределами плана. Проверь, можно ли успеть или выбрать другую цель.' });
+    if (!placed) for (const id of goalIds) {
+      applyWarnings.add(id);
+      if (!capacityByGoal.has(id)) {
+        const deadline = byId.get(id).deadline;
+        const due = deadline.confidence === 'confirmed' && deadline.closes
+          ? ` Срок подачи: ${formatDate(deadline.closes)}${deadline.clock ? ` в ${deadline.clock} по твоему времени` : ''}.` : '';
+        capacityByGoal.set(id, { code: 'preparation-capacity', goalId: id,
+          text: `Первое дело без места: «${title}».${due} Остальные дела проверь в списке «Не вошло в неделю».`,
+          url: safeHttpUrl(step.links?.[0]?.url ?? pages[id]?.source?.url) });
+      }
     }
   }
+  warnings.push(...capacityByGoal.values());
   for (const row of [...extraPractice, ...practiceRows].sort((a,b) => a.week.start.localeCompare(b.week.start))) {
     if (!placedPractice.has(row)) addPractice(row);
   }
@@ -965,7 +1028,7 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
   // расписание при подключении полной оболочки Недели.
   function completePlan({money, recovery}) {
     const moneyExams = route.steps.filter(step => !step.done && step.kind === 'test' && isTask(step)
-      && !examPlans[step.id]?.certifiedTargetMet).flatMap(step => {
+      && !examPlans[step.id]?.certifiedTargetMet && !examPlans[step.id]?.needsSectionCheck).flatMap(step => {
       const needed = active.filter(goal => needsTaskForGoal(step, goal.id)
         && filingExamRequirement(step, goal.id, goal.program, conditions[goal.id]));
       if (!needed.length) return [];

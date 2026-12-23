@@ -23,6 +23,7 @@ function goalDecision(goal, tasks, warnings, today) {
     confidence: deadline.confidence ?? null, ...(deadline.clock ? { clock: deadline.clock } : {}) };
   const decide = (outcome, reason) => ({ ...result, outcome, reason });
   if (goal.sent) return decide('sent', goal.reason || 'Заявка уже отправлена. Не готовь её повторно.');
+  if (goal.prepOnly) return { ...decide('verify', goal.reason), closes: null, confidence: null, clock: undefined };
   if (closed && deadline.confidence === 'confirmed') return decide('closed', 'Этот набор закрыт. Не трать время на его заявку; проверь следующий набор или запас.');
   if (goal.profileBlocked) return decide('drop', goal.reason || 'Подтверждённое условие допуска не выполнено. Сверь его в карточке программы.');
   if (closed) return decide('verify', 'Примерный срок прошёл. Точной даты в Nerio нет. Проверь новый срок на сайте программы.');
