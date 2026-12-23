@@ -110,8 +110,8 @@
       "kind": "steps"
     },
     {
-      "ru": "Обычный тур: заявка на приём до 1 января 2027, приоритетный срок CSS Profile 15 января 2027. Ранний тур: заявка до 1 ноября 2026, приоритетный срок CSS 15 ноября 2026. Код школы 1841.",
-      "evidence": "Restrictive Early Action Priority Date Task November 1, 2026 Admission Application Due November 15, 2026 Complete 2027-28 CSS Profile - School Code 1841 Regular Decision Priority Date Task January 1, 2027 Admission Application Due January 15, 2027 Complete 2027-28 CSS Profile - School Code 1841",
+      "ru": "Подай заявку на поступление в обычном туре до 4 января 2027. Приоритетный срок CSS Profile отдельно: 15 января.",
+      "evidence": "Regular Decision Application Deadline January 4, 2027 Apply for Financial Aid: Priority Submission Date for Regular Decision Applicants January 15, 2027",
       "field": null,
       "kind": "steps"
     },
@@ -144,11 +144,17 @@
       "evidence": "The priority date is not a final deadline; late submissions will still be reviewed for financial aid eligibility.",
       "kind": "note",
       "field": null
+    },
+    {
+      "ru": "Сбор за подачу: 85 долларов. Если платить трудно, проверь освобождение через Common Application или Coalition Application.",
+      "kind": "money",
+      "field": null,
+      "evidence": "A non-refundable application fee of $85"
     }
   ],
   "deadline": {
     "opens": null,
-    "closes": "2027-01-01",
+    "closes": "2027-01-04",
     "recurring": "annual",
     "confidence": "confirmed"
   },
@@ -162,7 +168,7 @@
   },
   "source": {
     "url": "https://financialaid.nd.edu/apply-or-renew/international-students/",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -185,6 +191,14 @@
       {
         "url": "https://admissions.nd.edu/apply/faqs/",
         "contentHash": "sha256:427e825efec05b99f39d92ec900f90227f4dd5c0df7d56647d238cf5318fa73c"
+      },
+      {
+        "url": "https://admissions.nd.edu/information-for/international-applicants/application-information/",
+        "contentHash": "sha256:85fe5c45c8f5b8a31f14dae27078c405d150b4b9ecc0461266952008bf232383"
+      },
+      {
+        "url": "https://admissions.nd.edu/",
+        "contentHash": "sha256:6c00b4e706bb82972e3eaff9d26f17a79b2bd5d854b2dd5f830f883c901dba12"
       }
     ]
   }

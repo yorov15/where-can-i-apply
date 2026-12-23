@@ -31,7 +31,8 @@
     },
     "schoolYears": {
       "notMeasured": true,
-      "evidence": "Important information for Singapore citizens and PRs only Educational record If you have not completed a minimum of 12 years of formal education, please complete this form with the details of your schooling history from Primary 1 and upload it to your application."
+      "evidence": "Scores of 4 and 5 in all subjects in Certificate of Secondary Education.",
+      "note": "Для обычного таджикского аттестата требуются оценки по каждому предмету и дополнительная квалификация."
     },
     "graduationYear": {
       "maxRelative": "applicationYear",
@@ -107,8 +108,8 @@
       "kind": "money"
     },
     {
-      "ru": "Таджикский аттестат попадает в общую графу «прочие международные аттестаты» — свою строку в таблице требований он не имеет, и вуз оценивает такие документы отдельно.",
-      "evidence": "All other international qualifications not listed below (including German Abitur, Turkish High School, New Zealand NCEA, Bangladesh HSC, Pakistan HSC, Iran High School Diploma etc.)",
+      "ru": "Для обычного таджикского аттестата NTU Singapore требует оценки 4 или 5 по каждому предмету и дополнительную квалификацию AP или A-Level. SAT может подтвердить английский, но не заменяет дополнительную квалификацию.",
+      "evidence": "Scores of 4 and 5 in all subjects in Certificate of Secondary Education.",
       "field": "schoolCountry",
       "kind": "note"
     },
@@ -131,8 +132,8 @@
       "kind": "must"
     },
     {
-      "ru": "Требование «18 лет или 12 лет школы» на страницах приёма обращено к гражданам и постоянным жителям Сингапура. Иностранцам вуз оценивает школьную историю отдельно, поэтому с 11-летней школой ответ даёт приёмная комиссия, а не эта карточка.",
-      "evidence": "Important information for Singapore citizens and PRs only Educational record If you have not completed a minimum of 12 years of formal education, please complete this form with the details of your schooling history from Primary 1 and upload it to your application.",
+      "ru": "Проверь предметы выбранной программы: нужно минимум три подходящих AP с баллами 4 или 5 либо три подходящих британских A-Level. Для медицины и Renaissance Engineering итоговые школьные оценки и применимые результаты AP должны быть доступны не позже 1 апреля. Для остальных путей сверь отдельные сроки.",
+      "evidence": "Applicants must attain a combination of grades 4 and 5 in at least 3 Advanced Placement (AP) Tests",
       "field": "age",
       "kind": "note"
     },
@@ -218,7 +219,7 @@
   },
   "source": {
     "url": "https://www.ntu.edu.sg/admissions/undergraduate/admission-guide/international-qualifications",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -257,6 +258,10 @@
       {
         "url": "https://www.ntu.edu.sg/admissions/undergraduate/undergraduate-programme/renaissance-engineering-programme-%28rep%29",
         "contentHash": "sha256:c30c9b66f9dba3d51af44be98b60403e3faf550c30f2579880adc968cb2921d5"
+      },
+      {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+        "contentHash": "sha256:606186c456be43193b77444748f768e00b6ada00c10af039cb571be5ab6463ee"
       }
     ]
   },

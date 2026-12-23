@@ -57,29 +57,9 @@
       "note": "Минимального среднего балла вуз не называет: в правилах приёма на бакалавриат есть диплом школы и требование к сроку обучения в старшей школе, но никакого порога GPA или среднего балла на страницах Students Eligibility (01), Joint Admission (00) и Application Guidelines Spring 2027 (07) нет. Отбор идёт по документам и табелю целиком, без объявленного числового порога."
     },
     "language": {
-      "anyOf": [
-        {
-          "test": "IELTS",
-          "min": 5.5,
-          "evidence": "Certificate of CEFR B2 level or above. TOEFL iBT 4.0 Scale: 4.0 (Legacy TOEFL iBT score minimum: 71; TOEFL Home Edition and TOEFL ITP are not accepted.) TOEIC(Public Testing Programme): 750 IELTS (Academic): 5.5"
-        },
-        {
-          "test": "TOEFL_IBT",
-          "min": 71,
-          "evidence": "Certificate of CEFR B2 level or above. TOEFL iBT 4.0 Scale: 4.0 (Legacy TOEFL iBT score minimum: 71; TOEFL Home Edition and TOEFL ITP are not accepted.) TOEIC(Public Testing Programme): 750 IELTS (Academic): 5.5"
-        },
-        {
-          "test": "TOEFL_IBT_2026",
-          "min": 4,
-          "evidence": "Certificate of CEFR B2 level or above. TOEFL iBT 4.0 Scale: 4.0 (Legacy TOEFL iBT score minimum: 71; TOEFL Home Edition and TOEFL ITP are not accepted.) TOEIC(Public Testing Programme): 750 IELTS (Academic): 5.5"
-        },
-        {
-          "test": "HSK",
-          "min": 4,
-          "evidence": "Test of Chinese as a Foreign Language TOCFL A2 level or HSK L4 or above, or other official credentials for equivalent Chinese language competency."
-        }
-      ],
-      "evidence": "The minimal language requirements are set according to the language taught by the program."
+      "notMeasured": true,
+      "evidence": "Applicants must submit BOTH Chinese and English language proficiency certificates as specified in the admission guidelines.",
+      "note": "Совместный осенний отбор требует оба подтверждения; по одному баллу соответствие не определяем."
     },
     "exam": null
   },
@@ -109,8 +89,8 @@
       "kind": "workaround"
     },
     {
-      "ru": "Языковой сертификат зависит от языка программы: для англоязычных программ нужен английский, для китайскоязычных — китайский; если программа целиком на китайском, английский сертификат не требуется.",
-      "evidence": "The minimal language requirements are set according to the language taught by the program.",
+      "ru": "Для совместного осеннего отбора 2027 подай два подтверждения: китайского и английского. Для другой схемы подачи проверь отдельные правила.",
+      "evidence": "Applicants must submit BOTH Chinese and English language proficiency certificates as specified in the admission guidelines.",
       "field": "language",
       "kind": "must"
     },
@@ -157,7 +137,7 @@
       "kind": "money"
     },
     {
-      "ru": "Университетская стипендия NTHU International Student Scholarship для бакалавра: обучение и кредитные сборы покрываются, плюс (в варианте Type A) TWD 5 000 в месяц. Её отмечают при подаче, решение по конкурсу в декабре, и каждый год её подтверждают заново.",
+      "ru": "Университетская стипендия NTHU International Student Scholarship для бакалавра: обучение и кредитные сборы покрываются, плюс (в варианте Type A) TWD 5 000 в месяц. Её отмечают при подаче, её подтверждают каждый год.",
       "evidence": "Bachelor students: NTD 5,000 per month Tuition and Credit fee waived",
       "field": null,
       "kind": "money"
@@ -181,8 +161,8 @@
       "kind": "money"
     },
     {
-      "ru": "Приём идёт двумя циклами в год. Весна 2027: подача 3 августа — 30 сентября 2026 (до 15:00 по Тайваню), результаты 1 декабря 2026.",
-      "evidence": "August 3, 2026 Online Application Starts September 30, 2026 15:00 (Taiwan Time) Application Deadline December 1, 2026 Admission Results Announced",
+      "ru": "Для осеннего набора 2027 NTHU ожидает объявить решение о стипендии в начале мая.",
+      "evidence": "Scholarship Results Announcement Early May 2027",
       "field": null,
       "kind": "steps"
     },
@@ -287,9 +267,12 @@
     "opens": "2026-11-12",
     "closes": "2027-01-25",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-25T15:00:00+08:00",
+    "closesSource": "https://apply.nthu.edu.tw/en/article/70-international-students",
+    "closesEvidence": "January 25, 2027, at 3:00 p.m."
   },
-  "applyUrl": "https://nthuoga-admission.vm.nthu.edu.tw/student/index/portal",
+  "applyUrl": "https://admission.oga.nthu.edu.tw/",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -303,7 +286,7 @@
     "pages": [
       {
         "url": "https://apply.nthu.edu.tw/en/article/70-international-students",
-        "contentHash": "sha256:1fdcf722eccd5a2f61138bf9c65d9fdd3610828bca0f6273ed8f3dc629e23b39"
+        "contentHash": "sha256:388ec857294fda58b4a5bdf47647f50e1fee971a456d6f0446ee131d699266ec"
       },
       {
         "url": "https://apply.nthu.edu.tw/en/article/94-eligibility",
@@ -342,7 +325,7 @@
         "contentHash": "sha256:8ac369002630e00f7e247cdc4820c53c81dbcb1f0f438cba4831cf5f8bbd5d80"
       }
     ],
-    "lastVerified": "2026-10-01",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

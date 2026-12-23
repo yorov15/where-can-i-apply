@@ -264,13 +264,22 @@
       "evidence": "Other materials that support the student's application",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Второй раунд открыт с 1 декабря 2026 в 11:00 и закрывается 28 января 2027 в 16:00 по Тайваню (13:00 по Душанбе).",
+      "kind": "steps",
+      "field": null,
+      "evidence": "January 28, 2027 (4PM)"
     }
   ],
   "deadline": {
-    "opens": "2026-09-29",
+    "opens": "2026-12-01",
     "closes": "2027-01-28",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-28T16:00:00+08:00",
+    "closesSource": "https://admissions.ntu.edu.tw/apply/degree-students/international-students/",
+    "closesEvidence": "January 28, 2027 (4PM)"
   },
   "applyUrl": "https://oiasystem.ntu.edu.tw/globaladmission/foreign/index/index/id/xa24yoi5De3z?lang=en",
   "coversInstitutions": {
@@ -336,7 +345,7 @@
         "contentHash": "sha256:3b84d7fdb73d5c7b76b313eb9bbe9af1cfe6cafef8ff3de85b1412ca8a4a6fc5"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },

@@ -12,11 +12,11 @@
   "hostCountry": "JP",
   "level": "bachelor",
   "coverage": {
-    "tuition": false,
+    "tuition": true,
     "living": false,
     "travel": null,
     "note": {
-      "ru": "Полного покрытия нет, но обучение дёшево: государственный вуз берёт 535 800 иен в год с любой национальности плюс разовый взнос 282 000. Стипендию Global 30 для бакалавров рассматривают автоматически при подаче, если приложить форму и справку о доходах спонсора; размер на сайте не назван. Дорогу вуз не покрывает"
+      "ru": "Конкурсная стипендия G30 может покрыть обучение на четыре года. Понадобятся отдельная форма и справка о доходе спонсора. Не рассчитывай на стипендию заранее: её получатели сначала вносят регистрационный взнос, который возвращают после зачисления."
     }
   },
   "eligibility": {
@@ -185,8 +185,8 @@
       "kind": "money"
     },
     {
-      "ru": "Стипендия Nagoya University Global 30 Undergraduate Scholarship: все подавшие в G30 автоматически рассматриваются на неё. Чтобы участвовать, надо приложить форму заявки и справку о доходе спонсоров, переведённую на английский. Размер стипендии на страницах не назван.",
-      "evidence": "you will automatically be considered as an applicant for the Nagoya University Global 30 Undergraduate Scholarship",
+      "ru": "Конкурсная стипендия G30 покрывает обучение на четыре года. Чтобы участвовать, приложи форму и справку о доходе спонсора с переводом на английский.",
+      "evidence": "The tuition will be fully covered for 4 years.",
       "field": null,
       "kind": "money"
     },
@@ -210,13 +210,22 @@
       "evidence": "the use of generative AI tools to create text or any other content-including essays-for application documents is strictly prohibited",
       "field": null,
       "kind": "must"
+    },
+    {
+      "ru": "Второй тур закрывается 21 января 2027 в полдень по Японии (08:00 по Душанбе).",
+      "kind": "steps",
+      "field": null,
+      "evidence": "January 21, 2027, 12:00 noon"
     }
   ],
   "deadline": {
     "opens": "2027-01-05",
     "closes": "2027-01-21",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-21T12:00:00+09:00",
+    "closesSource": "https://admissions.g30.nagoya-u.ac.jp/wp-content/uploads/2025/08/Application-Process-Flow-Overview.pdf",
+    "closesEvidence": "January 21, 2027, 12:00 noon"
   },
   "applyUrl": "https://admissions.g30.nagoya-u.ac.jp/admissions/undergraduate/",
   "coversInstitutions": {
@@ -253,9 +262,17 @@
       {
         "url": "https://admissions.g30.nagoya-u.ac.jp/about/englishprogram/",
         "contentHash": "sha256:c7f7c52bce7e171698d8da109d0480721eabfb4664518e12a4d47de2839666a7"
+      },
+      {
+        "url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+        "contentHash": "sha256:7a00e0812c2275e50589c6e5c4691f6898cd487687d730f765657545d24548cb"
+      },
+      {
+        "url": "https://admissions.g30.nagoya-u.ac.jp/wp-content/uploads/2025/08/Application-Process-Flow-Overview.pdf",
+        "contentHash": "sha256:dfe5019d129bc05fb0b3c15de6c4f28abbe7f41e44892cdb8ceb5c04bbea1a86"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

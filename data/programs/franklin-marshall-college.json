@@ -127,14 +127,14 @@
       "kind": "steps"
     },
     {
-      "ru": "Иностранцы просят помощь через CSS Profile (цикл Fall 2027/Spring 2028) или через International Aid Form.",
-      "evidence": "If you intend to apply for financial aid as an international student, you will need to submit the CSS Profile (Fall 2027/Spring 2028) or the International Aid Form",
+      "ru": "Из-за сбоя CSS Profile и IDOC колледж просит заполнить свою анкету из десяти вопросов до 15 января. Она появится в личном кабинете после подачи заявки на поступление.",
+      "evidence": "Please submit this alternative form by January 15",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "CSS Profile платный: 25 долларов за первую заявку и 16 за каждую следующую.",
-      "evidence": "The first application is $25. Reports to additional schools are $16 each.",
+      "ru": "Для этого набора колледж временно принимает собственную финансовую анкету вместо CSS Profile и IDOC. Не оплачивай старую форму ради этой заявки.",
+      "evidence": "we will be waiving our CSS Profile and IDOC requirement",
       "field": null,
       "kind": "money"
     },
@@ -173,7 +173,7 @@
   },
   "source": {
     "url": "https://www.fandm.edu/financial-aid",
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -187,7 +187,11 @@
       },
       {
         "url": "https://www.fandm.edu/financial-aid/apply.html",
-        "contentHash": "sha256:b4e0d3341e9b6fc94d6b9ff51839f39d62c32a860ff6a3f6df337ee8090c9779"
+        "contentHash": "sha256:828f1ef62f60f22831d1500b2a0cf74c0dd70bc35fc02bc2122a4fb81c718a45"
+      },
+      {
+        "url": "https://cssprofile.collegeboard.org/",
+        "contentHash": "sha256:e8b14ae6a7094dababbd60e3680bfc69c8462e032eb371fdbfd754129c86ab6c"
       }
     ]
   }
