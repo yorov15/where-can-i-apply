@@ -472,6 +472,22 @@ function keepCourseDetails(previous, next) {
   return restore;
 }
 
+// То же для остальных разделов плана. Числа в заголовке («0 из 11») меняются
+// после отметки, поэтому раздел узнаём по словам и порядку.
+function keepOpenSections(root, parts) {
+  const named = (boxes) => {
+    const seen = new Map();
+    return boxes.flatMap(box => [...box.querySelectorAll('details')]).map(row => {
+      const words = (row.querySelector(':scope > summary')?.textContent ?? '').replace(/\d+/gu, '#');
+      const at = seen.get(words) ?? 0;
+      seen.set(words, at + 1);
+      return [`${words}|${at}`, row];
+    });
+  };
+  const before = new Map(named([root]));
+  for (const [key, row] of named(parts)) if (before.has(key)) row.open = before.get(key).open;
+}
+
 function budgetPicker(routeState, handlers) {
   if (!handlers.onPlanBudget) return null;
   const box = el('details', 'fold');
@@ -818,6 +834,7 @@ function renderPlan(root, props, model = todayModel(props)) {
   }
   const earlyLink = document.activeElement?.closest('[data-week-first-paint] a')?.getAttribute('href');
   globalThis.__nerioWeekPreview?.hydrate(heading, card);
+  keepOpenSections(root, [cols, more]);
   root.replaceChildren(heading, cols, more, savedLine(props.account));
   if (earlyLink) {
     const nextCard = main.querySelector('.today-now');
