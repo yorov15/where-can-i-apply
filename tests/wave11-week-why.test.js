@@ -151,6 +151,11 @@ test('в реальных программах каждое открытое д�
         assert.ok(data.route.steps.some(step => step.id === basis.stepId && step.kind === 'test'), where);
       } else if (why.code === 'route-action') {
         assert.ok(data.route.steps.some(step => step.id === basis.stepId && needsTaskForGoal(step, basis.goalId)), where);
+      } else if (why.code === 'prepare-cycle') {
+        assert.equal(task.checkpointKind, 'prepare-cycle', where);
+        assert.equal(basis.field, 'graduationYear', where);
+        assert.ok(task.taskId.endsWith(':' + (2027 + (scenario.input.schoolYears ?? 11) - scenario.input.grade)), where);
+        assert.match(why.text, /подготовка.*не дело по текущей заявке/u, where);
       } else if (why.code === 'submitted') {
         assert.equal(submitted, basis.goalId, where);
       } else if (why.code === 'chosen-day') assert.equal(task.day, basis.day, where);

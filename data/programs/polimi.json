@@ -108,8 +108,8 @@
       "kind": "steps"
     },
     {
-      "ru": "Плата за бакалавриат зависит от дохода семьи. При низком доходе (показатель ISEE до 22 000 евро) — 157 евро в год, дальше она растёт до максимума 3 943 евро. Правило «иностранцы платят максимум» касается только магистратуры.",
-      "evidence": "an ISEE of up to € 22,000, the amount is € 157.04",
+      "ru": "Размер платы зависит от категории студента и ISEE. Сейчас таблица относится к 2026/27; не рассчитывай на те же суммы в 2027/28.",
+      "evidence": "Academic Year 2026/2027",
       "field": null,
       "kind": "money"
     },
@@ -156,27 +156,23 @@
       "kind": "documents"
     },
     {
-      "ru": "Взнос за подачу — 35 евро за регистрацию на TOL, невозвратный.",
-      "evidence": "To register for the test, you must pay a €35.00 fee . This fee is non-refundable.",
+      "ru": "35 евро — невозвратная регистрация именно на экзамен TOL. У других способов подачи и подтверждения результата свои правила.",
+      "evidence": "To register for the test, you must pay a €35.00 fee",
       "field": null,
-      "kind": "money",
-      "fee": {
-        "amount": 35,
-        "currency": "EUR",
-        "evidence": "To register for the test, you must pay a €35.00 fee . This fee is non-refundable.",
-        "source": {
-          "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/tol-test-on-line",
-          "lastVerified": "2026-12-02",
-          "contentHash": "sha256:3877ba370c731b90b42b3164cf2d8a29ba197f9a3324b0f242d5eecef6a26dbb"
-        }
-      }
+      "kind": "money"
+    },
+    {
+      "ru": "Для инженерного бакалавриата нет единого срока этого маршрута: даты в календаре TOL относятся к экзаменам. Например, для теста 29 мая 2027 запишись с 28 апреля по 18 мая. Отдельно проверь сроки своего способа подачи и зачисления.",
+      "field": null,
+      "kind": "steps",
+      "evidence": "29/5/2027 28/4/2027 18/5/2027"
     }
   ],
   "deadline": {
-    "opens": "2027-02-01",
-    "closes": "2027-05-29",
+    "opens": null,
+    "closes": null,
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "expected"
   },
   "applyUrl": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/students-with-a-foreign-degree",
   "coversInstitutions": {
@@ -187,8 +183,8 @@
     }
   },
   "source": {
-    "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/students-with-a-foreign-degree",
-    "lastVerified": "2026-12-02",
+    "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/students-with-non-italian-qualification",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "pages": [
       {
@@ -217,7 +213,15 @@
       },
       {
         "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/tol-test-on-line",
-        "contentHash": "sha256:3877ba370c731b90b42b3164cf2d8a29ba197f9a3324b0f242d5eecef6a26dbb"
+        "contentHash": "sha256:1f642e6ba43ba256b0c361fc8e7eb632ad5c1caf64cede027bfd2a2c07001c5f"
+      },
+      {
+        "url": "https://www.polimi.it/en/students/tuition-fees-scholarships-and-financial-aid/tuition-fees/",
+        "contentHash": "sha256:670587756df9aef1899604c4c93aae79b14538a246635929a3240ab7cfba4e54"
+      },
+      {
+        "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/tol-test-on-line/standard-tol-calendar",
+        "contentHash": "sha256:b7b54ac0e4e49f92109067405c17093b2ee38aac80154f1bd536d63d2599272a"
       }
     ],
     "approvedBy": "assistant"

@@ -65,6 +65,24 @@
       "field": null,
       "ru": "До 15 февраля 2027 года подай заявку на поступление, форму Global Leadership, резюме и эссе. Укажи в резюме лидерские роли и награды.",
       "evidence": "Complete the Global Leadership Full-Tuition Scholarship Form (below). Submit a resume (below). Submit an essay response (below)."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За онлайн-заявку Coe College не берёт сбор.",
+      "evidence": "online applications never have a processing fee."
+    },
+    {
+      "kind": "must",
+      "field": "citizenship",
+      "ru": "На Global Leadership могут подать те, у кого нет гражданства США и кто учится в школе за пределами США.",
+      "evidence": "must be non-U.S. citizens attending high school outside the United States"
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Для английского один из вариантов — IELTS от 6,0, с каждой частью от 5,5. Проверь остальные допустимые способы у Coe.",
+      "evidence": "IELTS: 6.0 (with no sub score <5.5)"
     }
   ],
   "deadline": {
@@ -88,15 +106,27 @@
       {
         "url": "https://apply.coe.edu/register/global-leadership-scholarship",
         "contentHash": "sha256:8cd86b0f3cba4a66dcdfd24772e958bf1d5e029ff86c099d3bbb94930d48e5d5"
+      },
+      {
+        "url": "https://www.coe.edu/admission-cost/parents-families/index.html",
+        "contentHash": "sha256:77b6ebd696a25698d3e1ef46475325a1a4f9d583f7e4d78fb0c53e9f0e23fbb7"
+      },
+      {
+        "url": "https://www.coe.edu/admission-cost/international-students/tuition-fees-scholarships.html",
+        "contentHash": "sha256:3c5ed2b9f3be2c954b719a00f43979aa8e98bc3dfbac3a7300027f244cc23103"
+      },
+      {
+        "url": "https://www.coe.edu/admission-cost/international-students/admission-plans.html",
+        "contentHash": "sha256:2503ff5b873716cc5408c7db615af379e5c9f83e8d934a37d48a9cee68160388"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolYears": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423",
-    "age": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423",
-    "gpa": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423",
-    "language": "sha256:65afbe85bb84e21fc25729de9ecbcd01930e8311cbbd4ace715fa2703cd18423"
+    "schoolYears": "sha256:199d4e3c2aa536cd4582a5439d7c3ddfb5a5976a8a9699a8f8f6ea23d7c24863",
+    "age": "sha256:199d4e3c2aa536cd4582a5439d7c3ddfb5a5976a8a9699a8f8f6ea23d7c24863",
+    "gpa": "sha256:199d4e3c2aa536cd4582a5439d7c3ddfb5a5976a8a9699a8f8f6ea23d7c24863",
+    "language": "sha256:199d4e3c2aa536cd4582a5439d7c3ddfb5a5976a8a9699a8f8f6ea23d7c24863"
   }
 }

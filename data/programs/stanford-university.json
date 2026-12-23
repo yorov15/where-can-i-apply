@@ -230,6 +230,24 @@
       "evidence": "Submit signed copies of 2025 Canadian tax statements using the IDOC process.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "В календаре обычного тура Stanford указан срок заявки 5 января, но на странице рядом с датой нет года. Срок для портфолио раньше. Проверь свой вариант в Common Application.",
+      "evidence": "Common Application Deadline: January 5"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Stanford не будет штрафовать за задержки во время сбоя CSS Profile. Это не продление срока поступления.",
+      "evidence": "Stanford will not penalize applicants for delays caused by the Profile service disruption."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сбор за Common Application — 100 долларов, невозвратный. Можно подать запрос на освобождение.",
+      "evidence": "$100 nonrefundable application fee or fee waiver request"
     }
   ],
   "deadline": {
@@ -248,7 +266,7 @@
   },
   "source": {
     "url": "https://admission.stanford.edu/apply/international/index.html",
-    "lastVerified": "2026-09-24",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -263,6 +281,14 @@
       {
         "url": "https://financialaid.stanford.edu/undergrad/apply/requirements/rd_international.html",
         "contentHash": "sha256:4a3bce44c917dcfe6190d939e438395de60d6714bbc09b2deeca44e90b54be9c"
+      },
+      {
+        "url": "https://admission.stanford.edu/apply/first-year/index.html",
+        "contentHash": "sha256:b3a6fcd8dbc7b1c4515ccffe10e146f25312e6f3aafed5b85f50bd4a99f1fdd2"
+      },
+      {
+        "url": "https://financialaid.stanford.edu/",
+        "contentHash": "sha256:950f3e47b44751d7c895db999cc5c092a552fd9b5a5e43b875f89081d7073361"
       }
     ]
   }

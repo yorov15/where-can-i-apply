@@ -13,7 +13,7 @@ export function weekKey(day) {
 export function buildStudyPlan({ steps, tracks, plans, state, today }) {
   const start = mondayOf(state.studyStarted && state.studyStarted<=today ? state.studyStarted : today);
   const current = mondayOf(today);
-  const active = steps.filter(step => !step.done && step.target?.test && plans[step.id] && tracks[step.track] && !plans[step.id].historicalScale && !plans[step.id].certifiedTargetMet)
+  const active = steps.filter(step => !step.done && step.target?.test && plans[step.id] && tracks[step.track] && !plans[step.id].historicalScale && !plans[step.id].certifiedTargetMet && !plans[step.id].needsSectionCheck)
     .map(step => {
       const plan=plans[step.id], track=tracks[step.track];
       const end=plan.booked && !plan.pastBooking && (!plan.lastDate || plan.booked<=plan.lastDate) ? plan.booked : plan.lastDate;

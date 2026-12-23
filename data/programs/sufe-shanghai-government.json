@@ -56,13 +56,28 @@
       "field": null,
       "ru": "Возраст 18–25; к началу учёбы летом нужен аттестат или подтверждение окончания школы.",
       "evidence": "18-25 years old, in good health; b) have completed senior high school education or will receive a high school diploma by the summer before matriculation at SUFE in August 2027;"
+    },
+    {
+      "ru": "Сбор за заявку на бакалавриат: 830 юаней. Для действующих студентов SUFE проверь отдельное освобождение.",
+      "kind": "money",
+      "field": null,
+      "evidence": "Remit the non-refundable application fee (CNY830 or the equivalent in foreign currency)"
+    },
+    {
+      "ru": "Заявка на Shanghai Government Scholarship закрывается 31 марта 2027 в 23:59 по Пекину.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Shanghai Government Scholarship 0:00 January 1~ 23:59 March 31, 2027 (Beijing Time)"
     }
   ],
   "deadline": {
     "opens": "2027-01-01",
     "closes": "2027-03-31",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-03-31T23:59:00+08:00",
+    "closesSource": "https://intlstu.sufe.edu.cn/31/d3/c12486a274899/page.htm",
+    "closesEvidence": "Shanghai Government Scholarship 0:00 January 1~ 23:59 March 31, 2027 (Beijing Time)"
   },
   "applyUrl": "https://intlstu.sufe.edu.cn/31/cf/c12473a274895/page.htm",
   "coversInstitutions": {
@@ -77,10 +92,14 @@
     "pages": [
       {
         "url": "https://intlstu.sufe.edu.cn/31/cf/c12473a274895/page.htm",
-        "contentHash": "sha256:e80b3902b40795dcedf431b6d94d08903456354d004d3f04209dfbb552a3e166"
+        "contentHash": "sha256:e0efab2b1dcc8dd6326f9c76e156dd4170a3a8041e58870326bd8b43cd3ff113"
+      },
+      {
+        "url": "https://intlstu.sufe.edu.cn/31/d3/c12486a274899/page.htm",
+        "contentHash": "sha256:5bf0c397f6d68306fcb0304f4edaeb94f2546f4e8fa68b1cc36551a9994464eb"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -88,10 +107,10 @@
     "business"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:8e4a433373414d713bab1050c500a6a9a9f19e3a3e8edae5b03bc3c5c66c1e02",
-    "schoolYears": "sha256:8e4a433373414d713bab1050c500a6a9a9f19e3a3e8edae5b03bc3c5c66c1e02",
-    "age": "sha256:8e4a433373414d713bab1050c500a6a9a9f19e3a3e8edae5b03bc3c5c66c1e02",
-    "gpa": "sha256:8e4a433373414d713bab1050c500a6a9a9f19e3a3e8edae5b03bc3c5c66c1e02",
-    "language": "sha256:8e4a433373414d713bab1050c500a6a9a9f19e3a3e8edae5b03bc3c5c66c1e02"
+    "schoolCountry": "sha256:a3e6a8f44911bb11645c740a4ec52b0c9fbbbe5badb26a69ef86a77b36955548",
+    "schoolYears": "sha256:a3e6a8f44911bb11645c740a4ec52b0c9fbbbe5badb26a69ef86a77b36955548",
+    "age": "sha256:a3e6a8f44911bb11645c740a4ec52b0c9fbbbe5badb26a69ef86a77b36955548",
+    "gpa": "sha256:a3e6a8f44911bb11645c740a4ec52b0c9fbbbe5badb26a69ef86a77b36955548",
+    "language": "sha256:a3e6a8f44911bb11645c740a4ec52b0c9fbbbe5badb26a69ef86a77b36955548"
   }
 }

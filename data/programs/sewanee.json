@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Any student who is not a U.S. citizen will qualify as an international applicant."
+      "deny": [
+        "US"
+      ],
+      "evidence": "Sewanee awards 7 Global Scholarships to admitted international applicants (non-US Citizens) each year."
     },
     "schoolCountry": {
       "noLimit": true,
@@ -167,6 +170,12 @@
       "evidence": "Early Decision I Nov. 15 Nov. 19 Early December Jan. 15 Early Action Dec. 1 Dec. 6 Late January April 1 Early Decision II Jan. 15 Jan. 21 Early February March 1 Regular Decision Feb. 1 Feb. 8 Early March April 1",
       "field": null,
       "kind": "steps"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За заявку на первый курс Sewanee платы нет. У формы CSS Profile могут быть свои расходы.",
+      "evidence": "We have no application fee and we are completely test-optional."
     }
   ],
   "deadline": {
@@ -185,7 +194,7 @@
   },
   "source": {
     "url": "https://new.sewanee.edu/admission-aid/application-process/application-review/international-applicant/",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -200,6 +209,10 @@
       {
         "url": "https://new.sewanee.edu/admission-aid/application-process/application-review/international-applicant/english-proficiency/",
         "contentHash": "sha256:31f4fdc08dd42eae538cc628a1a72c21f3e4b78b912e4c2ad092ad4043191af9"
+      },
+      {
+        "url": "https://new.sewanee.edu/admission-aid/",
+        "contentHash": "sha256:46832030a380f6dca93705c2affab883aa62025e2826274731554441df41d79d"
       }
     ]
   }

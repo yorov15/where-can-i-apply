@@ -55,13 +55,31 @@
       "field": "citizenship",
       "ru": "Это набор иностранных студентов. Если у тебя есть или было гражданство Тайваня либо ты поступал как overseas compatriot, проверь свой статус по статье 2 правил министерства. Одного иностранного паспорта не всегда достаточно.",
       "evidence": "A person of foreign nationality who has never held Republic of China (\"R.O.C.\") nationality and who meets the following criteria is permitted to apply for admission to an educational institution"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Первое окно на осенний набор 2027: 25 января – 10 марта.",
+      "evidence": "Application Period: January 25, 2027 - March 10, 2027"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Второе окно: 15 марта – 10 апреля. Чтобы участвовать в отборе на стипендию, отметь это в анкете на поступление.",
+      "evidence": "Application Period: March 15, 2027 - April 10, 2027"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сбор за подачу — 1 200 тайваньских долларов. Оплати его до окончания выбранного тура.",
+      "evidence": "1200 NTD Application Fee"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
+    "opens": "2027-01-25",
+    "closes": "2027-04-10",
     "recurring": null,
-    "confidence": "expected"
+    "confidence": "confirmed"
   },
   "applyUrl": "https://oia.ndhu.edu.tw/p/412-1027-21529.php?Lang=en",
   "coversInstitutions": {
@@ -98,7 +116,7 @@
         "contentHash": "sha256:5af5923ea68b0b1f7f3bfa44a6e0cca911ad0afd642a6fb4d7557c05e469d1ab"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

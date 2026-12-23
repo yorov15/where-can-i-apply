@@ -71,7 +71,7 @@ def write(root: Path) -> int:
     source = path.read_text(encoding="utf-8")
     updated = render(source)
     if updated != source:
-        path.write_text(updated, encoding="utf-8")
+        path.write_text(updated, encoding="utf-8", newline="\n")
     return len(pairs(updated))
 
 

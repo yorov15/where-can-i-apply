@@ -53,6 +53,18 @@
       "field": null,
       "ru": "Для документа I-20 нужно подтвердить деньги на остальные расходы.",
       "evidence": "demonstrate financial support for these remaining costs to obtain an I-20 document"
+    },
+    {
+      "ru": "В опубликованном обычном календаре Regular Decision — 15 января. Если просишь помощь, собери финансовую форму и подтверждения к сроку заявки или сразу после него. Не писать отдельный год по универсальной строке, если владелец не привяжет её к набору из пометы.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "Regular Decision January 15 January 15"
+    },
+    {
+      "ru": "Заявка в Beloit бесплатна. Плату College Board за CSS вуз не снимает, а для помощи есть собственная форма Beloit International Student Financial Aid Application.",
+      "kind": "money",
+      "field": null,
+      "evidence": "There is no fee to apply to Beloit"
     }
   ],
   "deadline": {
@@ -80,16 +92,24 @@
       {
         "url": "https://www.beloit.edu/admission/apply/international-applicants/",
         "contentHash": "sha256:313d31bcf489866b10ce3ba26ee03a131dea76171fdb645824ab56b05eb91f0f"
+      },
+      {
+        "url": "https://www.beloit.edu/admission/apply/application-deadlines/",
+        "contentHash": "sha256:0c6291741cacdafca9b40de7594086fcb88f4649ef70318c73ac62c595c80888"
+      },
+      {
+        "url": "https://www.beloit.edu/admission/",
+        "contentHash": "sha256:e64b782ad6673df96dda9b384594729dd4446693646411acd249d370d04e4be1"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
-    "schoolYears": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
-    "age": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
-    "gpa": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39",
-    "language": "sha256:9a0bdccfa97b862933427b4c87782305a816afc643f1b85816bcc5ee356b3e39"
+    "schoolCountry": "sha256:d40d9475d1254d28226e4f548bfd9320d9dfc789db9daf33ed0cbbf304e074d0",
+    "schoolYears": "sha256:d40d9475d1254d28226e4f548bfd9320d9dfc789db9daf33ed0cbbf304e074d0",
+    "age": "sha256:d40d9475d1254d28226e4f548bfd9320d9dfc789db9daf33ed0cbbf304e074d0",
+    "gpa": "sha256:d40d9475d1254d28226e4f548bfd9320d9dfc789db9daf33ed0cbbf304e074d0",
+    "language": "sha256:d40d9475d1254d28226e4f548bfd9320d9dfc789db9daf33ed0cbbf304e074d0"
   }
 }

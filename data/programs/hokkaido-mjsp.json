@@ -62,12 +62,12 @@
         {
           "test": "TOEFL_IBT",
           "min": 79,
-          "evidence": "TOEFL-iBT (including Home Edition): Band Score 4.5 or higher, or 0-120 score 79 or higher"
+          "evidence": "TOEFL-iBT (including Home Edition) : Band Score 4.5 or higher, or 0 -120 score 79 or higher"
         },
         {
           "test": "TOEFL_IBT_2026",
           "min": 4.5,
-          "evidence": "TOEFL-iBT (including Home Edition): Band Score 4.5 or higher, or 0-120 score 79 or higher"
+          "evidence": "TOEFL-iBT (including Home Edition) : Band Score 4.5 or higher, or 0 -120 score 79 or higher"
         },
         {
           "test": "IELTS",
@@ -100,8 +100,8 @@
       "kind": "must"
     },
     {
-      "ru": "Основной путь: 12 лет школы в стране вне Японии, законченных или ожидаемых к 30 сентября 2027. Таджикская школа одиннадцатилетняя, поэтому именно этот пункт её не закрывает.",
-      "evidence": "Individuals who have completed, or are expected to complete, 12 years of school education in a country other than Japan by September 30, 2027 (see Note 1 on page 4).",
+      "ru": "Основной путь: 12 лет школы вне Японии к 30 сентября 2027. Обычный 11-летний аттестат сам по себе не выполняет это условие; проверь другие пути допуска.",
+      "evidence": "Individuals who have completed, or are expected to complete, 12 years of school education in a country other than Japan by September 30, 2027",
       "field": "schoolYears",
       "kind": "must"
     },
@@ -136,14 +136,14 @@
       "kind": "note"
     },
     {
-      "ru": "Нужен английский: TOEFL iBT 79 (или 4,5 по новой шкале) либо IELTS Academic 6,5. Duolingo эта программа не принимает, в отличие от соседней Integrated Science Program. Балл принимают только за один конкретный тест, MyBest не годится; он должен быть сдан не раньше чем за два года до конца регистрации, то есть не раньше конца октября 2024.",
-      "evidence": "IELTS (Academic Module): 6.5 or higher",
+      "ru": "Нужен TOEFL iBT от 79 (или 4,5 по новой шкале) либо IELTS Academic от 6,5. Результат должен быть не старше двух лет на день закрытия онлайн-регистрации. Для второго потока: тест с 9 февраля 2025.",
+      "evidence": "Test results must be from within two years of the Online Registration deadline.",
       "field": "language",
       "kind": "must"
     },
     {
       "ru": "Балл английского можно не сдавать, если четыре года и больше средней или высшей школы ты учился на английском как на основном языке обучения. Просто уроки английского как предмет эти четыре года не считаются; если школа учит на двух и больше языках и справку с одним английским дать не могут, балл всё равно потребуют.",
-      "evidence": "Individuals who have received, or are expected to receive, four years or more of their secondary education (at junior or senior high school, etc.), or higher education (at university or college) in English as their primary language of instruction by September 30, 2027.",
+      "evidence": "Individuals who have received , or are expected to receive, four years or more of their secondary education (at junior or senior high school, etc.) , or higher education (at university or college) in English as their primary language of instruction by September 30, 2027.",
       "field": "language",
       "kind": "workaround"
     },
@@ -250,7 +250,7 @@
     },
     {
       "ru": "Если тебя уже приняли на другую бакалаврскую программу Хоккайдо и ты завершил оформление зачисления, в MJSP принять не могут.",
-      "evidence": "Students admitted to Hokkaido University's Undergraduate Courses, the Integrated Science Program (Undergraduate) or International Qualification-Based Admission, who complete the enrollment procedures, will not be accepted into the Modern Japanese Studies Program.",
+      "evidence": "Students admitted to Hokkaido University's Undergraduate Courses, the Integrated Science Program (Undergraduate) or International Qualification -Based Admission, who complete the enrollment procedures, will not be accepted into the Modern Japanese Studies Program.",
       "field": null,
       "kind": "note"
     },
@@ -343,7 +343,10 @@
     "opens": "2027-02-02",
     "closes": "2027-02-09",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-09T17:00:00+09:00",
+    "closesSource": "https://www.oia.hokudai.ac.jp/mjsp/wp-content/uploads/2026/07/MJSP-Application-Guidelines-2028-Enrollment.pdf",
+    "closesEvidence": "February 9, 2027 (Tue.) at 5:00 p.m."
   },
   "applyUrl": "https://www.oia.hokudai.ac.jp/mjsp/application/",
   "coversInstitutions": {
@@ -363,7 +366,7 @@
       },
       {
         "url": "https://www.oia.hokudai.ac.jp/mjsp/wp-content/uploads/2026/07/MJSP-Application-Guidelines-2028-Enrollment.pdf",
-        "contentHash": "sha256:1dc9d30379834c91ca58c3dbd9ec07f8ead4e8e9d243291694068f801f5b4a19"
+        "contentHash": "sha256:8d85319bc1d351b8a5af00633f94719dcc21c1849199d7def07f649041ce73af"
       },
       {
         "url": "https://www.oia.hokudai.ac.jp/mjsp/application/fees-scholarships/",
@@ -374,7 +377,7 @@
         "contentHash": "sha256:0f8312c48a34146e3b80247b9345fe09d77ca146ff034329e4e86633291c2753"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

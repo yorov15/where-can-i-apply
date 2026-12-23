@@ -2,7 +2,10 @@ import { money } from '../catalog/cost.js';
 import { testName, joinOr } from '../catalog/wording.js';
 import { examCourse } from '../exams/course-library.js';
 import { safeHttpUrl } from '../lib/url.js';
-import { daysBetween } from '../lib/format.js';
+import { daysBetween, formatDue } from '../lib/format.js';
+import { deadlineSchedule } from '../lib/deadline.js';
+import { statusOf } from '../lib/goal-status.js';
+import { taskHash } from '../lib/task-key.js';
 import { SCORE_LIMITS, scoreProblem } from '../lib/limits.js';
 import { shortGoal } from './week-task-copy.js';
 
@@ -114,4 +117,136 @@ export function zeroBudgetNotice(goal, page, steps) {
     : goal.budget !== 'free' ? 'Сверь официальный раздел оплаты или выбери другой конкурс, где взноса нет.' : '';
   return { ...action, code: `budget-${goal.budget}`, goalId: goal.id, text: [base, check, action.text].filter(Boolean).join(' '),
     url: safeHttpUrl(goal.fee?.source?.url ?? page?.source?.url ?? page?.applyUrl) };
+}
+
+// Поданная анкета и допматериалы — разные действия. Эти строки берём из
+// карточки, а не из личного ответа о приёме и не из календаря другой цели.
+
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const DATE = new RegExp(`(?<!\\d)(\\d{1,2})\\s+(${MONTHS.join('|')})\\s+(20\\d{2})(?!\\d)`, 'giu');
+const form = /CSS Profile|International Student Financial Aid Application|\bISAFA\b|\bISFAA\b|\bBISFAA\b|анкета\s+финансовой помощи|форм[ауые]\s+(?:на|для)\s+(?:финансовой )?помощи/iu;
+const aidDates = /^(?:Финпомощь(?: для иностранцев)?|Сроки (?:подачи документов )?(?:на|для) (?:финансовой )?помощи|Сроки помощи|CSS Profile(?:\s+для)?):/iu;
+const finance = /Certification of Finances|\bCOF\b/iu;
+const letters = /(?:^|\s)(?:нужн[аоы]|требу[ею]тся|попроси|дошли|пришли|досыла[ею]т)[^.;!?]{0,56}рекомендац|^(?:рекомендаци[ия]|(?:две|два|три|одна)\s+(?:учительски[ех] )?рекомендац)/iu;
+const grades = /(?:оценки|табел[ья]|транскрипт)[^.;!?]{0,100}(?:за (?:полугодие|середину года)|промежуточн|когда появятся)|(?:промежуточн[а-яё]+ оценки|(?:оценки|табел[ья]|транскрипт) за (?:полугодие|середину года))/iu;
+const portal = /(?:кабинет(?:е|а)? поступающего|кабинет (?:NYU|абитуриента)|проверь(?: свой| личный)? кабинет|портал поступающего)/iu;
+const nonFiling = /после (?:зачисления|предложения|подтверждения зачисления)|только для зачисленных/iu;
+const scoped = /(?<![\p{L}\p{N}])(?:ED\s*(?:II|I|2|1)?|RD|Regular Decision|Early Decision|обычн[а-яё]+ тур|ранн[а-яё]+ тур)(?![\p{L}\p{N}])/iu;
+const expiredText = /при[её]м закрыт|прошл[а-яё]+ цикл|предыдущ[а-яё]+ набор/iu;
+const remaining = new RegExp(String.raw`(?:остальные (?:обязательные )?документы|дополнительные обязательные документы)\s+до\s+(\d{1,2})\s+(${MONTHS.join('|')})(?:\s+(20\d{2}))?`, 'giu');
+const dayOf = (year, month, day) => {
+  const value = `${year}-${String(MONTHS.indexOf(month.toLowerCase()) + 1).padStart(2,'0')}-${day.padStart(2,'0')}`;
+  const instant = Date.parse(`${value}T00:00:00Z`);
+  return Number.isFinite(instant) && new Date(instant).toISOString().slice(0,10) === value ? value : null;
+};
+
+function dateRows(text) {
+  return [...text.matchAll(DATE)].flatMap(match => {
+    const day = dayOf(match[3], match[2], match[1]);
+    return day ? [{ day, text: match[0] }] : [];
+  });
+}
+
+// Дедлайн заявки и день получения оставшихся документов могут лежать в
+// одной фразе. Если второй год опущен, берём его только из явно датированной
+// подачи в том же предложении и месяце; иначе не выводим срок по догадке.
+function supportingWindows(lines) {
+  const calendar = lines.find(line => [...line.matchAll(remaining)].length && scoped.test(line));
+  if (!calendar) return null;
+  const clauses = calendar.split(/(?<=[.!?;])\s+(?=[А-ЯЁA-Z])/u);
+  const dates = clauses.flatMap(clause => [...clause.matchAll(remaining)].map(match => {
+    const earlier = [...clause.slice(0, match.index).matchAll(DATE)].at(-1);
+    const year = match[3] ?? (earlier?.[2]?.toLowerCase() === match[2].toLowerCase()
+      && Number(earlier[1]) <= Number(match[1]) ? earlier[3] : null);
+    return year ? dayOf(year, match[2], match[1]) : null;
+  }));
+  const allRounds = clauses.every(clause => !scoped.test(clause) || [...clause.matchAll(remaining)].length > 0);
+  return { line:calendar, dates, complete:allRounds && dates.length > 0 && dates.every(Boolean) };
+}
+
+function aidWindow(lines, today, deadline) {
+  const calendar = lines.find(line => aidDates.test(line) && dateRows(line).length && !expiredText.test(line));
+  if (!calendar) return { line: lines.find(line => form.test(line)) };
+  const dates = dateRows(calendar);
+  // У этих сроков время известно лишь при явной общей отметке. «ET» без
+  // конкретного смещения, «по Нью-Йорку» и голое время здесь не додумываем.
+  const match = calendar.match(/в каждом случае срок ([01]\d|2[0-3]):([0-5]\d) EST(?=[.!?;\s]|$)/iu);
+  const schedules = dates.map(({ day }) => {
+    if (!match) return { day, expired: day < today };
+    // Копируем переданный единый контекст часов вместе с symbol-полем.
+    // utc-05:00 следует из прямо названного EST, а не из адреса кампуса.
+    const local = deadlineSchedule({ ...deadline, closes:day, confidence:'confirmed',
+      closesAt:`${day}T${match[1]}:${match[2]}:00-05:00` });
+    const nextDay = new Date(Date.parse(`${day}T00:00:00Z`) + 86400000).toISOString().slice(0,10);
+    return { ...local, expired:local.expired || (local.clock ? local.day < today : nextDay < today) };
+  });
+  // В заявке хранится статус, но не тур. Даже одна будущая дата после
+  // двух прошедших не означает, что ученик подал в обычном туре.
+  const roundUnknown = dates.length !== 1 || scoped.test(calendar);
+  const active = schedules.filter(item => !item.expired);
+  if (!active.length) return null;
+  const local = active.filter(item => item.clock).sort((a,b) => a.day.localeCompare(b.day) || a.clock.localeCompare(b.clock))[0];
+  return { line:calendar, ...(roundUnknown || match && !local ? {} : { due:active[0].day }),
+    ...(local && { localLine:`Ближайший из оставшихся опубликованных сроков: ${formatDue(local.day, local.clock)}. Сверь свой тур.` }) };
+}
+
+const taskKey = (task) => /^plan:\d{4}-W\d{2}:submitted:(.+)$/u.exec(task.taskId ?? '')?.[1];
+const signed = page => Boolean(page?.source?.approvedBy && page.source.lastVerified && safeHttpUrl(page.source.url));
+
+export function submittedMaterialChecks({ goals, state, profile, today, conditions = {}, pages = {} }) {
+  const previouslyDone = new Set(Object.values(state?.weekPlan ?? {}).flat()
+    .filter(task => task.done && !task.archived).map(taskKey).filter(Boolean));
+  const out = [];
+  for (const goal of goals) {
+    const { id, program } = goal;
+    const status = statusOf(state, id);
+    const page = pages[id];
+    if (status.status !== 'submitted' || !signed(page)) continue;
+    const url = safeHttpUrl(page.source.url);
+    const lines = [...new Set((conditions[id] ?? []).filter(({ kind, ru }) =>
+      ['documents','must','steps','note'].includes(kind) && typeof ru === 'string'
+      && !nonFiling.test(ru) && !expiredText.test(ru)).map(({ ru }) => ru.trim()))];
+    const add = (kind, title, hint, { due, source = url } = {}) => {
+      if (due && due < today) return;
+      const key = `${id}:${kind}:${taskHash(JSON.stringify([status.since, hint, due]))}`;
+      if (!previouslyDone.has(key)) out.push({ key, goalId:id, kind, title, hint, due, url:source });
+    };
+
+    if (lines.some(line => form.test(line))) {
+      const aid = aidWindow(lines, today, program?.deadline);
+      if (aid) add('aid', 'Сверь отправку анкеты финансовой помощи',
+        [...new Set([aid.line, aid.localLine, lines.find(line => /International Student Financial Aid Application|\bISAFA\b|\bISFAA\b|\bBISFAA\b/iu.test(line)),
+          'Если просил помощь при поступлении, проверь в кабинете получение формы и срок своего тура. Не отправляй вторую анкету без указания вуза.'].filter(Boolean))].join(' '),
+        { due: aid.due });
+    }
+    if (profile?.citizenship && (program?.hostCountry ?? goal.country) && profile.citizenship !== (program?.hostCountry ?? goal.country)
+        && lines.some(line => finance.test(line))) add('finance-confirmation', 'Проверь форму Certification of Finances',
+      'В карточке названа отдельная форма подтверждения средств. Проверь, получил ли её вуз и нужно ли что-то дослать. Не путай с анкетой помощи.');
+    const supporting = program?.deadline?.supporting;
+    const supportingUrl = safeHttpUrl(page.deadlineSources?.supporting?.url);
+    const recommendation = deadlineSchedule(supporting);
+    if (supporting?.confidence === 'confirmed' && supportingUrl && recommendation.day) {
+      if (!recommendation.expired && recommendation.day >= today)
+        add('recommendations', 'Проверь получение рекомендаций',
+          `У писем отдельный срок: ${formatDue(recommendation.day, recommendation.clock)}. Сверь статус получения в кабинете.`,
+          { due:recommendation.day, source:supportingUrl });
+    } else {
+      const rule = lines.find(line => letters.test(line) && !/(?:необязательн|по желанию|не нужн|не требу)/iu.test(line));
+      const timed = lines.find(line => /рекомендац/iu.test(line) && /(?:отдельн[а-яё]+ срок|рекомендаци[ию] нужно отправить отдельно)/iu.test(line) && dateRows(line).length === 1);
+      const due = timed && !scoped.test(timed) ? dateRows(timed)[0].day : undefined;
+      const windows = !timed && rule ? supportingWindows(lines) : null;
+      const ended = windows?.complete && windows.dates.every(day => day < today);
+      if (!ended && (rule || timed)) add('recommendations', 'Проверь получение рекомендаций',
+        [timed ?? windows?.line, 'В списке вуза есть рекомендации. Сверь срок своего тура и проверь, получил ли вуз письма. Полученные письма не проси повторно.'].filter(Boolean).join(' '), { due });
+    }
+    const gradeRule = lines.find(line => grades.test(line) && /(?:досла|досыл|переда|середину года|промежуточн)/iu.test(line));
+    const gradeDates = gradeRule ? dateRows(gradeRule) : [];
+    if (gradeRule) add('grades', 'Проверь передачу промежуточных оценок',
+      `${gradeRule} Если готовых оценок ещё нет, проверь, когда школа сможет их передать.`,
+      { due: gradeDates.length === 1 && !scoped.test(gradeRule) ? gradeDates[0].day : undefined });
+    const portalRule = lines.find(line => portal.test(line));
+    if (portalRule) add('portal', 'Проверь запросы в кабинете поступающего',
+      `${portalRule} Отправляй только то, что запросил вуз. Если запроса нет, сохрани отметку для себя.`);
+  }
+  return out;
 }

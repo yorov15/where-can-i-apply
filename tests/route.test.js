@@ -366,8 +366,9 @@ test('неделя: невыполненные дела по фазам, под�
   assert.equal(week.some((step) => step.kind === 'apply'), false);
 });
 
-test('неделя: за 30 дней до срока подача входит последней', () => {
+test('неделя: за 30 дней до срока своего набора подача входит последней', () => {
   const route = build({
+    profile: { ...ME, graduationYear: 2026 },
     program: programOf({ deadline: { closes: '2026-11-15', confidence: 'confirmed' } }),
   });
   assert.equal(route.goal.deadline.daysLeft, 19);

@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Applicants must be foreign nationals who do not hold Chinese nationality in accordance with the Nationality Law of the People's Republic of China ."
+      "evidence": "Applicants must be foreign nationals who do not hold Chinese nationality in accordance with the Nationality Law of the People's Republic of China .",
+      "deny": [
+        "CN"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,
@@ -235,7 +238,10 @@
     "opens": "2026-09-30",
     "closes": "2027-02-28",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-28T17:00:00+08:00",
+    "closesSource": "https://international.join-tsinghua.edu.cn/Admission1/Schedule.htm",
+    "closesEvidence": "Online application (Beijing Time): 8:00 AM November 21, 2026-5:00 PM February 28, 2027"
   },
   "applyUrl": "https://apply.join-tsinghua.edu.cn/international",
   "coversInstitutions": {
@@ -298,7 +304,7 @@
         "contentHash": "sha256:56cb0cd8a98e79411d63b0ce051200e74b061383be407512001cbd1733f40810"
       }
     ],
-    "lastVerified": "2026-09-30",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

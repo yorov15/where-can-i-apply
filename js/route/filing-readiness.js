@@ -37,7 +37,7 @@ export function readinessSchedule({ goals = [], today, routeState, conditions = 
     const filing = program?.deadline;
     // Индекс содержит только подписанные программы. Черновые данные (из
     // расчёта вне сайта) не должны давать контрольную по ожидаемой дате.
-    if (!filing || filing.confidence !== 'confirmed' || !day(filing.closes) || goal.profileBlocked || goal.status === 'answered') continue;
+    if (!filing || filing.confidence !== 'confirmed' || !day(filing.closes) || goal.profileBlocked || goal.prepOnly || goal.status === 'answered') continue;
     const page = pages[goalId];
     const sources = page?.deadlineSources;
     const supporting = filing.supporting;

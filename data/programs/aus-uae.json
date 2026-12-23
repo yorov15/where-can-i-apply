@@ -166,12 +166,18 @@
         "currency": "AED",
         "evidence": "All applicants are required to pay a non-refundable application fee of AED 400 plus 5% VAT."
       }
+    },
+    {
+      "ru": "Обычная подача в бакалавриат на осень 2027 открыта до 20 мая. С 21 мая по 24 июня университет принимает поздние заявки, если остаются места. 15 июля относится к решению, а по стипендиям сроки отдельные.",
+      "field": null,
+      "kind": "steps",
+      "evidence": "Period Three March 19-May 20, 2027"
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": "2027-04-01",
-    "recurring": "annual",
+    "opens": "2026-10-26",
+    "closes": "2027-06-24",
+    "recurring": null,
     "confidence": "confirmed"
   },
   "applyUrl": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
@@ -196,14 +202,18 @@
       {
         "url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
         "contentHash": "sha256:eb84a0a441f965d5801e41ac024f4a1cc5a13903be2df14e8fa0e59d10a96937"
+      },
+      {
+        "url": "https://www.aus.edu/admissions/bachelors-degrees/your-application-timeline-for-fall",
+        "contentHash": "sha256:c82dee31d58fd72e3d2e096d0cfb117affb74b13a2d51e6fb4542a29bbf60269"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
   "leftEmpty": {
-    "schoolYears": "sha256:0342654de53a7ebfed7d2c69b9e623cb0bfb6237c160a05a26dcf744d2445ee9"
+    "schoolYears": "sha256:bfd8485613bc3e32451b1358a740a92f816182adeafdd2dedf5cd932e0c30971"
   },
   "applyChannel": {
     "routes": [

@@ -28,8 +28,21 @@ const objects = [
   [/^справка о том, что ты подходишь под право подавать/iu, 'Попроси в школе справку о праве подачи и табель'],
 ];
 
+// Указание контактов в форме не означает запроса двух писем.
+export const refereeContacts = step => /нужно указать двух поручителей/iu.test(docText(step));
+
 export function documentTitle(step, kind, stage) {
   const source = docText(step);
+  if (kind === 'recommendation') {
+    if (refereeContacts(step)) return 'Согласуй два контакта для личного профиля';
+    if (/^Нужна рекомендация консультанта/iu.test(source) || /^Нужна рекомендация консультанта(?=[: .]|$)/iu.test(source)) {
+      return stage === 'check' ? 'Проверь, дошло ли письмо школьного консультанта или директора'
+        : 'Попроси письмо у школьного консультанта или директора';
+    }
+    if (/^Нужны две рекомендации учителей(?=[\s:,.]|$)/iu.test(source)) {
+      return stage === 'check' ? 'Проверь, дошли ли два письма учителей' : 'Попроси письма у двух учителей';
+    }
+  }
   const named = schoolTranscriptRequest(step) && stage === 'check' ? 'Проверь, как приложить школьную выписку'
     : objects.find(([match]) => match.test(source))?.[1];
   let title = named ?? planStepTitle(step);

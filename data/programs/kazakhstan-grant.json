@@ -72,8 +72,8 @@
       "kind": "steps"
     },
     {
-      "ru": "При подаче нужен уже полученный документ о среднем образовании с оценками и нотариальным переводом, а справки о выпускном классе в списке нет. Приём заканчивается 31 мая: если аттестат выдают позже, подать в год выпуска, похоже, не получится — уточняй у оператора.",
-      "evidence": "A document on the previous level of education with a transcript and attachment (if available) and a notarized translation into Kazakh or Russian or English",
+      "ru": "Если аттестат ещё не выдали, в конкурсе 2026 можно было подать справку школы с текущими оценками и нотариальным переводом на казахский, русский или английский. Проверь это правило в объявлении на 2027 год.",
+      "evidence": "При их отсутствии предоставляется справка от организации, в которой обучается претендент, с приложением информации об оценках за текущий период с нотариально заверенным переводом на казахский или русский, или английский языки",
       "field": "graduationYear",
       "kind": "note"
     },
@@ -163,9 +163,9 @@
     }
   ],
   "deadline": {
-    "opens": "2027-03-30",
-    "closes": "2027-05-31",
-    "recurring": "annual",
+    "opens": null,
+    "closes": null,
+    "recurring": null,
     "confidence": "expected"
   },
   "applyUrl": "https://bolashak.gov.kz/en/scholarship-program",
@@ -178,7 +178,7 @@
   },
   "source": {
     "url": "https://bolashak.gov.kz/en/scholarship-program",
-    "lastVerified": "2026-11-23",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -193,6 +193,10 @@
       {
         "url": "https://bolashak.gov.kz/en/allnews/application-process-has-begun-scholarship-program-foreign-students-including-kazakhs-without-kazakhstani-citizenship-study-higher-andor-postgraduate-education-institutions",
         "contentHash": "sha256:57d8986f9921f62b2113df6e96c54a0094869c541f3e29b44d5a06c171f245a5"
+      },
+      {
+        "url": "https://oq.gov.kz/ru/news/1504-stipendialnaya-programma-dlya-obucheniya-v-vuzakh-kazakhstana",
+        "contentHash": "sha256:c5967390dfb64baf4123b5a55b375eb74c1d834c82c8d6cd91189a8ba6f0e128"
       }
     ]
   }
