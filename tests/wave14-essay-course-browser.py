@@ -72,8 +72,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as ser
         page.goto(origin + '/#week')
         expect(page.locator('#today [data-current-week]')).to_be_visible()
         assert not any('essay-course-v2' in url for _,url in requests)
-        page.goto(origin + '/#route/preparation')
-        page.get_by_role('link', name='Открыть курсы эссе').click()
+        page.goto(origin + '/#route')
+        page.locator('[data-materials]').get_by_role('link', name='Эссе').click()
         expect(page.locator('[data-essay-courses]')).to_be_visible()
         gallery = open_guide(page.locator('[data-essay-course="all"]'))
         for value, title in TYPES.items():

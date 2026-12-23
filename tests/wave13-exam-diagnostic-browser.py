@@ -43,8 +43,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         page.on('request', lambda request: requests.append((request.url, request.method, request.post_data)))
         page.clock.set_fixed_time('2026-12-19T06:00:00Z')
 
-        page.goto(origin + '/#route/preparation')
-        page.get_by_role('link', name='Пройти самопроверку к экзамену').click()
+        page.goto(origin + '/#route/exam-course')
         panel = page.locator('[data-exam-diagnostic]')
         expect(panel).to_contain_text('10–15 минут')
         expect(page.locator('html')).to_have_attribute('data-theme', theme)

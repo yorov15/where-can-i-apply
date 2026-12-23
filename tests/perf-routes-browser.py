@@ -56,7 +56,7 @@ def has_program(page):
 
 
 def has_plan(page):
-    expect(page.locator('#route-body[data-layer=preparation] .route-goal-meta').first).to_be_attached()
+    expect(page.locator('#route-body[data-layer=preparation] .route-phases').first).to_be_attached()
 
 
 with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:

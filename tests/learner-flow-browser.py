@@ -141,7 +141,7 @@ def flow(page, site, config):
         expect(loc('#program-body')).to_contain_text('Studienkolleg')
     observed['program'] = loc('.program-title').inner_text()
     loc('.program-plan .plan-toggle').click()
-    expect(loc('#route-title')).to_have_text('Мои цели и подготовка')
+    expect(loc('#route-title')).to_have_text('План')
     expect(loc('#route-body .route-phases')).to_be_visible()
     mark('saved-goal-confirmation', loc('#first-path [role="status"]').is_visible(), loc('#first-path'))
     if loc('#first-week-link').is_visible():

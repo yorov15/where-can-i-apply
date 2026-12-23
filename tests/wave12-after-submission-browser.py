@@ -50,8 +50,12 @@ def week(page, origin):
     page.goto(origin + '/#week')
     current = page.locator('#today [data-current-week]')
     expect(current).to_be_attached()
-    current.locator('..').evaluate("node => { if(node.tagName === 'DETAILS') node.open = true; }")
-    return current
+    # Первое дело недели стоит карточкой над списком, хвост и сделанное раскрываются по нажатию.
+    more = current.locator('[data-week-more]')
+    if more.count():
+        more.click()
+    current.locator('details').evaluate_all("nodes => nodes.forEach(node => { node.open = true; })")
+    return page.locator('#today')
 
 
 expect.set_options(timeout=20000)
@@ -79,7 +83,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         invite.locator('[name="interviewOn"]').fill('2026-12-26')
         invite.get_by_role('button', name='Сохранить приглашение').click()
         current = week(page, origin)
-        meeting = current.locator('[data-week-task*="after-interview"]')
+        meeting = current.locator('[data-week-now*="after-interview"]')
         expect(meeting).to_contain_text('Дата из приглашения: 26 декабря 2026')
         expect(meeting.locator('[data-week-why]')).to_contain_text('Ты записал приглашение')
 
@@ -92,8 +96,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         answer.locator('[name="documentsBy"]').fill('2026-12-27')
         answer.get_by_role('button', name='Сохранить ответ').click()
         current = week(page, origin)
-        expect(current.locator('[data-week-task*="after-interview"]')).to_have_count(0)
-        expect(current.locator('[data-week-task$=":reply"]')).to_contain_text('Срок из ответа: 25 декабря 2026')
+        expect(current.locator('[data-week-now*="after-interview"], [data-week-task*="after-interview"]')).to_have_count(0)
+        expect(current.locator('[data-week-now$=":reply"]')).to_contain_text('Срок из ответа: 25 декабря 2026')
         dep = current.locator('[data-week-task*="after-deposit"]')
         expect(dep).to_contain_text('Срок из ответа: 26 декабря 2026')
         expect(current.locator('[data-week-task*="after-documents"]')).to_contain_text('Срок из ответа: 27 декабря 2026')
@@ -102,7 +106,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(visa).not_to_contain_text('Срок из ответа')
         expect(current.locator('[data-week-task*="after-housing"]')).to_contain_text('Не бронируй')
         expect(current.locator('[data-week-task*="after-travel"]')).to_contain_text('Не покупай невозвратный билет')
-        dep.get_by_role('checkbox').check()
+        # Отмеченное дело сразу уходит под «Сделано», поэтому click, а не check.
+        dep.get_by_role('checkbox').click()
         current = week(page, origin)
         restored = current.locator('[data-week-task*="after-deposit"]')
         expect(restored.get_by_role('checkbox')).to_be_checked()

@@ -56,6 +56,7 @@ if (!localStorage.getItem('activity-fixture')) {
         expect(page.locator('html')).to_have_attribute('data-theme',theme)
         assert not any('/js/portfolio/activity-path' in url for url,_ in requests), requests
         page.goto(origin+'/#route/work')
+        page.get_by_text('Идеи, если опыта мало', exact=True).click()
         box=page.locator('[data-activity-course]')
         box.locator('summary').first.click()
         expect(box.locator('[name=destination]')).to_have_value('KR')
@@ -80,6 +81,7 @@ if (!localStorage.getItem('activity-fixture')) {
         expect(box).to_contain_text('Это ссылка для ориентира, не открытый набор')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.reload()
+        page.get_by_text('Идеи, если опыта мало', exact=True).click()
         box.locator('summary').first.click()
         expect(mark).to_be_checked()
         box.locator('[name=destination]').select_option('both')
