@@ -226,7 +226,7 @@ def program_summary(program, country, today):
     if facts:
         origin = f"По данным Nerio, проверенным {ru_date(checked)}" if checked else "По данным Nerio"
         text += f" {origin}: {', '.join(facts)}."
-    elif rules and checked:
+    elif checked:
         text += f" Данные проверены {ru_date(checked)}."
     if money:
         text += " " + (money if money.endswith((".", "!", "?")) else money + ".")
