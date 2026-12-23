@@ -73,6 +73,8 @@ with TemporaryDirectory(prefix='nerio-week-') as data, \
         page.clock.set_fixed_time(after)
         page.evaluate("dispatchEvent(new Event('focus'))")
         expect(page.locator('[data-current-week]')).to_have_attribute('data-current-week', '2027-W01')
+        # Каталог догружается после первого показа и уточняет состав недели.
+        page.wait_for_load_state('networkidle')
         check = page.locator('[data-week-task] input[type=checkbox]').first
         check.evaluate("(el) => { for (let p=el.parentElement; p; p=p.parentElement) if (p.tagName === 'DETAILS') p.open=true; }")
         check.check()
