@@ -21,7 +21,11 @@
       "evidence": "enrollment Regular Nationality Any"
     },
     "schoolCountry": null,
-    "schoolYears": null,
+    "schoolYears": {
+      "notMeasured": true,
+      "askBelow": 12,
+      "evidence": "Have completed 11 years or more of formal education in which the high school curriculum is based on the system of Uzbekistan, Sudan, Belarus, Peru, Russia, Myanmar, Ukraine, or Kazakhstan"
+    },
     "graduationYear": {
       "notMeasured": true,
       "evidence": "expected to graduate by the time of enrollment to ICU"
@@ -42,20 +46,47 @@
       "kind": "steps",
       "field": null,
       "ru": "Подача на осень 2027 из-за рубежа: 6–14 января или 15–25 февраля, последний срок 23:59 по Японии. Помимо заявки ELBA подай отдельную заявку Gaxi.",
-      "evidence": "00 Feb. 15, 2027 (JST) to 23:59 Feb.25, 2027 (JST)"
+      "evidence": "23:59 Feb.25, 2027 (JST)"
     },
     {
       "kind": "must",
       "field": null,
       "ru": "Оценивают финансовое положение семьи. Подготовь подтверждения дохода и следуй инструкциям именно для Peace Bell, а не для University of Tomorrow.",
       "evidence": "Q2 My parents live abroad and cannot obtain an income certificate"
+    },
+    {
+      "kind": "must",
+      "field": "schoolYears",
+      "ru": "Для ELBA стандартный путь — 12 лет школы. Вуз отдельно признаёт 11-летние программы Казахстана и Узбекистана. Таджикистана в списке нет. Другие пути допуска, например полный IB или A-Levels, проверь в правилах.",
+      "evidence": "Have completed 11 years or more of formal education in which the high school curriculum is based on the system of Uzbekistan, Sudan, Belarus, Peru, Russia, Myanmar, Ukraine, or Kazakhstan"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Для набора сентября 2027 ICU обычно уже не принимает запросы на предварительную проверку допуска. Заявку подать можно, но если твоя квалификация не подходит, вуз может её отклонить.",
+      "evidence": "we will generally be unable to process any further Eligibility Check Forms for September 2027 entry."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За заявку ELBA на первый курс — 30 000 иен и отдельно 880 иен комиссии системы. Это сбор за поступление, не за Peace Bell.",
+      "evidence": "30,000 yen for Regular (First-Year) Students."
+    },
+    {
+      "kind": "must",
+      "field": "language",
+      "ru": "Если у тебя нет освобождения от языкового теста, нужен IELTS Academic от 6,5 или TOEFL iBT от 79 по старой шкале либо 4,5 по новой. У разных типов заявки ELBA свой отбор: результаты стандартизированных экзаменов или онлайн-собеседование.",
+      "evidence": "6.5 79 4.5"
     }
   ],
   "deadline": {
     "opens": "2027-02-15",
     "closes": "2027-02-25",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-25T23:59:00+09:00",
+    "closesEvidence": "23:59 Feb.25, 2027 (JST)",
+    "closesSource": "https://www.icu.ac.jp/en/admissions/finance/images/PBS_UofT_ELBA9_Guide.pdf"
   },
   "applyUrl": "https://www.icu.ac.jp/en/admissions/finance/",
   "coversInstitutions": {
@@ -71,11 +102,10 @@
     "natural"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
-    "schoolYears": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
-    "age": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
-    "gpa": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e",
-    "language": "sha256:d74b096d2827b7afa758de370a50b77c984d14a69cfcc7f983b1711a95114b6e"
+    "schoolCountry": "sha256:ae549fb65b31ea686e9d91fe666771ac2d8553a5ba355f9581e71996a67fecb2",
+    "age": "sha256:ae549fb65b31ea686e9d91fe666771ac2d8553a5ba355f9581e71996a67fecb2",
+    "gpa": "sha256:ae549fb65b31ea686e9d91fe666771ac2d8553a5ba355f9581e71996a67fecb2",
+    "language": "sha256:ae549fb65b31ea686e9d91fe666771ac2d8553a5ba355f9581e71996a67fecb2"
   },
   "source": {
     "approvedBy": "assistant",
@@ -87,14 +117,18 @@
       },
       {
         "url": "https://www.icu.ac.jp/en/admissions/finance/images/PBS_UofT_ELBA9_Guide.pdf",
-        "contentHash": "sha256:cd05562f56c073933518e2d6896d00faf5d9eaf12c6aad7714a5ab5ae7c87568"
+        "contentHash": "sha256:cca3a3ee75c5e126ef88c857ed808bbdad2a6f5fa3d525798bf0cd9e6a2c03bd"
       },
       {
         "url": "https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/",
-        "contentHash": "sha256:a7382c014600be3c3218ecb38f9d17d0ede96a6d50b51408291cce4044ef5dc5"
+        "contentHash": "sha256:b94d07df59ab6009f6e6eb6c6cc68a317e4d5b60f2329871c654f2871b4c196e"
+      },
+      {
+        "url": "https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/categories/",
+        "contentHash": "sha256:275c6efe637ccd88f82609712e0191e6257e37d693abba9c4a79b582a78f680c"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"
