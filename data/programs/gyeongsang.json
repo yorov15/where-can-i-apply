@@ -16,7 +16,7 @@
     "living": true,
     "travel": true,
     "note": {
-      "ru": "Самый щедрый путь — поступление на Division of Global Interdisciplinary Studies: с TOPIK 4 и выше обучение полностью бесплатно (с TOPIK 3 — 50%), плюс оплата авиабилета до ₩1 000 000 и полное содержание общежития, а при отказе от общежития — выплата ₩1 400 000 за семестр. Со второго семестра скидку сохраняют по GPA."
+      "ru": "Стипендия на первый семестр зависит от TOPIK. Для специального трека отдельно предусмотрены ограниченная поддержка жилья и питания и компенсация перелёта при выполнении условий. Это не обещание полной оплаты всех расходов."
     }
   },
   "eligibility": {
@@ -88,8 +88,8 @@
       "kind": "money"
     },
     {
-      "ru": "Дополнительно: авиабилет до ₩1 000 000 и полное содержание общежития (в пределах фактических расходов); при отказе от общежития — выплата ₩1 400 000 за семестр.",
-      "evidence": "Airfare support up to ₩1,000,000",
+      "ru": "По специальному треку покрытие общежития и питания ограничено 1 400 000 вон за семестр. Отдельно вне Кореи компенсируют один перелёт до 1 000 000 вон при выполнении условий трека.",
+      "evidence": "financial support of up to KRW 1,400,000 per semester, including meal costs",
       "field": null,
       "kind": "money"
     },
@@ -106,14 +106,14 @@
       "kind": "money"
     },
     {
-      "ru": "Для поступающих на Division of Global Interdisciplinary Studies сбор за подачу (₩70 000) не взимают.",
-      "evidence": "No application fee (₩70, 000)",
+      "ru": "Сбор за подачу не взимают только при прямой подаче в Division of Global Interdisciplinary Studies по формам 2-1 и 2-2. Льгота не действует, если указать направление третьим выбором.",
+      "evidence": "The application fee is waived for applicants applying through the Division of Global Interdisciplinary Studies admission track",
       "field": null,
       "kind": "money"
     },
     {
-      "ru": "Приём (дополнительный набор на осень 2026): онлайн-подача 30 июня — 3 июля 2026, затем документы и оплата. Даты прошлого цикла; следующий набор на странице пока не объявлен.",
-      "evidence": "Online Application Jun. 30 - Jul. 3, 2026",
+      "ru": "Второй тур на весну 2027: с 29 декабря 2026 по 4 января 2027 подай онлайн-заявку. Оригиналы и оплата, если она нужна, должны поступить к тому же сроку.",
+      "evidence": "Online Application Dec. 29 - Jan. 4, 2026 - 2027",
       "field": null,
       "kind": "steps"
     },
@@ -203,12 +203,12 @@
     }
   ],
   "deadline": {
-    "opens": null,
-    "closes": null,
-    "recurring": "annual",
-    "confidence": "expected"
+    "opens": "2026-12-29",
+    "closes": "2027-01-04",
+    "recurring": null,
+    "confidence": "confirmed"
   },
-  "applyUrl": "https://www.gnu.ac.kr/eng/main.do",
+  "applyUrl": "https://www.gnu.ac.kr/international/cm/cntnts/cntntsView.do?cntntsId=4367&mi=8327",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -243,9 +243,13 @@
       {
         "url": "https://www.gnu.ac.kr/common/fileDownload.do?fileKey=77397",
         "contentHash": "sha256:be970c48eb71300fc177c1d6460d870f1677dd5af800418dbf826a28757c3592"
+      },
+      {
+        "url": "https://www.gnu.ac.kr/common/fileDownload.do?fileKey=102958",
+        "contentHash": "sha256:6a2a86bee2f721e917a261245aa51692114d30eaf58292a95bc6242c6e74824d"
       }
     ],
-    "lastVerified": "2026-10-01",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

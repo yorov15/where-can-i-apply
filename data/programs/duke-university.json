@@ -12,11 +12,11 @@
   ],
   "level": "bachelor",
   "coverage": {
-    "tuition": null,
-    "living": null,
+    "tuition": true,
+    "living": true,
     "travel": null,
     "note": {
-      "ru": "Помощь по нужде, её размер считают только по финансам семьи. Закрыть нужду иностранцам полностью эти страницы не обещают, поэтому покрытие отмечено как неизвестное. Иностранцам помощь назначают сразу на четыре года. Оценка вуза на год до помощи: 98 549 долларов. Есть и немного стипендий за успехи, на них рассматривают всех автоматически"
+      "ru": "У принятых с помощью иностранцев Duke полностью покрывает рассчитанную нужду, в том числе по обучению и проживанию. Мест с помощью мало; отметь просьбу при подаче. Сумму, долю работы в кампусе и расходы семьи проверь в своём пакете. Перелёт не обещан."
     }
   },
   "eligibility": {
@@ -119,8 +119,8 @@
       "kind": "note"
     },
     {
-      "ru": "Сколько стоит год до помощи по оценке вуза: обучение 70 265 долларов, сборы 2 907, жильё 10 910, питание 10 075, книги 536, личные расходы 3 274, дорога по США 582. Всего 98 549.",
-      "evidence": "Estimated Cost $98,549",
+      "ru": "Ориентир за первый курс до помощи в 2026/27: 103 180–103 975 долларов за учебный год. Обучение — 73 740, двухместная комната — 11 560, питание — 10 469. Для набора 2027/28 проверь новый расчёт.",
+      "evidence": "Estimated Cost of Attendance (Total Costs): $103,180 - $103,975",
       "field": null,
       "kind": "money"
     },
@@ -248,6 +248,18 @@
       "evidence": "To be considered for institutional aid, submit your 2026-27 CSS Profile Application online by February 1st.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Иностранцам, которых Duke примет с помощью по нужде, вуз покрывает всю рассчитанную нужду. Отметь просьбу о помощи в заявке на поступление: мест с такой помощью немного.",
+      "kind": "money",
+      "field": null,
+      "evidence": "international students whose full demonstrated need has been met with a university-provided need-based aid package"
+    },
+    {
+      "ru": "Duke объявил, что даёт больше времени на CSS Profile и IDOC из-за сбоя, но новую дату не указал. Проверь указания отдела помощи. Срок поступления не менялся.",
+      "field": null,
+      "kind": "note",
+      "evidence": "Duke is extending the financial aid deadline for the CSS Profile and IDOC submission as both services are currently unavailable."
     }
   ],
   "deadline": {
@@ -266,7 +278,7 @@
   },
   "source": {
     "url": "https://admissions.duke.edu/apply/",
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
@@ -281,6 +293,14 @@
       {
         "url": "https://admissions.duke.edu/checklist/",
         "contentHash": "sha256:9085f3ac72e5de7251d8b5828341bd5c3f6ec70714c1c1a5c7fc7705cab3d1f0"
+      },
+      {
+        "url": "https://financialaid.duke.edu/forms-resources/awarding-policy/",
+        "contentHash": "sha256:39b26a7ebfad8210630e791d89e2e58f22e5e70a58f5f86e6176ba24546459ed"
+      },
+      {
+        "url": "https://financialaid.duke.edu/how-aid-calculated/cost-attendance/",
+        "contentHash": "sha256:c4e2818c5e4344e46957b1a7d082ab32b25fd4b06681946c7bcd84a4374d78b2"
       }
     ]
   },

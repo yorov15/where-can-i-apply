@@ -67,14 +67,14 @@
       "kind": "steps"
     },
     {
-      "ru": "Вступительный экзамен сдают по предметам: математика, английский (для медицины и стоматологии ещё химия и биология). По каждому предмету порог — 50 из 100. После английского — обязательное собеседование на 10 минут.",
-      "evidence": "English: Questions: 60 questions Time: 30 minutes Passing Score: 50% out of 100%",
+      "ru": "На медицину и стоматологию сдают биологию, химию и английский. На бизнес, инженерные и архитектурно-дизайнерские программы — математику и английский. На гостиничное дело и туризм — только английский. По каждому обязательному экзамену порог 50 из 100.",
+      "evidence": "Applicants to Medicine and Dentistry take Biology, Chemistry and English. Applicants to Business, Engineering and Architecture & Design take Mathematics and English. Applicants to Hospitality Management & Tourism take only the English exam",
       "field": "exam",
       "kind": "must"
     },
     {
-      "ru": "От вступительного экзамена по английскому освобождают: IELTS от 5.5 или TOEFL iBT от 46 (для бизнеса, инженерии, туризма), а для медицины и стоматологии — IELTS от 6.0 или TOEFL iBT от 60. Также годится SAT по английскому от 585.",
-      "evidence": "A valid IELTS score of 5.5 or higher; A TOEFL iBT score of 46 or higher",
+      "ru": "Вместо вступительного экзамена по английскому можно подать, например, IELTS от 6,0 или TOEFL iBT от 60 для медицины и стоматологии; IELTS от 5,5 или TOEFL iBT от 46 для остальных перечисленных направлений. Собеседование остаётся обязательным.",
+      "evidence": "IELTS 6.0 or TOEFL iBT 60 for Medicine and Dentistry, or IELTS 5.5 or TOEFL iBT 46 for Business, Engineering, Architecture & Design and Hospitality",
       "field": "language",
       "kind": "workaround"
     },
@@ -114,8 +114,8 @@
       "kind": "money"
     },
     {
-      "ru": "На стипендию можно подавать только после заявки на приём и после оплаты первых 25% по контракту. Сроки подачи на 2025/26 были 26 июня, 24 июля и 29 августа; на новый год вуз вывесит новые.",
-      "evidence": "you must pay the initial 25% contract fee before submitting a scholarship application",
+      "ru": "Приём 2027/28 открывается 1 февраля; тогда вуз объявит дни стипендиального экзамена. Для регистрации на этот экзамен нужна предоплата 25% по контракту.",
+      "evidence": "Exam dates for the 2027-2028 academic year will be announced when admission opens on 1 February 2027",
       "field": null,
       "kind": "money"
     },
@@ -164,14 +164,18 @@
       {
         "url": "https://centralasian.uz/scholarshipsfor2026entry",
         "contentHash": "sha256:9a7b76a0916ac05f43208ec3668a56f2100d92a888734e0f995104e938d8bf9f"
+      },
+      {
+        "url": "https://centralasian.uz/faq",
+        "contentHash": "sha256:0651421932c6d20751dfb03c7d32c167b7ce18146c438514e7063fb1a4d70aef"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
   "leftEmpty": {
-    "schoolYears": "sha256:6b14e99c78dbdbcb4f57e4607d1ff8e54295efa7a716ca358b0b360eb5106347"
+    "schoolYears": "sha256:8e2c99b567071a2b161e991b70086c008707825288f1b56a9462b9410fc09e0b"
   },
   "majors": [
     "any"

@@ -56,6 +56,18 @@
       "field": null,
       "ru": "Подготовь заверенный аттестат и проверь, какие школьные предметы соответствуют выбранной программе.",
       "evidence": "Certificado de estudios de Bachillerato completo (legalizado o apostillado, original y copia)"
+    },
+    {
+      "kind": "must",
+      "field": null,
+      "ru": "В начале учёбы на инженерном факультете нужен диагностический тест. Результат помогает выбрать учебный маршрут; это не вступительный конкурс по баллам.",
+      "evidence": "NO es una prueba de ingreso sino que determina el trayecto a seguir por los estudiantes."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "По официальной информации Udelar на этих программах нет платы за регистрацию на учёбу или регулярных взносов, независимо от страны, откуда приехал студент.",
+      "evidence": "no tienen costo de matrícula ni cuotas, independientemente del país de procedencia."
     }
   ],
   "deadline": {
@@ -91,19 +103,23 @@
       {
         "url": "https://udelar.edu.uy/internacionales/estudiantes-extranjeros-y-migrantes-en-la-udelar-2022/",
         "contentHash": "sha256:6000564161c189a51b4bb55bf7718a8e64b816d7cc49ad21d76a996eee137b47"
+      },
+      {
+        "url": "https://udelar.edu.uy/noticias/cambian-condiciones-de-ingreso-la-facultad-de-ingenieria-partir-de-2025",
+        "contentHash": "sha256:c7ef594d68977a05132b3694172347f379a5288ff954477a37c3be61465dc7f4"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "majors": [
     "natural"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:e7a289eeca283e4b7ad5a62863b3c21261fba89cbca078473171d116ad607b5f",
-    "schoolYears": "sha256:e7a289eeca283e4b7ad5a62863b3c21261fba89cbca078473171d116ad607b5f",
-    "age": "sha256:e7a289eeca283e4b7ad5a62863b3c21261fba89cbca078473171d116ad607b5f",
-    "gpa": "sha256:e7a289eeca283e4b7ad5a62863b3c21261fba89cbca078473171d116ad607b5f",
-    "language": "sha256:e7a289eeca283e4b7ad5a62863b3c21261fba89cbca078473171d116ad607b5f"
+    "schoolCountry": "sha256:f1b404e94acc9f597f63d7fdb1ba91c3155d02056df0ae00b6a07ae533b77a27",
+    "schoolYears": "sha256:f1b404e94acc9f597f63d7fdb1ba91c3155d02056df0ae00b6a07ae533b77a27",
+    "age": "sha256:f1b404e94acc9f597f63d7fdb1ba91c3155d02056df0ae00b6a07ae533b77a27",
+    "gpa": "sha256:f1b404e94acc9f597f63d7fdb1ba91c3155d02056df0ae00b6a07ae533b77a27",
+    "language": "sha256:f1b404e94acc9f597f63d7fdb1ba91c3155d02056df0ae00b6a07ae533b77a27"
   }
 }

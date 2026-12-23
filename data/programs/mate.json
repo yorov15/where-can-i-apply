@@ -36,7 +36,7 @@
     },
     "schoolYears": {
       "notMeasured": true,
-      "evidence": "BSc applicants must upload an official copy of their secondary school final examination."
+      "evidence": "For applicants to bachelor's programmes (BSc), a certified copy of the secondary school leaving certificate."
     },
     "graduationYear": {
       "noLimit": true,
@@ -77,20 +77,20 @@
           "evidence": "Pearson PTE min. 59"
         }
       ],
-      "evidence": "Upload evidence of their English ability - B2 level of English is required"
+      "evidence": "The required level of English language proficiency is B2."
     },
     "exam": null
   },
   "textConditions": [
     {
       "ru": "Аттестат о среднем образовании обязателен, но о числе лет школы страницы не пишут. При 11-летней школе Таджикистана уточни в приёмной; если подготовки не хватает, есть годичный подготовительный Foundation Course.",
-      "evidence": "BSc applicants must upload an official copy of their secondary school final examination.",
+      "evidence": "For applicants to bachelor's programmes (BSc), a certified copy of the secondary school leaving certificate.",
       "field": "schoolYears",
       "kind": "workaround"
     },
     {
       "ru": "Английский обязателен на уровне B2; принимают сертификаты IELTS, TOEFL, PTE и ряд других.",
-      "evidence": "Upload evidence of their English ability - B2 level of English is required",
+      "evidence": "The required level of English language proficiency is B2.",
       "field": "language",
       "kind": "must"
     },
@@ -237,20 +237,20 @@
       "kind": "note"
     },
     {
-      "ru": "Заявка на платное обучение в 2027/28 учебном году откроется 1 февраля 2027 и закроется 30 апреля 2027 (23:59 CET).",
-      "evidence": "Application for academic year 2027/2028 will open on 1 February 2027 until 30 April 2027 (23.59 CET)",
+      "ru": "Платный приём на 2027/28 открыт с 1 февраля до 30 апреля 2027, 23:59 по летнему времени Венгрии (UTC+02:00).",
+      "evidence": "30 April 2027 at 23:59 (CEST, UTC+2)",
       "field": null,
       "kind": "steps"
     },
     {
       "ru": "После проверки заявки приглашают на собеседование, затем присылают предварительное письмо о приёме и счёт; после оплаты — официальное письмо о приёме, с ним подаётся виза на учёбу.",
-      "evidence": "After the successful interview we'll send you the Preliminary Letter of Acceptance with the details of paying the tuition fee for the first two semesters",
+      "evidence": "we will send you the preliminary admission decision, together with the information required to pay the tuition fees for the first two semesters",
       "field": null,
       "kind": "steps"
     },
     {
       "ru": "Все документы — на английском и заверены; переводы с других языков должны быть заверенными.",
-      "evidence": "All documentation must be in English and authenticated.",
+      "evidence": "All application documents shall be submitted in English and in certified form.",
       "field": null,
       "kind": "steps"
     },
@@ -268,25 +268,25 @@
     },
     {
       "ru": "К заявке прикладывают мотивационное письмо — почему выбран этот курс.",
-      "evidence": "Upload a letter of motivation outlining your reasons for choosing the course",
+      "evidence": "Upload a motivation letter explaining why you have chosen the particular programme.",
       "field": null,
       "kind": "documents"
     },
     {
       "ru": "Абитуриент бакалавриата загружает официальную копию аттестата о среднем образовании (итогового школьного экзамена).",
-      "evidence": "BSc applicants must upload an official copy of their secondary school final examination.",
+      "evidence": "For applicants to bachelor's programmes (BSc), a certified copy of the secondary school leaving certificate.",
       "field": null,
       "kind": "documents"
     },
     {
       "ru": "Прикладывают подтверждение английского на уровне B2 (сертификат или справку о языке обучения).",
-      "evidence": "Upload evidence of their English ability - B2 level of English is required:",
+      "evidence": "The required level of English language proficiency is B2.",
       "field": null,
       "kind": "documents"
     },
     {
       "ru": "Прикладывают краткое резюме (CV).",
-      "evidence": "Attach a brief Curriculum Vitae .",
+      "evidence": "Attach a brief curriculum vitae (CV) not exceeding two pages.",
       "field": null,
       "kind": "documents"
     },
@@ -295,13 +295,22 @@
       "evidence": "You will need to upload your academic documents, language certificate (if required), a copy of your passport.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "У MISP другие сроки: если страна не номинировала тебя по SH/SCYP — до 30 марта; если тебя номинировали, но ты остался без гранта — до 25 июня. Если не подавался на SH/SCYP, вуз указывает срок платного приёма.",
+      "evidence": "Applicants who have not applied for the SH or SCYP scholarship may apply for the MISP scholarship by the application deadline applicable to self-financed programmes."
     }
   ],
   "deadline": {
     "opens": "2027-02-01",
     "closes": "2027-04-30",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-04-30T23:59:00+02:00",
+    "closesSource": "https://en.uni-mate.hu/application-procedure-for-bsc-msc",
+    "closesEvidence": "30 April 2027 at 23:59 (CEST, UTC+2)"
   },
   "applyUrl": "https://apply.uni-mate.hu/",
   "coversInstitutions": {
@@ -317,7 +326,7 @@
     "pages": [
       {
         "url": "https://en.uni-mate.hu/application-procedure-for-bsc-msc",
-        "contentHash": "sha256:8506325f9060f2ea53fa21515ff6d528fc8a0c5cc51442ba9f32e24fda2a20b3"
+        "contentHash": "sha256:e1670e6839eea117518cbae4a13c049d9b44332a2df81ecc9bfc2e87c0b12e5f"
       },
       {
         "url": "https://en.uni-mate.hu/bsc-and-msc-programmes-in-english",
@@ -370,9 +379,13 @@
       {
         "url": "https://en.uni-mate.hu/refund-policy",
         "contentHash": "sha256:51fbb2083104339526e6f326fa37dd11966437e51b68b2acf11240075f260fa8"
+      },
+      {
+        "url": "https://en.uni-mate.hu/submission-of-applications",
+        "contentHash": "sha256:57600801af5e88b686136123d8bc7db427dce80abd28c6c37ad46a4bcc5a9ed0"
       }
     ],
-    "lastVerified": "2026-12-01",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

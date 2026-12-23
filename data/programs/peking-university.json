@@ -45,22 +45,16 @@
     "age": {
       "min": 18,
       "max": 25,
-      "evidence": "In principle, applicants must be between the ages of 18 and 25 (calculated from 1 September 2001 to 1 September 2008)"
+      "evidence": "applicants should be between 18 and 25 years of age (born between 1 September 2002 and 1 September 2009)"
     },
     "gpa": {
       "notMeasured": true,
       "evidence": "The applicant must have comprehensive qualities, excellent academic performance, lofty aspirations, possessing excellent development potential, strong sense of social responsibility, and broad international vision."
     },
     "language": {
-      "anyOf": [
-        {
-          "test": "HSK",
-          "min": 6,
-          "parts": true,
-          "evidence": "HSK 6 with score ≥ 210"
-        }
-      ],
-      "evidence": "The applicant must have the required certificate of Chinese proficiency, test scores of international or national university entrance exams."
+      "notMeasured": true,
+      "evidence": "The subjects are Chinese, English, and Mathematics.",
+      "note": "Письменный экзамен и путь по международным результатам проверяют китайский по разным правилам."
     },
     "exam": {
       "alternative": true,
@@ -87,14 +81,14 @@
       "kind": "must"
     },
     {
-      "ru": "Отдельное условие для тех, кто родился за границей в семье китайских граждан или сам раньше был гражданином Китая (материкового, Гонконга, Макао, Тайваня) и получил иностранное гражданство: нужно доказать более двух лет фактического проживания за границей с 30 апреля 2022 по 30 апреля 2026 и приложить документы о гражданстве. Таджикского абитуриента это не касается, но при двойном гражданстве вопрос решает китайская сторона.",
-      "evidence": "(1) If the applicant obtains foreign nationality upon birth in a foreign country and both parents or one of the parents is Chinese citizen at the time of birth, the applicant's parents (Chinese citizens) must obtain permanent residency in a foreign country before the applicant's birth, and the applicant must have a record of actual residence abroad for more than 2 years from April 30, 2022 to April 30, 2026",
+      "ru": "Отдельные требования касаются бывших граждан КНР и некоторых детей граждан КНР, которые получили иностранное гражданство. Среди них не менее двух лет фактического проживания за рубежом с 30 апреля 2023 по 30 апреля 2027. Проверь, к какой группе относят твой случай.",
+      "evidence": "at least two years of actual residence abroad between 30 April 2023 and 30 April 2027",
       "field": "citizenship",
       "kind": "must"
     },
     {
-      "ru": "Возраст на 2026 год приёма: от 18 до 25 лет (считается с 1 сентября 2001 по 1 сентября 2008). Граница указана для этого набора.",
-      "evidence": "In principle, applicants must be between the ages of 18 and 25 (calculated from 1 September 2001 to 1 September 2008)",
+      "ru": "Для набора 2027 ориентир: 18–25 лет, даты рождения с 1 сентября 2002 по 1 сентября 2009.",
+      "evidence": "born between 1 September 2002 and 1 September 2009",
       "field": "age",
       "kind": "must"
     },
@@ -111,14 +105,14 @@
       "kind": "must"
     },
     {
-      "ru": "Китайский обязателен: для пути без вступительного экзамена нужен HSK 6 с баллом не ниже 210 (для языковых программ HSK 6 также можно заменить оценкой 6 по китайскому IB HL или оценкой A по китайскому A-Level). Для пути со вступительным экзаменом отдельного сертификата HSK не требуется, но китайский проверяется письменным экзаменом.",
+      "ru": "Китайский обязателен: для пути без вступительного экзамена нужен HSK 6 с баллом не ниже 210 (при подаче с IB или A-Level есть отдельные альтернативы для экзамена по китайскому; проверь таблицу вуза). Для пути со вступительным экзаменом отдельного сертификата HSK не требуется, но китайский проверяется письменным экзаменом.",
       "evidence": "HSK 6 with score ≥ 210",
       "field": "language",
       "kind": "must"
     },
     {
-      "ru": "Основной путь — вступительный экзамен самого вуза: письменный экзамен по китайскому, английскому и математике (конец марта) и второй этап-собеседование (середина апреля).",
-      "evidence": "Subjects for the written examination: Chinese, English and Mathematics.",
+      "ru": "Основной путь: письменный экзамен по китайскому, английскому и математике в конце марта. Прошедшие его сдают второй экзамен в середине апреля; формат объявят отдельно.",
+      "evidence": "Only applicants who pass the preliminary examination may take the secondary examination. It will take place in mid-April 2027.",
       "field": "exam",
       "kind": "workaround"
     },
@@ -129,14 +123,14 @@
       "kind": "must"
     },
     {
-      "ru": "Заявка подаётся онлайн в системе Пекинского университета для иностранных студентов (studyatpku.com), раздел «Degree Students». Срок для пути со вступительным экзаменом: с 12:00 1 января 2026 до 23:59 28 февраля 2026 (по пекинскому времени).",
-      "evidence": "The online application system will be open from 12:00 on 1 January 2026 to 23:59 on 28 February 2026",
+      "ru": "Путь с вступительным экзаменом: подай заявку онлайн с 18 декабря 2026, 12:00, до 19 февраля 2027, 23:59 по Пекину.",
+      "evidence": "The system will open at 12:00 on 18 December 2026 and close at 23:59 on 19 February 2027.",
       "field": null,
       "kind": "steps"
     },
     {
-      "ru": "Путь без письменного экзамена идёт двумя потоками, выбрать можно только один: первый — с 12:00 19 декабря 2025 до 23:59 28 февраля 2026, второй — с 12:00 12 июня 2026 до 23:59 10 июля 2026.",
-      "evidence": "Round 2: The online application system will be open from 12:00 on 12 June 2026 (Friday) to 23:59 on 10 July 2026 (Friday)",
+      "ru": "Путь без письменного экзамена: первый тур закрывается 19 февраля 2027 в 23:59, второй открыт с 11 июня в 12:00 до 9 июля в 23:59 по Пекину. Выбери только один тур.",
+      "evidence": "From 12:00 on Friday, 11 June 2027 to 23:59 on Friday, 9 July 2027.",
       "field": null,
       "kind": "steps"
     },
@@ -176,14 +170,14 @@
       "kind": "must"
     },
     {
-      "ru": "Загранпаспорт — страница с личными данными; подавать нужно с обычным зарубежным паспортом, действующим, как правило, после 31 марта 2027, а находящимся в Китае также нужна действующая виза или вид на жительство.",
-      "evidence": "Foreign passport homepage (personal information page). The applicant should submit the application with a foreign ordinary passport, which should be valid beyond March 31, 2027 in principle; Currently, applicants in China are also required to provide their residence permit or visa.",
+      "ru": "Загранпаспорт обычно должен действовать после 31 марта 2028. Если уже находишься в Китае, приложи ещё действующую визу или разрешение на проживание.",
+      "evidence": "the passport must be valid beyond 31 March 2028",
       "field": null,
       "kind": "documents"
     },
     {
-      "ru": "Документы, подтверждающие гражданство, — нужны тем, кто родился за границей в семье китайских граждан или вышел из китайского гражданства: доказательства иностранного гражданства, документы о смене гражданства, записи о въезде и выезде с 30 апреля 2022 по 30 апреля 2026 и гарантийное письмо о гражданстве.",
-      "evidence": "Proof of nationality documents. A. Applicants who obtained foreign nationality at the time of birth and whose parents were or one of the parents is Chinese citizens at the time of birth must provide:",
+      "ru": "Если к тебе применяются особые правила для бывших граждан КНР или детей граждан КНР, приложи подтверждения гражданства и проживания за рубежом за требуемый период 2023–2027.",
+      "evidence": "at least two years of actual residence abroad between 30 April 2023 and 30 April 2027",
       "field": null,
       "kind": "documents"
     },
@@ -252,13 +246,28 @@
       "evidence": "Two written letters of recommendation.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Для стипендии правительства Китая отдельно сдай CSCA и приложи действительный результат.",
+      "field": "exam",
+      "kind": "must",
+      "evidence": "Applicants for the Chinese Government Scholarship must take the China Scholastic Competency Assessment (CSCA)"
+    },
+    {
+      "ru": "Путь без письменного экзамена не отменяет отбор: второй этап проходит в середине марта или июля, в зависимости от тура.",
+      "field": null,
+      "kind": "steps",
+      "evidence": "The examination will take place in mid-March and mid-July 2027."
     }
   ],
   "deadline": {
-    "opens": "2026-01-01",
-    "closes": "2027-02-28",
+    "opens": "2026-12-18",
+    "closes": "2027-02-19",
     "recurring": "annual",
-    "confidence": "expected"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-19T23:59:00+08:00",
+    "closesEvidence": "The system will open at 12:00 on 18 December 2026 and close at 23:59 on 19 February 2027.",
+    "closesSource": "https://www.isd.pku.edu.cn/en/detail.php?id=890"
   },
   "applyUrl": "http://www.studyatpku.com",
   "coversInstitutions": {
@@ -303,9 +312,17 @@
       {
         "url": "https://isd.pku.edu.cn/en/about.php",
         "contentHash": "sha256:f3c8b0f14e1e1a4aa086dd0f2e716216e631789b6908a84eac1ee69e7b3ca38c"
+      },
+      {
+        "url": "https://www.isd.pku.edu.cn/en/detail.php?id=890",
+        "contentHash": "sha256:8a5e641fca9b0dc520039953bd840a052ed4262841b24a3d5dd1f31fb43c61de"
+      },
+      {
+        "url": "https://isd.pku.edu.cn/en/detail.php?id=892",
+        "contentHash": "sha256:c5d9b2756bc5c6a1fa865b565cad9ae5c2521892cf0cc8a14e5a2d37a1f14a0e"
       }
     ],
-    "lastVerified": "2026-09-30",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

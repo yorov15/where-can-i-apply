@@ -90,8 +90,8 @@
       "kind": "money"
     },
     {
-      "ru": "Стипендия Абая Кунанбаева покрывает обучение, медицинскую страховку и ежемесячную стипендию. Для какого уровня — бакалавриата или магистратуры — страница для иностранцев не уточняет.",
-      "evidence": "This scholarship covers the tuition fee, medical insurance, and a monthly stipend.",
+      "ru": "Стипендия Абая Кунанбаева для иностранных абитуриентов действует для Foundation и бакалавриата. Вуз рассматривает иностранных абитуриентов автоматически: отдельная анкета на эту стипендию не нужна, но для заявки действуют сроки финансовой поддержки.",
+      "evidence": "Every international applicant is considered for the scholarship automatically. There is no separate application.",
       "field": null,
       "kind": "money"
     },
@@ -232,7 +232,10 @@
     "opens": null,
     "closes": "2027-02-02",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-02T14:00:00+05:00",
+    "closesSource": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/",
+    "closesEvidence": "by February 2, 2027 (until 2 p.m Astana time)"
   },
   "applyUrl": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/",
   "coversInstitutions": {
@@ -244,21 +247,25 @@
   },
   "source": {
     "url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/",
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant",
     "pages": [
       {
         "url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/",
-        "contentHash": "sha256:10e5a0379e94dd91440c9dfb25c993b4ddd3b97d3af0f8d5d2e781bada65fcda"
+        "contentHash": "sha256:03e04bc52c5e857f6ae288e6656097492f1fff4a04ec433b6d38abbcc2cb12c3"
       },
       {
         "url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/",
-        "contentHash": "sha256:90320db15e0e83f3554da04776be7f3358aaffe45b895de2574f88260bb54c77"
+        "contentHash": "sha256:0a0d4bbe5c4ea757d2923c4f8e8ac285051a1b2378ec16613f5c26d0616976f5"
       },
       {
         "url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
         "contentHash": "sha256:f6e478add26485bc48630f7930650f74f98da67c6be5a47d3a00cee62fe039df"
+      },
+      {
+        "url": "https://apply.nu.edu.kz/international-students",
+        "contentHash": "sha256:e320e2d5ab2286c2fc25e34e3d2d865f10078003e14b957c11bdbab151c323bd"
       }
     ]
   },

@@ -44,21 +44,30 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Подай заявку на поступление к 15 января: вуз рассмотрит её автоматически.",
-      "evidence": "All applicants to Villanova University who apply by January 15 are automatically considered"
+      "ru": "Подай заявку на поступление до 15 января, 23:59 EST. Отдельная номинация не нужна; подходящих кандидатов вуз приглашает на второй этап.",
+      "evidence": "by 11:59 PM (EST) January 15"
     },
     {
       "kind": "must",
       "field": null,
       "ru": "Отбор за академические и лидерские достижения, а не по размеру дохода семьи.",
       "evidence": "regardless of financial need"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "Если получишь приглашение, напиши короткие эссе к указанному в письме сроку. Финалистов ждёт очное собеседование в марте.",
+      "evidence": "The PSP application includes short-answer essays"
     }
   ],
   "deadline": {
     "opens": null,
     "closes": "2027-01-15",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-15T23:59:00-05:00",
+    "closesSource": "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars/apply.html",
+    "closesEvidence": "by 11:59 PM (EST) January 15"
   },
   "applyUrl": "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars.html",
   "coversInstitutions": {
@@ -69,11 +78,11 @@
     }
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
-    "schoolYears": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
-    "age": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
-    "gpa": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70",
-    "language": "sha256:49c0c1114947bdeada366e4ef3763d5b44f5642bb27e0e04315ff39a149c6e70"
+    "schoolCountry": "sha256:6cd799e316ddc03a212248c1c2b3c2bc166f4e6284b9e08a9f88ebbf0be6a0df",
+    "schoolYears": "sha256:6cd799e316ddc03a212248c1c2b3c2bc166f4e6284b9e08a9f88ebbf0be6a0df",
+    "age": "sha256:6cd799e316ddc03a212248c1c2b3c2bc166f4e6284b9e08a9f88ebbf0be6a0df",
+    "gpa": "sha256:6cd799e316ddc03a212248c1c2b3c2bc166f4e6284b9e08a9f88ebbf0be6a0df",
+    "language": "sha256:6cd799e316ddc03a212248c1c2b3c2bc166f4e6284b9e08a9f88ebbf0be6a0df"
   },
   "source": {
     "approvedBy": "assistant",
@@ -90,9 +99,13 @@
       {
         "url": "https://www.villanova.edu/university/undergraduate-admission/Financial-Assistance-and-scholarship/merit-based-scholarships.html",
         "contentHash": "sha256:b2eedbe9816d65f2036d12e67a37a77519a0f36a6d9a471a3a9e417ca63307b5"
+      },
+      {
+        "url": "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars/apply.html",
+        "contentHash": "sha256:bd77809d53720210e43a070ed5246a9cab3b4110ec51d394c7618075fa35247f"
       }
     ],
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

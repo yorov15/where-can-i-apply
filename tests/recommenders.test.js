@@ -112,6 +112,12 @@ test('К16: семь требований к письмам опираются �
   }
 });
 
+test('McMaster: у рекомендаций есть отдельный срок и подтверждающая цитата', () => {
+  const result = detectRecommendations(program('mcmaster-engineering-excellence'));
+  assert.ok(result?.items.some(item =>
+    item.evidence.includes('Reference letters are due by February 21, 2027 at 11:59 p.m. (ET).')));
+});
+
 test('по всему каталогу находится больше сотни программ, и у каждого пункта есть цитата', () => {
   let found = 0;
   for (const file of readdirSync(join(root, 'data/programs'))) {
@@ -121,8 +127,8 @@ test('по всему каталогу находится больше сотн�
     found += 1;
     for (const item of result.items) assert.ok(item.evidence, `${data.id}: пункт без цитаты`);
   }
-  // Верхний предел учитывает четыре подтверждённых случая К15 и семь К16.
-  assert.ok(found >= 110 && found <= 164 + 7, `нашлось ${found}`);
+  // Верхний предел учитывает четыре подтверждённых случая К15, семь К16 и McMaster.
+  assert.ok(found >= 110 && found <= 164 + 7 + 1, `нашлось ${found}`);
 });
 
 // ——— число из цитаты ———

@@ -162,7 +162,7 @@
       "kind": "must"
     },
     {
-      "ru": "Первый поток сентябрьского набора: регистрация с 10:00 6 января до 23:59 14 января 2027 по Японии. Первый поток открыт только для типа A, тебе он недоступен. Решение по этой волне объявляют 26 февраля 2027.",
+      "ru": "Первый поток сентябрьского набора: регистрация с 10:00 6 января до 23:59 14 января 2027 по Японии. Первый поток открыт только для Type A. Если у тебя Type B, подавайся во втором окне. Решение по этой волне объявляют 26 февраля 2027.",
       "evidence": "10:00 on Jan. 6, 2027 23:59 on Jan. 14, 2027",
       "field": "graduationYear",
       "kind": "steps"
@@ -257,7 +257,7 @@
       "kind": "must"
     },
     {
-      "ru": "SAT и ACT нужны только части поступающих по типу A — это японские и американские школьные дипломы, IB и A-Levels. По типу B, то есть для таджикского выпускника, стандартные экзамены не требуются.",
+      "ru": "SAT и ACT нужны только части поступающих по типу A — это японские и американские школьные дипломы, IB и A-Levels. По типу B, если твоя квалификация подходит под этот путь, стандартные экзамены не требуются.",
       "evidence": "L) SAT or ACT Plus Science and Writing Scores (only for applicable Type A applicants)",
       "field": "exam",
       "kind": "note"
@@ -425,13 +425,22 @@
       "evidence": "Apr. 2, 2027 (Connection Test: Mar. 29, 2027)",
       "kind": "steps",
       "field": "graduationYear"
+    },
+    {
+      "ru": "Для сентябрьского набора два окна, между ними заявка закрыта. Только Type A: 6–14 января 2027. Type A и Type B: 15–25 февраля. Оба окна закрываются в 23:59 по Японии.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "The first application period is only available for Type A applicants not for Type B applicants."
     }
   ],
   "deadline": {
-    "opens": "2027-01-06",
+    "opens": null,
     "closes": "2027-02-25",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-25T23:59:00+09:00",
+    "closesEvidence": "23:59 on Feb. 25, 2027",
+    "closesSource": "https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/schedules/"
   },
   "applyUrl": "https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/",
   "coversInstitutions": {
@@ -494,7 +503,7 @@
         "contentHash": "sha256:ff1100d33e41a381b067dc30fb9e84c6e3645b27dc459788e5d6866141b8ab2e"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }

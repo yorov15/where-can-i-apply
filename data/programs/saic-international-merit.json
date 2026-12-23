@@ -45,8 +45,14 @@
     {
       "kind": "steps",
       "field": null,
-      "ru": "Для участия в конкурсе осени 2027 закончи заявку до 15 января.",
-      "evidence": "Complete your undergraduate application by January 15 for fall 2027 merit scholarship consideration"
+      "ru": "Подай заявку с портфолио на приём и конкурс merit до 15 января.",
+      "evidence": "JAN 15 Final Admission and Merit Scholarship Deadline"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Сбор для иностранного абитуриента — 85 долларов.",
+      "evidence": "$85 International Applicants"
     }
   ],
   "deadline": {
@@ -55,7 +61,7 @@
     "recurring": null,
     "confidence": "confirmed"
   },
-  "applyUrl": "https://www.saic.edu/",
+  "applyUrl": "https://www.saic.edu/admissions/undergraduate/how-apply-freshman",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -73,17 +79,21 @@
       {
         "url": "https://www.saic.edu/cost-financial-aid/international/financial-aid-scholarships",
         "contentHash": "sha256:82cfb63152b3b5e2ccd9bbedfac12396f0138c7c0fd5a442ce2fed575ced1339"
+      },
+      {
+        "url": "https://www.saic.edu/admissions/undergraduate/how-apply-freshman",
+        "contentHash": "sha256:109f8c45f3805e8accbf5805933d829fc7ad9d36955a723ce8f84a4e87d4da14"
       }
     ],
     "approvedBy": "assistant",
-    "lastVerified": "2026-12-21",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
-    "schoolYears": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
-    "age": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
-    "gpa": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4",
-    "language": "sha256:cf886bae932b518153e04de6044179e122bc88713471643fcfc490122a4d1df4"
+    "schoolCountry": "sha256:2f342b642eefa30821da78cf71a3e5f8a73d80706760e8d5f16ff08a6f5ea9ea",
+    "schoolYears": "sha256:2f342b642eefa30821da78cf71a3e5f8a73d80706760e8d5f16ff08a6f5ea9ea",
+    "age": "sha256:2f342b642eefa30821da78cf71a3e5f8a73d80706760e8d5f16ff08a6f5ea9ea",
+    "gpa": "sha256:2f342b642eefa30821da78cf71a3e5f8a73d80706760e8d5f16ff08a6f5ea9ea",
+    "language": "sha256:2f342b642eefa30821da78cf71a3e5f8a73d80706760e8d5f16ff08a6f5ea9ea"
   }
 }

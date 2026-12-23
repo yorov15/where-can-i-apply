@@ -155,6 +155,12 @@
         "currency": "JPY",
         "evidence": "Application Fee: JPY5,000 (+ Transaction Fee)"
       }
+    },
+    {
+      "ru": "Если подаёшься из-за рубежа на осень 2027, ближайший раунд с 11 по 21 января. Следующие: 1–11 февраля, 1–11 марта и 29 марта – 8 апреля. Май и июнь только для внутренних заявителей.",
+      "field": null,
+      "kind": "steps",
+      "evidence": "2027 Jan 11 ~ Jan 21"
     }
   ],
   "deadline": {
@@ -193,13 +199,14 @@
       {
         "url": "https://exam.nucba.ac.jp/nete/exam/1-select.html",
         "contentHash": "sha256:f03c55828b0b337f4e7c7887607798e044f18d331e1908880f8c0b9cd7ccb0d3"
+      },
+      {
+        "url": "https://www.nucba.ac.jp/en/admission/schedule/",
+        "contentHash": "sha256:ed5c99fbad3d792a70abdd674027bf14fd4ba2b0c0cc66507092ca7b13fbda5d"
       }
     ],
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
-  },
-  "leftEmpty": {
-    "schoolYears": "sha256:83ec7102d4b26c34ea23f4cea5b9eae48b48d26a6e7c67a812772dca2fbd40e9"
   }
 }

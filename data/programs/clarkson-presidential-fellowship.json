@@ -52,6 +52,18 @@
       "field": null,
       "ru": "Конкурс за достижения для первого поступления на бакалавриат.",
       "evidence": "The Presidential Fellowship is a merit-based scholarship"
+    },
+    {
+      "kind": "steps",
+      "field": null,
+      "ru": "По опубликованному календарю поступления Early Decision закрывается 1 декабря, Regular Decision — 15 января. Это отдельная заявка: не жди 1 февраля, срока стипендии.",
+      "evidence": "December 1 Early Decision Admissions deadline or by January 15, the Regular Decision deadline."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Вуз не берёт сбор за онлайн-заявку первокурсника через Clarkson или Common App.",
+      "evidence": "will not be charged an application fee if you apply using the Clarkson or Common App."
     }
   ],
   "deadline": {
@@ -69,11 +81,11 @@
     }
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
-    "schoolYears": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
-    "age": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
-    "gpa": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f",
-    "language": "sha256:b781ddd4a2c2e8dae5da2b626cafcba8b83609855521e43ad487a26d94d7b24f"
+    "schoolCountry": "sha256:f79ae5891fb6250b7ff8a4c6c87d27a2fda1df2337484c0d1754b7de5d4ca33b",
+    "schoolYears": "sha256:f79ae5891fb6250b7ff8a4c6c87d27a2fda1df2337484c0d1754b7de5d4ca33b",
+    "age": "sha256:f79ae5891fb6250b7ff8a4c6c87d27a2fda1df2337484c0d1754b7de5d4ca33b",
+    "gpa": "sha256:f79ae5891fb6250b7ff8a4c6c87d27a2fda1df2337484c0d1754b7de5d4ca33b",
+    "language": "sha256:f79ae5891fb6250b7ff8a4c6c87d27a2fda1df2337484c0d1754b7de5d4ca33b"
   },
   "source": {
     "approvedBy": "assistant",
@@ -86,9 +98,13 @@
       {
         "url": "https://undergrad.clarkson.edu/register/app",
         "contentHash": "sha256:3b454065a179e7ca60ff99f154439a186700768b7532a8f43baf5d467ae2ab3e"
+      },
+      {
+        "url": "https://clarkson.edu/index.php/apply",
+        "contentHash": "sha256:dbab6041f4b29699db4ffa82119a03e6a6f2e13fb6710b574dfadcceee3019aa"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

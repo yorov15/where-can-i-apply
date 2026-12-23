@@ -13,7 +13,7 @@
   "coverage": {
     "tuition": true,
     "living": true,
-    "travel": null,
+    "travel": true,
     "note": {
       "ru": "Только для получателей отдельной конкурсной стипендии: 100% платы за обучение и лаборатории, освобождение от сбора за подачу, жильё в кампусе, ежемесячная выплата, медстраховка и три билета туда-обратно за годы учёбы. Размер выплаты не назван. Не рассчитывай на нулевой бюджет до присуждения: вуз отдельно указывает сбор и депозит на обычном пути, а порядок их внесения до решения по этой стипендии не уточняет."
     }
@@ -161,6 +161,12 @@
       "evidence": "Seat Reservation Deposit AED 5,000 (inclusive of 5% VAT) Application Fee AED 400 + 5% VAT",
       "field": null,
       "kind": "money"
+    },
+    {
+      "ru": "Стипендия включает три билета туда и обратно за время учёбы.",
+      "field": null,
+      "kind": "money",
+      "evidence": "three round-trip tickets for awardees during their years of study"
     }
   ],
   "deadline": {
@@ -194,7 +200,7 @@
         "contentHash": "sha256:41df327d41c811190e52f392b34894cc29b614101ee31952dc2237163b3e95b2"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published",

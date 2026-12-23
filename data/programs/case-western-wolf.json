@@ -52,6 +52,12 @@
       "field": null,
       "ru": "В первую очередь оценивают личные качества или лидерский потенциал, затем учёбу.",
       "evidence": "first upon character or demonstrated potential to be a leader"
+    },
+    {
+      "ru": "Заявка на поступление стоит 75 USD; можно запросить освобождение. Это сбор за поступление, не отдельный сбор за конкурс.",
+      "field": null,
+      "kind": "money",
+      "evidence": "$75 application fee (fee waivers available)"
     }
   ],
   "deadline": {
@@ -69,11 +75,11 @@
     }
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
-    "schoolYears": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
-    "age": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
-    "gpa": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053",
-    "language": "sha256:02348d7960becafbb23878e092f2ffd9b27840217ca6dea1d9677fe59e9ba053"
+    "schoolCountry": "sha256:46656513760826452b2031d8bc67660e12c6f215d105fdd1ce99f0072722800b",
+    "schoolYears": "sha256:46656513760826452b2031d8bc67660e12c6f215d105fdd1ce99f0072722800b",
+    "age": "sha256:46656513760826452b2031d8bc67660e12c6f215d105fdd1ce99f0072722800b",
+    "gpa": "sha256:46656513760826452b2031d8bc67660e12c6f215d105fdd1ce99f0072722800b",
+    "language": "sha256:46656513760826452b2031d8bc67660e12c6f215d105fdd1ce99f0072722800b"
   },
   "source": {
     "approvedBy": "assistant",
@@ -86,9 +92,13 @@
       {
         "url": "https://theater.case.edu/academic-programs/undergraduate-scholarships/",
         "contentHash": "sha256:8ac1a35f416021153ffaa4de37f93f1e3510f53aace62d6c94b97961608aae40"
+      },
+      {
+        "url": "https://case.edu/admission/apply/first-year-applicants",
+        "contentHash": "sha256:d587b8d3f77c54766c09a0e9cad79fed58b079cadbea4fd45411709071c36069"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

@@ -56,13 +56,22 @@
       "field": null,
       "ru": "Подача на 2027/28 завершается 1 февраля в 14:00 по центральноевропейскому времени.",
       "evidence": "Application deadline: 01 February 2027 - 14:00 ( CET )."
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "Заявка и вступительные экзамены бесплатны. Переводы и другие расходы на документы могут стоить денег.",
+      "evidence": "the online application (registration) and the participation in the admission examinations are free of charge"
     }
   ],
   "deadline": {
     "opens": "2026-11-30",
     "closes": "2027-02-01",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-02-01T14:00:00+01:00",
+    "closesSource": "https://diasporascholarship.hu/wp-content/uploads/call_for_application.pdf",
+    "closesEvidence": "1 February 2027 (2 p.m., Central European Time)"
   },
   "applyUrl": "https://apply.diasporascholarship.hu/",
   "coversInstitutions": {
@@ -82,9 +91,13 @@
       {
         "url": "https://diasporascholarship.hu/wp-content/uploads/call_for_application.pdf",
         "contentHash": "sha256:6a45b91c1800a47ddf8efaed28e582410fa7eee0842e96cee5756c1154ae0929"
+      },
+      {
+        "url": "https://diasporascholarship.hu/en/faq/",
+        "contentHash": "sha256:99875817b4a51f53e71546cdcc85268781778ea0c193ff95598d191990a55bcc"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false,
     "approvedBy": "assistant"
   },
@@ -92,10 +105,10 @@
     "any"
   ],
   "leftEmpty": {
-    "schoolCountry": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
-    "schoolYears": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
-    "age": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
-    "gpa": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0",
-    "language": "sha256:828cb5d87514ba064659a567673e80ba99ce70ec7039f3d9ea947fe80795d2d0"
+    "schoolCountry": "sha256:5cbb888a70ac736740029d9f6a781511fb10e39af6edee584da3cfdd74b30a63",
+    "schoolYears": "sha256:5cbb888a70ac736740029d9f6a781511fb10e39af6edee584da3cfdd74b30a63",
+    "age": "sha256:5cbb888a70ac736740029d9f6a781511fb10e39af6edee584da3cfdd74b30a63",
+    "gpa": "sha256:5cbb888a70ac736740029d9f6a781511fb10e39af6edee584da3cfdd74b30a63",
+    "language": "sha256:5cbb888a70ac736740029d9f6a781511fb10e39af6edee584da3cfdd74b30a63"
   }
 }
