@@ -1,26 +1,26 @@
 import { localDay } from './lib/dates.js';
 import { programDeadlineInstant, withDeadlineTiming } from './lib/deadline.js';
 import { clearOfflineWeek } from './today/offline-week-view.js';
-import { loadProfile, saveProfile, emptyProfile, profileReady, STORAGE_KEY } from './profile/profile.js';
+import { loadProfile, saveProfile, emptyProfile, profileReady } from './profile/profile.js';
 import { SITE_ORIGIN, SITE_HOST, showMoveNotice, loginHref } from './lib/site.js';
 import { isEmptyLocal } from './account/sync-merge.js';
 import { setupTabbar } from './shell/tabbar.js';
-import { programOf, STEP_KEY } from './lib/nero-chat.js';
+import { CHAT_HISTORY_KEY, programOf, STEP_KEY } from './lib/nero-chat.js';
 import { NERO_HASH } from './nero/week-view.js';
 import { takeEarly, loadIndex, loadDetails, loadConditions, loadRuleNotes, loadRoute, loadTrack, loadDocument, loadEssaySpec } from './shell/data.js';
 import { createRouteScreen } from './shell/route-screen-view.js';
-import { countStep, countReturn, addCounter, COUNT_KEY, COUNT_SINCE_KEY } from './lib/count.js';
+import { countStep, countReturn, addCounter } from './lib/count.js';
 import { createBeacon } from './lib/beacon.js';
-import { TIPS_KEY, readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
+import { readSeen, markSeen, tipFor, renderTip } from './shell/screen-tips.js';
 import { MENTOR_KEY } from './nero/mentor.js';
 import { PLAN_KEY, DONE_KEY } from './catalog/plan.js';
-import { loadRouteState, saveRouteState, setGoals, exportState, exportFile, ROUTE_STATE_KEY, reconcileProgress, MAX_GOALS, setStudyHours, toggleDismissed } from './route/route-state.js';
+import { loadRouteState, saveRouteState, setGoals, exportState, exportFile, reconcileProgress, MAX_GOALS, setStudyHours, toggleDismissed } from './route/route-state.js';
 import { buildPersonalPlan, completePersonalPlan } from './route/route.js';
 import { buildWeek, examForRouteStep } from './today/week-kernel.js';
 import { prepareCurrentWeek } from './today/weekly.js';
 import { createAccount, SYNC_META_KEY } from './account/account.js';
 import { BROKEN_ROUTE_KEY } from './route/route-state-core.js';
-import { localStorage } from './lib/storage.js';
+import { clearOwn, localStorage } from './lib/storage.js';
 import { loginNote } from './account/login-entry.js';
 import { ABOUT, LOGIN_BACK_KEY, LOGIN_FROM_KEY, isAuth, isLanding, afterLogin, paintAuth, paintLogin } from './account/login-entry.js';
 import { COUNTERSCALE_URL, COUNTERSCALE_SITE, DIAGNOSTIC_KEY } from './lib/config.js';
@@ -627,7 +627,7 @@ async function showAccountData({ reset }) {
     await clearEssayDraftsLazy();
     routeScreenView.clearNotesDrafts();
     // Следы прежнего плана: старые ключи маршрута и ответы наставника по нему.
-    if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY, DIAGNOSTIC_KEY, BROKEN_ROUTE_KEY]) localStorage.removeItem(key);
+    if (reset !== 'merge') for (const key of [PLAN_KEY, DONE_KEY, MENTOR_KEY, STEP_KEY, HOME_KEY, DIAGNOSTIC_KEY, BROKEN_ROUTE_KEY, CHAT_HISTORY_KEY]) localStorage.removeItem(key);
     if (reset !== 'first') {
       location.reload();
       return 'reload';
@@ -1084,19 +1084,9 @@ document.getElementById('clear-profile').addEventListener('click', () => {
   plan.ids = [];
   catalogFilter?.reset();
   refresh(empty);
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(PLAN_KEY);
-    localStorage.removeItem(DONE_KEY);
-    localStorage.removeItem(ROUTE_STATE_KEY);
-    localStorage.removeItem(COUNT_KEY);
-    localStorage.removeItem(COUNT_SINCE_KEY);
-    localStorage.removeItem(TIPS_KEY);
-    localStorage.removeItem(MENTOR_KEY);
-    localStorage.removeItem(STEP_KEY);
-    localStorage.removeItem(HOME_KEY);
-    localStorage.removeItem(DIAGNOSTIC_KEY);
-  } catch { /* приватный режим: стирать нечего */ }
+  clearOwn();
+  unsaved.delete('route');
+  unsaved.delete('profile');
   routeState = loadRouteState(localStorage);
   weeklySnapshot=null;
   routeBody.replaceChildren();todayBody.replaceChildren();programBody.replaceChildren();

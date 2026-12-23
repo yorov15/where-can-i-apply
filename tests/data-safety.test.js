@@ -6,7 +6,8 @@ import { createAccount, SYNC_META_KEY } from '../js/account/account.js';
 import { loadRouteState, saveRouteState, setGoals, ROUTE_STATE_KEY } from '../js/route/route-state.js';
 import { BROKEN_ROUTE_KEY } from '../js/route/route-state-core.js';
 import { loadProfile, saveProfile, emptyProfile, STORAGE_KEY } from '../js/profile/profile.js';
-import { safeStorage } from '../js/lib/storage.js';
+import { clearOwn, safeStorage } from '../js/lib/storage.js';
+import { evaluate } from '../js/catalog/verdict.js';
 
 function memory(initial = {}) {
   const data = { ...initial };
@@ -127,4 +128,25 @@ test('без связи отправка повторяется сама', async
   await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
   assert.equal(calls, 2);
   account.logout();
+});
+
+test('анкета с мусором внутри полей не роняет подбор', () => {
+  const storage = memory({ [STORAGE_KEY]: JSON.stringify({ citizenship: 'TJ', schoolCountry: 7, schoolYears: '11', birthDate: 20090505,
+    gpa: { value: 4.8, scale: 'OLD_12' }, languageTests: ['IELTS', { test: 'IELTS', score: 6.5 }, { test: 'TOEFL_IBT', score: 'сто' }], exams: { SAT: 1400 } }) });
+  const profile = loadProfile(storage);
+  assert.equal(profile.citizenship, 'TJ');
+  assert.deepEqual(profile.languageTests, [{ test: 'IELTS', score: 6.5 }]);
+  assert.doesNotThrow(() => evaluate(profile, { eligibility: { gpa: { min: 70, scale: 'PERCENT' }, age: { max: 25 }, exam: { anyOf: [{ test: 'SAT', min: 1200 }] } } }, '2026-12-23'));
+});
+
+test('«Очистить» стирает все записи ученика, но не чужие ключи и не дневной предел', () => {
+  const temporary = safeStorage({});
+  for (const storage of [memory(), temporary]) {
+    const own = ['eligibility-profile', 'eligibility-route', 'nerio-chat', 'nerio-activity-path-v1', 'nerio-essay-device', 'nerio-mentor'];
+    for (const key of [...own, 'theme', 'nerio-chat-usage']) storage.setItem(key, '1');
+    clearOwn(storage.data ? { ...storage, keys: () => Object.keys(storage.data) } : storage);
+    for (const key of own) assert.equal(storage.getItem(key), null, key);
+    assert.equal(storage.getItem('theme'), '1');
+    assert.equal(storage.getItem('nerio-chat-usage'), '1');
+  }
 });

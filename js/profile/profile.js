@@ -5,6 +5,7 @@
 // storage передаётся аргументом, а не берётся из глобального localStorage:
 // так файл проверяется тестом без браузера.
 
+import { SCALES } from '../lib/scales.js';
 import { birthDateProblem, graduationYearProblem } from '../lib/limits.js';
 
 export const STORAGE_KEY = 'eligibility-profile';
@@ -35,10 +36,15 @@ export function saveProfile(profile, storage) {
 export function cleanProfile(saved) {
   const next = emptyProfile();
   if (saved === null || typeof saved !== 'object' || Array.isArray(saved)) return next;
-  for (const key of Object.keys(next)) {
-    const value = saved[key];
-    if (value == null || Array.isArray(value) !== Array.isArray(next[key]) || key === 'gpa' && typeof value !== 'object') continue;
-    next[key] = Array.isArray(value) ? value.filter(Boolean) : value;
+  for (const key of ['citizenship', 'schoolCountry', 'birthDate']) if (typeof saved[key] === 'string') next[key] = saved[key];
+  for (const key of ['schoolYears', 'graduationYear']) if (Number.isFinite(saved[key])) next[key] = saved[key];
+  if (Number.isFinite(saved.gpa?.value) && Object.hasOwn(SCALES, saved.gpa.scale)) next.gpa = { value: saved.gpa.value, scale: saved.gpa.scale };
+  else if (Object.hasOwn(SCALES, saved.gpa?.scale ?? '')) next.gpa.scale = saved.gpa.scale;
+  for (const key of ['languageTests', 'exams']) {
+    if (Array.isArray(saved[key])) next[key] = saved[key].filter(item => typeof item?.test === 'string' && (item.score == null || Number.isFinite(item.score)));
+  }
+  for (const key of ['priorityCountries', 'priorityMajors']) {
+    if (Array.isArray(saved[key])) next[key] = saved[key].filter(item => typeof item === 'string' && item);
   }
   return next;
 }
