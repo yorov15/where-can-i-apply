@@ -76,6 +76,12 @@
       "field": null,
       "ru": "Если не можешь приехать на очный визит, заранее уточни у вуза, предусмотрено ли исключение.",
       "evidence": "Visit UTulsa's campus via a Daily Visit"
+    },
+    {
+      "kind": "money",
+      "field": null,
+      "ru": "За обычную заявку в University of Tulsa сбор не берут. Президентская стипендия — отдельный конкурс.",
+      "evidence": "UTulsa does not require an application fee"
     }
   ],
   "deadline": {
@@ -93,11 +99,11 @@
     }
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
-    "schoolYears": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
-    "age": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
-    "gpa": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778",
-    "language": "sha256:400d089aa356d97dfd9754520831a3af789988e17f6bb0d9dbb82ed1a0996778"
+    "schoolCountry": "sha256:d72095eeaaebc41f08ebb966579011fcb798f93e7b17f54cd418759cb07714c2",
+    "schoolYears": "sha256:d72095eeaaebc41f08ebb966579011fcb798f93e7b17f54cd418759cb07714c2",
+    "age": "sha256:d72095eeaaebc41f08ebb966579011fcb798f93e7b17f54cd418759cb07714c2",
+    "gpa": "sha256:d72095eeaaebc41f08ebb966579011fcb798f93e7b17f54cd418759cb07714c2",
+    "language": "sha256:d72095eeaaebc41f08ebb966579011fcb798f93e7b17f54cd418759cb07714c2"
   },
   "source": {
     "approvedBy": "assistant",
@@ -114,9 +120,13 @@
       {
         "url": "https://utulsa.edu/admissions/apply/international-students/faq-international-admission/",
         "contentHash": "sha256:d818ed5d13a3f6de6cf2b967bfa47bc51e472c41e4a21b91889e51feb7040682"
+      },
+      {
+        "url": "https://utulsa.edu/admissions/undergraduate-admission/counselors-toolkit/",
+        "contentHash": "sha256:a149f1cef29923ff4e135e48fc0e8dc84dddb27db4d95005d3b60a4b481be1d4"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "status": "published"

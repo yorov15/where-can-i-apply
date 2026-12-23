@@ -31,7 +31,7 @@
       "deny": [
         "KR"
       ],
-      "evidence": "you are not of a Korean nationality"
+      "evidence": "Applicants for whom both the applicant and the applicant's parents hold foreign nationality (non-Korean)"
     },
     "schoolCountry": {
       "notMeasured": true,
@@ -71,8 +71,8 @@
       "kind": "must"
     },
     {
-      "ru": "У Handong есть своё уточнение: для двух главных стипендий — Cornerstone и Presidential — мало быть некорейцем самому, иностранцами должны быть и абитуриент, и его родители. Это условие стипендии, а не приёма: без него подать можно, но полную оплату не дадут.",
-      "evidence": "Both the applicant and his/her parent(s) must be foreigners (non-Korean citizens)",
+      "ru": "Для осеннего приёма иностранцев 2027 и у тебя, и у обоих родителей должно быть гражданство другой страны, не Кореи. Это условие поступления на этот трек.",
+      "evidence": "Applicants for whom both the applicant and the applicant's parents hold foreign nationality (non-Korean)",
       "field": "citizenship",
       "kind": "must"
     },
@@ -167,8 +167,8 @@
       "kind": "money"
     },
     {
-      "ru": "Точных дат на скачанных страницах нет: вуз пишет, что даты приёма на 2027 год вынесены на отдельную страницу «Admissions Process», и там же лежат формы заявки. Чисел здесь не печатают, выдумывать их нельзя — открой эту страницу перед подачей.",
-      "evidence": "Admissions Process Dates for 2027 Undergraduate Admissions",
+      "ru": "Сроки этого набора подтверждены в объявлении Handong: 1 февраля – 15 марта 2027, до 17:00 по корейскому времени.",
+      "evidence": "Feb. 1 - Mar.15, 2027 (by 17:00)",
       "field": null,
       "kind": "steps"
     },
@@ -179,8 +179,8 @@
       "kind": "steps"
     },
     {
-      "ru": "Заявка подана, когда отправлена онлайн-форма, загружены документы и оплачен взнос 100 000 вон банковским переводом.",
-      "evidence": "An application is considered complete only when the online application form has been submitted, all Required Documents have been uploaded, and the Application Fee has been paid.",
+      "ru": "Заполни онлайн-заявку, загрузи документы и оплати 100 000 KRW банковским переводом. После оплаты передай сведения о переводе по ссылке вуза.",
+      "evidence": "Application Fee: 100,000 KRW, paid by wire transfer. After payment, you must submit your remittance information through the designated link.",
       "field": null,
       "kind": "steps",
       "fee": {
@@ -229,7 +229,10 @@
     "opens": "2027-02-01",
     "closes": "2027-03-15",
     "recurring": "annual",
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-03-15T17:00:00+09:00",
+    "closesEvidence": "Feb. 1 - Mar.15, 2027 (by 17:00)",
+    "closesSource": "https://www.handong.edu/eng/connect/announcements/?mode=view&id=51825&group=0"
   },
   "applyUrl": "https://www.handong.edu/eng/admission/undergraduate/application/",
   "coversInstitutions": {
@@ -273,14 +276,14 @@
       },
       {
         "url": "https://www.handong.edu/eng/connect/announcements/?mode=view&id=51825&group=0",
-        "contentHash": "sha256:6e32d507955dff01a83f31843516461e85d65ebad71f4d95fdfd827ad8fb0f7d"
+        "contentHash": "sha256:22c179b34e61ed459da660b199fbcfe1e1bd708750ecb65a809f61f9e355a4a2"
       },
       {
         "url": "https://www.handong.edu/eng/admission/undergraduate/application/freshman/",
         "contentHash": "sha256:0a3ff66e811531c7bc173cda1975e0a6006030ab5a5dfd58fef30eab4b8f5753"
       }
     ],
-    "lastVerified": "2026-12-18",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }
