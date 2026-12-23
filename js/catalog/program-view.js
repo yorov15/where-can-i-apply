@@ -134,13 +134,15 @@ const UNIT = {
 };
 
 export function materialLine(item) {
-  const parts = [TYPE[item.type] ?? item.type, NEED[item.need]?.toLowerCase()];
+  // «Другое» ничего не называет: что это, скажет сам текст.
+  const parts = [item.type === 'other' ? null : TYPE[item.type] ?? item.type, NEED[item.need]?.toLowerCase()];
   if (item.count) parts.push(`${item.count} ${plural(item.count, 'штука', 'штуки', 'штук')}`);
   if (item.limit) {
     const [one, many] = UNIT[item.limit.unit];
     parts.push(`до ${item.limit.max} ${plural(item.limit.max, one, many, many)}`);
   }
-  return `${parts.filter(Boolean).join(' · ')}. ${item.ru}`;
+  const head = parts.filter(Boolean).join(' · ');
+  return head ? `${head[0].toUpperCase()}${head.slice(1)}. ${item.ru}` : item.ru;
 }
 
 // Обязательное названо прямо в заголовке и под документами: письмо или

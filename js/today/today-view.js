@@ -199,6 +199,21 @@ function appendPrivateDue(node, task, today) {
   if (text) node.append(el('p', !task.done && task.dueOn < today ? 'route-warn' : 'route-detail', text));
 }
 
+// Последнее дело, закрытое кнопкой «Готово»: карточка сразу меняется на
+// следующее, и без этой строки кажется, что дело пропало.
+let justDone = null;
+
+function doneNote(week, handlers) {
+  const task = justDone?.week === week?.key ? week?.tasks.find(item => item.taskId === justDone?.taskId && item.done) : null;
+  if (!task) return [];
+  const line = el('div', 'today-actions');
+  const undo = el('button', 'link-button', 'Отменить');
+  undo.type = 'button';
+  undo.addEventListener('click', () => { justDone = null; handlers.onWeeklyToggle(week.key, task.taskId); });
+  line.append(el('p', 'route-detail', `Отмечено: «${justDone.title}».`), undo);
+  return [line];
+}
+
 // Карточка следующего дела недели; home-view рисует её первой.
 export function nowCard(model, props) {
   const {handlers,routeState}=props;
@@ -219,7 +234,7 @@ export function nowCard(model, props) {
     const closed = pending.length && pending.every(({ deadline }) => deadline?.confidence === 'confirmed'
       && (deadline.state === 'closed' || Boolean(deadline.closes && deadline.closes < props.today)));
     card.append(el('p', 'route-detail', closed ? 'Приём на выбранные наборы закрыт.'
-      : week?.tasks.length ? 'Ты закончил дела этой недели.' : 'На эту неделю пока нет дел.'));
+      : week?.tasks.length ? 'Ты закончил дела этой недели.' : 'На эту неделю пока нет дел.'), ...doneNote(week, handlers));
     if (closed) card.append(el('p', null, 'В Nerio новых подтверждённых сроков для этих целей нет. Проверь следующий набор на сайтах программ.'));
     else if (!selected.length) card.append(el('p', null, 'Добавь программу в план, чтобы получить список дел.'));
     return card;
@@ -269,7 +284,10 @@ export function nowCard(model, props) {
   const row = el('div', 'today-actions');
   if (open) row.append(open);
   done.type = 'button';
-  done.addEventListener('click', () => handlers.onWeeklyToggle(week.key, next.taskId));
+  done.addEventListener('click', () => {
+    justDone = { week: week.key, taskId: next.taskId, title: title.textContent };
+    handlers.onWeeklyToggle(week.key, next.taskId);
+  });
   if(!finish)row.append(done);
   if(finish)prerequisite.hidden=!practice;
   // Без записи результата шаг работы не закрыть: форма остаётся на виду.
@@ -283,7 +301,7 @@ export function nowCard(model, props) {
   if (next.examBeforeApplyFor?.length) more.append(el('p', 'route-detail', 'Сначала проверь, какое подтверждение примет вуз. Если оно уже есть, новый экзамен не нужен.'));
   taskDetails(more,next,step,props,week,lead);
   if(!formFirst)more.append(outcome);
-  card.append(more);
+  card.append(more, ...doneNote(week, handlers));
   return card;
 }
 
