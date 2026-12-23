@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.build import publishable
-from tools.seo import LIST_PAGE_REVISED, MARKER, ORIGIN, json_ld, money_caveat, program_html, program_path, programs_word, safe_url, write_public_pages
+from tools.seo import LIST_PAGE_REVISED, MARKER, OFFICIAL_SITES, ORIGIN, json_ld, money_caveat, program_html, program_path, programs_word, safe_url, write_public_pages
 from tools.seo_text import citizen_status, who_can_apply
 from tools.static_lists import contest_list, fill, glossary_list, glossary_terms
 from tools.tests.test_build import PROGRAM
@@ -342,6 +342,29 @@ class RulesTextTest(unittest.TestCase):
 
     def test_eleven_years_is_a_question_not_a_refusal(self):
         self.assertIn('спроси приёмную',self.rules(schoolYears={'askBelow':12})['Школа'])
+
+
+class OfficialSitesPageTest(unittest.TestCase):
+    build=CountryTopicPagesTest.build
+
+    def test_page_links_the_official_site_and_our_card(self):
+        csc=make('csc-china','CN');csc['source']=dict(csc['source'],url='https://www.csc.example/rules.pdf');csc['applyUrl']='https://www.csc.example/apply'
+        root=self.build([csc,make('other','CN')])
+        page=(root/'topics/gde-iskat-stipendiyu.html').read_text(encoding='utf-8')
+        self.assertIn('<a href="https://www.csc.example/apply" target="_blank" rel="noopener">csc.example</a>',page)
+        self.assertIn('href="../programs/csc-china.html"',page)
+        self.assertNotIn('programs/other.html',page)
+        self.assertNotIn('<li></li>',page)
+        for name in ['sitemap.xml','llms.txt']:self.assertIn(ORIGIN+'/topics/gde-iskat-stipendiyu.html',(root/name).read_text(encoding='utf-8'))
+
+    def test_no_official_program_means_no_page(self):
+        root=self.build([make('other','CN')])
+        self.assertFalse((root/'topics/gde-iskat-stipendiyu.html').exists())
+        self.assertNotIn('gde-iskat-stipendiyu',(root/'sitemap.xml').read_text(encoding='utf-8'))
+
+    def test_every_listed_site_is_a_published_program(self):
+        for key in OFFICIAL_SITES:
+            self.assertEqual(json.loads((ROOT/'data/programs'/f'{key}.json').read_text(encoding='utf-8'))['status'],'published',key)
 
 
 class CitizenPagesTest(unittest.TestCase):
