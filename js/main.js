@@ -81,20 +81,12 @@ const landingScreen = document.getElementById('landing');
 const authScreen = document.getElementById('auth');
 const firstPath = document.getElementById('first-path');
 const firstWeekLink = document.getElementById('first-week-link');
-const firstPathGoal = document.getElementById('first-path-goal');
 
 function paintFirstPath(name, changed) {
   const { hasAnswers, hasGoals, hasWorks } = owned();
   if (name === 'profile' && !hasAnswers && !hasGoals && !hasWorks) session.set(FIRST_PATH_KEY, '1');
   const step = firstPathStep(name, location.hash, { guiding: session.get(FIRST_PATH_KEY) === '1', hasGoals });
-  firstPath.hidden = !step;
-  firstWeekLink.hidden = step !== 3;
-  firstPathGoal.hidden = step !== 3;
-  if (step === 3 && firstPathGoal.textContent === '') firstPathGoal.textContent = 'Цель добавлена в план.';
-  for (const [index, item] of [...firstPath.querySelectorAll('li')].entries()) {
-    if (index === step - 1) item.setAttribute('aria-current', 'step');
-    else item.removeAttribute('aria-current');
-  }
+  firstPath.hidden = step !== 3;
   if (changed && step === 3) firstWeekLink.focus({ preventScroll: true });
   if (step === 4) session.set(FIRST_PATH_KEY, null);
 }
@@ -130,11 +122,10 @@ function showScreen(name) {
   routeScreen.hidden = name !== 'route';
   todayScreen.hidden = name !== 'today';
   document.getElementById('profile-box').hidden = name !== 'profile';
-  document.getElementById('profile-intro').hidden = name !== 'profile';
+  for (const id of ['profile-intro', 'profile-note']) document.getElementById(id).hidden = name !== 'profile';
   if (name === 'profile') {
     openProfileUI();
     const fromMe = location.hash === '#me/profile';
-    document.getElementById('profile-kicker').textContent = fromMe ? 'Я' : 'Программы';
     document.getElementById('profile-back').hidden = !fromMe;
     document.getElementById('profile-box').open = true;
     if (wizard && !wizard.active) wizard.start();
@@ -654,7 +645,7 @@ async function openRoute({ background = false } = {}) {
   } catch {
     route = null;
     routeCtx = null;
-    routeStatus = 'Не удалось загрузить маршрут. Попробуй ещё раз.';
+    routeStatus = 'Не удалось загрузить план. Попробуй ещё раз.';
   } finally {
     routeLoading = false;
     routeTried = programs.length ? routeKey() : null;
@@ -704,7 +695,7 @@ async function refreshRoute() {
   if (routeState.migrationNotice) {
     const remaining = Object.keys(routeState.done).filter(id => !route.steps.some(step => step.id === id));
     routeStatus = remaining.length
-      ? 'Часть старых отметок пока не сопоставлена. Они сохранены в файле маршрута; проверь прогресс.'
+      ? 'Часть старых отметок пока не сопоставлена. Они сохранены в файле плана; проверь прогресс.'
       : 'Старые отметки перенесены. Даты старых выполнений неизвестны.';
     delete routeState.migrationNotice;
   }
@@ -855,11 +846,13 @@ form.elements.hoursPerWeek.value=routeState.hoursPerWeek;
 // Экран анкеты поднимается по переходу, а не за счёт Недели.
 const box = document.getElementById('profile-box');
 const finishButton = document.getElementById('show-results');
-let priority, profileBox, wizard, previewModel, profileUiRequest;
+let priority, profileBox, wizard, profileUiRequest;
 function showProfileCountries() {
   if (!wizard || location.hash !== '#profile/countries') return;
   requestAnimationFrame(() => {
-    if (location.hash === '#profile/countries') wizard.show(document.getElementById('priority-countries'));
+    if (location.hash !== '#profile/countries') return;
+    wizard.show(document.getElementById('priority-countries'));
+    updatePreview();
   });
 }
 function openProfileUI() {
@@ -870,8 +863,8 @@ function openProfileUI() {
   box.inert = true;
   status.textContent = 'Загружаю анкету.';
   profileUiRequest = Promise.all([
-    import('./profile/form.js'), import('./catalog/priority.js'), import('./profile/steps.js'), import('./catalog/summary.js'),
-  ]).then(([formModule, {setupPriority}, {setupWizard}, preview]) => {
+    import('./profile/form.js'), import('./catalog/priority.js'), import('./profile/steps.js'),
+  ]).then(([formModule, {setupPriority}, {setupWizard}]) => {
     profileForm = formModule;
     formModule.writeForm(form, currentProfile);
     form.elements.hoursPerWeek.value = routeState.hoursPerWeek;
@@ -885,7 +878,6 @@ function openProfileUI() {
     wizard = setupWizard({ box, form, progress: document.getElementById('wizard-progress'),
       progressLabel: document.getElementById('wizard-progress-label'), back: document.getElementById('wizard-back'),
       next: document.getElementById('wizard-next'), finish: finishButton, error: document.getElementById('wizard-error') });
-    previewModel = preview;
     wizard.start();
     if (document.body.dataset.screen === 'profile') box.open = true;
     box.inert = false;
@@ -984,19 +976,10 @@ function fetchDetails() {
     .then(() => refresh(readProfile(), { background: true }));
 }
 
-// Предварительное число под кнопками мастера. Считается с паузой после
-// ввода: на телефоне 323 проверки на каждое нажатие клавиши заметны.
-// «Посмотреть сейчас» видна, когда заполнено обязательное (profileReady):
-// без него ответ показывает каталог без проверки, а не результат.
-// Функции, а не константы: showScreen зовёт updatePreview раньше этих строк.
+// Когда обязательное заполнено, к программам можно уйти с любого шага.
+// Функция, а не константа: showScreen зовёт её раньше этих строк.
 function updatePreview() {
-  const preview = document.getElementById('wizard-preview');
-  const profile = readProfile();
-  const show = document.body.dataset.screen === 'profile' && wizard?.active && programs.length > 0 && previewModel.hasAnswers(profile);
-  preview.hidden = !show;
-  if (!show) return;
-  document.getElementById('wizard-preview-text').textContent = previewModel.previewLine(previewModel.previewCount(profile, programs, today), programs.length);
-  document.getElementById('wizard-preview-open').hidden = wizard.last || !profileReady(profile);
+  document.getElementById('wizard-preview-open').hidden = !wizard?.active || wizard.last || !profileReady(readProfile());
 }
 let previewTimer = 0;
 const schedulePreview = () => { clearTimeout(previewTimer); previewTimer = setTimeout(updatePreview, 200); };
@@ -1094,7 +1077,7 @@ if (showMoveNotice({ host: location.host, empty: isEmptyLocal({ profile: loadPro
   const done = document.createElement('span');
   save.addEventListener('click', () => { done.textContent = ` ${downloadRoute()}`; });
   const text = document.createElement('p');
-  text.append('Nerio переехал на ', link, '. Записи из этого браузера сами туда не перейдут: скачай файл и загрузи его там в «Я» → «Загрузить маршрут».');
+  text.append('Nerio переехал на ', link, '. Записи из этого браузера сами туда не перейдут: скачай файл и загрузи его там в «Я» → «Загрузить план».');
   note.append(text, save, done);
   note.hidden = false;
 }

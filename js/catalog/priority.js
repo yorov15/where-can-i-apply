@@ -14,24 +14,17 @@ import { CHOSEN_MAJORS, majorLabel } from '../lib/majors.js';
 
 const NAME = { countries: 'priorityCountry', majors: 'priorityMajor' };
 
-// Подпись страны — с двумя числами: сколько всего программ и сколько из них
-// называют конкретный вуз. Одна только цифра программ вводила в заблуждение:
-// «Германия · 10» читалось как «10 вузов», хотя часть записей — страновые
-// программы, покрывающие десятки вузов. Решение Мурода 29.09.2026.
+// На кнопке число программ. Сколько из них не вузы, а стипендии всей
+// страны, говорит подсказка: в подписи два числа читались с трудом.
 const countryLabel = (value, count) => {
   const name = countryName(value);
   if (!count) return { name, note: '' };
-  // «1 программа · 0 вузов» читалось как ошибка. Второе число теперь —
-  // стипендии страны (не одного вуза), и только когда они есть.
   const { programs, universities } = count;
   const national = Math.max(0, programs - universities);
   const many = `${programs} ${plural(programs, 'программа', 'программы', 'программ')}`;
-  const note = !national ? many
-    : national === programs ? `${many} на всю страну`
-      : `${many} · ${national} на всю страну`;
   return {
     name,
-    note,
+    note: String(programs),
     title: national ? `${many}, из них ${national} — стипендии страны, не одного вуза` : `${many} в конкретных вузах`,
   };
 };
@@ -45,11 +38,27 @@ const majorLabelWithCount = (value, count) => {
   return { name, note: count === undefined ? '' : String(count) };
 };
 
+// Стран больше шестидесяти. Сразу видны те, где программ больше всего,
+// и уже выбранные; остальные открывает кнопка.
+const SHORT = 12;
+
 function setupOne(node, key, changed, format) {
   const list = node.querySelector('[data-role="list"]');
   const order = [];
   let choices = [];
   let counts = new Map();
+  let all = false;
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'link-button';
+  more.addEventListener('click', () => {
+    const first = [...list.children].find((button) => button.hidden);
+    all = true;
+    paint();
+    first?.focus();
+  });
+  list.after(more);
+  const size = (value) => counts.get(value)?.programs ?? counts.get(value) ?? 0;
 
   // Сколько программ стоит за кнопкой. Человек иначе не поймёт, почему
   // выбор не сдвинул список: «Информатика и IT» размечена у нуля записей,
@@ -69,14 +78,19 @@ function setupOne(node, key, changed, format) {
   };
 
   const paint = () => {
+    const short = all || choices.length <= SHORT + 3 ? null
+      : new Set([...choices].sort((a, b) => size(b) - size(a)).slice(0, SHORT));
+    more.hidden = !short;
+    more.textContent = `Показать все · ${choices.length}`;
     for (const button of list.children) {
       const at = order.indexOf(button.dataset.value);
       const on = at >= 0;
+      button.hidden = Boolean(short) && !on && !short.has(button.dataset.value);
       const { name, note, title } = label(button.dataset.value);
       if (title) button.title = title; else button.removeAttribute('title');
       button.replaceChildren(
         Object.assign(document.createElement('span'), { className: 'chip-name', textContent: on ? `${at + 1}. ${name}` : name }),
-        ...(note ? [Object.assign(document.createElement('small'), { className: 'chip-note', textContent: note })] : []),
+        ...(note ? [Object.assign(document.createElement('small'), { textContent: note })] : []),
       );
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
       const spoken = note ? `${name}, ${note}` : name;

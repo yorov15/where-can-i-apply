@@ -87,7 +87,7 @@ function materialCard(material,props,redraw){
   if(material.versions.length<8)box.append(materialForm(material.goalId,material,props,result=>{selected.delete(material.id);opened.set(`card:${material.id}`,true);redraw(material.goalId,result.message);}));
   else box.append(el('p','journey-meta','Сохранено восемь версий. Чтобы добавить новую, удали ненужную неотправленную версию.'));
   const remove=details(`delete-material:${material.id}`,'Удалить материал целиком');
-  remove.append(el('p','journey-meta','Материал и все его версии будут удалены из этого маршрута.'),button('Удалить материал и версии',()=>{const result=props.handlers.onRemoveMaterial(material.id);if(result.ok){drafts.delete(`material:${material.id}`);redraw(material.goalId,result.message);}}));box.append(remove);return box;
+  remove.append(el('p','journey-meta','Материал и все его версии будут удалены из плана.'),button('Удалить материал и версии',()=>{const result=props.handlers.onRemoveMaterial(material.id);if(result.ok){drafts.delete(`material:${material.id}`);redraw(material.goalId,result.message);}}));box.append(remove);return box;
 }
 
 function decisionForm(goalId,existing,props,redraw){

@@ -94,7 +94,7 @@ export function progressLine(progress, entry) {
   const when = since ? ` ${formatDate(since)}` : '';
   if (status === 'submitted') return `Заявка подана${when}. Дальше — ответ вуза.`;
   if (status === 'answered') return `Ответ получен${when}.`;
-  if (!progress.total) return 'Для этой программы дел в маршруте пока нет. Сверь требования на её сайте.';
+  if (!progress.total) return 'Для этой программы дел в плане пока нет. Сверь требования на её сайте.';
   const head = `${progress.done} из ${progress.total} дел`;
   if (!progress.missing.length) return `${head}: всё отмечено.`;
   const shown = progress.missing.slice(0, SHOWN).map((item) => (item.due ? `${item.title} (до ${formatDate(item.due)})` : item.title));

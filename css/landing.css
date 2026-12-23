@@ -10,9 +10,9 @@ body:is([data-screen=landing],[data-screen=auth]) .brand,.brand:has(+.tabbar[hid
 .land-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;padding:clamp(40px,5vw,64px) clamp(24px,4vw,56px);background:var(--accent);color:var(--on-accent);border:var(--b);border-radius:24px;box-shadow:var(--sh2)}
 .land-hero h2{font-size:clamp(32px,4.6vw,60px);line-height:1.06;text-wrap:initial}
 .land-pitch>p{margin-top:24px;max-width:44ch;font-size:clamp(16px,1.4vw,18px)}
-.land-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.land-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:32px}
 .land-note{margin-top:16px!important;font-size:14px}
-.land-note a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.land-look{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
 .land-actions .button:first-child{background:var(--mark);color:#141414}
 .land-demo{background:var(--surface);color:var(--fg);border:var(--b);border-radius:16px}
 .land-who{padding:16px 20px;font-size:14px;color:var(--muted);border-bottom:var(--b)}
@@ -36,18 +36,13 @@ body:is([data-screen=landing],[data-screen=auth]) .brand,.brand:has(+.tabbar[hid
 .land-route li:last-child{padding-bottom:0}
 .land-route li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;box-sizing:border-box;border:2px solid var(--fg);border-radius:8px;background:var(--mark)}
 .land-route li:not(:last-child)::after{content:"";position:absolute;left:11px;top:24px;bottom:0;border-left:2px solid var(--fg)}
-.land-route b,.land-facts dt{font-size:20px;font-weight:800;line-height:24px}
+.land-route b{font-size:20px;font-weight:800;line-height:24px}
 .land-route p{margin-top:8px;max-width:56ch}
-.land-countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:0 32px}
-.land-countries a{display:flex;align-items:center;min-height:48px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.land-countries{display:flex;flex-wrap:wrap;gap:8px}
+.land-countries a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--fg);text-decoration:none;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-pill)}
 .land-countries a:hover{border-color:var(--fg)}
 .land-part .link-button{margin-top:16px}
-.land-facts dt{padding-right:32px}
-.land-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-.land-facts :is(dt,dd){padding-block:20px;border-top:1px solid var(--line)}
-.land-facts :is(dt,dd):nth-of-type(1){padding-top:0;border:0}
-.land-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-top:48px;border-top:var(--b)}
-.land-end h2{flex:1 1 18ch;font-size:clamp(28px,3.6vw,44px);line-height:1.1}
+.land-end{justify-self:center}
 
 .auth{max-width:480px;margin:0 auto;padding:40px;background:var(--surface);border:var(--b);border-radius:24px;box-shadow:var(--sh2)}
 .auth h2{margin:0;font-size:clamp(28px,3.2vw,36px);font-weight:800;line-height:1.1}
@@ -75,14 +70,12 @@ body[data-screen=today] main>.state-error{display:none}
 .home-head p{margin:8px 0 0;max-width:60ch;color:var(--muted)}
 .home-start{display:grid;justify-items:start;gap:16px;max-width:60ch}
 .home-start p{margin:0}
-.home-start .home-note{font-size:14px;color:var(--muted)}
 .home-block{margin:32px 0 0}
 .home-block-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
 .home-block-head h3{font-size:20px;font-weight:800;line-height:1.2}
 .home .agenda-item{padding-inline:0;border-radius:0}
 .home-links{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
 .home-saved{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:24px 0 0;font-size:14px;color:var(--muted)}
-.home-login{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent-text)}
 .home-past{display:grid;gap:12px;margin:0 0 24px;padding:16px;background:var(--soft);border-radius:var(--r-control)}
 .home-past p{margin:0}
 .home-more{margin:32px 0 0}
@@ -108,14 +101,9 @@ body[data-screen=auth] .topbar [data-login]{display:none}
 }
 @media(max-width:639px){
 .land-hero{padding:32px 20px;border-radius:16px}
-.land-actions .button,.land-end .button{width:100%}
+.land-actions .button,.land-end{width:100%}
 .land-demo a,.land-who{padding-inline:16px}
 .land-demo a{min-height:156px}
-.land-countries{grid-template-columns:1fr}
-.land-countries a{min-height:44px}
-.land-facts{grid-template-columns:1fr}
-.land-facts dt{padding-bottom:4px}
-.land-facts dd,.land-facts dt:nth-of-type(1){border:0;padding-top:0}
 .auth{padding:32px 20px;border-radius:16px}
 }
 /* Самые узкие телефоны: шапка остаётся одной строкой. */
@@ -135,3 +123,4 @@ html[data-known] .week-shell,body:is([data-screen=answer],[data-screen=program],
 html[data-home] .week-shell,body[data-screen=today] .week-shell{min-height:100svh}
 html[data-known] #app-boot:not([hidden]){position:fixed;inset:auto 1.25rem 1.25rem;margin:0 auto;max-width:32rem;z-index:2}
 }
+.home-start .home-note{font-size:14px;color:var(--muted)}

@@ -42,7 +42,7 @@ test('progress line covers sent, answered, empty, complete and missing work', ()
   assert.match(progressLine(empty, { status: 'submitted', since: '2026-10-28' }), /Заявка подана.*28.*Дальше — ответ вуза/);
   assert.equal(progressLine(empty, { status: 'answered', since: null }), 'Ответ получен.');
   assert.match(progressLine(empty, { status: 'answered', since: '2026-10-28' }), /Ответ получен.*28/);
-  assert.match(progressLine(empty, { status: 'thinking', since: null }), /дел в маршруте пока нет/);
+  assert.match(progressLine(empty, { status: 'thinking', since: null }), /дел в плане пока нет/);
   assert.equal(progressLine({ total: 2, done: 2, missing: [] }, { status: 'preparing' }), '2 из 2 дел: всё отмечено.');
   const progress = { total: 4, done: 1, missing: [
     { title: 'IELTS', due: '2026-12-01' }, { title: 'Паспорт', due: null }, { title: 'Эссе', due: null },

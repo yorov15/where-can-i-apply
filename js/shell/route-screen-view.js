@@ -397,15 +397,15 @@ export function createRouteScreen({
         onExport: downloadRoute,
         async onImport(picked) {
           try {
-            if (picked.size > 500_000) return 'Файл слишком большой для маршрута Nerio.';
+            if (picked.size > 500_000) return 'Файл слишком большой для плана Nerio.';
             const text = await picked.text();
             const imported = importState(text);
-            if (!imported) return 'Это не файл маршрута Nerio.';
+            if (!imported) return 'Это не файл плана Nerio.';
             // Анкета есть только в новых файлах. Пустой не затираем заполненную.
             const answers = profileFromFile(text);
             const withAnswers = answers !== null && !isEmptyLocal({ profile: answers, route: null });
-            if (!window.confirm(`Заменить текущие данные файлом? Цели, подготовка, портфолио, истории, сведения о школе, материалы заявки и ответы${withAnswers ? ', включая анкету,' : ''} будут заменены. Для резервной копии сначала скачай маршрут.`)) return 'Загрузка отменена. Текущие записи сохранены.';
-            if (!saveRouteState(imported, store)) return 'Браузер не сохранил файл. Текущий маршрут не заменён.';
+            if (!window.confirm(`Заменить текущие данные файлом? Цели, подготовка, портфолио, истории, сведения о школе, материалы заявки и ответы${withAnswers ? ', включая анкету,' : ''} будут заменены. Для резервной копии сначала скачай план.`)) return 'Загрузка отменена. Текущие записи сохранены.';
+            if (!saveRouteState(imported, store)) return 'Браузер не сохранил файл. Текущий план не заменён.';
             clearDrafts();
             await import('../application/essay.js').then((m) => m.clearEssayDrafts()).catch(() => {});
             fullPlanView?.clearNotesDrafts();delete routeBody.dataset.notesView;
@@ -421,12 +421,13 @@ export function createRouteScreen({
             persistRoute();
             await refreshRoute();
             refresh();
-            return withAnswers ? 'Маршрут, портфолио, заявки и анкета загружены.' : 'Маршрут, портфолио и заявки загружены.';
+            return withAnswers ? 'План, портфолио, заявки и анкета загружены.' : 'План, портфолио и заявки загружены.';
           } catch {
             return 'Не получилось прочитать файл.';
           }
         },
         onClear() {
+          if (!window.confirm('Сбросить учебные отметки? Вернуть их можно только из скачанного файла.')) return '';
           state.routeState = clearProgress(state.routeState);
           persistRoute();
           rebuildRoute();
@@ -456,7 +457,7 @@ export function createRouteScreen({
             forgetConditions(goalId);
           }
           await refreshRoute();
-          state.routeStatus = state.routeData ? 'Попробовал ещё раз.' : 'Файл маршрута не загрузился: проверь интернет.';
+          state.routeStatus = state.routeData ? 'Попробовал ещё раз.' : 'План не загрузился. Проверь интернет.';
           render();
         },
         onStatus: showRouteStatus,

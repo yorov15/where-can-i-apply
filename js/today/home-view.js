@@ -43,16 +43,11 @@ function head(title, ...lines) {
   return box;
 }
 
-// Где лежат ответы и план. «Войти» — только гостю и только если вход включён.
+// Где лежат ответы и план. Кнопка «Войти» у гостя уже есть в шапке.
 function savedLine(account, { choosing = false } = {}) {
   const inside = loginLine(account) === NOTE_IN;
   const when = inside && !choosing ? savedWhen(account) : null;
   const box = el('p', 'home-saved', when ? `Сохранено в аккаунте: ${when}. ` : choosing || inside ? `${inside ? NOTE_IN : NOTE_OUT} ` : 'Только на этом устройстве. ');
-  if (account?.enabled && !account.user) {
-    const login = link('Войти', '#login', 'home-login');
-    login.dataset.loginOpen = '';
-    box.append(login);
-  }
   return box;
 }
 
@@ -116,13 +111,9 @@ function renderWait(root, title, text) {
 function renderStart(root, props) {
   const box = el('section', 'home-start');
   box.dataset.planEdge = 'empty';
-  const missing = props.profile ? missingPlanAnswers(props.profile) : [];
-  box.append(el('p', null, missing.length
-    ? `Для подбора заполни: ${missing.join(', ')}. Пока можно открыть общий каталог.`
-    : 'Начни с гражданства, страны школы и числа лет обучения. По ответам подберём программы для проверки.'),
-    button('Заполни короткую анкету', props.handlers.onStartProfile),
-    el('p', 'home-note', '5 шагов, 2–3 минуты. Баллов не знаешь — пропусти.'),
-    link('Сначала посмотреть программы', '#programs'));
+  box.append(el('p', null, 'Заполни анкету: 5 шагов, 2–3 минуты. По ней мы подберём программы и составим план по неделям. Незнакомые баллы можно пропустить.'),
+    button('Заполнить анкету', props.handlers.onStartProfile),
+    link('Посмотреть программы', '#programs'));
   root.replaceChildren(head('С чего начать'), box, savedLine(props.account, { choosing: true }));
 }
 

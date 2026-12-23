@@ -87,7 +87,7 @@ export function neroChat({ context }) {
   const off = el('p', 'route-detail', CHAT_ERRORS.off);
   const form = el('div');
   const note = el('p', 'explain-note', CHAT_SENDS);
-  const label = el('label', null, 'Твой вопрос Nero');
+  const label = el('label', null, 'Твой вопрос о плане, сроках или программе');
   label.htmlFor = id;
   const input = el('textarea');
   input.id = id;
@@ -99,14 +99,19 @@ export function neroChat({ context }) {
   note.id = `${id}-privacy`;
   input.setAttribute('aria-describedby', `${note.id} ${count.id}`);
   const row = el('div', 'ask-actions');
-  const button = el('button', 'button', 'Отправить Nero');
+  const button = el('button', 'button', 'Спросить Nero');
   button.type = 'button';
   row.append(button);
   const status = el('p', 'route-detail');
   status.setAttribute('role', 'status');
-  form.append(note, label, input, count, row, status);
+  form.append(label, input, count, row, status, note);
   box.append(list, off, form);
 
+  // Счётчик нужен, только когда место заканчивается.
+  const paintCount = () => {
+    count.hidden = input.value.length < QUESTION_MAX * .8;
+    count.textContent = `${input.value.length} из ${QUESTION_MAX} знаков`;
+  };
   // Новые пары дописываем в конец, а не перерисовываем всё: так экранный
   // диктор зачитает только новый ответ. Разговор хранит 10 пар, старые уходят сверху.
   let shown = [];
@@ -127,14 +132,14 @@ ${pair.a}`);
       // Что уходит на сервер — видно до первого вопроса.
       note.hidden = pairs.length > 0;
       if (input.value !== state.draft) input.value = state.draft;
-      count.textContent = `${input.value.length} из ${QUESTION_MAX} знаков`;
+      paintCount();
       const left = CHAT_PER_DAY - usage(context().today);
       button.disabled = state.busy || left <= 0;
-      button.textContent = state.busy ? 'Nero думает…' : 'Отправить Nero';
+      button.textContent = state.busy ? 'Nero думает…' : 'Спросить Nero';
       status.textContent = state.busy ? 'Nero думает, до минуты…' : state.error || (left <= 0 ? CHAT_ERRORS.rate : '');
     },
   };
-  input.addEventListener('input', () => { state.draft = input.value; count.textContent = `${input.value.length} из ${QUESTION_MAX} знаков`; });
+  input.addEventListener('input', () => { state.draft = input.value; paintCount(); });
   // Ctrl+Enter (⌘+Enter) отправляет; просто Enter — новая строка, как в любом поле.
   input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); send(context); } });
   button.addEventListener('click', () => send(context));

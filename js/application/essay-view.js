@@ -124,7 +124,7 @@ function textField(goal, item, onSaveVersion, onVersionSaved, info, today) {
       if (result.ok) onVersionSaved?.(goal.id, item.id);
     });
     field.append(save, el('p', 'route-detail',
-      'Только по этой кнопке текст сохраняется в материалах и файле маршрута. Если включена синхронизация, он попадёт в копию аккаунта.'), status);
+      'Только по этой кнопке текст сохраняется в материалах и файле плана. Если включена синхронизация, он попадёт в копию аккаунта.'), status);
   }
   return field;
 }

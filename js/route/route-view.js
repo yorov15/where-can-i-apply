@@ -376,8 +376,10 @@ export function stepRow(step, index, { tracks, onToggle, getExamPlan, onExamPlan
   check.checked = Boolean(step.done);
   check.addEventListener('change', () => onToggle(step.id));
   const body = el('div', 'route-step-body');
+  // В разделе «Документы» общее начало у каждой строки только мешает читать.
+  const named = planTaskLabel(step);
+  const labelText = step.phase === 'docs' ? named.replace(/^Проверь в списке документов: /u, '') : named;
   // В неделе нужен короткий заголовок: там строка одна на дело, а не абзац.
-  const labelText = planTaskLabel(step);
   const parts = compact ? { short: labelText, rest: '' } : splitTitle(labelText);
   const label = el('label', 'route-step-title', parts.short);
   label.htmlFor = check.id;
@@ -428,7 +430,7 @@ function weekBlock(route, handlers) {
   if (!route.week.length) {
     box.append(el('p', 'route-detail', route.stats.done === route.stats.total
       ? 'Все шаги отмечены. Проверь срок подачи ниже.'
-      : 'Недельные дела пока не составлены. Проверь экзамены, документы и сроки в полном маршруте ниже.'));
+      : 'Недельные дела пока не составлены. Проверь экзамены, документы и сроки в списке дел ниже.'));
     return box;
   }
   const list = el('ol', 'route-week-list');
@@ -483,10 +485,9 @@ function actionsBlock(route, handlers, statusText) {
   status.setAttribute('role', 'status');
   const say = (message) => handlers.onStatus(message ?? '');
 
-  // Две карточки вместо россыпи кнопок: что отдать наружу и как сохранить своё.
   if (route) {
-  const share = el('div', 'file-card');
-  share.append(el('h3', null, 'Лист и календарь'), el('p', 'journey-meta', 'Скачай сроки и дела недели в .ics или подготовь лист для разговора о поступлении.'));
+  const share = el('details', 'fold');
+  share.append(el('summary', null, 'Календарь и печать'));
   box.append(share);
   const calendar = el('button', 'button button-quiet', 'Скачать календарь (.ics)');
   calendar.type = 'button';
@@ -515,20 +516,20 @@ function actionsBlock(route, handlers, statusText) {
   });
   share.append(preview);
 
-  const print = el('button', 'button button-quiet', 'Распечатать маршрут');
+  const print = el('button', 'button button-quiet', 'Распечатать план');
   print.type = 'button';
   print.addEventListener('click', () => handlers.onPrint());
   share.append(print);
   }
 
-  const more = el('div', 'file-card');
-  more.append(el('h3', null, 'Резервная копия'), el('p', 'journey-meta', 'Скачай файл перед сменой устройства и загрузи его на новом.'));
-  const save = el('button', 'button button-quiet', 'Скачать маршрут');
+  const more = el('details', 'fold');
+  more.append(el('summary', null, 'Резервная копия'), el('p', 'route-detail', 'Скачай файл перед сменой устройства и загрузи его на новом.'));
+  const save = el('button', 'button button-quiet', 'Скачать план');
   save.type = 'button';
   save.addEventListener('click', () => say(handlers.onExport()));
   more.append(save);
 
-  const load = el('button', 'button button-quiet', 'Загрузить маршрут');
+  const load = el('button', 'button button-quiet', 'Загрузить план');
   load.type = 'button';
   const file = document.createElement('input');
   file.type = 'file';
@@ -554,7 +555,7 @@ function actionsBlock(route, handlers, statusText) {
 function emptyNotice({ prepared, failed, onRetry }) {
   const box = el('div', failed ? 'route-warn' : 'route-empty');
   if (failed) {
-    box.append(el('p', null, 'Маршрут не загрузился. Проверь интернет и попробуй ещё раз.'));
+    box.append(el('p', null, 'План не загрузился. Проверь интернет и попробуй ещё раз.'));
     const retry = el('button', 'button button-quiet', 'Попробовать ещё раз');
     retry.type = 'button';
     retry.addEventListener('click', () => onRetry?.());
@@ -580,42 +581,24 @@ export function pathNav(current) {
   return navigation;
 }
 
-// Ответы, цели и данные: короткие пути к тому, что человек вводил сам.
-function mineBlock() {
-  const box = el('div', 'file-card');
-  box.append(el('h3', null, 'Ответы и данные'));
-  for (const [title, href] of [['Ответы анкеты', '#me/profile'], ['Цели и заявки', '#route/applications'], ['Конфиденциальность', 'privacy.html']]) {
-    const item = el('a', 'button button-quiet', title);
+// «Я»: анкета, тема и справка одним списком. Нажатие на строку темы слушает
+// js/theme.js, он же меняет подпись.
+const MY_LINKS = [['Вопросы и ответы', 'faq.html'], ['Словарь приёма', 'glossary.html'],
+  ['Конкурсы и олимпиады', 'opportunities.html'], ['О Nerio', '#about'], ['Конфиденциальность', 'privacy.html'],
+  ['Сообщить об ошибке', 'https://github.com/yorov15/where-can-i-apply/issues']];
+function myLinks() {
+  const box = el('nav', 'link-grid');
+  box.setAttribute('aria-label', 'Анкета, тема и справка');
+  const row = (title, href) => {
+    const item = el('a', null, title);
     item.href = href;
-    box.append(item);
-  }
-  const erase = el('button', 'link-button danger', 'Удалить данные с этого устройства');
-  erase.type = 'button';
-  // Само удаление одно на весь сайт: раскрытие в подвале с кнопкой и подтверждением.
-  erase.addEventListener('click', () => {
-    const cleanup = document.querySelector('.data-cleanup');
-    if (!cleanup) return;
-    cleanup.open = true;
-    cleanup.scrollIntoView({ block: 'center' });
-    cleanup.querySelector('button')?.focus({ preventScroll: true });
-  });
-  box.append(erase);
-  return box;
-}
-
-// Тема и справка. Нажатие на кнопку темы слушает js/theme.js, он же меняет подпись.
-function settingsBlock() {
-  const box = el('div', 'file-card');
-  box.append(el('h3', null, 'Вид и справка'));
-  const theme = el('button', 'button button-quiet', document.documentElement.dataset.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема');
+    if (href.startsWith('https:')) { item.target = '_blank'; item.rel = 'noopener'; }
+    return item;
+  };
+  const theme = el('button', null, document.documentElement.dataset.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема');
   theme.type = 'button';
   theme.dataset.themeToggle = '';
-  box.append(theme);
-  for (const [title, href] of [['Вопросы и ответы', 'faq.html'], ['Словарь приёма', 'glossary.html']]) {
-    const item = el('a', 'button button-quiet', title);
-    item.href = href;
-    box.append(item);
-  }
+  box.append(row('Анкета', '#me/profile'), theme, ...MY_LINKS.map(([title, href]) => row(title, href)));
   return box;
 }
 
@@ -652,7 +635,6 @@ export function renderRoute(root, props) {
   root.dataset.layer = section;
   const top = section === 'works' ? materialScreen(location.hash) === 'list' : ['preparation', 'applications'].includes(section);
   if (top) root.append(pathNav(section));
-  // Вкладка Nero: наставник недели, чат и куда ещё зовут Nero (js/nero/mentor-view.js).
   if (section === 'exam-course') {
     const panel = renderExamDiagnostic({ selected: selectedExam, study: props.study, routeState: props.routeState,
       today: props.today, goals: examGoals, findWithoutExam: (test, id) => optionsWithoutExam(test, props, id) });
@@ -687,15 +669,13 @@ export function renderRoute(root, props) {
   }
   if (section === 'files') {
     if (handlers.renderAccount) root.append(handlers.renderAccount());
-    const actions = actionsBlock(route, handlers, status);
-    actions.prepend(mineBlock(), settingsBlock());
-    root.append(actions);
+    root.append(myLinks(), actionsBlock(route, handlers, status));
     return;
   }
 
   if (loading) {
     const box = el('div', 'route-empty');
-    box.append(el('p', null, 'Собираю маршрут…'));
+    box.append(el('p', null, 'Собираю план…'));
     root.append(box);
     return;
   }

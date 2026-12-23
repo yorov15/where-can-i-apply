@@ -25,11 +25,11 @@ export function mentorBlock(model, props) {
   if (!mentor || !model.tasks.some(mentorTaskAvailable)) return null;
   const box = el('section', 'route-week');
   box.dataset.mentor = '';
-  box.append(el('h3', 'route-phase-title', 'Nero, ИИ-наставник'));
+  box.append(el('h3', null, 'Разложить неделю по дням'));
   const status = el('p', 'route-detail');
   status.setAttribute('role', 'status');
   status.tabIndex = -1;
-  const ask = el('button', 'button button-quiet', mentor.busy ? 'Nero думает, до минуты…' : mentor.plan ? 'Спросить заново' : 'Спросить Nero');
+  const ask = el('button', 'button button-quiet', mentor.busy ? 'Nero думает, до минуты…' : mentor.plan ? 'Разложить заново' : 'Разложить дела');
   ask.type = 'button';
   ask.dataset.mentorAsk = '';
   ask.disabled = mentor.busy || mentor.left <= 0;
@@ -67,37 +67,18 @@ export function mentorBlock(model, props) {
   return box;
 }
 
-const HELPS = [
-  ['У шага в «Подготовке»', '#route/preparation', 'Кнопка «Спросить Nero» под несделанным шагом: что это за шаг и как его сделать.'],
-  ['Проверка черновика эссе', '#route/preparation', 'В «Подготовке», блок «Эссе и мотивационные письма»: вставь черновик и нажми «Проверить черновик».'],
-];
-
-// Вкладка Nero: наставник недели во всю ширину, чат и куда ещё зовут Nero.
+// Вкладка Nero: сначала вопрос, под ним неделя, если в ней есть что раскладывать.
 export function renderNero(root, props) {
   const week = props.weekly?.week ?? null;
   const model = { week, tasks: week?.tasks ?? [], dates: weekDates(props) };
   const page = el('div');
   page.dataset.nero = '';
-  const mentor = week ? mentorBlock(model, props) : null;
-  if (mentor) page.append(mentor);
-  else {
-    const box = el('section', 'route-week');
-    box.dataset.mentor = '';
-    const why = props.loading ? 'Собираю план…'
-      : !MENTOR_ON ? 'Наставник недели сейчас выключен. Чат и кнопки у шага работают.'
-        : model.tasks.some((task) => !task.done) ? 'Нет дел для наставника. Личные дела по ответам вузов остаются в плане недели.'
-          : model.tasks.length ? 'На этой неделе все дела уже сделаны. Nero разложит новые, когда они появятся.'
-          : 'Nero разложит дела недели по дням, когда в плане будут дела. Выбери программы — дела появятся на Главной.';
-    box.append(el('h3', 'route-phase-title', 'Nero, ИИ-наставник'), el('p', 'route-detail', why));
-    page.append(box);
-  }
 
   const chat = el('section', 'route-week');
   // Пришёл со страницы программы: вопрос про неё, и это видно до отправки.
   const about = props.neroProgram;
-  chat.append(el('h3', 'route-phase-title', about ? `Спросить про ${shortName(about.name)}` : 'Чат с Nero'),
-    el('p', 'route-detail', 'Свой вопрос о плане, сроках или программе. Nero объясняет то, что посчитал сайт, и не меняет план.'),
-    neroChat({ context: () => ({ screen: about ? 'program' : 'path', programId: about?.id ?? '', goalIds: props.routeState?.goals ?? [], week, today: props.today }) }));
+  if (about) chat.append(el('h3', null, `Спросить про ${shortName(about.name)}`));
+  chat.append(neroChat({ context: () => ({ screen: about ? 'program' : 'path', programId: about?.id ?? '', goalIds: props.routeState?.goals ?? [], week, today: props.today }) }));
   if (about) {
     const row = el('div', 'ask-actions');
     const back = el('a', 'link-button', '← К программе');
@@ -108,20 +89,8 @@ export function renderNero(root, props) {
     row.append(back, other);
     chat.append(row);
   }
-  // Со страницы программы пришли спросить про неё: чат выше недели.
-  if (about) page.prepend(chat); else page.append(chat);
-
-  const more = el('section', 'route-week');
-  more.append(el('h3', 'route-phase-title', 'Ещё Nero помогает'));
-  const list = el('ul', 'route-week-list');
-  for (const [title, href, text] of HELPS) {
-    const item = el('li', 'route-week-item');
-    const link = el('a', 'link-button', title);
-    link.href = href;
-    item.append(link, el('p', 'route-detail', text));
-    list.append(item);
-  }
-  more.append(list);
-  page.append(more);
+  page.append(chat);
+  const mentor = week && MENTOR_ON ? mentorBlock(model, props) : null;
+  if (mentor) page.append(mentor);
   root.append(page);
 }
