@@ -8,6 +8,8 @@ import { BROKEN_ROUTE_KEY } from '../js/route/route-state-core.js';
 import { loadProfile, saveProfile, emptyProfile, STORAGE_KEY } from '../js/profile/profile.js';
 import { clearOwn, safeStorage } from '../js/lib/storage.js';
 import { evaluate } from '../js/catalog/verdict.js';
+import { weekKey } from '../js/exams/study-plan.js';
+import { pendingReview, reviewWeeks } from '../js/today/weekly-core.js';
 
 function memory(initial = {}) {
   const data = { ...initial };
@@ -149,4 +151,14 @@ test('«Очистить» стирает все записи ученика, н
     assert.equal(storage.getItem('theme'), '1');
     assert.equal(storage.getItem('nerio-chat-usage'), '1');
   }
+});
+
+test('большой план не роняет итоги недели', () => {
+  const task = { taskId: 'a', title: 'Перевод аттестата', kind: 'action', minutes: 30, done: false };
+  const scores = Object.fromEntries(Array.from({ length: 4000 }, (_, at) => [`doc:${at}:${'x'.repeat(130)}`, null]));
+  const storage = memory({ [ROUTE_STATE_KEY]: JSON.stringify(route({ goals: ['kaist'], done: scores, weekPlan: { [weekKey('2026-12-14')]: [task] } })) });
+  const state = loadRouteState(storage);
+  assert.ok(JSON.stringify(state).length > 500_000);
+  assert.equal(pendingReview(state, '2026-12-23').unfinished.length, 1);
+  assert.equal(reviewWeeks(state, '2026-12-23', ['a']).carryTasks.length, 1);
 });

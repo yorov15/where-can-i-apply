@@ -177,6 +177,8 @@ test('allowed numbers include ranges and today', () => {
 });
 
 test('chat(): bad request, off, rate and the checked answer', async () => {
+  // Ответы сверяются со сроками, поэтому день задан, а не взят с часов машины.
+  const now = new Date('2026-11-27T10:00:00Z');
   const limiter = { allow: () => null };
   const deps = (over = {}) => ({ loadData: async () => data, extraFor: async (id) => extra(id), limiter, deviceLimiter: createDeviceLimiter({ perDay: 20 }), ...over });
   assert.deepEqual(await chat({ body: { ...body(), extra: 1 }, ip: 'a' }, deps({ callModel: async () => assert.fail('no model') })), { status: 400, json: { error: 'bad-request' } });
@@ -192,10 +194,10 @@ test('chat(): bad request, off, rate and the checked answer', async () => {
   assert.equal(user.today, '2026-11-27');
   assert.deepEqual(user.programs.map((program) => program.name.slice(0, 5)), ['KAIST', 'Амери']);
   const reasons = [];
-  const bad = await chat({ body: body(), ip: 'a' }, deps({ onReject: (reason) => reasons.push(reason), callModel: async (prompt) => { prompt.check(reply('Срок KAIST — 1 марта 2027, успей подать.')); return reply('Срок KAIST — 1 марта 2027, успей подать.'); } }));
+  const bad = await chat({ body: body(), ip: 'a', now }, deps({ onReject: (reason) => reasons.push(reason), callModel: async (prompt) => { prompt.check(reply('Срок KAIST — 1 марта 2027, успей подать.')); return reply('Срок KAIST — 1 марта 2027, успей подать.'); } }));
   assert.deepEqual(bad, { status: 503, json: { error: 'model' } });
   assert.match(reasons[0], /date/);
   // Сломанная загрузка условий не роняет чат.
-  const broken = await chat({ body: body(), ip: 'a' }, deps({ extraFor: () => { throw new Error('boom'); }, callModel: async () => reply(good) }));
+  const broken = await chat({ body: body(), ip: 'a', now }, deps({ extraFor: () => { throw new Error('boom'); }, callModel: async () => reply(good) }));
   assert.equal(broken.status, 200);
 });
