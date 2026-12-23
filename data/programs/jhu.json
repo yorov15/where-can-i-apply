@@ -115,8 +115,8 @@
       "kind": "must"
     },
     {
-      "ru": "Для помощи нужен CSS Profile (код университета 5332). Если его подать нельзя, есть бесплатная замена — анкета Johns Hopkins University International Student Financial Aid Application.",
-      "evidence": "If you are unable to complete the CSS Profile, we encourage you to complete our free alternative form, the Johns Hopkins University International Student Financial Aid Application.",
+      "ru": "В ED II подай бесплатную форму JHU International Student Financial Aid Application. В обычном туре выбери её или CSS Profile после открытия. Формы есть на странице финансовой помощи JHU.",
+      "evidence": "Submit the free JHU International Student Financial Aid Application",
       "field": null,
       "kind": "steps"
     },
@@ -127,8 +127,8 @@
       "kind": "must"
     },
     {
-      "ru": "Сроки помощи: ранний тур I — до 15 ноября 2026, ранний тур II и обычный — до 15 января 2027.",
-      "evidence": "Decision Plan Application Deadline Financial Aid Deadline Early Decision I November 1, 2026 November 15, 2026 Early Decision II January 2, 2027 January 15, 2027 Regular Decision & Returning Undergrads January 2, 2027 January 15, 2027",
+      "ru": "Финпомощь: ED I до 15 ноября 2026, ED II до 15 января 2027, обычный тур до 15 февраля 2027.",
+      "evidence": "Financial aid deadline January 15, 2027 February 15, 2027 (extended from January 15)",
       "field": null,
       "kind": "steps"
     },
@@ -174,8 +174,8 @@
       "kind": "documents"
     },
     {
-      "ru": "Тем, кто просит помощь, нужен CSS Profile (код 5332); если его подать нельзя — бесплатная замена, анкета Johns Hopkins University International Student Financial Aid Application.",
-      "evidence": "If you are unable to complete the CSS Profile, we encourage you to complete our free alternative form, the Johns Hopkins University International Student Financial Aid Application.",
+      "ru": "В ED II подай бесплатную форму JHU International Student Financial Aid Application. В обычном туре выбери её или CSS Profile после открытия. Формы есть на странице финансовой помощи JHU.",
+      "evidence": "Submit the free JHU International Student Financial Aid Application",
       "field": null,
       "kind": "documents"
     },
@@ -196,6 +196,12 @@
       "evidence": "TOEFL, IELTS, the Duolingo English Test (DET), or the Cambridge English Exam are recommended if your primary language is not English, or you have not attended an English language school for the last three years.",
       "field": null,
       "kind": "documents"
+    },
+    {
+      "ru": "Если Johns Hopkins запросит налоговые документы, загрузи их в кабинет поступающего. Не отправляй их по электронной почте.",
+      "field": null,
+      "kind": "note",
+      "evidence": "Tax documents, if requested Upload in your Hopkins applicant portal"
     }
   ],
   "deadline": {
@@ -226,14 +232,14 @@
       },
       {
         "url": "https://apply.jhu.edu/tuition-aid/how-to-apply-for-financial-aid/",
-        "contentHash": "sha256:343fc64e70ec838df324fdaf22acd3570534397f06380d345e7ada62ab608c55"
+        "contentHash": "sha256:8872d3fd1b964ee3118b00d005c43bad25ed397684cbc2fec793649294e722e4"
       },
       {
         "url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/standardized-testing/",
         "contentHash": "sha256:611518e03ac827f5b80706b17805fbd83203ec5c264055dc3f9a6d49ec6d348f"
       }
     ],
-    "lastVerified": "2026-09-26",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   }
 }
