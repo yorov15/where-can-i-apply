@@ -7,7 +7,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from tempfile import mkdtemp
-from threading import Thread
+from threading import Event, Thread
 from urllib.parse import urlsplit
 import json
 import os
@@ -22,11 +22,18 @@ output = Path(os.environ['NERIO_SCREENSHOTS']) if 'NERIO_SCREENSHOTS' in os.envi
 output.mkdir(exist_ok=True, parents=True)
 strict = os.getenv('NERIO_STRICT', '1') == '1'
 
+# Режим «без сети» Playwright доходит до service worker не сразу: в это окно
+# воркер успевал взять живую страницу. Поэтому молчит и сам сервер.
+offline = Event()
+
 class Site(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
     def do_GET(self):
+        if offline.is_set():
+            self.close_connection = True
+            return
         path = urlsplit(self.path).path
         if path in {'/api/account', '/_vercel/insights/script.js'}:
             payload = b'{"enabled":false,"user":null}' if path == '/api/account' else b''
@@ -192,6 +199,8 @@ def flow(page, site, config):
     page.evaluate('scrollTo(0,0)')
     shot('return')
     page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.wait_for_load_state('networkidle')  # фоновые данные догрузились, иначе обрыв попадёт в консоль
+    offline.set()
     page.context.set_offline(True)
     response = page.reload()
     assert response.from_service_worker
@@ -200,6 +209,7 @@ def flow(page, site, config):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     shot('offline')
     page.context.set_offline(False)
+    offline.clear()
     assert not errors, errors
     assert not blocked, blocked
     assert not console, console
@@ -232,6 +242,7 @@ with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, syn
                 pass
             traceback.print_exc()
         finally:
+            offline.clear()
             context.close()
     browser.close()
 (output / 'observed.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
