@@ -491,7 +491,6 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         url:prior?.url ?? safeHttpUrl(pages[goal.id]?.source?.url) });
     }
     if (goal.blocked && !goal.sent && !goal.prepOnly && !risks.has(goal.id)) warnings.push({ code: 'blocked', goalId: goal.id, text: goal.reason });
-    if (goal.beforeFinish) warnings.push({ code: 'before-finish', goalId: goal.id, text: `${goal.beforeFinish} Готовиться можно заранее.` });
     for (const risk of risks.get(goal.id) ?? []) {
       const other = active.find(candidate => candidate.id !== goal.id && candidate.role === 'backup' && !risks.has(candidate.id)
         && (budgetUsd !== 0 || candidate.budget === 'free'));

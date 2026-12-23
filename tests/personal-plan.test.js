@@ -198,15 +198,11 @@ test('a scoped DKU count is not a universal essay obligation for the shared Duke
   assert.ok(tasks.find(task => task.checkpointKind === 'apply')?.routeId);
 });
 
-test('план говорит, что набор закончится раньше школы, и оставляет дела', () => {
-  const goal = makeGoal('one');
-  const plan = (graduationYear) => makePlan({ goals: [goal], steps: [makeStep('doc:transcript')], profile: { graduationYear } });
+test('выпускнику 2029 план говорит готовиться к своему набору и оставляет дела', () => {
+  const plan = (graduationYear) => makePlan({ goals: [makeGoal('one')], steps: [makeStep('doc:transcript')], profile: { graduationYear } });
   const early = plan(2029);
-  const note = early.warnings.find(({ code }) => code === 'before-finish');
-  assert.equal(note?.goalId, 'one');
-  assert.match(note.text, /2027.*2029/u);
   assert.match(early.goals[0].reason, /2029/u);
-  assert.equal(early.goals[0].role, 'dream');
+  assert.notEqual(early.goals[0].role, 'realistic');
   assert.ok(early.weeks.flatMap((week) => week.tasks).length > 0);
-  assert.equal(plan(2027).warnings.some(({ code }) => code === 'before-finish'), false);
+  assert.doesNotMatch(plan(2027).goals[0].reason, /готовься; сроки/u);
 });

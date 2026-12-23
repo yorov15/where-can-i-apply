@@ -199,10 +199,7 @@ export function goalRoles({ goals, programs, profile, today, pages, conditions, 
     }
     const failure = reasons.find(r => r.status === 'fail');
     const school = reasons.find(r => ['schoolYears.ask-school','schoolYears.verify-recognition'].includes(r.code));
-    // Набор закончится раньше школы: остальные проверки для него уже не важны.
-    const early = reasons.find(r => r.code === 'graduationYear.before-finish');
-    const critical = early ?? school ?? reasons.find(r => !advisoryGap(r));
-    if (early) goal.beforeFinish = reasonFor(early);
+    const critical = school ?? reasons.find(r => !advisoryGap(r));
     const cost = goal.budget === 'over' && goal.fee ? `Взнос за подачу — ${money(goal.fee.amount, goal.fee.currency)}; он выше бюджета. Проверь право на освобождение.`
       : goal.budget === 'conditional' ? 'До оплаты проверь, действует ли для тебя освобождение от взноса.'
         : goal.budget === 'unknown' ? 'Взнос не подтверждён. Сверь его и не считай подачу бесплатной.'
