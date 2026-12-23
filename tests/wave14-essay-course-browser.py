@@ -1,6 +1,6 @@
 """Open v2 from the actual Preparation screen; no remote submission or accounts."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
@@ -8,6 +8,8 @@ import json
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = """if (!localStorage.getItem('w14-essay-fixture')) {
@@ -54,7 +56,7 @@ def goal(page, id):
     box.locator(':scope > summary').click()
     return box
 
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as server, sync_playwright() as p:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=ROOT)) as server, sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_address[1]}'
     browser = p.chromium.launch(executable_path=os.environ.get('NERIO_CHROMIUM'), headless=True,

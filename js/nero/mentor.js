@@ -2,6 +2,7 @@
 // (дела недели и ближайшие сроки), отправляет его функции и хранит ответ на
 // устройстве до конца недели. Личные дела по ответам вузов остаются на устройстве.
 import { isPrivatePlanItem, isShareableNeroTask } from '../lib/nero-chat.js';
+import { localStorage } from '../lib/storage.js';
 
 export const MENTOR_KEY = 'nerio-mentor';
 export const MENTOR_PER_DAY = 5;

@@ -15,6 +15,7 @@ import { saveOfflineWeek, clearOfflineWeek } from '../today/offline-week-view.js
 import { weekTaskTitle } from '../today/today-view.js';
 import { reviewWeeks, setTaskDay } from '../today/weekly.js';
 import { forgetConditions } from './data.js';
+import { localStorage } from '../lib/storage.js';
 
 export function createRouteScreen({
   state,

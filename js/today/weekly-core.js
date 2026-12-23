@@ -1,11 +1,12 @@
 import { mondayOf,weekKey } from '../exams/study-plan.js';
-import { importState,exportState } from '../route/route-state-core.js';
+import { parseRoute,exportState } from '../route/route-state-core.js';
 import { nextPortfolioTasks } from '../portfolio/portfolio-state.js';
 import { buildPersonalPlan } from '../route/personal-plan-core.js';
 import { rememberPlanDeadlines } from '../route/plan-history.js';
 import { isStepDoneForGoal } from '../lib/goal-status.js';
 import { schoolDayAllowed, schoolWindow, weekCapacity } from '../route/school-week.js';
-const clone=state=>importState(exportState(state));
+// Без предела длины: предел нужен файлу с диска, а большой план не должен ронять неделю.
+const clone=state=>parseRoute(exportState(state));
 const shift=(day,n)=>new Date(Date.parse(`${day}T00:00:00Z`)+n*86400000).toISOString().slice(0,10);
 const keyOf=task=>task.kind==='portfolio'?task.taskId:task.routeId??`${task.code??''}:${task.title}`;
 // Слияние с аккаунтом может вернуть дело, у которого на другом

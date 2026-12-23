@@ -4,10 +4,10 @@ NERIO_SCREENSHOTS задаёт папку снимков, NERIO_SITE — дру�
 NERIO_STRICT=0 записывает трение на старой версии, не останавливая проход.
 """
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from tempfile import mkdtemp
-from threading import Thread
+from threading import Event, Thread
 from urllib.parse import urlsplit
 import json
 import os
@@ -15,16 +15,25 @@ import traceback
 
 from playwright.sync_api import expect, sync_playwright
 
+from local_server import LocalServer
+
 root = Path(os.environ.get('NERIO_SITE', Path(__file__).resolve().parents[1]))
 output = Path(os.environ['NERIO_SCREENSHOTS']) if 'NERIO_SCREENSHOTS' in os.environ else Path(mkdtemp(prefix='nerio-learners-'))
 output.mkdir(exist_ok=True, parents=True)
 strict = os.getenv('NERIO_STRICT', '1') == '1'
+
+# Режим «без сети» Playwright доходит до service worker не сразу: в это окно
+# воркер успевал взять живую страницу. Поэтому молчит и сам сервер.
+offline = Event()
 
 class Site(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
     def do_GET(self):
+        if offline.is_set():
+            self.close_connection = True
+            return
         path = urlsplit(self.path).path
         if path in {'/api/account', '/_vercel/insights/script.js'}:
             payload = b'{"enabled":false,"user":null}' if path == '/api/account' else b''
@@ -193,6 +202,8 @@ def flow(page, site, config):
     page.evaluate('scrollTo(0,0)')
     shot('return')
     page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.wait_for_load_state('networkidle')  # фоновые данные догрузились, иначе обрыв попадёт в консоль
+    offline.set()
     page.context.set_offline(True)
     response = page.reload()
     assert response.from_service_worker
@@ -201,6 +212,7 @@ def flow(page, site, config):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     shot('offline')
     page.context.set_offline(False)
+    offline.clear()
     assert not errors, errors
     assert not blocked, blocked
     assert not console, console
@@ -209,7 +221,7 @@ def flow(page, site, config):
 
 fails = []
 report = {}
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     site = f'http://127.0.0.1:{server.server_address[1]}'
     browser = p.chromium.launch(executable_path=os.getenv('NERIO_CHROMIUM'),
@@ -233,6 +245,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
                 pass
             traceback.print_exc()
         finally:
+            offline.clear()
             context.close()
     browser.close()
 (output / 'observed.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

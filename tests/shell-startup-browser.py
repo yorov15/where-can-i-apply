@@ -1,12 +1,14 @@
 """Проверка первого запуска на настоящих файлах Nerio: HTML пришёл, JS и CSS нет."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 root = Path(__file__).resolve().parents[1]
 partial_load = True
@@ -33,7 +35,7 @@ class Site(SimpleHTTPRequestHandler):
         else:
             super().do_GET()
 
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_address[1]}'
     with sync_playwright() as p:
@@ -75,8 +77,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as ser
         expect(page.locator('#app-boot')).to_be_hidden()
         expect(page.locator('#today-body')).to_have_attribute('data-stage', 'plan')
         assert not page.locator('#main').evaluate('el=>el.inert')
-        # Ранняя «Неделя» рисуется до main.js, очистка включается вместе с ним.
-        expect(page.locator('.data-cleanup')).to_have_js_property('inert', False)
+        # Неделя рисуется раньше полного кода: дождёмся и его.
+        page.wait_for_function("() => !document.querySelector('.data-cleanup').inert")
         assert page.evaluate("JSON.parse(localStorage.getItem('eligibility-route')).goals[0]") == 'auca'
         # И старый URL возврата входит через ту же успешную отрисовку; логина в тесте нет.
         page.goto(base + '/?login=ok#today')

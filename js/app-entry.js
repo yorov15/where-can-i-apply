@@ -19,12 +19,7 @@ const fullApp = seeded => {
     preloads.dataset.active = 'true';
     document.head.append(preloads.content.cloneNode(true));
   }
-  const main = import('./main.js');
-  const insight = document.createElement('script');
-  insight.src = '/_vercel/insights/script.js';
-  insight.async = true;
-  document.head.append(insight);
-  return main;
+  return import('./main.js');
 };
 async function start() {
   let seeded = false;

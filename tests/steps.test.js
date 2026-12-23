@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stepView, firstMissing, STEP_REQUIRED } from '../js/profile/steps.js';
+import { stepView, firstMissing, STEP_REQUIRED, setupWizard } from '../js/profile/steps.js';
 import { profileReady, emptyProfile } from '../js/profile/profile.js';
 
 test('на первом шаге назад нет, дальше есть, «показать» нет', () => {
@@ -43,4 +43,20 @@ test('обязательное на шагах совпадает с profileRead
   const full = { ...emptyProfile(), citizenship: 'TJ', schoolCountry: 'TJ', schoolYears: 11, graduationYear: 2027 };
   assert.equal(profileReady(full), true);
   for (const name of asked) assert.equal(profileReady({ ...full, [name]: null }), false, name);
+});
+
+test('подпись «Далее» не переписывается, когда не изменилась: иначе Safari теряет нажатие', () => {
+  const node = () => ({ hidden: false, children: [], textContent: '', classList: { toggle() {} }, on: {},
+    addEventListener(type, run) { this.on[type] = run; }, querySelector: () => null, querySelectorAll: () => [] });
+  const step = { ...node(), querySelector: (what) => (what === 'legend' ? node() : null) };
+  const form = { ...node(), elements: {}, querySelectorAll: () => [step, step] };
+  let writes = 0;
+  let label = '';
+  const next = { ...node(), get textContent() { return label; }, set textContent(value) { label = value; writes += 1; } };
+  const wizard = setupWizard({ box: node(), form, progress: node(), progressLabel: node(), back: node(), next, finish: node(), error: node() });
+  wizard.start();
+  assert.equal(label, 'Далее');
+  const before = writes;
+  form.on.change();
+  assert.equal(writes, before);
 });

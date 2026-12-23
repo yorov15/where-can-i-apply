@@ -14,6 +14,8 @@ export const STATE_COOKIE = 'nerio_oauth';
 export const SESSION_DAYS = 180;
 export const STATE_MINUTES = 10;
 export const MAX_DOC_BYTES = 600_000;
+// Сохранённая копия длиннее запроса: в ней rev и updatedAt вместо owner и base.
+const MAX_WRITE_BYTES = MAX_DOC_BYTES - 200;
 export const BLOB_API = 'https://vercel.com/api/blob';
 export const BLOB_API_VERSION = '13';
 const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -124,7 +126,7 @@ export function validateDoc(text) {
 
 // Запрос на запись: на какой версии основан и чей это план по мнению вкладки.
 export function validateWrite(text) {
-  if (typeof text !== 'string' || Buffer.byteLength(text) > MAX_DOC_BYTES) return null;
+  if (typeof text !== 'string' || Buffer.byteLength(text) > MAX_WRITE_BYTES) return null;
   try {
     const body = JSON.parse(text);
     if (!object(body) || body.v !== 1 || typeof body.owner !== 'string') return null;

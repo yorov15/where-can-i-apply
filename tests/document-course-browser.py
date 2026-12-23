@@ -2,12 +2,14 @@
 import json
 import os
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
+
+from local_server import LocalServer
 
 
 class Site(SimpleHTTPRequestHandler):
@@ -34,7 +36,7 @@ root = Path(os.environ.get('NERIO_SITE', Path(__file__).resolve().parents[1]))
 expected = {'TJ': 'consular.tj', 'UZ': 'my.gov.uz', 'KZ': 'www.gov.kz',
             'KG': 'gukyzmat.gov.kg', 'TM': 'migration.gov.tm'}
 
-with ThreadingHTTPServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
+with LocalServer(('127.0.0.1', 0), partial(Site, directory=root)) as server, sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_address[1]}'
     browser = p.chromium.launch(executable_path=os.getenv('NERIO_CHROMIUM'), headless=True,

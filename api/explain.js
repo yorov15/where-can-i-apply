@@ -24,13 +24,13 @@
 //                        CHAT_PUBLIC в api/_chat-core.js; только после EXAM-OK
 //   CHAT_DAILY_LIMIT   — потолок вопросов чата в сутки на экземпляр (по умолчанию 500)
 import {
-  explain, createCache, createLimiter, originAllowed, corsHeaders, parseCompletion, isUsableAnswer, grounded, chunk, callWithFallback, LIMITS,
+  explain, createCache, createLimiter, originAllowed, corsHeaders, parseCompletion, isUsableAnswer, grounded, inventedNumber, chunk, callWithFallback, LIMITS,
 } from './_explain-core.js';
 import { reviewEssay,createEssayLimiter,parseEssayFeedback,ESSAY_LIMITS,ESSAY_PUBLIC } from './_essay-core.js';
 import { mentorWeek, createDeviceLimiter, MENTOR_LIMITS } from './_mentor-core.js';
 import { mentorStep, STEP_LIMITS } from './_step-core.js';
 import { SITE_ORIGIN } from '../js/lib/site.js';
-import { chat, CHAT_LIMITS, CHAT_PUBLIC } from './_chat-core.js';
+import { chat, todayIso, CHAT_LIMITS, CHAT_PUBLIC } from './_chat-core.js';
 
 // Данные берутся с живого сайта, а не лежат внутри функции: карточки
 // обновляются каждый день, и передеплоить прокси при каждой правке было
@@ -249,6 +249,7 @@ async function askOnce(models, { system, user, mode, check }, timeoutMs) {
   // У наставника своя строгая проверка: чужое дело, чужая дата или число — та же неудача.
   if (check ? !check(text) : mode==='essay'?!parseEssayFeedback(text):!isUsableAnswer(text)) throw new Error('unusable answer');
   if (!json&&!grounded(text, user)) throw new Error('invented contact');
+  if (!json&&inventedNumber(text, user)) throw new Error('invented number');
   return text;
 }
 
@@ -327,7 +328,7 @@ async function handle(req, res, cors) {
   if(body?.mode!=='essay'&&!pickModels().length)return send(res,503,{error:'off'},cors);
   if(body?.mode==='mentor-week'){
     const trace=[];
-    const result=await mentorWeek({body,ip:clientIp(req),today:new Date().toISOString().slice(0,10)},
+    const result=await mentorWeek({body,ip:clientIp(req),today:todayIso()},
       {limiter:mentorLimiter,deviceLimiter:mentorDevices,cache:mentorCache,callModel:prompt=>callMentorModel(prompt,trace),onReject:reason=>trace.push({reject:reason})});
     return send(res,result.status,req.headers['x-explain-trace']==='1'?{...result.json,trace}:result.json,cors);
   }
@@ -350,7 +351,7 @@ async function handle(req, res, cors) {
     return send(res,result.status,req.headers['x-explain-trace']==='1'?{...result.json,trace}:result.json,cors);
   }
   const { status, json } = await explain(
-    { body, ip: clientIp(req), today: new Date().toISOString().slice(0, 10) },
+    { body, ip: clientIp(req), today: todayIso() },
     { index: data.index, details: await withConditions(data.details, body), cache, limiter, inflight, callModel: (prompt) => callModel(prompt, trace) },
   );
   return send(res, status, req.headers['x-explain-trace'] === '1' ? { ...json, trace } : json, cors);

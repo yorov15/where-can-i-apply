@@ -1,6 +1,6 @@
 """Chromium task 0011 reproduction with local, synthetic versioned files."""
 import argparse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
@@ -8,12 +8,18 @@ import os
 
 from playwright.sync_api import expect, sync_playwright
 
+from local_server import LocalServer
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--before', required=True, type=Path, help='копия прежнего sw.js')
 parser.add_argument('--repro-only', action='store_true')
 args = parser.parse_args()
+ROOT = Path(__file__).resolve().parents[1]
 original = args.before.read_bytes()
-updated = (Path(__file__).resolve().parents[1] / 'sw.js').read_bytes()
+updated = (ROOT / 'sw.js').read_bytes()
+# Без этих файлов новый sw не устанавливается: офлайн-неделю он сохраняет сразу.
+WEEK = {'/offline-week.html': 'text/html; charset=utf-8', '/css/offline-week.css': 'text/css',
+        '/js/today/offline-week-view.js': 'application/javascript; charset=utf-8'}
 current = {'version': 1, 'worker': original, 'online': True}
 
 class Site(BaseHTTPRequestHandler):
@@ -48,6 +54,8 @@ navigator.serviceWorker.register('/sw.js');
             body = "document.getElementById('words').textContent = 'Справка сохранена';".encode()
         elif url.path == '/sw.js':
             kind, body = 'application/javascript; charset=utf-8', current['worker']
+        elif url.path in WEEK:
+            kind, body = WEEK[url.path], (ROOT / url.path[1:]).read_bytes()
         else:
             self.send_error(404)
             return
@@ -69,7 +77,7 @@ def ready(page):
 def cached(page, path):
     page.wait_for_function('(path) => caches.match(path).then(Boolean)', arg=path)
 
-with ThreadingHTTPServer(('127.0.0.1', 0), Site) as server:
+with LocalServer(('127.0.0.1', 0), Site) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_address[1]}'
     with sync_playwright() as p:
@@ -119,6 +127,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Site) as server:
         current['online'] = False
         for route in ('/', '/?login=ok'):
             page.goto(base + route)
+            if route == '/':
+                expect(page).to_have_title('Неделя без сети — Nerio')
+                continue
             expect(page.get_by_role('heading', name='Не удалось открыть Nerio')).to_be_visible()
             assert page.get_by_role('link', name='Попробовать снова').get_attribute('href') == '/'
             assert page.locator('script').count() == 0

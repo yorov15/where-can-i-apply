@@ -1,7 +1,7 @@
 import { localDay } from '../lib/dates.js';
 import { SCORE_LIMITS } from '../lib/limits.js';
 import { normalizeSchoolWeek } from './school-week.js';
-import { emptyProfile } from '../profile/profile.js';
+import { cleanProfile } from '../profile/profile.js';
 import { weekKey } from '../exams/study-plan.js';
 import { isGoalStatus, isSent, statusOf } from '../lib/goal-status.js';
 import { ROUTE_STATE_KEY, MAX_GOALS, MAX_DISMISSED, MAX_BALANCE_HIDDEN, STUDY_HOURS, portableStep, isStepDone, safeKey, day,
@@ -168,13 +168,7 @@ export function profileFromFile(text) {
   try {
     const saved = JSON.parse(text)?.profile;
     if (!object(saved)) return null;
-    const next = emptyProfile();
-    for (const key of Object.keys(next)) {
-      const value = saved[key];
-      if (value == null || Array.isArray(value) !== Array.isArray(next[key])) continue;
-      next[key] = Array.isArray(value) ? value.filter(Boolean) : value;
-    }
-    return next;
+    return cleanProfile(saved);
   } catch { return null; }
 }
 export function setExamPlan(state, code, { date, format, bufferDays }) {
