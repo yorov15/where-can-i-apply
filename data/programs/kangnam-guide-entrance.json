@@ -70,15 +70,24 @@
           "contentHash": "sha256:28e2d122cd9a06c2780c67f658f9a89240d4b7c0965d989b1faf02998c55dafa"
         }
       }
+    },
+    {
+      "ru": "Подай анкету и оплати взнос до 6 января 2027, 19:00 по Корее. Документы должны поступить в вуз отдельно не позднее 8 января.",
+      "kind": "steps",
+      "field": null,
+      "evidence": "2026.12.28.(월) ~ 2027.01.08.(금) • 우편/방문 제출"
     }
   ],
   "deadline": {
     "opens": "2026-12-28",
     "closes": "2027-01-06",
     "recurring": null,
-    "confidence": "confirmed"
+    "confidence": "confirmed",
+    "closesAt": "2027-01-06T19:00:00+09:00",
+    "closesEvidence": "2026.12.28.(월) 09:00 ~ 2027.01.06.(수) 19:00",
+    "closesSource": "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=notice&file_seq=4298"
   },
-  "applyUrl": "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=paper&file_seq=4307",
+  "applyUrl": "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=notice&file_seq=4298",
   "coversInstitutions": {
     "kind": "list",
     "approxCount": 1,
@@ -97,15 +106,19 @@
       {
         "url": "https://english.moe.go.kr/sub/infoRenewal.do?m=0703&page=0703&s=english",
         "contentHash": "sha256:0e17f16886d9b59a90e3ee0e844aca4887674981691f7d27161607c51d7c98cb"
+      },
+      {
+        "url": "https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=notice&file_seq=4298",
+        "contentHash": "sha256:696acc7a753c40311a04232bc8b498729c6a87f44237f6ad2408c5350bfb6b6f"
       }
     ],
-    "lastVerified": "2026-12-22",
+    "lastVerified": "2026-12-23",
     "humanChecked": false
   },
   "leftEmpty": {
-    "schoolCountry": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968",
-    "age": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968",
-    "gpa": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968",
-    "language": "sha256:27063fad640af3f896e3a7603b4ed2d48c1fd8e3188a456e64842d270c3e6968"
+    "schoolCountry": "sha256:4c5341219ca7851700df7cacc4d077a42b12761f8ab9a5fd7d71238aec3ba312",
+    "age": "sha256:4c5341219ca7851700df7cacc4d077a42b12761f8ab9a5fd7d71238aec3ba312",
+    "gpa": "sha256:4c5341219ca7851700df7cacc4d077a42b12761f8ab9a5fd7d71238aec3ba312",
+    "language": "sha256:4c5341219ca7851700df7cacc4d077a42b12761f8ab9a5fd7d71238aec3ba312"
   }
 }
