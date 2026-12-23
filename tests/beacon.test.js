@@ -58,6 +58,9 @@ test('шаг доходит и до второго счётчика, даже к
 test('включённый счётчик разрешён в CSP и назван в privacy.html', () => {
   if (!COUNTERSCALE_URL) return;
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-  assert.ok(read('index.html').match(/connect-src ([^;"]+)/)[1].split(' ').includes(new URL(COUNTERSCALE_URL).origin));
-  assert.match(read('privacy.html'), /Counterscale/);
+  // Счётчик на своём адресе: его разрешает 'self'.
+  assert.equal(new URL(COUNTERSCALE_URL).origin, 'https://nerio.study');
+  assert.ok(read('index.html').match(/connect-src ([^;"]+)/)[1].split(' ').includes("'self'"));
+  assert.match(read('privacy.html'), /своим счётчиком на Cloudflare/);
+  assert.doesNotMatch(read('privacy.html'), /Vercel Web Analytics/);
 });

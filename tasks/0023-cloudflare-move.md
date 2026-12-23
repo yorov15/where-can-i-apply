@@ -2,6 +2,50 @@
 
 В работе: Claude Sonnet 5.5, ветка `claude/cloudflare-move`, 02.12.2026.
 
+**Переезд сделан 23.12.2026.** `nerio.study` отдаёт Cloudflare: зона активна, у двух записей A включён прокси, маршрут
+`nerio.study/*` ведёт в воркер `nerio`. Вход, планы и ИИ работают на Vercel. Проверено на живом адресе: 1142 страницы
+sitemap по 200, адреса почты на 38 страницах целы, вход уводит в Google, запись без входа 401, `/stat/` отвечает.
+- Выкладывать в оба места: `swarm/dot/ship.sh` (main и Vercel), потом `swarm/dot/ship-cf.sh` (Cloudflare).
+- Откат: в Cloudflare, DNS выключить прокси («DNS only») у обеих записей A. `www` не трогать, его перенаправляет Vercel.
+- Осталось: сохранение плана с настоящим входом на новом хостинге; DNSSEC в Cloudflare и DS в Spaceship не раньше
+  16:30 24.12.2026; `OWNER_EMAIL` для `/stat/` с согласия Мурода.
+
+Ниже история.
+
+**Состояние на 23.12.2026** (Claude Opus 5.6, ветка `cf/pages`). Мурод просит закончить переезд. Порядок ниже по тексту
+(«Порядок переключения») устарел: адрес сайта уже `nerio.study`, меняется только хостинг, новых секретов не нужно.
+- Страницы и `/stat/` на Cloudflare. `/api/auth` и `/api/account` воркер передаёт функциям на Vercel (`passToVercel`):
+  имя файла с планом считается из `SESSION_SECRET`, новый секрет потерял бы копии людей. ИИ браузер зовёт напрямую.
+  `ACCOUNT_BASE_URL` на Vercel не задавать: сломает вход.
+- Свой счётчик: `cloudflare/counter.js` (Durable Object с SQLite), клиент `js/lib/beacon.js`. Цифры на `/stat/` видит
+  только вошедший с почтой из секрета `OWNER_EMAIL` (секрет ещё не задан).
+- Пробная копия на workers.dev проверена 23.12: 1133 адреса sitemap отвечают 200, 10 служебных путей 404, вход уводит
+  в Google с возвратом на `nerio.study`, запись без входа 401. Полный вход проверяется только на своём домене.
+- **Сделано 23.12.2026, ветка `cf/switch`.** Зона nerio.study заведена в Cloudflare (Free), записи перенесены без прокси
+  и сверены. DNSSEC в Spaceship выключен около 15:00, у зоны `.study` DS уже нет. SSL Full (strict) и «Always Use HTTPS»
+  включены. Пробная копия: 1142 адреса 200, побайтно совпадает. Сайт пока на Vercel, серверы имён ещё Spaceship.
+- **Осталось по порядку** (этот список заменяет нижний):
+  1. Проверить через dns.google и cloudflare-dns.com: DS нет, у A `Status: 0`. Годится с 16:40 23.12.
+  2. Spaceship: серверы имён `anastasia.ns.cloudflare.com` и `sam.ns.cloudflare.com`. Старые записи там не удалять.
+     В Cloudflare нажать «I updated my nameservers», дождаться Active и сертификата Active в Edge Certificates.
+  3. Email Address Obfuscation (Security, Settings) выключить: портит адреса комиссий на 38 страницах. Нужно «да» Мурода.
+  4. `wrangler deploy` из `cf/switch` (маршрут `nerio.study/*`). Проба: временная запись `cf-test` с прокси и маршрутом,
+     прогнать `probe.mjs` и `bytes.mjs` из `dev/cf-tools`, потом запись и маршрут убрать.
+  5. Включить прокси у двух записей A. Откат: выключить. `www` не трогать, его перенаправляет Vercel.
+  6. Проверить сайт с агентом GPTBot, нет ли `noindex`. Мурод входит через Google и меняет план.
+  7. Влить `cf/switch` в main (раньше нельзя, на Vercel нет `/stat`). Дальше выкладывать и `ship.sh`, и `ship-cf.sh`.
+  8. Не раньше суток после смены серверов имён: DNSSEC в Cloudflare и DS в Spaceship. `OWNER_EMAIL` для `/stat/` с согласия.
+- Прежний список, для истории:
+  1. Spaceship: выключить DNSSEC (DS-запись есть, TTL 3600) и ждать не меньше суток, пока DS не исчезнет из ответов
+     1.1.1.1 и 8.8.8.8. Сменить серверы имён раньше значит положить сайт.
+  2. Cloudflare: добавить зону `nerio.study` (Free). Записи «только DNS»: A `@` 216.198.79.1 и 64.29.17.1, CNAME `www`
+     369693b1611d90c8.vercel-dns-017.com. Они же для отката. Блокировку ИИ-роботов и управляемый robots.txt не включать.
+  3. Spaceship: серверы имён Cloudflare. Сайт всё ещё на Vercel. Потом включить DNSSEC уже в Cloudflare.
+  4. После слияния audit и design: в `js/lib/config.js` `COUNTERSCALE_URL = 'https://nerio.study/stat'`, убрать скрипт
+     `/_vercel/insights` из `js/app-entry.js`, поправить абзац о счётчике в `privacy.html` и `tests/beacon.test.js`.
+  5. Привязать `nerio.study` к воркеру `nerio`, сравнить `robots.txt` и страницу с GPTBot, один раз войти через Google.
+  6. Выкладывать в оба места: Vercel нужен для входа, планов и ИИ. При переадресации `nerio-app` исключить `/api/*`.
+
 **Состояние на 07.12.2026** (Claude Sonnet 5.5). **Домен повешен на Vercel, не на Cloudflare** (Мурод, «да»: был
 далеко от ноутбука, а на Cloudflare нужны его вход и секреты). Всё ниже про Cloudflare — запасной путь на потом.
 - `nerio.study` в проекте `where-can-i-apply`, в Spaceship две A-записи `@` (216.198.79.1 и 64.29.17.1).
