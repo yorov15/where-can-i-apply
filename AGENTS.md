@@ -33,7 +33,7 @@ Nerio — бесплатный сайт (https://nerio.study). Школьник 
 
 ## Как устроен код
 
-Сайт статический: модули JS без сборщика и фреймворка, строгая CSP. Сервер — функции Vercel в `api/` без зависимостей.
+Сайт статический: модули JS без фреймворка, строгая CSP. Собирает их только выкладка (`docs/decisions/0002`). Сервер — функции Vercel в `api/` без зависимостей.
 Данные собирает Python из `tools/`.
 
 | Папка | Что там |
@@ -129,7 +129,8 @@ python -m tools.build                # если трогал данные, ша�
 - GitHub Pages обновляется сам от `main`. Vercel сам не пересобирается: каталог `C:/Users/ORYX/dev/nerio-deploy`
   на нужном коммите, `vercel deploy --prod --yes --scope ym-2559`. Проект `where-can-i-apply`.
 - `nerio.study` с 23.12.2026 отдаёт Cloudflare, на Vercel остались вход, планы и ИИ. Выкладывать в оба места:
-  после Vercel из того же каталога `wrangler deploy` (`C:/Users/ORYX/swarm/dot/ship-cf.sh`). Подробности в `tasks/0023`.
+  `C:/Users/ORYX/swarm/dot/ship.sh`, потом `ship-cf.sh`: они собирают скрипты в `dev/nerio-stage`. Голые `vercel`
+  и `wrangler` из `nerio-deploy` вернут сайт без сборки. Подробности в `tasks/0023`.
 - `.vercelignore` лежит только в `nerio-deploy`, пути в нём от корня.
 - Изменил шаблон страницы программы — сдвинь `PROGRAM_PAGE_REVISED`. CI собирает с `NERIO_BUILD_DAY` из `generatedAt`.
 - После выкладки отправь новые и изменённые страницы:
