@@ -13,8 +13,8 @@
   "level": "bachelor",
   "coverage": {
     "tuition": true,
-    "living": true,
-    "travel": true,
+    "living": false,
+    "travel": false,
     "note": {
       "ru": "Стипендия на первый семестр зависит от TOPIK. Для специального трека отдельно предусмотрены ограниченная поддержка жилья и питания и компенсация перелёта при выполнении условий. Это не обещание полной оплаты всех расходов."
     }
@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "An applicant and both their parents should have non-Korean nationality."
+      "evidence": "An applicant and both their parents should have non-Korean nationality.",
+      "deny": [
+        "KR"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

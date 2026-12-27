@@ -1,6 +1,7 @@
 // Главная: что показать человеку на пустом адресе. Ничего не считается заново:
 // дни, дела и вердикты приходят из todayModel и evaluate. Здесь только выбор.
 // DOM — в home-view.js.
+import { daysBetween } from '../lib/format.js';
 import { statusOf, isSent } from '../lib/goal-status.js';
 import { deadlineSchedule, deadlineState } from '../lib/deadline.js';
 import { evaluate } from '../catalog/verdict.js';
@@ -110,7 +111,11 @@ export function homeChoose(profile, programs, today) {
     else if (/^[A-Z]{2}$/.test(entry.country)) { elsewhereRows.push(entry); elsewhereYes += 1; }
   }
   const latest = row => row.closes ?? '9999-12-31';
-  const shortlist = list => list.sort((a, b) => latest(a).localeCompare(latest(b))).slice(0, 3);
+  const comfortable = (list) => {
+    const ok = list.filter(row => !row.closes || daysBetween(today, row.closes) >= 14);
+    return ok.length ? ok : list;
+  };
+  const shortlist = list => comfortable(list).sort((a, b) => latest(a).localeCompare(latest(b))).slice(0, 3);
   const preferences = byCountry.size ? { countries: [...byCountry].map(([country, counts]) => ({ country, ...counts })),
     yes: [...byCountry.values()].reduce((sum, item) => sum + item.yes, 0),
     rows: shortlist(preferredRows), changes: preferredChanges, elsewhere: { yes: elsewhereYes, rows: shortlist(elsewhereRows) } } : null;

@@ -21,11 +21,11 @@
   },
   "eligibility": {
     "citizenship": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-10-01",
-      "note": "Гражданство вход не закрывает: вуз описывает общий порядок приёма иностранцев и не называет ни одной запрещённой страны. Есть лишь список стран с соглашениями об отмене легализации документов (Таджикистан в нём) и оговорка, что число стипендий зависит от страны, — но это не запрет на подачу. Смотрели страницы приёма, порядка подачи, стипендий и стоимости."
+      "allow": "*",
+      "deny": [
+        "RU"
+      ],
+      "evidence": "All international students coming to Russia for studies have to legalize their education documents"
     },
     "schoolCountry": {
       "noLimit": true,

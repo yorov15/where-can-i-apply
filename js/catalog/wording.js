@@ -73,7 +73,7 @@ export function programSideOnly(verdict) {
   const reasons = verdict.reasons ?? [];
   return verdict.status === 'check'
     && reasons.length > 0
-    && reasons.every((r) => PROGRAM_SIDE_STATES.has(r.code.split('.')[1]));
+    && reasons.every((r) => r.code !== 'language.not-measured' && PROGRAM_SIDE_STATES.has(r.code.split('.')[1]));
 }
 
 // Корзина, а не цвет: «программа не публикует порога» и «сдай экзамен»

@@ -42,6 +42,7 @@ const MOVED = {
   '/index.html': '/',
   '/countries/index.html': '/countries/',
   '/programs/index.html': '/programs/',
+  '/topics/index.html': '/topics/',
 };
 
 const asset = (env, url, path) => env.ASSETS.fetch(new Request(new URL(path, url)));

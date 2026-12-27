@@ -82,6 +82,7 @@ export function buildCombinedRoute({ contexts = [], profile, today, timing, trac
       && entry.members.every(member => member.advisory || member.options
         .filter(option => option.test === code).every(option => option.min == null || result.score >= option.min))))
       ?? entry.candidates.find(code => have.some(result => result.test === code))
+      ?? entry.candidates.find(code => code === 'IELTS')
       ?? entry.candidates.find(code => code === 'TOEFL_IBT_2026') ?? entry.candidates[0];
     const track = TRACK[choice] ?? (choice && tracks[choice] ? choice : entry.track);
     const targets = entry.members.flatMap(member => member.options.filter(option => option.test === choice));

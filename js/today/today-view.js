@@ -382,7 +382,7 @@ export function weekList(model, props) {
   const box = el('section', 'home-block');
   box.dataset.currentWeek = week.key;
   const head = el('div', 'home-block-head');
-  head.append(el('h3', null, 'Остальные дела недели'), el('span', 'route-detail', `сделано ${model.doneCount} из ${tasks.length}`));
+  head.append(el('h3', null, 'Остальные дела недели'), el('span', 'route-detail', `всего за неделю: сделано ${model.doneCount} из ${tasks.length}`));
   box.append(head);
   const left = tasks.filter(task => !task.done && task.taskId !== model.next?.taskId);
   const list = el('ul', 'week-rows');

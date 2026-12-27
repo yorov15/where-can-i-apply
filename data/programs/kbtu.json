@@ -18,11 +18,11 @@
   },
   "eligibility": {
     "citizenship": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-28",
-      "note": "гражданство для приёма не ограничивают: страница для иностранных абитуриентов; отдельно названы внутренние гранты для стран СНГ, в список входит Таджикистан"
+      "allow": "*",
+      "deny": [
+        "KZ"
+      ],
+      "evidence": "Foreign students from CIS and EAEU countries can enter without a visa, but upon arrival in Kazakhstan, they must obtain a Temporary Residence Permit (TRP)."
     },
     "schoolCountry": {
       "noLimit": true,

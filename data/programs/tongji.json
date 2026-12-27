@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Non-Chinese citizens who have graduated from high school(Only regular full-time high school graduates are accepted; online or equivalent qualification programs are not eligible.) or above and are in good health;"
+      "evidence": "Non-Chinese citizens who have graduated from high school(Only regular full-time high school graduates are accepted; online or equivalent qualification programs are not eligible.) or above and are in good health;",
+      "deny": [
+        "CN"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

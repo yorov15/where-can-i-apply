@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "International students wishing to study at Mingachevir State University must apply directly from their home countries via https://portal.edu.az/ . To do this, they must register on the platform and upload the necessary documents to the system."
+      "evidence": "International students wishing to study at Mingachevir State University must apply directly from their home countries via https://portal.edu.az/ . To do this, they must register on the platform and upload the necessary documents to the system.",
+      "deny": [
+        "AZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

@@ -85,7 +85,8 @@ class SeoTest(unittest.TestCase):
             folder=root/'programs'
             self.assertTrue((folder/'primer.html').exists());self.assertFalse((folder/'draft.html').exists())
             urls=[n.text for n in ET.parse(root/'sitemap.xml').getroot().findall('{*}url/{*}loc')]
-            self.assertIn(ORIGIN+'/programs/primer.html',urls);self.assertEqual(len(urls),12)
+            self.assertIn(ORIGIN+'/programs/primer.html',urls);self.assertEqual(len(urls),13)
+            self.assertIn(ORIGIN+'/topics/',urls)
             self.assertIn(ORIGIN+'/topics/gosudarstvennye-stipendii.html',urls);self.assertIn(ORIGIN+'/countries/',urls)
             self.assertNotIn('#',''.join(urls))
             (folder/'personal.html').write_text('not generated',encoding='utf-8')

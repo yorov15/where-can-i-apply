@@ -457,7 +457,7 @@ def main() -> int:
                   f"при пределе {MAX_CONDITIONS_WIRE_BYTES} — разбери карточку.")
             return 1
         written.add(f"{program['id']}.json")
-        (conditions_dir / f"{program['id']}.json").write_text(chunk, encoding="utf-8")
+        (conditions_dir / f"{program['id']}.json").write_text(chunk, encoding="utf-8", newline="\n")
 
     # Снятая программа не должна оставлять свой файл: он бы остался в git и
     # мог быть отдан по прямой ссылке уже после того, как карточку убрали.
@@ -482,14 +482,20 @@ def main() -> int:
     if write_interview(root, publishable(programs)):
         return 1
 
-    (root / "data" / "index.json").write_text(text, encoding="utf-8")
-    (root / "data" / "details.json").write_text(extra, encoding="utf-8")
+    (root / "data" / "index.json").write_text(text, encoding="utf-8", newline="\n")
+    (root / "data" / "details.json").write_text(extra, encoding="utf-8", newline="\n")
+    materials_dir = root / "data" / "materials"
+    material_ids = sorted(path.stem for path in materials_dir.glob("*.json")) if materials_dir.exists() else []
+    (root / "data" / "materials-index.json").write_text(
+        json.dumps(material_ids, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8", newline="\n",
+    )
 
     # Лента изменений собирается из журнала, который пишет review.
     log_path = root / "data" / "changelog.json"
     log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
     names = {p["id"]: (p.get("name") or {}).get("ru") or p["id"] for p in programs}
-    (root / "feed.xml").write_text(feed_xml(log, names), encoding="utf-8")
+    (root / "feed.xml").write_text(feed_xml(log, names), encoding="utf-8", newline="\n")
     # Those same approved records also have ordinary URLs visible without JS.
     from tools.seo import write_public_pages
     write_public_pages(root, publishable(programs))

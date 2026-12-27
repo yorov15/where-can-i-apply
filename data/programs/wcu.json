@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Admission of foreign citizens to the Western Caspian University is carried out by registering on the website portal.edu.az and submitting an application for the appropriate specialty."
+      "evidence": "Admission of foreign citizens to the Western Caspian University is carried out by registering on the website portal.edu.az and submitting an application for the appropriate specialty.",
+      "deny": [
+        "AZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

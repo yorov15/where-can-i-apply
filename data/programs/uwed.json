@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "we welcome international students from all over the world to pursue their academic goals"
+      "evidence": "we welcome international students from all over the world to pursue their academic goals",
+      "deny": [
+        "UZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

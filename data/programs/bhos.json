@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "International applicants must complete the following steps:"
+      "evidence": "International applicants must complete the following steps:",
+      "deny": [
+        "AZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

@@ -18,11 +18,11 @@
   },
   "eligibility": {
     "citizenship": {
-      "noLimit": true,
-      "evidence": null,
-      "checkedBy": "assistant",
-      "checkedAt": "2026-09-28",
-      "note": "гражданство не ограничивают: страница адресована иностранным абитуриентам, отдельного условия по стране гражданства на ней нет"
+      "allow": "*",
+      "deny": [
+        "KZ"
+      ],
+      "evidence": "International applicants go through three-step process: Step 1 Online Enrollment Application"
     },
     "schoolCountry": {
       "noLimit": true,

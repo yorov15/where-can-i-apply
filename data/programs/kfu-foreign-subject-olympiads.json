@@ -18,7 +18,10 @@
   },
   "eligibility": {
     "citizenship": {
-      "notMeasured": true,
+      "allow": "*",
+      "deny": [
+        "RU"
+      ],
       "evidence": "10th-11th grade school students from foreign countries"
     },
     "schoolCountry": null,

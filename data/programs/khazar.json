@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Nationals of all countries can apply to Khazar's undergraduate programs."
+      "evidence": "Nationals of all countries can apply to Khazar's undergraduate programs.",
+      "deny": [
+        "AZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

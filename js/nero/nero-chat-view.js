@@ -69,6 +69,12 @@ async function send(context) {
   redraw();
 }
 
+const STARTERS = [
+  'Что мне делать на этой неделе?',
+  'Какие документы собрать заранее?',
+  'Подходит ли мой аттестат 11 лет?',
+];
+
 // context() → { screen, programId, goalIds, week, today }: что знает экран в момент отправки.
 export function neroChat({ context }) {
   const box = el('div');
@@ -87,6 +93,9 @@ export function neroChat({ context }) {
   list.setAttribute('aria-label', 'Разговор с Nero');
   const off = el('p', 'route-detail', CHAT_ERRORS.off);
   const form = el('div');
+  const starters = el('div', 'chips');
+  starters.setAttribute('role', 'group');
+  starters.setAttribute('aria-label', 'Примеры вопросов');
   const note = el('p', 'explain-note', CHAT_SENDS);
   const label = el('label', null, 'Твой вопрос о плане, сроках или программе');
   label.htmlFor = id;
@@ -95,6 +104,18 @@ export function neroChat({ context }) {
   input.rows = 3;
   input.maxLength = QUESTION_MAX;
   input.value = state.draft;
+  for (const text of STARTERS) {
+    const chip = el('button', 'chip', text);
+    chip.type = 'button';
+    chip.addEventListener('click', () => {
+      state.draft = text;
+      state.error = '';
+      input.value = text;
+      paintCount();
+      input.focus();
+    });
+    starters.append(chip);
+  }
   const count = el('p', 'fineprint');
   count.id = `${id}-count`;
   note.id = `${id}-privacy`;
@@ -105,7 +126,7 @@ export function neroChat({ context }) {
   row.append(button);
   const status = el('p', 'route-detail');
   status.setAttribute('role', 'status');
-  form.append(label, input, count, row, status, note);
+  form.append(starters, label, input, count, row, status, note);
   box.append(list, off, form);
 
   // Счётчик нужен, только когда место заканчивается.
@@ -130,8 +151,9 @@ ${pair.a}`);
       list.hidden = !pairs.length;
       off.hidden = state.available !== false;
       form.hidden = state.available === false;
-      // Что уходит на сервер — видно до первого вопроса.
+      // Что уходит на сервер и примеры вопросов — видны до первого сообщения.
       note.hidden = pairs.length > 0;
+      starters.hidden = pairs.length > 0;
       if (input.value !== state.draft) input.value = state.draft;
       paintCount();
       const left = CHAT_PER_DAY - usage(context().today);

@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "KIUT accepts foreign citizens who have an education document issued by a foreign educational organization."
+      "evidence": "KIUT accepts foreign citizens who have an education document issued by a foreign educational organization.",
+      "deny": [
+        "UZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

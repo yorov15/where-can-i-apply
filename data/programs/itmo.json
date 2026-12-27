@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Foreign citizens can enroll into tuition-free and fee-based places at ITMO University based on their results of the Unified State Exam or ITMO University's own entrance examinations."
+      "evidence": "Foreign citizens can enroll into tuition-free and fee-based places at ITMO University based on their results of the Unified State Exam or ITMO University's own entrance examinations.",
+      "deny": [
+        "RU"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

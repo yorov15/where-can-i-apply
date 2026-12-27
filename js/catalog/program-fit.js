@@ -1,6 +1,7 @@
 // Представление уже посчитанных правил. Не меняем допуск и не заполняем
 // неизвестные требования предположениями.
 import { countryName } from '../lib/countries.js';
+import { SCALES, toPercent } from '../lib/scales.js';
 import { bucketOf, testName } from './wording.js';
 
 function scoreMatch(rule, scores, label, withParts = false) {
@@ -33,8 +34,16 @@ export function matchedRules(program, profile, passed) {
         || (rule.maxRelative === 'applicationYear' && program.deadline?.confidence === 'confirmed'))
         && (rule.maxRelative !== 'applicationYear' || program.deadline?.confidence === 'confirmed')
         ? `Год выпуска ${profile.graduationYear} подходит по условиям программы.` : null,
-      gpa: () => !rule.advisory && Number.isFinite(rule.min) && rule.scale === profile.gpa?.scale
-        ? `Средний балл: у тебя ${profile.gpa.value}. Нужно от ${rule.min} по той же шкале.` : null,
+      age: () => profile.birthDate && (Number.isFinite(rule.min) || Number.isFinite(rule.max) || Number.isFinite(rule.maxExclusive))
+        ? 'Возраст: подходит по условиям программы.' : null,
+      gpa: () => {
+        if (rule.advisory || !Number.isFinite(rule.min) || !Number.isFinite(profile.gpa?.value)) return null;
+        if (rule.scale === profile.gpa.scale) return `Средний балл: у тебя ${profile.gpa.value}. Нужно от ${rule.min} по той же шкале.`;
+        if (!Object.hasOwn(SCALES, profile.gpa.scale) || !Object.hasOwn(SCALES, rule.scale)) return null;
+        const mine = toPercent(profile.gpa.value, profile.gpa.scale);
+        const need = toPercent(rule.min, rule.scale);
+        return `Средний балл: у тебя ${profile.gpa.value} (≈${Math.round(mine)}%). Нужно от ${rule.min}${rule.scale === 'PERCENT' ? '%' : ` (≈${Math.round(need)}%)`}.`;
+      },
       language: () => scoreMatch(rule, profile.languageTests, 'Язык', true),
       exam: () => scoreMatch(rule, profile.exams, 'Экзамен'),
     }[field]?.();

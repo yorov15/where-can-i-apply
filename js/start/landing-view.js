@@ -13,7 +13,7 @@ import { splitHeadline } from '../catalog/render.js';
 // у первых пройдёт срок — встанут следующие.
 const DEMO_PROFILE = { citizenship: 'TJ', schoolCountry: 'TJ', schoolYears: 11, graduationYear: 2027, birthDate: '2009-03-01',
   gpa: { value: 4.7, scale: 'TJ_5' }, languageTests: [{ test: 'IELTS', score: 6.5 }], exams: [{ test: 'SAT', score: 1400 }], priorityCountries: [], priorityMajors: [] };
-const DEMO_IDS = ['harvard-college', 'eth-zurich', 'toronto', 'hkust', 'tsinghua-university', 'hku', 'polimi'];
+const DEMO_IDS = ['harvard-college', 'stipendium-hungaricum', 'toronto', 'hkust', 'tsinghua-university', 'hku', 'polimi'];
 
 export function demoRows(programs, today) {
   return DEMO_IDS.map((id) => programs.find((program) => program.id === id))

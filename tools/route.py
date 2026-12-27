@@ -229,6 +229,6 @@ def write_route(root: Path = ROOT, programs: list[dict] | None = None, today: st
         return 1
     path = root / "data" / "route.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
     print(f"Маршрут: {len(route['prepared'])} программ, {len(route['tracks'])} треков, {size} байт")
     return 0

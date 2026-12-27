@@ -189,8 +189,10 @@ export function planStepTitle(step) {
   }
   const first = shown.match(/^[А-ЯЁ][а-яё]+(?=[ ,:]|$)/u)?.[0];
   if (first && Object.hasOwn(ACTION_VERBS, first)) {
-    const verb = step.kind === 'test' && first === 'Подготовить' ? 'Подготовься к' : ACTION_VERBS[first];
-    return verb + shown.slice(first.length);
+    const rest = shown.slice(first.length);
+    const isExamName = /^\s+(?:IELTS|TOEFL|SAT|ACT|Duolingo|PTE|HSK|JLPT|TOPIK|TestDaF|DSH|Goethe|DELF|DALF|CSCA|NUET|EJU|GRE|GMAT|[A-Z]{2,})(?=[\s,:—(]|$)/u.test(rest);
+    const verb = step.kind === 'test' && first === 'Подготовить' && isExamName ? 'Подготовься к' : ACTION_VERBS[first];
+    return verb + rest;
   }
   if (step?.kind === 'document' && shown && !/^(?:Открой|Проверь|Подготовь|Сверь|Возьми|Подай|Напиши|Запроси|Заполни|Загрузи|Приложи|Попроси)\s/u.test(shown)) {
     return splitTitle(`Проверь: ${shown}`).short;

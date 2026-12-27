@@ -18,7 +18,10 @@
   },
   "eligibility": {
     "citizenship": {
-      "notMeasured": true,
+      "allow": "*",
+      "deny": [
+        "RU"
+      ],
       "evidence": "для иностранных граждан, проводимом Президентской Академией (2027/28 учебный год)"
     },
     "schoolCountry": null,

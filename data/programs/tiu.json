@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "TIU welcomes students from all over the world"
+      "evidence": "TIU welcomes students from all over the world",
+      "deny": [
+        "UZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

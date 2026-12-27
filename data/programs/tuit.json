@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Reception of foreign citizens"
+      "evidence": "Reception of foreign citizens",
+      "deny": [
+        "UZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

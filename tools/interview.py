@@ -162,6 +162,6 @@ def write_interview(root: Path, programs: list[dict]) -> int:
     if size > MAX_INTERVIEW_WIRE_BYTES:
         print(f"Собеседования выросли до {size} байт по проводу при пределе {MAX_INTERVIEW_WIRE_BYTES}.")
         return 1
-    (root / "data" / "interview.json").write_text(text, encoding="utf-8")
+    (root / "data" / "interview.json").write_text(text, encoding="utf-8", newline="\n")
     print(f"Собеседование: {len(data['programs'])} программ, {size} байт по проводу")
     return 0

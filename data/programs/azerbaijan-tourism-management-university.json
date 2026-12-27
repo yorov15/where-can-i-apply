@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "The process of admission of foreign citizens to the Azerbaijan University of Tourism and Management is carried out centrally through the Ministry of Education of the Republic of Azerbaijan on the website https://portal.edu.az/ ."
+      "evidence": "The process of admission of foreign citizens to the Azerbaijan University of Tourism and Management is carried out centrally through the Ministry of Education of the Republic of Azerbaijan on the website https://portal.edu.az/ .",
+      "deny": [
+        "AZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

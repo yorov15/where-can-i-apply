@@ -7,7 +7,7 @@ import { summaryLines, reasonGroups, reasonLine } from './summary.js';
 import { cardModel, extraFor } from './card-model.js';
 import { bucketOf } from './wording.js';
 import { agenda } from './agenda.js';
-import { timeLeft, formatDue, dateTile, plural } from '../lib/format.js';
+import { timeLeft, formatDue, dateTile, plural, daysBetween } from '../lib/format.js';
 import { safeHttpUrl } from '../lib/url.js';
 import { isStale, STALE_DAYS } from '../lib/dates.js';
 import { acceptsDuolingo, hasStudyLivingAid } from './filter.js';
@@ -31,14 +31,28 @@ const GROUPS = [
   ['no', 'Сейчас нельзя'],
 ];
 
-// Порядок выдачи: сначала открытые программы, куда подать можно, и
-// внутри — по близости срока. Вынесено из renderResults, чтобы порядок
-// проверялся тестом, а не глазами.
-//
-// Закрытый приём уезжает вниз, но не краснеет: опоздать и не пройти по
-// возрасту — разные вещи с разными действиями. Программы без даты идут
-// после тех, у кого срок известен: торопить нечем.
-export function sortRows(rows) {
+// Порядок выдачи: сначала открытые программы, куда подать можно.
+// Внутри корзины с реальными данными карточки с финансированием и
+// проверенными правилами идут выше платных и «всё без ограничений» (5+ noLimit),
+// а сроки меньше 14 дней не выпрыгивают выше реалистичных окон.
+const coverageRank = (program) => (
+  program?.coverage?.tuition === true && program?.coverage?.living === true ? 0
+    : program?.coverage?.tuition === true ? 1 : 2
+);
+
+const holisticRank = (row) => (
+  bucketOf(row.verdict) === 'yes' && (row.verdict?.attested?.length ?? 0) >= 5 ? 1 : 0
+);
+
+const deadlineRealism = (row, today) => {
+  if (!today) return 0;
+  const closes = deadlineDay(row.program?.deadline);
+  if (!closes) return 2;
+  const days = daysBetween(today, closes);
+  return days >= 0 && days < 14 ? 1 : 0;
+};
+
+export function sortRows(rows, today = null) {
   return rows.sort((a, b) => {
     const closed = (a.deadline === 'closed') - (b.deadline === 'closed');
     if (closed !== 0) return closed;
@@ -46,12 +60,23 @@ export function sortRows(rows) {
     const verdict = ORDER[bucketOf(a.verdict)] - ORDER[bucketOf(b.verdict)];
     if (verdict !== 0) return verdict;
 
+    if (a.deadline !== 'closed') {
+      const funded = coverageRank(a.program) - coverageRank(b.program);
+      if (funded !== 0) return funded;
+
+      const holistic = holisticRank(a) - holisticRank(b);
+      if (holistic !== 0) return holistic;
+
+      const realism = deadlineRealism(a, today) - deadlineRealism(b, today);
+      if (realism !== 0) return realism;
+    }
+
     return compareDeadlines(a.program.deadline, b.program.deadline);
   });
 }
 
-export function groupRows(rows) {
-  sortRows(rows);
+export function groupRows(rows, today = null) {
+  sortRows(rows, today);
   return GROUPS
     .map(([status, title]) => ({ status, title, rows: rows.filter((row) => bucketOf(row.verdict) === status) }))
     .filter((group) => group.rows.length);
@@ -320,7 +345,7 @@ export function renderResults(nodes, profile, programs, today, details) {
   const sorted = hasPriorities(priorities);
   const set = [];
   let order = 0;
-  for (const group of skipCards ? [] : groupRows(rows)) {
+  for (const group of skipCards ? [] : groupRows(rows, today)) {
     const section = el('section', `group ${group.status}`);
     const title = el('h2', 'group-title', `${group.title} (${group.rows.length})`);
     title.dataset.base = group.title;
@@ -434,10 +459,13 @@ function card(row, today, details, plan, guest = false, order = 0, groupTitle = 
   box.dataset.orig = row.program.name?.orig ?? '';
   box.dataset.country = row.program.hostCountry ?? '';
   box.dataset.kind = row.program.kind ?? '';
+  box.dataset.majors = (row.program.majors ?? []).join(' ');
   box.dataset.bucket = guest ? 'all' : model.bucket;
   box.dataset.duolingo = acceptsDuolingo(row.program) ? '1' : '0';
   box.dataset.feeFree = row.program.feeFree === true ? '1' : '0';
   box.dataset.studyLivingAid = hasStudyLivingAid(row.program) ? '1' : '0';
+  box.dataset.tuitionFree = row.program.coverage?.tuition === true ? '1' : '0';
+  box.dataset.langNoLimit = row.program.eligibility?.language?.noLimit === true ? '1' : '0';
   // Срок — для фильтра «идёт / скоро» и порядка «сначала ближайший».
   const term = deadlineWindow(row.program.deadline, today);
   box.dataset.open = term.open ? '1' : '0';

@@ -52,9 +52,26 @@ export function normalizeMaterials(value) {
 
 const fetchFile = path => fetch(path, { cache: 'no-cache' });
 const known = new Map();
+let indexPromise = null;
+
+function loadIndex() {
+  indexPromise ??= fetchFile('data/materials-index.json')
+    .then(res => (res.ok ? res.json() : null))
+    .then(list => (Array.isArray(list) ? new Set(list.filter(id)) : null))
+    .catch(() => null);
+  return indexPromise;
+}
 
 async function loadOne(goalId, get) {
   if (known.has(goalId)) return known.get(goalId);
+  if (get === fetchFile) {
+    const available = await loadIndex();
+    if (available && !available.has(goalId)) {
+      const missing = { status: 'missing', file: null };
+      known.set(goalId, missing);
+      return missing;
+    }
+  }
   let result;
   try {
     const res = await get(`data/materials/${goalId}.json`);
@@ -79,4 +96,4 @@ export async function loadMaterials(goalIds, get = fetchFile) {
   return new Map(ids.map((goalId, i) => [goalId, results[i]]));
 }
 
-export const forgetMaterials = () => known.clear();
+export const forgetMaterials = () => { known.clear(); indexPromise = null; };

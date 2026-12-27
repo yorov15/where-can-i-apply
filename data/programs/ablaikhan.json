@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Foreign Citizens and Stateless Persons Admitted on the Basis of General Secondary Education for the 2026-2027 Academic Year"
+      "evidence": "Foreign Citizens and Stateless Persons Admitted on the Basis of General Secondary Education for the 2026-2027 Academic Year",
+      "deny": [
+        "KZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

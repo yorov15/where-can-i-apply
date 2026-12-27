@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "International applicants can apply for a state-funded place under the Russian Government quota at HSE if they:"
+      "evidence": "International applicants can apply for a state-funded place under the Russian Government quota at HSE if they:",
+      "deny": [
+        "RU"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

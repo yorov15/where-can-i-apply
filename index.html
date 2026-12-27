@@ -349,7 +349,7 @@
       <p class="land-who"><b>Пример анкеты</b> Таджикистан, 11 классов, средний балл 4,7, IELTS 6.5, SAT 1400. Отбор проводит сам вуз.</p>
       <ul>
         <li><a href="#program/harvard-college"><b>Гарвардский колледж</b><span>США</span></a></li>
-        <li><a href="#program/eth-zurich"><b>ETH Zurich</b><span>Швейцария</span></a></li>
+        <li><a href="#program/stipendium-hungaricum"><b>Stipendium Hungaricum</b><span>Венгрия</span></a></li>
         <li><a href="#program/toronto"><b>University of Toronto</b><span>Канада</span></a></li>
       </ul>
     </div>
@@ -425,6 +425,12 @@
           <option value="KZ">Казахстан</option>
           <option value="TM">Туркменистан</option>
           <option value="RU">Россия</option>
+          <option value="BY">Беларусь</option>
+          <option value="UA">Украина</option>
+          <option value="AZ">Азербайджан</option>
+          <option value="AM">Армения</option>
+          <option value="GE">Грузия</option>
+          <option value="MD">Молдова</option>
           <option value="US">США</option>
         </select>
       </label>
@@ -438,6 +444,12 @@
           <option value="KZ">Казахстан</option>
           <option value="TM">Туркменистан</option>
           <option value="RU">Россия</option>
+          <option value="BY">Беларусь</option>
+          <option value="UA">Украина</option>
+          <option value="AZ">Азербайджан</option>
+          <option value="AM">Армения</option>
+          <option value="GE">Грузия</option>
+          <option value="MD">Молдова</option>
         </select>
       </label>
 
@@ -578,7 +590,7 @@
     <header class="page-heading"><h2>Программы</h2></header>
     <div id="catalog-tools" class="catalog-tools">
       <label for="catalog-search" class="sr-only">Найти программу</label>
-      <input type="search" id="catalog-search" placeholder="Название или страна" autocomplete="off" enterkeyhint="search">
+      <input type="search" id="catalog-search" placeholder="Вуз, страна или специальность" autocomplete="off" enterkeyhint="search">
       <label for="catalog-country" class="sr-only">Страна</label>
       <select id="catalog-country"><option value="">Все страны</option></select>
       <details class="catalog-more fold">
@@ -594,6 +606,9 @@
         <label for="catalog-deadline">Срок подачи
           <select id="catalog-deadline" aria-describedby="catalog-deadline-note"><option value="">Любой</option><option value="open">Приём идёт сейчас</option><option value="soon">Закрывается за 30 дней</option></select>
           <small id="catalog-deadline-note">«Приём идёт» — только где программа назвала и начало, и конец приёма.</small>
+        </label>
+        <label for="catalog-major">Направление
+          <select id="catalog-major"><option value="">Все направления</option></select>
         </label>
         <label for="catalog-kind">Тип программы
           <select id="catalog-kind"><option value="">Все типы</option></select>

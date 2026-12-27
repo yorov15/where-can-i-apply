@@ -507,6 +507,27 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
         title: `Наметь подготовку к своему набору: ${shortGoal(goal) || goal.id}`, kind: 'action',
         checkpointKind: 'prepare-cycle', minutes: 20, done: false, programIds: [goal.id], url,
         hint: `Твой выпуск в ${goal.prepOnly.year} году. Выпиши экзамены и справки, которые могут понадобиться, и выбери один шаг подготовки без оплаты. Срок своей подачи сверь, когда объявят твой набор.` }, old);
+      // Если программа требует экзамен, которого ещё нет в анкете, даём
+      // бесплатную пробу без срока подачи — чтобы 9–10 класс не видел пустую заглушку.
+      const haveTests = new Set([...(profile?.languageTests ?? []), ...(profile?.exams ?? [])]
+        .filter(entry => Number.isFinite(entry?.score)).map(entry => entry.test));
+      for (const field of ['language', 'exam']) {
+        const rule = goal.program?.eligibility?.[field];
+        if (!rule?.anyOf?.length || rule.optional) continue;
+        if (rule.anyOf.some(opt => haveTests.has(opt.test))) continue;
+        const pick = rule.anyOf.find(opt => opt.test === 'IELTS')
+          ?? rule.anyOf.find(opt => opt.test === 'TOEFL_IBT_2026')
+          ?? rule.anyOf[0];
+        const lib = pick && examCourse({ target: { test: pick.test } });
+        if (!lib?.checkpoint) continue;
+        const name = shortGoal(goal) || goal.id;
+        addTask(current, { taskId: `plan:${current.key}:prepare-exam:${goal.id}:${pick.test}:${goal.prepOnly.year}`,
+          title: `${lib.checkpoint.title}: ${name}`, kind: 'mock',
+          checkpointKind: 'prepare-cycle', minutes: Math.min(30, lib.checkpoint.minutes ?? 25),
+          done: false, programIds: [goal.id], url: safeHttpUrl(lib.checkpoint.source?.url) ?? url,
+          hint: `Выпуск в ${goal.prepOnly.year} году: начни с бесплатной пробы, чтобы увидеть стартовый уровень. На платный экзамен записываться рано.` }, old);
+        break;
+      }
       continue;
     }
     if (goal.blocked) {
@@ -825,17 +846,19 @@ export function buildPersonalPlan({ profile, route = { goals: [], steps: [] }, r
       const limit = closes ?? current.end;
       const history = Object.values(routeState.weekPlan).flat();
       let from = 0, previous = null, complete = true;
+      const goalTag = goals.length > 1 && goalIds.length === 1 ? shortGoal(byId.get(goalIds[0])) : '';
       for (const stage of stages) {
         const final = stage.id === 'final';
         const suffix = `:${stage.id === 'choose' ? 'start' : `essay-${stage.id}`}:${step.id}`;
         if ((!final || courseOnly) && history.some(task => task.done && task.taskId.endsWith(suffix))) continue;
         const saved = old.find(task => !task.done && task.day && (final && !courseOnly ? task.routeId === step.id : task.taskId.endsWith(suffix)));
+        const stageTitle = goalTag && !stage.title.includes(goalTag) ? `${stage.title}: ${goalTag}` : stage.title;
         let placed = false;
         for (let i = from; i < weeks.length && weeks[i].start <= limit; i++) {
           const week = weeks[i];
           if (saved && week !== current) break;
           const taskId = final && !courseOnly ? `week:${week.key}:${step.id}` : `plan:${week.key}${suffix}`;
-          if (!addTask(week, { taskId, title: stage.title, kind: 'action', checkpointKind: 'essay',
+          if (!addTask(week, { taskId, title: stageTitle, kind: 'action', checkpointKind: 'essay',
             minutes: stage.minutes, done: false, courseId, moduleId: stage.id, programIds: goalIds,
             plannedBy: pickEarlier(limit, week.end), priorityDate: closes, hint: stage.hint, url,
             ...(!courseOnly ? final ? { routeId: step.id } : { preparesRouteId: step.id } : {}),

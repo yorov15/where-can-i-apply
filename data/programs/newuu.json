@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "We welcome international students to our undergraduate and graduate programs at New Uzbekistan University (NewUU)."
+      "evidence": "We welcome international students to our undergraduate and graduate programs at New Uzbekistan University (NewUU).",
+      "deny": [
+        "UZ"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

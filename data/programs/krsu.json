@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "List of documents required for foreign citizens when entering training at KRSU"
+      "evidence": "List of documents required for foreign citizens when entering training at KRSU",
+      "deny": [
+        "KG"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

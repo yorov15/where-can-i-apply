@@ -19,7 +19,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "Foreign citizens may apply for fee-paying (contract) studies:"
+      "evidence": "Foreign citizens may apply for fee-paying (contract) studies:",
+      "deny": [
+        "RU"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

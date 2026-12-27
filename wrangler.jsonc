@@ -20,6 +20,6 @@
     "binding": "ASSETS",
     // Адреса с .html стоят в sitemap и canonical: не переписывать их.
     "html_handling": "none",
-    "run_worker_first": ["/api/*", "/stat/*", "/index.html", "/countries/index.html", "/programs/index.html"]
+    "run_worker_first": ["/api/*", "/stat/*", "/index.html", "/countries/index.html", "/programs/index.html", "/topics/index.html"]
   }
 }

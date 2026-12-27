@@ -22,7 +22,10 @@
   "eligibility": {
     "citizenship": {
       "allow": "*",
-      "evidence": "You can enroll: Under the quota of the Government of the Russian Federation; Through a scholarship, by winning the International Olympiad of the \"Global Universities\" Association; On a state-funded basis (free of charge as a compatriot with Russian roots) by passing entrance exams; On a paid basis by passing entrance exams."
+      "evidence": "You can enroll: Under the quota of the Government of the Russian Federation; Through a scholarship, by winning the International Olympiad of the \"Global Universities\" Association; On a state-funded basis (free of charge as a compatriot with Russian roots) by passing entrance exams; On a paid basis by passing entrance exams.",
+      "deny": [
+        "RU"
+      ]
     },
     "schoolCountry": {
       "noLimit": true,

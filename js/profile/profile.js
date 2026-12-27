@@ -71,8 +71,14 @@ export function missingFields(profile) {
   return out;
 }
 
-export const COUNTRY = { TJ: 'Таджикистан', UZ: 'Узбекистан', KG: 'Кыргызстан', KZ: 'Казахстан', TM: 'Туркменистан', RU: 'Россия', US: 'США' };
-export const COUNTRY_IN = { TJ: 'Таджикистане', UZ: 'Узбекистане', KG: 'Кыргызстане', KZ: 'Казахстане', TM: 'Туркменистане', RU: 'России', US: 'США' };
+export const COUNTRY = {
+  TJ: 'Таджикистан', UZ: 'Узбекистан', KG: 'Кыргызстан', KZ: 'Казахстан', TM: 'Туркменистан',
+  RU: 'Россия', BY: 'Беларусь', UA: 'Украина', AZ: 'Азербайджан', AM: 'Армения', GE: 'Грузия', MD: 'Молдова', US: 'США',
+};
+export const COUNTRY_IN = {
+  TJ: 'Таджикистане', UZ: 'Узбекистане', KG: 'Кыргызстане', KZ: 'Казахстане', TM: 'Туркменистане',
+  RU: 'России', BY: 'Беларуси', UA: 'Украине', AZ: 'Азербайджане', AM: 'Армении', GE: 'Грузии', MD: 'Молдове', US: 'США',
+};
 const TEST_SHORT = {
   IELTS: 'IELTS', TOEFL_IBT: 'TOEFL', TOEFL_IBT_2026: 'TOEFL', DUOLINGO: 'Duolingo',
   PTE: 'PTE', HSK: 'HSK', JLPT: 'JLPT', TOPIK: 'TOPIK', TESTDAF: 'TestDaF', DSH: 'DSH',

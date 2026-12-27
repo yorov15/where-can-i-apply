@@ -6,11 +6,12 @@
 // карточки и, как вся работа с DOM в проекте, тестами не покрыта.
 
 import { KINDS, KIND_FILTER } from '../lib/kinds.js';
+import { CHOSEN_MAJORS, majorLabel } from '../lib/majors.js';
 import { countryName } from '../lib/countries.js';
 import { plural } from '../lib/format.js';
 import { matchesFilter, byDeadline, PAGE, pageLimit, bucketCounts, DEADLINE_FILTER } from './filter.js';
 
-const state = { query: '', bucket: 'all', country: '', kind: '', duolingo: false, noFee: false, studyLivingAid: false, deadline: '', sort: '' };
+const state = { query: '', bucket: 'all', country: '', major: '', kind: '', duolingo: false, noFee: false, studyLivingAid: false, deadline: '', sort: '' };
 let ui = null;
 // Сколько карточек открыто в каждой группе (по классу группы). Хранится вне
 // перерисовки: renderResults пересобирает список на каждое нажатие в анкете.
@@ -23,12 +24,15 @@ const itemOf = (card) => ({
   title: card.dataset.title ?? '',
   orig: card.dataset.orig ?? '',
   country: card.dataset.country ?? '',
+  majors: card.dataset.majors ?? '',
   bucket: card.dataset.bucket ?? '',
   kind: card.dataset.kind ?? '',
   plan: card.dataset.plan === '1',
   duolingo: card.dataset.duolingo === '1',
   feeFree: card.dataset.feeFree === '1',
   studyLivingAid: card.dataset.studyLivingAid === '1',
+  tuitionFree: card.dataset.tuitionFree === '1',
+  langNoLimit: card.dataset.langNoLimit === '1',
   open: card.dataset.open === '1',
   soon: card.dataset.soon === '1',
   closes: card.dataset.closes ?? '',
@@ -86,6 +90,12 @@ function apply() {
   for (const option of ui.kind.options) {
     if (option.value) option.textContent = `${KIND_FILTER[option.value]} (${byKind.filter((item) => item.kind === option.value).length})`;
   }
+  if (ui.major) {
+    const byMajor = items.filter((item) => matchesFilter(item, { ...state, major: '' }));
+    for (const option of ui.major.options) {
+      if (option.value) option.textContent = `${majorLabel(option.value)} (${byMajor.filter((item) => item.majors.split(/\s+/).includes(option.value)).length})`;
+    }
+  }
   const byWindow = items.filter((item) => matchesFilter(item, { ...state, deadline: '' }));
   for (const option of ui.deadline.options) {
     if (option.value) option.textContent = `${DEADLINE_FILTER[option.value]} (${byWindow.filter((item) => item[option.value]).length})`;
@@ -93,7 +103,7 @@ function apply() {
 
   ui.chipsBox.hidden = ui.chips.filter((chip) => !chip.hidden).length < 2;
 
-  const searching = state.query.trim() !== '' || state.country !== '' || state.kind !== '' || state.duolingo || state.noFee || state.studyLivingAid || state.deadline !== '';
+  const searching = state.query.trim() !== '' || state.country !== '' || state.major !== '' || state.kind !== '' || state.duolingo || state.noFee || state.studyLivingAid || state.deadline !== '';
   const active = searching || state.bucket !== 'all';
 
   let shown = 0;
@@ -138,7 +148,7 @@ function apply() {
 
   ui.reset.hidden = !active && state.sort === '';
   // Сколько условий выбрано под «Фильтрами»: поиск и страна видны и так, их не считаем.
-  const chosen = [state.bucket !== 'all', state.kind, state.deadline, state.sort,
+  const chosen = [state.bucket !== 'all', state.major, state.kind, state.deadline, state.sort,
     state.duolingo, state.noFee, state.studyLivingAid].filter(Boolean).length;
   ui.summary.textContent = chosen ? `Фильтры · ${chosen}` : 'Фильтры';
   ui.status.textContent = !active ? '' : shown === 0 ? 'Ничего не нашлось. Попробуй убрать фильтр.' : `Показано ${shown} из ${cards.length}`;
@@ -149,6 +159,7 @@ export function resetFilter() {
   state.query = '';
   state.bucket = 'all';
   state.country = '';
+  state.major = '';
   state.kind = '';
   state.duolingo = false;
   state.noFee = false;
@@ -160,6 +171,7 @@ export function resetFilter() {
     ui.sort.value = '';
     ui.search.value = '';
     ui.country.value = '';
+    if (ui.major) ui.major.value = '';
     ui.kind.value = '';
     ui.duolingo.checked = false;
     ui.noFee.checked = false;
@@ -217,17 +229,36 @@ function fillKinds(programs) {
 
 // Вызывается после каждой перерисовки карточек: пересчёт идёт на каждое
 // нажатие в анкете, и без этого фильтр слетал бы вместе с карточками.
+function fillMajors(programs) {
+  if (!ui.major) return;
+  const counts = new Map();
+  for (const program of programs) {
+    for (const key of program.majors ?? []) {
+      if (key !== 'any') counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  ui.major.textContent = '';
+  ui.major.append(new Option('Все направления', ''));
+  for (const key of CHOSEN_MAJORS) {
+    if (!counts.has(key)) continue;
+    ui.major.append(new Option(`${majorLabel(key)} (${counts.get(key)})`, key));
+  }
+}
+
 export function refreshFilter(programs) {
   if (!ui) return;
   fillCountries(programs);
+  fillMajors(programs);
   fillKinds(programs);
   // Выбранное могло пропасть из данных (программу сняли). Оставить фильтр
   // по несуществующему значению нельзя: список стал бы пустым, а в списке
   // стояло бы «Все страны» — это выглядело как поломка фильтра.
   const has = (select, value) => [...select.options].some((option) => option.value === value);
   if (state.country && !has(ui.country, state.country)) state.country = '';
+  if (state.major && ui.major && !has(ui.major, state.major)) state.major = '';
   if (state.kind && !has(ui.kind, state.kind)) state.kind = '';
   ui.country.value = state.country;
+  if (ui.major) ui.major.value = state.major;
   ui.kind.value = state.kind;
   apply();
 }
@@ -240,6 +271,7 @@ export function setupCatalogFilter({ root, resultsNode }) {
     chipsBox: root.querySelector('.chips'),
     summary: root.querySelector('.catalog-more > summary'),
     country: root.querySelector('#catalog-country'),
+    major: root.querySelector('#catalog-major'),
     kind: root.querySelector('#catalog-kind'),
     duolingo: root.querySelector('#catalog-duolingo'),
     noFee: root.querySelector('#catalog-no-fee'),
@@ -252,6 +284,7 @@ export function setupCatalogFilter({ root, resultsNode }) {
   // Поля видны раньше, чем догружается этот файл, а Firefox после обновления
   // возвращает в них прошлые значения. Берём то, что в полях уже стоит.
   state.query = ui.search.value;
+  state.major = ui.major?.value ?? '';
   state.duolingo = ui.duolingo.checked;
   state.noFee = ui.noFee.checked;
   state.studyLivingAid = ui.studyLivingAid.checked;
@@ -259,6 +292,7 @@ export function setupCatalogFilter({ root, resultsNode }) {
   state.sort = ui.sort.value;
   ui.search.addEventListener('input', () => { state.query = ui.search.value; apply(); });
   ui.country.addEventListener('change', () => { state.country = ui.country.value; apply(); });
+  ui.major?.addEventListener('change', () => { state.major = ui.major.value; apply(); });
   ui.kind.addEventListener('change', () => { state.kind = ui.kind.value; apply(); });
   ui.duolingo.addEventListener('change', () => { state.duolingo = ui.duolingo.checked; apply(); });
   ui.noFee.addEventListener('change', () => { state.noFee = ui.noFee.checked; apply(); });

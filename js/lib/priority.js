@@ -45,6 +45,8 @@ export function priorityRank(program, { countries = [], majors = [] } = {}) {
 export function orderByPriority(rows, priorities) {
   const ranked = rows.map((row, index) => ({ row, index, rank: priorityRank(row.program, priorities) }));
   ranked.sort((a, b) => {
+    const closed = (a.row.deadline === 'closed') - (b.row.deadline === 'closed');
+    if (closed !== 0) return closed;
     if (a.rank.country !== b.rank.country) return a.rank.country - b.rank.country;
     if (a.rank.major !== b.rank.major) return a.rank.major - b.rank.major;
     return a.index - b.index;
